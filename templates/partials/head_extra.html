@@ -40,6 +40,9 @@
 <link rel="license" href="{{ config.extra.seijaku.license.url }}">
 {%- endif %}
 <link rel="api-catalog" href="{{ get_url(path='.well-known/api-catalog') | safe }}">
+{%- if config.extra.seijaku.mcp_url %}
+<link rel="service" type="application/json" title="MCP server (Streamable HTTP, read-only)" href="{{ config.extra.seijaku.mcp_url | safe }}">
+{%- endif %}
 {%- if page is defined %}{% set psec = ppath | trim_start_matches(pat="/") | split(pat="/") | first %}{% else %}{% set psec = "" %}{% endif %}
 {%- if page is defined and page.date and (psec == "articles" or psec == "notes") %}
 {%- set_global md_tag = lang %}{% for l in config.extra.seijaku.languages | default(value=[]) %}{% if l.code == lang %}{% set_global md_tag = l.hreflang %}{% endif %}{% endfor %}
@@ -56,6 +59,8 @@
 {%- endif %}
 {%- if page is defined and page.path == "/map/" %}
 <link rel="alternate" type="application/json" title="Site map graph" href="{{ get_url(path='map.json') | safe }}">
+<link rel="alternate" type="application/json" title="Topic vocabulary" href="{{ get_url(path='tags.json') | safe }}">
+<link rel="alternate" type="application/ld+json" title="Topic vocabulary (SKOS)" href="{{ get_url(path='tags.skos.jsonld') | safe }}">
 {%- elif page is defined and page.path == "/search/" %}
 <link rel="alternate" type="application/json" title="The search index: everything on the site" href="{{ get_url(path='garden.json') | safe }}">
 <link rel="alternate" type="application/json" title="Every external link the writing cites" href="{{ get_url(path='links.json') | safe }}">

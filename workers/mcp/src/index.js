@@ -2,13 +2,14 @@
 // over the files the site publishes after every deploy: map.json (the graph), tags.json and tags/<slug>.md (the
 // topics), garden.json (the search index), reading.json, llms.txt, and the Markdown copies of pages.
 // Nothing here holds state or secrets; every answer comes from those public files, cached at the edge.
-// The tools mirror the in-browser WebMCP tools of static/js/webmcp.js, plus get_topic and find_path.
+// The tools mirror the in-browser WebMCP tools of static/js/webmcp.js, plus get_topic and find_path, and the search and
+// fetch pair that ChatGPT connectors and deep research expect.
 
 const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
-const SERVER = { name: "raskell.io", title: "raskell.io: Raffael Schneider's writing, topics, projects, and reading", version: "1.0.0" };
+const SERVER = { name: "raskell.io", title: "raskell.io: Raffael Schneider's writing, topics, projects, and reading", version: "1.1.0" };
 const INSTRUCTIONS = [
   "raskell.io is the site of Raffael Schneider, an AI architect in Basel: articles, reviews, notes, talks, datasets, projects, a reading log, and a topic vocabulary, all connected in one graph.",
-  "Start with search_site or list_topics. get_topic gives a topic's definition, its broader and narrower topics, and everything filed under it. get_connections shows how one node links to others (each link typed: about, broader, links_to, reviews, discusses, mentions, ...). find_path explains how two ideas connect through the writing. Read any page in full with get_page_markdown.",
+  "Start with search_site or list_topics (ChatGPT connectors and deep research can use search and fetch). get_topic gives a topic's definition, its broader and narrower topics, and everything filed under it. get_connections shows how one node links to others (each link typed: about, broader, links_to, reviews, discusses, mentions, ...). find_path explains how two ideas connect through the writing. Read any page in full with get_page_markdown.",
   "Writing is CC BY 4.0: quote it with attribution (Raffael Schneider, title, raskell.io, date, URL)."
 ].join(" ");
 
@@ -45,9 +46,11 @@ function findNode(g, key) {
   let n = g.nodes.find((x) => x.id === k);
   if (n) { return n; }
   if (/^https?:|^\//.test(k)) {
-    let path;
-    try { path = new URL(k, "https://raskell.io").pathname.replace(/\.md$/, "/"); } catch (e) { return null; }
-    n = g.nodes.find((x) => { try { return x.url && new URL(x.url).pathname === path; } catch (e) { return false; } });
+    // Same host and path (a project's own site is not a page on raskell.io); a .md copy finds its page.
+    const norm = (u) => { const x = new URL(u, "https://raskell.io"); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\.md$/, "/").replace(/\/+$/, "") + x.hash; };
+    let key;
+    try { key = norm(k); } catch (e) { return null; }
+    n = g.nodes.find((x) => { try { return x.url && norm(x.url) === key; } catch (e) { return false; } });
     if (n) { return n; }
   }
   const low = k.toLowerCase();
@@ -57,6 +60,51 @@ const brief = (n) => ({ id: n.id, kind: n.kind, label: n.label, url: n.url || un
 
 // Tools ------------------------------------------------------------------------------------------------------------
 const TOOLS = [
+  // The two tools ChatGPT connectors and deep research look for (OpenAI's MCP guide): search(query) returns
+  // { results: [{ id, title, url }] } and fetch(id) returns { id, title, text, url, metadata }. The id is the page's
+  // URL, so a result can be fetched as it is and cited by its URL.
+  {
+    name: "search",
+    title: "Search (for ChatGPT connectors and deep research)",
+    description: "Search raskell.io (articles, reviews, notes, talks, datasets, topics, projects, and books from the reading log) and return results to read with fetch. Each id is the item's URL.",
+    inputSchema: { type: "object", properties: { query: { type: "string", minLength: 1, description: "Search terms" } }, required: ["query"], additionalProperties: false },
+    outputSchema: { type: "object", properties: { results: { type: "array", items: { type: "object", properties: { id: { type: "string" }, title: { type: "string" }, url: { type: "string" } }, required: ["id", "title", "url"] } } }, required: ["results"] },
+    async run(env, a) {
+      const g = await fetchJson(env, "/garden.json"), ws = words(a.query);
+      const order = { article: 0, review: 0, note: 1, talk: 1, dataset: 1, topic: 2, project: 3, work: 4 };
+      const items = g.items.filter((i) => i.kind !== "link" && i.url && matches(i, ws)).sort((x, y) => (order[x.kind] ?? 5) - (order[y.kind] ?? 5));
+      return { results: items.slice(0, 20).map((i) => ({ id: i.url, title: `${i.title} (${i.kind})`, url: i.url })) };
+    }
+  },
+  {
+    name: "fetch",
+    title: "Fetch (for ChatGPT connectors and deep research)",
+    description: "The full text of one item from search, by its id (its URL): pages and topics as Markdown, projects and books as their description with their topics and links.",
+    inputSchema: { type: "object", properties: { id: { type: "string", minLength: 1, description: "An id from search: a raskell.io URL, a project URL, or a graph id such as t:agents" } }, required: ["id"], additionalProperties: false },
+    outputSchema: { type: "object", properties: { id: { type: "string" }, title: { type: "string" }, text: { type: "string" }, url: { type: "string" }, metadata: { type: "object", additionalProperties: true } }, required: ["id", "title", "text", "url"] },
+    async run(env, a) {
+      const id = String(a.id).trim();
+      let md = null; try { md = markdownPath(env, id); } catch (e) { md = null; }
+      const g = await fetchJson(env, "/map.json"), node = findNode(g, id);
+      if (md) {
+        const text = await fetchText(env, md);
+        const title = (text.match(/^title:\s*"?(.*?)"?\s*$/m) || [])[1] || (node && node.label) || id;
+        const metadata = { markdown: "https://raskell.io" + md };
+        if (node) { for (const k of ["kind", "date", "topic_kind", "review_of", "rating"]) { if (node[k] !== undefined) { metadata[k] = node[k]; } } }
+        return { id, title, text, url: node && node.url ? node.url : id.replace(/\.md$/, "/"), metadata };
+      }
+      if (!node) { return { id, title: "Not found", text: `Nothing on raskell.io for '${id}'. Use search first.`, url: "https://raskell.io/search/", metadata: { error: true } }; }
+      const byId = Object.fromEntries(g.nodes.map((n) => [n.id, n]));
+      const linked = g.links.filter((l) => l.source === node.id || l.target === node.id).map((l) => {
+        const o = byId[l.source === node.id ? l.target : l.source];
+        return o ? `- ${l.rel}${l.source === node.id ? "" : " (incoming)"}: ${o.label}${o.url ? " <" + o.url + ">" : ""}` : null;
+      }).filter(Boolean);
+      const lines = [`# ${node.label}`, "", node.meta || "", "", node.description || "", "", "## Connections on raskell.io", "", ...linked];
+      const metadata = { kind: node.kind, graph_id: node.id };
+      for (const k of ["author", "status", "rating", "year", "finished", "work_kind"]) { if (node[k] !== undefined) { metadata[k] = node[k]; } }
+      return { id, title: node.label, text: lines.join("\n"), url: node.url || "https://raskell.io/map/#" + node.id, metadata };
+    }
+  },
   {
     name: "search_site",
     title: "Search raskell.io",

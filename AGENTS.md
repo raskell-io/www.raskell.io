@@ -51,13 +51,13 @@ Once registered, content reaches all of these without further work, unless the t
 | `/reading/` (shelves, covers, ratings, review links) | theme `reading.html` | `data/reading.toml`, reviews |
 | The map `/map/` and `/map.json` | theme `partials/graph_data.html` (links as `[subject, object, relation]`); `mise run map-json` after the build (version 2, schema in `static/map.schema.json`) | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works, projects, every in-text link between pages |
 | `/tags.json`, `/tags.skos.jsonld`, topic Markdown copies `/tags/<slug>.md` | `mise run map-json` after the build, from the same graph | `data/tags.toml` and its translations (SKOS labels), everything filed under each topic |
-| MCP server `https://mcp.raskell.io/mcp` | Cloudflare Worker in `workers/mcp/` (`npx wrangler deploy` there; not part of CI) | reads the published map.json, tags.json, topic Markdown, garden.json, reading.json, llms.txt, and Markdown copies, so it follows every deploy without redeploying; set `mcp_url` under `[extra.seijaku]` once it is live |
+| MCP server `https://mcp.raskell.io/mcp` | Cloudflare Worker `raskell-mcp` in `workers/mcp/` (`npx wrangler deploy` there, or paste `src/index.js` into the dashboard editor; not part of CI). Tools include `search` and `fetch` in the shape ChatGPT connectors and deep research expect; keep those two schemas as they are | reads the published map.json, tags.json, topic Markdown, garden.json, reading.json, llms.txt, and Markdown copies, so it follows every deploy without redeploying; set `mcp_url` under `[extra.seijaku]` once it is live |
 | Search `/search/`, the `/` dialog, `/garden.json`, `/links.json` | theme `partials/garden_data.html` and `static/seijaku-search.js`; `mise run garden-json` after the build | pages (datasets with their file and licence), works, projects, topics, every external link in page bodies (links under a `## References` heading are marked as references) |
 | `/llms.txt`, `/llms-full.txt`, Markdown copies (`<url>.md` for articles, notes, talks, dataset pages), `/reading.json` | `mise run llms` before the build | content front matter and bodies, `data/reading.toml`, `data/tags.toml`, project tiers |
 | Feeds | Zola | `/rss.xml`, `/atom.xml`, `/articles/rss.xml`, `/notes/rss.xml`, `/talks/rss.xml`, `/categories/reviews/rss.xml`, plus one per topic and series |
 | Social cards `og/<path>.png` | `mise run og` after the build, template `og/card.html` | page title, description, date, cover; reviews get the book cover and rating |
 | JSON-LD | `templates/partials/head_extra.html` (talks: `templates/slide-deck.html`) | BlogPosting and Review (itemReviewed, reviewRating), DefinedTerm topics, every project as an entity on /projects/ and /apps/ (with the author, its site and repository), the reading log as an ItemList, Datasets for the data files (map, search, and one per dataset page, with `isBasedOn` its sources and a DataDownload), a DataCatalog on `/data/`, a SearchAction |
-| Discovery files | static, hand-maintained | `static/robots.txt`, `static/ai.txt`, `static/.well-known/api-catalog`, `static/.well-known/auth.md` |
+| Discovery files | static, hand-maintained; `sitemap_files` in config.toml lists the machine files at the end of sitemap.xml | `static/robots.txt`, `static/ai.txt`, `static/.well-known/api-catalog`, `static/.well-known/auth.md`, `static/.well-known/mcp/server-card.json` (and the same as `mcp.json`) |
 | WebMCP tools for in-browser agents | `static/js/webmcp.js` | reads llms.txt, the Markdown copies, map.json, garden.json (`list_datasets` too), reading.json |
 | Sitemap, IndexNow ping | Zola; CI on push | every page |
 
@@ -160,7 +160,8 @@ A new kind (say, podcasts or bookmarks) has to be taught to every sink. Touch po
 - Machine copies: `.mise/tasks/llms` (llms.txt section, llms-full.txt, Markdown copies, a JSON file if
   it is data), `templates/partials/head_extra.html` (alternate links, JSON-LD).
 - Discovery: `static/robots.txt`, `static/ai.txt`, `static/.well-known/api-catalog`,
-  `static/.well-known/auth.md`, and the "For agents" list in the llms task.
+  `static/.well-known/auth.md`, the MCP server card (`static/.well-known/mcp/server-card.json` and `mcp.json`),
+  `sitemap_files` in config.toml, and the "For agents" list in the llms task.
 - WebMCP: `static/js/webmcp.js` (search kinds, a tool if the kind deserves one, `get_current_page`), and the
   same in the MCP server, `workers/mcp/src/index.js` (search kinds, Markdown paths, a tool if needed).
 - Social card: `og_card.html` and `og/card.html` if it needs its own layout.

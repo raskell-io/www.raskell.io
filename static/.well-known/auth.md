@@ -3,13 +3,17 @@
 raskell.io needs no authentication. Every page, feed, and machine-readable file is public: there is
 no account, no API key, no registration, and no rate limit to negotiate.
 
+- MCP server: https://mcp.raskell.io/mcp (Streamable HTTP, read-only, no authentication, no OAuth); card at
+  https://raskell.io/.well-known/mcp/server-card.json
 - Index for agents: https://raskell.io/llms.txt
 - Everything in one file: https://raskell.io/llms-full.txt
 - Each article, note, talk, and dataset page as Markdown: the page URL with `.md` instead of the trailing slash,
   e.g. https://raskell.io/articles/the-model-is-a-dependency.md
 - In Chinese and Korean: https://raskell.io/zh/llms.txt and https://raskell.io/ko/llms.txt, with llms-full.txt
   beside each; translated articles as Markdown too, e.g. https://raskell.io/zh/articles/the-river-and-the-canal.md
-- The site graph: https://raskell.io/map.json
+- The site graph: https://raskell.io/map.json (schema: https://raskell.io/map.schema.json)
+- The topics: https://raskell.io/tags.json, as SKOS https://raskell.io/tags.skos.jsonld, each as Markdown at
+  https://raskell.io/tags/<slug>.md
 - The search index (articles, reviews, talks, books, projects, topics, cited links): https://raskell.io/garden.json
 - Every cited source: https://raskell.io/links.json; the reading log: https://raskell.io/reading.json
 - Datasets: https://raskell.io/data/; each one is a JSON file at https://raskell.io/data/<slug>.json beside its

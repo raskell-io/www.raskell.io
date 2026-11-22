@@ -41,6 +41,8 @@ AUTHOR = re.search(r'^author_full\s*=\s*"([^"]+)"', config, re.M).group(1)
 JOB = re.search(r'^job_title\s*=\s*"([^"]+)"', config, re.M).group(1)
 SITE_DESC = re.search(r'^description\s*=\s*"([^"]+)"', config, re.M).group(1)
 DRAFTS = "--drafts" in sys.argv[1:] or os.environ.get("LLMS_DRAFTS") == "1"
+# The read-only MCP server, when config.toml names one (extra.seijaku.mcp_url).
+MCP_URL = (re.search(r'^mcp_url\s*=\s*"([^"]+)"', config, re.M) or [None, None])[1]
 
 
 def split_front_matter(text):
@@ -337,7 +339,9 @@ lines = [
     "",
     "- [About](%s/about/): who %s is, what he works on, and how to reach him" % (BASE, AUTHOR.split()[0]),
     "- [Start here](%s/start-here/): curated reading tracks through the archive" % BASE,
-    "- [Map](%s/map/): every article, note, topic, series, and project as one graph; machine-readable at [map.json](%s/map.json)" % (BASE, BASE),
+    "- [Map](%s/map/): every article, note, topic, series, and project as one graph; machine-readable at [map.json](%s/map.json) (typed, directed links; [schema](%s/map.schema.json))" % (BASE, BASE, BASE),
+    *(["- [MCP server](%s): connect an agent (Streamable HTTP, read-only, no authentication); tools: search and fetch (for ChatGPT connectors and deep research), search_site, get_page_markdown, list_topics, get_topic, get_connections, find_path, list_reading, list_datasets, find_links, get_site_index" % MCP_URL] if MCP_URL else []),
+    "- [Topics](%s/tags/): the topic vocabulary; as data at [tags.json](%s/tags.json) and SKOS [tags.skos.jsonld](%s/tags.skos.jsonld); each topic as Markdown at %s/tags/<slug>.md" % (BASE, BASE, BASE, BASE),
     "- [All writing in full](%s/llms-full.txt): every article and note in one Markdown file, newest first" % BASE,
     "- [Notes](%s/notes/): short notes that sit between the articles" % BASE,
     "- [Reading](%s/reading/): what %s is reading, what is next, and what he has read, with reviews" % (BASE, AUTHOR.split()[0]),
@@ -567,6 +571,13 @@ if TRANSLATED:
         out += ["## " + words["pages"], ""]
         out += ["- [%s](%s): %s%s: %s" % (t["title"], t["url"], t["description"] + " " if t["description"] else "", words["english"], t["source"]) for t in items if t["url"] not in md_urls]
         out += ["", "## English", "", "- [llms.txt](%s/llms.txt): %s" % (BASE, words["index"]), ""]
+        # For agents (in English, as the files are): the MCP server, the graph, and the topics, whose names and
+        # definitions in this language are in the SKOS file.
+        out += ["## For agents", ""]
+        if MCP_URL:
+            out.append("- MCP server: %s (Streamable HTTP, read-only, no authentication)" % MCP_URL)
+        out += ["- [map.json](%s/map.json): the site graph; [tags.skos.jsonld](%s/tags.skos.jsonld): the topics, with names and definitions in this language" % (BASE, BASE),
+                "- [api-catalog](%s/.well-known/api-catalog): every machine-readable file" % BASE, ""]
         os.makedirs("static/%s" % code, exist_ok=True)
         open("static/%s/llms.txt" % code, "w").write("\n".join(out))
         if writing:
@@ -575,9 +586,8 @@ if TRANSLATED:
                 full_l += ["", "=" * 80, "", article_markdown(a)]
             open("static/%s/llms-full.txt" % code, "w").write("\n".join(full_l))
 
-MCP_URL = (re.search(r'^mcp_url\s*=\s*"([^"]+)"', config, re.M) or [None, None])[1]
 lines += ["## For agents", "",
-          *(["- MCP server: %s (Streamable HTTP, read-only, no authentication): search_site, get_page_markdown, list_topics, get_topic, get_connections, find_path, list_reading, list_datasets, find_links, get_site_index" % MCP_URL] if MCP_URL else []),
+          *(["- MCP server: %s (Streamable HTTP, read-only, no authentication): search and fetch (the pair ChatGPT connectors and deep research use), search_site, get_page_markdown, list_topics, get_topic, get_connections, find_path, list_reading, list_datasets, find_links, get_site_index" % MCP_URL] if MCP_URL else []),
           "- Each article and note as Markdown: its URL with `.md` instead of the trailing slash, e.g. %s/articles/the-model-is-a-dependency.md" % BASE,
           "- Each talk as Markdown too, e.g. %s/talks/iat-13-basel.md" % BASE,
           "- Each translated article as Markdown in its language, e.g. %s/zh/articles/the-river-and-the-canal.md (see Translations)" % BASE,
