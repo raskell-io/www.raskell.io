@@ -16,6 +16,8 @@ items = [
 title = "书评"
 deck = "我从中学到最多的几本书的长篇书评：书中论证了什么，哪里说得对，以及我在哪里不同意。"
 items = [
+  { path = "articles/review-a-brief-history-of-intelligence.md", note = "Max Bennett 把大脑运作方式的五次突破逐一对应到 AI 的一个想法上：一本有深度的书，初读时进展缓慢。" },
+  { path = "articles/review-skin-in-the-game.md", note = "Nassim Taleb 的 Skin in the Game，以及我留下的那一个词：如今代码变得廉价，它说出了剩下的东西，也就是对结果负责的人。" },
   { path = "articles/review-empire-of-ai.md", note = "Karen Hao 对 OpenAI 和 Sam Altman 的内部叙述：报道引人入胜，而她关于帝国的论点我只接受一半。" },
   { path = "articles/review-how-life-works.md", note = "Philip Ball 对新生物学的导览：为什么基因组不是蓝图。这是我所知道的最好的科普书。" },
   { path = "articles/win-everything-control-no-one.md", note = "Sebastian Mallaby 为 Demis Hassabis 写的传记，是我所知道的最好的现代 AI 史。" },

@@ -16,6 +16,8 @@ items = [
 title = "Book reviews"
 deck = "Long reviews of the books I learn most from, each with what the book argues, what it gets right, and where I disagree."
 items = [
+  { path = "articles/review-a-brief-history-of-intelligence.md", note = "Max Bennett's five breakthroughs in how brains work, each mapped onto an idea in AI: a deep book, and slow going on a first read." },
+  { path = "articles/review-skin-in-the-game.md", note = "Nassim Taleb's Skin in the Game, and the one phrase I kept: now that code is cheap, it names what is left, someone who owns the outcome." },
   { path = "articles/review-empire-of-ai.md", note = "Karen Hao's inside account of OpenAI and Sam Altman: gripping reporting, an argument about empire I only half accept." },
   { path = "articles/review-how-life-works.md", note = "Philip Ball's tour of the new biology: why the genome is not a blueprint, and the best popular science book I know." },
   { path = "articles/win-everything-control-no-one.md", note = "Sebastian Mallaby's biography of Demis Hassabis, the best history of modern AI I know." },
