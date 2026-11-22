@@ -20,6 +20,7 @@
     { key: "dataset", label: T("Data"), test: function (i) { return i.k === "dataset"; } },
     { key: "work", label: T("Books and papers"), test: function (i) { return i.k === "work"; } },
     { key: "project", label: T("Projects"), test: function (i) { return i.k === "project"; } },
+    { key: "photo", label: T("Photos"), test: function (i) { return i.k === "photo"; } },
     { key: "topic", label: T("Topics"), test: function (i) { return i.k === "topic"; } },
     { key: "link", label: T("Links"), test: function (i) { return i.k === "link"; } }
   ];

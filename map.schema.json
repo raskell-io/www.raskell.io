@@ -36,10 +36,10 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[atscpwhu]:",
-          "description": "Prefix by kind: a: a page (its path), t: a topic slug, s: a series, c: a category, p: a project slug, w: a work id from the reading log, u: an author, h: a project group."
+          "pattern": "^[atscpwhug]:",
+          "description": "Prefix by kind: a: a page (its path), t: a topic slug, s: a series, c: a category, p: a project slug, w: a work id from the reading log, u: an author, h: a project group, g: a photo id from the gallery."
         },
-        "kind": { "enum": ["article", "note", "talk", "dataset", "tag", "series", "category", "project", "work", "author", "hub"] },
+        "kind": { "enum": ["article", "note", "talk", "dataset", "tag", "series", "category", "project", "work", "author", "photo", "hub"] },
         "label": { "type": "string" },
         "url": { "type": "string" },
         "markdown": { "type": "string", "format": "uri", "description": "The page as Markdown (articles, notes, talks, datasets)." },
@@ -62,7 +62,10 @@
         "year": { "type": "integer" },
         "finished": { "type": "string", "description": "YYYY-MM or YYYY." },
         "rating": { "type": "number", "minimum": 1, "maximum": 10 },
-        "works": { "type": "integer", "description": "An author's works in the reading log." }
+        "works": { "type": "integer", "description": "An author's works in the reading log." },
+        "image": { "type": "string", "format": "uri", "description": "A photo's image file." },
+        "taken": { "type": "string", "description": "When a photo was taken: YYYY-MM or YYYY." },
+        "place": { "type": "string", "description": "Where a photo was taken: a city or a region." }
       }
     },
     "link": {
@@ -71,7 +74,7 @@
       "properties": {
         "source": { "type": "string", "description": "The subject." },
         "target": { "type": "string", "description": "The object." },
-        "rel": { "enum": ["about", "broader", "links_to", "part_of", "in_category", "mentions", "in_group", "related", "reviews", "discusses", "cites", "by"] }
+        "rel": { "enum": ["about", "broader", "links_to", "part_of", "in_category", "mentions", "in_group", "related", "reviews", "discusses", "cites", "by", "illustrates", "depicts"] }
       }
     }
   }

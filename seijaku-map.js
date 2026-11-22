@@ -32,6 +32,7 @@ function mount(fig, data, opts) {
     project: { color: "#efd093", base: 5.6, grow: 1.1 },
     work: { color: "#a9e8e9", base: 4.6, grow: 0.9 },
     author: { color: "#a9e8e9", base: 4.8, grow: 1.1 },
+    photo: { color: "#f4f0df", base: 3.8, grow: 0.8 },
     hub: { color: "#f4f0df", base: 7, grow: 0.5 }
   };
   // The icon for a node: reviews and the kind of each work are told apart; shelves of works and groups of projects.
@@ -53,7 +54,7 @@ function mount(fig, data, opts) {
     }
     return (ICONS[k] = parts);
   }
-  var REST = { tag: 46, series: 40, category: 52, talk: 60, dataset: 58, project: 58, work: 54, author: 40, article: 64, note: 56, hub: 70, tagtag: 62 };
+  var REST = { tag: 46, series: 40, category: 52, talk: 60, dataset: 58, project: 58, work: 54, author: 40, photo: 44, article: 64, note: 56, hub: 70, tagtag: 62 };
 
   // Nodes and links ---------------------------------------------------------
   var allNodes = [], byId = {};
@@ -325,7 +326,7 @@ function mount(fig, data, opts) {
   }
 
   // Selection card -----------------------------------------------------------
-  var KIND_NAME = { article: T("Article"), note: T("Note"), talk: T("Talk"), dataset: T("Dataset"), tag: T("Topic"), series: T("Series"), project: T("Project"), hub: T("Group"), work: T("Reading"), category: T("Category"), author: T("Author") };
+  var KIND_NAME = { article: T("Article"), note: T("Note"), talk: T("Talk"), dataset: T("Dataset"), tag: T("Topic"), series: T("Series"), project: T("Project"), hub: T("Group"), work: T("Reading"), category: T("Category"), author: T("Author"), photo: T("Photo") };
   // How a neighbour is linked, read from the selected node's side: [label when it is the subject, label when the
   // neighbour is]. Pages, projects, and books filed under a topic are grouped by kind instead.
   var REL_NAME = {
