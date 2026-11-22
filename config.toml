@@ -49,7 +49,7 @@ keywords = "platform automation, edge systems, applied security, open standards,
 # The read-only MCP server (workers/mcp, Cloudflare Worker raskell-mcp on mcp.raskell.io): linked from /map/ and llms.txt
 mcp_url = "https://mcp.raskell.io/mcp"
 # Files for agents listed at the end of sitemap.xml (paths under the site root)
-sitemap_files = ["llms.txt", "llms-full.txt", "zh/llms.txt", "ko/llms.txt", "zh/llms-full.txt", "ko/llms-full.txt", "map.json", "map.schema.json", "tags.json", "tags.skos.jsonld", "garden.json", "links.json", "reading.json", "data/ai-people.json", ".well-known/api-catalog", ".well-known/mcp/server-card.json"]
+sitemap_files = ["llms.txt", "llms-full.txt", "zh/llms.txt", "ko/llms.txt", "zh/llms-full.txt", "ko/llms-full.txt", "map.json", "map.schema.json", "tags.json", "tags.skos.jsonld", "garden.json", "links.json", "reading.json", "data/ai-people.json", "data/web-people.json", ".well-known/api-catalog", ".well-known/mcp/server-card.json"]
 copyright = false   # the licence line below carries the notice
 privacy = "@/privacy.md"
 license = { name = "CC BY 4.0", url = "https://creativecommons.org/licenses/by/4.0/", page = "@/license.md", code_name = "MIT", code_url = "https://opensource.org/license/mit" }
