@@ -9,9 +9,7 @@ tags: [goat, games, strategy]
 
 # My GOAT games
 
-These are my twenty-five GOAT games, as one chart.
-
-*[An interactive figure (cover chart) is drawn here on the HTML page; its data: https://raskell.io/data/goat-games.json.]*
+These are my twenty-five GOAT games, as one chart. Pick a cover to see the game.
 
 | Title | Console | Year | Genre |
 |---|---|---|---|
@@ -41,6 +39,8 @@ These are my twenty-five GOAT games, as one chart.
 | [Diablo II](https://en.wikipedia.org/wiki/Diablo_II) | PC | 2000 | Action role-playing, hack and slash |
 | [Anno 1602: Creation of a New World](https://en.wikipedia.org/wiki/Anno_1602) | PC | 1998 | Real-time strategy, city-building |
 
-The console is where the game first came out, and the year is its first release anywhere. Consoles, years and genres come from the Wikipedia article linked on each title.
+As data: https://raskell.io/data/goat-games.json
+
+The console is where the game first came out, and the year is its first release anywhere. Consoles, years and genres come from the Wikipedia article linked on each title, developers and publishers from its Wikidata entry, and the larger artwork from the article too, so it is not always the box I had on my shelf.
 
 About a third of the chart is strategy of one kind or another, and [Gangsters](https://raskell.io/notes/orders-for-the-week/) has a note of its own.
