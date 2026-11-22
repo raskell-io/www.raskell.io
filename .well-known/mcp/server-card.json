@@ -1,0 +1,73 @@
+{
+  "$comment": "The MCP server of raskell.io. Served from the server too: https://mcp.raskell.io/.well-known/mcp/server-card.json",
+  "name": "raskell.io",
+  "title": "raskell.io: Raffael Schneider's writing, topics, projects, and reading",
+  "description": "Read-only access to raskell.io: articles, reviews, notes, talks, datasets, projects, the reading log, and the topic graph that connects them.",
+  "version": "1.1.0",
+  "endpoint": "https://mcp.raskell.io/mcp",
+  "transport": "streamable-http",
+  "authentication": "none",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.raskell.io/mcp"
+    }
+  ],
+  "tools": [
+    {
+      "name": "search",
+      "description": "Search the site; results to read with fetch (ChatGPT connectors and deep research)"
+    },
+    {
+      "name": "fetch",
+      "description": "The full text of one search result, by its id (its URL)"
+    },
+    {
+      "name": "search_site",
+      "description": "Search everything, with a kind filter"
+    },
+    {
+      "name": "get_page_markdown",
+      "description": "An article, review, note, talk, dataset page, or topic as Markdown"
+    },
+    {
+      "name": "list_topics",
+      "description": "The topic vocabulary with kinds, definitions, broader and narrower topics"
+    },
+    {
+      "name": "get_topic",
+      "description": "One topic and everything filed under it"
+    },
+    {
+      "name": "get_connections",
+      "description": "A node's neighbours in the site graph, with typed, directed relations"
+    },
+    {
+      "name": "find_path",
+      "description": "The shortest chains of links between two nodes"
+    },
+    {
+      "name": "list_reading",
+      "description": "The reading log"
+    },
+    {
+      "name": "list_datasets",
+      "description": "The datasets and their data files"
+    },
+    {
+      "name": "find_links",
+      "description": "External sources the writing cites"
+    },
+    {
+      "name": "get_site_index",
+      "description": "llms.txt"
+    }
+  ],
+  "author": {
+    "name": "Raffael Schneider",
+    "url": "https://raskell.io/about/"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "documentation": "https://raskell.io/map/",
+  "source": "https://github.com/raskell-io/www.raskell.io/tree/main/workers/mcp"
+}
