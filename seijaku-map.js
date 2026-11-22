@@ -31,6 +31,7 @@ function mount(fig, data, opts) {
     category: { color: "#efd093", base: 5.6, grow: 0.9 },
     project: { color: "#efd093", base: 5.6, grow: 1.1 },
     work: { color: "#a9e8e9", base: 4.6, grow: 0.9 },
+    author: { color: "#a9e8e9", base: 4.8, grow: 1.1 },
     hub: { color: "#f4f0df", base: 7, grow: 0.5 }
   };
   // The icon for a node: reviews and the kind of each work are told apart; shelves of works and groups of projects.
@@ -39,6 +40,7 @@ function mount(fig, data, opts) {
     if (n.kind === "tag") { return "topic"; }
     if (n.kind === "work") { return (n.meta || "").split(" · ")[0].toLowerCase() || "book"; }
     if (n.kind === "hub") { return n.of === "work" ? "journal" : "group"; }
+    if (n.kind === "author") { return "author"; }
     return n.kind;
   }
   // Icons as Path2D, read once from the sprite; each part keeps its opacity (the duotone layer is faint).
@@ -51,7 +53,7 @@ function mount(fig, data, opts) {
     }
     return (ICONS[k] = parts);
   }
-  var REST = { tag: 46, series: 40, category: 52, talk: 60, dataset: 58, project: 58, work: 54, article: 64, note: 56, hub: 70, tagtag: 62 };
+  var REST = { tag: 46, series: 40, category: 52, talk: 60, dataset: 58, project: 58, work: 54, author: 40, article: 64, note: 56, hub: 70, tagtag: 62 };
 
   // Nodes and links ---------------------------------------------------------
   var allNodes = [], byId = {};
@@ -91,6 +93,8 @@ function mount(fig, data, opts) {
     var stack = Object.keys(held);
     while (stack.length) { var id = stack.pop(); (up[id] || []).forEach(function (p) { if (!held[p]) { held[p] = true; stack.push(p); } }); }
     allNodes.forEach(function (n) { if (n.kind === "tag") { n.core = !!held[n.id]; } });
+    // An author shows with the writing when one of their works does.
+    allNodes.forEach(function (n) { if (n.kind === "author") { n.core = (nb[n.id] || []).some(function (m) { return m.kind === "work" && m.core; }); } });
   })();
   // Domains pull their own: each node has a home among the root topics (a topic: the roots above it; anything else:
   // the roots most of its topics sit under), and every home with a few nodes gets an anchor on a ring. Neighbouring
@@ -198,7 +202,7 @@ function mount(fig, data, opts) {
   var focus = opts.focus ? byId[opts.focus] : null;
   var hidden = {}, hover = null, sel = null;
   // Group hubs travel with the projects toggle, shelves (of: "work") with the reading toggle.
-  function visible(n) { return !hidden[n.kind === "hub" ? n.of || "project" : n.kind]; }
+  function visible(n) { return !hidden[n.kind === "hub" ? n.of || "project" : n.kind === "author" ? "work" : n.kind]; }
   // The fitted view, then `steps` clicks of + on top (opts.zoom: the map page opens a little closer than the whole
   // graph). The fit button shows the whole graph and keeps it so (fitSteps = 0).
   var fitSteps = opts.zoom || 0;
@@ -307,7 +311,7 @@ function mount(fig, data, opts) {
       var clash = boxes.some(function (o) { return box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1]; });
       if (clash && n !== hover && n !== sel) { return; }
       boxes.push(box);
-      var color = n === focus ? "#efd093" : n.kind === "tag" ? "#a9e8e9" : n.kind === "article" || n.kind === "note" || n.kind === "talk" ? "rgba(244, 240, 223, 0.86)" : n.kind === "hub" ? "#f4f0df" : n.kind === "work" ? "#a9e8e9" : "#efd093";
+      var color = n === focus ? "#efd093" : n.kind === "tag" ? "#a9e8e9" : n.kind === "article" || n.kind === "note" || n.kind === "talk" ? "rgba(244, 240, 223, 0.86)" : n.kind === "hub" ? "#f4f0df" : n.kind === "work" || n.kind === "author" ? "#a9e8e9" : "#efd093";
       items.push({ text: text, x: x, y: y, box: box, big: big, font: f, color: color });
     });
     return items;
@@ -321,17 +325,17 @@ function mount(fig, data, opts) {
   }
 
   // Selection card -----------------------------------------------------------
-  var KIND_NAME = { article: T("Article"), note: T("Note"), talk: T("Talk"), dataset: T("Dataset"), tag: T("Topic"), series: T("Series"), project: T("Project"), hub: T("Group"), work: T("Reading"), category: T("Category") };
+  var KIND_NAME = { article: T("Article"), note: T("Note"), talk: T("Talk"), dataset: T("Dataset"), tag: T("Topic"), series: T("Series"), project: T("Project"), hub: T("Group"), work: T("Reading"), category: T("Category"), author: T("Author") };
   // How a neighbour is linked, read from the selected node's side: [label when it is the subject, label when the
   // neighbour is]. Pages, projects, and books filed under a topic are grouped by kind instead.
   var REL_NAME = {
     about: ["Topics", null], broader: ["Broader topics", "Narrower topics"], links_to: ["Links to", "Linked from"],
     part_of: ["Series", "Parts"], in_category: ["Category", "Entries"], mentions: ["Projects it mentions", "Mentioned in"],
     in_group: ["Group", "Projects"], related: ["Related projects", "Related projects"], reviews: ["Reviews", "Reviewed in"],
-    discusses: ["Discusses", "Discussed in"], cites: ["Cites", "Cited in"]
+    discusses: ["Discusses", "Discussed in"], cites: ["Cites", "Cited in"], by: ["By", "Works"]
   };
-  var KIND_GROUP = { article: "Articles", note: "Notes", talk: "Talks", dataset: "Datasets", project: "Projects", work: "Reading", tag: "Topics" };
-  var REL_ORDER = ["Broader topics", "Narrower topics", "Topics", "Series", "Parts", "Category", "Group", "Reviews", "Reviewed in", "Discusses", "Discussed in", "Links to", "Linked from", "Articles", "Notes", "Talks", "Datasets", "Projects", "Projects it mentions", "Mentioned in", "Related projects", "Reading", "Cites", "Cited in", "Entries"];
+  var KIND_GROUP = { article: "Articles", note: "Notes", talk: "Talks", dataset: "Datasets", project: "Projects", work: "Reading", tag: "Topics", author: "Authors" };
+  var REL_ORDER = ["By", "Works", "Broader topics", "Narrower topics", "Topics", "Series", "Parts", "Category", "Group", "Reviews", "Reviewed in", "Discusses", "Discussed in", "Links to", "Linked from", "Articles", "Notes", "Talks", "Datasets", "Projects", "Projects it mentions", "Mentioned in", "Related projects", "Reading", "Cites", "Cited in", "Entries"];
   function neighbourGroups(n) {
     var groups = {};
     links.forEach(function (l) {

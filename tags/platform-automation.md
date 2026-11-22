@@ -23,12 +23,15 @@ Self-service, guardrails, deployment, and the tooling that keeps operating softw
 
 ## Articles
 
+- [The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share](https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal.md) (2026-11-19): How I would build an enterprise platform many teams share: Next.js in front, a Go API and CLI, and Temporal running the connectors.
 - [How AI Makes Bare Metal Viable Again](https://raskell.io/articles/how-ai-makes-bare-metal-viable-again.md) (2026-03-08): I migrated two production apps from Kubernetes to a single Hetzner box. The missing piece was not the hardware.
 - [Mise ate my Makefile](https://raskell.io/articles/mise-ate-my-makefile.md) (2025-12-14): Mise replaced Make, asdf, and a pile of shell scripts with a single TOML file per project. Here is why it stuck.
 
 ## Notes
 
 - [Every layer moves the uncertainty](https://raskell.io/notes/every-layer-moves-the-uncertainty.md) (2026-11-11): Each new layer in computing makes one thing predictable and pushes the uncertainty somewhere else. The useful question about a new layer is where it went.
+- [Design-time risk, with a threshold](https://raskell.io/notes/design-time-risk-with-a-threshold.md) (2026-10-25): Agents propose a change, other agents score its risk at design time, and the score decides: self-approve below a threshold, escalate to an architect above it.
+- [Architecture becomes a loop](https://raskell.io/notes/architecture-becomes-a-loop.md) (2026-10-25): Enterprise architecture used to be a quarterly document. With agents it is a loop: context, proposal, risk gate, change, and context again.
 
 ## Projects
 

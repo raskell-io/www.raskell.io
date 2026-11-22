@@ -26,6 +26,9 @@ Measuring whether an AI system does the right thing: golden sets, structural che
 ## Notes
 
 - [In vivo, not in vitro](https://raskell.io/notes/in-vivo-not-in-vitro.md) (2026-11-07): An open question: can intelligence be measured anywhere but in performance? My hunch is that it shows only when an agent acts.
+- [Goals in a wide range of environments](https://raskell.io/notes/goals-in-a-wide-range-of-environments.md) (2026-10-26): Shane Legg could not build intelligence without measuring it, so he defined it. My agents and my chess engines both sit under the definition.
+- [Context inertia, and the cure is forgetting](https://raskell.io/notes/context-inertia-and-the-cure-is-forgetting.md) (2026-10-26): Long-running agents fixate on a subtask and will not let go. The fix is the oldest tool in the box: clear the context and keep the work.
+- [Design-time risk, with a threshold](https://raskell.io/notes/design-time-risk-with-a-threshold.md) (2026-10-25): Agents propose a change, other agents score its risk at design time, and the score decides: self-approve below a threshold, escalate to an architect above it.
 
 ## Reading
 

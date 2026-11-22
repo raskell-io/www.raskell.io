@@ -27,6 +27,10 @@ What money is and who creates it: debt and credit, banks that create money by le
 
 - [The Original Data Company](https://raskell.io/articles/the-original-data-company.md) (2026-11-01): Insurers say they are not tech companies. Yet an insurer sells a prediction wrapped in a promise, and has since a 1693 life table: the original data company.
 
+## Notes
+
+- [Credit came first](https://raskell.io/notes/credit-came-first.md) (2026-11-09): Money did not start as coins replacing barter. Records of who owes what came thousands of years earlier. Money is, and always was, a record of trust.
+
 ## Reading
 
 - [Cryptonomicon](https://raskell.io/reading/#cryptonomicon) (Neal Stephenson, backlog): Codebreaking in the Second World War and a data haven in the 1990s, told by someone who enjoys explaining how things work.

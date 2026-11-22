@@ -19,7 +19,6 @@ The people running the largest labs have been saying so out loud. At NeurIPS in 
 
 I want to take that claim seriously and follow it to where it leads, which is not where the hardware conversation goes. If the scarce input is high-quality data, then the interesting question is who holds the data that has not already been consumed. The answer, for a large and specific category of it, is Europe. Not because Europe planned it that way, but because Europe wrote and printed and catalogued for five centuries and then, for the most part, never put the result on the open web.
 
-<!-- more -->
 
 ---
 

@@ -2,7 +2,7 @@
 title: "History"
 kind: topic
 topic_kind: domain
-url: https://raskell.io/tags#history
+url: https://raskell.io/tags/history/
 graph_id: t:history
 narrower: [antiquity, art-history, geopolitics, history-of-science, history-of-technology, religion, world-history]
 source: https://raskell.io/map.json
@@ -22,6 +22,10 @@ Events, institutions, and societies through time, with attention to sources, com
 - [History of technology](https://raskell.io/tags/history-of-technology.md): How tools, machines, and networks came to be built, and the choices that shaped them.
 - [Religion](https://raskell.io/tags/religion.md): Faith, doubt, and the institutions and cities built around belief, as history and as argument.
 - [World history](https://raskell.io/tags/world-history.md): History told at the scale of continents and millennia: why societies diverged, and how the world came to look the way it does.
+
+## Notes
+
+- [A different spin](https://raskell.io/notes/a-different-spin.md) (2026-10-26): I share the transhumanist instinct that minds built outside biology will carry us past our limits. Mine comes from the oldest texts, not the newest valley.
 
 ## Projects
 

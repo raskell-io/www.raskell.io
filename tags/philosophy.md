@@ -30,6 +30,8 @@ Questions about knowledge, mind, morality, and belief, from how science knows th
 
 - [An emergent property of matter](https://raskell.io/notes/an-emergent-property-of-matter.md) (2026-11-14): Sam Altman said intelligence may be an emergent property of matter, like a rule of physics. Karen Hao calls it hype. I share the conviction.
 - [I wrote a short book about peace](https://raskell.io/notes/the-art-of-peace.md) (2026-11-13): The Art of Peace is a short web book on living together without thinking alike: thirteen chapters, 104 passages, free to read.
+- [Information is the fundamental unit](https://raskell.io/notes/information-is-the-fundamental-unit.md) (2026-10-26): Hassabis's Cambridge epiphany: information at the bottom, computation on top, and machines that design their own computation above that.
+- [A different spin](https://raskell.io/notes/a-different-spin.md) (2026-10-26): I share the transhumanist instinct that minds built outside biology will carry us past our limits. Mine comes from the oldest texts, not the newest valley.
 
 ## Projects
 

@@ -26,6 +26,7 @@ What changes when making things costs next to nothing: copied software, AI labou
 
 ## Notes
 
+- [The factory is the only permanent thing](https://raskell.io/notes/the-factory-is-the-only-permanent-thing.md) (2026-11-13): When making things gets cheap, you stop maintaining general-purpose machines and start producing purpose-built ones that are retired after the mission.
 - [Who carries progress](https://raskell.io/notes/who-carries-progress.md) (2026-11-07): A colleague says the breakthroughs come from academia and the state. I think they come from people who have to make things work, and that what they learn spreads.
 - [The tumult in between](https://raskell.io/notes/the-tumult-in-between.md) (2026-10-25): If AI ends in post-scarcity, the dangerous part is the interval: jobs going before goods become nearly free, with no agreed idea of where the ship steers.
 

@@ -27,12 +27,14 @@ Computers that extend what people can do instead of replacing them: Licklider's 
 
 ## Articles
 
+- [I Stopped Consuming](https://raskell.io/articles/i-stopped-consuming.md) (2026-12-08): I stopped renting my entertainment and started building it, and it made me the polymath I always wanted to be. It is the most fun I have had.
 - [What Sixteen AI Agents Taught Me About Management](https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management.md) (2026-04-16): What happens when you give sixteen AI agents an org chart, a reporting structure, and a token budget. A story about orchestration, management, and running out of runway.
 - [How I Work These Days](https://raskell.io/articles/how-i-work-these-days.md) (2026-03-15): From Kaggle in 2020 to coding agents in late 2025. The shift that changed how I build and why my routine finally feels right.
 
 ## Notes
 
 - [The interface that disappears](https://raskell.io/notes/the-interface-that-disappears.md) (2026-11-08): OpenAI's founders kept pointing to the film Her as a picture of AGI. What they described is the north star for every interface: natural enough to vanish.
+- [What the architect does now](https://raskell.io/notes/what-the-architect-does-now.md) (2026-10-26): If agents propose changes and a gate scores them, the architect stops reviewing designs and starts setting thresholds and owning escalations.
 - [The window before the utility](https://raskell.io/notes/the-window-before-the-utility.md) (2026-10-25): Tokens will be a metered utility and AI as ordinary as electricity. Until then, learning to use it well is an advantage that will not come around again.
 - [Power, in the good sense](https://raskell.io/notes/power-in-the-good-sense.md) (2026-10-25): The right word for what AI gives an individual builder is power, meant as capability rather than domination. It is refreshing to say so.
 - [Ideas stop waiting](https://raskell.io/notes/ideas-stop-waiting.md) (2026-10-25): In 2026 the backlog of ideas I carried for years is turning into things that exist. On why this year feels like a window that will not stay open.

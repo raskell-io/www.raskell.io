@@ -5,8 +5,50 @@
     <link rel="self" type="application/atom+xml" href="https://raskell.io/tags/machine-learning/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://raskell.io"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-11-02T00:00:00+00:00</updated>
+    <updated>2026-11-15T00:00:00+00:00</updated>
     <id>https://raskell.io/tags/machine-learning/atom.xml</id>
+    <entry xml:lang="en">
+        <title>The model goes to whoever sees the road</title>
+        <published>2026-11-15T00:00:00+00:00</published>
+        <updated>2026-11-15T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/the-model-goes-to-whoever-sees-the-road/"/>
+        <id>https://raskell.io/notes/the-model-goes-to-whoever-sees-the-road/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/the-model-goes-to-whoever-sees-the-road/">&lt;p&gt;For most of history, the company with the best data about a risk was the insurer that covered it: the claims, the actuaries, the tables. That is no longer guaranteed. A modern car knows how hard you brake, how fast you corner and what time of night you drive, and Tesla already prices insurance in parts of the United States from a safety score computed from the car’s own data. George Hotz has floated the idea that comma.ai’s long-term business could be insurance for the same reason: a company whose devices see millions of miles of driving knows who drives well.&lt;&#x2F;p&gt;
+&lt;p&gt;The general rule is simple. Whoever has the best model of a risk can offer the best price for it, and the best model goes to whoever sees the world it describes. Phones see how people move, watches see how they sleep, buildings increasingly see their own leaks. Each of those sensors is an underwriting model held by someone who is not an insurer. The incumbents who think of themselves as data companies will notice in time; the ones who do not will end up as balance sheets renting someone else’s model, as I argued in &lt;a href=&quot;&#x2F;articles&#x2F;the-original-data-company&#x2F;&quot;&gt;The Original Data Company&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>A prediction wrapped in a promise</title>
+        <published>2026-11-14T00:00:00+00:00</published>
+        <updated>2026-11-14T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/a-prediction-wrapped-in-a-promise/"/>
+        <id>https://raskell.io/notes/a-prediction-wrapped-in-a-promise/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/a-prediction-wrapped-in-a-promise/">&lt;p&gt;Look at an insurance policy as an engineer would and it has two parts. Inside is a prediction: how likely this house is to burn, this car to crash, this person to live past eighty, and what it would cost. Around it is a promise: if the bad outcome happens to you, the insurer pays. The price connects the two, and the whole craft of the business is making the prediction good enough that the price holds across thousands of customers, which is the law of large numbers doing its job.&lt;&#x2F;p&gt;
+&lt;p&gt;It has looked like this since Edmond Halley built a life table from the birth and death records of Breslau in 1693 and used it to price annuities: a dataset, a model fitted to it, and a price derived from the model. Underwriting, pricing, reserving and reinsurance are all versions of the same thing. That is why I called insurers &lt;a href=&quot;&#x2F;articles&#x2F;the-original-data-company&#x2F;&quot;&gt;the original data company&lt;&#x2F;a&gt;. The balance sheet makes the promise credible; the model is what is actually being sold.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>The Original Data Company</title>
         <published>2026-11-01T00:00:00+00:00</published>
@@ -786,6 +828,132 @@
 &lt;ul&gt;
 &lt;li&gt;Karen Hao, &lt;em&gt;Empire of AI: Dreams and Nightmares in Sam Altman’s OpenAI&lt;&#x2F;em&gt; (Penguin Press, 2025).&lt;&#x2F;li&gt;
 &lt;li&gt;Sebastian Mallaby, &lt;em&gt;The Infinity Machine: Demis Hassabis, DeepMind, and the Quest for Superintelligence&lt;&#x2F;em&gt; (Penguin Press, 2026).&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>An Evaluation You Can Learn</title>
+        <published>2026-10-27T00:00:00+00:00</published>
+        <updated>2026-10-27T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/articles/an-evaluation-you-can-learn/"/>
+        <id>https://raskell.io/articles/an-evaluation-you-can-learn/</id>
+        
+        <content type="html" xml:base="https://raskell.io/articles/an-evaluation-you-can-learn/">&lt;!--
+DRAFT NOTES (remove before publish)
+1. Check the Rust fragments against engine&#x2F;src&#x2F;nnue.rs before publishing: the names are Kishi&#x27;s, the
+   bodies are shortened to the idea.
+2. Measure and fill in: nodes per second with PeSTO and with the network, one core (`kishi bench` with
+   `--hce` and with `--net nets&#x2F;gen1.nnue`). The 2.5× in the text is from self-play throughput (1,790
+   against 720 positions a second), which is the same ratio but a different measurement.
+3. Hero image, if the series gets them.
+--&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Part 3 of &lt;em&gt;Learning to Play.&lt;&#x2F;em&gt; Previous: &lt;a href=&quot;&#x2F;articles&#x2F;three-parts-and-no-brain&#x2F;&quot;&gt;Three Parts and No Brain&lt;&#x2F;a&gt;. Next: &lt;a href=&quot;&#x2F;articles&#x2F;the-engine-plays-itself&#x2F;&quot;&gt;The Engine Plays Itself&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;A chess engine asks its evaluation function for a number about a million times a second. Any network that replaces the hand-written one has to answer in well under a microsecond, on a CPU, with no batching, and eventually inside a browser tab on a phone. That budget shaped everything in this part more than the mathematics did, and the design it produced is the one every strong CPU engine has converged on since 2020. It is called NNUE, and it is less exotic than its name.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;a-table-with-a-hidden-layer&quot;&gt;A table with a hidden layer&lt;&#x2F;h2&gt;
+&lt;p&gt;&lt;a href=&quot;&#x2F;articles&#x2F;three-parts-and-no-brain&#x2F;&quot;&gt;Part 2&lt;&#x2F;a&gt; ended on a number. PeSTO, the hand-written evaluation, is 768 weights: one for each of twelve piece types on each of 64 squares. Evaluating a position means adding up the weights of the pieces that are on the board. Written as a network, that is 768 inputs, each 0 or 1, one output, and no hidden layer. A linear model.&lt;&#x2F;p&gt;
+&lt;p&gt;Its limit is that nothing interacts. A knight on f5 is worth the same with or without a pawn on e6 behind it, a rook on an open file is worth the same as one behind its own pawns, and a king with three pawns in front of it is worth what the king table says for that square. Every chess player knows these are not the same, and no table can say so, because a table has one weight per piece and square and no way to combine them.&lt;&#x2F;p&gt;
+&lt;p&gt;One hidden layer fixes that in principle. A hidden unit can read several inputs, so it can learn “knight on f5 and pawn on e6” as a thing with its own value. Kishi’s network has 512 of them, which turns out to be enough to beat the table.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The network&quot;&gt;   768 inputs                512 hidden               8 outputs, one used
+   one per piece on a        the same weights for     chosen by how many
+   square, from the side     both views               pieces are left
+   to move&amp;#x27;s view
+   [ 0 1 0 0 ... 1 0 ]  ---&amp;gt;  [  512 ]  ---&amp;gt; clamp, square ---+
+                                                              +---&amp;gt; ( eval )
+   [ 0 0 1 0 ... 0 1 ]  ---&amp;gt;  [  512 ]  ---&amp;gt; clamp, square ---+
+   the same position
+   from the other side&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Two things in the picture are not obvious, and they are the whole design.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;two-views-of-one-board&quot;&gt;Two views of one board&lt;&#x2F;h2&gt;
+&lt;p&gt;The first is that the board goes in twice. Once as the side to move sees it, once as the opponent sees it, and the opponent’s view is the board flipped vertically with the colours swapped. Flipping a square is &lt;code&gt;square ^ 56&lt;&#x2F;code&gt;. The same 768 × 512 weights serve both views, so a white knight on g1 seen by white and a black knight on g8 seen by black are the same input and get the same treatment. The network does not have to learn chess twice, once per colour.&lt;&#x2F;p&gt;
+&lt;p&gt;The feature index for a piece, from a viewer’s side, is three numbers packed together: whose piece it is relative to the viewer, what kind, and where.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;&#x2F;&#x2F; (colour relative to the viewer) × 384 + kind × 64 + square, with the&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;&#x2F;&#x2F; board flipped for the viewer on the other side.&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;fn&lt;&#x2F;span&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt; feature&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;(&lt;&#x2F;span&gt;&lt;span&gt;viewer&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;:&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; Color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;,&lt;&#x2F;span&gt;&lt;span&gt; piece&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;:&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; Piece&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;,&lt;&#x2F;span&gt;&lt;span&gt; sq&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;:&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; Square&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;)&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; -&amp;gt;&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; usize&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; {&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;    let&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; (&lt;&#x2F;span&gt;&lt;span&gt;ours&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;,&lt;&#x2F;span&gt;&lt;span&gt; sq&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;)&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; = match&lt;&#x2F;span&gt;&lt;span&gt; viewer&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; {&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt;        Color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;::&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt;White&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; =&amp;gt;&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; (&lt;&#x2F;span&gt;&lt;span&gt;piece&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;.&lt;&#x2F;span&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;()&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; ==&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; Color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;::&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt;White&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;,&lt;&#x2F;span&gt;&lt;span&gt; sq&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;),&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt;        Color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;::&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt;Black&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; =&amp;gt;&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; (&lt;&#x2F;span&gt;&lt;span&gt;piece&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;.&lt;&#x2F;span&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;()&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; ==&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; Color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;::&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt;Black&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;,&lt;&#x2F;span&gt;&lt;span&gt; sq&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; ^&lt;&#x2F;span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; 56&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;),&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;    };&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;    (&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;!&lt;&#x2F;span&gt;&lt;span&gt;ours&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; as&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; usize&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;)&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; *&lt;&#x2F;span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; 384&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; +&lt;&#x2F;span&gt;&lt;span&gt; piece&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;.&lt;&#x2F;span&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;kind&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;()&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; as&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; usize&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; *&lt;&#x2F;span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; 64&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; +&lt;&#x2F;span&gt;&lt;span&gt; sq&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; as&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; usize&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;}&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The output layer then reads the side to move’s 512 values first and the opponent’s second, so it can learn that the same material counts for more when it is your turn.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;efficiently-updatable&quot;&gt;Efficiently updatable&lt;&#x2F;h2&gt;
+&lt;p&gt;The second thing is the reason the design works at a million calls a second, and it is in the name: efficiently updatable. A position has at most 32 pieces, so at most 32 of the 768 inputs are 1. The hidden layer’s input is the sum of at most 32 rows of the weight matrix plus a bias. That is already cheap. What makes it fast is that the search never evaluates a position from nothing. It evaluates the position it just made a move in, and a move changes two inputs.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;One move, two rows&quot;&gt;   accumulator, 512 numbers       knight g1 -&amp;gt; f3
+   ---------------------------    -----------------------------------
+   before: the rows of every      - row[our knight, g1]
+           piece on the board,    + row[our knight, f3]
+           summed                 -----------------------------------
+   after:  the same sum with      2 × 512 additions, instead of
+           two rows swapped       summing 32 rows again&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;A quiet move subtracts one row and adds one. A capture subtracts two and adds one. Castling moves two pieces. Kishi fuses the subtractions and additions into a single pass over the changed rows, per view, and keeps one accumulator per ply on a stack, so going back up the tree is free: the parent’s accumulator is still there. With 16-bit integers and NEON, two rows of 512 are a few dozen instructions. The hidden layer, which looks like the expensive part of the network, costs almost nothing per node. All the work is in the output layer.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;clamp-square-sum&quot;&gt;Clamp, square, sum&lt;&#x2F;h2&gt;
+&lt;p&gt;The non-linearity between the layers is a squared clipped ReLU: &lt;code&gt;clamp(x, 0, 1)²&lt;&#x2F;code&gt;. Clipping is what makes integers work, because a value that can never leave 0 to 1 can be stored in a byte’s worth of range. Squaring is what the engine community found to fit better than the plain clip in this family of networks, and it is still one multiply.&lt;&#x2F;p&gt;
+&lt;p&gt;The output layer is 1,024 weights and a bias: the side to move’s 512 squared values, then the opponent’s. There are eight of these output layers, and the engine picks one by how many pieces are left on the board. A network with one output has to find one set of weights that works in the opening and the endgame. Eight small heads let it have different opinions about a bishop with 28 pieces on the board and with 6, for 32 kilobytes of extra weights and no extra time.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;eval = ( Σ clamp(a, 0, 255)² × w &#x2F; 255² + b ) × 400&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The 400 is a scale, so that the network’s output, which is trained as a probability, comes out in centipawns. Hold that number too; it has a part to play in &lt;a href=&quot;&#x2F;articles&#x2F;the-engine-plays-itself&#x2F;&quot;&gt;part 4&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;quantisation&quot;&gt;Quantisation&lt;&#x2F;h2&gt;
+&lt;p&gt;The trainer works in 32-bit floats. The engine does not want them. Floats are fine on the M4, but the browser’s SIMD is 128 bits wide, and sixteen 8-bit lanes or eight 16-bit lanes per instruction beats four floats. The first layer’s weights and biases are therefore multiplied by 255 and stored as 16-bit integers, the accumulator is 16-bit, the clamp is to 0 to 255, and the square is exact in 32 bits.&lt;&#x2F;p&gt;
+&lt;p&gt;The output layer is where I stopped. Rounding its 1,024 weights to 16-bit integers put the integer network about 12 centipawns away from the float network it was trained as, on average over the validation set. Keeping that one layer in floats brought it to about 2. The trainer reports the gap after every run, so a quantisation that quietly damages a network shows up as a number, not as a lost match three days later. The output layer runs as one float multiply-add per input, sixteen lanes at a time, with NEON on the laptop and &lt;code&gt;simd128&lt;&#x2F;code&gt; in WebAssembly.&lt;&#x2F;p&gt;
+&lt;p&gt;The whole network is 820,268 bytes: a magic number, two sizes, 786,432 first-layer weights, 1,024 biases, 8 × 1,024 output weights and 8 biases. The chess engine includes it at compile time with &lt;code&gt;include_bytes!&lt;&#x2F;code&gt;, so the WebAssembly module the browser downloads has the network inside it, and there is nothing to fetch and nothing to version separately.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;where-it-comes-from&quot;&gt;Where it comes from&lt;&#x2F;h2&gt;
+&lt;p&gt;None of this is new, and the lineage matters for the series. Yu Nasu published the design in 2018 for computer shogi, where hand-written evaluations had run out of road years earlier, and the shogi engines of the YaneuraOu family ran with it. In 2020 Hisayori Noda ported it to Stockfish, and Stockfish 12 shipped with a network instead of its hand-written evaluation and gained around 80 Elo at once. Every strong CPU engine has used some form of it since.&lt;&#x2F;p&gt;
+&lt;p&gt;The original features were not Kishi’s 768. Nasu’s networks indexed every piece by where its own king stood, so that “a gold on 5h” is a different input for each of the 81 squares the king can be on, and the king’s safety becomes something the first layer can see. Kishi’s network is the plainest member of the family, with no king in the index at all. That is deliberate for the chess parts: it is the smallest thing that can beat the table, and it is the one to understand first. King-relative features come back in part 6, where the game they were invented for needs them.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-tax&quot;&gt;The tax&lt;&#x2F;h2&gt;
+&lt;p&gt;One number from this part has to be paid for by the rest of the series. With the network, each node of search costs about two and a half times what it costs with the table. Self-play throughput, which is dominated by search, fell from 1,790 positions a second to 720 on the same cores when the engine switched from PeSTO to the first trained network. In the same time, the engine with the network sees forty percent of the positions.&lt;&#x2F;p&gt;
+&lt;p&gt;So the network cannot just be better than the table per position. It has to be better by enough to make up for seeing two and a half times fewer positions, or the engine with the network loses to the engine without it, in the only measurement that matters, which is a game on a clock. Whether a network trained on a laptop clears that bar is the question &lt;a href=&quot;&#x2F;articles&#x2F;the-engine-plays-itself&#x2F;&quot;&gt;part 4&lt;&#x2F;a&gt; sets up and part 5 answers.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;what-it-cost-on-the-laptop&quot;&gt;What it cost on the laptop&lt;&#x2F;h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;&#x2F;th&gt;&lt;th&gt;&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Inference&lt;&#x2F;td&gt;&lt;td&gt;a few hundred lines of Rust: features, accumulators, the output layer, the file format&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Network file&lt;&#x2F;td&gt;&lt;td&gt;820 KB, embedded in the WebAssembly module&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Per node&lt;&#x2F;td&gt;&lt;td&gt;about 2.5 × the hand-written evaluation&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Quantisation error&lt;&#x2F;td&gt;&lt;td&gt;about 2 centipawns, measured by the trainer after every run&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;The network is 820 kilobytes and a few hundred lines of Rust. Everything hard about it is the question of what to train it on.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Yu Nasu, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.apply.computer-shogi.org&#x2F;wcsc28&#x2F;appeal&#x2F;the_end_of_genesis_T.N.K.evolution_turbo_type_D&#x2F;nnue.pdf&quot;&gt;Efficiently Updatable Neural-Network-based Evaluation Functions for Computer Shogi&lt;&#x2F;a&gt; (2018, in Japanese).&lt;&#x2F;li&gt;
+&lt;li&gt;Stockfish, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;stockfishchess.org&#x2F;blog&#x2F;2020&#x2F;introducing-nnue-evaluation&#x2F;&quot;&gt;Introducing NNUE Evaluation&lt;&#x2F;a&gt; (September 2020).&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.chessprogramming.org&#x2F;NNUE&quot;&gt;NNUE&lt;&#x2F;a&gt;, Chess Programming Wiki.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kishi&quot;&gt;Kishi&lt;&#x2F;a&gt;: &lt;code&gt;engine&#x2F;src&#x2F;nnue.rs&lt;&#x2F;code&gt;, and &lt;code&gt;engine&#x2F;docs&#x2F;nnue.md&lt;&#x2F;code&gt; for the file format.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Information is the fundamental unit</title>
+        <published>2026-10-26T00:00:00+00:00</published>
+        <updated>2026-10-26T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/information-is-the-fundamental-unit/"/>
+        <id>https://raskell.io/notes/information-is-the-fundamental-unit/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/information-is-the-fundamental-unit/">&lt;p&gt;The idea that organises Hassabis, in Mallaby’s telling, arrived in his third year at Cambridge, in tutorials with John Daugman that he still calls nirvana sessions. Through Shannon’s theory of information, information as the opposite of uncertainty, something you can quantify, store and move, he came to the view that information, not matter or energy, is the fundamental unit of reality, and that a theory of everything would therefore look less like an equation and more like a program. Hofstadter had primed him for it: what matters about a brain is not the stuff but the patterns in the stuff.&lt;&#x2F;p&gt;
+&lt;p&gt;The second half is the one that became a company. If information is the bottom layer and computation the layer above it, and if the computation humans could design had stalled on the problem of induction, learning from messy examples rather than deducing from clean rules, then the answer was a third layer: machines that work out their own computation. Programs that design programs, a decade and a half before anyone would fund one. His doctorate followed the same thread into the brain, where he found memory to be reconstruction rather than playback, and concluded, with Kant, that the mind builds reality more than it records it.&lt;&#x2F;p&gt;
+&lt;p&gt;I do not know whether information is the fundamental unit, and I notice that the people most certain of it are the ones who build information machines for a living. But it is the first page on this site for the Philosophy topic, and the right one: a metaphysics you can test by building something, which is more than most metaphysics offers.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Sebastian Mallaby, &lt;em&gt;The Infinity Machine&lt;&#x2F;em&gt; (Penguin Press, 2026), chapters 2 and 3.&lt;&#x2F;li&gt;
+&lt;li&gt;Douglas Hofstadter, &lt;em&gt;Gödel, Escher, Bach&lt;&#x2F;em&gt; (Basic Books, 1979), the book Molyneux gave him at seventeen.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 </content>
         

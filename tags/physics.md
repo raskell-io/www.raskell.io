@@ -19,6 +19,7 @@ The laws of matter, energy, space and time, and the people who found them, from 
 
 ## Notes
 
+- [The atom, the bit, and the gene](https://raskell.io/notes/the-atom-the-bit-and-the-gene.md) (2026-11-14): Walter Isaacson sees three revolutions: physics, information, and now life science. I agree, and I think the third has barely begun.
 - [An emergent property of matter](https://raskell.io/notes/an-emergent-property-of-matter.md) (2026-11-14): Sam Altman said intelligence may be an emergent property of matter, like a rule of physics. Karen Hao calls it hype. I share the conviction.
 - [Everything is a fractal](https://raskell.io/notes/everything-is-a-fractal.md) (2026-10-31): The idea I have carried longest: the same patterns recur at every scale. When something holds at three scales, it is usually something real about the world.
 

@@ -42,7 +42,9 @@ Cost, pricing, budgets, and the money side of infrastructure, inference, and inn
 
 ## Notes
 
+- [The model goes to whoever sees the road](https://raskell.io/notes/the-model-goes-to-whoever-sees-the-road.md) (2026-11-15): Whoever has the best model of a risk can offer the best price for it, and the best model goes to whoever has the sensors. Cars, phones and watches already do.
 - [Context is cheaper than exploration](https://raskell.io/notes/context-is-cheaper-than-exploration.md) (2026-11-03): An agent without context explores, and every agent pays for the same exploration again. Computing a fact once for every agent is a cache for a company.
+- [A-plus on the science, F on the business model](https://raskell.io/notes/a-plus-on-the-science-f-on-the-business-model.md) (2026-10-26): Peter Thiel's verdict on DeepMind in 2010, and why he invested anyway: a missionary founder with one company in him.
 - [The window before the utility](https://raskell.io/notes/the-window-before-the-utility.md) (2026-10-25): Tokens will be a metered utility and AI as ordinary as electricity. Until then, learning to use it well is an advantage that will not come around again.
 - [The tumult in between](https://raskell.io/notes/the-tumult-in-between.md) (2026-10-25): If AI ends in post-scarcity, the dangerous part is the interval: jobs going before goods become nearly free, with no agreed idea of where the ship steers.
 - [The agent factory](https://raskell.io/notes/the-agent-factory.md) (2026-10-25): Coding agents on short-lived microVMs, orchestrated like a remote team and working in the same tickets and pull requests as employees. The new work style.

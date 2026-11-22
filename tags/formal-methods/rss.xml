@@ -7,7 +7,18 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://raskell.io/tags/formal-methods/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Fri, 19 Jun 2026 00:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 12 Nov 2026 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Trust is earned by sameness</title>
+          <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/trust-is-earned-by-sameness/</link>
+          <guid>https://raskell.io/notes/trust-is-earned-by-sameness/</guid>
+          <description xml:base="https://raskell.io/notes/trust-is-earned-by-sameness/">&lt;p&gt;Niklas Luhmann separated personal trust, in someone you know, from system trust, in institutions you rely on without knowing anyone inside them. Nobody trusts their bank because they trust the clerk; they trust it because it behaves the same way regardless of the clerk. System trust is earned by sameness, and the things we trust most in computing earn it the same way: a compiler that turns the same source into the same binary, a lockfile that resolves to the same dependencies, a workflow that replays to the same result.&lt;&#x2F;p&gt;
+&lt;p&gt;Sameness is a plain word for two older ones. &lt;strong&gt;Consistency&lt;&#x2F;strong&gt; is sameness over time: the same input gives the same outcome today, next year and for the next customer. &lt;strong&gt;Integrity&lt;&#x2F;strong&gt; is sameness all the way through: the thing is whole and is what it claims to be, the word going back to the Latin &lt;em&gt;integer&lt;&#x2F;em&gt;, untouched, whole. We use it for people in exactly that sense, someone who acts the same whether or not anyone is watching, and computing uses it in the same sense, where an integrity check is a hash that proves the bytes are the ones that were published. Banks, procedures and compilers earn trust by having both: they behave consistently, and they are, inside, what they present outside.&lt;&#x2F;p&gt;
+&lt;p&gt;What changes when agents write the code and the procedures is that sameness can no longer be assumed from who made the thing. It has to be shown: a type checker that accepts the program, a replay that matches past cases, a record of what was checked and by whom, provenance that travels with the artefact. That is the common thread under several things I am building, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;arcanist.sh&#x2F;&quot;&gt;Arcanist&lt;&#x2F;a&gt; and its compiler on one side, scored and sourced context in &lt;a href=&quot;&#x2F;articles&#x2F;it-intelligence&#x2F;&quot;&gt;IT Intelligence&lt;&#x2F;a&gt; on another, and the bet I described in &lt;a href=&quot;&#x2F;articles&#x2F;the-proof-you-only-have-to-write-once&#x2F;&quot;&gt;The Proof You Only Have to Write Once&lt;&#x2F;a&gt;. The more of our systems machines write, the more of our trust will depend on checks that anyone can rerun.&lt;&#x2F;p&gt;
+</description>
+      </item>
       <item>
           <title>The Proof You Only Have to Write Once</title>
           <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>

@@ -27,6 +27,10 @@ Who controls compute, data, and infrastructure, and in which jurisdiction; Europ
 - [Notes from RSAC 2026](https://raskell.io/articles/notes-from-rsac-2026.md) (2026-04-09): Third time at RSA Conference, first time as a speaker. What I saw, what I heard, and what I am still processing.
 - [Archipelag.io Is in Open Beta: Here's Why I Built It](https://raskell.io/articles/archipelag-io-distributed-compute-from-mining-rigs-to-open-beta.md) (2026-03-13): From watching Ethereum miners in 2016 to building a decentralized compute network in open beta. Architecture, conviction, and the long road.
 
+## Notes
+
+- [The bottleneck is read access](https://raskell.io/notes/the-bottleneck-is-read-access.md) (2026-10-25): The loop assumes the sources can be read. In a large company that is the hard part: data has owners, ownership feels like standing, APIs mature slowly.
+
 ## Projects
 
 - [Archipelag.io](https://archipelag.io): Decentralized AI compute: AI jobs run on a network of community-operated GPU hosts. Jobs prefer nearby hosts and a preferred region, and every job records where it ran; strict regi…

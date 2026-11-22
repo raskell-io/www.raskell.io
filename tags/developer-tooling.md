@@ -25,6 +25,8 @@ Package managers, build tools, CLIs, and the daily toolchain an engineer actuall
 
 ## Articles
 
+- [Agent Experience: The Third Reader of Everything You Build](https://raskell.io/articles/agent-experience.md) (2026-11-24): UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern.
+- [The Solo Stack: Elixir and Phoenix When the Site Has to Do Things](https://raskell.io/articles/the-solo-stack-elixir-and-phoenix.md) (2026-11-19): When a project outgrows the static web and there is still only one of me: Elixir, Phoenix and the BEAM doing the heavy lifting.
 - [Traffic Replay as a Security Primitive](https://raskell.io/articles/traffic-replay-as-a-security-primitive.md) (2026-04-27): WAF tuning is a guessing game because you cannot reproduce the traffic that triggered the rule. Deterministic replay changes that.
 - [Why We Built a Haskell Package Manager in Rust](https://raskell.io/articles/why-we-built-a-haskell-package-manager-in-rust.md) (2026-04-13): hx is a fast, opinionated Haskell toolchain built in Rust, following the playbook astral.sh used to modernize Python.
 - [How I Work These Days](https://raskell.io/articles/how-i-work-these-days.md) (2026-03-15): From Kaggle in 2020 to coding agents in late 2025. The shift that changed how I build and why my routine finally feels right.

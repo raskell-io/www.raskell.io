@@ -26,6 +26,7 @@ Learning from the outcomes of one's own actions: self-play, rewards, and feedbac
 
 - [Five Breakthroughs and a Dishwasher](https://raskell.io/articles/review-a-brief-history-of-intelligence.md) (2026-11-21): Max Bennett's A Brief History of Intelligence maps five steps in how brains work onto five ideas in AI. A deep book, and slow going on a first read.
 - [Win Everything, Control No One](https://raskell.io/articles/win-everything-control-no-one.md) (2026-10-29): Sebastian Mallaby's biography of Demis Hassabis is the best history of modern AI I know, and an honest study of a man who hates control and exercises it.
+- [The Engine Plays Itself](https://raskell.io/articles/the-engine-plays-itself.md) (2026-10-28): Self-play as reinforcement learning: the engine makes its own training data, a network learns to predict the outcome, and one unfitted constant cost 176 Elo.
 - [Learning to Play](https://raskell.io/articles/learning-to-play.md) (2026-10-25): A chess prodigy's handbook, three old games and one laptop: rebuilding the ideas behind game-playing AI in Rust for a browser on my phone, and measuring them.
 
 ## Projects

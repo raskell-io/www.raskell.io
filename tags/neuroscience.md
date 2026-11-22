@@ -33,6 +33,7 @@ Brains and nervous systems: connectomes, neural recording, and the attempt to mo
 
 - [Smell is pattern recognition](https://raskell.io/notes/smell-is-pattern-recognition.md) (2026-11-21): Max Bennett explains neural networks with the nose. For the brain, smell is the easiest pattern to recognise; for machines, the hardest sense to build.
 - [Memory that dreams](https://raskell.io/notes/memory-that-dreams.md) (2026-11-15): A colleague showed me that agent memory should dream before Anthropic published on it. Replay the day, and check the notes against what happened.
+- [Information is the fundamental unit](https://raskell.io/notes/information-is-the-fundamental-unit.md) (2026-10-26): Hassabis's Cambridge epiphany: information at the bottom, computation on top, and machines that design their own computation above that.
 
 ## Projects
 

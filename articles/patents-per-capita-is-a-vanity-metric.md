@@ -23,7 +23,6 @@ I am Swiss. I am from Basel. I build infrastructure for a living, which means I 
 
 This post is about why "most innovative country" is a vanity metric: a number that is real, and countable, and correlated with success, but that should not be the thing you optimise for. The Global Innovation Index measures yesterday extremely well. It does not measure today, and it tells you almost nothing about tomorrow.
 
-<!-- more -->
 
 ---
 

@@ -29,6 +29,7 @@ Where engineering meets regulation, public institutions, procurement, and nation
 
 ## Notes
 
+- [Own identity, human sponsor](https://raskell.io/notes/own-identity-human-sponsor.md) (2026-10-26): An agent that can act needs its own identity and a named human who answers for it, the way a contractor has a manager. The rule on its own.
 - [The tumult in between](https://raskell.io/notes/the-tumult-in-between.md) (2026-10-25): If AI ends in post-scarcity, the dangerous part is the interval: jobs going before goods become nearly free, with no agreed idea of where the ship steers.
 
 ## Projects

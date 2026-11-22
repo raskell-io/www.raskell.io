@@ -20,6 +20,7 @@ Saying what will happen and how sure you are: scenarios, predictions that fail, 
 ## Notes
 
 - [A self-fulfilling prophecy](https://raskell.io/notes/a-self-fulfilling-prophecy.md) (2026-11-14): Karen Hao says scaling laws are like Moore's Law: not a law of nature but a self-fulfilling prophecy. She is half right, and the half matters.
+- [A prediction wrapped in a promise](https://raskell.io/notes/a-prediction-wrapped-in-a-promise.md) (2026-11-14): An insurance policy is a prediction about the world, wrapped in a contract that promises what happens if it goes wrong for you. That is a data product.
 - [Every layer moves the uncertainty](https://raskell.io/notes/every-layer-moves-the-uncertainty.md) (2026-11-11): Each new layer in computing makes one thing predictable and pushes the uncertainty somewhere else. The useful question about a new layer is where it went.
 
 ## Reading

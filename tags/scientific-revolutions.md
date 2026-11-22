@@ -2,7 +2,7 @@
 title: "Scientific revolutions"
 kind: topic
 topic_kind: concept
-url: https://raskell.io/tags#scientific-revolutions
+url: https://raskell.io/tags/scientific-revolutions/
 graph_id: t:scientific-revolutions
 broader: [philosophy-of-science, history-of-science]
 source: https://raskell.io/map.json
@@ -17,6 +17,10 @@ Moments when a field's picture of the world changes: the invention of modern sci
 
 - [Philosophy of science](https://raskell.io/tags/philosophy-of-science.md): How science produces knowledge, what counts as evidence, and where its methods and claims reach their limits.
 - [History of science](https://raskell.io/tags/history-of-science.md): How discoveries were actually made: the people, instruments, dead ends, and institutions behind them.
+
+## Notes
+
+- [The atom, the bit, and the gene](https://raskell.io/notes/the-atom-the-bit-and-the-gene.md) (2026-11-14): Walter Isaacson sees three revolutions: physics, information, and now life science. I agree, and I think the third has barely begun.
 
 ## Reading
 

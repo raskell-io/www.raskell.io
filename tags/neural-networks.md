@@ -20,6 +20,7 @@ Layers of weights that learn a function from examples: architectures, activation
 ## Articles
 
 - [Five Breakthroughs and a Dishwasher](https://raskell.io/articles/review-a-brief-history-of-intelligence.md) (2026-11-21): Max Bennett's A Brief History of Intelligence maps five steps in how brains work onto five ideas in AI. A deep book, and slow going on a first read.
+- [An Evaluation You Can Learn](https://raskell.io/articles/an-evaluation-you-can-learn.md) (2026-10-27): NNUE from scratch: a piece-square table with a hidden layer, updated two rows at a time, quantised to integers, fast enough for a million calls a second.
 
 ## Notes
 

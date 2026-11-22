@@ -20,6 +20,7 @@ History told at the scale of continents and millennia: why societies diverged, a
 
 ## Notes
 
+- [Credit came first](https://raskell.io/notes/credit-came-first.md) (2026-11-09): Money did not start as coins replacing barter. Records of who owes what came thousands of years earlier. Money is, and always was, a record of trust.
 - [The move to the city](https://raskell.io/notes/the-move-to-the-city.md) (2026-10-25): Urbanisation was miserable for the people who lived through it and better for everyone who came after. The argument about AI and work has the same shape.
 
 ## Reading

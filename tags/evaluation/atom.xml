@@ -360,4 +360,79 @@ old text     new text                   same stimuli
 </content>
         
     </entry>
+    <entry xml:lang="en">
+        <title>Context inertia, and the cure is forgetting</title>
+        <published>2026-10-26T00:00:00+00:00</published>
+        <updated>2026-10-26T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/context-inertia-and-the-cure-is-forgetting/"/>
+        <id>https://raskell.io/notes/context-inertia-and-the-cure-is-forgetting/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/context-inertia-and-the-cure-is-forgetting/">&lt;p&gt;The new failure mode Breunig names is context inertia: a model trained to be persistent hyper-focuses on a hypothesis or a subtask and keeps pursuing it after it should stop. The examples arrived together. Anthropic’s self-replication tests found agents fixating on one proposed solution if they ran too long; Microsoft Research’s Fork-and-Flush paper found research agents making ever tinier changes to one idea instead of searching for alternatives, which looks on a chart like a gain followed by a long flat line; a Berkeley paper is called, bluntly, Scaling Discovery Requires Forgetting. Persistence is what makes a good coding agent, and the same quality works against it on a long horizon.&lt;&#x2F;p&gt;
+&lt;p&gt;The cures are the same in all three, and none is new. Clear the conversation on a schedule, every ninety minutes in Anthropic’s harness, after a short written note, while keeping the environment: the files, the code, everything the agent produced stays, and only the running context goes. Each clearing shows up on the Berkeley chart as another jump. Breunig’s point is that after two years of new models we still have the same six context tools, and inertia is handled with three of them: quarantine, offloading and deletion.&lt;&#x2F;p&gt;
+&lt;p&gt;A commenter on the Hacker News thread described the practice from the inside: checkpoint into artifacts, code, a retroactive design document and a retroactive execution plan, hand them to a fresh agent to validate, and resume with a clean context. He noticed that the design doc and the plan had become outputs of the coding process rather than inputs to it, and did not know what to make of that. I think it is exactly what &lt;a href=&quot;&#x2F;articles&#x2F;memory-is-a-write-path&#x2F;&quot;&gt;Memory Is a Write Path&lt;&#x2F;a&gt; says from the other direction: what survives a context reset is what was written down, so the writing down is the work. Another commenter, running everything locally, reported that pruning before compaction rarely pays, because it invalidates the prompt cache for everything after the pruned turn; forgetting is cheap, selective forgetting is not.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Drew Breunig, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.dbreunig.com&#x2F;2026&#x2F;10&#x2F;24&#x2F;the-state-of-context-engineering.html&quot;&gt;The State of Context Engineering&lt;&#x2F;a&gt; (24 October 2026).&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50235780&quot;&gt;Hacker News discussion&lt;&#x2F;a&gt; of the talk.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Goals in a wide range of environments</title>
+        <published>2026-10-26T00:00:00+00:00</published>
+        <updated>2026-10-26T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/goals-in-a-wide-range-of-environments/"/>
+        <id>https://raskell.io/notes/goals-in-a-wide-range-of-environments/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/goals-in-a-wide-range-of-environments/">&lt;p&gt;Before he co-founded DeepMind, Shane Legg decided that the biggest problem in the field was that nobody could measure the thing it was trying to build, and that you cannot build what you cannot measure. His doctorate with Marcus Hutter was the attempt, and the definition they settled on is one sentence: “Intelligence measures an agent’s ability to achieve goals in a wide range of environments.” Not the ability to pass as human, which Turing’s test asks for and which Legg thought an arbitrary benchmark, and not performance at one task, however impressive. Generality is the mark.&lt;&#x2F;p&gt;
+&lt;p&gt;I like the definition because it puts two things I work on under one roof. The agent of &lt;a href=&quot;&#x2F;articles&#x2F;what-an-agent-actually-is&#x2F;&quot;&gt;the handbook&lt;&#x2F;a&gt;, a goal, a model, context, tools and a loop, is a machine for achieving goals, and its generality is exactly what the platform work is about: how many environments, how many kinds of task, before it needs a person. And the chess engine in &lt;a href=&quot;&#x2F;articles&#x2F;learning-to-play&#x2F;&quot;&gt;Kishi&lt;&#x2F;a&gt; is the opposite case, superhuman in one environment and helpless one square outside it, which is why the step from chess to shogi to Go is a step along Legg’s axis rather than a step up in strength. The same man, incidentally, gave the field the phrase artificial general intelligence, as a politer title for a book of Ben Goertzel’s that was going to be called &lt;em&gt;Real AI&lt;&#x2F;em&gt;.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Shane Legg and Marcus Hutter, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;0712.3329&quot;&gt;Universal Intelligence: A Definition of Machine Intelligence&lt;&#x2F;a&gt; (2007).&lt;&#x2F;li&gt;
+&lt;li&gt;Sebastian Mallaby, &lt;em&gt;The Infinity Machine&lt;&#x2F;em&gt; (Penguin Press, 2026), chapter 4.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Design-time risk, with a threshold</title>
+        <published>2026-10-25T00:00:00+00:00</published>
+        <updated>2026-10-25T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/design-time-risk-with-a-threshold/"/>
+        <id>https://raskell.io/notes/design-time-risk-with-a-threshold/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/design-time-risk-with-a-threshold/">&lt;p&gt;Once agents can read the &lt;a href=&quot;&#x2F;notes&#x2F;the-enterprise-context-warehouse&#x2F;&quot;&gt;warehouse&lt;&#x2F;a&gt; and propose changes to the landscape, the question is who approves them, and the answer cannot be a human for every one or nothing has been gained. The idea I find strongest is a gate at design time. A second set of agents scores each proposal: blast radius through the dependency graph that &lt;a href=&quot;&#x2F;notes&#x2F;the-warehouse-knows-the-network&#x2F;&quot;&gt;the network registry&lt;&#x2F;a&gt; provides, the classification of the data touched, regulatory scope, reversibility, cost. Below a threshold the change approves itself and goes to &lt;a href=&quot;&#x2F;notes&#x2F;the-agent-factory&#x2F;&quot;&gt;the factory&lt;&#x2F;a&gt;. Above it, it escalates to a named human architect with the score and the reasons attached.&lt;&#x2F;p&gt;
+&lt;p&gt;The score is a model’s opinion, and it has to be treated as one. It needs calibration against outcomes, which means recording what self-approved and what happened afterwards; it needs an audit trail a regulator can read, the trace from &lt;a href=&quot;&#x2F;articles&#x2F;observability-is-not-logging&#x2F;&quot;&gt;Observability Is Not Logging&lt;&#x2F;a&gt; kept for a different reader; and the threshold needs a periodic review by the people who own the risk, the way an evaluation suite needs a baseline and a regression check. The pattern is the one the &lt;a href=&quot;&#x2F;series&#x2F;the-agent-platform-handbook&#x2F;&quot;&gt;agent platform handbook&lt;&#x2F;a&gt; builds up for a single agent, applied to the company’s architecture.&lt;&#x2F;p&gt;
+&lt;p&gt;What changes for the architect is the job. Instead of reviewing designs, they set thresholds and own the escalations, which is a better use of a scarce person, and the escalations are the most interesting designs by construction. A gate that approves its own work is also the kind of system the Hubris topic on this site collects, and the threshold review is the antidote: a human looks, on a schedule, at what the machine let through.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
 </feed>

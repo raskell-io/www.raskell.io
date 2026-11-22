@@ -458,6 +458,103 @@ on the leak, the name PHP2Shell and the attempts seen afterwards.&lt;&#x2F;li&gt
         
     </entry>
     <entry xml:lang="en">
+        <title>Own identity, human sponsor</title>
+        <published>2026-10-26T00:00:00+00:00</published>
+        <updated>2026-10-26T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/own-identity-human-sponsor/"/>
+        <id>https://raskell.io/notes/own-identity-human-sponsor/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/own-identity-human-sponsor/">&lt;p&gt;When I wrote that &lt;a href=&quot;&#x2F;notes&#x2F;agents-are-their-own-principals&#x2F;&quot;&gt;agents are their own principals&lt;&#x2F;a&gt;, the objection I expect is accountability: if the agent has its own identity and its own rights, who is responsible when it does something wrong? The on-behalf-of pattern answered that by construction, badly, by making the person whose token was borrowed responsible for things they did not do.&lt;&#x2F;p&gt;
+&lt;p&gt;The rule I would put in its place has two halves, and both are needed. The agent has an identity of its own, so that the audit trail says what actually happened and its permissions fit the task. And every agent identity has a named human sponsor, recorded in the directory next to it, who answers for what it does, approves what it may have, and retires it when it is no longer needed. That is how a company already treats a contractor, a service account done properly, or a junior employee in their first week. The sponsor is not the person the agent works for on a given task; it is the person the organisation holds accountable for the agent existing at all.&lt;&#x2F;p&gt;
+&lt;p&gt;The failure mode the rule prevents is the obvious one: own identity, nobody’s problem. Fleets of agents nobody owns, with permissions nobody reviews, is the service-account sprawl of the 2010s with the ability to act, and the sponsor field is the cheapest control against it. It is also what makes an &lt;a href=&quot;&#x2F;notes&#x2F;the-agent-factory&#x2F;&quot;&gt;agent factory&lt;&#x2F;a&gt; answerable at all: every agent in it has a sponsor, so every change it makes has a person behind it, without that person having done the work.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Agents are their own principals</title>
+        <published>2026-10-25T00:00:00+00:00</published>
+        <updated>2026-10-25T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/agents-are-their-own-principals/"/>
+        <id>https://raskell.io/notes/agents-are-their-own-principals/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/agents-are-their-own-principals/">&lt;p&gt;The first generation of enterprise agents acts on behalf of a person: it borrows the user’s token and the user’s rights, and whatever it does is logged as the user. It was a reasonable first step and it is already wrong. It makes the audit trail lie, because the person did not do the thing. It caps the agent at one person’s permissions, which is either too much or too little for the task. And it ties the agent’s existence to a person’s account, so the agent dies when the employee leaves or the token expires.&lt;&#x2F;p&gt;
+&lt;p&gt;An agent in &lt;a href=&quot;&#x2F;notes&#x2F;the-agent-factory&#x2F;&quot;&gt;the factory&lt;&#x2F;a&gt; should be an entity of its own: an identity in the directory, entitlements granted to it and not inherited, its own credentials, its own budget, its own audit trail, provisioned when it is created and revoked when it is retired, the way an employee’s or a contractor’s are. The isolation argument in &lt;a href=&quot;&#x2F;articles&#x2F;your-agent-wants-root&#x2F;&quot;&gt;Your Agent Wants Root&lt;&#x2F;a&gt; leads here; once the agent has a sandbox of its own, it needs a name of its own to go with it. The security industry already has a phrase for this, non-human identities, which was the one that kept coming up in my &lt;a href=&quot;&#x2F;articles&#x2F;notes-from-rsac-2026&#x2F;&quot;&gt;notes from RSAC 2026&lt;&#x2F;a&gt;, and the workload-identity standards, SPIFFE among them, already give a process a verifiable identity that is not a person’s.&lt;&#x2F;p&gt;
+&lt;p&gt;The one thing I would keep from the old pattern is accountability. An entity that can act needs a human who answers for it, the way a contractor has a manager, so the rule is own identity, human sponsor, and never own identity, nobody’s problem. Agents are virtually equivalent to employees in what they can do; the sponsor is what makes them equivalent in what they are answerable for.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;spiffe.io&#x2F;&quot;&gt;SPIFFE&lt;&#x2F;a&gt;: workload identity for software that is nobody’s user.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>The warehouse knows the network</title>
+        <published>2026-10-25T00:00:00+00:00</published>
+        <updated>2026-10-25T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/the-warehouse-knows-the-network/"/>
+        <id>https://raskell.io/notes/the-warehouse-knows-the-network/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/the-warehouse-knows-the-network/">&lt;p&gt;A proposal that says “add a service in front of the policy system” is only useful if the policy system resolves to something concrete: hostnames, domains, endpoints, the API contract and its version, the gateway in front of it, the certificates and DNS zones involved, and the team that owns each. That is runtime truth, and in most companies it lives apart from the architecture truth, in DNS, in the API management tool, in the gateway configuration, in the cloud accounts, owned by people who have never opened LeanIX. The gateway already knows most of it, which is one more reason I keep arguing that &lt;a href=&quot;&#x2F;articles&#x2F;edge-systems-are-the-new-backend&#x2F;&quot;&gt;the edge is the new backend&lt;&#x2F;a&gt;: the reverse proxy sees every endpoint, every certificate and every caller, and a warehouse that reads its configuration starts from the truest inventory in the building.&lt;&#x2F;p&gt;
+&lt;p&gt;So the &lt;a href=&quot;&#x2F;notes&#x2F;the-enterprise-context-warehouse&#x2F;&quot;&gt;context warehouse&lt;&#x2F;a&gt; has to know the network. A registry of every web service with its FQDNs and endpoints, the API registry with the OpenAPI specifications, and the joins between them and the taxonomy, so that a box on a diagram and a hostname in a log are the same thing to an agent. The public half of the stack belongs in too: the vendor documentation, the standards, the release notes and the security advisories for the technology the company actually runs, sourced with provenance so an agent can tell a current vendor page from a five-year-old blog post.&lt;&#x2F;p&gt;
+&lt;p&gt;This is the part that turns an agent’s proposal from a drawing into a pull request against real infrastructure, and it is also the graph that &lt;a href=&quot;&#x2F;notes&#x2F;design-time-risk-with-a-threshold&#x2F;&quot;&gt;the risk gate&lt;&#x2F;a&gt; computes blast radius over. Without it, a risk score is a guess about a diagram.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;OpenAPI Initiative, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;spec.openapis.org&#x2F;oas&#x2F;latest.html&quot;&gt;the OpenAPI Specification&lt;&#x2F;a&gt;: the contract format an API registry should hold.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Alert triage is a context problem</title>
+        <published>2026-10-17T00:00:00+00:00</published>
+        <updated>2026-10-17T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/alert-triage-is-a-context-problem/"/>
+        <id>https://raskell.io/notes/alert-triage-is-a-context-problem/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/alert-triage-is-a-context-problem/">&lt;p&gt;Earlier this year a colleague and I put an LLM in front of our ModSecurity alerts. The goal was never to let the model decide what to block. It was to turn a wall of rule IDs into review items an operator can act on: what the request was, which rule fired and why, whether it looks like the same false positive as last week.&lt;&#x2F;p&gt;
+&lt;p&gt;The model was the easy part. What made the output useful was the context we put in front of it: the rule’s own description, the normalised request, the recent history for that path, and the decisions operators had already made on similar alerts. Without that, the model explains the rule back to you, confidently and at length. With it, the summary starts to look like what a careful operator writes after ten minutes of digging.&lt;&#x2F;p&gt;
+&lt;p&gt;That is the same lesson as &lt;a href=&quot;&#x2F;articles&#x2F;context-is-the-product&#x2F;&quot;&gt;Context Is the Product&lt;&#x2F;a&gt;, arrived at from the security side. It is also why &lt;a href=&quot;&#x2F;articles&#x2F;traffic-replay-as-a-security-primitive&#x2F;&quot;&gt;traffic replay&lt;&#x2F;a&gt; matters here: the most valuable context for a WAF alert is the traffic that triggered it, reproducibly.&lt;&#x2F;p&gt;
+&lt;p&gt;The human stays in the loop. The model shortens the loop.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
         <title>Your Agent Wants Root</title>
         <published>2026-06-05T00:00:00+00:00</published>
         <updated>2026-06-05T00:00:00+00:00</updated>

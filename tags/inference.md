@@ -36,6 +36,7 @@ Running models in production: routing, cost, hardware, and inference as a metere
 - [Context is cheaper than exploration](https://raskell.io/notes/context-is-cheaper-than-exploration.md) (2026-11-03): An agent without context explores, and every agent pays for the same exploration again. Computing a fact once for every agent is a cache for a company.
 - [The window before the utility](https://raskell.io/notes/the-window-before-the-utility.md) (2026-10-25): Tokens will be a metered utility and AI as ordinary as electricity. Until then, learning to use it well is an advantage that will not come around again.
 - [Opus 5.5 is the best Opus since 4.5](https://raskell.io/notes/opus-5-5-is-the-best-opus-since-4-5.md) (2026-10-24): A month in, Claude Opus 5.5 feels like the next milestone after Opus 4.5: the same jump in what Claude Code can carry, now faster and cheaper per task.
+- [A model gateway is a reverse proxy](https://raskell.io/notes/a-model-gateway-is-a-reverse-proxy.md) (2026-10-17): Routing, fallback, metering, and policy for model calls are the problems edge proxies solved for HTTP. The vocabulary carries over almost unchanged.
 
 ## Projects
 

@@ -39,7 +39,11 @@ Uncertainty, fragility, and systems that fail in ways nobody planned for, from m
 - [Lindy for software](https://raskell.io/notes/lindy-for-software.md) (2026-11-21): For things that do not age, time is the only judge that cannot be fooled. A rule for choosing software: bet on what has already lasted.
 - [Courage is the only virtue you cannot fake](https://raskell.io/notes/courage-is-the-only-virtue-you-cannot-fake.md) (2026-11-21): Taleb's advice to young people who want to save the world: do not signal virtue, put yourself on the line, start a business.
 - [Bureaucracy separates people from consequences](https://raskell.io/notes/bureaucracy-separates-people-from-consequences.md) (2026-11-21): Taleb's definition of bureaucracy, and why large organisations spread blame as much as work. Agents could shrink them, or hide the blame better.
+- [Allocation is the same act at every scale](https://raskell.io/notes/allocation-is-the-same-act-at-every-scale.md) (2026-11-16): A person spending their time, a family choosing a school, a bank choosing a borrower: the same act of betting on the future with limited resources.
+- [What the architect does now](https://raskell.io/notes/what-the-architect-does-now.md) (2026-10-26): If agents propose changes and a gate scores them, the architect stops reviewing designs and starts setting thresholds and owning escalations.
 - [The tumult in between](https://raskell.io/notes/the-tumult-in-between.md) (2026-10-25): If AI ends in post-scarcity, the dangerous part is the interval: jobs going before goods become nearly free, with no agreed idea of where the ship steers.
+- [Design-time risk, with a threshold](https://raskell.io/notes/design-time-risk-with-a-threshold.md) (2026-10-25): Agents propose a change, other agents score its risk at design time, and the score decides: self-approve below a threshold, escalate to an architect above it.
+- [Architecture becomes a loop](https://raskell.io/notes/architecture-becomes-a-loop.md) (2026-10-25): Enterprise architecture used to be a quarterly document. With agents it is a loop: context, proposal, risk gate, change, and context again.
 
 ## Reading
 

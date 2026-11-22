@@ -253,5 +253,92 @@
 &lt;&#x2F;ul&gt;
 </description>
       </item>
+      <item>
+          <title>The Engine Plays Itself</title>
+          <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/articles/the-engine-plays-itself/</link>
+          <guid>https://raskell.io/articles/the-engine-plays-itself/</guid>
+          <description xml:base="https://raskell.io/articles/the-engine-plays-itself/">&lt;!--
+DRAFT NOTES (remove before publish)
+1. Timings to measure and fill in: training generation 1 (30 epochs on 5.6M positions, 10 threads) and
+   the 400-game arena at 20,000 nodes. Neither was recorded on 2026-10-22. `scripts&#x2F;generation.sh`
+   now prints both; take them from the generation 2 run.
+2. The three equal-time matches: the notebook has them as −41 ± 47, −28 ± 50 and +22 ± 49 but not
+   which settings each used; rerun one at 100 ms with 300 games and quote that one.
+3. Validation loss with K = 400 against K = 165 would make the &quot;the loss curve looked fine&quot; point
+   concrete; the K = 400 training log was not kept. Retrain once with --k 400 and keep the log.
+4. Hero image, if the series gets them.
+--&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Part 4 of &lt;em&gt;Learning to Play.&lt;&#x2F;em&gt; Previous: &lt;a href=&quot;&#x2F;articles&#x2F;an-evaluation-you-can-learn&#x2F;&quot;&gt;An Evaluation You Can Learn&lt;&#x2F;a&gt;. Next: Equal Nodes Is Not Equal Time.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Where do you get five million labelled chess positions when you have no games database and no budget? You make them. The engine plays itself, writes down what it saw and what it thought of it, and when the game ends eighty moves later, the result goes back onto every position in it. That is the whole idea, and it has a name, self-play. This part is the loop as Kishi runs it, what makes it reinforcement learning rather than curve fitting, and the one constant that turned a winning network into a losing one.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-loop&quot;&gt;The loop&lt;&#x2F;h2&gt;
+&lt;p&gt;Three programs, all in the Kishi repository under &lt;code&gt;tools&#x2F;&lt;&#x2F;code&gt;, and a shell script that runs them in order.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;One generation&quot;&gt;   +-------------+   positions, scores,   +-------------+   new network   +-------------+
+   |   datagen   | ------ results ------&amp;gt; |    train    | --------------&amp;gt; |    arena    |
+   |  self-play  |                        | predict the |                 | vs previous |
+   +-------------+                        |   outcome   |                 | generation  |
+          ^                               +-------------+                 +------+------+
+          |                                                                      |
+          +--------------- the stronger player plays the next games -------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Generation 0 is the hand-written evaluation from &lt;a href=&quot;&#x2F;articles&#x2F;three-parts-and-no-brain&#x2F;&quot;&gt;part 2&lt;&#x2F;a&gt;. It plays the first games. A network learns from them and becomes generation 1. Generation 1 plays generation 0, and if it wins, it plays the next games, and so on. Each generation’s data comes from a slightly better player than the last, and the network learns from the mistakes of the evaluation it replaces.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;scripts&#x2F;generation.sh&lt;&#x2F;span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; 2 8000000&lt;&#x2F;span&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;     # train gen2 on gens 0 and 1&amp;#39;s games, play gen1, then self-play 8M positions&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;&lt;h2 id=&quot;making-the-data&quot;&gt;Making the data&lt;&#x2F;h2&gt;
+&lt;p&gt;&lt;code&gt;datagen&lt;&#x2F;code&gt; runs one game loop per thread. Each game starts with eight or nine random legal moves, so that the engine does not play the same opening fifty thousand times, kept only if a quick search says the position is within two and a half pawns of equal, so that the data is not full of lost positions. Then the engine plays both sides, about 5,000 search nodes a move, and after every move it writes a record if the position is worth learning from: not in check, the best move quiet rather than a capture, the score not a mate. Those are the positions the evaluation is actually asked about during a search; the noisy ones are the search’s job to resolve, not the network’s.&lt;&#x2F;p&gt;
+&lt;p&gt;Games end by the rules, or early when the outcome is no longer in doubt: a score beyond twenty pawns for six plies in a row is a win, a score within eight centipawns for twelve plies after move 80 is a draw. When a game ends, its result is written into every record it produced. A record is 32 bytes:&lt;&#x2F;p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Bytes&lt;&#x2F;th&gt;&lt;th&gt;Content&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;8&lt;&#x2F;td&gt;&lt;td&gt;which squares are occupied, as a bitboard&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;16&lt;&#x2F;td&gt;&lt;td&gt;a nibble per occupied square, in order: which piece&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;2&lt;&#x2F;td&gt;&lt;td&gt;the search’s score, in centipawns&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;the result: loss, draw or win, from white’s view&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;the side to move&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;4&lt;&#x2F;td&gt;&lt;td&gt;spare&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;Castling rights and en passant are not stored; the network has no inputs for them. Generation 0 on ten cores:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ datagen --brain hce --out data&#x2F;gen0.bin --threads 10&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;5579892 positions, 57046 games (+19383 =17752 -19911), 1795 pos&#x2F;s&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Fifty-two minutes for 5.6 million positions from 57,000 games, a third of them won by white, a third drawn, a third won by black. The file is 178 megabytes and can be appended to, so a run can be stopped when the laptop is needed and resumed overnight.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;why-this-is-reinforcement-learning&quot;&gt;Why this is reinforcement learning&lt;&#x2F;h2&gt;
+&lt;p&gt;It is worth being precise about what kind of learning this is, because the words get used loosely.&lt;&#x2F;p&gt;
+&lt;p&gt;Nothing in the data came from a human. No games database, no opening book, no annotated positions. Every label is a consequence of the engine’s own choices, and the signal that tells the network it was wrong is the result of a game it played. That is the defining property of reinforcement learning: the agent learns from the outcomes of its own actions. The agent here is the whole engine, search plus evaluation, and the part that learns is the evaluation.&lt;&#x2F;p&gt;
+&lt;p&gt;The target the network is trained towards is a blend of two things. One is the search’s own score for the position, turned into a probability of winning. The other is what actually happened in the game.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;target = (1 − wdl) · sigmoid(score &#x2F; K) + wdl · result        result ∈ {0, ½, 1}&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;loss   = mean over positions of (sigmoid(network(position) &#x2F; K) − target)²&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;If you have read about temporal-difference learning, the first term is the bootstrapped estimate: the current evaluation, improved by a few plies of lookahead, standing in for the truth. The second is the Monte Carlo return, the truth itself, arriving eighty moves late and very noisy. Kishi uses &lt;code&gt;wdl = 0.3&lt;&#x2F;code&gt;: mostly the search’s judgement, corrected by what actually happened. Pure results would be too noisy to learn from at this volume; pure search scores would only teach the network to imitate the evaluation that produced them, which cannot make it better. The result is the reinforcement signal, and it is what lets generation 1 know things generation 0 did not.&lt;&#x2F;p&gt;
+&lt;p&gt;It is also worth saying what this loop is not. AlphaZero’s loop trains two outputs, a value and a policy, and the policy target comes from the search’s visit counts, so the search teaches the network which moves to look at as well as who is winning. Kishi’s chess network has no policy. The search decides what to look at with its ordinary heuristics, and the network only answers how good a position is. That is the right division for a game where alpha-beta works; the other loop belongs to Go, and part 8 builds it.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;training&quot;&gt;Training&lt;&#x2F;h2&gt;
+&lt;p&gt;&lt;code&gt;train&lt;&#x2F;code&gt; loads every record into memory, shuffles once, and holds out one percent for validation. Then thirty epochs of Adam at a batch size of 16,384, with the learning rate following a cosine from 0.001 down to a fiftieth of that. Each batch is split across threads with their own gradient buffers, summed at the end. The gradients are checked against finite differences in a test, which is the single most useful test in the repository, because a wrong gradient does not crash, it just learns slowly and badly. At the end the trainer quantises the network as &lt;a href=&quot;&#x2F;articles&#x2F;an-evaluation-you-can-learn&#x2F;&quot;&gt;part 3&lt;&#x2F;a&gt; describes, and prints how far the integer network is from the float one.&lt;&#x2F;p&gt;
+&lt;p&gt;Nothing in that paragraph is specific to chess, and I want to resist making it sound more than it is. It is regression with a sigmoid on the output, on 5.6 million rows of 768 sparse binary features. The reason it runs in minutes on a laptop rather than hours on a GPU is that the first layer is sparse, at most 32 active inputs per row, and the whole network is a million parameters.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-constant-that-cost-176-elo&quot;&gt;The constant that cost 176 Elo&lt;&#x2F;h2&gt;
+&lt;p&gt;The first network I trained lost. On the same data that later produced a winner, against the hand-written evaluation it was supposed to replace, at equal search nodes:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nnue vs hce: +113 =71 -216  elo -91.5 ± 31.8&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The training loss had gone down steadily. The validation loss had followed it. The quantisation error was two centipawns. By every number the trainer printed, the network was fine, and it lost by 90 Elo, and two more variants with a smaller hidden layer and different epochs lost by 45 and 89.&lt;&#x2F;p&gt;
+&lt;p&gt;The constant in the formula above, &lt;code&gt;K&lt;&#x2F;code&gt;, is the scale that turns a score in centipawns into a probability. I had set it to 400, which is a number everyone in this field half-remembers: it is the constant in the Elo formula, where 400 rating points mean ten-to-one odds. It has nothing to do with centipawns. The right question is: in these games, how many centipawns of search score correspond to what probability of winning? That is a property of the data, and you can fit it. The K under which &lt;code&gt;sigmoid(score &#x2F; K)&lt;&#x2F;code&gt; best predicts the recorded results of generation 0’s games is 165.&lt;&#x2F;p&gt;
+&lt;p&gt;Retrained with &lt;code&gt;K = 165&lt;&#x2F;code&gt;, same data, same network, same everything else:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nnue vs hce: +217 =62 -121  elo +85.0 ± 32.2&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;A swing of 176 Elo from one constant. Why so much? A network trained with the wrong K still learns the right ordering of positions, but its outputs come out on the wrong scale, by a factor of about 400 over 165. And the search, remember, is a pile of bets with margins in centipawns: prune if the evaluation is 75 per ply above the target, razor if it is 250 per ply below, extend if one move is clearly better than the rest. Those margins were tuned against an evaluation that speaks PeSTO’s centipawns. Feed them a number that is two and a half times too large and every bet fires at the wrong moment. The network was not wrong about chess. It was speaking a different dialect to a search that could not tell.&lt;&#x2F;p&gt;
+&lt;p&gt;Two lessons, and they are the ones I would carry to any learned component that plugs into a hand-tuned system. The scale of a model’s output is part of its interface, and the consumer’s assumptions about that scale are a contract the trainer is party to whether it knows it or not. And the training loss cannot see the contract. Only the arena could.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;does-it-win&quot;&gt;Does it win?&lt;&#x2F;h2&gt;
+&lt;p&gt;At equal nodes, 400 paired games at 20,000 nodes a move, generation 1 beats the hand-written evaluation by 85 ± 32. The network learned something about chess from 57,000 games that 768 numbers twice could not hold, and it took an afternoon.&lt;&#x2F;p&gt;
+&lt;p&gt;At equal time it is a different story. &lt;a href=&quot;&#x2F;articles&#x2F;an-evaluation-you-can-learn&#x2F;&quot;&gt;Part 3&lt;&#x2F;a&gt; ended with the tax: a node costs two and a half times more with the network. In matches at 100 milliseconds a move, where the engine with the table searches two and a half times as many positions, the three results I have lie between −41 and +22 Elo, all with error bars of about 50. Generation 1 is about as good as the thing it replaced, when the clock is running. The app still plays the table.&lt;&#x2F;p&gt;
+&lt;p&gt;That is the honest state of the loop after one generation, and it is the right place to stop this part, because it is exactly the question the next one is about: what more generations, more data and the speed tax do to each other, and what it takes for a network to earn its place on a phone.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;what-it-cost-on-the-laptop&quot;&gt;What it cost on the laptop&lt;&#x2F;h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;&#x2F;th&gt;&lt;th&gt;&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Generation 0’s games, 5.6M positions&lt;&#x2F;td&gt;&lt;td&gt;52 minutes on ten cores&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Training generation 1, 30 epochs&lt;&#x2F;td&gt;&lt;td&gt;minutes (to be measured and filled in)&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;The arena, 400 games at 20,000 nodes&lt;&#x2F;td&gt;&lt;td&gt;(to be measured and filled in)&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Generation 1’s games, 8M positions&lt;&#x2F;td&gt;&lt;td&gt;about three hours at 720 positions a second&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;The lesson about K&lt;&#x2F;td&gt;&lt;td&gt;one afternoon and three losing networks&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;A self-play loop is a machine for turning electricity into rating points, and a constant you did not fit runs it backwards.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Richard Sutton and Andrew Barto, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;incompleteideas.net&#x2F;book&#x2F;the-book-2nd.html&quot;&gt;Reinforcement Learning: An Introduction&lt;&#x2F;a&gt;, second edition, chapter 6 for temporal-difference learning.&lt;&#x2F;li&gt;
+&lt;li&gt;David Silver and others, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.science.org&#x2F;doi&#x2F;10.1126&#x2F;science.aar6404&quot;&gt;A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play&lt;&#x2F;a&gt;, Science (2018), for the other loop.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kishi&quot;&gt;Kishi&lt;&#x2F;a&gt;: &lt;code&gt;tools&#x2F;src&#x2F;bin&#x2F;datagen.rs&lt;&#x2F;code&gt;, &lt;code&gt;tools&#x2F;src&#x2F;bin&#x2F;train.rs&lt;&#x2F;code&gt;, &lt;code&gt;tools&#x2F;src&#x2F;bin&#x2F;arena.rs&lt;&#x2F;code&gt;, &lt;code&gt;scripts&#x2F;generation.sh&lt;&#x2F;code&gt;, and &lt;code&gt;nets&#x2F;LOG.md&lt;&#x2F;code&gt; for every generation’s result.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</description>
+      </item>
     </channel>
 </rss>

@@ -27,6 +27,7 @@ How discoveries were actually made: the people, instruments, dead ends, and inst
 ## Notes
 
 - [How CRISPR works](https://raskell.io/notes/how-crispr-works.md) (2026-11-14): Bacteria keep mug shots of the viruses that attacked them, and Cas9 uses them to cut. A 3D model to step through, from the discovery to the tool.
+- [Beautiful, and useful](https://raskell.io/notes/beautiful-and-useful.md) (2026-11-14): Isaacson sets curiosity-driven science against applied work. I am on the side that builds, and I think the two need each other more than the split suggests.
 
 ## Reading
 

@@ -31,6 +31,13 @@ Security under production pressure: adversarial input, signal versus noise, and 
 - [What Zentinel Is Really Optimizing For](https://raskell.io/articles/what-zentinel-is-really-optimizing-for.md) (2026-03-22): Every major proxy was a product of its time. Zentinel is built for this one: safety, operability, and the operator's ability to sleep.
 - [Edge Systems Are the New Backend](https://raskell.io/articles/edge-systems-are-the-new-backend.md) (2026-02-11): Auth, policy, and business logic are migrating to the edge. The traditional backend is becoming a persistence layer.
 
+## Notes
+
+- [Own identity, human sponsor](https://raskell.io/notes/own-identity-human-sponsor.md) (2026-10-26): An agent that can act needs its own identity and a named human who answers for it, the way a contractor has a manager. The rule on its own.
+- [The warehouse knows the network](https://raskell.io/notes/the-warehouse-knows-the-network.md) (2026-10-25): The warehouse needs runtime truth as well: every service, domain and endpoint, the API registry, and the public documentation of the stack it runs.
+- [Agents are their own principals](https://raskell.io/notes/agents-are-their-own-principals.md) (2026-10-25): On-behalf-of is already outdated. An agent needs its own identity, entitlements, budget and audit trail, like an employee, plus a human sponsor.
+- [Alert triage is a context problem](https://raskell.io/notes/alert-triage-is-a-context-problem.md) (2026-10-17): An LLM does not make a noisy WAF quieter. Giving it the context an operator would look up first does.
+
 ## Projects
 
 - [Ushio](https://github.com/raskell-io/ushio): Deterministic edge traffic replay for understanding WAF and proxy behavior. Capture traffic as HAR files, rewrite URLs for staging/production comparison, mutate headers, strip cook…

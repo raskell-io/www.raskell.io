@@ -5,8 +5,31 @@
     <link rel="self" type="application/atom+xml" href="https://raskell.io/tags/ai-for-ops/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://raskell.io"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-04-09T00:00:00+00:00</updated>
+    <updated>2026-10-17T00:00:00+00:00</updated>
     <id>https://raskell.io/tags/ai-for-ops/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Alert triage is a context problem</title>
+        <published>2026-10-17T00:00:00+00:00</published>
+        <updated>2026-10-17T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/alert-triage-is-a-context-problem/"/>
+        <id>https://raskell.io/notes/alert-triage-is-a-context-problem/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/alert-triage-is-a-context-problem/">&lt;p&gt;Earlier this year a colleague and I put an LLM in front of our ModSecurity alerts. The goal was never to let the model decide what to block. It was to turn a wall of rule IDs into review items an operator can act on: what the request was, which rule fired and why, whether it looks like the same false positive as last week.&lt;&#x2F;p&gt;
+&lt;p&gt;The model was the easy part. What made the output useful was the context we put in front of it: the rule’s own description, the normalised request, the recent history for that path, and the decisions operators had already made on similar alerts. Without that, the model explains the rule back to you, confidently and at length. With it, the summary starts to look like what a careful operator writes after ten minutes of digging.&lt;&#x2F;p&gt;
+&lt;p&gt;That is the same lesson as &lt;a href=&quot;&#x2F;articles&#x2F;context-is-the-product&#x2F;&quot;&gt;Context Is the Product&lt;&#x2F;a&gt;, arrived at from the security side. It is also why &lt;a href=&quot;&#x2F;articles&#x2F;traffic-replay-as-a-security-primitive&#x2F;&quot;&gt;traffic replay&lt;&#x2F;a&gt; matters here: the most valuable context for a WAF alert is the traffic that triggered it, reproducibly.&lt;&#x2F;p&gt;
+&lt;p&gt;The human stays in the loop. The model shortens the loop.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>Notes from RSAC 2026</title>
         <published>2026-04-09T00:00:00+00:00</published>

@@ -78,6 +78,60 @@
         
     </entry>
     <entry xml:lang="en">
+        <title>A maturity ladder for internal sources</title>
+        <published>2026-10-26T00:00:00+00:00</published>
+        <updated>2026-10-26T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/a-maturity-ladder-for-internal-sources/"/>
+        <id>https://raskell.io/notes/a-maturity-ladder-for-internal-sources/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/a-maturity-ladder-for-internal-sources/">&lt;p&gt;&lt;a href=&quot;&#x2F;notes&#x2F;the-bottleneck-is-read-access&#x2F;&quot;&gt;Read access&lt;&#x2F;a&gt; is the bottleneck, and bottlenecks need a number. Tim Berners-Lee’s five-star ladder for open data was built for governments publishing to the public, and it transfers almost unchanged to a company publishing to its own agents. One star: the data exists somewhere, a PDF or a spreadsheet on a share. Two: it is structured and machine-readable, an export, a report API. Three: it is in an open format rather than a vendor’s. Four: things in it have stable identifiers, so a record can be referred to from elsewhere. Five: it links to other sources by those identifiers. Most internal systems I have met sit at two, and the jump that matters for a &lt;a href=&quot;&#x2F;notes&#x2F;the-enterprise-context-warehouse&#x2F;&quot;&gt;context warehouse&lt;&#x2F;a&gt; is from two to four, because without stable identifiers the taxonomy cannot join anything.&lt;&#x2F;p&gt;
+&lt;p&gt;The second number is time. From the day someone asks to read a source for the warehouse to the day its first record lands, per source, in days. It captures everything the ladder does not: the owner’s reluctance, the ticket queue, the API that exists in the licence and not in practice, the MCP server that is a demo. It is a number a leadership team can be shown, and it tends to move once it is shown.&lt;&#x2F;p&gt;
+&lt;p&gt;The caution from &lt;a href=&quot;&#x2F;articles&#x2F;patents-per-capita-is-a-vanity-metric&#x2F;&quot;&gt;Patents per Capita Is a Vanity Metric&lt;&#x2F;a&gt; applies: both numbers can be gamed, by publishing things nobody needs at five stars or by counting a stub as a first record. The defence is to measure only the sources an actual proposal was waiting on.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;5stardata.info&#x2F;en&#x2F;&quot;&gt;Five-star open data&lt;&#x2F;a&gt;: the original ladder.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>The enterprise context warehouse</title>
+        <published>2026-10-25T00:00:00+00:00</published>
+        <updated>2026-10-25T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/the-enterprise-context-warehouse/"/>
+        <id>https://raskell.io/notes/the-enterprise-context-warehouse/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/the-enterprise-context-warehouse/">&lt;p&gt;A large company already has the systems of record: LeanIX for the application portfolio, ServiceNow for services and the CMDB, Jira and Confluence for decisions and the reasons behind them, the identity directory, the cloud inventories. Each has a UI built for people and an API built for integrators, and an agent that needs all of them spends its budget on plumbing before it has read a single fact.&lt;&#x2F;p&gt;
+&lt;p&gt;The warehouse is an export with an opinion. It is a second brain for the company, in the sense Tiago Forte gives the phrase in &lt;em&gt;Building a Second Brain&lt;&#x2F;em&gt;, with the difference that the reader is a model. Every source is pulled into one read-mostly corpus in the formats a model reads natively: Markdown for prose and decisions, JSON for inventories and relations, and diagrams as text, Mermaid for what is really a graph, and for architecture views a textual form such as the ArchiMate exchange format or the C4 model in Structurizr DSL, because text can be diffed, generated and reviewed. The opinion is the &lt;a href=&quot;&#x2F;notes&#x2F;a-taxonomy-agents-can-read&#x2F;&quot;&gt;taxonomy&lt;&#x2F;a&gt; the exports are organised by, and it is where most of the work goes.&lt;&#x2F;p&gt;
+&lt;p&gt;Two rules I would not bend. Provenance travels with every record, which source, which version, when, so an agent can tell current from stale and a reviewer can trace a claim back. And the warehouse stays read-mostly: it is the company’s context, in the sense I argued in &lt;a href=&quot;&#x2F;articles&#x2F;context-is-the-product&#x2F;&quot;&gt;Context Is the Product&lt;&#x2F;a&gt;, not another system that teams have to keep in sync by hand. The systems of record stay the record; the warehouse is what the agents read. What the agents learn while working goes back through a write path of its own, which is &lt;a href=&quot;&#x2F;articles&#x2F;memory-is-a-write-path&#x2F;&quot;&gt;a different problem&lt;&#x2F;a&gt;. This site runs a toy version of the idea: every page is also published as Markdown and JSON for agents, as described in &lt;a href=&quot;&#x2F;articles&#x2F;this-site-is-becoming-a-map&#x2F;&quot;&gt;This Site Is Becoming a Map&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;The Open Group, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;pubs.opengroup.org&#x2F;architecture&#x2F;archimate3-doc&#x2F;&quot;&gt;ArchiMate 3 specification&lt;&#x2F;a&gt;, with its exchange format.&lt;&#x2F;li&gt;
+&lt;li&gt;Simon Brown, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;c4model.com&#x2F;&quot;&gt;The C4 model&lt;&#x2F;a&gt;, and the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;docs.structurizr.com&#x2F;dsl&quot;&gt;Structurizr DSL&lt;&#x2F;a&gt; that writes it as text.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.leanix.net&#x2F;en&#x2F;&quot;&gt;LeanIX&lt;&#x2F;a&gt; and &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;docs.servicenow.com&#x2F;&quot;&gt;ServiceNow&lt;&#x2F;a&gt;, two of the systems of record the warehouse reads from.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
         <title>Looking back on 2025</title>
         <published>2025-12-31T00:00:00+00:00</published>
         <updated>2026-03-08T00:00:00+00:00</updated>

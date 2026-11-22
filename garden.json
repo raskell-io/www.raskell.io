@@ -1,18 +1,18 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-11-22T10:14:43+00:00",
+ "generated": "2026-11-22T10:33:57+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
+  "article": 56,
   "review": 6,
-  "article": 46,
-  "note": 46,
+  "note": 78,
   "talk": 1,
-  "dataset": 1,
+  "dataset": 2,
   "work": 169,
   "project": 32,
   "topic": 175,
-  "link": 664
+  "link": 820
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -23,6 +23,88 @@
   "data": "https://raskell.io/data/"
  },
  "items": [
+  {
+   "kind": "article",
+   "title": "Your Agents Are a Cluster",
+   "url": "https://raskell.io/articles/your-agents-are-a-cluster/",
+   "description": "Multi-agent systems fail the way distributed systems fail: stale context, split decisions, false reports. The fixes are decades old.",
+   "date": "2026-12-15",
+   "topics": [
+    "agents",
+    "distributed-systems",
+    "agent-harness",
+    "reliability",
+    "ai-platforms",
+    "ai-engineering"
+   ],
+   "meta": "16 min"
+  },
+  {
+   "kind": "article",
+   "title": "I Stopped Consuming",
+   "url": "https://raskell.io/articles/i-stopped-consuming/",
+   "description": "I stopped renting my entertainment and started building it, and it made me the polymath I always wanted to be. It is the most fun I have had.",
+   "date": "2026-12-08",
+   "topics": [
+    "attention-economy",
+    "games",
+    "local-first",
+    "augmentation",
+    "simulation",
+    "life-sciences",
+    "future-of-work"
+   ],
+   "meta": "11 min"
+  },
+  {
+   "kind": "article",
+   "title": "Context Is King: The Layer That Makes a Model Yours",
+   "url": "https://raskell.io/articles/context-is-king/",
+   "description": "Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents.",
+   "date": "2026-12-01",
+   "topics": [
+    "agent-experience",
+    "context-engineering",
+    "knowledge-management",
+    "external-memory",
+    "provenance",
+    "local-first",
+    "agents"
+   ],
+   "meta": "21 min"
+  },
+  {
+   "kind": "article",
+   "title": "The Run Outlives the Process",
+   "url": "https://raskell.io/articles/the-run-outlives-the-process/",
+   "description": "Processes die mid-run. This part journals every model response and tool result, so a run resumes after a crash, and waits a week for an approval, without repeating anything.",
+   "date": "2026-11-26",
+   "topics": [
+    "agents",
+    "durable-execution",
+    "reliability",
+    "ai-platforms",
+    "typescript"
+   ],
+   "meta": "18 min"
+  },
+  {
+   "kind": "article",
+   "title": "Agent Experience: The Third Reader of Everything You Build",
+   "url": "https://raskell.io/articles/agent-experience/",
+   "description": "UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern.",
+   "date": "2026-11-24",
+   "topics": [
+    "agent-experience",
+    "agents",
+    "ai-engineering",
+    "developer-tooling",
+    "context-engineering",
+    "legibility",
+    "interfaces"
+   ],
+   "meta": "26 min"
+  },
   {
    "kind": "review",
    "title": "Five Breakthroughs and a Dishwasher",
@@ -93,7 +175,39 @@
     "haskell",
     "type-systems"
    ],
-   "meta": "27 min"
+   "meta": "28 min"
+  },
+  {
+   "kind": "article",
+   "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+   "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/",
+   "description": "How I would build an enterprise platform many teams share: Next.js in front, a Go API and CLI, and Temporal running the connectors.",
+   "date": "2026-11-19",
+   "topics": [
+    "enterprise-architecture",
+    "golang",
+    "typescript",
+    "durable-execution",
+    "platform-automation",
+    "ai-platforms",
+    "agents"
+   ],
+   "meta": "21 min"
+  },
+  {
+   "kind": "article",
+   "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+   "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/",
+   "description": "When a project outgrows the static web and there is still only one of me: Elixir, Phoenix and the BEAM doing the heavy lifting.",
+   "date": "2026-11-19",
+   "topics": [
+    "elixir",
+    "distributed-systems",
+    "self-hosting",
+    "developer-tooling",
+    "entrepreneurship"
+   ],
+   "meta": "18 min"
   },
   {
    "kind": "article",
@@ -308,6 +422,40 @@
     "reviews"
    ],
    "meta": "17 min"
+  },
+  {
+   "kind": "article",
+   "title": "The Engine Plays Itself",
+   "url": "https://raskell.io/articles/the-engine-plays-itself/",
+   "description": "Self-play as reinforcement learning: the engine makes its own training data, a network learns to predict the outcome, and one unfitted constant cost 176 Elo.",
+   "date": "2026-10-28",
+   "topics": [
+    "game-ai",
+    "self-play",
+    "reinforcement-learning",
+    "training-data",
+    "rust",
+    "probability",
+    "chess",
+    "shogi"
+   ],
+   "meta": "10 min"
+  },
+  {
+   "kind": "article",
+   "title": "An Evaluation You Can Learn",
+   "url": "https://raskell.io/articles/an-evaluation-you-can-learn/",
+   "description": "NNUE from scratch: a piece-square table with a hidden layer, updated two rows at a time, quantised to integers, fast enough for a million calls a second.",
+   "date": "2026-10-27",
+   "topics": [
+    "game-ai",
+    "neural-networks",
+    "machine-learning",
+    "rust",
+    "chess",
+    "shogi"
+   ],
+   "meta": "10 min"
   },
   {
    "kind": "article",
@@ -669,6 +817,21 @@
     "ai-engineering"
    ],
    "meta": "23 min"
+  },
+  {
+   "kind": "article",
+   "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+   "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/",
+   "description": "The guarantees of CRDTs hold. What building Conflux taught me about the rest: clock drift, semantic conflicts, garbage, and schema change.",
+   "date": "2026-04-16",
+   "topics": [
+    "distributed-systems",
+    "local-first",
+    "determinism",
+    "reliability",
+    "rust"
+   ],
+   "meta": "26 min"
   },
   {
    "kind": "article",
@@ -1093,6 +1256,19 @@
   },
   {
    "kind": "note",
+   "title": "Allocation is the same act at every scale",
+   "url": "https://raskell.io/notes/allocation-is-the-same-act-at-every-scale/",
+   "description": "A person spending their time, a family choosing a school, a bank choosing a borrower: the same act of betting on the future with limited resources.",
+   "date": "2026-11-16",
+   "topics": [
+    "fractals",
+    "finance",
+    "risk",
+    "capital-allocation"
+   ]
+  },
+  {
+   "kind": "note",
    "title": "Memory that dreams",
    "url": "https://raskell.io/notes/memory-that-dreams/",
    "description": "A colleague showed me that agent memory should dream before Anthropic published on it. Replay the day, and check the notes against what happened.",
@@ -1103,6 +1279,32 @@
     "agents",
     "neuroscience",
     "knowledge-management"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "The model goes to whoever sees the road",
+   "url": "https://raskell.io/notes/the-model-goes-to-whoever-sees-the-road/",
+   "description": "Whoever has the best model of a risk can offer the best price for it, and the best model goes to whoever has the sensors. Cars, phones and watches already do.",
+   "date": "2026-11-15",
+   "topics": [
+    "insurance",
+    "machine-learning",
+    "data-sovereignty",
+    "economics"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "A prediction wrapped in a promise",
+   "url": "https://raskell.io/notes/a-prediction-wrapped-in-a-promise/",
+   "description": "An insurance policy is a prediction about the world, wrapped in a contract that promises what happens if it goes wrong for you. That is a data product.",
+   "date": "2026-11-14",
+   "topics": [
+    "insurance",
+    "machine-learning",
+    "trust",
+    "forecasting"
    ]
   },
   {
@@ -1131,6 +1333,19 @@
     "philosophy",
     "physics",
     "religion"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Beautiful, and useful",
+   "url": "https://raskell.io/notes/beautiful-and-useful/",
+   "description": "Isaacson sets curiosity-driven science against applied work. I am on the side that builds, and I think the two need each other more than the split suggests.",
+   "date": "2026-11-14",
+   "topics": [
+    "history-of-science",
+    "research-labs",
+    "entrepreneurship",
+    "life-sciences"
    ]
   },
   {
@@ -1200,6 +1415,20 @@
   },
   {
    "kind": "note",
+   "title": "The atom, the bit, and the gene",
+   "url": "https://raskell.io/notes/the-atom-the-bit-and-the-gene/",
+   "description": "Walter Isaacson sees three revolutions: physics, information, and now life science. I agree, and I think the third has barely begun.",
+   "date": "2026-11-14",
+   "topics": [
+    "scientific-revolutions",
+    "life-sciences",
+    "genetics",
+    "history-of-technology",
+    "physics"
+   ]
+  },
+  {
+   "kind": "note",
    "title": "I wrote a short book about peace",
    "url": "https://raskell.io/notes/the-art-of-peace/",
    "description": "The Art of Peace is a short web book on living together without thinking alike: thirteen chapters, 104 passages, free to read.",
@@ -1210,6 +1439,33 @@
     "trust",
     "commons",
     "strategy"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "The factory is the only permanent thing",
+   "url": "https://raskell.io/notes/the-factory-is-the-only-permanent-thing/",
+   "description": "When making things gets cheap, you stop maintaining general-purpose machines and start producing purpose-built ones that are retired after the mission.",
+   "date": "2026-11-13",
+   "topics": [
+    "factories",
+    "post-scarcity",
+    "agents",
+    "fractals"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Trust is earned by sameness",
+   "url": "https://raskell.io/notes/trust-is-earned-by-sameness/",
+   "description": "Banks, procedures and compilers are trusted for sameness: consistency over time, integrity throughout. When machines write the procedures, it has to be shown.",
+   "date": "2026-11-12",
+   "topics": [
+    "trust",
+    "determinism",
+    "provenance",
+    "formal-methods",
+    "finance"
    ]
   },
   {
@@ -1241,6 +1497,19 @@
   },
   {
    "kind": "note",
+   "title": "Credit came first",
+   "url": "https://raskell.io/notes/credit-came-first/",
+   "description": "Money did not start as coins replacing barter. Records of who owes what came thousands of years earlier. Money is, and always was, a record of trust.",
+   "date": "2026-11-09",
+   "topics": [
+    "finance",
+    "trust",
+    "world-history",
+    "money"
+   ]
+  },
+  {
+   "kind": "note",
    "title": "One person can make a difference",
    "url": "https://raskell.io/notes/one-person-can-make-a-difference/",
    "description": "Sam Altman had a line from Admiral Rickover painted on OpenAI's walls. It says one person can make a difference, and it was used to ask for unity.",
@@ -1250,6 +1519,19 @@
     "hubris",
     "ethics",
     "entrepreneurship"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Technology is formalised trust",
+   "url": "https://raskell.io/notes/technology-is-formalised-trust/",
+   "description": "Strip away the hardware and technology is the formalisation of trust into procedure. By that definition, every bank and insurer has always been a tech company.",
+   "date": "2026-11-08",
+   "topics": [
+    "trust",
+    "determinism",
+    "abstraction",
+    "finance"
    ]
   },
   {
@@ -1337,6 +1619,20 @@
   },
   {
    "kind": "note",
+   "title": "Who built the web",
+   "url": "https://raskell.io/notes/who-built-the-web/",
+   "description": "A companion piece to Tim Berners-Lee's This Is for Everyone: who built the web, where they worked, and which idea led to which product.",
+   "date": "2026-11-03",
+   "topics": [
+    "history-of-technology",
+    "hypertext",
+    "open-data",
+    "decentralisation",
+    "training-data"
+   ]
+  },
+  {
+   "kind": "note",
    "title": "Future Cop: L.A.P.D., a duel between genres",
    "url": "https://raskell.io/notes/a-duel-between-genres/",
    "description": "Future Cop: L.A.P.D. had a one-against-one mode where you were the soldier and the general at once. I have not found a game since that does it.",
@@ -1389,6 +1685,131 @@
   },
   {
    "kind": "note",
+   "title": "A different spin",
+   "url": "https://raskell.io/notes/a-different-spin/",
+   "description": "I share the transhumanist instinct that minds built outside biology will carry us past our limits. Mine comes from the oldest texts, not the newest valley.",
+   "date": "2026-10-26",
+   "topics": [
+    "philosophy",
+    "religion",
+    "intelligence",
+    "ethics",
+    "history"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "A maturity ladder for internal sources",
+   "url": "https://raskell.io/notes/a-maturity-ladder-for-internal-sources/",
+   "description": "Rate every internal system on how readable it is, five-star style, and measure the time from asking to the first record. Two numbers for how far a company is.",
+   "date": "2026-10-26",
+   "topics": [
+    "open-data",
+    "open-standards",
+    "metrics",
+    "enterprise-architecture",
+    "knowledge-management"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "A-plus on the science, F on the business model",
+   "url": "https://raskell.io/notes/a-plus-on-the-science-f-on-the-business-model/",
+   "description": "Peter Thiel's verdict on DeepMind in 2010, and why he invested anyway: a missionary founder with one company in him.",
+   "date": "2026-10-26",
+   "topics": [
+    "research-labs",
+    "entrepreneurship",
+    "economics",
+    "technology-races",
+    "history-of-technology"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "An agent's own data pod",
+   "url": "https://raskell.io/notes/an-agents-own-data-pod/",
+   "description": "If an agent is a principal of its own, it needs its own data as well as its own identity: what it learned, what it was told, what it may keep.",
+   "date": "2026-10-26",
+   "topics": [
+    "agent-identity",
+    "data-sovereignty",
+    "privacy",
+    "agents",
+    "local-first"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Context inertia, and the cure is forgetting",
+   "url": "https://raskell.io/notes/context-inertia-and-the-cure-is-forgetting/",
+   "description": "Long-running agents fixate on a subtask and will not let go. The fix is the oldest tool in the box: clear the context and keep the work.",
+   "date": "2026-10-26",
+   "topics": [
+    "context-engineering",
+    "agents",
+    "external-memory",
+    "evaluation"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Goals in a wide range of environments",
+   "url": "https://raskell.io/notes/goals-in-a-wide-range-of-environments/",
+   "description": "Shane Legg could not build intelligence without measuring it, so he defined it. My agents and my chess engines both sit under the definition.",
+   "date": "2026-10-26",
+   "topics": [
+    "intelligence",
+    "agents",
+    "game-ai",
+    "research-labs",
+    "evaluation"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Information is the fundamental unit",
+   "url": "https://raskell.io/notes/information-is-the-fundamental-unit/",
+   "description": "Hassabis's Cambridge epiphany: information at the bottom, computation on top, and machines that design their own computation above that.",
+   "date": "2026-10-26",
+   "topics": [
+    "philosophy",
+    "intelligence",
+    "neuroscience",
+    "research-labs",
+    "machine-learning"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Own identity, human sponsor",
+   "url": "https://raskell.io/notes/own-identity-human-sponsor/",
+   "description": "An agent that can act needs its own identity and a named human who answers for it, the way a contractor has a manager. The rule on its own.",
+   "date": "2026-10-26",
+   "topics": [
+    "agent-identity",
+    "agents",
+    "applied-security",
+    "ethics",
+    "policy"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Shannon's wedge",
+   "url": "https://raskell.io/notes/shannons-wedge/",
+   "description": "In 1950 Shannon called chess programs useless and worth building anyway, as a wedge into harder problems. The wedge reached proteins.",
+   "date": "2026-10-26",
+   "topics": [
+    "games",
+    "intelligence",
+    "history-of-technology",
+    "game-ai",
+    "research-labs"
+   ]
+  },
+  {
+   "kind": "note",
    "title": "Strategic forgetting",
    "url": "https://raskell.io/notes/strategic-forgetting/",
    "description": "Breunig's prediction for the context problem of 2027: memories that accumulate for months stop helping. Old facts are not deleted, they are contradicted.",
@@ -1397,6 +1818,48 @@
     "external-memory",
     "knowledge-management",
     "context-engineering",
+    "agents"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "The annotations are the most valuable records",
+   "url": "https://raskell.io/notes/the-annotations-are-the-most-valuable-records/",
+   "description": "Every ontology of a company is wrong where the company runs on informal knowledge. The records that say so are the best thing in it.",
+   "date": "2026-10-26",
+   "topics": [
+    "legibility",
+    "high-modernism",
+    "knowledge-management",
+    "enterprise-architecture",
+    "emergence"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "The job is choosing when to be deterministic",
+   "url": "https://raskell.io/notes/the-job-is-choosing-when-to-be-deterministic/",
+   "description": "Prompt engineering, context engineering, harness engineering: three names in three years for one job, moving context assembly from model calls into code.",
+   "date": "2026-10-26",
+   "topics": [
+    "context-engineering",
+    "agents",
+    "determinism",
+    "ai-platforms",
+    "ai-engineering"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "What the architect does now",
+   "url": "https://raskell.io/notes/what-the-architect-does-now/",
+   "description": "If agents propose changes and a gate scores them, the architect stops reviewing designs and starts setting thresholds and owning escalations.",
+   "date": "2026-10-26",
+   "topics": [
+    "enterprise-architecture",
+    "future-of-work",
+    "risk",
+    "augmentation",
     "agents"
    ]
   },
@@ -1416,6 +1879,50 @@
   },
   {
    "kind": "note",
+   "title": "A taxonomy agents can read",
+   "url": "https://raskell.io/notes/a-taxonomy-agents-can-read/",
+   "description": "The ontology lets agents reason over the warehouse. It also makes the company legible to them, and the map is wrong wherever the company is informal.",
+   "date": "2026-10-25",
+   "topics": [
+    "enterprise-architecture",
+    "knowledge-management",
+    "legibility",
+    "high-modernism",
+    "emergence"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Agents are their own principals",
+   "url": "https://raskell.io/notes/agents-are-their-own-principals/",
+   "description": "On-behalf-of is already outdated. An agent needs its own identity, entitlements, budget and audit trail, like an employee, plus a human sponsor.",
+   "date": "2026-10-25",
+   "topics": [
+    "agent-identity",
+    "agents",
+    "applied-security",
+    "isolation",
+    "ai-platforms",
+    "observability"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Architecture becomes a loop",
+   "url": "https://raskell.io/notes/architecture-becomes-a-loop/",
+   "description": "Enterprise architecture used to be a quarterly document. With agents it is a loop: context, proposal, risk gate, change, and context again.",
+   "date": "2026-10-25",
+   "topics": [
+    "enterprise-architecture",
+    "agents",
+    "ai-platforms",
+    "platform-automation",
+    "risk",
+    "legibility"
+   ]
+  },
+  {
+   "kind": "note",
    "title": "Citizen entrepreneurs",
    "url": "https://raskell.io/notes/citizen-entrepreneurs/",
    "description": "My friend's answer to the transition: with AI, ordinary people can find a business opportunity, build the business, and run it. He built an idea factory.",
@@ -1427,6 +1934,22 @@
     "agents",
     "augmentation",
     "factories"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Design-time risk, with a threshold",
+   "url": "https://raskell.io/notes/design-time-risk-with-a-threshold/",
+   "description": "Agents propose a change, other agents score its risk at design time, and the score decides: self-approve below a threshold, escalate to an architect above it.",
+   "date": "2026-10-25",
+   "topics": [
+    "enterprise-architecture",
+    "risk",
+    "agents",
+    "evaluation",
+    "platform-automation",
+    "observability",
+    "hubris"
    ]
   },
   {
@@ -1473,6 +1996,37 @@
   },
   {
    "kind": "note",
+   "title": "The bottleneck is read access",
+   "url": "https://raskell.io/notes/the-bottleneck-is-read-access/",
+   "description": "The loop assumes the sources can be read. In a large company that is the hard part: data has owners, ownership feels like standing, APIs mature slowly.",
+   "date": "2026-10-25",
+   "topics": [
+    "enterprise-architecture",
+    "knowledge-management",
+    "metrics",
+    "agents",
+    "sovereignty",
+    "open-data"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "The enterprise context warehouse",
+   "url": "https://raskell.io/notes/the-enterprise-context-warehouse/",
+   "description": "What the company knows about itself, exported from its systems of record into text a model reads natively, with provenance on every record.",
+   "date": "2026-10-25",
+   "topics": [
+    "enterprise-architecture",
+    "context-engineering",
+    "knowledge-management",
+    "provenance",
+    "agents",
+    "external-memory",
+    "open-standards"
+   ]
+  },
+  {
+   "kind": "note",
    "title": "The move to the city",
    "url": "https://raskell.io/notes/the-move-to-the-city/",
    "description": "Urbanisation was miserable for the people who lived through it and better for everyone who came after. The argument about AI and work has the same shape.",
@@ -1499,6 +2053,21 @@
     "social-reform",
     "policy",
     "abundance"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "The warehouse knows the network",
+   "url": "https://raskell.io/notes/the-warehouse-knows-the-network/",
+   "description": "The warehouse needs runtime truth as well: every service, domain and endpoint, the API registry, and the public documentation of the stack it runs.",
+   "date": "2026-10-25",
+   "topics": [
+    "enterprise-architecture",
+    "networking",
+    "context-engineering",
+    "provenance",
+    "edge-systems",
+    "applied-security"
    ]
   },
   {
@@ -1530,6 +2099,43 @@
    ]
   },
   {
+   "kind": "note",
+   "title": "A model gateway is a reverse proxy",
+   "url": "https://raskell.io/notes/a-model-gateway-is-a-reverse-proxy/",
+   "description": "Routing, fallback, metering, and policy for model calls are the problems edge proxies solved for HTTP. The vocabulary carries over almost unchanged.",
+   "date": "2026-10-17",
+   "topics": [
+    "ai-platforms",
+    "inference",
+    "edge-systems"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Alert triage is a context problem",
+   "url": "https://raskell.io/notes/alert-triage-is-a-context-problem/",
+   "description": "An LLM does not make a noisy WAF quieter. Giving it the context an operator would look up first does.",
+   "date": "2026-10-17",
+   "topics": [
+    "ai-for-ops",
+    "waf",
+    "applied-security",
+    "context-engineering"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Notes are the smallest unit",
+   "url": "https://raskell.io/notes/notes-are-the-smallest-unit/",
+   "description": "Why this site now has notes next to articles, and what a note is for.",
+   "date": "2026-10-17",
+   "topics": [
+    "meta",
+    "knowledge-management",
+    "external-memory"
+   ]
+  },
+  {
    "kind": "talk",
    "title": "I Stopped Writing Most of My Code",
    "url": "https://raskell.io/talks/iat-13-basel/",
@@ -1541,6 +2147,24 @@
     "basel"
    ],
    "meta": "IT's ABOUT TECH #13"
+  },
+  {
+   "kind": "dataset",
+   "title": "People of the World Wide Web, 1945 to 2026",
+   "url": "https://raskell.io/data/web-people/",
+   "description": "Who worked where on the web and when, how they were tied to each other, and which idea led to which product, from Tim Berners-Lee's memoir.",
+   "date": "2026-11-03",
+   "topics": [
+    "history-of-technology",
+    "hypertext",
+    "open-data",
+    "decentralisation",
+    "training-data"
+   ],
+   "meta": "JSON · CC BY 4.0",
+   "file": "https://raskell.io/data/web-people.json",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
    "kind": "dataset",
@@ -4374,7 +4998,7 @@
   {
    "kind": "topic",
    "title": "Agent experience",
-   "url": "https://raskell.io/tags#agent-experience",
+   "url": "https://raskell.io/tags/agent-experience/",
    "description": "How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.",
    "meta": "Concept"
   },
@@ -4388,7 +5012,7 @@
   {
    "kind": "topic",
    "title": "Agent identity",
-   "url": "https://raskell.io/tags#agent-identity",
+   "url": "https://raskell.io/tags/agent-identity/",
    "description": "Agents as principals of their own: identities, entitlements, credentials, budgets and audit trails provisioned like an employee's, with a human sponsor, instead of borrowed rights.",
    "meta": "Concept"
   },
@@ -4885,14 +5509,14 @@
   {
    "kind": "topic",
    "title": "High modernism",
-   "url": "https://raskell.io/tags#high-modernism",
+   "url": "https://raskell.io/tags/high-modernism/",
    "description": "The confidence that society can be planned from above by experts: Le Corbusier's rational city, scientific forestry, and the schemes that failed when they met real life.",
    "meta": "Concept"
   },
   {
    "kind": "topic",
    "title": "History",
-   "url": "https://raskell.io/tags#history",
+   "url": "https://raskell.io/tags/history/",
    "description": "Events, institutions, and societies through time, with attention to sources, competing accounts, and uncertainty.",
    "meta": "Domain"
   },
@@ -5130,7 +5754,7 @@
   {
    "kind": "topic",
    "title": "Networking",
-   "url": "https://raskell.io/tags#networking",
+   "url": "https://raskell.io/tags/networking/",
    "description": "How machines talk: packets, protocols, sockets, and the networks from ARPANET to the web that carry them.",
    "meta": "Concept"
   },
@@ -5291,7 +5915,7 @@
   {
    "kind": "topic",
    "title": "Privacy",
-   "url": "https://raskell.io/tags#privacy",
+   "url": "https://raskell.io/tags/privacy/",
    "description": "Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.",
    "meta": "Concept"
   },
@@ -5375,7 +5999,7 @@
   {
    "kind": "topic",
    "title": "Scientific revolutions",
-   "url": "https://raskell.io/tags#scientific-revolutions",
+   "url": "https://raskell.io/tags/scientific-revolutions/",
    "description": "Moments when a field's picture of the world changes: the invention of modern science, molecular biology, antisepsis, and the first antibiotics.",
    "meta": "Concept"
   },
@@ -5389,7 +6013,7 @@
   {
    "kind": "topic",
    "title": "Self-play",
-   "url": "https://raskell.io/tags#self-play",
+   "url": "https://raskell.io/tags/self-play/",
    "description": "A program improving by playing itself: generating its own training data, learning from the outcomes, and testing each generation against the last.",
    "meta": "Concept"
   },
@@ -5631,6 +6255,10 @@
      "url": "https://raskell.io/notes/opus-5-5-is-the-best-opus-since-4-5/"
     },
     {
+     "title": "A model gateway is a reverse proxy",
+     "url": "https://raskell.io/notes/a-model-gateway-is-a-reverse-proxy/"
+    },
+    {
      "title": "I Stopped Writing Most of My Code",
      "url": "https://raskell.io/talks/iat-13-basel/"
     }
@@ -5643,6 +6271,10 @@
    "domain": "archipelag.io",
    "reference": true,
    "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    },
     {
      "title": "After PHP Gate: A Blueprint for the Static Web",
      "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
@@ -5662,6 +6294,47 @@
     {
      "title": "Archipelag.io Is in Open Beta: Here's Why I Built It",
      "url": "https://raskell.io/articles/archipelag-io-distributed-compute-from-mining-rigs-to-open-beta/"
+    },
+    {
+     "title": "How AI Makes Bare Metal Viable Again",
+     "url": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/"
+    },
+    {
+     "title": "Edge Systems Are the New Backend",
+     "url": "https://raskell.io/articles/edge-systems-are-the-new-backend/"
+    },
+    {
+     "title": "Mise ate my Makefile",
+     "url": "https://raskell.io/articles/mise-ate-my-makefile/"
+    },
+    {
+     "title": "I Stopped Writing Most of My Code",
+     "url": "https://raskell.io/talks/iat-13-basel/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "cyanea.bio",
+   "url": "https://cyanea.bio",
+   "domain": "cyanea.bio",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
+    },
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    },
+    {
+     "title": "After PHP Gate: A Blueprint for the Static Web",
+     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
+    },
+    {
+     "title": "How I Work These Days",
+     "url": "https://raskell.io/articles/how-i-work-these-days/"
     },
     {
      "title": "How AI Makes Bare Metal Viable Again",
@@ -5709,6 +6382,10 @@
      "url": "https://raskell.io/articles/what-programming-languages-become-when-ai-writes-the-code/"
     },
     {
+     "title": "Trust is earned by sameness",
+     "url": "https://raskell.io/notes/trust-is-earned-by-sameness/"
+    },
+    {
      "title": "I Stopped Writing Most of My Code",
      "url": "https://raskell.io/talks/iat-13-basel/"
     }
@@ -5749,44 +6426,15 @@
   },
   {
    "kind": "link",
-   "title": "cyanea.bio",
-   "url": "https://cyanea.bio",
-   "domain": "cyanea.bio",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "After PHP Gate: A Blueprint for the Static Web",
-     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
-    },
-    {
-     "title": "How I Work These Days",
-     "url": "https://raskell.io/articles/how-i-work-these-days/"
-    },
-    {
-     "title": "How AI Makes Bare Metal Viable Again",
-     "url": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/"
-    },
-    {
-     "title": "Edge Systems Are the New Backend",
-     "url": "https://raskell.io/articles/edge-systems-are-the-new-backend/"
-    },
-    {
-     "title": "Mise ate my Makefile",
-     "url": "https://raskell.io/articles/mise-ate-my-makefile/"
-    },
-    {
-     "title": "I Stopped Writing Most of My Code",
-     "url": "https://raskell.io/talks/iat-13-basel/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "the-agent-platform-handbook",
    "url": "https://github.com/raskell-io/the-agent-platform-handbook",
    "domain": "github.com",
    "reference": false,
    "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    },
     {
      "title": "Evaluation Closes the Loop",
      "url": "https://raskell.io/articles/evaluation-closes-the-loop/"
@@ -5817,6 +6465,10 @@
    "reference": false,
    "cited_in": [
     {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
+    },
+    {
      "title": "Three Parts and No Brain",
      "url": "https://raskell.io/articles/three-parts-and-no-brain/"
     },
@@ -5835,6 +6487,35 @@
     {
      "title": "Learning to Play",
      "url": "https://raskell.io/articles/learning-to-play/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "neuron culture",
+   "url": "https://hotaru.raskell.io",
+   "domain": "hotaru.raskell.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
+    },
+    {
+     "title": "Win Everything, Control No One",
+     "url": "https://raskell.io/articles/win-everything-control-no-one/"
+    },
+    {
+     "title": "After PHP Gate: A Blueprint for the Static Web",
+     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
+    },
+    {
+     "title": "Learning to Play",
+     "url": "https://raskell.io/articles/learning-to-play/"
+    },
+    {
+     "title": "An emergent property of matter",
+     "url": "https://raskell.io/notes/an-emergent-property-of-matter/"
     }
    ]
   },
@@ -5865,6 +6546,56 @@
   },
   {
    "kind": "link",
+   "title": "Conflux",
+   "url": "https://github.com/raskell-io/conflux",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    },
+    {
+     "title": "Edge Systems Are the New Backend",
+     "url": "https://raskell.io/articles/edge-systems-are-the-new-backend/"
+    },
+    {
+     "title": "Mise ate my Makefile",
+     "url": "https://raskell.io/articles/mise-ate-my-makefile/"
+    },
+    {
+     "title": "All beginning is Haskell",
+     "url": "https://raskell.io/articles/all-beginning-is-haskell/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "on GitHub",
+   "url": "https://github.com/raskell-io/kishi",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Three Parts and No Brain",
+     "url": "https://raskell.io/articles/three-parts-and-no-brain/"
+    },
+    {
+     "title": "The Engine Plays Itself",
+     "url": "https://raskell.io/articles/the-engine-plays-itself/"
+    },
+    {
+     "title": "An Evaluation You Can Learn",
+     "url": "https://raskell.io/articles/an-evaluation-you-can-learn/"
+    },
+    {
+     "title": "Learning to Play",
+     "url": "https://raskell.io/articles/learning-to-play/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "github.com/raskell-io/shiioo",
    "url": "https://github.com/raskell-io/shiioo",
    "domain": "github.com",
@@ -5890,26 +6621,76 @@
   },
   {
    "kind": "link",
-   "title": "neuron culture",
-   "url": "https://hotaru.raskell.io",
-   "domain": "hotaru.raskell.io",
-   "reference": false,
+   "title": "Kurumi",
+   "url": "https://kurumi.raskell.io",
+   "domain": "kurumi.raskell.io",
+   "reference": true,
    "cited_in": [
     {
-     "title": "Win Everything, Control No One",
-     "url": "https://raskell.io/articles/win-everything-control-no-one/"
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
     },
     {
      "title": "After PHP Gate: A Blueprint for the Static Web",
      "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
     },
     {
-     "title": "Learning to Play",
-     "url": "https://raskell.io/articles/learning-to-play/"
+     "title": "This Site Is Becoming a Map",
+     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
     },
     {
-     "title": "An emergent property of matter",
-     "url": "https://raskell.io/notes/an-emergent-property-of-matter/"
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Model Context Protocol",
+   "url": "https://modelcontextprotocol.io/",
+   "domain": "modelcontextprotocol.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
+     "url": "https://raskell.io/articles/building-it-intelligence/"
+    },
+    {
+     "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
+     "url": "https://raskell.io/articles/it-intelligence/"
+    },
+    {
+     "title": "The bottleneck is read access",
+     "url": "https://raskell.io/notes/the-bottleneck-is-read-access/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Software Is Made Between Commits",
+   "url": "https://zed.dev/blog/introducing-deltadb",
+   "domain": "zed.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Constraint Moves: A Day at Agentic Engineering Days Zurich",
+     "url": "https://raskell.io/articles/agentic-engineering-days-zurich-2026/"
+    },
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    },
+    {
+     "title": "Testing DeltaDB",
+     "url": "https://raskell.io/notes/testing-deltadb/"
+    },
+    {
+     "title": "The conversation is the workspace",
+     "url": "https://raskell.io/notes/the-conversation-is-the-workspace/"
     }
    ]
   },
@@ -5936,6 +6717,48 @@
   },
   {
    "kind": "link",
+   "title": "a site about it",
+   "url": "https://broodwar.live",
+   "domain": "broodwar.live",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
+     "url": "https://raskell.io/articles/almost-irrelevant/"
+    },
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    },
+    {
+     "title": "Win Everything, Control No One",
+     "url": "https://raskell.io/articles/win-everything-control-no-one/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Gangsters: Organized Crime",
+   "url": "https://en.wikipedia.org/wiki/Gangsters:_Organized_Crime",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
+    },
+    {
+     "title": "My GOAT games",
+     "url": "https://raskell.io/notes/goat-games/"
+    },
+    {
+     "title": "Gangsters: Organized Crime, orders for the week",
+     "url": "https://raskell.io/notes/orders-for-the-week/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Pingora",
    "url": "https://github.com/cloudflare/pingora",
    "domain": "github.com",
@@ -5957,22 +6780,22 @@
   },
   {
    "kind": "link",
-   "title": "Conflux",
-   "url": "https://github.com/raskell-io/conflux",
+   "title": "Aqueduct",
+   "url": "https://github.com/raskell-io/aqueduct",
    "domain": "github.com",
-   "reference": false,
+   "reference": true,
    "cited_in": [
     {
-     "title": "Edge Systems Are the New Backend",
-     "url": "https://raskell.io/articles/edge-systems-are-the-new-backend/"
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
     },
     {
-     "title": "Mise ate my Makefile",
-     "url": "https://raskell.io/articles/mise-ate-my-makefile/"
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     },
     {
-     "title": "All beginning is Haskell",
-     "url": "https://raskell.io/articles/all-beginning-is-haskell/"
+     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
+     "url": "https://raskell.io/articles/building-it-intelligence/"
     }
    ]
   },
@@ -5994,6 +6817,132 @@
     {
      "title": "What Sixteen AI Agents Taught Me About Management",
      "url": "https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Vela",
+   "url": "https://github.com/raskell-io/vela",
+   "domain": "github.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    },
+    {
+     "title": "How AI Makes Bare Metal Viable Again",
+     "url": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/"
+    },
+    {
+     "title": "Mise ate my Makefile",
+     "url": "https://raskell.io/articles/mise-ate-my-makefile/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Chopin: A real-time multiplayer, agentic planning environment",
+   "url": "https://githubnext.com/projects/chopin/",
+   "domain": "githubnext.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Constraint Moves: A Day at Agentic Engineering Days Zurich",
+     "url": "https://raskell.io/articles/agentic-engineering-days-zurich-2026/"
+    },
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    },
+    {
+     "title": "The conversation is the workspace",
+     "url": "https://raskell.io/notes/the-conversation-is-the-workspace/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Go 1 and the Future of Go Programs",
+   "url": "https://go.dev/doc/go1compat",
+   "domain": "go.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
+     "url": "https://raskell.io/articles/almost-irrelevant/"
+    },
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    },
+    {
+     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
+     "url": "https://raskell.io/articles/building-it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Humankind",
+   "url": "https://humankind.plus",
+   "domain": "humankind.plus",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
+     "url": "https://raskell.io/articles/almost-irrelevant/"
+    },
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    },
+    {
+     "title": "I Stopped Writing Most of My Code",
+     "url": "https://raskell.io/talks/iat-13-basel/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Manabi",
+   "url": "https://manabi.raskell.io",
+   "domain": "manabi.raskell.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
+    },
+    {
+     "title": "After PHP Gate: A Blueprint for the Static Web",
+     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
+    },
+    {
+     "title": "This Site Is Becoming a Map",
+     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Hacker News discussion",
+   "url": "https://news.ycombinator.com/item?id=50235780",
+   "domain": "news.ycombinator.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context inertia, and the cure is forgetting",
+     "url": "https://raskell.io/notes/context-inertia-and-the-cure-is-forgetting/"
+    },
+    {
+     "title": "Strategic forgetting",
+     "url": "https://raskell.io/notes/strategic-forgetting/"
+    },
+    {
+     "title": "The job is choosing when to be deterministic",
+     "url": "https://raskell.io/notes/the-job-is-choosing-when-to-be-deterministic/"
     }
    ]
   },
@@ -6041,6 +6990,27 @@
   },
   {
    "kind": "link",
+   "title": "The State of Context Engineering",
+   "url": "https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html",
+   "domain": "dbreunig.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context inertia, and the cure is forgetting",
+     "url": "https://raskell.io/notes/context-inertia-and-the-cure-is-forgetting/"
+    },
+    {
+     "title": "Strategic forgetting",
+     "url": "https://raskell.io/notes/strategic-forgetting/"
+    },
+    {
+     "title": "The job is choosing when to be deterministic",
+     "url": "https://raskell.io/notes/the-job-is-choosing-when-to-be-deterministic/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Unison",
    "url": "https://www.unison-lang.org/",
    "domain": "unison-lang.org",
@@ -6062,8 +7032,50 @@
   },
   {
    "kind": "link",
-   "title": "Software Is Made Between Commits",
-   "url": "https://zed.dev/blog/introducing-deltadb",
+   "title": "PROV-O: The PROV Ontology",
+   "url": "https://www.w3.org/TR/prov-o/",
+   "domain": "w3.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
+     "url": "https://raskell.io/articles/building-it-intelligence/"
+    },
+    {
+     "title": "Source Code Is the New Assembly",
+     "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Zed",
+   "url": "https://zed.dev/",
+   "domain": "zed.dev",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "The Constraint Moves: A Day at Agentic Engineering Days Zurich",
+     "url": "https://raskell.io/articles/agentic-engineering-days-zurich-2026/"
+    },
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    },
+    {
+     "title": "How I Work These Days",
+     "url": "https://raskell.io/articles/how-i-work-these-days/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Introducing Delta",
+   "url": "https://zed.dev/blog/introducing-delta",
    "domain": "zed.dev",
    "reference": true,
    "cited_in": [
@@ -6072,12 +7084,29 @@
      "url": "https://raskell.io/articles/agentic-engineering-days-zurich-2026/"
     },
     {
-     "title": "Testing DeltaDB",
-     "url": "https://raskell.io/notes/testing-deltadb/"
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
     },
     {
      "title": "The conversation is the workspace",
      "url": "https://raskell.io/notes/the-conversation-is-the-workspace/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Five-star open data",
+   "url": "https://5stardata.info/en/",
+   "domain": "5stardata.info",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "A maturity ladder for internal sources",
+     "url": "https://raskell.io/notes/a-maturity-ladder-for-internal-sources/"
+    },
+    {
+     "title": "The bottleneck is read access",
+     "url": "https://raskell.io/notes/the-bottleneck-is-read-access/"
     }
    ]
   },
@@ -6134,6 +7163,23 @@
   },
   {
    "kind": "link",
+   "title": "Universal Intelligence: A Definition of Machine Intelligence",
+   "url": "https://arxiv.org/abs/0712.3329",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "In vivo, not in vitro",
+     "url": "https://raskell.io/notes/in-vivo-not-in-vitro/"
+    },
+    {
+     "title": "Goals in a wide range of environments",
+     "url": "https://raskell.io/notes/goals-in-a-wide-range-of-environments/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
    "url": "https://arxiv.org/abs/2210.03629",
    "domain": "arxiv.org",
@@ -6142,6 +7188,23 @@
     {
      "title": "Board games already solved agent coordination",
      "url": "https://raskell.io/notes/board-games-already-solved-agent-coordination/"
+    },
+    {
+     "title": "Plan, then let go",
+     "url": "https://raskell.io/notes/plan-then-execute/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+   "url": "https://arxiv.org/abs/2506.08837",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Your Agents Are a Cluster",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     },
     {
      "title": "Plan, then let go",
@@ -6219,18 +7282,18 @@
   },
   {
    "kind": "link",
-   "title": "a site about it",
-   "url": "https://broodwar.live",
-   "domain": "broodwar.live",
-   "reference": false,
+   "title": "The C4 model",
+   "url": "https://c4model.com/",
+   "domain": "c4model.com",
+   "reference": true,
    "cited_in": [
     {
-     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
-     "url": "https://raskell.io/articles/almost-irrelevant/"
+     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
+     "url": "https://raskell.io/articles/building-it-intelligence/"
     },
     {
-     "title": "Win Everything, Control No One",
-     "url": "https://raskell.io/articles/win-everything-control-no-one/"
+     "title": "The enterprise context warehouse",
+     "url": "https://raskell.io/notes/the-enterprise-context-warehouse/"
     }
    ]
   },
@@ -6270,6 +7333,23 @@
   },
   {
    "kind": "link",
+   "title": "“must be deterministic”",
+   "url": "https://docs.temporal.io/workflow-definition",
+   "domain": "docs.temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    },
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Void Linux Handbook: XBPS",
    "url": "https://docs.voidlinux.org/xbps/index.html",
    "domain": "docs.voidlinux.org",
@@ -6282,6 +7362,40 @@
     {
      "title": "My OpenBSD journey: Getting it virtualized with libvirt (1)",
      "url": "https://raskell.io/articles/my-openbsd-journey-getting-it-virtualized-with-libvirt-1/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Type inference of all constructs and the next 15 months",
+   "url": "https://elixir-lang.org/blog/2026/01/09/type-inference-of-all-and-next-15/",
+   "domain": "elixir-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
+     "url": "https://raskell.io/articles/almost-irrelevant/"
+    },
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Elixir v1.20 released: now a gradually typed language",
+   "url": "https://elixir-lang.org/blog/2026/06/03/elixir-v1-20-0-released",
+   "domain": "elixir-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
+     "url": "https://raskell.io/articles/almost-irrelevant/"
+    },
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -6321,23 +7435,6 @@
   },
   {
    "kind": "link",
-   "title": "Gangsters: Organized Crime",
-   "url": "https://en.wikipedia.org/wiki/Gangsters:_Organized_Crime",
-   "domain": "en.wikipedia.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "My GOAT games",
-     "url": "https://raskell.io/notes/goat-games/"
-    },
-    {
-     "title": "Gangsters: Organized Crime, orders for the week",
-     "url": "https://raskell.io/notes/orders-for-the-week/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "SECI model",
    "url": "https://en.wikipedia.org/wiki/SECI_model_of_knowledge_dimensions",
    "domain": "en.wikipedia.org",
@@ -6350,6 +7447,40 @@
     {
      "title": "The River and the Canal",
      "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Skin in the Game: Hidden Asymmetries in Daily Life",
+   "url": "https://en.wikipedia.org/wiki/Skin_in_the_Game_(book)",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
+    },
+    {
+     "title": "The Original Data Company",
+     "url": "https://raskell.io/articles/the-original-data-company/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Making reliable distributed systems in the presence of software errors",
+   "url": "https://erlang.org/download/armstrong_thesis_2003.pdf",
+   "domain": "erlang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
+     "url": "https://raskell.io/articles/almost-irrelevant/"
+    },
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -6423,18 +7554,18 @@
   },
   {
    "kind": "link",
-   "title": "on GitHub",
-   "url": "https://github.com/raskell-io/kishi",
+   "title": "Driftscape",
+   "url": "https://github.com/raskell-io/driftscape",
    "domain": "github.com",
-   "reference": true,
+   "reference": false,
    "cited_in": [
     {
-     "title": "Three Parts and No Brain",
-     "url": "https://raskell.io/articles/three-parts-and-no-brain/"
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
     },
     {
-     "title": "Learning to Play",
-     "url": "https://raskell.io/articles/learning-to-play/"
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -6627,23 +7758,6 @@
   },
   {
    "kind": "link",
-   "title": "Vela",
-   "url": "https://github.com/raskell-io/vela",
-   "domain": "github.com",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "How AI Makes Bare Metal Viable Again",
-     "url": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/"
-    },
-    {
-     "title": "Mise ate my Makefile",
-     "url": "https://raskell.io/articles/mise-ate-my-makefile/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "Zentinel",
    "url": "https://github.com/zentinelproxy/zentinel",
    "domain": "github.com",
@@ -6661,69 +7775,35 @@
   },
   {
    "kind": "link",
-   "title": "Chopin",
-   "url": "https://githubnext.com/projects/chopin/",
-   "domain": "githubnext.com",
+   "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
+   "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+   "domain": "lamport.azurewebsites.net",
    "reference": true,
    "cited_in": [
     {
-     "title": "The Constraint Moves: A Day at Agentic Engineering Days Zurich",
-     "url": "https://raskell.io/articles/agentic-engineering-days-zurich-2026/"
+     "title": "Your Agents Are a Cluster",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     },
     {
-     "title": "The conversation is the workspace",
-     "url": "https://raskell.io/notes/the-conversation-is-the-workspace/"
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
     }
    ]
   },
   {
    "kind": "link",
-   "title": "Go 1 and the Future of Go Programs",
-   "url": "https://go.dev/doc/go1compat",
-   "domain": "go.dev",
+   "title": "llms.txt",
+   "url": "https://llmstxt.org/",
+   "domain": "llmstxt.org",
    "reference": true,
    "cited_in": [
     {
-     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
-     "url": "https://raskell.io/articles/almost-irrelevant/"
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     },
-    {
-     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
-     "url": "https://raskell.io/articles/building-it-intelligence/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Humankind",
-   "url": "https://humankind.plus",
-   "domain": "humankind.plus",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
-     "url": "https://raskell.io/articles/almost-irrelevant/"
-    },
-    {
-     "title": "I Stopped Writing Most of My Code",
-     "url": "https://raskell.io/talks/iat-13-basel/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Kurumi",
-   "url": "https://kurumi.raskell.io",
-   "domain": "kurumi.raskell.io",
-   "reference": false,
-   "cited_in": [
     {
      "title": "After PHP Gate: A Blueprint for the Static Web",
      "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
-    },
-    {
-     "title": "This Site Is Becoming a Map",
-     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
     }
    ]
   },
@@ -6763,23 +7843,6 @@
   },
   {
    "kind": "link",
-   "title": "Manabi",
-   "url": "https://manabi.raskell.io",
-   "domain": "manabi.raskell.io",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "After PHP Gate: A Blueprint for the Static Web",
-     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
-    },
-    {
-     "title": "This Site Is Becoming a Map",
-     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "mise",
    "url": "https://mise.jdx.dev/",
    "domain": "mise.jdx.dev",
@@ -6797,18 +7860,52 @@
   },
   {
    "kind": "link",
-   "title": "Model Context Protocol",
-   "url": "https://modelcontextprotocol.io/",
-   "domain": "modelcontextprotocol.io",
+   "title": "evergreen notes",
+   "url": "https://notes.andymatuschak.org/Evergreen_notes",
+   "domain": "notes.andymatuschak.org",
    "reference": true,
    "cited_in": [
     {
-     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
-     "url": "https://raskell.io/articles/building-it-intelligence/"
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
     },
     {
-     "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
-     "url": "https://raskell.io/articles/it-intelligence/"
+     "title": "This Site Is Becoming a Map",
+     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Paw &amp; Claw",
+   "url": "https://pawandclaw.raskell.io",
+   "domain": "pawandclaw.raskell.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
+    },
+    {
+     "title": "This Site Is Becoming a Map",
+     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Refrakt",
+   "url": "https://refrakt.raskell.io",
+   "domain": "refrakt.raskell.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    },
+    {
+     "title": "After PHP Gate: A Blueprint for the Static Web",
+     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
     }
    ]
   },
@@ -6831,6 +7928,23 @@
   },
   {
    "kind": "link",
+   "title": "Introducing NNUE Evaluation",
+   "url": "https://stockfishchess.org/blog/2020/introducing-nnue-evaluation/",
+   "domain": "stockfishchess.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "An Evaluation You Can Learn",
+     "url": "https://raskell.io/articles/an-evaluation-you-can-learn/"
+    },
+    {
+     "title": "Learning to Play",
+     "url": "https://raskell.io/articles/learning-to-play/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Temporal",
    "url": "https://temporal.io/",
    "domain": "temporal.io",
@@ -6843,6 +7957,40 @@
     {
      "title": "The River and the Canal",
      "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“In 2015, they reunited at Uber to co-create Cadence”",
+   "url": "https://temporal.io/about",
+   "domain": "temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    },
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "a terrarium",
+   "url": "https://terrarium.raskell.io",
+   "domain": "terrarium.raskell.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
+    },
+    {
+     "title": "Learning to Play",
+     "url": "https://raskell.io/articles/learning-to-play/"
     }
    ]
   },
@@ -6899,6 +8047,57 @@
   },
   {
    "kind": "link",
+   "title": "Building a C compiler with parallel Claudes",
+   "url": "https://www.anthropic.com/engineering/building-c-compiler",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "The Behavioural Turn in Software Engineering",
+     "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Building effective agents”",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "The River and the Canal",
+     "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Effective harnesses for long-running agents",
+   "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "The Behavioural Turn in Software Engineering",
+     "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Introducing Claude Opus 4.5",
    "url": "https://www.anthropic.com/news/claude-opus-4-5",
    "domain": "anthropic.com",
@@ -6916,6 +8115,74 @@
   },
   {
    "kind": "link",
+   "title": "The components of agent memory",
+   "url": "https://www.anthropic.com/research/components-of-agent-memory",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    },
+    {
+     "title": "Memory that dreams",
+     "url": "https://raskell.io/notes/memory-that-dreams/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Efficiently Updatable Neural-Network-based Evaluation Functions for Computer Shogi",
+   "url": "https://www.apply.computer-shogi.org/wcsc28/appeal/the_end_of_genesis_T.N.K.evolution_turbo_type_D/nnue.pdf",
+   "domain": "apply.computer-shogi.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "An Evaluation You Can Learn",
+     "url": "https://raskell.io/articles/an-evaluation-you-can-learn/"
+    },
+    {
+     "title": "Learning to Play",
+     "url": "https://raskell.io/articles/learning-to-play/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Programming a Computer for Playing Chess",
+   "url": "https://www.computerhistory.org/chess/doc-431614f6d9b4e/",
+   "domain": "computerhistory.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Learning to Play",
+     "url": "https://raskell.io/articles/learning-to-play/"
+    },
+    {
+     "title": "Shannon's wedge",
+     "url": "https://raskell.io/notes/shannons-wedge/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "sagas",
+   "url": "https://www.cs.princeton.edu/research/techreps/598",
+   "domain": "cs.princeton.edu",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    },
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Risk, Uncertainty, and Profit",
    "url": "https://www.econlib.org/library/Knight/knRUP.html",
    "domain": "econlib.org",
@@ -6928,6 +8195,23 @@
     {
      "title": "The River and the Canal",
      "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Erlang efficiency guide",
+   "url": "https://www.erlang.org/doc/system/eff_guide_processes.html",
+   "domain": "erlang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
+     "url": "https://raskell.io/articles/almost-irrelevant/"
+    },
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -6967,6 +8251,40 @@
   },
   {
    "kind": "link",
+   "title": "sleep-time compute",
+   "url": "https://www.letta.com/blog/sleep-time-compute",
+   "domain": "letta.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    },
+    {
+     "title": "Memory that dreams",
+     "url": "https://raskell.io/notes/memory-that-dreams/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Joachim Prinzbach",
+   "url": "https://www.linkedin.com/in/joachimprinzbach/",
+   "domain": "linkedin.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    },
+    {
+     "title": "Memory that dreams",
+     "url": "https://raskell.io/notes/memory-that-dreams/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "HashiCorp Nomad",
    "url": "https://www.nomadproject.io/",
    "domain": "nomadproject.io",
@@ -6996,23 +8314,6 @@
     {
      "title": "Hello and outlook",
      "url": "https://raskell.io/articles/hello-and-outlook/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "PROV-O: The PROV Ontology",
-   "url": "https://www.w3.org/TR/prov-o/",
-   "domain": "w3.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
-     "url": "https://raskell.io/articles/building-it-intelligence/"
-    },
-    {
-     "title": "Source Code Is the New Assembly",
-     "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
     }
    ]
   },
@@ -7358,35 +8659,31 @@
   },
   {
    "kind": "link",
-   "title": "Zed",
-   "url": "https://zed.dev/",
+   "title": "Replace PRs with Delta: Now in Public Beta",
+   "url": "https://zed.dev/blog/delta-public-beta",
    "domain": "zed.dev",
-   "reference": false,
+   "reference": true,
    "cited_in": [
     {
-     "title": "The Constraint Moves: A Day at Agentic Engineering Days Zurich",
-     "url": "https://raskell.io/articles/agentic-engineering-days-zurich-2026/"
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
     },
     {
-     "title": "How I Work These Days",
-     "url": "https://raskell.io/articles/how-i-work-these-days/"
+     "title": "Testing DeltaDB",
+     "url": "https://raskell.io/notes/testing-deltadb/"
     }
    ]
   },
   {
    "kind": "link",
-   "title": "Introducing Delta",
-   "url": "https://zed.dev/blog/introducing-delta",
-   "domain": "zed.dev",
+   "title": "Reinforcement Learning: An Introduction",
+   "url": "http://incompleteideas.net/book/the-book-2nd.html",
+   "domain": "incompleteideas.net",
    "reference": true,
    "cited_in": [
     {
-     "title": "The Constraint Moves: A Day at Agentic Engineering Days Zurich",
-     "url": "https://raskell.io/articles/agentic-engineering-days-zurich-2026/"
-    },
-    {
-     "title": "The conversation is the workspace",
-     "url": "https://raskell.io/notes/the-conversation-is-the-workspace/"
+     "title": "The Engine Plays Itself",
+     "url": "https://raskell.io/articles/the-engine-plays-itself/"
     }
    ]
   },
@@ -7504,6 +8801,32 @@
     {
      "title": "Building IT Intelligence: A Reference Implementation in One Repository",
      "url": "https://raskell.io/articles/building-it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "AGENTS.md",
+   "url": "https://agents.md/",
+   "domain": "agents.md",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Apache Airflow",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/index.html",
+   "domain": "airflow.apache.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -7691,19 +9014,6 @@
   },
   {
    "kind": "link",
-   "title": "Universal Intelligence: A Definition of Machine Intelligence",
-   "url": "https://arxiv.org/abs/0712.3329",
-   "domain": "arxiv.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "In vivo, not in vitro",
-     "url": "https://raskell.io/notes/in-vivo-not-in-vitro/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "A Novel Approach for Estimating Truck Factors",
    "url": "https://arxiv.org/abs/1604.06766",
    "domain": "arxiv.org",
@@ -7712,6 +9022,19 @@
     {
      "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
      "url": "https://raskell.io/articles/it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "A Conflict-Free Replicated JSON Datatype",
+   "url": "https://arxiv.org/abs/1608.03960",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
     }
    ]
   },
@@ -7808,6 +9131,19 @@
   },
   {
    "kind": "link",
+   "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+   "url": "https://arxiv.org/abs/2304.03442",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Wang et al., 2023",
    "url": "https://arxiv.org/abs/2305.17926",
    "domain": "arxiv.org",
@@ -7847,6 +9183,19 @@
   },
   {
    "kind": "link",
+   "title": "MemGPT: Towards LLMs as Operating Systems",
+   "url": "https://arxiv.org/abs/2310.08560",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Executable Code Actions Elicit Better LLM Agents",
    "url": "https://arxiv.org/abs/2402.01030",
    "domain": "arxiv.org",
@@ -7868,6 +9217,19 @@
     {
      "title": "Evaluation Closes the Loop",
      "url": "https://raskell.io/articles/evaluation-closes-the-loop/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+   "url": "https://arxiv.org/abs/2405.15793",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -7912,6 +9274,19 @@
   },
   {
    "kind": "link",
+   "title": "Why Do Multi-Agent LLM Systems Fail?",
+   "url": "https://arxiv.org/abs/2503.13657",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Your Agents Are a Cluster",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Testora",
    "url": "https://arxiv.org/abs/2503.18597v3",
    "domain": "arxiv.org",
@@ -7951,14 +9326,14 @@
   },
   {
    "kind": "link",
-   "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
-   "url": "https://arxiv.org/abs/2506.08837",
+   "title": "AutoCodeBench: Large Language Models are Automatic Code Benchmark Generators",
+   "url": "https://arxiv.org/abs/2508.09101",
    "domain": "arxiv.org",
    "reference": true,
    "cited_in": [
     {
-     "title": "Plan, then let go",
-     "url": "https://raskell.io/notes/plan-then-execute/"
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -8185,6 +9560,71 @@
   },
   {
    "kind": "link",
+   "title": "Automerge documentation",
+   "url": "https://automerge.org/docs/hello/",
+   "domain": "automerge.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "compacted snapshots",
+   "url": "https://automerge.org/docs/reference/under-the-hood/storage/",
+   "domain": "automerge.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Announcing Backstage",
+   "url": "https://backstage.io/blog/2020/03/16/announcing-backstage/",
+   "domain": "backstage.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "catalog-info.yaml",
+   "url": "https://backstage.io/docs/features/software-catalog/descriptor-format",
+   "domain": "backstage.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "What is Backstage?",
+   "url": "https://backstage.io/docs/overview/what-is-backstage",
+   "domain": "backstage.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "About basic income",
    "url": "https://basicincome.org/about-basic-income/",
    "domain": "basicincome.org",
@@ -8211,6 +9651,19 @@
   },
   {
    "kind": "link",
+   "title": "Introducing AX: Why Agent Experience Matters",
+   "url": "https://biilmann.blog/articles/introducing-ax",
+   "domain": "biilmann.blog",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "“Bitcoin: A Peer-to-Peer Electronic Cash System”",
    "url": "https://bitcoin.org/bitcoin.pdf",
    "domain": "bitcoin.org",
@@ -8219,6 +9672,32 @@
     {
      "title": "The Original Data Company",
      "url": "https://raskell.io/articles/the-original-data-company/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Introducing Markdown for Agents",
+   "url": "https://blog.cloudflare.com/markdown-for-agents/",
+   "domain": "blog.cloudflare.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Slashing agent token costs by 98% with RFC 9457-compliant error responses",
+   "url": "https://blog.cloudflare.com/rfc-9457-agent-error-pages/",
+   "domain": "blog.cloudflare.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -8315,14 +9794,40 @@
   },
   {
    "kind": "link",
-   "title": "The C4 model",
-   "url": "https://c4model.com/",
-   "domain": "c4model.com",
+   "title": "Rewriting Bun in Rust",
+   "url": "https://bun.com/blog/bun-in-rust",
+   "domain": "bun.com",
    "reference": true,
    "cited_in": [
     {
-     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
-     "url": "https://raskell.io/articles/building-it-intelligence/"
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Bun is joining Anthropic",
+   "url": "https://bun.com/blog/bun-joins-anthropic",
+   "domain": "bun.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Bun 1.4",
+   "url": "https://bun.com/blog/bun-v1.4",
+   "domain": "bun.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -8393,6 +9898,32 @@
   },
   {
    "kind": "link",
+   "title": "New in Claude Managed Agents: dreaming, outcomes, and multiagent orchestration",
+   "url": "https://claude.com/blog/new-in-claude-managed-agents",
+   "domain": "claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "gh api",
+   "url": "https://cli.github.com/manual/gh_api",
+   "domain": "cli.github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Claude in Chrome",
    "url": "https://code.claude.com/docs/en/chrome",
    "domain": "code.claude.com",
@@ -8427,6 +9958,19 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Don’t Build Multi-Agents",
+   "url": "https://cognition.com/blog/dont-build-multi-agents",
+   "domain": "cognition.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Your Agents Are a Cluster",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },
@@ -8510,6 +10054,19 @@
   },
   {
    "kind": "link",
+   "title": "Logical Physical Clocks and Consistent Snapshots in Globally Distributed Databases",
+   "url": "https://cse.buffalo.edu/tech-reports/2014-04.pdf",
+   "domain": "cse.buffalo.edu",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "curl",
    "url": "https://curl.se/",
    "domain": "curl.se",
@@ -8588,6 +10145,19 @@
   },
   {
    "kind": "link",
+   "title": "Designing Data-Intensive Applications",
+   "url": "https://dataintensive.net/",
+   "domain": "dataintensive.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Your Agents Are a Cluster",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Delta",
    "url": "https://delta.dev",
    "domain": "delta.dev",
@@ -8661,6 +10231,45 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Jira Cloud rate limiting",
+   "url": "https://developer.atlassian.com/cloud/jira/platform/rate-limiting/",
+   "domain": "developer.atlassian.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "retried up to five times",
+   "url": "https://developer.atlassian.com/cloud/jira/platform/webhooks/",
+   "domain": "developer.atlassian.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Forge manifest permissions",
+   "url": "https://developer.atlassian.com/platform/forge/manifest-reference/permissions/",
+   "domain": "developer.atlassian.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -8796,6 +10405,19 @@
   },
   {
    "kind": "link",
+   "title": "Using Rust to Scale Elixir for 11 Million Concurrent Users",
+   "url": "https://discord.com/blog/using-rust-to-scale-elixir-for-11-million-concurrent-users",
+   "domain": "discord.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Why Discord is switching from Go to Rust",
    "url": "https://discord.com/blog/why-discord-is-switching-from-go-to-rust",
    "domain": "discord.com",
@@ -8817,6 +10439,19 @@
     {
      "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
      "url": "https://raskell.io/articles/almost-irrelevant/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "rustc’s JSON",
+   "url": "https://doc.rust-lang.org/rustc/json.html",
+   "domain": "doc.rust-lang.org",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -8848,6 +10483,58 @@
   },
   {
    "kind": "link",
+   "title": "Choosing workflow type in Step Functions",
+   "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
+   "domain": "docs.aws.amazon.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Camunda 8 / Zeebe",
+   "url": "https://docs.camunda.io/docs/components/zeebe/zeebe-overview/",
+   "domain": "docs.camunda.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Architecture",
+   "url": "https://docs.dbos.dev/architecture",
+   "domain": "docs.dbos.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Clustering your application",
+   "url": "https://docs.fly.io/elixir/the-basics/clustering",
+   "domain": "docs.fly.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Stack",
    "url": "https://docs.haskellstack.org/",
    "domain": "docs.haskellstack.org",
@@ -8874,6 +10561,19 @@
   },
   {
    "kind": "link",
+   "title": "LangGraph persistence",
+   "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+   "domain": "docs.langchain.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "DGX Spark hardware overview",
    "url": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
    "domain": "docs.nvidia.com",
@@ -8887,6 +10587,32 @@
   },
   {
    "kind": "link",
+   "title": "SARIF 2.1.0",
+   "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html",
+   "domain": "docs.oasis-open.org",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Durable Execution",
+   "url": "https://docs.restate.dev/concepts/durable_execution",
+   "domain": "docs.restate.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "rust_decimal",
    "url": "https://docs.rs/rust_decimal/",
    "domain": "docs.rs",
@@ -8895,6 +10621,162 @@
     {
      "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
      "url": "https://raskell.io/articles/almost-irrelevant/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "ServiceNow",
+   "url": "https://docs.servicenow.com/",
+   "domain": "docs.servicenow.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The enterprise context warehouse",
+     "url": "https://raskell.io/notes/the-enterprise-context-warehouse/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Idempotent requests",
+   "url": "https://docs.stripe.com/api/idempotent_requests",
+   "domain": "docs.stripe.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Structurizr DSL",
+   "url": "https://docs.structurizr.com/dsl",
+   "domain": "docs.structurizr.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The enterprise context warehouse",
+     "url": "https://raskell.io/notes/the-enterprise-context-warehouse/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Versioning in Go",
+   "url": "https://docs.temporal.io/develop/go/versioning",
+   "domain": "docs.temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“A Workflow can sleep for days, months, or even years”",
+   "url": "https://docs.temporal.io/develop/go/workflows/timers",
+   "domain": "docs.temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "OpenAI Agents SDK integration guide",
+   "url": "https://docs.temporal.io/develop/python/integrations/openai-agents",
+   "domain": "docs.temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Retry Policies",
+   "url": "https://docs.temporal.io/encyclopedia/retry-policies",
+   "domain": "docs.temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Workflow message passing",
+   "url": "https://docs.temporal.io/encyclopedia/workflow-message-passing",
+   "domain": "docs.temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "endpoint",
+   "url": "https://docs.temporal.io/nexus",
+   "domain": "docs.temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Self-hosted production checklist",
+   "url": "https://docs.temporal.io/self-hosted-guide/production-checklist",
+   "domain": "docs.temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Workflow Execution",
+   "url": "https://docs.temporal.io/workflow-execution",
+   "domain": "docs.temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Workflow execution limits",
+   "url": "https://docs.temporal.io/workflow-execution/limits",
+   "domain": "docs.temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -8934,6 +10816,19 @@
     {
      "title": "Source Code Is the New Assembly",
      "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Yjs documentation",
+   "url": "https://docs.yjs.dev/",
+   "domain": "docs.yjs.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
     }
    ]
   },
@@ -8986,6 +10881,19 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "In vitro neurons learn and exhibit sentience when embodied in a simulated game-world",
+   "url": "https://doi.org/10.1016/j.neuron.2022.09.001",
+   "domain": "doi.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
     }
    ]
   },
@@ -9064,6 +10972,19 @@
     {
      "title": "Smell is pattern recognition",
      "url": "https://raskell.io/notes/smell-is-pattern-recognition/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Near Real-Time Peer-to-Peer Shared Editing on Extensible Data Types",
+   "url": "https://doi.org/10.1145/2957276.2957310",
+   "domain": "doi.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
     }
    ]
   },
@@ -9160,27 +11081,14 @@
   },
   {
    "kind": "link",
-   "title": "Type inference of all constructs and the next 15 months",
-   "url": "https://elixir-lang.org/blog/2026/01/09/type-inference-of-all-and-next-15/",
+   "title": "Type inference and narrowing with reverse arrows",
+   "url": "https://elixir-lang.org/blog/2026/11/10/inference-narrowing-reverse-arrows/",
    "domain": "elixir-lang.org",
    "reference": true,
    "cited_in": [
     {
-     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
-     "url": "https://raskell.io/articles/almost-irrelevant/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Elixir v1.20 released: now a gradually typed language",
-   "url": "https://elixir-lang.org/blog/2026/06/03/elixir-v1-20-0-released",
-   "domain": "elixir-lang.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
-     "url": "https://raskell.io/articles/almost-irrelevant/"
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -9558,6 +11466,19 @@
     {
      "title": "The River and the Canal",
      "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "fallacies of distributed computing",
+   "url": "https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Your Agents Are a Cluster",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },
@@ -10148,19 +12069,6 @@
   },
   {
    "kind": "link",
-   "title": "Skin in the Game",
-   "url": "https://en.wikipedia.org/wiki/Skin_in_the_Game_(book)",
-   "domain": "en.wikipedia.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The Original Data Company",
-     "url": "https://raskell.io/articles/the-original-data-company/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "smart contracts",
    "url": "https://en.wikipedia.org/wiki/Smart_contract",
    "domain": "en.wikipedia.org",
@@ -10473,19 +12381,6 @@
   },
   {
    "kind": "link",
-   "title": "Making reliable distributed systems in the presence of software errors",
-   "url": "https://erlang.org/download/armstrong_thesis_2003.pdf",
-   "domain": "erlang.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
-     "url": "https://raskell.io/articles/almost-irrelevant/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "EUR-Lex 2019/1024",
    "url": "https://eur-lex.europa.eu/eli/dir/2019/1024/oj",
    "domain": "eur-lex.europa.eu",
@@ -10598,6 +12493,19 @@
     {
      "title": "The agent factory",
      "url": "https://raskell.io/notes/the-agent-factory/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "How We Got to LiveView",
+   "url": "https://fly.io/blog/how-we-got-to-liveview/",
+   "domain": "fly.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -10720,6 +12628,19 @@
   },
   {
    "kind": "link",
+   "title": "uhlc",
+   "url": "https://github.com/atolab/uhlc-rs",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Starlark",
    "url": "https://github.com/bazelbuild/starlark",
    "domain": "github.com",
@@ -10793,6 +12714,45 @@
     {
      "title": "Traffic Replay as a Security Primitive",
      "url": "https://raskell.io/articles/traffic-replay-as-a-security-primitive/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "GitHub MCP Server",
+   "url": "https://github.com/github/github-mcp-server",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "open source repository",
+   "url": "https://github.com/githubnext/chopin",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "architecture notes",
+   "url": "https://github.com/githubnext/chopin/blob/main/docs/architecture.md",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
     }
    ]
   },
@@ -10889,6 +12849,32 @@
   },
   {
    "kind": "link",
+   "title": "put Next.js support into maintenance mode",
+   "url": "https://github.com/module-federation/core/issues/3153",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "oapi-codegen",
+   "url": "https://github.com/oapi-codegen/oapi-codegen",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "github.com/ogulcancelik/herdr",
    "url": "https://github.com/ogulcancelik/herdr",
    "domain": "github.com",
@@ -10910,6 +12896,19 @@
     {
      "title": "Shiioo, Re-imagined, and the Home AI Lab It Runs On",
      "url": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Rewrite Bun in Rust",
+   "url": "https://github.com/oven-sh/bun/pull/30412",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -10949,19 +12948,6 @@
     {
      "title": "Traffic Replay as a Security Primitive",
      "url": "https://raskell.io/articles/traffic-replay-as-a-security-primitive/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Aqueduct",
-   "url": "https://github.com/raskell-io/aqueduct",
-   "domain": "github.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
-     "url": "https://raskell.io/articles/building-it-intelligence/"
     }
    ]
   },
@@ -11032,6 +13018,19 @@
   },
   {
    "kind": "link",
+   "title": "documentation on AI and the agent",
+   "url": "https://github.com/raskell-io/kurumi/blob/main/docs/ai.md",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Refrakt",
    "url": "https://github.com/raskell-io/refrakt",
    "domain": "github.com",
@@ -11040,6 +13039,19 @@
     {
      "title": "Mise ate my Makefile",
      "url": "https://raskell.io/articles/mise-ate-my-makefile/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "RoboGym",
+   "url": "https://github.com/raskell-io/robogym",
+   "domain": "github.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
     }
    ]
   },
@@ -11162,6 +13174,19 @@
   },
   {
    "kind": "link",
+   "title": "post-11",
+   "url": "https://github.com/raskell-io/the-agent-platform-handbook/tree/post-11",
+   "domain": "github.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "raskell.io source",
    "url": "https://github.com/raskell-io/www.raskell.io",
    "domain": "github.com",
@@ -11175,6 +13200,58 @@
   },
   {
    "kind": "link",
+   "title": "Business Source License",
+   "url": "https://github.com/restatedev/restate/blob/main/LICENSE",
+   "domain": "github.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Rustler",
+   "url": "https://github.com/rusterlium/rustler",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Cobra",
+   "url": "https://github.com/spf13/cobra",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Stripe CLI resource command generation",
+   "url": "https://github.com/stripe/stripe-cli/blob/master/pkg/gen/gen_resources_cmds.go",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "LiteFS",
    "url": "https://github.com/superfly/litefs",
    "domain": "github.com",
@@ -11183,6 +13260,32 @@
     {
      "title": "Edge Systems Are the New Backend",
      "url": "https://raskell.io/articles/edge-systems-are-the-new-backend/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "server is MIT licensed",
+   "url": "https://github.com/temporalio/temporal",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Authorization Bypass in Next.js Middleware, CVE-2025-29927",
+   "url": "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -11305,6 +13408,19 @@
   },
   {
    "kind": "link",
+   "title": "The Soul of Erlang and Elixir",
+   "url": "https://gotopia.tech/sessions/712/the-soul-of-erlang-and-elixir",
+   "domain": "gotopia.tech",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "A comprehensive study of CRDTs",
    "url": "https://hal.inria.fr/inria-00555588/document",
    "domain": "hal.inria.fr",
@@ -11331,6 +13447,45 @@
   },
   {
    "kind": "link",
+   "title": "package page",
+   "url": "https://hex.pm/packages/oban",
+   "domain": "hex.pm",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Ecto.Repo",
+   "url": "https://hexdocs.pm/ecto/Ecto.Repo.html",
+   "domain": "hexdocs.pm",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Ecto",
+   "url": "https://hexdocs.pm/ecto/Ecto.html",
+   "domain": "hexdocs.pm",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "gradual set-theoretic types",
    "url": "https://hexdocs.pm/elixir/gradual-set-theoretic-types.html",
    "domain": "hexdocs.pm",
@@ -11339,6 +13494,45 @@
     {
      "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
      "url": "https://raskell.io/articles/almost-irrelevant/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Oban",
+   "url": "https://hexdocs.pm/oban/Oban.html",
+   "domain": "hexdocs.pm",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Overview",
+   "url": "https://hexdocs.pm/phoenix/overview.html",
+   "domain": "hexdocs.pm",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Welcome",
+   "url": "https://hexdocs.pm/phoenix_live_view/welcome.html",
+   "domain": "hexdocs.pm",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -11500,6 +13694,32 @@
   },
   {
    "kind": "link",
+   "title": "Conflict-free Replicated Data Types",
+   "url": "https://inria.hal.science/hal-00932836",
+   "domain": "inria.hal.science",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "A comprehensive study of Convergent and Commutative Replicated Data Types",
+   "url": "https://inria.hal.science/inria-00555588",
+   "domain": "inria.hal.science",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "has the sharpest version",
    "url": "https://isaacvando.pages.dev/nondeterminisms-not-the-problem",
    "domain": "isaacvando.pages.dev",
@@ -11552,6 +13772,19 @@
   },
   {
    "kind": "link",
+   "title": "Kamal",
+   "url": "https://kamal-deploy.org/",
+   "domain": "kamal-deploy.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Koka",
    "url": "https://koka-lang.github.io/koka/doc/index.html",
    "domain": "koka-lang.github.io",
@@ -11578,6 +13811,32 @@
   },
   {
    "kind": "link",
+   "title": "The Byzantine Generals Problem",
+   "url": "https://lamport.azurewebsites.net/pubs/byz.pdf",
+   "domain": "lamport.azurewebsites.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Your Agents Are a Cluster",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "an email in May 1987",
+   "url": "https://lamport.azurewebsites.net/pubs/distributed-system.txt",
+   "domain": "lamport.azurewebsites.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Your Agents Are a Cluster",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Opinion (Justia, Doc. 598)",
    "url": "https://law.justia.com/cases/federal/district-courts/california/candce/3:2023cv03417/415175/598/",
    "domain": "law.justia.com",
@@ -11599,6 +13858,19 @@
     {
      "title": "Source Code Is the New Assembly",
      "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Durable orchestrations",
+   "url": "https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-orchestrations",
+   "domain": "learn.microsoft.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
     }
    ]
   },
@@ -11690,19 +13962,6 @@
     {
      "title": "Building IT Intelligence: A Reference Implementation in One Repository",
      "url": "https://raskell.io/articles/building-it-intelligence/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "llms.txt",
-   "url": "https://llmstxt.org/",
-   "domain": "llmstxt.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "After PHP Gate: A Blueprint for the Static Web",
-     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
     }
    ]
   },
@@ -11851,6 +14110,19 @@
   },
   {
    "kind": "link",
+   "title": "Microservices and the First Law of Distributed Objects",
+   "url": "https://martinfowler.com/articles/distributed-objects-microservices.html",
+   "domain": "martinfowler.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Your Agents Are a Cluster",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Strangler Fig Application",
    "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
    "domain": "martinfowler.com",
@@ -11955,6 +14227,19 @@
   },
   {
    "kind": "link",
+   "title": "“Assembles a self-contained release”",
+   "url": "https://mix.hexdocs.pm/Mix.Tasks.Release.html",
+   "domain": "mix.hexdocs.pm",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "MLIR",
    "url": "https://mlir.llvm.org/",
    "domain": "mlir.llvm.org",
@@ -11963,6 +14248,32 @@
     {
      "title": "Source Code Is the New Assembly",
      "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "schema",
+   "url": "https://modelcontextprotocol.io/specification/2026-07-28/schema",
+   "domain": "modelcontextprotocol.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "tools",
+   "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "domain": "modelcontextprotocol.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -12059,14 +14370,53 @@
   },
   {
    "kind": "link",
-   "title": "Hacker News discussion",
-   "url": "https://news.ycombinator.com/item?id=50235780",
-   "domain": "news.ycombinator.com",
+   "title": "6 advisories in 2024, 14 in 2025, and 51 in 2026",
+   "url": "https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure",
+   "domain": "nextjs.org",
    "reference": true,
    "cited_in": [
     {
-     "title": "Strategic forgetting",
-     "url": "https://raskell.io/notes/strategic-forgetting/"
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "renamed middleware to proxy.ts",
+   "url": "https://nextjs.org/blog/next-16",
+   "domain": "nextjs.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "data security guide",
+   "url": "https://nextjs.org/docs/app/guides/data-security",
+   "domain": "nextjs.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "multi-zones",
+   "url": "https://nextjs.org/docs/app/guides/multi-zones",
+   "domain": "nextjs.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -12106,19 +14456,6 @@
     {
      "title": "Mise ate my Makefile",
      "url": "https://raskell.io/articles/mise-ate-my-makefile/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "evergreen notes",
-   "url": "https://notes.andymatuschak.org/Evergreen_notes",
-   "domain": "notes.andymatuschak.org",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "This Site Is Becoming a Map",
-     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
     }
    ]
   },
@@ -12197,6 +14534,32 @@
     {
      "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
      "url": "https://raskell.io/articles/almost-irrelevant/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Oban Web became open source",
+   "url": "https://oban.pro/articles/oss-web-and-new-oban",
+   "domain": "oban.pro",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "$150 a month",
+   "url": "https://oban.pro/pricing",
+   "domain": "oban.pro",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -12306,19 +14669,6 @@
   },
   {
    "kind": "link",
-   "title": "Paw &amp; Claw",
-   "url": "https://pawandclaw.raskell.io",
-   "domain": "pawandclaw.raskell.io",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "This Site Is Becoming a Map",
-     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "From Worm to Human: Scaling Brain Emulation",
    "url": "https://pdf.isaak.net/scaling-emulations",
    "domain": "pdf.isaak.net",
@@ -12345,6 +14695,58 @@
   },
   {
    "kind": "link",
+   "title": "Phoenix.LiveDashboard",
+   "url": "https://phoenix-live-dashboard.hexdocs.pm/Phoenix.LiveDashboard.html",
+   "domain": "phoenix-live-dashboard.hexdocs.pm",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Phoenix.PubSub",
+   "url": "https://phoenix-pubsub.hexdocs.pm/Phoenix.PubSub.html",
+   "domain": "phoenix-pubsub.hexdocs.pm",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Phoenix.Tracker",
+   "url": "https://phoenix-pubsub.hexdocs.pm/Phoenix.Tracker.html",
+   "domain": "phoenix-pubsub.hexdocs.pm",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "mix phx.gen.auth",
+   "url": "https://phoenix.hexdocs.pm/mix_phx_gen_auth.html",
+   "domain": "phoenix.hexdocs.pm",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Physics World",
    "url": "https://physicsworld.com/a/tim-berners-lee-why-the-inventor-of-the-web-is-optimistic-idealistic-and-perhaps-a-little-naive/",
    "domain": "physicsworld.com",
@@ -12353,6 +14755,19 @@
     {
      "title": "The Web Was the Training Set",
      "url": "https://raskell.io/articles/the-web-was-the-training-set/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "package workflow",
+   "url": "https://pkg.go.dev/go.temporal.io/sdk/workflow",
+   "domain": "pkg.go.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -12449,6 +14864,19 @@
   },
   {
    "kind": "link",
+   "title": "ArchiMate 3 specification",
+   "url": "https://pubs.opengroup.org/architecture/archimate3-doc/",
+   "domain": "pubs.opengroup.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The enterprise context warehouse",
+     "url": "https://raskell.io/notes/the-enterprise-context-warehouse/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Solo Modes in Board Games, Part Two: Automa",
    "url": "https://punchboard.co.uk/blog-solo-modes-in-board-games-part-two-automa/",
    "domain": "punchboard.co.uk",
@@ -12488,6 +14916,32 @@
   },
   {
    "kind": "link",
+   "title": "In Search of an Understandable Consensus Algorithm",
+   "url": "https://raft.github.io/raft.pdf",
+   "domain": "raft.github.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Your Agents Are a Cluster",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Rainbow River",
+   "url": "https://rainbowriver.raskell.io",
+   "domain": "rainbowriver.raskell.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "From Cloud Native to AI Native",
    "url": "https://re-cinq.com/whitepapers",
    "domain": "re-cinq.com",
@@ -12501,14 +14955,27 @@
   },
   {
    "kind": "link",
-   "title": "Refrakt",
-   "url": "https://refrakt.raskell.io",
-   "domain": "refrakt.raskell.io",
-   "reference": false,
+   "title": "Critical Security Vulnerability in React Server Components",
+   "url": "https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components",
+   "domain": "react.dev",
+   "reference": true,
    "cited_in": [
     {
-     "title": "After PHP Gate: A Blueprint for the Static Web",
-     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Making Operation-based CRDTs Operation-based",
+   "url": "https://repositorio.inesctec.pt/server/api/core/bitstreams/b3895e16-abb3-4e21-b7e7-265d405660cf/content",
+   "domain": "repositorio.inesctec.pt",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
     }
    ]
   },
@@ -12522,6 +14989,58 @@
     {
      "title": "Patents Per Capita Is a Vanity Metric",
      "url": "https://raskell.io/articles/patents-per-capita-is-a-vanity-metric/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "What is AX (Agent Experience) and how to improve it",
+   "url": "https://resend.com/blog/agent-experience",
+   "domain": "resend.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Salesforce Developer Limits and Allocations Quick Reference",
+   "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_app_limits_cheatsheet.pdf",
+   "domain": "resources.docs.salesforce.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Why we built Restate",
+   "url": "https://restate.dev/blog/why-we-built-restate/",
+   "domain": "restate.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Pattern: Backends For Frontends",
+   "url": "https://samnewman.io/patterns/architectural/bff/",
+   "domain": "samnewman.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -12566,6 +15085,45 @@
   },
   {
    "kind": "link",
+   "title": "cross-scope privileges",
+   "url": "https://servicenow.github.io/sdk/guides/cross-scope-privilege-guide",
+   "domain": "servicenow.github.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "access scopes",
+   "url": "https://shopify.dev/docs/api/usage/access-scopes",
+   "domain": "shopify.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "quoted by Simon Willison",
+   "url": "https://simonwillison.net/2025/Jun/27/context-engineering/",
+   "domain": "simonwillison.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "put the question",
    "url": "https://simonwillison.net/2026/Feb/7/software-factory/",
    "domain": "simonwillison.net",
@@ -12605,6 +15163,32 @@
   },
   {
    "kind": "link",
+   "title": "the OpenAPI Specification",
+   "url": "https://spec.openapis.org/oas/latest.html",
+   "domain": "spec.openapis.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The warehouse knows the network",
+     "url": "https://raskell.io/notes/the-warehouse-knows-the-network/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "SPIFFE",
+   "url": "https://spiffe.io/",
+   "domain": "spiffe.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agents are their own principals",
+     "url": "https://raskell.io/notes/agents-are-their-own-principals/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "sql.js",
    "url": "https://sql.js.org/",
    "domain": "sql.js.org",
@@ -12631,19 +15215,6 @@
   },
   {
    "kind": "link",
-   "title": "Introducing NNUE Evaluation",
-   "url": "https://stockfishchess.org/blog/2020/introducing-nnue-evaluation/",
-   "domain": "stockfishchess.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Learning to Play",
-     "url": "https://raskell.io/articles/learning-to-play/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "Supabase",
    "url": "https://supabase.com/",
    "domain": "supabase.com",
@@ -12657,6 +15228,19 @@
   },
   {
    "kind": "link",
+   "title": "Stack Overflow Developer Survey 2025",
+   "url": "https://survey.stackoverflow.co/2025/technology/",
+   "domain": "survey.stackoverflow.co",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "SvelteKit",
    "url": "https://svelte.dev/docs/kit",
    "domain": "svelte.dev",
@@ -12665,6 +15249,19 @@
     {
      "title": "After PHP Gate: A Blueprint for the Static Web",
      "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "CNCF platforms white paper",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "domain": "tag-app-delivery.cncf.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -12696,6 +15293,19 @@
   },
   {
    "kind": "link",
+   "title": "Team Topologies: Key Concepts",
+   "url": "https://teamtopologies.com/key-concepts",
+   "domain": "teamtopologies.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "“Elon Musk agrees that we’ve exhausted AI training data”",
    "url": "https://techcrunch.com/2025/01/08/elon-musk-agrees-that-weve-exhausted-ai-training-data/",
    "domain": "techcrunch.com",
@@ -12722,14 +15332,66 @@
   },
   {
    "kind": "link",
-   "title": "a terrarium",
-   "url": "https://terrarium.raskell.io",
-   "domain": "terrarium.raskell.io",
-   "reference": false,
+   "title": "You don’t need to build a new reliability system for every AI Framework",
+   "url": "https://temporal.io/blog/ai-framework-integrations",
+   "domain": "temporal.io",
+   "reference": true,
    "cited_in": [
     {
-     "title": "Learning to Play",
-     "url": "https://raskell.io/articles/learning-to-play/"
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "announcement of Nexus",
+   "url": "https://temporal.io/blog/announcing-nexus-connect-temporal-applications-across-isolated-namespaces",
+   "domain": "temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "generally available since March 2025",
+   "url": "https://temporal.io/blog/replay-2025-product-announcements",
+   "domain": "temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Saga design pattern explained",
+   "url": "https://temporal.io/blog/saga-pattern-made-easy",
+   "domain": "temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "from $50 per million actions",
+   "url": "https://temporal.io/pricing",
+   "domain": "temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -12795,6 +15457,19 @@
     {
      "title": "How CRISPR works",
      "url": "https://raskell.io/notes/how-crispr-works/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Tidewave",
+   "url": "https://tidewave.ai/",
+   "domain": "tidewave.ai",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -12899,6 +15574,19 @@
     {
      "title": "The Original Data Company",
      "url": "https://raskell.io/articles/the-original-data-company/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Rate limiting for requests from Integration API",
+   "url": "https://updates.leanix.net/announcements/rate-limiting-for-requests-from-integration-api",
+   "domain": "updates.leanix.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -13099,6 +15787,19 @@
   },
   {
    "kind": "link",
+   "title": "“The One Person Framework”",
+   "url": "https://world.hey.com/dhh/the-one-person-framework-711e6318",
+   "domain": "world.hey.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Sonnet 4.5 card",
    "url": "https://www-cdn.anthropic.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf",
    "domain": "www-cdn.anthropic.com",
@@ -13216,6 +15917,19 @@
   },
   {
    "kind": "link",
+   "title": "/llms.txt: a proposal to provide information to help LLMs use websites",
+   "url": "https://www.answer.ai/posts/2024-09-03-llmstxt.html",
+   "domain": "answer.ai",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Claude Code",
    "url": "https://www.anthropic.com/claude-code",
    "domain": "anthropic.com",
@@ -13281,40 +15995,27 @@
   },
   {
    "kind": "link",
-   "title": "built a C compiler",
-   "url": "https://www.anthropic.com/engineering/building-c-compiler",
-   "domain": "anthropic.com",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "The Behavioural Turn in Software Engineering",
-     "url": "https://raskell.io/articles/the-behavioural-turn/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "“Building effective agents”",
-   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "title": "Code execution with MCP: Building more efficient agents",
+   "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
    "domain": "anthropic.com",
    "reference": true,
    "cited_in": [
     {
-     "title": "The River and the Canal",
-     "url": "https://raskell.io/articles/the-river-and-the-canal/"
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
   {
    "kind": "link",
-   "title": "describes agents",
-   "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+   "title": "Effective context engineering for AI agents",
+   "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
    "domain": "anthropic.com",
-   "reference": false,
+   "reference": true,
    "cited_in": [
     {
-     "title": "The Behavioural Turn in Software Engineering",
-     "url": "https://raskell.io/articles/the-behavioural-turn/"
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -13333,6 +16034,32 @@
   },
   {
    "kind": "link",
+   "title": "How we built our multi-agent research system",
+   "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Your Agents Are a Cluster",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Writing effective tools for agents, with agents",
+   "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Project Glasswing",
    "url": "https://www.anthropic.com/glasswing",
    "domain": "anthropic.com",
@@ -13346,14 +16073,27 @@
   },
   {
    "kind": "link",
-   "title": "The components of agent memory",
-   "url": "https://www.anthropic.com/research/components-of-agent-memory",
+   "title": "Agent Skills",
+   "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
+   "domain": "anthropic.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Redesigning source control at Anthropic",
+   "url": "https://www.anthropic.com/research/redesigning-source-control",
    "domain": "anthropic.com",
    "reference": true,
    "cited_in": [
     {
-     "title": "Memory that dreams",
-     "url": "https://raskell.io/notes/memory-that-dreams/"
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -13367,19 +16107,6 @@
     {
      "title": "Shiioo, Re-imagined, and the Home AI Lab It Runs On",
      "url": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Efficiently Updatable Neural-Network-based Evaluation Functions for Computer Shogi",
-   "url": "https://www.apply.computer-shogi.org/wcsc28/appeal/the_end_of_genesis_T.N.K.evolution_turbo_type_D/nnue.pdf",
-   "domain": "apply.computer-shogi.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Learning to Play",
-     "url": "https://raskell.io/articles/learning-to-play/"
     }
    ]
   },
@@ -13476,6 +16203,19 @@
   },
   {
    "kind": "link",
+   "title": "NNUE",
+   "url": "https://www.chessprogramming.org/NNUE",
+   "domain": "chessprogramming.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "An Evaluation You Can Learn",
+     "url": "https://raskell.io/articles/an-evaluation-you-can-learn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "PeSTO’s evaluation function",
    "url": "https://www.chessprogramming.org/PeSTO%27s_Evaluation_Function",
    "domain": "chessprogramming.org",
@@ -13541,14 +16281,14 @@
   },
   {
    "kind": "link",
-   "title": "Programming a Computer for Playing Chess",
-   "url": "https://www.computerhistory.org/chess/doc-431614f6d9b4e/",
-   "domain": "computerhistory.org",
+   "title": "Sagas",
+   "url": "https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf",
+   "domain": "cs.cornell.edu",
    "reference": true,
    "cited_in": [
     {
-     "title": "Learning to Play",
-     "url": "https://raskell.io/articles/learning-to-play/"
+     "title": "Your Agents Are a Cluster",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },
@@ -13619,19 +16359,6 @@
   },
   {
    "kind": "link",
-   "title": "The State of Context Engineering",
-   "url": "https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html",
-   "domain": "dbreunig.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Strategic forgetting",
-     "url": "https://raskell.io/notes/strategic-forgetting/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "deutsche-digitale-bibliothek.de",
    "url": "https://www.deutsche-digitale-bibliothek.de/?lang=en",
    "domain": "deutsche-digitale-bibliothek.de",
@@ -13697,6 +16424,19 @@
   },
   {
    "kind": "link",
+   "title": "erl_nif documentation",
+   "url": "https://www.erlang.org/doc/apps/erts/erl_nif.html",
+   "domain": "erlang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "OTP Design Principles",
    "url": "https://www.erlang.org/doc/system/design_principles.html",
    "domain": "erlang.org",
@@ -13710,14 +16450,27 @@
   },
   {
    "kind": "link",
-   "title": "Erlang efficiency guide",
-   "url": "https://www.erlang.org/doc/system/eff_guide_processes.html",
+   "title": "a crash in a NIF",
+   "url": "https://www.erlang.org/doc/system/nif.html",
    "domain": "erlang.org",
-   "reference": false,
+   "reference": true,
    "cited_in": [
     {
-     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
-     "url": "https://raskell.io/articles/almost-irrelevant/"
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Supervisor Behaviour",
+   "url": "https://www.erlang.org/doc/system/sup_princ.html",
+   "domain": "erlang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -13931,6 +16684,32 @@
   },
   {
    "kind": "link",
+   "title": "Project Cambria: Translate your data with lenses",
+   "url": "https://www.inkandswitch.com/cambria/",
+   "domain": "inkandswitch.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Local-first software: You own your data, in spite of the cloud",
+   "url": "https://www.inkandswitch.com/essay/local-first/",
+   "domain": "inkandswitch.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Local-first software",
    "url": "https://www.inkandswitch.com/local-first/",
    "domain": "inkandswitch.com",
@@ -13970,6 +16749,19 @@
   },
   {
    "kind": "link",
+   "title": "LeanIX",
+   "url": "https://www.leanix.net/en/",
+   "domain": "leanix.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The enterprise context warehouse",
+     "url": "https://raskell.io/notes/the-enterprise-context-warehouse/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "letsboot.ch",
    "url": "https://www.letsboot.ch/",
    "domain": "letsboot.ch",
@@ -13978,19 +16770,6 @@
     {
      "title": "The Constraint Moves: A Day at Agentic Engineering Days Zurich",
      "url": "https://raskell.io/articles/agentic-engineering-days-zurich-2026/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Sleep-time Compute",
-   "url": "https://www.letta.com/blog/sleep-time-compute",
-   "domain": "letta.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Memory that dreams",
-     "url": "https://raskell.io/notes/memory-that-dreams/"
     }
    ]
   },
@@ -14009,14 +16788,27 @@
   },
   {
    "kind": "link",
-   "title": "Joachim Prinzbach",
-   "url": "https://www.linkedin.com/in/joachimprinzbach/",
-   "domain": "linkedin.com",
-   "reference": false,
+   "title": "Linux Foundation Announces the Formation of the Agentic AI Foundation",
+   "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation",
+   "domain": "linuxfoundation.org",
+   "reference": true,
    "cited_in": [
     {
-     "title": "Memory that dreams",
-     "url": "https://raskell.io/notes/memory-that-dreams/"
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Elixir in Action",
+   "url": "https://www.manning.com/books/elixir-in-action-second-edition",
+   "domain": "manning.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -14295,6 +17087,32 @@
   },
   {
    "kind": "link",
+   "title": "Phoenix 1.8.0 released!",
+   "url": "https://www.phoenixframework.org/blog/phoenix-1-8-released",
+   "domain": "phoenixframework.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Phoenix LiveView 1.0.0 is here!",
+   "url": "https://www.phoenixframework.org/blog/phoenix-liveview-1.0-released",
+   "domain": "phoenixframework.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "The Road to 2 Million Websocket Connections in Phoenix",
    "url": "https://www.phoenixframework.org/blog/the-road-to-2-million-websocket-connections",
    "domain": "phoenixframework.org",
@@ -14329,6 +17147,19 @@
     {
      "title": "The Web Was the Training Set",
      "url": "https://raskell.io/articles/the-web-was-the-training-set/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "port.io",
+   "url": "https://www.port.io/",
+   "domain": "port.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -14373,6 +17204,19 @@
   },
   {
    "kind": "link",
+   "title": "Self-hosted Temporal lessons: Outgrowing Postgres and moving to Cassandra",
+   "url": "https://www.quo.com/blog/postgres-to-cassandra/",
+   "domain": "quo.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "[Guide] How to setup QEMU/KVM emulation on Void Linux",
    "url": "https://www.reddit.com/r/voidlinux/comments/ghwvv5/guide_how_to_setup_qemukvm_emulation_on_void_linux/",
    "domain": "reddit.com",
@@ -14407,6 +17251,19 @@
     {
      "title": "After PHP Gate: A Blueprint for the Static Web",
      "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "RFC 9457: Problem Details for HTTP APIs",
+   "url": "https://www.rfc-editor.org/rfc/rfc9457",
+   "domain": "rfc-editor.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -14477,6 +17334,19 @@
   },
   {
    "kind": "link",
+   "title": "A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play",
+   "url": "https://www.science.org/doi/10.1126/science.aar6404",
+   "domain": "science.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Engine Plays Itself",
+     "url": "https://raskell.io/articles/the-engine-plays-itself/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Auto-install OpenBSD on QEMU",
    "url": "https://www.skreutz.com/posts/autoinstall-openbsd-on-qemu/",
    "domain": "skreutz.com",
@@ -14537,6 +17407,19 @@
     {
      "title": "This Site Is Becoming a Map",
      "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Zig creator calls Bun’s Claude Rust rewrite “unreviewed slop”",
+   "url": "https://www.theregister.com/devops/2026/07/14/zig-creator-calls-buns-claude-rust-rewrite-unreviewed-slop/5270743",
+   "domain": "theregister.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -14698,6 +17581,19 @@
   },
   {
    "kind": "link",
+   "title": "Seeing Like a State",
+   "url": "https://yalebooks.yale.edu/book/9780300078152/seeing-like-a-state/",
+   "domain": "yalebooks.yale.edu",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "A taxonomy agents can read",
+     "url": "https://raskell.io/notes/a-taxonomy-agents-can-read/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Yjs",
    "url": "https://yjs.dev/",
    "domain": "yjs.dev",
@@ -14711,14 +17607,14 @@
   },
   {
    "kind": "link",
-   "title": "Replace PRs with Delta",
-   "url": "https://zed.dev/blog/delta-public-beta",
+   "title": "How CRDTs make multiplayer text editing part of Zed’s DNA",
+   "url": "https://zed.dev/blog/crdts",
    "domain": "zed.dev",
-   "reference": false,
+   "reference": true,
    "cited_in": [
     {
-     "title": "Testing DeltaDB",
-     "url": "https://raskell.io/notes/testing-deltadb/"
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
     }
    ]
   },

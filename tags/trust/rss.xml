@@ -75,6 +75,16 @@
 </description>
       </item>
       <item>
+          <title>A prediction wrapped in a promise</title>
+          <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/a-prediction-wrapped-in-a-promise/</link>
+          <guid>https://raskell.io/notes/a-prediction-wrapped-in-a-promise/</guid>
+          <description xml:base="https://raskell.io/notes/a-prediction-wrapped-in-a-promise/">&lt;p&gt;Look at an insurance policy as an engineer would and it has two parts. Inside is a prediction: how likely this house is to burn, this car to crash, this person to live past eighty, and what it would cost. Around it is a promise: if the bad outcome happens to you, the insurer pays. The price connects the two, and the whole craft of the business is making the prediction good enough that the price holds across thousands of customers, which is the law of large numbers doing its job.&lt;&#x2F;p&gt;
+&lt;p&gt;It has looked like this since Edmond Halley built a life table from the birth and death records of Breslau in 1693 and used it to price annuities: a dataset, a model fitted to it, and a price derived from the model. Underwriting, pricing, reserving and reinsurance are all versions of the same thing. That is why I called insurers &lt;a href=&quot;&#x2F;articles&#x2F;the-original-data-company&#x2F;&quot;&gt;the original data company&lt;&#x2F;a&gt;. The balance sheet makes the promise credible; the model is what is actually being sold.&lt;&#x2F;p&gt;
+</description>
+      </item>
+      <item>
           <title>I wrote a short book about peace</title>
           <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
           <author>Unknown</author>
@@ -91,6 +101,37 @@
 &lt;li&gt;Sun Tzu, &lt;em&gt;The Art of War&lt;&#x2F;em&gt;.&lt;&#x2F;li&gt;
 &lt;li&gt;Kahlil Gibran, &lt;em&gt;The Prophet&lt;&#x2F;em&gt;.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
+</description>
+      </item>
+      <item>
+          <title>Trust is earned by sameness</title>
+          <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/trust-is-earned-by-sameness/</link>
+          <guid>https://raskell.io/notes/trust-is-earned-by-sameness/</guid>
+          <description xml:base="https://raskell.io/notes/trust-is-earned-by-sameness/">&lt;p&gt;Niklas Luhmann separated personal trust, in someone you know, from system trust, in institutions you rely on without knowing anyone inside them. Nobody trusts their bank because they trust the clerk; they trust it because it behaves the same way regardless of the clerk. System trust is earned by sameness, and the things we trust most in computing earn it the same way: a compiler that turns the same source into the same binary, a lockfile that resolves to the same dependencies, a workflow that replays to the same result.&lt;&#x2F;p&gt;
+&lt;p&gt;Sameness is a plain word for two older ones. &lt;strong&gt;Consistency&lt;&#x2F;strong&gt; is sameness over time: the same input gives the same outcome today, next year and for the next customer. &lt;strong&gt;Integrity&lt;&#x2F;strong&gt; is sameness all the way through: the thing is whole and is what it claims to be, the word going back to the Latin &lt;em&gt;integer&lt;&#x2F;em&gt;, untouched, whole. We use it for people in exactly that sense, someone who acts the same whether or not anyone is watching, and computing uses it in the same sense, where an integrity check is a hash that proves the bytes are the ones that were published. Banks, procedures and compilers earn trust by having both: they behave consistently, and they are, inside, what they present outside.&lt;&#x2F;p&gt;
+&lt;p&gt;What changes when agents write the code and the procedures is that sameness can no longer be assumed from who made the thing. It has to be shown: a type checker that accepts the program, a replay that matches past cases, a record of what was checked and by whom, provenance that travels with the artefact. That is the common thread under several things I am building, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;arcanist.sh&#x2F;&quot;&gt;Arcanist&lt;&#x2F;a&gt; and its compiler on one side, scored and sourced context in &lt;a href=&quot;&#x2F;articles&#x2F;it-intelligence&#x2F;&quot;&gt;IT Intelligence&lt;&#x2F;a&gt; on another, and the bet I described in &lt;a href=&quot;&#x2F;articles&#x2F;the-proof-you-only-have-to-write-once&#x2F;&quot;&gt;The Proof You Only Have to Write Once&lt;&#x2F;a&gt;. The more of our systems machines write, the more of our trust will depend on checks that anyone can rerun.&lt;&#x2F;p&gt;
+</description>
+      </item>
+      <item>
+          <title>Credit came first</title>
+          <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/credit-came-first/</link>
+          <guid>https://raskell.io/notes/credit-came-first/</guid>
+          <description xml:base="https://raskell.io/notes/credit-came-first/">&lt;p&gt;The textbook story of money is that people bartered, found it awkward, and invented coins. David Graeber spent a large part of &lt;em&gt;Debt&lt;&#x2F;em&gt; showing that the order is the other way round: “We did not begin with barter, discover money, and then eventually develop credit systems. It happened precisely the other way around. What we now call virtual money came first.” Mesopotamian temples kept accounts of who owed what to whom thousands of years before the first coins appeared, between roughly 600 and 500 BC.&lt;&#x2F;p&gt;
+&lt;p&gt;I like the idea because it removes a misunderstanding about what money is. Coins and banknotes are the unusual, recent form. The normal form is a record: an entry in a ledger that says one party owes another, which is worth exactly as much as people believe the record will be honoured. That is why the old word for it, credit, from &lt;em&gt;credere&lt;&#x2F;em&gt;, to believe, is still the most precise one, and why the institutions that keep such records are, as I argued in &lt;a href=&quot;&#x2F;articles&#x2F;the-original-data-company&#x2F;&quot;&gt;The Original Data Company&lt;&#x2F;a&gt;, in the business of formalising trust.&lt;&#x2F;p&gt;
+</description>
+      </item>
+      <item>
+          <title>Technology is formalised trust</title>
+          <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/technology-is-formalised-trust/</link>
+          <guid>https://raskell.io/notes/technology-is-formalised-trust/</guid>
+          <description xml:base="https://raskell.io/notes/technology-is-formalised-trust/">&lt;p&gt;The definition of technology I keep coming back to has nothing to do with chips or apps. Technology is the formalisation of trust into procedure: taking something you would otherwise have to believe, a promise, a record, a judgement, and turning it into something that happens the same way every time and can be checked. A ledger is technology in that sense, double-entry bookkeeping is, a database transaction is, and so is a workflow engine or a type checker. What they share is that they replace “trust me” with “check it”, which is the move I described in &lt;a href=&quot;&#x2F;notes&#x2F;trust-is-earned-by-sameness&#x2F;&quot;&gt;Trust is earned by sameness&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;The definition has an uncomfortable consequence for anyone who says “we are not a tech company” while selling promises. If your product is a kept promise, then the machinery that keeps it, the models, procedures and records, is the product, and you have been a technology company all along. I made that argument for insurers and banks in &lt;a href=&quot;&#x2F;articles&#x2F;the-original-data-company&#x2F;&quot;&gt;The Original Data Company&lt;&#x2F;a&gt;. It applies to anything abstract that people pay for because they trust it will behave the same way tomorrow.&lt;&#x2F;p&gt;
 </description>
       </item>
       <item>

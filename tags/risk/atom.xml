@@ -183,6 +183,93 @@
         
     </entry>
     <entry xml:lang="en">
+        <title>Allocation is the same act at every scale</title>
+        <published>2026-11-16T00:00:00+00:00</published>
+        <updated>2026-11-16T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/allocation-is-the-same-act-at-every-scale/"/>
+        <id>https://raskell.io/notes/allocation-is-the-same-act-at-every-scale/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/allocation-is-the-same-act-at-every-scale/">&lt;p&gt;A person decides where to put their time, attention and money. A family decides which child goes to which school and who takes over the farm. A tribe decides who hunts and who stays. A company decides which products to fund, a bank which companies, a society which industries. At every scale it is the same act: placing bets on the future with limited resources, and finding some way to share the losses of the bets that fail. It is one more pattern that holds at every scale, which is the reason I trust it, as I explain in &lt;a href=&quot;&#x2F;notes&#x2F;everything-is-a-fractal&#x2F;&quot;&gt;Everything is a fractal&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;Joseph Schumpeter described the banker as the one who “authorises people, in the name of society as it were,” to carry out new ventures, “the ephor of the exchange economy”. Insurers do the other half, spreading the losses of the few across the many, which Taleb, in &lt;em&gt;Skin in the Game&lt;&#x2F;em&gt;, notes works informally inside families and in-groups but “can only work for a limited number of people” until someone universalises it. Banks and insurers are the institutional form of decisions every household also makes, and that is why I think they deserve to be understood as what they are, which is the argument of &lt;a href=&quot;&#x2F;articles&#x2F;the-original-data-company&#x2F;&quot;&gt;The Original Data Company&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>What the architect does now</title>
+        <published>2026-10-26T00:00:00+00:00</published>
+        <updated>2026-10-26T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/what-the-architect-does-now/"/>
+        <id>https://raskell.io/notes/what-the-architect-does-now/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/what-the-architect-does-now/">&lt;p&gt;The enterprise architect’s week, as I have known it, is review: solution designs arrive, the architect checks them against principles and the target landscape, and the queue is always longer than the week. It is the bottleneck in every large IT organisation I have seen, and the scarce thing in it is not the checking, which is mostly pattern-matching, but the judgement about the few designs that are genuinely new or genuinely dangerous.&lt;&#x2F;p&gt;
+&lt;p&gt;With &lt;a href=&quot;&#x2F;notes&#x2F;design-time-risk-with-a-threshold&#x2F;&quot;&gt;a risk gate at design time&lt;&#x2F;a&gt;, the queue is handled by the gate and the architect’s work becomes two things. Setting the thresholds, which means deciding, explicitly and in writing, how much blast radius, which data classes and which regulatory scopes a change may touch before a human has to see it, and reviewing those settings against what actually happened. And owning the escalations, the designs above the threshold, which are by construction the interesting ones. The ratio of judgement to pattern-matching in the job inverts.&lt;&#x2F;p&gt;
+&lt;p&gt;It is the same change in kind as the one I described in &lt;a href=&quot;&#x2F;articles&#x2F;what-sixteen-ai-agents-taught-me-about-management&#x2F;&quot;&gt;What Sixteen AI Agents Taught Me About Management&lt;&#x2F;a&gt; at the scale of one person’s week: the work moves from doing to deciding what may be done, and the people who are good at that become more valuable, not less. The architects who will struggle are the ones whose authority was the queue.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Architecture becomes a loop</title>
+        <published>2026-10-25T00:00:00+00:00</published>
+        <updated>2026-10-25T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/architecture-becomes-a-loop/"/>
+        <id>https://raskell.io/notes/architecture-becomes-a-loop/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/architecture-becomes-a-loop/">&lt;p&gt;Enterprise architecture, as I have practised it in large companies, is a document discipline. Someone draws the target landscape, someone reviews the solution design against it, and the two meet a few times a year. The documents are mostly right and mostly late, and the gap between them and the systems that actually run is where the interesting failures live. Ross, Weill and Robertson’s &lt;em&gt;Enterprise Architecture as Strategy&lt;&#x2F;em&gt;, the standard text of that discipline, is on my reading list for exactly that reason.&lt;&#x2F;p&gt;
+&lt;p&gt;The way I now think it should work in a company with agents is a loop with five parts. A &lt;a href=&quot;&#x2F;notes&#x2F;the-enterprise-context-warehouse&#x2F;&quot;&gt;context warehouse&lt;&#x2F;a&gt; holds what the company knows about itself, in formats a model reads natively, including &lt;a href=&quot;&#x2F;notes&#x2F;the-warehouse-knows-the-network&#x2F;&quot;&gt;the network it runs on&lt;&#x2F;a&gt; and organised by &lt;a href=&quot;&#x2F;notes&#x2F;a-taxonomy-agents-can-read&#x2F;&quot;&gt;a taxonomy agents can read&lt;&#x2F;a&gt;. Agents, in the sense of &lt;a href=&quot;&#x2F;articles&#x2F;what-an-agent-actually-is&#x2F;&quot;&gt;What an Agent Actually Is&lt;&#x2F;a&gt;, a goal, a model, context, tools and a loop, read it and propose: a solution design, a change to the portfolio, an extension to the landscape. &lt;a href=&quot;&#x2F;notes&#x2F;design-time-risk-with-a-threshold&#x2F;&quot;&gt;A risk gate&lt;&#x2F;a&gt; scores the proposal at design time and either approves it or escalates it to a human architect. &lt;a href=&quot;&#x2F;notes&#x2F;the-agent-factory&#x2F;&quot;&gt;An agent factory&lt;&#x2F;a&gt; carries the approved change out alongside employees, with the agents acting as &lt;a href=&quot;&#x2F;notes&#x2F;agents-are-their-own-principals&#x2F;&quot;&gt;principals of their own&lt;&#x2F;a&gt;. And the change lands back in the warehouse, so the next proposal starts from the new state.&lt;&#x2F;p&gt;
+&lt;p&gt;None of the five parts is exotic on its own. The loop is the idea, and &lt;a href=&quot;&#x2F;notes&#x2F;the-bottleneck-is-read-access&#x2F;&quot;&gt;the thing that stops it&lt;&#x2F;a&gt; is not technical.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Design-time risk, with a threshold</title>
+        <published>2026-10-25T00:00:00+00:00</published>
+        <updated>2026-10-25T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/design-time-risk-with-a-threshold/"/>
+        <id>https://raskell.io/notes/design-time-risk-with-a-threshold/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/design-time-risk-with-a-threshold/">&lt;p&gt;Once agents can read the &lt;a href=&quot;&#x2F;notes&#x2F;the-enterprise-context-warehouse&#x2F;&quot;&gt;warehouse&lt;&#x2F;a&gt; and propose changes to the landscape, the question is who approves them, and the answer cannot be a human for every one or nothing has been gained. The idea I find strongest is a gate at design time. A second set of agents scores each proposal: blast radius through the dependency graph that &lt;a href=&quot;&#x2F;notes&#x2F;the-warehouse-knows-the-network&#x2F;&quot;&gt;the network registry&lt;&#x2F;a&gt; provides, the classification of the data touched, regulatory scope, reversibility, cost. Below a threshold the change approves itself and goes to &lt;a href=&quot;&#x2F;notes&#x2F;the-agent-factory&#x2F;&quot;&gt;the factory&lt;&#x2F;a&gt;. Above it, it escalates to a named human architect with the score and the reasons attached.&lt;&#x2F;p&gt;
+&lt;p&gt;The score is a model’s opinion, and it has to be treated as one. It needs calibration against outcomes, which means recording what self-approved and what happened afterwards; it needs an audit trail a regulator can read, the trace from &lt;a href=&quot;&#x2F;articles&#x2F;observability-is-not-logging&#x2F;&quot;&gt;Observability Is Not Logging&lt;&#x2F;a&gt; kept for a different reader; and the threshold needs a periodic review by the people who own the risk, the way an evaluation suite needs a baseline and a regression check. The pattern is the one the &lt;a href=&quot;&#x2F;series&#x2F;the-agent-platform-handbook&#x2F;&quot;&gt;agent platform handbook&lt;&#x2F;a&gt; builds up for a single agent, applied to the company’s architecture.&lt;&#x2F;p&gt;
+&lt;p&gt;What changes for the architect is the job. Instead of reviewing designs, they set thresholds and own the escalations, which is a better use of a scarce person, and the escalations are the most interesting designs by construction. A gate that approves its own work is also the kind of system the Hubris topic on this site collects, and the threshold review is the antidote: a human looks, on a schedule, at what the machine let through.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
         <title>The tumult in between</title>
         <published>2026-10-25T00:00:00+00:00</published>
         <updated>2026-10-25T00:00:00+00:00</updated>

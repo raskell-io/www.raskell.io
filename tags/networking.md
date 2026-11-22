@@ -2,7 +2,7 @@
 title: "Networking"
 kind: topic
 topic_kind: concept
-url: https://raskell.io/tags#networking
+url: https://raskell.io/tags/networking/
 graph_id: t:networking
 broader: [distributed-systems, open-web]
 source: https://raskell.io/map.json
@@ -17,6 +17,10 @@ How machines talk: packets, protocols, sockets, and the networks from ARPANET to
 
 - [Distributed systems](https://raskell.io/tags/distributed-systems.md): Replication, coordination, and consistency across machines that fail independently.
 - [The open web](https://raskell.io/tags/open-web.md): The web as a commons: open protocols, small independent sites, and publishing outside the platforms.
+
+## Notes
+
+- [The warehouse knows the network](https://raskell.io/notes/the-warehouse-knows-the-network.md) (2026-10-25): The warehouse needs runtime truth as well: every service, domain and endpoint, the API registry, and the public documentation of the stack it runs.
 
 ## Projects
 

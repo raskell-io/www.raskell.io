@@ -23,7 +23,6 @@ I had skin in the game too. I invested (gambled, honestly) in crypto during that
 
 This is the story of how that factory visit turned into [Archipelag.io](https://archipelag.io), a distributed compute network that entered open beta today. It has been ten years of thinking, one year of building, and a lot of being wrong about the right things at the wrong time.
 
-<!-- more -->
 
 ---
 

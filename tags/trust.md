@@ -31,7 +31,11 @@ Personal trust and system trust: why people rely on banks, procedures and softwa
 
 - [The perfect employee has nothing to lose](https://raskell.io/notes/the-perfect-employee-has-nothing-to-lose.md) (2026-11-21): Taleb says firms hire employees because employees have a reputation to protect. An AI agent has none, so its owner carries all of it.
 - [Bureaucracy separates people from consequences](https://raskell.io/notes/bureaucracy-separates-people-from-consequences.md) (2026-11-21): Taleb's definition of bureaucracy, and why large organisations spread blame as much as work. Agents could shrink them, or hide the blame better.
+- [A prediction wrapped in a promise](https://raskell.io/notes/a-prediction-wrapped-in-a-promise.md) (2026-11-14): An insurance policy is a prediction about the world, wrapped in a contract that promises what happens if it goes wrong for you. That is a data product.
 - [I wrote a short book about peace](https://raskell.io/notes/the-art-of-peace.md) (2026-11-13): The Art of Peace is a short web book on living together without thinking alike: thirteen chapters, 104 passages, free to read.
+- [Trust is earned by sameness](https://raskell.io/notes/trust-is-earned-by-sameness.md) (2026-11-12): Banks, procedures and compilers are trusted for sameness: consistency over time, integrity throughout. When machines write the procedures, it has to be shown.
+- [Credit came first](https://raskell.io/notes/credit-came-first.md) (2026-11-09): Money did not start as coins replacing barter. Records of who owes what came thousands of years earlier. Money is, and always was, a record of trust.
+- [Technology is formalised trust](https://raskell.io/notes/technology-is-formalised-trust.md) (2026-11-08): Strip away the hardware and technology is the formalisation of trust into procedure. By that definition, every bank and insurer has always been a tech company.
 
 ## Projects
 

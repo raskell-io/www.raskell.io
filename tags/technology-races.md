@@ -29,6 +29,7 @@ Powers racing to build a technology first, from the bomb and its deterrence to f
 - [A self-fulfilling prophecy](https://raskell.io/notes/a-self-fulfilling-prophecy.md) (2026-11-14): Karen Hao says scaling laws are like Moore's Law: not a law of nature but a self-fulfilling prophecy. She is half right, and the half matters.
 - [A billion without a plan](https://raskell.io/notes/a-billion-without-a-plan.md) (2026-11-07): Large language models were funded before anyone could say what they were for. That took a dense pool of capital and a few people deciding where it went.
 - [Who contributed to AI](https://raskell.io/notes/who-contributed-to-ai.md) (2026-11-01): A companion piece to Karen Hao's Empire of AI and Sebastian Mallaby's The Infinity Machine: who built AI, where, and which idea led to which product.
+- [A-plus on the science, F on the business model](https://raskell.io/notes/a-plus-on-the-science-f-on-the-business-model.md) (2026-10-26): Peter Thiel's verdict on DeepMind in 2010, and why he invested anyway: a missionary founder with one company in him.
 
 ## Datasets
 

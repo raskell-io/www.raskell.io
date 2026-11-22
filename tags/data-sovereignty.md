@@ -22,6 +22,11 @@ Control over one's own data: pods, portability, and the right to choose the soft
 
 - [The Web Was the Training Set](https://raskell.io/articles/the-web-was-the-training-set.md) (2026-10-24): Tim Berners-Lee's memoir is the story of a British engineer at a Franco-Swiss lab giving a protocol away. Read in 2026, it is also the origin story of AI's data supply.
 
+## Notes
+
+- [The model goes to whoever sees the road](https://raskell.io/notes/the-model-goes-to-whoever-sees-the-road.md) (2026-11-15): Whoever has the best model of a risk can offer the best price for it, and the best model goes to whoever has the sensors. Cars, phones and watches already do.
+- [An agent's own data pod](https://raskell.io/notes/an-agents-own-data-pod.md) (2026-10-26): If an agent is a principal of its own, it needs its own data as well as its own identity: what it learned, what it was told, what it may keep.
+
 ## Projects
 
 - [Kurumi](https://kurumi.raskell.io): A local-first, AI-native second brain. Capture notes, links, and meetings, then find them again through wikilinks, backlinks, a graph view, and full-text search. Everything works o…

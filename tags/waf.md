@@ -24,6 +24,10 @@ Web application firewalls, rule tuning, traffic replay, and inspecting requests 
 - [What Zentinel Is Really Optimizing For](https://raskell.io/articles/what-zentinel-is-really-optimizing-for.md) (2026-03-22): Every major proxy was a product of its time. Zentinel is built for this one: safety, operability, and the operator's ability to sleep.
 - [Edge Systems Are the New Backend](https://raskell.io/articles/edge-systems-are-the-new-backend.md) (2026-02-11): Auth, policy, and business logic are migrating to the edge. The traditional backend is becoming a persistence layer.
 
+## Notes
+
+- [Alert triage is a context problem](https://raskell.io/notes/alert-triage-is-a-context-problem.md) (2026-10-17): An LLM does not make a noisy WAF quieter. Giving it the context an operator would look up first does.
+
 ## Projects
 
 - [Ushio](https://github.com/raskell-io/ushio): Deterministic edge traffic replay for understanding WAF and proxy behavior. Capture traffic as HAR files, rewrite URLs for staging/production comparison, mutate headers, strip cook…

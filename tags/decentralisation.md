@@ -27,6 +27,14 @@ Many small nodes and no central operator: the web's original shape, and the alte
 
 - [Looking back on 2025](https://raskell.io/articles/looking-back-on-2025.md) (2025-12-31): On reading Tim Berners-Lee in Okinawa, and why AI might accidentally save the web from itself.
 
+## Notes
+
+- [Who built the web](https://raskell.io/notes/who-built-the-web.md) (2026-11-03): A companion piece to Tim Berners-Lee's This Is for Everyone: who built the web, where they worked, and which idea led to which product.
+
+## Datasets
+
+- [People of the World Wide Web, 1945 to 2026](https://raskell.io/data/web-people.md) (2026-11-03): Who worked where on the web and when, how they were tied to each other, and which idea led to which product, from Tim Berners-Lee's memoir.
+
 ## Reading
 
 - [From Counterculture to Cyberculture](https://raskell.io/reading/#from-counterculture-to-cyberculture) (Fred Turner, backlog): How Stewart Brand and the Whole Earth network turned the counterculture into Silicon Valley's belief in networks.

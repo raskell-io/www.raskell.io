@@ -24,5 +24,6 @@ Machines that make machines: the factory pattern in code, real plants, universal
 
 ## Notes
 
+- [The factory is the only permanent thing](https://raskell.io/notes/the-factory-is-the-only-permanent-thing.md) (2026-11-13): When making things gets cheap, you stop maintaining general-purpose machines and start producing purpose-built ones that are retired after the mission.
 - [The agent factory](https://raskell.io/notes/the-agent-factory.md) (2026-10-25): Coding agents on short-lived microVMs, orchestrated like a remote team and working in the same tickets and pull requests as employees. The new work style.
 - [Citizen entrepreneurs](https://raskell.io/notes/citizen-entrepreneurs.md) (2026-10-25): My friend's answer to the transition: with AI, ordinary people can find a business opportunity, build the business, and run it. He built an idea factory.

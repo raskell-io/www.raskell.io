@@ -512,6 +512,203 @@
         
     </entry>
     <entry xml:lang="en">
+        <title>The Engine Plays Itself</title>
+        <published>2026-10-28T00:00:00+00:00</published>
+        <updated>2026-10-28T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/articles/the-engine-plays-itself/"/>
+        <id>https://raskell.io/articles/the-engine-plays-itself/</id>
+        
+        <content type="html" xml:base="https://raskell.io/articles/the-engine-plays-itself/">&lt;!--
+DRAFT NOTES (remove before publish)
+1. Timings to measure and fill in: training generation 1 (30 epochs on 5.6M positions, 10 threads) and
+   the 400-game arena at 20,000 nodes. Neither was recorded on 2026-10-22. `scripts&#x2F;generation.sh`
+   now prints both; take them from the generation 2 run.
+2. The three equal-time matches: the notebook has them as −41 ± 47, −28 ± 50 and +22 ± 49 but not
+   which settings each used; rerun one at 100 ms with 300 games and quote that one.
+3. Validation loss with K = 400 against K = 165 would make the &quot;the loss curve looked fine&quot; point
+   concrete; the K = 400 training log was not kept. Retrain once with --k 400 and keep the log.
+4. Hero image, if the series gets them.
+--&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Part 4 of &lt;em&gt;Learning to Play.&lt;&#x2F;em&gt; Previous: &lt;a href=&quot;&#x2F;articles&#x2F;an-evaluation-you-can-learn&#x2F;&quot;&gt;An Evaluation You Can Learn&lt;&#x2F;a&gt;. Next: Equal Nodes Is Not Equal Time.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Where do you get five million labelled chess positions when you have no games database and no budget? You make them. The engine plays itself, writes down what it saw and what it thought of it, and when the game ends eighty moves later, the result goes back onto every position in it. That is the whole idea, and it has a name, self-play. This part is the loop as Kishi runs it, what makes it reinforcement learning rather than curve fitting, and the one constant that turned a winning network into a losing one.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-loop&quot;&gt;The loop&lt;&#x2F;h2&gt;
+&lt;p&gt;Three programs, all in the Kishi repository under &lt;code&gt;tools&#x2F;&lt;&#x2F;code&gt;, and a shell script that runs them in order.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;One generation&quot;&gt;   +-------------+   positions, scores,   +-------------+   new network   +-------------+
+   |   datagen   | ------ results ------&amp;gt; |    train    | --------------&amp;gt; |    arena    |
+   |  self-play  |                        | predict the |                 | vs previous |
+   +-------------+                        |   outcome   |                 | generation  |
+          ^                               +-------------+                 +------+------+
+          |                                                                      |
+          +--------------- the stronger player plays the next games -------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Generation 0 is the hand-written evaluation from &lt;a href=&quot;&#x2F;articles&#x2F;three-parts-and-no-brain&#x2F;&quot;&gt;part 2&lt;&#x2F;a&gt;. It plays the first games. A network learns from them and becomes generation 1. Generation 1 plays generation 0, and if it wins, it plays the next games, and so on. Each generation’s data comes from a slightly better player than the last, and the network learns from the mistakes of the evaluation it replaces.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;scripts&#x2F;generation.sh&lt;&#x2F;span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; 2 8000000&lt;&#x2F;span&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;     # train gen2 on gens 0 and 1&amp;#39;s games, play gen1, then self-play 8M positions&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;&lt;h2 id=&quot;making-the-data&quot;&gt;Making the data&lt;&#x2F;h2&gt;
+&lt;p&gt;&lt;code&gt;datagen&lt;&#x2F;code&gt; runs one game loop per thread. Each game starts with eight or nine random legal moves, so that the engine does not play the same opening fifty thousand times, kept only if a quick search says the position is within two and a half pawns of equal, so that the data is not full of lost positions. Then the engine plays both sides, about 5,000 search nodes a move, and after every move it writes a record if the position is worth learning from: not in check, the best move quiet rather than a capture, the score not a mate. Those are the positions the evaluation is actually asked about during a search; the noisy ones are the search’s job to resolve, not the network’s.&lt;&#x2F;p&gt;
+&lt;p&gt;Games end by the rules, or early when the outcome is no longer in doubt: a score beyond twenty pawns for six plies in a row is a win, a score within eight centipawns for twelve plies after move 80 is a draw. When a game ends, its result is written into every record it produced. A record is 32 bytes:&lt;&#x2F;p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Bytes&lt;&#x2F;th&gt;&lt;th&gt;Content&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;8&lt;&#x2F;td&gt;&lt;td&gt;which squares are occupied, as a bitboard&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;16&lt;&#x2F;td&gt;&lt;td&gt;a nibble per occupied square, in order: which piece&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;2&lt;&#x2F;td&gt;&lt;td&gt;the search’s score, in centipawns&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;the result: loss, draw or win, from white’s view&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;the side to move&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;4&lt;&#x2F;td&gt;&lt;td&gt;spare&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;Castling rights and en passant are not stored; the network has no inputs for them. Generation 0 on ten cores:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ datagen --brain hce --out data&#x2F;gen0.bin --threads 10&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;5579892 positions, 57046 games (+19383 =17752 -19911), 1795 pos&#x2F;s&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Fifty-two minutes for 5.6 million positions from 57,000 games, a third of them won by white, a third drawn, a third won by black. The file is 178 megabytes and can be appended to, so a run can be stopped when the laptop is needed and resumed overnight.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;why-this-is-reinforcement-learning&quot;&gt;Why this is reinforcement learning&lt;&#x2F;h2&gt;
+&lt;p&gt;It is worth being precise about what kind of learning this is, because the words get used loosely.&lt;&#x2F;p&gt;
+&lt;p&gt;Nothing in the data came from a human. No games database, no opening book, no annotated positions. Every label is a consequence of the engine’s own choices, and the signal that tells the network it was wrong is the result of a game it played. That is the defining property of reinforcement learning: the agent learns from the outcomes of its own actions. The agent here is the whole engine, search plus evaluation, and the part that learns is the evaluation.&lt;&#x2F;p&gt;
+&lt;p&gt;The target the network is trained towards is a blend of two things. One is the search’s own score for the position, turned into a probability of winning. The other is what actually happened in the game.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;target = (1 − wdl) · sigmoid(score &#x2F; K) + wdl · result        result ∈ {0, ½, 1}&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;loss   = mean over positions of (sigmoid(network(position) &#x2F; K) − target)²&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;If you have read about temporal-difference learning, the first term is the bootstrapped estimate: the current evaluation, improved by a few plies of lookahead, standing in for the truth. The second is the Monte Carlo return, the truth itself, arriving eighty moves late and very noisy. Kishi uses &lt;code&gt;wdl = 0.3&lt;&#x2F;code&gt;: mostly the search’s judgement, corrected by what actually happened. Pure results would be too noisy to learn from at this volume; pure search scores would only teach the network to imitate the evaluation that produced them, which cannot make it better. The result is the reinforcement signal, and it is what lets generation 1 know things generation 0 did not.&lt;&#x2F;p&gt;
+&lt;p&gt;It is also worth saying what this loop is not. AlphaZero’s loop trains two outputs, a value and a policy, and the policy target comes from the search’s visit counts, so the search teaches the network which moves to look at as well as who is winning. Kishi’s chess network has no policy. The search decides what to look at with its ordinary heuristics, and the network only answers how good a position is. That is the right division for a game where alpha-beta works; the other loop belongs to Go, and part 8 builds it.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;training&quot;&gt;Training&lt;&#x2F;h2&gt;
+&lt;p&gt;&lt;code&gt;train&lt;&#x2F;code&gt; loads every record into memory, shuffles once, and holds out one percent for validation. Then thirty epochs of Adam at a batch size of 16,384, with the learning rate following a cosine from 0.001 down to a fiftieth of that. Each batch is split across threads with their own gradient buffers, summed at the end. The gradients are checked against finite differences in a test, which is the single most useful test in the repository, because a wrong gradient does not crash, it just learns slowly and badly. At the end the trainer quantises the network as &lt;a href=&quot;&#x2F;articles&#x2F;an-evaluation-you-can-learn&#x2F;&quot;&gt;part 3&lt;&#x2F;a&gt; describes, and prints how far the integer network is from the float one.&lt;&#x2F;p&gt;
+&lt;p&gt;Nothing in that paragraph is specific to chess, and I want to resist making it sound more than it is. It is regression with a sigmoid on the output, on 5.6 million rows of 768 sparse binary features. The reason it runs in minutes on a laptop rather than hours on a GPU is that the first layer is sparse, at most 32 active inputs per row, and the whole network is a million parameters.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-constant-that-cost-176-elo&quot;&gt;The constant that cost 176 Elo&lt;&#x2F;h2&gt;
+&lt;p&gt;The first network I trained lost. On the same data that later produced a winner, against the hand-written evaluation it was supposed to replace, at equal search nodes:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nnue vs hce: +113 =71 -216  elo -91.5 ± 31.8&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The training loss had gone down steadily. The validation loss had followed it. The quantisation error was two centipawns. By every number the trainer printed, the network was fine, and it lost by 90 Elo, and two more variants with a smaller hidden layer and different epochs lost by 45 and 89.&lt;&#x2F;p&gt;
+&lt;p&gt;The constant in the formula above, &lt;code&gt;K&lt;&#x2F;code&gt;, is the scale that turns a score in centipawns into a probability. I had set it to 400, which is a number everyone in this field half-remembers: it is the constant in the Elo formula, where 400 rating points mean ten-to-one odds. It has nothing to do with centipawns. The right question is: in these games, how many centipawns of search score correspond to what probability of winning? That is a property of the data, and you can fit it. The K under which &lt;code&gt;sigmoid(score &#x2F; K)&lt;&#x2F;code&gt; best predicts the recorded results of generation 0’s games is 165.&lt;&#x2F;p&gt;
+&lt;p&gt;Retrained with &lt;code&gt;K = 165&lt;&#x2F;code&gt;, same data, same network, same everything else:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nnue vs hce: +217 =62 -121  elo +85.0 ± 32.2&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;A swing of 176 Elo from one constant. Why so much? A network trained with the wrong K still learns the right ordering of positions, but its outputs come out on the wrong scale, by a factor of about 400 over 165. And the search, remember, is a pile of bets with margins in centipawns: prune if the evaluation is 75 per ply above the target, razor if it is 250 per ply below, extend if one move is clearly better than the rest. Those margins were tuned against an evaluation that speaks PeSTO’s centipawns. Feed them a number that is two and a half times too large and every bet fires at the wrong moment. The network was not wrong about chess. It was speaking a different dialect to a search that could not tell.&lt;&#x2F;p&gt;
+&lt;p&gt;Two lessons, and they are the ones I would carry to any learned component that plugs into a hand-tuned system. The scale of a model’s output is part of its interface, and the consumer’s assumptions about that scale are a contract the trainer is party to whether it knows it or not. And the training loss cannot see the contract. Only the arena could.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;does-it-win&quot;&gt;Does it win?&lt;&#x2F;h2&gt;
+&lt;p&gt;At equal nodes, 400 paired games at 20,000 nodes a move, generation 1 beats the hand-written evaluation by 85 ± 32. The network learned something about chess from 57,000 games that 768 numbers twice could not hold, and it took an afternoon.&lt;&#x2F;p&gt;
+&lt;p&gt;At equal time it is a different story. &lt;a href=&quot;&#x2F;articles&#x2F;an-evaluation-you-can-learn&#x2F;&quot;&gt;Part 3&lt;&#x2F;a&gt; ended with the tax: a node costs two and a half times more with the network. In matches at 100 milliseconds a move, where the engine with the table searches two and a half times as many positions, the three results I have lie between −41 and +22 Elo, all with error bars of about 50. Generation 1 is about as good as the thing it replaced, when the clock is running. The app still plays the table.&lt;&#x2F;p&gt;
+&lt;p&gt;That is the honest state of the loop after one generation, and it is the right place to stop this part, because it is exactly the question the next one is about: what more generations, more data and the speed tax do to each other, and what it takes for a network to earn its place on a phone.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;what-it-cost-on-the-laptop&quot;&gt;What it cost on the laptop&lt;&#x2F;h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;&#x2F;th&gt;&lt;th&gt;&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Generation 0’s games, 5.6M positions&lt;&#x2F;td&gt;&lt;td&gt;52 minutes on ten cores&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Training generation 1, 30 epochs&lt;&#x2F;td&gt;&lt;td&gt;minutes (to be measured and filled in)&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;The arena, 400 games at 20,000 nodes&lt;&#x2F;td&gt;&lt;td&gt;(to be measured and filled in)&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Generation 1’s games, 8M positions&lt;&#x2F;td&gt;&lt;td&gt;about three hours at 720 positions a second&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;The lesson about K&lt;&#x2F;td&gt;&lt;td&gt;one afternoon and three losing networks&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;A self-play loop is a machine for turning electricity into rating points, and a constant you did not fit runs it backwards.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Richard Sutton and Andrew Barto, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;incompleteideas.net&#x2F;book&#x2F;the-book-2nd.html&quot;&gt;Reinforcement Learning: An Introduction&lt;&#x2F;a&gt;, second edition, chapter 6 for temporal-difference learning.&lt;&#x2F;li&gt;
+&lt;li&gt;David Silver and others, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.science.org&#x2F;doi&#x2F;10.1126&#x2F;science.aar6404&quot;&gt;A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play&lt;&#x2F;a&gt;, Science (2018), for the other loop.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kishi&quot;&gt;Kishi&lt;&#x2F;a&gt;: &lt;code&gt;tools&#x2F;src&#x2F;bin&#x2F;datagen.rs&lt;&#x2F;code&gt;, &lt;code&gt;tools&#x2F;src&#x2F;bin&#x2F;train.rs&lt;&#x2F;code&gt;, &lt;code&gt;tools&#x2F;src&#x2F;bin&#x2F;arena.rs&lt;&#x2F;code&gt;, &lt;code&gt;scripts&#x2F;generation.sh&lt;&#x2F;code&gt;, and &lt;code&gt;nets&#x2F;LOG.md&lt;&#x2F;code&gt; for every generation’s result.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>An Evaluation You Can Learn</title>
+        <published>2026-10-27T00:00:00+00:00</published>
+        <updated>2026-10-27T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/articles/an-evaluation-you-can-learn/"/>
+        <id>https://raskell.io/articles/an-evaluation-you-can-learn/</id>
+        
+        <content type="html" xml:base="https://raskell.io/articles/an-evaluation-you-can-learn/">&lt;!--
+DRAFT NOTES (remove before publish)
+1. Check the Rust fragments against engine&#x2F;src&#x2F;nnue.rs before publishing: the names are Kishi&#x27;s, the
+   bodies are shortened to the idea.
+2. Measure and fill in: nodes per second with PeSTO and with the network, one core (`kishi bench` with
+   `--hce` and with `--net nets&#x2F;gen1.nnue`). The 2.5× in the text is from self-play throughput (1,790
+   against 720 positions a second), which is the same ratio but a different measurement.
+3. Hero image, if the series gets them.
+--&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Part 3 of &lt;em&gt;Learning to Play.&lt;&#x2F;em&gt; Previous: &lt;a href=&quot;&#x2F;articles&#x2F;three-parts-and-no-brain&#x2F;&quot;&gt;Three Parts and No Brain&lt;&#x2F;a&gt;. Next: &lt;a href=&quot;&#x2F;articles&#x2F;the-engine-plays-itself&#x2F;&quot;&gt;The Engine Plays Itself&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;A chess engine asks its evaluation function for a number about a million times a second. Any network that replaces the hand-written one has to answer in well under a microsecond, on a CPU, with no batching, and eventually inside a browser tab on a phone. That budget shaped everything in this part more than the mathematics did, and the design it produced is the one every strong CPU engine has converged on since 2020. It is called NNUE, and it is less exotic than its name.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;a-table-with-a-hidden-layer&quot;&gt;A table with a hidden layer&lt;&#x2F;h2&gt;
+&lt;p&gt;&lt;a href=&quot;&#x2F;articles&#x2F;three-parts-and-no-brain&#x2F;&quot;&gt;Part 2&lt;&#x2F;a&gt; ended on a number. PeSTO, the hand-written evaluation, is 768 weights: one for each of twelve piece types on each of 64 squares. Evaluating a position means adding up the weights of the pieces that are on the board. Written as a network, that is 768 inputs, each 0 or 1, one output, and no hidden layer. A linear model.&lt;&#x2F;p&gt;
+&lt;p&gt;Its limit is that nothing interacts. A knight on f5 is worth the same with or without a pawn on e6 behind it, a rook on an open file is worth the same as one behind its own pawns, and a king with three pawns in front of it is worth what the king table says for that square. Every chess player knows these are not the same, and no table can say so, because a table has one weight per piece and square and no way to combine them.&lt;&#x2F;p&gt;
+&lt;p&gt;One hidden layer fixes that in principle. A hidden unit can read several inputs, so it can learn “knight on f5 and pawn on e6” as a thing with its own value. Kishi’s network has 512 of them, which turns out to be enough to beat the table.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The network&quot;&gt;   768 inputs                512 hidden               8 outputs, one used
+   one per piece on a        the same weights for     chosen by how many
+   square, from the side     both views               pieces are left
+   to move&amp;#x27;s view
+   [ 0 1 0 0 ... 1 0 ]  ---&amp;gt;  [  512 ]  ---&amp;gt; clamp, square ---+
+                                                              +---&amp;gt; ( eval )
+   [ 0 0 1 0 ... 0 1 ]  ---&amp;gt;  [  512 ]  ---&amp;gt; clamp, square ---+
+   the same position
+   from the other side&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Two things in the picture are not obvious, and they are the whole design.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;two-views-of-one-board&quot;&gt;Two views of one board&lt;&#x2F;h2&gt;
+&lt;p&gt;The first is that the board goes in twice. Once as the side to move sees it, once as the opponent sees it, and the opponent’s view is the board flipped vertically with the colours swapped. Flipping a square is &lt;code&gt;square ^ 56&lt;&#x2F;code&gt;. The same 768 × 512 weights serve both views, so a white knight on g1 seen by white and a black knight on g8 seen by black are the same input and get the same treatment. The network does not have to learn chess twice, once per colour.&lt;&#x2F;p&gt;
+&lt;p&gt;The feature index for a piece, from a viewer’s side, is three numbers packed together: whose piece it is relative to the viewer, what kind, and where.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;&#x2F;&#x2F; (colour relative to the viewer) × 384 + kind × 64 + square, with the&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;&#x2F;&#x2F; board flipped for the viewer on the other side.&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;fn&lt;&#x2F;span&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt; feature&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;(&lt;&#x2F;span&gt;&lt;span&gt;viewer&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;:&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; Color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;,&lt;&#x2F;span&gt;&lt;span&gt; piece&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;:&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; Piece&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;,&lt;&#x2F;span&gt;&lt;span&gt; sq&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;:&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; Square&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;)&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; -&amp;gt;&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; usize&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; {&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;    let&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; (&lt;&#x2F;span&gt;&lt;span&gt;ours&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;,&lt;&#x2F;span&gt;&lt;span&gt; sq&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;)&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; = match&lt;&#x2F;span&gt;&lt;span&gt; viewer&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; {&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt;        Color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;::&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt;White&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; =&amp;gt;&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; (&lt;&#x2F;span&gt;&lt;span&gt;piece&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;.&lt;&#x2F;span&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;()&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; ==&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; Color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;::&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt;White&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;,&lt;&#x2F;span&gt;&lt;span&gt; sq&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;),&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt;        Color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;::&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt;Black&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; =&amp;gt;&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; (&lt;&#x2F;span&gt;&lt;span&gt;piece&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;.&lt;&#x2F;span&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;()&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; ==&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; Color&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;::&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt;Black&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;,&lt;&#x2F;span&gt;&lt;span&gt; sq&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; ^&lt;&#x2F;span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; 56&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;),&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;    };&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;    (&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;!&lt;&#x2F;span&gt;&lt;span&gt;ours&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; as&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; usize&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;)&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; *&lt;&#x2F;span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; 384&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; +&lt;&#x2F;span&gt;&lt;span&gt; piece&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;.&lt;&#x2F;span&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;kind&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;()&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; as&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; usize&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; *&lt;&#x2F;span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; 64&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; +&lt;&#x2F;span&gt;&lt;span&gt; sq&lt;&#x2F;span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt; as&lt;&#x2F;span&gt;&lt;span style=&quot;color: #8FBCBB;&quot;&gt; usize&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;}&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The output layer then reads the side to move’s 512 values first and the opponent’s second, so it can learn that the same material counts for more when it is your turn.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;efficiently-updatable&quot;&gt;Efficiently updatable&lt;&#x2F;h2&gt;
+&lt;p&gt;The second thing is the reason the design works at a million calls a second, and it is in the name: efficiently updatable. A position has at most 32 pieces, so at most 32 of the 768 inputs are 1. The hidden layer’s input is the sum of at most 32 rows of the weight matrix plus a bias. That is already cheap. What makes it fast is that the search never evaluates a position from nothing. It evaluates the position it just made a move in, and a move changes two inputs.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;One move, two rows&quot;&gt;   accumulator, 512 numbers       knight g1 -&amp;gt; f3
+   ---------------------------    -----------------------------------
+   before: the rows of every      - row[our knight, g1]
+           piece on the board,    + row[our knight, f3]
+           summed                 -----------------------------------
+   after:  the same sum with      2 × 512 additions, instead of
+           two rows swapped       summing 32 rows again&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;A quiet move subtracts one row and adds one. A capture subtracts two and adds one. Castling moves two pieces. Kishi fuses the subtractions and additions into a single pass over the changed rows, per view, and keeps one accumulator per ply on a stack, so going back up the tree is free: the parent’s accumulator is still there. With 16-bit integers and NEON, two rows of 512 are a few dozen instructions. The hidden layer, which looks like the expensive part of the network, costs almost nothing per node. All the work is in the output layer.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;clamp-square-sum&quot;&gt;Clamp, square, sum&lt;&#x2F;h2&gt;
+&lt;p&gt;The non-linearity between the layers is a squared clipped ReLU: &lt;code&gt;clamp(x, 0, 1)²&lt;&#x2F;code&gt;. Clipping is what makes integers work, because a value that can never leave 0 to 1 can be stored in a byte’s worth of range. Squaring is what the engine community found to fit better than the plain clip in this family of networks, and it is still one multiply.&lt;&#x2F;p&gt;
+&lt;p&gt;The output layer is 1,024 weights and a bias: the side to move’s 512 squared values, then the opponent’s. There are eight of these output layers, and the engine picks one by how many pieces are left on the board. A network with one output has to find one set of weights that works in the opening and the endgame. Eight small heads let it have different opinions about a bishop with 28 pieces on the board and with 6, for 32 kilobytes of extra weights and no extra time.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;eval = ( Σ clamp(a, 0, 255)² × w &#x2F; 255² + b ) × 400&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The 400 is a scale, so that the network’s output, which is trained as a probability, comes out in centipawns. Hold that number too; it has a part to play in &lt;a href=&quot;&#x2F;articles&#x2F;the-engine-plays-itself&#x2F;&quot;&gt;part 4&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;quantisation&quot;&gt;Quantisation&lt;&#x2F;h2&gt;
+&lt;p&gt;The trainer works in 32-bit floats. The engine does not want them. Floats are fine on the M4, but the browser’s SIMD is 128 bits wide, and sixteen 8-bit lanes or eight 16-bit lanes per instruction beats four floats. The first layer’s weights and biases are therefore multiplied by 255 and stored as 16-bit integers, the accumulator is 16-bit, the clamp is to 0 to 255, and the square is exact in 32 bits.&lt;&#x2F;p&gt;
+&lt;p&gt;The output layer is where I stopped. Rounding its 1,024 weights to 16-bit integers put the integer network about 12 centipawns away from the float network it was trained as, on average over the validation set. Keeping that one layer in floats brought it to about 2. The trainer reports the gap after every run, so a quantisation that quietly damages a network shows up as a number, not as a lost match three days later. The output layer runs as one float multiply-add per input, sixteen lanes at a time, with NEON on the laptop and &lt;code&gt;simd128&lt;&#x2F;code&gt; in WebAssembly.&lt;&#x2F;p&gt;
+&lt;p&gt;The whole network is 820,268 bytes: a magic number, two sizes, 786,432 first-layer weights, 1,024 biases, 8 × 1,024 output weights and 8 biases. The chess engine includes it at compile time with &lt;code&gt;include_bytes!&lt;&#x2F;code&gt;, so the WebAssembly module the browser downloads has the network inside it, and there is nothing to fetch and nothing to version separately.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;where-it-comes-from&quot;&gt;Where it comes from&lt;&#x2F;h2&gt;
+&lt;p&gt;None of this is new, and the lineage matters for the series. Yu Nasu published the design in 2018 for computer shogi, where hand-written evaluations had run out of road years earlier, and the shogi engines of the YaneuraOu family ran with it. In 2020 Hisayori Noda ported it to Stockfish, and Stockfish 12 shipped with a network instead of its hand-written evaluation and gained around 80 Elo at once. Every strong CPU engine has used some form of it since.&lt;&#x2F;p&gt;
+&lt;p&gt;The original features were not Kishi’s 768. Nasu’s networks indexed every piece by where its own king stood, so that “a gold on 5h” is a different input for each of the 81 squares the king can be on, and the king’s safety becomes something the first layer can see. Kishi’s network is the plainest member of the family, with no king in the index at all. That is deliberate for the chess parts: it is the smallest thing that can beat the table, and it is the one to understand first. King-relative features come back in part 6, where the game they were invented for needs them.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-tax&quot;&gt;The tax&lt;&#x2F;h2&gt;
+&lt;p&gt;One number from this part has to be paid for by the rest of the series. With the network, each node of search costs about two and a half times what it costs with the table. Self-play throughput, which is dominated by search, fell from 1,790 positions a second to 720 on the same cores when the engine switched from PeSTO to the first trained network. In the same time, the engine with the network sees forty percent of the positions.&lt;&#x2F;p&gt;
+&lt;p&gt;So the network cannot just be better than the table per position. It has to be better by enough to make up for seeing two and a half times fewer positions, or the engine with the network loses to the engine without it, in the only measurement that matters, which is a game on a clock. Whether a network trained on a laptop clears that bar is the question &lt;a href=&quot;&#x2F;articles&#x2F;the-engine-plays-itself&#x2F;&quot;&gt;part 4&lt;&#x2F;a&gt; sets up and part 5 answers.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;what-it-cost-on-the-laptop&quot;&gt;What it cost on the laptop&lt;&#x2F;h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;&#x2F;th&gt;&lt;th&gt;&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Inference&lt;&#x2F;td&gt;&lt;td&gt;a few hundred lines of Rust: features, accumulators, the output layer, the file format&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Network file&lt;&#x2F;td&gt;&lt;td&gt;820 KB, embedded in the WebAssembly module&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Per node&lt;&#x2F;td&gt;&lt;td&gt;about 2.5 × the hand-written evaluation&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Quantisation error&lt;&#x2F;td&gt;&lt;td&gt;about 2 centipawns, measured by the trainer after every run&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;p&gt;The network is 820 kilobytes and a few hundred lines of Rust. Everything hard about it is the question of what to train it on.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Yu Nasu, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.apply.computer-shogi.org&#x2F;wcsc28&#x2F;appeal&#x2F;the_end_of_genesis_T.N.K.evolution_turbo_type_D&#x2F;nnue.pdf&quot;&gt;Efficiently Updatable Neural-Network-based Evaluation Functions for Computer Shogi&lt;&#x2F;a&gt; (2018, in Japanese).&lt;&#x2F;li&gt;
+&lt;li&gt;Stockfish, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;stockfishchess.org&#x2F;blog&#x2F;2020&#x2F;introducing-nnue-evaluation&#x2F;&quot;&gt;Introducing NNUE Evaluation&lt;&#x2F;a&gt; (September 2020).&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.chessprogramming.org&#x2F;NNUE&quot;&gt;NNUE&lt;&#x2F;a&gt;, Chess Programming Wiki.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kishi&quot;&gt;Kishi&lt;&#x2F;a&gt;: &lt;code&gt;engine&#x2F;src&#x2F;nnue.rs&lt;&#x2F;code&gt;, and &lt;code&gt;engine&#x2F;docs&#x2F;nnue.md&lt;&#x2F;code&gt; for the file format.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
         <title>Learning to Play</title>
         <published>2026-10-25T00:00:00+00:00</published>
         <updated>2026-10-25T00:00:00+00:00</updated>

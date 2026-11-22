@@ -116,6 +116,17 @@
 </description>
       </item>
       <item>
+          <title>The annotations are the most valuable records</title>
+          <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/the-annotations-are-the-most-valuable-records/</link>
+          <guid>https://raskell.io/notes/the-annotations-are-the-most-valuable-records/</guid>
+          <description xml:base="https://raskell.io/notes/the-annotations-are-the-most-valuable-records/">&lt;p&gt;A &lt;a href=&quot;&#x2F;notes&#x2F;a-taxonomy-agents-can-read&#x2F;&quot;&gt;taxonomy agents can read&lt;&#x2F;a&gt; makes a company legible, and legibility has a known cost: the map simplifies, and where it simplifies the wrong thing, acting on it breaks what the map could not see. Scott’s examples are forests planted in rows and cities drawn on paper. A company’s version is smaller and everywhere: the integration two teams keep alive by talking, the approval that officially takes a committee and actually takes one phone call, the spreadsheet that is the real system of record for a process the CMDB describes incorrectly.&lt;&#x2F;p&gt;
+&lt;p&gt;The design consequence is that an ontology for agents needs a first-class record type for divergence: a way for a person to say, about any node or edge, that the map is wrong here and this is how it really works, with their name on it. These annotations will be few, written by the people with the longest tenure, and they will be the most valuable records in the warehouse, because they are the only ones that encode what no system of record holds. An agent that reads the ontology without them is confidently wrong in exactly the places that matter; an agent that reads them knows where to slow down and ask.&lt;&#x2F;p&gt;
+&lt;p&gt;Treating the annotations as the real content, and the exported structure as the scaffolding around them, is the inversion that keeps the whole project from becoming the high-modernist mistake with better tooling.&lt;&#x2F;p&gt;
+</description>
+      </item>
+      <item>
           <title>A capability, democratised</title>
           <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
           <author>Unknown</author>
@@ -123,6 +134,21 @@
           <guid>https://raskell.io/notes/a-capability-democratised/</guid>
           <description xml:base="https://raskell.io/notes/a-capability-democratised/">&lt;p&gt;Making software used to be reserved for people with a particular privilege: the money to pay a team, or the team itself, or the years it takes to learn to program well enough to build something real. &lt;a href=&quot;&#x2F;notes&#x2F;power-in-the-good-sense&#x2F;&quot;&gt;The power&lt;&#x2F;a&gt; I wrote about is that privilege, democratised. Anyone with an idea, a subscription, and the patience to describe what they want can now have it built, and the ones who learn to describe well get a great deal.&lt;&#x2F;p&gt;
 &lt;p&gt;Democratised capabilities have a history, and the history has a shape. Nobody who built the printing press or the web could say what people would do with them, and what people did was not on anyone’s plan. The web’s version of that story is in &lt;a href=&quot;&#x2F;articles&#x2F;the-web-was-the-training-set&#x2F;&quot;&gt;The Web Was the Training Set&lt;&#x2F;a&gt;: a protocol given away, and thirty years of uses nobody at CERN drew. It emerged, from millions of small decisions, and it was better for almost everyone, collectively and in the end, even where it was hard for the people in the middle of it. I expect the same of this, with the same caveat; &lt;a href=&quot;&#x2F;notes&#x2F;the-move-to-the-city&#x2F;&quot;&gt;the move to the city&lt;&#x2F;a&gt; is the comparison I keep returning to. And I expect the window in which it is an advantage rather than a baseline to be short, for the reason in &lt;a href=&quot;&#x2F;notes&#x2F;the-window-before-the-utility&#x2F;&quot;&gt;the window before the utility&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+</description>
+      </item>
+      <item>
+          <title>A taxonomy agents can read</title>
+          <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/a-taxonomy-agents-can-read/</link>
+          <guid>https://raskell.io/notes/a-taxonomy-agents-can-read/</guid>
+          <description xml:base="https://raskell.io/notes/a-taxonomy-agents-can-read/">&lt;p&gt;A &lt;a href=&quot;&#x2F;notes&#x2F;the-enterprise-context-warehouse&#x2F;&quot;&gt;warehouse&lt;&#x2F;a&gt; of exported files is a pile until something says what the things in it are and how they relate: business capabilities, applications, data objects, interfaces, owners, controls, risks, and the edges between them. With that in place, “what depends on the policy system” is a query with one answer, and an agent can reason about a change instead of pattern-matching on names. Without it, retrieval returns everything that mentions the word, which is the failure I described in &lt;a href=&quot;&#x2F;articles&#x2F;retrieval-is-a-tool-not-a-layer&#x2F;&quot;&gt;Retrieval Is a Tool, Not a Layer&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;The taxonomy is also a map, in the sense the state’s cadastral map was one: it makes a messy organisation legible to something that acts on it, and that is where the caution comes from. The cadastral-map argument is James C. Scott’s, in &lt;em&gt;Seeing Like a State&lt;&#x2F;em&gt;, which is on my reading list, and the Legibility topic on this site is where his readers and these architecture notes meet. The map will be wrong exactly where the company runs on informal knowledge, the arrangement two teams have had for years that no system records, the integration that works because one person watches it. Agents acting on the map will be wrong there too, and confidently. The ontology therefore needs a way for people to annotate where the map and the territory diverge, and the annotations are not a defect of the model; they are the most valuable records in it.&lt;&#x2F;p&gt;
+&lt;p&gt;The alternative, redrawing the organisation to fit the map, is the high-modernist mistake, and it has been made before with less capable tools. A small example of an ontology that earns its keep is the topic vocabulary of this site, where every topic has broader parents and &lt;a href=&quot;&#x2F;articles&#x2F;this-site-is-becoming-a-map&#x2F;&quot;&gt;the map&lt;&#x2F;a&gt; is drawn from them rather than by hand.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;James C. Scott, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;yalebooks.yale.edu&#x2F;book&#x2F;9780300078152&#x2F;seeing-like-a-state&#x2F;&quot;&gt;&lt;em&gt;Seeing Like a State&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; (Yale, 1998).&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
 </description>
       </item>
       <item>

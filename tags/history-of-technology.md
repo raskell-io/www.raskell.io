@@ -34,16 +34,21 @@ How tools, machines, and networks came to be built, and the choices that shaped 
 ## Notes
 
 - [The simplest protocol that reduces the most uncertainty wins](https://raskell.io/notes/the-simplest-protocol-wins.md) (2026-11-20): A lens from a talk on agent protocols: judge a standard by how many decisions it removes from your application, and ask what it makes replaceable.
+- [The atom, the bit, and the gene](https://raskell.io/notes/the-atom-the-bit-and-the-gene.md) (2026-11-14): Walter Isaacson sees three revolutions: physics, information, and now life science. I agree, and I think the third has barely begun.
 - [Its magic crumbles away](https://raskell.io/notes/its-magic-crumbles-away.md) (2026-11-14): Weizenbaum said a program's magic crumbles once it is explained. Karen Hao ends her book on it. True of ELIZA, not of language models.
 - [A self-fulfilling prophecy](https://raskell.io/notes/a-self-fulfilling-prophecy.md) (2026-11-14): Karen Hao says scaling laws are like Moore's Law: not a law of nature but a self-fulfilling prophecy. She is half right, and the half matters.
 - [Every layer moves the uncertainty](https://raskell.io/notes/every-layer-moves-the-uncertainty.md) (2026-11-11): Each new layer in computing makes one thing predictable and pushes the uncertainty somewhere else. The useful question about a new layer is where it went.
 - [Who carries progress](https://raskell.io/notes/who-carries-progress.md) (2026-11-07): A colleague says the breakthroughs come from academia and the state. I think they come from people who have to make things work, and that what they learn spreads.
+- [Who built the web](https://raskell.io/notes/who-built-the-web.md) (2026-11-03): A companion piece to Tim Berners-Lee's This Is for Everyone: who built the web, where they worked, and which idea led to which product.
 - [Who contributed to AI](https://raskell.io/notes/who-contributed-to-ai.md) (2026-11-01): A companion piece to Karen Hao's Empire of AI and Sebastian Mallaby's The Infinity Machine: who built AI, where, and which idea led to which product.
+- [Shannon's wedge](https://raskell.io/notes/shannons-wedge.md) (2026-10-26): In 1950 Shannon called chess programs useless and worth building anyway, as a wedge into harder problems. The wedge reached proteins.
+- [A-plus on the science, F on the business model](https://raskell.io/notes/a-plus-on-the-science-f-on-the-business-model.md) (2026-10-26): Peter Thiel's verdict on DeepMind in 2010, and why he invested anyway: a missionary founder with one company in him.
 - [The move to the city](https://raskell.io/notes/the-move-to-the-city.md) (2026-10-25): Urbanisation was miserable for the people who lived through it and better for everyone who came after. The argument about AI and work has the same shape.
 - [A capability, democratised](https://raskell.io/notes/a-capability-democratised.md) (2026-10-25): Building software took money, a team, or years of training. Now anyone with an idea and a subscription can do it, and nobody predicted what would follow.
 
 ## Datasets
 
+- [People of the World Wide Web, 1945 to 2026](https://raskell.io/data/web-people.md) (2026-11-03): Who worked where on the web and when, how they were tied to each other, and which idea led to which product, from Tim Berners-Lee's memoir.
 - [People of the AI labs, 1955 to 2026](https://raskell.io/data/ai-people.md) (2026-11-01): Who worked where in AI and when, how they were tied to each other, and which idea led to which product, under the paradigms of their time, from two books.
 
 ## Reading

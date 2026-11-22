@@ -7,7 +7,23 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://raskell.io/tags/sovereignty/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Fri, 01 May 2026 00:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Sun, 25 Oct 2026 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>The bottleneck is read access</title>
+          <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/the-bottleneck-is-read-access/</link>
+          <guid>https://raskell.io/notes/the-bottleneck-is-read-access/</guid>
+          <description xml:base="https://raskell.io/notes/the-bottleneck-is-read-access/">&lt;p&gt;Every part of &lt;a href=&quot;&#x2F;notes&#x2F;architecture-becomes-a-loop&#x2F;&quot;&gt;the loop&lt;&#x2F;a&gt; assumes that the systems of record can be read, and in a large company that assumption is where the project goes to die. Data has owners. Ownership feels like standing, and a request for read-only access to feed a &lt;a href=&quot;&#x2F;notes&#x2F;the-enterprise-context-warehouse&#x2F;&quot;&gt;warehouse&lt;&#x2F;a&gt; reads, to the owner, as a request to be made replaceable. Then the practical limits behind the political one: APIs that exist in the licence but not in practice, APIs that work but nobody documented, MCP servers that are demos, exports that need a ticket and a person who is on holiday.&lt;&#x2F;p&gt;
+&lt;p&gt;I think the honest thing is to say what this is. The capability that AI has &lt;a href=&quot;&#x2F;notes&#x2F;a-capability-democratised&#x2F;&quot;&gt;democratised&lt;&#x2F;a&gt;, the ability to build and change things, runs here into the oldest form of &lt;a href=&quot;&#x2F;notes&#x2F;power-in-the-good-sense&#x2F;&quot;&gt;power&lt;&#x2F;a&gt; there is, holding the data. The warehouse is a political project before it is a technical one, and pretending otherwise wastes a year. The same dynamic at the scale of a continent is the subject of &lt;a href=&quot;&#x2F;articles&#x2F;the-bottleneck-is-data-and-europe-is-sitting-on-it&#x2F;&quot;&gt;The Bottleneck Is Data, and Europe Is Sitting on It&lt;&#x2F;a&gt;; inside a company it is the same people with smaller titles.&lt;&#x2F;p&gt;
+&lt;p&gt;The practical thing is to measure it. The time from “we would like to read X” to the first record from X in the warehouse, per source, is the number that tells you how far a company is from any of this, and it is a number a leadership team can be shown. Start read-only, start with the sources whose owners want to be read, and treat each refusal as a line on the roadmap rather than a reason to stop. Tim Berners-Lee’s five-star ladder for open data works as a maturity scale for internal sources too: a file on a share is one star, linked data with stable identifiers is five, and most companies sit at two.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;5stardata.info&#x2F;en&#x2F;&quot;&gt;Five-star open data&lt;&#x2F;a&gt;: the ladder from a file on the web to linked data.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;modelcontextprotocol.io&#x2F;&quot;&gt;Model Context Protocol&lt;&#x2F;a&gt;: the standard the MCP servers in question implement.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</description>
+      </item>
       <item>
           <title>Patents Per Capita Is a Vanity Metric</title>
           <pubDate>Fri, 01 May 2026 00:00:00 +0000</pubDate>

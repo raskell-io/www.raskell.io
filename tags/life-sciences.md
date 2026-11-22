@@ -26,11 +26,14 @@ Biology and medicine: how living systems work, and how we learn to measure, mode
 
 ## Articles
 
+- [I Stopped Consuming](https://raskell.io/articles/i-stopped-consuming.md) (2026-12-08): I stopped renting my entertainment and started building it, and it made me the polymath I always wanted to be. It is the most fun I have had.
 - [Its Own Metaphor](https://raskell.io/articles/review-how-life-works.md) (2026-11-14): Philip Ball's How Life Works is the popular science book I wish every other one were: deep, clear, and honest about how we came to know what we know.
 
 ## Notes
 
+- [The atom, the bit, and the gene](https://raskell.io/notes/the-atom-the-bit-and-the-gene.md) (2026-11-14): Walter Isaacson sees three revolutions: physics, information, and now life science. I agree, and I think the third has barely begun.
 - [How CRISPR works](https://raskell.io/notes/how-crispr-works.md) (2026-11-14): Bacteria keep mug shots of the viruses that attacked them, and Cas9 uses them to cut. A 3D model to step through, from the discovery to the tool.
+- [Beautiful, and useful](https://raskell.io/notes/beautiful-and-useful.md) (2026-11-14): Isaacson sets curiosity-driven science against applied work. I am on the side that builds, and I think the two need each other more than the split suggests.
 
 ## Projects
 

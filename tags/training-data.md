@@ -25,8 +25,17 @@ What models learn from: web crawls, books, and licensed or unlicensed corpora; w
 ## Articles
 
 - [An Empire of People](https://raskell.io/articles/review-empire-of-ai.md) (2026-11-14): Karen Hao's Empire of AI tells the story of OpenAI through its people. Gripping as reporting, and uneven where it argues.
+- [The Engine Plays Itself](https://raskell.io/articles/the-engine-plays-itself.md) (2026-10-28): Self-play as reinforcement learning: the engine makes its own training data, a network learns to predict the outcome, and one unfitted constant cost 176 Elo.
 - [The Web Was the Training Set](https://raskell.io/articles/the-web-was-the-training-set.md) (2026-10-24): Tim Berners-Lee's memoir is the story of a British engineer at a Franco-Swiss lab giving a protocol away. Read in 2026, it is also the origin story of AI's data supply.
 - [The Bottleneck Is Data, and Europe Is Sitting on It](https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it.md) (2026-06-30): Frontier AI is running short on public text, not compute. Europe's edge is the high-quality data it never put online. Capturing it needs coordination.
+
+## Notes
+
+- [Who built the web](https://raskell.io/notes/who-built-the-web.md) (2026-11-03): A companion piece to Tim Berners-Lee's This Is for Everyone: who built the web, where they worked, and which idea led to which product.
+
+## Datasets
+
+- [People of the World Wide Web, 1945 to 2026](https://raskell.io/data/web-people.md) (2026-11-03): Who worked where on the web and when, how they were tied to each other, and which idea led to which product, from Tim Berners-Lee's memoir.
 
 ## Reading
 

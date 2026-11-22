@@ -22,6 +22,14 @@ Links as the unit of the web: addresses that can point at anything, the read-wri
 - [The Web Was the Training Set](https://raskell.io/articles/the-web-was-the-training-set.md) (2026-10-24): Tim Berners-Lee's memoir is the story of a British engineer at a Franco-Swiss lab giving a protocol away. Read in 2026, it is also the origin story of AI's data supply.
 - [This Site Is Becoming a Map](https://raskell.io/articles/this-site-is-becoming-a-map.md) (2026-10-15): A blog shows what I wrote last. The new map on raskell.io shows what I keep coming back to, and it is the start of a public second brain.
 
+## Notes
+
+- [Who built the web](https://raskell.io/notes/who-built-the-web.md) (2026-11-03): A companion piece to Tim Berners-Lee's This Is for Everyone: who built the web, where they worked, and which idea led to which product.
+
+## Datasets
+
+- [People of the World Wide Web, 1945 to 2026](https://raskell.io/data/web-people.md) (2026-11-03): Who worked where on the web and when, how they were tied to each other, and which idea led to which product, from Tim Berners-Lee's memoir.
+
 ## Reading
 
 - [What Just Happened](https://raskell.io/reading/#what-just-happened) (James Gleick, backlog): Essays from the years the internet arrived in everyday life, on email, search, spam, and digital identity.

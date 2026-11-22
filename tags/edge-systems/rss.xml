@@ -448,6 +448,33 @@ on the leak, the name PHP2Shell and the attempts seen afterwards.&lt;&#x2F;li&gt
 </description>
       </item>
       <item>
+          <title>The warehouse knows the network</title>
+          <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/the-warehouse-knows-the-network/</link>
+          <guid>https://raskell.io/notes/the-warehouse-knows-the-network/</guid>
+          <description xml:base="https://raskell.io/notes/the-warehouse-knows-the-network/">&lt;p&gt;A proposal that says “add a service in front of the policy system” is only useful if the policy system resolves to something concrete: hostnames, domains, endpoints, the API contract and its version, the gateway in front of it, the certificates and DNS zones involved, and the team that owns each. That is runtime truth, and in most companies it lives apart from the architecture truth, in DNS, in the API management tool, in the gateway configuration, in the cloud accounts, owned by people who have never opened LeanIX. The gateway already knows most of it, which is one more reason I keep arguing that &lt;a href=&quot;&#x2F;articles&#x2F;edge-systems-are-the-new-backend&#x2F;&quot;&gt;the edge is the new backend&lt;&#x2F;a&gt;: the reverse proxy sees every endpoint, every certificate and every caller, and a warehouse that reads its configuration starts from the truest inventory in the building.&lt;&#x2F;p&gt;
+&lt;p&gt;So the &lt;a href=&quot;&#x2F;notes&#x2F;the-enterprise-context-warehouse&#x2F;&quot;&gt;context warehouse&lt;&#x2F;a&gt; has to know the network. A registry of every web service with its FQDNs and endpoints, the API registry with the OpenAPI specifications, and the joins between them and the taxonomy, so that a box on a diagram and a hostname in a log are the same thing to an agent. The public half of the stack belongs in too: the vendor documentation, the standards, the release notes and the security advisories for the technology the company actually runs, sourced with provenance so an agent can tell a current vendor page from a five-year-old blog post.&lt;&#x2F;p&gt;
+&lt;p&gt;This is the part that turns an agent’s proposal from a drawing into a pull request against real infrastructure, and it is also the graph that &lt;a href=&quot;&#x2F;notes&#x2F;design-time-risk-with-a-threshold&#x2F;&quot;&gt;the risk gate&lt;&#x2F;a&gt; computes blast radius over. Without it, a risk score is a guess about a diagram.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;OpenAPI Initiative, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;spec.openapis.org&#x2F;oas&#x2F;latest.html&quot;&gt;the OpenAPI Specification&lt;&#x2F;a&gt;: the contract format an API registry should hold.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</description>
+      </item>
+      <item>
+          <title>A model gateway is a reverse proxy</title>
+          <pubDate>Sat, 17 Oct 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/a-model-gateway-is-a-reverse-proxy/</link>
+          <guid>https://raskell.io/notes/a-model-gateway-is-a-reverse-proxy/</guid>
+          <description xml:base="https://raskell.io/notes/a-model-gateway-is-a-reverse-proxy/">&lt;p&gt;Every enterprise AI platform ends up with a model gateway: one place where requests to foundation models pass through before they reach a provider. Look at what it does and it reads like a reverse proxy’s feature list. It routes a request to an upstream, retries and fails over when one is down, applies rate limits and budgets per tenant, enforces policy on what goes out, and logs enough to bill and audit later.&lt;&#x2F;p&gt;
+&lt;p&gt;That is not an analogy I reach for to sound clever. It is the same engineering. The questions I kept asking while building &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;zentinelproxy.io&quot;&gt;Zentinel&lt;&#x2F;a&gt; (where does policy live, what fails closed, what happens when an upstream is slow) are the questions a model gateway has to answer, with tokens instead of bytes as the unit of cost.&lt;&#x2F;p&gt;
+&lt;p&gt;In the Agent Platform Handbook this layer shows up twice: as routing and fallback in &lt;a href=&quot;&#x2F;articles&#x2F;the-model-is-a-dependency&#x2F;&quot;&gt;The Model Is a Dependency&lt;&#x2F;a&gt;, and as metering in &lt;a href=&quot;&#x2F;articles&#x2F;the-bill-is-part-of-the-loop&#x2F;&quot;&gt;The Bill Is Part of the Loop&lt;&#x2F;a&gt;. In an organisation it is one shared service, and it belongs to the platform, not to each team that calls a model.&lt;&#x2F;p&gt;
+&lt;p&gt;The edge moved once already; &lt;a href=&quot;&#x2F;articles&#x2F;edge-systems-are-the-new-backend&#x2F;&quot;&gt;the backend became a persistence layer&lt;&#x2F;a&gt;. Model traffic is the next thing to route through it.&lt;&#x2F;p&gt;
+</description>
+      </item>
+      <item>
           <title>Traffic Replay as a Security Primitive</title>
           <pubDate>Mon, 27 Apr 2026 00:00:00 +0000</pubDate>
           <author>Unknown</author>

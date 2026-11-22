@@ -25,6 +25,7 @@ When builders overestimate their control: an island of cloned dinosaurs, cities 
 ## Notes
 
 - [One person can make a difference](https://raskell.io/notes/one-person-can-make-a-difference.md) (2026-11-08): Sam Altman had a line from Admiral Rickover painted on OpenAI's walls. It says one person can make a difference, and it was used to ask for unity.
+- [Design-time risk, with a threshold](https://raskell.io/notes/design-time-risk-with-a-threshold.md) (2026-10-25): Agents propose a change, other agents score its risk at design time, and the score decides: self-approve below a threshold, escalate to an architect above it.
 
 ## Reading
 

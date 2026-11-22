@@ -249,6 +249,29 @@
         
     </entry>
     <entry xml:lang="en">
+        <title>A model gateway is a reverse proxy</title>
+        <published>2026-10-17T00:00:00+00:00</published>
+        <updated>2026-10-17T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/a-model-gateway-is-a-reverse-proxy/"/>
+        <id>https://raskell.io/notes/a-model-gateway-is-a-reverse-proxy/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/a-model-gateway-is-a-reverse-proxy/">&lt;p&gt;Every enterprise AI platform ends up with a model gateway: one place where requests to foundation models pass through before they reach a provider. Look at what it does and it reads like a reverse proxy’s feature list. It routes a request to an upstream, retries and fails over when one is down, applies rate limits and budgets per tenant, enforces policy on what goes out, and logs enough to bill and audit later.&lt;&#x2F;p&gt;
+&lt;p&gt;That is not an analogy I reach for to sound clever. It is the same engineering. The questions I kept asking while building &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;zentinelproxy.io&quot;&gt;Zentinel&lt;&#x2F;a&gt; (where does policy live, what fails closed, what happens when an upstream is slow) are the questions a model gateway has to answer, with tokens instead of bytes as the unit of cost.&lt;&#x2F;p&gt;
+&lt;p&gt;In the Agent Platform Handbook this layer shows up twice: as routing and fallback in &lt;a href=&quot;&#x2F;articles&#x2F;the-model-is-a-dependency&#x2F;&quot;&gt;The Model Is a Dependency&lt;&#x2F;a&gt;, and as metering in &lt;a href=&quot;&#x2F;articles&#x2F;the-bill-is-part-of-the-loop&#x2F;&quot;&gt;The Bill Is Part of the Loop&lt;&#x2F;a&gt;. In an organisation it is one shared service, and it belongs to the platform, not to each team that calls a model.&lt;&#x2F;p&gt;
+&lt;p&gt;The edge moved once already; &lt;a href=&quot;&#x2F;articles&#x2F;edge-systems-are-the-new-backend&#x2F;&quot;&gt;the backend became a persistence layer&lt;&#x2F;a&gt;. Model traffic is the next thing to route through it.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
         <title>The Model Is a Dependency</title>
         <published>2026-07-09T00:00:00+00:00</published>
         <updated>2026-07-09T00:00:00+00:00</updated>

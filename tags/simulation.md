@@ -19,6 +19,7 @@ Interactive worlds that mimic real ones: societies, economies, neuron cultures, 
 
 ## Articles
 
+- [I Stopped Consuming](https://raskell.io/articles/i-stopped-consuming.md) (2026-12-08): I stopped renting my entertainment and started building it, and it made me the polymath I always wanted to be. It is the most fun I have had.
 - [Brain Emulation, Read as an Infrastructure Problem](https://raskell.io/articles/brain-emulation-as-an-infrastructure-problem.md) (2026-06-28): An MIT thesis argues brain emulation has crossed into engineering. Read as infrastructure, the numbers describe a workload your AI cluster was not built for.
 
 ## Notes

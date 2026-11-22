@@ -24,5 +24,6 @@ Who decides where a society's money, time and talent go, how concentrated that d
 
 ## Notes
 
+- [Allocation is the same act at every scale](https://raskell.io/notes/allocation-is-the-same-act-at-every-scale.md) (2026-11-16): A person spending their time, a family choosing a school, a bank choosing a borrower: the same act of betting on the future with limited resources.
 - [Who carries progress](https://raskell.io/notes/who-carries-progress.md) (2026-11-07): A colleague says the breakthroughs come from academia and the state. I think they come from people who have to make things work, and that what they learn spreads.
 - [A billion without a plan](https://raskell.io/notes/a-billion-without-a-plan.md) (2026-11-07): Large language models were funded before anyone could say what they were for. That took a dense pool of capital and a few people deciding where it went.

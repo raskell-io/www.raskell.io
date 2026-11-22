@@ -27,6 +27,8 @@ Order nobody designed: reefs, the early web, neuron cultures, and simulated worl
 - [Plan, then let go](https://raskell.io/notes/plan-then-execute.md) (2026-11-20): Wargames call it WEGO, agent builders call it plan-then-execute: commit to the whole plan, lock it in, then watch it run without touching it.
 - [An emergent property of matter](https://raskell.io/notes/an-emergent-property-of-matter.md) (2026-11-14): Sam Altman said intelligence may be an emergent property of matter, like a rule of physics. Karen Hao calls it hype. I share the conviction.
 - [Everything is a fractal](https://raskell.io/notes/everything-is-a-fractal.md) (2026-10-31): The idea I have carried longest: the same patterns recur at every scale. When something holds at three scales, it is usually something real about the world.
+- [The annotations are the most valuable records](https://raskell.io/notes/the-annotations-are-the-most-valuable-records.md) (2026-10-26): Every ontology of a company is wrong where the company runs on informal knowledge. The records that say so are the best thing in it.
+- [A taxonomy agents can read](https://raskell.io/notes/a-taxonomy-agents-can-read.md) (2026-10-25): The ontology lets agents reason over the warehouse. It also makes the company legible to them, and the map is wrong wherever the company is informal.
 - [A capability, democratised](https://raskell.io/notes/a-capability-democratised.md) (2026-10-25): Building software took money, a team, or years of training. Now anyone with an idea and a subscription can do it, and nobody predicted what would follow.
 
 ## Projects

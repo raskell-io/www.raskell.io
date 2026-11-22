@@ -30,6 +30,13 @@ Banks, insurers, money and credit: abstract businesses that sell kept promises, 
 - [The Original Data Company](https://raskell.io/articles/the-original-data-company.md) (2026-11-01): Insurers say they are not tech companies. Yet an insurer sells a prediction wrapped in a promise, and has since a 1693 life table: the original data company.
 - [The River and the Canal](https://raskell.io/articles/the-river-and-the-canal.md) (2026-10-31): Agents explore the rugged world; workflows are what exploration leaves behind. Chess, StarCraft, a factory under the sea, and why I build an engine.
 
+## Notes
+
+- [Allocation is the same act at every scale](https://raskell.io/notes/allocation-is-the-same-act-at-every-scale.md) (2026-11-16): A person spending their time, a family choosing a school, a bank choosing a borrower: the same act of betting on the future with limited resources.
+- [Trust is earned by sameness](https://raskell.io/notes/trust-is-earned-by-sameness.md) (2026-11-12): Banks, procedures and compilers are trusted for sameness: consistency over time, integrity throughout. When machines write the procedures, it has to be shown.
+- [Credit came first](https://raskell.io/notes/credit-came-first.md) (2026-11-09): Money did not start as coins replacing barter. Records of who owes what came thousands of years earlier. Money is, and always was, a record of trust.
+- [Technology is formalised trust](https://raskell.io/notes/technology-is-formalised-trust.md) (2026-11-08): Strip away the hardware and technology is the formalisation of trust into procedure. By that definition, every bank and insurer has always been a tech company.
+
 ## Reading
 
 - [Geld aus dem Nichts](https://raskell.io/reading/#geld-aus-dem-nichts) (Mathias Binswanger, read): How commercial banks create money by lending, and what that means for growth and for crises.
