@@ -46,6 +46,8 @@ twitter_handle = "raskelll"
 keywords = "platform automation, edge systems, applied security, open standards, Rust, DevOps, infrastructure"
 
 [extra.seijaku]
+# The read-only MCP server (workers/mcp, Cloudflare Worker raskell-mcp on mcp.raskell.io): linked from /map/ and llms.txt
+mcp_url = "https://mcp.raskell.io/mcp"
 copyright = false   # the licence line below carries the notice
 privacy = "@/privacy.md"
 license = { name = "CC BY 4.0", url = "https://creativecommons.org/licenses/by/4.0/", page = "@/license.md", code_name = "MIT", code_url = "https://opensource.org/license/mit" }

@@ -4,7 +4,7 @@
 name = "raskell-mcp"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
-workers_dev = false
+workers_dev = false   # the dashboard created it with workers.dev on; turn it off there too if wanted
 routes = [{ pattern = "mcp.raskell.io", custom_domain = true }]
 
 [vars]
