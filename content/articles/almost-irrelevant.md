@@ -322,8 +322,6 @@ Even that may be a passing stage. Markdown and JSON matter to people because peo
 
 When the cost of writing code goes to zero, a language stops being a tool for writing and becomes a set of promises about code that nobody typed. Choose it for what it still promises after the agent has left the room.
 
-What the agent cannot absorb is the experience around the code: the documentation, the error messages, the context it is given. I wrote that part up in [Agent Experience](/articles/agent-experience/).
-
 ## References
 
 - Jeff Vander Stoep and Alex Rebert, [Eliminating Memory Safety Vulnerabilities at the Source](https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html), Google Security Blog, 25 September 2024.

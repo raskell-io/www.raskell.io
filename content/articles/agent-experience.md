@@ -1,6 +1,7 @@
 +++
 title = "Agent Experience: The Third Reader of Everything You Build"
 date = 2026-11-24
+draft = true
 description = "UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern."
 
 [taxonomies]
