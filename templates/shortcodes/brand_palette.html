@@ -1,0 +1,10 @@
+{#- The palette of the site (the tokens in the theme's sass/base/_variables.scss) as swatches with their hex
+    values, and the gradient the accents form: {{ brand_palette() }}. Names are the token names. -#}
+{%- set swatches = ["Paper|#f6f5f2|ink", "Ink|#000000|paper", "Night|#111312|paper", "Forest|#0b2926|paper", "Sea teal|#086b73|paper",
+  "Cyan|#39bfc8|ink", "Ice|#c8f0ef|ink", "Pearl|#f4f0df|ink", "Champagne|#efd093|ink"] -%}
+<div class="brandkit brandkit--palette">
+  {%- for row in swatches %}{% set s = row | split(pat="|") %}
+  <div class="brandkit__swatch brandkit__swatch--{{ s[2] }}" style="background: {{ s[1] }}"><span>{{ s[0] }}</span><code>{{ s[1] }}</code></div>
+  {%- endfor %}
+  <div class="brandkit__swatch brandkit__swatch--ink brandkit__swatch--gradient"><span>Ring</span><code>#e9bd70 · #f4f0df · #c8f0ef · #62d0d5</code></div>
+</div>

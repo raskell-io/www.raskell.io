@@ -468,3 +468,50 @@ svg.chart {
 }
 .c3d__controls button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
 .c3d__caption { margin-block-start: 0.8rem; color: var(--muted); font-size: 0.85rem; }
+
+// Media kit (content/brand.md): tiles for the logo files, the mascot and portrait, palette swatches, and type
+// specimens, drawn by the brand_* shortcodes. The grounds are fixed colours on purpose, so a light logo stays on
+// its dark ground whatever the reader's theme.
+.brandkit { display: grid; gap: 1rem; margin-block: 1.75rem 2.25rem; }
+.brandkit--logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.brandkit--people { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 30rem; }
+.prose .brandkit__tile { margin: 0; }
+.brandkit__tile--wide { grid-column: span 2; }
+.brandkit__stage { display: grid; place-items: center; aspect-ratio: 1; padding: 16%; border-radius: 0.75rem; box-shadow: 0 0 0 1px var(--line); }
+.brandkit__tile--wide .brandkit__stage { aspect-ratio: auto; height: 100%; min-height: 9rem; padding: 2.25rem 12%; }
+.brandkit__tile--wide { display: flex; flex-direction: column; }
+.brandkit__tile--wide .brandkit__stage { flex: 1; }
+.brandkit__tile--paper .brandkit__stage { background: #f6f5f2; }
+.brandkit__tile--night .brandkit__stage { background: #111312; }
+.brandkit__tile--tint .brandkit__stage { background: var(--tint-bar); }
+.prose .brandkit__stage img { width: 100%; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
+.brandkit__stage--photo { padding: 10%; }
+.prose .brandkit figcaption { display: flex; justify-content: space-between; gap: 0.25rem 0.75rem; margin-block-start: 0.6rem; color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; }
+.prose .brandkit figcaption::before { content: none; }
+.brandkit__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brandkit__get { display: inline-flex; flex: none; gap: 0.75rem; }
+.brandkit__get a { color: var(--ink); }
+
+.brandkit--palette { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.6rem; }
+.brandkit__swatch { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.15rem; min-height: 6.5rem; padding: 0.75rem 0.85rem; border-radius: 0.75rem; box-shadow: 0 0 0 1px var(--line); font-size: 0.9rem; font-weight: 500; }
+.brandkit__swatch--ink { color: #000; }
+.brandkit__swatch--paper { color: #f6f5f2; }
+.prose .brandkit__swatch code { padding: 0; background: none; color: inherit; opacity: 0.75; font-size: 0.72rem; }
+.brandkit__swatch--gradient { grid-column: 1 / -1; min-height: 4.5rem; background: linear-gradient(118deg, #e9bd70 0%, #f4f0df 46%, #c8f0ef 73%, #62d0d5 100%); }
+
+.brandkit--type { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.brandkit__face { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: 1.25rem 1.35rem; border-radius: 0.75rem; background: var(--tint-bar); }
+.prose .brandkit__face p { margin: 0; }
+.brandkit__specimen { font-size: 1.6rem; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.brandkit__specimen--wordmark { font-family: "Raskell Wordmark", var(--font-prose); font-weight: 600; font-size: 2.2rem; letter-spacing: -0.035em; }
+.brandkit__specimen--mono { font-family: var(--font-mono); font-size: 1.15rem; letter-spacing: 0; }
+.brandkit__specimen--serif em { font-size: 1.12em; }
+.brandkit__facename { color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; }
+.brandkit-all { margin-block: 1.5rem 0.5rem; }
+.prose .brandkit-all a { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.2rem; border-radius: 100px; background: var(--ink); color: var(--paper); font-weight: 500; text-decoration: none; }
+.prose .brandkit-all a:hover { opacity: 0.85; }
+.brandkit-all small { opacity: 0.7; font-family: var(--font-mono); font-size: 0.72rem; }
+@media (max-width: 44rem) {
+  .brandkit--logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brandkit--type { grid-template-columns: minmax(0, 1fr); }
+}

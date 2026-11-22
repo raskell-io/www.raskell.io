@@ -1,0 +1,19 @@
+{#- The logo files of the media kit (static/brand/, written by `mise run brand-kit`), each on the ground it is
+    made for, with its downloads: {{ brand_logos() }}. File names and formats are the only text, so the same
+    shortcode serves every language. -#}
+{%- set tiles = [
+  "raskell-lockup-ink|paper|wide|The raskell lockup in black: the tanuki mark and the wordmark|png",
+  "raskell-lockup-paper|night|wide|The raskell lockup in off-white on a dark ground|png",
+  "raskell-mark-ink|paper|square|The tanuki mark in black|png",
+  "raskell-mark-paper|night|square|The tanuki mark in off-white on a dark ground|png",
+  "raskell-wordmark-ink|paper|square|The raskell wordmark in black|",
+  "raskell-icon|tint|square|The mark on its dark tile, as used for the app icon|png"
+] -%}
+<div class="brandkit brandkit--logos">
+  {%- for row in tiles %}{% set t = row | split(pat="|") %}
+  <figure class="brandkit__tile brandkit__tile--{{ t[1] }} brandkit__tile--{{ t[2] }}">
+    <div class="brandkit__stage"><img src="{{ get_url(path="brand/" ~ t[0] ~ ".svg", cachebust=true) | safe }}" alt="{{ t[3] }}" loading="lazy" decoding="async"></div>
+    <figcaption><span class="brandkit__name">{{ t[0] }}</span><span class="brandkit__get"><a href="{{ get_url(path="brand/" ~ t[0] ~ ".svg") | safe }}" download>SVG</a>{% if t[4] == "png" %}<a href="{{ get_url(path="brand/" ~ t[0] ~ ".png") | safe }}" download>PNG</a>{% endif %}</span></figcaption>
+  </figure>
+  {%- endfor %}
+</div>

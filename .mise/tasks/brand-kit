@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+#MISE description="Write the media kit in static/brand/: mark, wordmark, and lockup as SVG and PNG, the mascot, the portrait, and a zip of all of it"
+"""
+The files behind /brand/. Everything is derived from what the site itself uses, so the kit cannot drift from it:
+  - the mark from static/images/raskell-mark.svg (its resting face; the site animates the others),
+  - the wordmark from static/fonts/unbounded-wordmark.woff2, outlined with the font's own kerning and set against
+    the mark exactly as in the site header (the geometry below was measured there),
+  - the app icon from static/favicon.svg, the mascot from static/raskell-mascot.avif, the portrait from
+    static/images/raffael.webp.
+Needs fontTools with brotli (pip install fonttools brotli) and ImageMagick. Run it after the mark, the wordmark
+font, the mascot, or the portrait changes, look at the result, and commit static/brand/.
+"""
+import os
+import re
+import subprocess
+import zipfile
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+
+root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+out = os.path.join(root, "static/brand")
+os.makedirs(out, exist_ok=True)
+src = open(os.path.join(root, "static/images/raskell-mark.svg")).read()
+# The resting face only: drop the other expressions the site animates between.
+src = re.sub(r'<g class="f f-(?!oo)[a-z]+">.*?</g>', "", src)
+src = src.replace('<g class="f f-oo">', "<g>").replace(' data-face="oo"', "").replace(' aria-hidden="true"', "")
+inner = re.search(r"<svg[^>]*>(.*)</svg>", src, re.S).group(1).replace("__id__", "raskell-mark-mask")
+assert "f-" not in inner
+def mark(color):
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="raskell">'
+            '<g fill="%s" color="%s">%s</g></svg>\n' % (color, color, inner))
+f = TTFont(os.path.join(root, "static/fonts/unbounded-wordmark.woff2"))
+upm = f["head"].unitsPerEm; gs = f.getGlyphSet(); cmap = f.getBestCmap()
+# Geometry measured from the site header: mark 36 px, gap 9.6 px, type 25.6 px, tracking -0.035em,
+# line box 25.6 px starting 4.17 px below the top of the mark.
+k = 64 / 36.0
+fs = 25.6 * k; sc = fs / upm; ls = -0.035 * fs
+asc, desc = f["hhea"].ascent, -f["hhea"].descent
+line_top = 4.17 * k; lh = 25.6 * k
+baseline = line_top + (lh - (asc + desc) * sc) / 2 + asc * sc
+x = 64 + 9.6 * k; x0 = x; d = []
+def kern(l, r):
+    # Pair kerning from GPOS (the browser applies it; so must the outlines).
+    total = 0
+    for lk in f["GPOS"].table.LookupList.Lookup:
+        for st in lk.SubTable:
+            if st.LookupType == 9: st = st.ExtSubTable
+            if st.LookupType != 2 or l not in st.Coverage.glyphs: continue
+            if st.Format == 1:
+                for pv in st.PairSet[st.Coverage.glyphs.index(l)].PairValueRecord:
+                    if pv.SecondGlyph == r and pv.Value1: total += pv.Value1.XAdvance or 0
+            else:
+                c1 = st.ClassDef1.classDefs.get(l, 0); c2 = st.ClassDef2.classDefs.get(r, 0)
+                v = st.Class1Record[c1].Class2Record[c2].Value1
+                if v: total += v.XAdvance or 0
+    return total
+names = [cmap[ord(ch)] for ch in "raskell"]
+for i, g in enumerate(names):
+    pen = SVGPathPen(gs)
+    gs[g].draw(TransformPen(pen, (sc, 0, 0, -sc, x, baseline)))
+    kv = kern(g, names[i + 1]) if i + 1 < len(names) else 0
+    d.append(pen.getCommands()); x += (gs[g].width + kv) * sc + ls
+x1 = x - ls
+word = '<path d="%s"/>' % " ".join(d)
+def lockup(color):
+    pad = 0
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %.2f 64" role="img" aria-label="raskell">'
+            '<g fill="%s" color="%s">%s%s</g></svg>\n' % (x1 + pad, color, color, inner, word))
+def wordmark(color):
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="%.2f 0 %.2f 64" role="img" aria-label="raskell">'
+            '<g fill="%s">%s</g></svg>\n' % (x0, x1 - x0, color, word))
+files = {"raskell-mark-ink.svg": mark("#000000"), "raskell-mark-paper.svg": mark("#f6f5f2"),
+         "raskell-lockup-ink.svg": lockup("#000000"), "raskell-lockup-paper.svg": lockup("#f6f5f2"),
+         "raskell-wordmark-ink.svg": wordmark("#000000"), "raskell-wordmark-paper.svg": wordmark("#f6f5f2")}
+for n, s in files.items():
+    open(os.path.join(out, n), "w").write(s)
+open(os.path.join(out, "raskell-icon.svg"), "w").write(open(os.path.join(root, "static/favicon.svg")).read())
+
+# PNG copies on a transparent ground, the mascot, and the portrait (no metadata).
+def png(name, height):
+    subprocess.run(["magick", "-background", "none", "-density", "1200", os.path.join(out, name + ".svg"),
+                    "-resize", "x%d" % height, "-strip", os.path.join(out, name + ".png")], check=True)
+for name, height in (("raskell-mark-ink", 1024), ("raskell-mark-paper", 1024), ("raskell-lockup-ink", 512),
+                     ("raskell-lockup-paper", 512), ("raskell-icon", 1024)):
+    png(name, height)
+subprocess.run(["magick", os.path.join(root, "static/raskell-mascot.avif"), "-strip", os.path.join(out, "raskell-mascot.png")], check=True)
+subprocess.run(["magick", os.path.join(root, "static/images/raffael.webp"), "-strip", os.path.join(out, "raffael-schneider.png")], check=True)
+
+README = """raskell.io media kit
+https://raskell.io/brand/
+
+raskell-lockup-*    the mark with the wordmark; the default
+raskell-mark-*      the mark alone, for small and square places
+raskell-wordmark-*  the wordmark alone
+raskell-icon        the mark on its dark tile, as used for the app icon
+raskell-mascot      the tanuki with the backpack
+raffael-schneider   portrait
+
+"ink" files are black, for light grounds; "paper" files are off-white (#f6f5f2), for dark grounds.
+
+You may use these to refer to raskell.io or to Raffael Schneider: in a programme, an article, a link, a slide.
+Do not recolour, stretch, or redraw them, and do not use them in a way that suggests endorsement or authorship
+of something else. They are not covered by the site's CC BY 4.0 licence: https://raskell.io/license/
+"""
+names = sorted(n for n in os.listdir(out) if n.endswith((".svg", ".png")))
+with zipfile.ZipFile(os.path.join(out, "raskell-media-kit.zip"), "w", zipfile.ZIP_DEFLATED) as z:
+    z.writestr(zipfile.ZipInfo("raskell-media-kit/README.txt", date_time=(2026, 1, 1, 0, 0, 0)), README)
+    for n in names:
+        zi = zipfile.ZipInfo("raskell-media-kit/" + n, date_time=(2026, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
+        z.writestr(zi, open(os.path.join(out, n), "rb").read())
+print("brand-kit: %d files and raskell-media-kit.zip in static/brand/" % len(names))

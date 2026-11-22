@@ -1,0 +1,12 @@
+{#- The mascot and the portrait of the media kit, with their downloads: {{ brand_people(mascot="...", portrait="...") }}
+    takes the two alt texts. -#}
+<div class="brandkit brandkit--people">
+  <figure class="brandkit__tile brandkit__tile--tint brandkit__tile--square">
+    <div class="brandkit__stage brandkit__stage--photo"><img src="{{ get_url(path="brand/raskell-mascot.png", cachebust=true) | safe }}" alt="{{ mascot }}" width="464" height="474" loading="lazy" decoding="async"></div>
+    <figcaption><span class="brandkit__name">raskell-mascot</span><span class="brandkit__get"><a href="{{ get_url(path="brand/raskell-mascot.png") | safe }}" download>PNG</a></span></figcaption>
+  </figure>
+  <figure class="brandkit__tile brandkit__tile--tint brandkit__tile--square">
+    <div class="brandkit__stage brandkit__stage--photo"><img src="{{ get_url(path="brand/raffael-schneider.png", cachebust=true) | safe }}" alt="{{ portrait }}" width="640" height="640" loading="lazy" decoding="async"></div>
+    <figcaption><span class="brandkit__name">raffael-schneider</span><span class="brandkit__get"><a href="{{ get_url(path="brand/raffael-schneider.png") | safe }}" download>PNG</a></span></figcaption>
+  </figure>
+</div>

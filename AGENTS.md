@@ -37,6 +37,12 @@ Every kind of content has exactly one source of truth.
 | Category | `config.toml`, `extra.seijaku.categories_descriptions` | a one-line description | a form of writing, not a subject; today only `reviews` |
 | Series | `taxonomies.series` on each part, `extra.seijaku.series_descriptions` in config | | only for real multi-part reading orders |
 
+The brand page (`content/brand.md` and its translations) is the media kit: its files live in `static/brand/` and are
+written by `mise run brand-kit` from the mark (`static/images/raskell-mark.svg`), the wordmark font, the favicon,
+the mascot, and the portrait. Run the task and commit the files when one of those changes; the palette and the
+typefaces on the page are listed by hand in `templates/shortcodes/brand_palette.html` and `brand_type.html`, so
+update them when the theme's tokens or fonts change.
+
 Hand-curated places that are not generated: the homepage "What I am working on" list
 (`content/_index.md`, `[[extra.now]]`; the `reading = true` item fills itself from the reading log),
 the reading tracks on `content/start-here.md`, the talk cards on `content/speaking.md`, the project
@@ -188,7 +194,7 @@ A new kind (say, podcasts or bookmarks) has to be taught to every sink. Touch po
 English is the source language and lives at `/`; Simplified Chinese (`zh`) and Korean (`ko`) live under
 `/zh/` and `/ko/`. Every page the navigation, footer, and indexes link to exists in all three languages, so a
 reader never drops back into English chrome: home, about, projects, apps, invest and the investor briefs,
-speaking, start here, search, map, ontology, reading, licence, privacy, and the articles, notes, talks, and data indexes.
+speaking, start here, search, map, ontology, reading, gallery, brand, licence, privacy, and the articles, notes, talks, and data indexes.
 Most of the writing (articles, reviews, notes, talks) is English only; translated lists show it in English
 inside the translated page, and swap in a translation where an article has one. Topics are translated:
 names, definitions, and a page per topic in every language.
