@@ -80,3 +80,10 @@ Work through "Adding a new kind of content" in `AGENTS.md`, one touch point at a
 Tell the user what was registered, where it now appears, and anything unverified. Commit and push only
 when asked: theme submodule first (push, then fast-forward `../seijaku`), then this repo, which pushes
 to GitHub and Codeberg. Never commit `linkedin-*.md`. After the deploy, check the live URLs.
+
+The MCP server is not deployed by a push. The Worker `raskell-mcp` (mcp.raskell.io) is not connected
+to Git, so a change to `workers/mcp/src/index.js` goes live only when it is pasted into the Cloudflare
+dashboard editor (account Raffael.schneider, Workers & Pages, raskell-mcp, Edit code, Deploy) or deployed
+with `npx wrangler deploy` in `workers/mcp/`. Content changes need no redeploy: the server reads the
+published files. After a redeploy, check `https://mcp.raskell.io/.well-known/mcp/server-card.json` and a
+`tools/list` call, and keep the server card in `static/.well-known/mcp/` (and `mcp.json`) in step with the tools.
