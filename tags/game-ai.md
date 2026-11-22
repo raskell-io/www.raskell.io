@@ -1,0 +1,31 @@
+---
+title: "Game AI"
+kind: topic
+topic_kind: domain
+url: https://raskell.io/tags/game-ai/
+graph_id: t:game-ai
+broader: [machine-learning, games]
+narrower: [self-play, tree-search]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Game AI
+
+Programs that play games: search, evaluation, learned networks, and how their strength is measured, from chess engines to Go and real-time strategy.
+
+## Broader topics
+
+- [Machine learning](https://raskell.io/tags/machine-learning.md): How models learn from data: the mathematics, the training methods, and what the results can and cannot do.
+- [Games](https://raskell.io/tags/games.md): Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.
+
+## Narrower topics
+
+- [Self-play](https://raskell.io/tags/self-play.md): A program improving by playing itself: generating its own training data, learning from the outcomes, and testing each generation against the last.
+- [Tree search](https://raskell.io/tags/tree-search.md): Looking ahead by expanding a tree of moves: minimax and alpha-beta, Monte Carlo tree search, and the pruning and ordering that make them tractable.
+
+## Articles
+
+- [Three Parts and No Brain](https://raskell.io/articles/three-parts-and-no-brain.md) (2026-11-05): What a chess program is made of, and how far a hand-written one gets against the computer opponent on lichess, before any learning starts.
+- [The River and the Canal](https://raskell.io/articles/the-river-and-the-canal.md) (2026-10-31): Agents explore the rugged world; workflows are what exploration leaves behind. Chess, StarCraft, a factory under the sea, and why I build an engine.
+- [Learning to Play](https://raskell.io/articles/learning-to-play.md) (2026-10-25): A chess prodigy's handbook, three old games and one laptop: rebuilding the ideas behind game-playing AI in Rust for a browser on my phone, and measuring them.

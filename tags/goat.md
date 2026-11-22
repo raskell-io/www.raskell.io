@@ -1,0 +1,22 @@
+---
+title: "GOAT"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags/goat/
+graph_id: t:goat
+broader: [games]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# GOAT
+
+The greatest of all time: my personal charts of the games and films I rate above all others.
+
+## Broader topics
+
+- [Games](https://raskell.io/tags/games.md): Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.
+
+## Notes
+
+- [My GOAT games](https://raskell.io/notes/goat-games.md) (2026-11-03): My twenty-five greatest games of all time as one chart, from Phantasy Star Online to Anno 1602.

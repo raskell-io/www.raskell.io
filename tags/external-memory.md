@@ -1,0 +1,44 @@
+---
+title: "External memory"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags/external-memory/
+graph_id: t:external-memory
+broader: [knowledge-management, context-engineering]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# External memory
+
+Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.
+
+## Broader topics
+
+- [Knowledge management](https://raskell.io/tags/knowledge-management.md): Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.
+- [Context engineering](https://raskell.io/tags/context-engineering.md): Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.
+
+## Articles
+
+- [This Site Is Becoming a Map](https://raskell.io/articles/this-site-is-becoming-a-map.md) (2026-10-15): A blog shows what I wrote last. The new map on raskell.io shows what I keep coming back to, and it is the start of a public second brain.
+- [Memory Is a Write Path](https://raskell.io/articles/memory-is-a-write-path.md) (2026-06-23): Retrieval reads context the project authored. Memory is the agent writing context for its own future sessions, and the write is the part that is dangerous. Why session memory comes free from the transcript, why cross-session memory needs a separate write surface, and how to let an agent remember without letting it corrupt its own ground truth. Part six of The Agent Platform Handbook.
+- [Context Is the Product](https://raskell.io/articles/context-is-the-product.md) (2026-06-13): Models are commodities. Context is not. The sources of context an agent draws on, why retrieval alone is not enough, and a minimal .AGENTS/ convention that loads context from disk into the same harness we have been building. Part four of The Agent Platform Handbook.
+
+## Notes
+
+- [Memory that dreams](https://raskell.io/notes/memory-that-dreams.md) (2026-11-15): A colleague showed me that agent memory should dream before Anthropic published on it. Replay the day, and check the notes against what happened.
+- [Strategic forgetting](https://raskell.io/notes/strategic-forgetting.md) (2026-10-26): Breunig's prediction for the context problem of 2027: memories that accumulate for months stop helping. Old facts are not deleted, they are contradicted.
+
+## Projects
+
+- [Humankind](https://humankind.plus): Human continuity platform for preserving presence across generations. Humankind helps people build a living archive of voice, stories, memories, values, and relational warmth so th…
+- [Kurumi](https://kurumi.raskell.io): A local-first, AI-native second brain. Capture notes, links, and meetings, then find them again through wikilinks, backlinks, a graph view, and full-text search. Everything works o…
+
+## Reading
+
+- [A Canticle for Leibowitz](https://raskell.io/reading/#a-canticle-for-leibowitz) (Walter M. Miller Jr., backlog): How knowledge survives a collapse, turns into relics, and returns with the same dangers.
+- [The Information](https://raskell.io/reading/#the-information) (James Gleick, backlog): Information from talking drums and the telegraph to Shannon's theory, genes as code, and the flood of data today.
+- [The Name of the Rose](https://raskell.io/reading/#the-name-of-the-rose) (Umberto Eco, backlog): A murder mystery in a medieval library, about who controls knowledge and what it is allowed to say.
+- [Building a Second Brain](https://raskell.io/reading/#building-a-second-brain) (Tiago Forte, read): A method for keeping notes outside your head: capture, organise, distil, and express, with the PARA folders.
+- [The Library](https://raskell.io/reading/#the-library-a-fragile-history) (Andrew Pettegree and Arthur der Weduwen, read): Two thousand years of libraries, and how often their collections were lost, dispersed or rebuilt.
+- [This Is for Everyone](https://raskell.io/articles/the-web-was-the-training-set.md) (Tim Berners-Lee, read, rated 8/10): Read on the shores of Okinawa: the web as a commons, how far what we built drifted from it, and why the models exist at all.

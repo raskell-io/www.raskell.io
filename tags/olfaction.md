@@ -1,0 +1,27 @@
+---
+title: "Olfaction"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags/olfaction/
+graph_id: t:olfaction
+broader: [neuroscience, life-sciences]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Olfaction
+
+Smell and taste as senses: how noses and brains recognise mixtures of molecules, and how far machines are from reading and writing them.
+
+## Broader topics
+
+- [Neuroscience](https://raskell.io/tags/neuroscience.md): Brains and nervous systems: connectomes, neural recording, and the attempt to model what neurons compute.
+- [Life sciences](https://raskell.io/tags/life-sciences.md): Biology and medicine: how living systems work, and how we learn to measure, model, and treat them.
+
+## Articles
+
+- [Five Breakthroughs and a Dishwasher](https://raskell.io/articles/review-a-brief-history-of-intelligence.md) (2026-11-21): Max Bennett's A Brief History of Intelligence maps five steps in how brains work onto five ideas in AI. A deep book, and slow going on a first read.
+
+## Notes
+
+- [Smell is pattern recognition](https://raskell.io/notes/smell-is-pattern-recognition.md) (2026-11-21): Max Bennett explains neural networks with the nose. For the brain, smell is the easiest pattern to recognise; for machines, the hardest sense to build.

@@ -1,0 +1,49 @@
+---
+title: "Games"
+kind: topic
+topic_kind: domain
+url: https://raskell.io/tags/games/
+graph_id: t:games
+narrower: [chess, game-ai, game-design, go-game, goat, shogi, starcraft]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Games
+
+Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.
+
+## Narrower topics
+
+- [Chess](https://raskell.io/tags/chess.md): The game that served as the benchmark of machine intelligence for seventy years, from Shannon's paper to Deep Blue and engines that learn.
+- [Game AI](https://raskell.io/tags/game-ai.md): Programs that play games: search, evaluation, learned networks, and how their strength is measured, from chess engines to Go and real-time strategy.
+- [Game design](https://raskell.io/tags/game-design.md): Making games: rules that are fun to play, worlds that reward attention, and games that model something larger than themselves.
+- [Go](https://raskell.io/tags/go-game.md): The board game whose positions resisted hand-written evaluation until AlphaGo, and the clearest case for learned intuition guiding search.
+- [GOAT](https://raskell.io/tags/goat.md): The greatest of all time: my personal charts of the games and films I rate above all others.
+- [Shogi](https://raskell.io/tags/shogi.md): Japanese chess, where captured pieces return to the board, and where the NNUE networks now inside every strong chess engine were invented.
+- [StarCraft](https://raskell.io/tags/starcraft.md): The real-time strategy game, Brood War above all: hidden information, thousands of decisions a minute, and the next benchmark after board games.
+
+## Articles
+
+- [Three Parts and No Brain](https://raskell.io/articles/three-parts-and-no-brain.md) (2026-11-05): What a chess program is made of, and how far a hand-written one gets against the computer opponent on lichess, before any learning starts.
+- [Win Everything, Control No One](https://raskell.io/articles/win-everything-control-no-one.md) (2026-10-29): Sebastian Mallaby's biography of Demis Hassabis is the best history of modern AI I know, and an honest study of a man who hates control and exercises it.
+- [Learning to Play](https://raskell.io/articles/learning-to-play.md) (2026-10-25): A chess prodigy's handbook, three old games and one laptop: rebuilding the ideas behind game-playing AI in Rust for a browser on my phone, and measuring them.
+
+## Notes
+
+- [My GOAT games](https://raskell.io/notes/goat-games.md) (2026-11-03): My twenty-five greatest games of all time as one chart, from Phantasy Star Online to Anno 1602.
+
+## Projects
+
+- [Kishi](https://kishi.raskell.io): Chess, shogi and Go against engines written in Rust and compiled to WebAssembly. They play in the browser on your own device, offline, from novice to full strength, on a quiet boar…
+- [Paw & Claw](https://pawandclaw.raskell.io): A turn-based strategy game in the spirit of Advance Wars, fought by woodland armies. Raccoons, badgers, lions, red pandas, and moles fight over every thicket and creek. Built in Ru…
+- [Rainbow River](https://rainbowriver.raskell.io): A fishing game in the style of the 32-bit handhelds, inspired by The Legend of the River King. Walk the river, read the water, and fill a fish log of hand-drawn species. Written in…
+- [WASM-AD](https://wasmad.raskell.io): A fantasy console standard with 32-bit handheld hardware: tile layers, sprites, palettes, and save RAM, memory-mapped inside the cartridge. A cartridge is a single WebAssembly modu…
+- [broodwar.live](https://broodwar.live): The community platform for StarCraft: Brood War competitive play, a basketball-reference.com for Brood War. Profiles for 150 pro players in English and Korean, build orders for eve…
+
+## Reading
+
+- [Das Glasperlenspiel](https://raskell.io/reading/#das-glasperlenspiel) (Hermann Hesse, backlog): A game that connects every field of knowledge, and the man who masters it and then leaves.
+- [Deep Thinking](https://raskell.io/reading/#deep-thinking) (Garry Kasparov, backlog): Kasparov on his matches against Deep Blue and what machine intelligence means for human creativity.
+- [The Player of Games](https://raskell.io/reading/#the-player-of-games) (Iain M. Banks, backlog): A game player from the Culture, a post-scarcity civilisation, is sent to play for an empire's throne.
+- [The Infinity Machine](https://raskell.io/articles/win-everything-control-no-one.md) (Sebastian Mallaby, read, rated 8.5/10): Demis Hassabis and DeepMind, from game-playing programs and AlphaGo to AlphaFold and the race toward general intelligence.

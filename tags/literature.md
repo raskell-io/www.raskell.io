@@ -1,0 +1,45 @@
+---
+title: "Literature"
+kind: topic
+topic_kind: domain
+url: https://raskell.io/tags#literature
+graph_id: t:literature
+narrower: [languages, maximalist-novels, mythology, science-fiction]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Literature
+
+Fiction and writing about fiction: novels read for their own sake, and the forms they take.
+
+## Narrower topics
+
+- [Languages and translation](https://raskell.io/tags/languages.md): Human languages and moving meaning between them: translated novels, learning to read Chinese, Japanese, and Hebrew, and Europe's multilingual text.
+- [Maximalist novels](https://raskell.io/tags/maximalist-novels.md): Very long, encyclopedic novels that try to hold a whole world: Infinite Jest, The Books of Jacob, and the studies of the form.
+- [Mythology](https://raskell.io/tags/mythology.md): Myths and sacred stories as old maps of meaning: gods and heroes, creation and flood stories, and what they encode about the people who told them.
+- [Science fiction](https://raskell.io/tags/science-fiction.md): Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcity civilisations, singularities, and stories from the internet read in the same spirit.
+
+## Reading
+
+- [2666](https://raskell.io/reading/#2666) (Roberto Bolaño, backlog): Five linked books that close in on a city of unsolved murders, and one of the central maximalist novels.
+- [Das Glasperlenspiel](https://raskell.io/reading/#das-glasperlenspiel) (Hermann Hesse, backlog): A game that connects every field of knowledge, and the man who masters it and then leaves.
+- [Red Plenty](https://raskell.io/reading/#red-plenty) (Francis Spufford, backlog): A novel about the Soviet dream of planning the economy into abundance with mathematics and computers.
+- [The Name of the Rose](https://raskell.io/reading/#the-name-of-the-rose) (Umberto Eco, backlog): A murder mystery in a medieval library, about who controls knowledge and what it is allowed to say.
+- [Time Travel](https://raskell.io/reading/#time-travel-a-history) (James Gleick, backlog): How time travel became an idea, from H. G. Wells onward, and what it says about how we think of time.
+- [Also sprach Zarathustra](https://raskell.io/reading/#also-sprach-zarathustra) (Friedrich Nietzsche, read): Nietzsche's philosophy as a prophet's book: God is dead, and what humans become next.
+- [Faust I](https://raskell.io/reading/#faust-i) (Johann Wolfgang von Goethe, read): A wager with the devil over whether any moment can satisfy a restless mind.
+- [Faust II](https://raskell.io/reading/#faust-ii) (Johann Wolfgang von Goethe, read): Ambition grown to the scale of money, empire and land, building a world it does not live to see.
+- [Siddhartha](https://raskell.io/reading/#siddhartha) (Hermann Hesse, read): Wisdom that cannot be taught, only lived, found at last by a river.
+- [Crime and Punishment](https://raskell.io/reading/#crime-and-punishment) (Fyodor Dostoevsky, read): A poor former student commits a murder to prove a theory about himself and cannot live with it.
+- [Der Steppenwolf](https://raskell.io/reading/#der-steppenwolf) (Hermann Hesse, read): A man who thinks he is two selves learns that he is many.
+- [Die Leiden des jungen Werther](https://raskell.io/reading/#die-leiden-des-jungen-werther) (Johann Wolfgang von Goethe, read): A young man undone by a love he cannot have, and the book that made feeling a literary event.
+- [Demian](https://raskell.io/reading/#demian) (Hermann Hesse, read): Growing up as leaving the bright world of the parents and finding your own.
+- [Der Zauberberg](https://raskell.io/reading/#der-zauberberg) (Thomas Mann, read): Seven years on a mountain in Davos, where time, illness and Europe's arguments stand still.
+- [The Brothers Karamazov](https://raskell.io/reading/#the-brothers-karamazov) (Fyodor Dostoevsky, read): Three brothers, their father's murder, and a long argument about faith, doubt, and freedom.
+- [Demons](https://raskell.io/reading/#demons) (Fyodor Dostoevsky, read): A small revolutionary cell in a provincial Russian town and the ideas that lead it to murder.
+- [Narziß und Goldmund](https://raskell.io/reading/#narziss-und-goldmund) (Hermann Hesse, read): The thinker and the artist, two ways of living, and the friendship between them.
+- [Cloud Atlas](https://raskell.io/reading/#cloud-atlas) (David Mitchell, read): Six stories nested inside each other, from a nineteenth-century Pacific voyage to a far future after the fall.
+- [Freeland](https://raskell.io/reading/#freeland) (Theodor Hertzka, read): A utopian novel about a colony in East Africa built on free land and free access to capital.
+- [Foucault's Pendulum](https://raskell.io/reading/#foucaults-pendulum) (Umberto Eco, read): Three Milan editors invent a secret history of the world as a game, and others begin to take it seriously.
+- [Ancient Egyptian Literature](https://raskell.io/reading/#ancient-egyptian-literature) (Miriam Lichtheim (ed.), read): Three thousand years of Egyptian writing in translation, from tomb inscriptions and wisdom teachings to tales and hymns.

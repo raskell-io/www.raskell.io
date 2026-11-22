@@ -54,33 +54,109 @@ function mount(fig, data, opts) {
   var REST = { tag: 46, series: 40, category: 52, talk: 60, dataset: 58, project: 58, work: 54, article: 64, note: 56, hub: 70, tagtag: 62 };
 
   // Nodes and links ---------------------------------------------------------
-  var nodes = [], byId = {};
+  var allNodes = [], byId = {};
   data.nodes.forEach(function (n) {
     if (!n) { return; }
-    n.deg = 0; n.nb = []; n.vx = 0; n.vy = 0;
-    byId[n.id] = n; nodes.push(n);
+    n.vx = 0; n.vy = 0;
+    byId[n.id] = n; allNodes.push(n);
   });
-  var seen = {}, links = [];
+  var seen = {}, allLinks = [];
+  var page = function (n) { return n.kind === "article" || n.kind === "note" || n.kind === "talk" || n.kind === "dataset"; };
   data.links.forEach(function (l) {
     if (!l) { return; }
     var a = byId[l[0]], b = byId[l[1]];
     var key = l[0] < l[1] ? l[0] + "|" + l[1] : l[1] + "|" + l[0];
     if (!a || !b || a === b || seen[key]) { return; }
     seen[key] = true;
-    a.deg++; b.deg++; a.nb.push(b); b.nb.push(a);
-    var page = function (n) { return n.kind === "article" || n.kind === "note" || n.kind === "talk"; };
     var k = a.kind === "hub" || b.kind === "hub" ? "hub" : a.kind === "tag" && b.kind === "tag" ? "tagtag" : page(a) ? b.kind : a.kind;
-    links.push({ a: a, b: b, rest: REST[k] || 50 });
+    allLinks.push({ a: a, b: b, rel: l[2] || null, rest: REST[k] || 50 });
   });
-  // Orphans (an unlinked project, a topic with no articles) would only drift; leave them out.
-  nodes = nodes.filter(function (n) { return n.deg > 0; });
-  nodes.forEach(function (n, i) {
-    var s = STYLE[n.kind];
-    n.r = s.base + Math.sqrt(n.deg) * s.grow;
-    // Deterministic start: a sunflower spiral, so the layout comes out the same on every visit.
-    var t = i * 2.39996, rad = 26 * Math.sqrt(i + 1);
-    n.x = Math.cos(t) * rad; n.y = Math.sin(t) * rad;
-  });
+  // The writing leads: by default the map shows only the works some page reviews, discusses, or links to, and only the
+  // topics that writing or a project is filed under (with their broader topics, so the hierarchy holds). The whole
+  // reading log, and the topics only books reach, come in with the reading-log switch (opts.allWorks; local maps
+  // always show everything around their page).
+  (function () {
+    var nb = {};
+    allLinks.forEach(function (l) { (nb[l.a.id] = nb[l.a.id] || []).push(l.b); (nb[l.b.id] = nb[l.b.id] || []).push(l.a); });
+    var held = {};
+    allNodes.forEach(function (n) {
+      var ns = nb[n.id] || [];
+      if (n.kind === "work") { n.core = ns.some(page); return; }
+      if (n.kind !== "tag") { n.core = true; return; }
+      if (ns.some(function (m) { return page(m) || m.kind === "project"; })) { held[n.id] = true; }
+    });
+    // Broader topics of a held topic are held too (links run narrower to broader: rel "broader", subject first).
+    var up = {};
+    allLinks.forEach(function (l) { if (l.rel === "broader" || (!l.rel && l.a.kind === "tag" && l.b.kind === "tag")) { (up[l.a.id] = up[l.a.id] || []).push(l.b.id); } });
+    var stack = Object.keys(held);
+    while (stack.length) { var id = stack.pop(); (up[id] || []).forEach(function (p) { if (!held[p]) { held[p] = true; stack.push(p); } }); }
+    allNodes.forEach(function (n) { if (n.kind === "tag") { n.core = !!held[n.id]; } });
+  })();
+  // Domains pull their own: each node has a home among the root topics (a topic: the roots above it; anything else:
+  // the roots most of its topics sit under), and every home with a few nodes gets an anchor on a ring. Neighbouring
+  // anchors are the roots that share the most nodes, so related fields sit side by side.
+  var anchors = {};
+  (function () {
+    var up = {}, isTag = function (n) { return n.kind === "tag"; };
+    allLinks.forEach(function (l) { if (isTag(l.a) && isTag(l.b) && (l.rel === "broader" || !l.rel)) { (up[l.a.id] = up[l.a.id] || []).push(l.b.id); } });
+    var rootsMemo = {};
+    function roots(id, path) {
+      if (rootsMemo[id]) { return rootsMemo[id]; }
+      var ps = (up[id] || []).filter(function (p) { return !path[p]; });
+      if (!ps.length) { return (rootsMemo[id] = [id]); }
+      var out = {}; path[id] = true;
+      ps.forEach(function (p) { roots(p, path).forEach(function (r) { out[r] = true; }); });
+      delete path[id];
+      return (rootsMemo[id] = Object.keys(out));
+    }
+    var tally = {}, pairs = {};
+    allNodes.forEach(function (n) {
+      var t = {};
+      if (isTag(n)) { roots(n.id, {}).forEach(function (r) { t[r] = (t[r] || 0) + 1; }); }
+      else {
+        allLinks.forEach(function (l) {
+          var o = l.a === n ? l.b : l.b === n ? l.a : null;
+          if (o && isTag(o)) { roots(o.id, {}).forEach(function (r) { t[r] = (t[r] || 0) + 1; }); }
+        });
+      }
+      var ks = Object.keys(t).sort(function (a, b) { return t[b] - t[a] || (a < b ? -1 : 1); });
+      n.home = ks[0] || null;
+      if (n.home) { tally[n.home] = (tally[n.home] || 0) + 1; }
+      for (var i = 0; i < ks.length && i < 3; i++) { for (var j = i + 1; j < ks.length && j < 3; j++) { var k = ks[i] < ks[j] ? ks[i] + "|" + ks[j] : ks[j] + "|" + ks[i]; pairs[k] = (pairs[k] || 0) + 1; } }
+    });
+    var homes = Object.keys(tally).filter(function (h) { return tally[h] >= 4; }).sort(function (a, b) { return tally[b] - tally[a]; });
+    if (homes.length < 2) { return; }
+    var order = [homes.shift()];
+    while (homes.length) {
+      var last = order[order.length - 1], best = 0, bi = 0;
+      homes.forEach(function (h, i) { var k = last < h ? last + "|" + h : h + "|" + last, v = pairs[k] || 0; if (v > best) { best = v; bi = i; } });
+      order.push(homes.splice(bi, 1)[0]);
+    }
+    var R = 15 * Math.sqrt(allNodes.length);
+    order.forEach(function (h, i) { var t = (i / order.length) * Math.PI * 2; anchors[h] = { x: Math.cos(t) * R, y: Math.sin(t) * R * 0.72 }; });
+  })();
+  var allWorks = opts.allWorks !== false, nodes = [], links = [];
+  // The active graph: degrees, neighbours, and sizes count only what is shown. Orphans (an unlinked project, a topic
+  // with no articles) would only drift; leave them out.
+  function scope() {
+    var on = {};
+    allNodes.forEach(function (n) { n.deg = 0; n.nb = []; on[n.id] = allWorks || n.core; });
+    links = allLinks.filter(function (l) { return on[l.a.id] && on[l.b.id]; });
+    links.forEach(function (l) { l.a.deg++; l.b.deg++; l.a.nb.push(l.b); l.b.nb.push(l.a); });
+    nodes = allNodes.filter(function (n) { return on[n.id] && n.deg > 0; });
+    nodes.forEach(function (n, i) {
+      var s = STYLE[n.kind];
+      n.r = s.base + Math.sqrt(n.deg) * s.grow;
+      // Deterministic start: a sunflower spiral, so the layout comes out the same on every visit. A node that joins
+      // later starts next to a neighbour already placed.
+      if (n.x == null) {
+        var near = n.nb.filter(function (m) { return m.x != null; })[0];
+        if (near) { n.x = near.x + (i % 7 - 3) * 6; n.y = near.y + (i % 5 - 2) * 6; }
+        else { var t = i * 2.39996, rad = 26 * Math.sqrt(i + 1); n.x = Math.cos(t) * rad; n.y = Math.sin(t) * rad; }
+      }
+    });
+  }
+  scope();
 
   // Simulation --------------------------------------------------------------
   var alpha = 1;
@@ -106,6 +182,8 @@ function mount(fig, data, opts) {
     for (i = 0; i < nodes.length; i++) {
       a = nodes[i];
       a.vx -= a.x * 0.006 * alpha; a.vy -= a.y * 0.006 * alpha;
+      var an = a.home && anchors[a.home];
+      if (an) { a.vx += (an.x - a.x) * 0.01 * alpha; a.vy += (an.y - a.y) * 0.01 * alpha; }
       if (a.fixed) { a.vx = 0; a.vy = 0; continue; }
       a.vx *= 0.6; a.vy *= 0.6;
       var v = Math.sqrt(a.vx * a.vx + a.vy * a.vy);
@@ -158,6 +236,13 @@ function mount(fig, data, opts) {
   }
 
   // Drawing -----------------------------------------------------------------
+  // At rest the lines between topics and between pages carry the picture; the many filing lines (page, project, or
+  // book to its topics) stay faint.
+  function restStroke(l) {
+    if (l.rel === "broader" || (l.a.kind === "tag" && l.b.kind === "tag")) { return "rgba(114, 215, 220, 0.24)"; }
+    if (l.rel === "links_to" || l.rel === "reviews" || l.rel === "discusses" || l.rel === "mentions") { return "rgba(244, 240, 223, 0.17)"; }
+    return "rgba(244, 240, 223, 0.065)";
+  }
   function lit(n) { return !sel || n === sel || sel.nb.indexOf(n) >= 0; }
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -168,7 +253,7 @@ function mount(fig, data, opts) {
     links.forEach(function (l) {
       if (!visible(l.a) || !visible(l.b)) { return; }
       var on = sel && (l.a === sel || l.b === sel);
-      ctx.strokeStyle = on ? "rgba(114, 215, 220, 0.75)" : sel ? "rgba(244, 240, 223, 0.04)" : "rgba(244, 240, 223, 0.13)";
+      ctx.strokeStyle = on ? "rgba(114, 215, 220, 0.75)" : sel ? "rgba(244, 240, 223, 0.04)" : restStroke(l);
       ctx.beginPath(); ctx.moveTo(l.a.x, l.a.y); ctx.lineTo(l.b.x, l.b.y); ctx.stroke();
     });
     nodes.forEach(function (n) {
@@ -237,8 +322,69 @@ function mount(fig, data, opts) {
 
   // Selection card -----------------------------------------------------------
   var KIND_NAME = { article: T("Article"), note: T("Note"), talk: T("Talk"), dataset: T("Dataset"), tag: T("Topic"), series: T("Series"), project: T("Project"), hub: T("Group"), work: T("Reading"), category: T("Category") };
-  function select(n) {
+  // How a neighbour is linked, read from the selected node's side: [label when it is the subject, label when the
+  // neighbour is]. Pages, projects, and books filed under a topic are grouped by kind instead.
+  var REL_NAME = {
+    about: ["Topics", null], broader: ["Broader topics", "Narrower topics"], links_to: ["Links to", "Linked from"],
+    part_of: ["Series", "Parts"], in_category: ["Category", "Entries"], mentions: ["Projects it mentions", "Mentioned in"],
+    in_group: ["Group", "Projects"], related: ["Related projects", "Related projects"], reviews: ["Reviews", "Reviewed in"],
+    discusses: ["Discusses", "Discussed in"], cites: ["Cites", "Cited in"]
+  };
+  var KIND_GROUP = { article: "Articles", note: "Notes", talk: "Talks", dataset: "Datasets", project: "Projects", work: "Reading", tag: "Topics" };
+  var REL_ORDER = ["Broader topics", "Narrower topics", "Topics", "Series", "Parts", "Category", "Group", "Reviews", "Reviewed in", "Discusses", "Discussed in", "Links to", "Linked from", "Articles", "Notes", "Talks", "Datasets", "Projects", "Projects it mentions", "Mentioned in", "Related projects", "Reading", "Cites", "Cited in", "Entries"];
+  function neighbourGroups(n) {
+    var groups = {};
+    links.forEach(function (l) {
+      if (l.a !== n && l.b !== n) { return; }
+      var out = l.a === n, o = out ? l.b : l.a, rel = l.rel || "related", names = REL_NAME[rel] || ["Linked", "Linked"];
+      var g = (out ? names[0] : names[1]) || KIND_GROUP[o.kind] || "Linked";
+      if (o.kind === "hub" && o.of === "work") { return; }
+      (groups[g] = groups[g] || []).push(o);
+    });
+    return REL_ORDER.concat(Object.keys(groups).filter(function (g) { return REL_ORDER.indexOf(g) < 0; })).filter(function (g) { return groups[g]; }).map(function (g) {
+      return { name: g, items: groups[g].sort(function (a, b) { return b.deg - a.deg || (a.label < b.label ? -1 : 1); }) };
+    });
+  }
+  var nbBox = card ? card.querySelector("[data-neighbours]") : null, startBox = fig.querySelector("[data-start]");
+  function nodeButton(o) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "map__nb"; b.setAttribute("data-id", o.id); b.setAttribute("data-k", o.kind);
+    b.textContent = o.label;
+    return b;
+  }
+  function fillNeighbours(n) {
+    if (!nbBox) { return; }
+    nbBox.textContent = "";
+    neighbourGroups(n).forEach(function (g) {
+      var head = document.createElement("p"); head.className = "map__card-rel";
+      head.textContent = T(g.name) + " "; var c = document.createElement("small"); c.textContent = g.items.length; head.appendChild(c);
+      var ul = document.createElement("ul"); ul.className = "map__nbs";
+      g.items.forEach(function (o, i) {
+        var li = document.createElement("li"); li.appendChild(nodeButton(o));
+        if (i >= 8) { li.hidden = true; }
+        ul.appendChild(li);
+      });
+      if (g.items.length > 8) {
+        var li = document.createElement("li"), more = document.createElement("button");
+        more.type = "button"; more.className = "map__nb map__nb--more"; more.textContent = fill("{n} more", { n: g.items.length - 8 });
+        more.addEventListener("click", function () { [].forEach.call(ul.children, function (x) { x.hidden = false; }); li.remove(); });
+        li.appendChild(more); ul.appendChild(li);
+      }
+      nbBox.appendChild(head); nbBox.appendChild(ul);
+    });
+  }
+  // The selection lives in the URL (#<node id>) on the map page, so a view can be shared, and back and forward step
+  // through what was selected.
+  function remember(n) {
+    if (!opts.history) { return; }
+    var want = n ? "#" + n.id : "";
+    if (decodeURIComponent(location.hash) === want) { return; }
+    history.pushState(null, "", want || location.pathname + location.search);
+  }
+  function select(n, how) {
     sel = n;
+    if (startBox && startBox.getAttribute("data-ready")) { startBox.hidden = !!n; }
+    if (how !== "pop") { remember(n); }
     if (!card) { draw(); return; }
     if (!n) { card.hidden = true; draw(); return; }
     card.querySelector(".map__card-kind").textContent = (n.kind === "hub" && n.of === "work" ? T("Shelf") : KIND_NAME[n.kind]) + (n.meta && n.kind !== "project" && n.kind !== "hub" ? " · " + n.meta : "") + " · " + fill(n.deg === 1 ? "{n} link" : "{n} links", { n: n.deg });
@@ -247,8 +393,19 @@ function mount(fig, data, opts) {
     desc.textContent = n.desc || ""; desc.hidden = !n.desc;
     var open = card.querySelector(".map__card-open");
     open.href = n.url || "#"; open.hidden = !n.url;
+    fillNeighbours(n);
     card.hidden = false;
+    if (nbBox) { nbBox.scrollTop = 0; }
+    card.scrollTop = 0;
     draw();
+  }
+  if (card) {
+    card.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-id]");
+      if (b) { focusOn(b.getAttribute("data-id")); }
+    });
+    var closeBtn = card.querySelector(".map__card-close");
+    if (closeBtn) { closeBtn.addEventListener("click", function () { select(null); }); }
   }
 
   // Input ------------------------------------------------------------------
@@ -335,6 +492,19 @@ function mount(fig, data, opts) {
       draw();
     });
   });
+  // The reading-log switch: the whole log, or only the works the writing draws on. The layout reheats around the change.
+  function setScope(all) {
+    allWorks = all;
+    fig.querySelectorAll("[data-scope]").forEach(function (b) { b.setAttribute("aria-pressed", all ? "true" : "false"); });
+    scope();
+    if (sel && nodes.indexOf(sel) < 0) { select(null); }
+    alpha = Math.max(alpha, 0.5); touched = false;
+    if (reduce) { while (alpha > 0.004) { tick(); } fit(false, fitSteps); draw(); } else { run(); }
+  }
+  fig.querySelectorAll("[data-scope]").forEach(function (b) {
+    b.setAttribute("aria-pressed", allWorks ? "true" : "false");
+    b.addEventListener("click", function () { setScope(!allWorks); });
+  });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sel) { select(null); } });
 
   // Full screen: the Fullscreen API where it exists; where it does not (iPhone), the map covers the page.
@@ -393,9 +563,83 @@ function mount(fig, data, opts) {
     document.addEventListener("pointerdown", function (e) { if (!legend.contains(e.target) && !hoverable.matches) { openLegend(false); } });
   }
   // Focus a node from outside (e.g. /map/#a:/articles/x/): select it and centre on it.
-  function focusOn(id) {
-    var n = byId[id]; if (!n || nodes.indexOf(n) < 0) { return; }
-    touched = true; scale = Math.max(scale, 1.6); tx = W / 2 - n.x * scale; ty = H / 2 - n.y * scale; select(n);
+  function focusOn(id, how) {
+    var n = byId[id]; if (!n) { return; }
+    if (nodes.indexOf(n) < 0 && !allWorks) { setScope(true); if (!reduce) { setTimeout(function () { focusOn(id, how); }, 1400); return; } }
+    if (nodes.indexOf(n) < 0) { return; }
+    touched = true;
+    // Centre the node in the part of the map the card does not cover (the card sits bottom left, or along the bottom on a phone).
+    var s1 = Math.max(scale, 1.6), cx = W > 704 ? W / 2 + Math.min(200, W * 0.14) : W / 2, cy = W > 704 ? H / 2 : H * 0.32;
+    var nx = cx - n.x * s1, ny = cy - n.y * s1;
+    select(n, how);
+    if (reduce) { scale = s1; tx = nx; ty = ny; draw(); return; }
+    var s0 = scale, x0 = tx, y0 = ty, t0 = performance.now();
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / 420), e = 1 - Math.pow(1 - k, 3);
+      scale = s0 + (s1 - s0) * e; tx = x0 + (nx - x0) * e; ty = y0 + (ny - y0) * e;
+      draw();
+      if (k < 1) { requestAnimationFrame(step); }
+    })(t0);
+  }
+  if (opts.history) {
+    addEventListener("popstate", function () {
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (id && byId[id]) { focusOn(id, "pop"); } else { select(null, "pop"); }
+    });
+  }
+
+  // Find: a field over the map with a list of matching nodes, best first (a word starting with the query, then
+  // anywhere in the name; busier nodes first). Arrow keys move through the list, Enter picks.
+  var find = fig.querySelector("[data-find]");
+  if (find) {
+    var input = find.querySelector("input"), list = find.querySelector("[role=listbox]"), hits = [], cur = -1;
+    var norm = function (t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+    var show = function () {
+      list.textContent = "";
+      hits.forEach(function (n, i) {
+        var li = document.createElement("li");
+        li.id = "map-find-" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", i === cur ? "true" : "false");
+        li.setAttribute("data-k", n.kind);
+        var t = document.createElement("span"); t.textContent = n.label;
+        var k = document.createElement("small"); k.textContent = KIND_NAME[n.kind] || "";
+        li.appendChild(t); li.appendChild(k);
+        li.addEventListener("mousedown", function (e) { e.preventDefault(); pick(i); });
+        list.appendChild(li);
+      });
+      list.hidden = !hits.length;
+      input.setAttribute("aria-expanded", hits.length ? "true" : "false");
+      if (cur >= 0) { input.setAttribute("aria-activedescendant", "map-find-" + cur); } else { input.removeAttribute("aria-activedescendant"); }
+    };
+    var pick = function (i) {
+      var n = hits[i]; if (!n) { return; }
+      hits = []; cur = -1; show(); input.value = n.label;
+      focusOn(n.id);
+    };
+    input.addEventListener("input", function () {
+      var q = norm(input.value.trim()); cur = -1;
+      if (!q) { hits = []; show(); return; }
+      var word = new RegExp("(^|[\\s\\-(:\"'·,./])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      hits = allNodes.filter(function (n) { return n.kind !== "hub" && norm(n.label).indexOf(q) >= 0; })
+        .map(function (n) { var l = norm(n.label); return { n: n, s: (l.indexOf(q) === 0 ? 3 : word.test(l) ? 2 : 1) * 1000 + Math.min(n.deg || 0, 999) }; })
+        .sort(function (a, b) { return b.s - a.s; }).slice(0, 8).map(function (x) { return x.n; });
+      show();
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (!hits.length) { return; } e.preventDefault(); cur = (cur + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; show(); }
+      else if (e.key === "Enter") { e.preventDefault(); pick(cur < 0 ? 0 : cur); }
+      else if (e.key === "Escape") { e.stopPropagation(); hits = []; cur = -1; show(); if (!input.value) { input.blur(); } }
+    });
+    input.addEventListener("blur", function () { setTimeout(function () { hits = []; cur = -1; show(); }, 120); });
+  }
+
+  // Where to start: the most connected ideas on the map (concepts, not fields), as chips over the bottom left.
+  if (startBox) {
+    nodes.filter(function (n) { return n.kind === "tag" && n.topic_kind === "concept"; })
+      .sort(function (a, b) { return b.deg - a.deg; }).slice(0, opts.starts || 6)
+      .forEach(function (n) { startBox.appendChild(nodeButton(n)); });
+    startBox.addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (b) { focusOn(b.getAttribute("data-id")); } });
+    startBox.setAttribute("data-ready", "1");
+    startBox.hidden = !!sel;
   }
 
   // Export -----------------------------------------------------------------
@@ -496,7 +740,7 @@ function mount(fig, data, opts) {
       links.forEach(function (l) {
         if (!visible(l.a) || !visible(l.b)) { return; }
         var on = sel && (l.a === sel || l.b === sel);
-        o.push('<line x1="' + X(l.a.x) + '" y1="' + Y(l.a.y) + '" x2="' + X(l.b.x) + '" y2="' + Y(l.b.y) + '" stroke="' + (on ? "rgba(114, 215, 220, 0.75)" : sel ? "rgba(244, 240, 223, 0.04)" : "rgba(244, 240, 223, 0.13)") + '"/>');
+        o.push('<line x1="' + X(l.a.x) + '" y1="' + Y(l.a.y) + '" x2="' + X(l.b.x) + '" y2="' + Y(l.b.y) + '" stroke="' + (on ? "rgba(114, 215, 220, 0.75)" : sel ? "rgba(244, 240, 223, 0.04)" : restStroke(l)) + '"/>');
       });
       o.push("</g>");
       nodes.forEach(function (n) {
@@ -534,7 +778,7 @@ function mount(fig, data, opts) {
       source: location.origin + location.pathname,
       generated: new Date().toISOString(),
       nodes: nodes.map(function (n) { return { id: n.id, kind: n.kind, label: n.label, url: n.url, meta: n.meta, description: n.desc || undefined, degree: n.deg }; }),
-      links: links.map(function (l) { return { source: l.a.id, target: l.b.id }; })
+      links: links.map(function (l) { return l.rel ? { source: l.a.id, target: l.b.id, rel: l.rel } : { source: l.a.id, target: l.b.id }; })
     };
     return JSON.stringify(out, null, 1) + "\n";
   }
@@ -566,7 +810,7 @@ function mount(fig, data, opts) {
   resize();
   if (!reduce) { run(); }
   fig.classList.add("is-ready");
-  if (opts.select) { setTimeout(function () { if (reduce || !running) { focusOn(opts.select); } else { var w = setInterval(function () { if (!running) { clearInterval(w); focusOn(opts.select); } }, 120); } }, 60); }
+  if (opts.select) { setTimeout(function () { if (reduce || !running) { focusOn(opts.select, "pop"); } else { var w = setInterval(function () { if (!running) { clearInterval(w); focusOn(opts.select, "pop"); } }, 120); } }, 60); }
   return { focusOn: focusOn, json: graphJson };
 }
 
@@ -609,14 +853,11 @@ var fig = document.querySelector("[data-map]");
 var src = document.getElementById("map-data");
 if (fig && src) {
   var hash = decodeURIComponent(location.hash.slice(1));
-  var api = mount(fig, JSON.parse(src.textContent), { select: hash || null, zoom: 2 });
-  // The graph as data under the map: fill the code block, and copy the JSON or the URL of /map.json.
-  var code = document.querySelector("[data-map-json]"), json = api.json();
-  if (code) { code.textContent = json; }
+  var api = mount(fig, JSON.parse(src.textContent), { select: hash || null, zoom: 2, allWorks: false, history: true });
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     var span = b.querySelector("span") || b, label = span.textContent;
     b.addEventListener("click", function () {
-      var text = b.getAttribute("data-copy") === "url" ? b.getAttribute("data-url") : json;
+      var text = b.getAttribute("data-copy") === "url" ? b.getAttribute("data-url") : api.json();
       if (!navigator.clipboard) { return; }
       navigator.clipboard.writeText(text).then(function () {
         span.textContent = b.getAttribute("data-done") || "Copied"; b.classList.add("is-done");

@@ -13,7 +13,7 @@
   function collapse(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
   function meta(name) { var m = document.querySelector('meta[name="' + name + '"]'); return m ? m.getAttribute("content") : null; }
   function sameSite(u) { var url = new URL(u, ORIGIN); if (url.origin !== ORIGIN) { throw new Error("Only raskell.io URLs"); } return url; }
-  function mdUrl(u) { var url = sameSite(u); var m = url.pathname.match(/^\/((?:[a-z]{2}\/)?)(articles|notes|talks|data)\/([^/]+)\/?$/); if (m && m[2] === "data" && m[1]) { return null; } return m ? ORIGIN + "/" + m[1] + m[2] + "/" + m[3] + ".md" : null; }
+  function mdUrl(u) { var url = sameSite(u); var m = url.pathname.match(/^\/((?:[a-z]{2}\/)?)(articles|notes|talks|data|tags)\/([^/.]+)\/?$/); if (m && (m[2] === "data" || m[2] === "tags") && m[1]) { return null; } return m ? ORIGIN + "/" + m[1] + m[2] + "/" + m[3] + ".md" : null; }
   function json(path) { return fetch(ORIGIN + path).then(function (r) { if (!r.ok) { throw new Error(path + " " + r.status); } return r.json(); }); }
   // The garden index: garden.json when published, else the inline index on the search page.
   var gardenP = null;
@@ -51,11 +51,12 @@
         nodes.forEach(function (n) { byId[n.id] = n; });
         raw.links.forEach(function (l) {
           if (!l || !byId[l[0]] || !byId[l[1]] || l[0] === l[1]) { return; }
-          var k = l[0] < l[1] ? l[0] + "|" + l[1] : l[1] + "|" + l[0];
+          var k = l[0] + "|" + l[1] + "|" + (l[2] || ""), pair = l[0] < l[1] ? l[0] + "|" + l[1] : l[1] + "|" + l[0];
           if (seen[k]) { return; }
-          seen[k] = 1; links.push({ source: l[0], target: l[1] }); deg[l[0]] = (deg[l[0]] || 0) + 1; deg[l[1]] = (deg[l[1]] || 0) + 1;
+          seen[k] = 1; links.push({ source: l[0], target: l[1], rel: l[2] || "related" });
+          if (!seen[pair]) { seen[pair] = 1; deg[l[0]] = (deg[l[0]] || 0) + 1; deg[l[1]] = (deg[l[1]] || 0) + 1; }
         });
-        return { nodes: nodes.filter(function (n) { return deg[n.id]; }).map(function (n) { return { id: n.id, kind: n.kind, label: n.label, url: n.url, meta: n.meta, description: n.desc || undefined, degree: deg[n.id] }; }), links: links };
+        return { nodes: nodes.filter(function (n) { return deg[n.id]; }).map(function (n) { var o = {}; Object.keys(n).forEach(function (k) { if (k !== "desc") { o[k] = n[k]; } }); o.description = n.desc || undefined; o.degree = deg[n.id]; return o; }), links: links };
       });
     }));
   }
@@ -180,12 +181,12 @@
     {
       name: "get_page_markdown",
       title: "Read a page as Markdown",
-      description: "Full text of an article, review, note, talk, or dataset page on raskell.io as clean Markdown with front matter (title, date, topics, URL; for reviews the reviewed work and the rating). Defaults to the current page.",
+      description: "Full text of an article, review, note, talk, dataset page, or topic on raskell.io as clean Markdown with front matter (title, date, topics, URL; for reviews the reviewed work and the rating; for a topic its definition, broader and narrower topics, and everything filed under it). Defaults to the current page.",
       inputSchema: { type: "object", properties: { url: { type: "string", description: "A raskell.io article or note URL; omit for the current page" } }, additionalProperties: false },
       annotations: { readOnlyHint: true },
       execute: function (input) {
         var u = mdUrl(input.url || location.href);
-        if (!u) { return { error: "Only articles, notes, talks, and dataset pages have Markdown copies. Use get_current_page, list_reading for the reading log, or llms.txt for the site index.", llms: ORIGIN + "/llms.txt" }; }
+        if (!u) { return { error: "Only articles, notes, talks, dataset pages, and topics have Markdown copies. Use get_current_page, list_reading for the reading log, or llms.txt for the site index.", llms: ORIGIN + "/llms.txt" }; }
         return fetch(u).then(function (r) { if (!r.ok) { throw new Error(u + " " + r.status); } return r.text(); }).then(function (t) { return { url: u, markdown: t }; });
       }
     },
@@ -200,19 +201,21 @@
     {
       name: "list_topics",
       title: "List the topics",
-      description: "The topic vocabulary of the site graph: each topic with its kind (domain, concept, technology), definition, and how many pages and projects connect to it.",
+      description: "The topic vocabulary of the site graph: each topic with its kind (domain, concept, technology), definition, its broader and narrower topics, how many pages are filed under it, and how many nodes connect to it.",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       annotations: { readOnlyHint: true },
       execute: function () {
         return graph().then(function (g) {
-          return { topics: g.nodes.filter(function (n) { return n.kind === "tag"; }).map(function (n) { return { id: n.id, name: n.label, kind: (n.meta || "").split(" · ")[0], description: n.description || null, url: n.url, connections: n.degree }; }) };
+          var broader = {}, narrower = {};
+          g.links.forEach(function (l) { if (l.rel === "broader") { (broader[l.source] = broader[l.source] || []).push(l.target); (narrower[l.target] = narrower[l.target] || []).push(l.source); } });
+          return { topics: g.nodes.filter(function (n) { return n.kind === "tag"; }).map(function (n) { return { id: n.id, name: n.label, kind: n.topic_kind || (n.meta || "").split(" · ")[0].toLowerCase(), description: n.description || null, url: n.url, pages: n.pages, connections: n.degree, broader: broader[n.id] || [], narrower: narrower[n.id] || [] }; }) };
         });
       }
     },
     {
       name: "get_connections",
       title: "Show what a page or topic connects to",
-      description: "The neighbourhood of one node in the site graph: an article, note, talk, topic, series, category, book from the reading log, or project, and everything linked to it. Pass a URL (e.g. the current page) or a graph id like 't:agents', 'p:zentinel', 'w:this-is-for-everyone', or 'c:reviews'.",
+      description: "The neighbourhood of one node in the site graph: an article, note, talk, topic, series, category, book from the reading log, or project, and everything linked to it, each with the relation (about, broader, links_to, reviews, discusses, mentions, ...) and its direction. Pass a URL (e.g. the current page) or a graph id like 't:agents', 'p:zentinel', 'w:this-is-for-everyone', or 'c:reviews'.",
       inputSchema: { type: "object", properties: { node: { type: "string", description: "A raskell.io URL or graph id; omit for the current page" } }, additionalProperties: false },
       annotations: { readOnlyHint: true },
       execute: function (input) {
@@ -220,9 +223,15 @@
           var key = input.node || location.href, node = null;
           g.nodes.forEach(function (n) { if (n.id === key || n.url === key || (n.url && sameUrl(n.url, key))) { node = n; } });
           if (!node) { return { error: "No graph node for " + key }; }
-          var ids = {};
-          g.links.forEach(function (l) { if (l.source === node.id) { ids[l.target] = 1; } if (l.target === node.id) { ids[l.source] = 1; } });
-          return { node: node, connected: g.nodes.filter(function (n) { return ids[n.id]; }).map(function (n) { return { id: n.id, kind: n.kind, label: n.label, url: n.url }; }) };
+          // Each neighbour with how it is linked: rel (e.g. about, links_to, reviews, discusses, broader) and direction
+          // ("out": this node is the subject, "in": the neighbour is). map.json lists what each rel means.
+          var byId = {}, connected = [];
+          g.nodes.forEach(function (n) { byId[n.id] = n; });
+          g.links.forEach(function (l) {
+            var other = l.source === node.id ? l.target : l.target === node.id ? l.source : null, n = other && byId[other];
+            if (n) { connected.push({ id: n.id, kind: n.kind, label: n.label, url: n.url, rel: l.rel || "related", direction: l.source === node.id ? "out" : "in" }); }
+          });
+          return { node: node, relations: g.relations || null, connected: connected };
         });
         function sameUrl(a, b) { try { return new URL(a, ORIGIN).pathname === new URL(b, ORIGIN).pathname; } catch (e) { return false; } }
       }

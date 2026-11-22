@@ -1,0 +1,41 @@
+---
+title: "Psychology"
+kind: topic
+topic_kind: domain
+url: https://raskell.io/tags/psychology/
+graph_id: t:psychology
+narrower: [personality-types]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Psychology
+
+How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.
+
+## Narrower topics
+
+- [Personality types](https://raskell.io/tags/personality-types.md): Typologies of character: Jung's types and cognitive functions, MBTI, the Enneagram, astrology, and what such maps capture and miss.
+
+## Articles
+
+- [The Behavioural Turn in Software Engineering](https://raskell.io/articles/the-behavioural-turn.md) (2026-11-05): Moving from assembly to C changed what we read. Coding agents change whether we read. What psychology learned about black boxes, and what it got wrong.
+
+## Notes
+
+- [Its magic crumbles away](https://raskell.io/notes/its-magic-crumbles-away.md) (2026-11-14): Weizenbaum said a program's magic crumbles once it is explained. Karen Hao ends her book on it. True of ELIZA, not of language models.
+
+## Reading
+
+- [The Way of Zen](https://raskell.io/reading/#the-way-of-zen) (Alan Watts, read): Zen explained from its Indian and Chinese roots for readers raised in the West.
+- [Über das Mitleid](https://raskell.io/reading/#uber-das-mitleid) (Arthur Schopenhauer, read): Morality as compassion: the moral act begins where another's suffering becomes your own.
+- [Liebe](https://raskell.io/reading/#liebe) (Richard David Precht, read): Love examined through biology, brain research and philosophy, and why none of them alone explains it.
+- [Der Steppenwolf](https://raskell.io/reading/#der-steppenwolf) (Hermann Hesse, read): A man who thinks he is two selves learns that he is many.
+- [Die Leiden des jungen Werther](https://raskell.io/reading/#die-leiden-des-jungen-werther) (Johann Wolfgang von Goethe, read): A young man undone by a love he cannot have, and the book that made feeling a literary event.
+- [Man and His Symbols](https://raskell.io/reading/#man-and-his-symbols) (C. G. Jung, Marie-Louise von Franz, Joseph L. Henderson, Jolande Jacobi and Aniela Jaffé, read): Jung's own introduction to the unconscious, dreams and symbols, written with his closest collaborators for readers without training.
+- [Psychological Types](https://raskell.io/reading/#psychological-types) (C. G. Jung, read): Jung's theory of introversion, extraversion and the four functions, the basis of later typologies such as the Myers-Briggs Type Indicator.
+- [Demian](https://raskell.io/reading/#demian) (Hermann Hesse, read): Growing up as leaving the bright world of the parents and finding your own.
+- [Die Psychologie von C. G. Jung](https://raskell.io/reading/#die-psychologie-von-c-g-jung) (Jolande Jacobi, read): An introduction to Jung's analytical psychology by one of his closest collaborators, with a foreword by Jung.
+- [12 Rules for Life](https://raskell.io/reading/#12-rules-for-life) (Jordan B. Peterson, read): Personal responsibility as an answer to chaos, told through lobsters, Bible stories and clinical cases.
+- [Beyond Order](https://raskell.io/reading/#beyond-order) (Jordan B. Peterson, read): Twelve more rules, this time about the risk of too much order rather than too little.
+- [Maps of Meaning](https://raskell.io/reading/#maps-of-meaning) (Jordan B. Peterson, read): Myths as maps for action, between order and chaos, the dense groundwork for his later books.

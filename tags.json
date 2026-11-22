@@ -1,0 +1,3375 @@
+{
+ "source": "https://raskell.io/tags/",
+ "generated": "2026-11-22T09:56:31+00:00",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. The same as SKOS: https://raskell.io/tags.skos.jsonld",
+ "topics": [
+  {
+   "slug": "abstraction",
+   "id": "t:abstraction",
+   "name": "Abstraction",
+   "kind": "concept",
+   "description": "Layers that let people stop thinking about the layer below, from assembly and programming languages to orchestrators and agents, and how each new layer becomes the ground for the next.",
+   "url": "https://raskell.io/tags/abstraction/",
+   "markdown": "https://raskell.io/tags/abstraction.md",
+   "broader": [
+    "programming-languages",
+    "history-of-technology"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 4,
+    "article": 5
+   }
+  },
+  {
+   "slug": "abundance",
+   "id": "t:abundance",
+   "name": "Abundance",
+   "kind": "concept",
+   "description": "Making what is scarce plentiful on purpose: building homes, energy, and compute until they are cheap, and the politics of supply that gets there.",
+   "url": "https://raskell.io/tags/abundance/",
+   "markdown": "https://raskell.io/tags/abundance.md",
+   "broader": [
+    "economics",
+    "policy"
+   ],
+   "narrower": [
+    "post-scarcity"
+   ],
+   "filed": {
+    "note": 1,
+    "project": 1,
+    "work": 6
+   }
+  },
+  {
+   "slug": "aerospace",
+   "id": "t:aerospace",
+   "name": "Aerospace",
+   "kind": "domain",
+   "description": "Machines that fly: aircraft and the engineering that keeps them in the air, fly-by-wire control, rockets, and the craft that leave the atmosphere.",
+   "url": "https://raskell.io/tags/aerospace/",
+   "markdown": "https://raskell.io/tags/aerospace.md",
+   "broader": [],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "work": 2
+   }
+  },
+  {
+   "slug": "agent-experience",
+   "id": "t:agent-experience",
+   "name": "Agent experience",
+   "kind": "concept",
+   "description": "How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.",
+   "url": "https://raskell.io/tags#agent-experience",
+   "markdown": "https://raskell.io/tags/agent-experience.md",
+   "broader": [
+    "agents",
+    "developer-tooling",
+    "interfaces"
+   ],
+   "narrower": [],
+   "filed": {}
+  },
+  {
+   "slug": "agent-harness",
+   "id": "t:agent-harness",
+   "name": "Agent harness",
+   "kind": "concept",
+   "description": "The software around a model that turns it into an agent: the loop, the action surface, typed contracts, state, and how much of it is ordinary code.",
+   "url": "https://raskell.io/tags/agent-harness/",
+   "markdown": "https://raskell.io/tags/agent-harness.md",
+   "broader": [
+    "agents",
+    "type-systems"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 4,
+    "article": 1
+   }
+  },
+  {
+   "slug": "agent-identity",
+   "id": "t:agent-identity",
+   "name": "Agent identity",
+   "kind": "concept",
+   "description": "Agents as principals of their own: identities, entitlements, credentials, budgets and audit trails provisioned like an employee's, with a human sponsor, instead of borrowed rights.",
+   "url": "https://raskell.io/tags#agent-identity",
+   "markdown": "https://raskell.io/tags/agent-identity.md",
+   "broader": [
+    "agents",
+    "applied-security"
+   ],
+   "narrower": [],
+   "filed": {}
+  },
+  {
+   "slug": "agent-protocols",
+   "id": "t:agent-protocols",
+   "name": "Agent protocols",
+   "kind": "concept",
+   "description": "The agreements at each boundary of an agent, MCP for tools, A2A for other agents, and the smaller ones for users, editors and traces, and what each makes replaceable.",
+   "url": "https://raskell.io/tags/agent-protocols/",
+   "markdown": "https://raskell.io/tags/agent-protocols.md",
+   "broader": [
+    "agents",
+    "open-standards"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "note": 2
+   }
+  },
+  {
+   "slug": "agents",
+   "id": "t:agents",
+   "name": "Agents",
+   "kind": "concept",
+   "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
+   "url": "https://raskell.io/tags/agents/",
+   "markdown": "https://raskell.io/tags/agents.md",
+   "broader": [
+    "ai-platforms"
+   ],
+   "narrower": [
+    "agent-experience",
+    "agent-harness",
+    "agent-identity",
+    "agent-protocols",
+    "context-engineering",
+    "evaluation"
+   ],
+   "filed": {
+    "article": 17,
+    "note": 17,
+    "project": 3,
+    "work": 2
+   }
+  },
+  {
+   "slug": "ai-alignment",
+   "id": "t:ai-alignment",
+   "name": "AI alignment",
+   "kind": "concept",
+   "description": "Making AI systems pursue what their builders and users actually intend, and what happens when they do not.",
+   "url": "https://raskell.io/tags/ai-alignment/",
+   "markdown": "https://raskell.io/tags/ai-alignment.md",
+   "broader": [
+    "machine-learning",
+    "existential-risk"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "work": 8
+   }
+  },
+  {
+   "slug": "ai-for-ops",
+   "id": "t:ai-for-ops",
+   "name": "AI for operations",
+   "kind": "domain",
+   "description": "AI applied to running systems: security triage, alert noise, incident work, and keeping a human in the loop.",
+   "url": "https://raskell.io/tags/ai-for-ops/",
+   "markdown": "https://raskell.io/tags/ai-for-ops.md",
+   "broader": [],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "project": 1
+   }
+  },
+  {
+   "slug": "ai-platforms",
+   "id": "t:ai-platforms",
+   "name": "AI platforms",
+   "kind": "domain",
+   "description": "The shared foundation an organisation builds AI on: model gateways, agent runtimes, governance, observability, and the operating model around them.",
+   "url": "https://raskell.io/tags/ai-platforms/",
+   "markdown": "https://raskell.io/tags/ai-platforms.md",
+   "broader": [],
+   "narrower": [
+    "agents",
+    "inference"
+   ],
+   "filed": {
+    "article": 5,
+    "note": 1,
+    "project": 1,
+    "work": 1
+   }
+  },
+  {
+   "slug": "ai-engineering",
+   "id": "t:ai-engineering",
+   "name": "AI-assisted engineering",
+   "kind": "domain",
+   "description": "AI as an engineering tool: coding agents, AI-authored code, and what programming becomes when models write most of it.",
+   "url": "https://raskell.io/tags/ai-engineering/",
+   "markdown": "https://raskell.io/tags/ai-engineering.md",
+   "broader": [],
+   "narrower": [
+    "augmentation"
+   ],
+   "filed": {
+    "article": 10,
+    "note": 5,
+    "talk": 1
+   }
+  },
+  {
+   "slug": "anarchism",
+   "id": "t:anarchism",
+   "name": "Anarchism",
+   "kind": "concept",
+   "description": "Societies without rulers, imagined and attempted: mutual aid, self-government, and what anthropology and fiction say about living without a state.",
+   "url": "https://raskell.io/tags#anarchism",
+   "markdown": "https://raskell.io/tags/anarchism.md",
+   "broader": [
+    "social-reform",
+    "philosophy"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 5
+   }
+  },
+  {
+   "slug": "antiquity",
+   "id": "t:antiquity",
+   "name": "Antiquity",
+   "kind": "domain",
+   "description": "The ancient world and the deep past behind it: Egypt, Mesopotamia, the early empires and scriptures, and prehistory as genes and stones tell it.",
+   "url": "https://raskell.io/tags#antiquity",
+   "markdown": "https://raskell.io/tags/antiquity.md",
+   "broader": [
+    "history"
+   ],
+   "narrower": [
+    "lost-civilisations"
+   ],
+   "filed": {
+    "work": 9
+   }
+  },
+  {
+   "slug": "applied-security",
+   "id": "t:applied-security",
+   "name": "Applied security",
+   "kind": "domain",
+   "description": "Security under production pressure: adversarial input, signal versus noise, and controls that operators can live with.",
+   "url": "https://raskell.io/tags/applied-security/",
+   "markdown": "https://raskell.io/tags/applied-security.md",
+   "broader": [],
+   "narrower": [
+    "agent-identity",
+    "cryptography",
+    "isolation",
+    "privacy",
+    "provenance",
+    "waf"
+   ],
+   "filed": {
+    "article": 6,
+    "project": 2,
+    "work": 4
+   }
+  },
+  {
+   "slug": "arcanist",
+   "id": "t:arcanist",
+   "name": "Arcanist",
+   "kind": "technology",
+   "description": "Haskell tooling for code that agents write: the hx package manager, the bhc compiler, and a registry that records what has been verified, at arcanist.sh.",
+   "url": "https://raskell.io/tags/arcanist/",
+   "markdown": "https://raskell.io/tags/arcanist.md",
+   "broader": [
+    "haskell",
+    "developer-tooling"
+   ],
+   "narrower": [
+    "bhc"
+   ],
+   "filed": {
+    "note": 1,
+    "project": 1
+   }
+  },
+  {
+   "slug": "architecture",
+   "id": "t:architecture",
+   "name": "Architecture",
+   "kind": "domain",
+   "description": "Buildings and the cities they make: monuments of the ancient world, planned capitals, and what built form says about the people behind it.",
+   "url": "https://raskell.io/tags#architecture",
+   "markdown": "https://raskell.io/tags/architecture.md",
+   "broader": [
+    "art-history",
+    "cities"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 4
+   }
+  },
+  {
+   "slug": "art-history",
+   "id": "t:art-history",
+   "name": "Art history",
+   "kind": "domain",
+   "description": "How people have made pictures, sculpture and buildings, from cave paintings to the modern era, and what makes a work authentic.",
+   "url": "https://raskell.io/tags#art-history",
+   "markdown": "https://raskell.io/tags/art-history.md",
+   "broader": [
+    "history"
+   ],
+   "narrower": [
+    "architecture"
+   ],
+   "filed": {
+    "work": 3
+   }
+  },
+  {
+   "slug": "attention-economy",
+   "id": "t:attention-economy",
+   "name": "Attention economy",
+   "kind": "concept",
+   "description": "Platforms that sell attention and optimise for engagement, what that does to the web and to discourse, and the intention economy proposed in its place.",
+   "url": "https://raskell.io/tags/attention-economy/",
+   "markdown": "https://raskell.io/tags/attention-economy.md",
+   "broader": [
+    "economics",
+    "open-web"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "work": 3
+   }
+  },
+  {
+   "slug": "augmentation",
+   "id": "t:augmentation",
+   "name": "Augmentation",
+   "kind": "concept",
+   "description": "Computers that extend what people can do instead of replacing them: Licklider's symbiosis, Kasparov's centaur chess, and working alongside coding agents.",
+   "url": "https://raskell.io/tags/augmentation/",
+   "markdown": "https://raskell.io/tags/augmentation.md",
+   "broader": [
+    "ai-engineering",
+    "intelligence"
+   ],
+   "narrower": [
+    "democratisation",
+    "interfaces",
+    "transhumanism"
+   ],
+   "filed": {
+    "note": 6,
+    "talk": 1,
+    "article": 2,
+    "work": 4
+   }
+  },
+  {
+   "slug": "basel",
+   "id": "t:basel",
+   "name": "Basel",
+   "kind": "concept",
+   "description": "The city this site is written from, on the Rhine where Switzerland meets France and Germany: its pharmaceutical cluster, and the thinkers who lived there, Nietzsche as a professor, Hesse as a child and a bookseller, Jung as a medical student.",
+   "url": "https://raskell.io/tags/basel/",
+   "markdown": "https://raskell.io/tags/basel.md",
+   "broader": [
+    "switzerland"
+   ],
+   "narrower": [
+    "bhc"
+   ],
+   "filed": {
+    "talk": 1,
+    "article": 1,
+    "project": 2,
+    "work": 11
+   }
+  },
+  {
+   "slug": "bhc",
+   "id": "t:bhc",
+   "name": "bhc",
+   "kind": "technology",
+   "description": "The Basel Haskell Compiler, a clean-slate Haskell compiler written in Rust that checks everything it can, part of Arcanist.",
+   "url": "https://raskell.io/tags/bhc/",
+   "markdown": "https://raskell.io/tags/bhc.md",
+   "broader": [
+    "arcanist",
+    "compilers",
+    "basel"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "project": 1
+   }
+  },
+  {
+   "slug": "board-games",
+   "id": "t:board-games",
+   "name": "Board games",
+   "kind": "domain",
+   "description": "Games on a table, especially the German-style designer games: scarce actions, indirect interaction, and the designer's name on the box.",
+   "url": "https://raskell.io/tags/board-games/",
+   "markdown": "https://raskell.io/tags/board-games.md",
+   "broader": [
+    "game-design"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1
+   }
+  },
+  {
+   "slug": "bureaucracy",
+   "id": "t:bureaucracy",
+   "name": "Bureaucracy",
+   "kind": "concept",
+   "description": "The work a group spends on holding itself together, which grows faster than the group: in public administration, corporations, and labs.",
+   "url": "https://raskell.io/tags/bureaucracy/",
+   "markdown": "https://raskell.io/tags/bureaucracy.md",
+   "broader": [
+    "complex-systems",
+    "economics"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 2,
+    "article": 1
+   }
+  },
+  {
+   "slug": "capital-allocation",
+   "id": "t:capital-allocation",
+   "name": "Capital allocation",
+   "kind": "concept",
+   "description": "Who decides where a society's money, time and talent go, how concentrated that decision is, and what gets built because of it.",
+   "url": "https://raskell.io/tags/capital-allocation/",
+   "markdown": "https://raskell.io/tags/capital-allocation.md",
+   "broader": [
+    "finance",
+    "entrepreneurship"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "note": 2
+   }
+  },
+  {
+   "slug": "chaos-theory",
+   "id": "t:chaos-theory",
+   "name": "Chaos theory",
+   "kind": "concept",
+   "description": "How simple deterministic rules produce behaviour nobody can predict: sensitive dependence, strange attractors, and the limits of forecasting.",
+   "url": "https://raskell.io/tags/chaos-theory/",
+   "markdown": "https://raskell.io/tags/chaos-theory.md",
+   "broader": [
+    "complex-systems",
+    "mathematics"
+   ],
+   "narrower": [
+    "fractals"
+   ],
+   "filed": {
+    "note": 1,
+    "work": 3
+   }
+  },
+  {
+   "slug": "chess",
+   "id": "t:chess",
+   "name": "Chess",
+   "kind": "domain",
+   "description": "The game that served as the benchmark of machine intelligence for seventy years, from Shannon's paper to Deep Blue and engines that learn.",
+   "url": "https://raskell.io/tags/chess/",
+   "markdown": "https://raskell.io/tags/chess.md",
+   "broader": [
+    "games"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 4,
+    "project": 1,
+    "work": 2
+   }
+  },
+  {
+   "slug": "china",
+   "id": "t:china",
+   "name": "China",
+   "kind": "concept",
+   "description": "China in history and in technology: the Silk Roads and Sun Tzu, its share of patents and research, its race with the United States, and its language.",
+   "url": "https://raskell.io/tags/china/",
+   "markdown": "https://raskell.io/tags/china.md",
+   "broader": [
+    "geography",
+    "geopolitics"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "article": 2,
+    "project": 1,
+    "work": 5
+   }
+  },
+  {
+   "slug": "cities",
+   "id": "t:cities",
+   "name": "Cities",
+   "kind": "concept",
+   "description": "How cities are planned and how they actually grow: Jerusalem over three thousand years, Brasilia drawn on paper, and the rational city the web was designed against.",
+   "url": "https://raskell.io/tags/cities/",
+   "markdown": "https://raskell.io/tags/cities.md",
+   "broader": [
+    "geography"
+   ],
+   "narrower": [
+    "architecture"
+   ],
+   "filed": {
+    "note": 1,
+    "work": 6
+   }
+  },
+  {
+   "slug": "compilers",
+   "id": "t:compilers",
+   "name": "Compilers",
+   "kind": "concept",
+   "description": "Turning programs into other programs: parsers, interpreters, type checkers, and code generation.",
+   "url": "https://raskell.io/tags/compilers/",
+   "markdown": "https://raskell.io/tags/compilers.md",
+   "broader": [
+    "programming-languages"
+   ],
+   "narrower": [
+    "bhc"
+   ],
+   "filed": {
+    "note": 1,
+    "article": 5,
+    "project": 1,
+    "work": 3
+   }
+  },
+  {
+   "slug": "complex-systems",
+   "id": "t:complex-systems",
+   "name": "Complex systems",
+   "kind": "concept",
+   "description": "Emergence and collective dynamics: how simple agents, roles, and rules add up to markets, institutions, and societies.",
+   "url": "https://raskell.io/tags/complex-systems/",
+   "markdown": "https://raskell.io/tags/complex-systems.md",
+   "broader": [],
+   "narrower": [
+    "bureaucracy",
+    "chaos-theory",
+    "cybernetics",
+    "emergence",
+    "factories",
+    "fractals",
+    "legibility",
+    "simulation"
+   ],
+   "filed": {
+    "article": 1,
+    "project": 3,
+    "work": 10
+   }
+  },
+  {
+   "slug": "context-engineering",
+   "id": "t:context-engineering",
+   "name": "Context engineering",
+   "kind": "concept",
+   "description": "Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.",
+   "url": "https://raskell.io/tags/context-engineering/",
+   "markdown": "https://raskell.io/tags/context-engineering.md",
+   "broader": [
+    "agents"
+   ],
+   "narrower": [
+    "data-fusion",
+    "external-memory"
+   ],
+   "filed": {
+    "note": 4,
+    "article": 6
+   }
+  },
+  {
+   "slug": "cryptocurrency",
+   "id": "t:cryptocurrency",
+   "name": "Cryptocurrency",
+   "kind": "domain",
+   "description": "Bitcoin, blockchains and distributed ledgers: the attempt to formalise money and trust so completely that no institution is needed, and the institutions that grew back around it.",
+   "url": "https://raskell.io/tags/cryptocurrency/",
+   "markdown": "https://raskell.io/tags/cryptocurrency.md",
+   "broader": [
+    "finance",
+    "decentralisation",
+    "money"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2
+   }
+  },
+  {
+   "slug": "cryptography",
+   "id": "t:cryptography",
+   "name": "Cryptography",
+   "kind": "domain",
+   "description": "Codes and ciphers, from historical codebreaking to the mathematics that keeps secrets and money safe today.",
+   "url": "https://raskell.io/tags#cryptography",
+   "markdown": "https://raskell.io/tags/cryptography.md",
+   "broader": [
+    "applied-security"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 3
+   }
+  },
+  {
+   "slug": "cybernetics",
+   "id": "t:cybernetics",
+   "name": "Cybernetics",
+   "kind": "domain",
+   "description": "The science of control and feedback in machines, organisms, and organisations, and the attempts to run economies and societies with it.",
+   "url": "https://raskell.io/tags#cybernetics",
+   "markdown": "https://raskell.io/tags/cybernetics.md",
+   "broader": [
+    "complex-systems",
+    "history-of-technology"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 3
+   }
+  },
+  {
+   "slug": "data-fusion",
+   "id": "t:data-fusion",
+   "name": "Data fusion",
+   "kind": "concept",
+   "description": "Giving data from many sources one shared meaning, one customer, one revenue figure, and the question of which layer should do that work.",
+   "url": "https://raskell.io/tags/data-fusion/",
+   "markdown": "https://raskell.io/tags/data-fusion.md",
+   "broader": [
+    "context-engineering",
+    "enterprise-architecture"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "note": 1
+   }
+  },
+  {
+   "slug": "data-sovereignty",
+   "id": "t:data-sovereignty",
+   "name": "Data sovereignty",
+   "kind": "concept",
+   "description": "Control over one's own data: pods, portability, and the right to choose the software and the agent that reads it; the personal counterpart of national sovereignty.",
+   "url": "https://raskell.io/tags/data-sovereignty/",
+   "markdown": "https://raskell.io/tags/data-sovereignty.md",
+   "broader": [
+    "sovereignty",
+    "privacy"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "project": 2,
+    "work": 1
+   }
+  },
+  {
+   "slug": "decentralisation",
+   "id": "t:decentralisation",
+   "name": "Decentralisation",
+   "kind": "concept",
+   "description": "Many small nodes and no central operator: the web's original shape, and the alternative to platforms that own the users and the data.",
+   "url": "https://raskell.io/tags/decentralisation/",
+   "markdown": "https://raskell.io/tags/decentralisation.md",
+   "broader": [
+    "open-web",
+    "distributed-systems"
+   ],
+   "narrower": [
+    "cryptocurrency"
+   ],
+   "filed": {
+    "article": 1,
+    "work": 2
+   }
+  },
+  {
+   "slug": "democracy",
+   "id": "t:democracy",
+   "name": "Democracy",
+   "kind": "concept",
+   "description": "Rule by the people in theory and practice: who holds power, how representation limits it, and experiments from pirate settlements to Swiss direct democracy.",
+   "url": "https://raskell.io/tags#democracy",
+   "markdown": "https://raskell.io/tags/democracy.md",
+   "broader": [
+    "policy"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 6
+   }
+  },
+  {
+   "slug": "democratisation",
+   "id": "t:democratisation",
+   "name": "Democratisation",
+   "kind": "concept",
+   "description": "A capability that needed money, a team, or years of training becoming available to anyone: printing, the web, and now building software by describing it.",
+   "url": "https://raskell.io/tags/democratisation/",
+   "markdown": "https://raskell.io/tags/democratisation.md",
+   "broader": [
+    "augmentation",
+    "commons"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 6,
+    "article": 1,
+    "work": 2
+   }
+  },
+  {
+   "slug": "determinism",
+   "id": "t:determinism",
+   "name": "Determinism",
+   "kind": "concept",
+   "description": "Machines and institutions that do the same thing every time, what that sameness is worth, and where it breaks against an open world.",
+   "url": "https://raskell.io/tags/determinism/",
+   "markdown": "https://raskell.io/tags/determinism.md",
+   "broader": [
+    "reliability",
+    "philosophy"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 2,
+    "article": 5,
+    "project": 1
+   }
+  },
+  {
+   "slug": "developer-tooling",
+   "id": "t:developer-tooling",
+   "name": "Developer tooling",
+   "kind": "concept",
+   "description": "Package managers, build tools, CLIs, and the daily toolchain an engineer actually touches.",
+   "url": "https://raskell.io/tags/developer-tooling/",
+   "markdown": "https://raskell.io/tags/developer-tooling.md",
+   "broader": [
+    "platform-automation"
+   ],
+   "narrower": [
+    "agent-experience",
+    "arcanist"
+   ],
+   "filed": {
+    "note": 2,
+    "article": 5,
+    "project": 6
+   }
+  },
+  {
+   "slug": "distributed-systems",
+   "id": "t:distributed-systems",
+   "name": "Distributed systems",
+   "kind": "domain",
+   "description": "Replication, coordination, and consistency across machines that fail independently.",
+   "url": "https://raskell.io/tags/distributed-systems/",
+   "markdown": "https://raskell.io/tags/distributed-systems.md",
+   "broader": [],
+   "narrower": [
+    "decentralisation",
+    "durable-execution",
+    "local-first",
+    "networking"
+   ],
+   "filed": {
+    "article": 3,
+    "project": 4,
+    "work": 3
+   }
+  },
+  {
+   "slug": "durable-execution",
+   "id": "t:durable-execution",
+   "name": "Durable execution",
+   "kind": "technology",
+   "description": "Workflow engines that keep long-running processes alive through crashes and deployments, with a journal of every step: Temporal, Restate and their kin.",
+   "url": "https://raskell.io/tags/durable-execution/",
+   "markdown": "https://raskell.io/tags/durable-execution.md",
+   "broader": [
+    "distributed-systems",
+    "platform-automation"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 3,
+    "note": 1,
+    "project": 1
+   }
+  },
+  {
+   "slug": "economics",
+   "id": "t:economics",
+   "name": "Economics",
+   "kind": "concept",
+   "description": "Cost, pricing, budgets, and the money side of infrastructure, inference, and innovation.",
+   "url": "https://raskell.io/tags/economics/",
+   "markdown": "https://raskell.io/tags/economics.md",
+   "broader": [],
+   "narrower": [
+    "abundance",
+    "attention-economy",
+    "bureaucracy",
+    "commons",
+    "energy",
+    "entrepreneurship",
+    "finance",
+    "future-of-work",
+    "intellectual-property",
+    "money",
+    "risk",
+    "social-reform",
+    "trust"
+   ],
+   "filed": {
+    "note": 5,
+    "article": 8,
+    "work": 7
+   }
+  },
+  {
+   "slug": "edge-systems",
+   "id": "t:edge-systems",
+   "name": "Edge systems",
+   "kind": "domain",
+   "description": "Reverse proxies, policy enforcement, CDNs, and logic that runs close to the user instead of in the backend.",
+   "url": "https://raskell.io/tags/edge-systems/",
+   "markdown": "https://raskell.io/tags/edge-systems.md",
+   "broader": [],
+   "narrower": [
+    "pingora",
+    "waf"
+   ],
+   "filed": {
+    "article": 7,
+    "project": 5
+   }
+  },
+  {
+   "slug": "elixir",
+   "id": "t:elixir",
+   "name": "Elixir",
+   "kind": "technology",
+   "description": "Elixir, Phoenix, and the BEAM for the long-running, fault-tolerant parts.",
+   "url": "https://raskell.io/tags/elixir/",
+   "markdown": "https://raskell.io/tags/elixir.md",
+   "broader": [
+    "programming-languages"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 3,
+    "project": 3,
+    "work": 1
+   }
+  },
+  {
+   "slug": "emergence",
+   "id": "t:emergence",
+   "name": "Emergence",
+   "kind": "concept",
+   "description": "Order nobody designed: reefs, the early web, neuron cultures, and simulated worlds where simple rules add up to behaviour no single part has.",
+   "url": "https://raskell.io/tags/emergence/",
+   "markdown": "https://raskell.io/tags/emergence.md",
+   "broader": [
+    "complex-systems"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 4,
+    "article": 2,
+    "project": 3,
+    "work": 5
+   }
+  },
+  {
+   "slug": "energy",
+   "id": "t:energy",
+   "name": "Energy",
+   "kind": "domain",
+   "description": "Electricity as the input to everything else: the power behind compute, the grids and plants that supply it, and what it costs.",
+   "url": "https://raskell.io/tags/energy/",
+   "markdown": "https://raskell.io/tags/energy.md",
+   "broader": [
+    "economics"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2,
+    "note": 1,
+    "work": 1
+   }
+  },
+  {
+   "slug": "enterprise-architecture",
+   "id": "t:enterprise-architecture",
+   "name": "Enterprise architecture",
+   "kind": "domain",
+   "description": "How a company's capabilities, applications, data and infrastructure fit together, who owns what, and how the landscape is changed on purpose.",
+   "url": "https://raskell.io/tags/enterprise-architecture/",
+   "markdown": "https://raskell.io/tags/enterprise-architecture.md",
+   "broader": [],
+   "narrower": [
+    "data-fusion"
+   ],
+   "filed": {
+    "note": 1,
+    "article": 2,
+    "work": 1
+   }
+  },
+  {
+   "slug": "entrepreneurship",
+   "id": "t:entrepreneurship",
+   "name": "Entrepreneurship",
+   "kind": "concept",
+   "description": "Finding something worth building and building it: ventures, side projects, and what changes when anyone can spot an opportunity and operate a business with AI.",
+   "url": "https://raskell.io/tags/entrepreneurship/",
+   "markdown": "https://raskell.io/tags/entrepreneurship.md",
+   "broader": [
+    "economics"
+   ],
+   "narrower": [
+    "capital-allocation"
+   ],
+   "filed": {
+    "article": 1,
+    "note": 7,
+    "work": 3
+   }
+  },
+  {
+   "slug": "ethics",
+   "id": "t:ethics",
+   "name": "Ethics",
+   "kind": "concept",
+   "description": "Right and wrong under pressure: guilt and freedom in novels, the responsibility of scientists, and what we owe the systems we build and the people they affect.",
+   "url": "https://raskell.io/tags/ethics/",
+   "markdown": "https://raskell.io/tags/ethics.md",
+   "broader": [
+    "philosophy"
+   ],
+   "narrower": [
+    "hubris"
+   ],
+   "filed": {
+    "article": 1,
+    "note": 4,
+    "project": 1,
+    "work": 18
+   }
+  },
+  {
+   "slug": "europe",
+   "id": "t:europe",
+   "name": "Europe",
+   "kind": "concept",
+   "description": "Europe's place in technology and history: where the web was invented, what it builds and gives away, and the data and capabilities it still holds.",
+   "url": "https://raskell.io/tags/europe/",
+   "markdown": "https://raskell.io/tags/europe.md",
+   "broader": [
+    "sovereignty",
+    "geography"
+   ],
+   "narrower": [
+    "switzerland"
+   ],
+   "filed": {
+    "article": 2,
+    "work": 4
+   }
+  },
+  {
+   "slug": "evaluation",
+   "id": "t:evaluation",
+   "name": "Evaluation",
+   "kind": "concept",
+   "description": "Measuring whether an AI system does the right thing: golden sets, structural checks, LLM-as-judge, and regression suites.",
+   "url": "https://raskell.io/tags/evaluation/",
+   "markdown": "https://raskell.io/tags/evaluation.md",
+   "broader": [
+    "agents",
+    "metrics"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2,
+    "note": 1,
+    "work": 3
+   }
+  },
+  {
+   "slug": "evolution",
+   "id": "t:evolution",
+   "name": "Evolution",
+   "kind": "concept",
+   "description": "Change by variation and selection, in genes, brains, and populations, and the arguments over how much it explains.",
+   "url": "https://raskell.io/tags/evolution/",
+   "markdown": "https://raskell.io/tags/evolution.md",
+   "broader": [
+    "life-sciences"
+   ],
+   "narrower": [
+    "origins-of-life",
+    "palaeontology"
+   ],
+   "filed": {
+    "article": 1,
+    "note": 1,
+    "work": 10
+   }
+  },
+  {
+   "slug": "existential-risk",
+   "id": "t:existential-risk",
+   "name": "Existential risk",
+   "kind": "concept",
+   "description": "Technologies that could end or permanently cripple civilisation, from nuclear weapons to misaligned AI, and how people have tried to contain them.",
+   "url": "https://raskell.io/tags#existential-risk",
+   "markdown": "https://raskell.io/tags/existential-risk.md",
+   "broader": [
+    "risk",
+    "policy"
+   ],
+   "narrower": [
+    "ai-alignment",
+    "technology-races"
+   ],
+   "filed": {
+    "work": 7
+   }
+  },
+  {
+   "slug": "external-memory",
+   "id": "t:external-memory",
+   "name": "External memory",
+   "kind": "concept",
+   "description": "Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.",
+   "url": "https://raskell.io/tags/external-memory/",
+   "markdown": "https://raskell.io/tags/external-memory.md",
+   "broader": [
+    "knowledge-management",
+    "context-engineering"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 2,
+    "article": 3,
+    "project": 2,
+    "work": 6
+   }
+  },
+  {
+   "slug": "factories",
+   "id": "t:factories",
+   "name": "Factories",
+   "kind": "concept",
+   "description": "Machines that make machines: the factory pattern in code, real plants, universal constructors, and purpose-built things made on demand.",
+   "url": "https://raskell.io/tags/factories/",
+   "markdown": "https://raskell.io/tags/factories.md",
+   "broader": [
+    "platform-automation",
+    "complex-systems"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "note": 2
+   }
+  },
+  {
+   "slug": "finance",
+   "id": "t:finance",
+   "name": "Finance",
+   "kind": "domain",
+   "description": "Banks, insurers, money and credit: abstract businesses that sell kept promises, allocate a society's resources and turn trust into procedure.",
+   "url": "https://raskell.io/tags/finance/",
+   "markdown": "https://raskell.io/tags/finance.md",
+   "broader": [
+    "economics"
+   ],
+   "narrower": [
+    "capital-allocation",
+    "cryptocurrency",
+    "insurance",
+    "money"
+   ],
+   "filed": {
+    "article": 2,
+    "work": 3
+   }
+  },
+  {
+   "slug": "forecasting",
+   "id": "t:forecasting",
+   "name": "Forecasting",
+   "kind": "concept",
+   "description": "Saying what will happen and how sure you are: scenarios, predictions that fail, and the events nobody priced in.",
+   "url": "https://raskell.io/tags/forecasting/",
+   "markdown": "https://raskell.io/tags/forecasting.md",
+   "broader": [
+    "risk"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 2,
+    "work": 11
+   }
+  },
+  {
+   "slug": "formal-methods",
+   "id": "t:formal-methods",
+   "name": "Formal methods",
+   "kind": "concept",
+   "description": "Proofs, verification, and types as specifications, especially once machines write the code.",
+   "url": "https://raskell.io/tags/formal-methods/",
+   "markdown": "https://raskell.io/tags/formal-methods.md",
+   "broader": [
+    "programming-languages"
+   ],
+   "narrower": [
+    "type-systems"
+   ],
+   "filed": {
+    "article": 4,
+    "project": 1,
+    "work": 1
+   }
+  },
+  {
+   "slug": "fractals",
+   "id": "t:fractals",
+   "name": "Fractals",
+   "kind": "concept",
+   "description": "Self-similar patterns that repeat at every scale, from rivers and coastlines to software, organisations and ideas; the lens behind much of this site.",
+   "url": "https://raskell.io/tags/fractals/",
+   "markdown": "https://raskell.io/tags/fractals.md",
+   "broader": [
+    "complex-systems",
+    "mathematics",
+    "chaos-theory"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2,
+    "note": 1,
+    "work": 2
+   }
+  },
+  {
+   "slug": "future-of-work",
+   "id": "t:future-of-work",
+   "name": "Future of work",
+   "kind": "concept",
+   "description": "What AI does to jobs and livelihoods: the interval before any post-scarcity economy, basic income against basic access, and who gets through the middle.",
+   "url": "https://raskell.io/tags/future-of-work/",
+   "markdown": "https://raskell.io/tags/future-of-work.md",
+   "broader": [
+    "economics",
+    "social-reform"
+   ],
+   "narrower": [
+    "multiplayer-work",
+    "post-scarcity"
+   ],
+   "filed": {
+    "article": 2,
+    "note": 8,
+    "work": 5
+   }
+  },
+  {
+   "slug": "game-ai",
+   "id": "t:game-ai",
+   "name": "Game AI",
+   "kind": "domain",
+   "description": "Programs that play games: search, evaluation, learned networks, and how their strength is measured, from chess engines to Go and real-time strategy.",
+   "url": "https://raskell.io/tags/game-ai/",
+   "markdown": "https://raskell.io/tags/game-ai.md",
+   "broader": [
+    "machine-learning",
+    "games"
+   ],
+   "narrower": [
+    "self-play",
+    "tree-search"
+   ],
+   "filed": {
+    "article": 3
+   }
+  },
+  {
+   "slug": "game-design",
+   "id": "t:game-design",
+   "name": "Game design",
+   "kind": "concept",
+   "description": "Making games: rules that are fun to play, worlds that reward attention, and games that model something larger than themselves.",
+   "url": "https://raskell.io/tags/game-design/",
+   "markdown": "https://raskell.io/tags/game-design.md",
+   "broader": [
+    "games"
+   ],
+   "narrower": [
+    "board-games"
+   ],
+   "filed": {
+    "note": 4,
+    "project": 3,
+    "work": 2
+   }
+  },
+  {
+   "slug": "game-theory",
+   "id": "t:game-theory",
+   "name": "Game theory",
+   "kind": "concept",
+   "description": "The mathematics of decisions that depend on other people's decisions: deterrence, incentives, payoffs, and who carries the risk.",
+   "url": "https://raskell.io/tags/game-theory/",
+   "markdown": "https://raskell.io/tags/game-theory.md",
+   "broader": [
+    "mathematics",
+    "strategy"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 2,
+    "work": 3
+   }
+  },
+  {
+   "slug": "games",
+   "id": "t:games",
+   "name": "Games",
+   "kind": "domain",
+   "description": "Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.",
+   "url": "https://raskell.io/tags/games/",
+   "markdown": "https://raskell.io/tags/games.md",
+   "broader": [],
+   "narrower": [
+    "chess",
+    "game-ai",
+    "game-design",
+    "go-game",
+    "goat",
+    "shogi",
+    "starcraft"
+   ],
+   "filed": {
+    "article": 3,
+    "note": 1,
+    "project": 5,
+    "work": 4
+   }
+  },
+  {
+   "slug": "genetics",
+   "id": "t:genetics",
+   "name": "Genetics",
+   "kind": "domain",
+   "description": "Heredity and the genome: how the idea of inheritance became a science, how DNA is read and edited, and what ancient DNA says about our past.",
+   "url": "https://raskell.io/tags/genetics/",
+   "markdown": "https://raskell.io/tags/genetics.md",
+   "broader": [
+    "life-sciences"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "note": 1,
+    "work": 6
+   }
+  },
+  {
+   "slug": "geography",
+   "id": "t:geography",
+   "name": "Geography",
+   "kind": "domain",
+   "description": "Places, terrain, borders, and spatial data, and how their relationships change over time.",
+   "url": "https://raskell.io/tags#geography",
+   "markdown": "https://raskell.io/tags/geography.md",
+   "broader": [],
+   "narrower": [
+    "china",
+    "cities",
+    "europe",
+    "geopolitics",
+    "middle-east",
+    "united-states",
+    "world-history"
+   ],
+   "filed": {
+    "project": 1,
+    "work": 1
+   }
+  },
+  {
+   "slug": "geopolitics",
+   "id": "t:geopolitics",
+   "name": "Geopolitics",
+   "kind": "concept",
+   "description": "How geography, empires, and arms shape the balance of power between states and regions, as history.",
+   "url": "https://raskell.io/tags#geopolitics",
+   "markdown": "https://raskell.io/tags/geopolitics.md",
+   "broader": [
+    "history",
+    "geography"
+   ],
+   "narrower": [
+    "china",
+    "middle-east",
+    "strategy",
+    "technology-races",
+    "united-states"
+   ],
+   "filed": {
+    "project": 1,
+    "work": 17
+   }
+  },
+  {
+   "slug": "go-game",
+   "id": "t:go-game",
+   "name": "Go",
+   "kind": "domain",
+   "description": "The board game whose positions resisted hand-written evaluation until AlphaGo, and the clearest case for learned intuition guiding search.",
+   "url": "https://raskell.io/tags/go-game/",
+   "markdown": "https://raskell.io/tags/go-game.md",
+   "broader": [
+    "games"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 4,
+    "project": 1,
+    "work": 1
+   }
+  },
+  {
+   "slug": "golang",
+   "id": "t:golang",
+   "name": "Go",
+   "kind": "technology",
+   "description": "Go, the plain and readable language for services that many teams share.",
+   "url": "https://raskell.io/tags/golang/",
+   "markdown": "https://raskell.io/tags/golang.md",
+   "broader": [
+    "programming-languages"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   }
+  },
+  {
+   "slug": "goat",
+   "id": "t:goat",
+   "name": "GOAT",
+   "kind": "concept",
+   "description": "The greatest of all time: my personal charts of the games and films I rate above all others.",
+   "url": "https://raskell.io/tags/goat/",
+   "markdown": "https://raskell.io/tags/goat.md",
+   "broader": [
+    "games"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1
+   }
+  },
+  {
+   "slug": "gpus",
+   "id": "t:gpus",
+   "name": "GPUs",
+   "kind": "technology",
+   "description": "GPUs as the computer: memory shape, partitioning, and the hardware under inference.",
+   "url": "https://raskell.io/tags/gpus/",
+   "markdown": "https://raskell.io/tags/gpus.md",
+   "broader": [
+    "inference",
+    "semiconductors"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 4,
+    "project": 1,
+    "work": 3
+   }
+  },
+  {
+   "slug": "haskell",
+   "id": "t:haskell",
+   "name": "Haskell",
+   "kind": "technology",
+   "description": "The language that shaped how I think about types, effects, and correctness.",
+   "url": "https://raskell.io/tags/haskell/",
+   "markdown": "https://raskell.io/tags/haskell.md",
+   "broader": [
+    "programming-languages"
+   ],
+   "narrower": [
+    "arcanist"
+   ],
+   "filed": {
+    "note": 1,
+    "article": 7,
+    "project": 3
+   }
+  },
+  {
+   "slug": "high-modernism",
+   "id": "t:high-modernism",
+   "name": "High modernism",
+   "kind": "concept",
+   "description": "The confidence that society can be planned from above by experts: Le Corbusier's rational city, scientific forestry, and the schemes that failed when they met real life.",
+   "url": "https://raskell.io/tags#high-modernism",
+   "markdown": "https://raskell.io/tags/high-modernism.md",
+   "broader": [
+    "legibility",
+    "social-reform"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 4
+   }
+  },
+  {
+   "slug": "history",
+   "id": "t:history",
+   "name": "History",
+   "kind": "domain",
+   "description": "Events, institutions, and societies through time, with attention to sources, competing accounts, and uncertainty.",
+   "url": "https://raskell.io/tags#history",
+   "markdown": "https://raskell.io/tags/history.md",
+   "broader": [],
+   "narrower": [
+    "antiquity",
+    "art-history",
+    "geopolitics",
+    "history-of-science",
+    "history-of-technology",
+    "religion",
+    "world-history"
+   ],
+   "filed": {
+    "project": 1,
+    "work": 19
+   }
+  },
+  {
+   "slug": "history-of-science",
+   "id": "t:history-of-science",
+   "name": "History of science",
+   "kind": "concept",
+   "description": "How discoveries were actually made: the people, instruments, dead ends, and institutions behind them.",
+   "url": "https://raskell.io/tags/history-of-science/",
+   "markdown": "https://raskell.io/tags/history-of-science.md",
+   "broader": [
+    "history"
+   ],
+   "narrower": [
+    "philosophy-of-science",
+    "research-labs",
+    "scientific-revolutions"
+   ],
+   "filed": {
+    "note": 1,
+    "work": 14
+   }
+  },
+  {
+   "slug": "history-of-technology",
+   "id": "t:history-of-technology",
+   "name": "History of technology",
+   "kind": "concept",
+   "description": "How tools, machines, and networks came to be built, and the choices that shaped them.",
+   "url": "https://raskell.io/tags/history-of-technology/",
+   "markdown": "https://raskell.io/tags/history-of-technology.md",
+   "broader": [
+    "history"
+   ],
+   "narrower": [
+    "abstraction",
+    "cybernetics",
+    "research-labs"
+   ],
+   "filed": {
+    "note": 8,
+    "article": 4,
+    "dataset": 1,
+    "work": 17
+   }
+  },
+  {
+   "slug": "hubris",
+   "id": "t:hubris",
+   "name": "Hubris",
+   "kind": "concept",
+   "description": "When builders overestimate their control: an island of cloned dinosaurs, cities planned on paper, the bomb, and systems more capable than their makers understand.",
+   "url": "https://raskell.io/tags/hubris/",
+   "markdown": "https://raskell.io/tags/hubris.md",
+   "broader": [
+    "risk",
+    "ethics"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "note": 1,
+    "work": 13
+   }
+  },
+  {
+   "slug": "hypertext",
+   "id": "t:hypertext",
+   "name": "Hypertext",
+   "kind": "concept",
+   "description": "Links as the unit of the web: addresses that can point at anything, the read-write web that was intended, and what a graph of documents can do that a tree cannot.",
+   "url": "https://raskell.io/tags/hypertext/",
+   "markdown": "https://raskell.io/tags/hypertext.md",
+   "broader": [
+    "open-web"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2,
+    "work": 1
+   }
+  },
+  {
+   "slug": "inference",
+   "id": "t:inference",
+   "name": "Inference",
+   "kind": "concept",
+   "description": "Running models in production: routing, cost, hardware, and inference as a metered utility.",
+   "url": "https://raskell.io/tags/inference/",
+   "markdown": "https://raskell.io/tags/inference.md",
+   "broader": [
+    "ai-platforms"
+   ],
+   "narrower": [
+    "gpus"
+   ],
+   "filed": {
+    "note": 3,
+    "article": 6,
+    "project": 2,
+    "work": 1
+   }
+  },
+  {
+   "slug": "insurance",
+   "id": "t:insurance",
+   "name": "Insurance",
+   "kind": "domain",
+   "description": "Pooling risk across many so that misfortune does not ruin the few: predictions wrapped in promises, from Halley's life table to cars that price their own drivers.",
+   "url": "https://raskell.io/tags/insurance/",
+   "markdown": "https://raskell.io/tags/insurance.md",
+   "broader": [
+    "finance",
+    "risk"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2
+   }
+  },
+  {
+   "slug": "intellectual-property",
+   "id": "t:intellectual-property",
+   "name": "Intellectual property",
+   "kind": "concept",
+   "description": "Patents, copyright, and licences: who owns an invention or a text, from the web given to the public domain to books scraped for training data.",
+   "url": "https://raskell.io/tags/intellectual-property/",
+   "markdown": "https://raskell.io/tags/intellectual-property.md",
+   "broader": [
+    "policy",
+    "economics"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 3,
+    "work": 2
+   }
+  },
+  {
+   "slug": "intelligence",
+   "id": "t:intelligence",
+   "name": "Intelligence",
+   "kind": "concept",
+   "description": "What intelligence is and how it arises, in brains, in neuron cultures, and in machines that learn.",
+   "url": "https://raskell.io/tags/intelligence/",
+   "markdown": "https://raskell.io/tags/intelligence.md",
+   "broader": [
+    "machine-learning",
+    "neuroscience"
+   ],
+   "narrower": [
+    "augmentation",
+    "language"
+   ],
+   "filed": {
+    "article": 3,
+    "note": 5,
+    "project": 1,
+    "work": 15
+   }
+  },
+  {
+   "slug": "interfaces",
+   "id": "t:interfaces",
+   "name": "Interfaces",
+   "kind": "concept",
+   "description": "Where people meet machines, from command lines to chat and voice, and the goal of an interface so natural that it disappears.",
+   "url": "https://raskell.io/tags/interfaces/",
+   "markdown": "https://raskell.io/tags/interfaces.md",
+   "broader": [
+    "augmentation",
+    "language"
+   ],
+   "narrower": [
+    "agent-experience",
+    "multiplayer-work"
+   ],
+   "filed": {
+    "note": 3
+   }
+  },
+  {
+   "slug": "internet-culture",
+   "id": "t:internet-culture",
+   "name": "Internet culture",
+   "kind": "concept",
+   "description": "What people make of the internet among themselves: forums and imageboards, memes, anonymous storytelling, and the subcultures that grow in them.",
+   "url": "https://raskell.io/tags/internet-culture/",
+   "markdown": "https://raskell.io/tags/internet-culture.md",
+   "broader": [
+    "open-web"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "work": 2
+   }
+  },
+  {
+   "slug": "isolation",
+   "id": "t:isolation",
+   "name": "Isolation",
+   "kind": "concept",
+   "description": "Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely.",
+   "url": "https://raskell.io/tags/isolation/",
+   "markdown": "https://raskell.io/tags/isolation.md",
+   "broader": [
+    "applied-security",
+    "reliability"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "article": 4,
+    "project": 3
+   }
+  },
+  {
+   "slug": "knowledge-management",
+   "id": "t:knowledge-management",
+   "name": "Knowledge management",
+   "kind": "concept",
+   "description": "Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.",
+   "url": "https://raskell.io/tags/knowledge-management/",
+   "markdown": "https://raskell.io/tags/knowledge-management.md",
+   "broader": [],
+   "narrower": [
+    "external-memory"
+   ],
+   "filed": {
+    "article": 4,
+    "note": 2,
+    "project": 3,
+    "work": 1
+   }
+  },
+  {
+   "slug": "kubernetes",
+   "id": "t:kubernetes",
+   "name": "Kubernetes",
+   "kind": "technology",
+   "description": "Container orchestration, and the question of when you actually need it.",
+   "url": "https://raskell.io/tags/kubernetes/",
+   "markdown": "https://raskell.io/tags/kubernetes.md",
+   "broader": [
+    "platform-automation"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   }
+  },
+  {
+   "slug": "language",
+   "id": "t:language",
+   "name": "Language",
+   "kind": "concept",
+   "description": "Language as a faculty and a medium: how it carries thought and knowledge, and whether a machine that learns only text learns the world.",
+   "url": "https://raskell.io/tags/language/",
+   "markdown": "https://raskell.io/tags/language.md",
+   "broader": [
+    "linguistics",
+    "intelligence"
+   ],
+   "narrower": [
+    "interfaces"
+   ],
+   "filed": {
+    "note": 4,
+    "work": 3
+   }
+  },
+  {
+   "slug": "languages",
+   "id": "t:languages",
+   "name": "Languages and translation",
+   "kind": "concept",
+   "description": "Human languages and moving meaning between them: translated novels, learning to read Chinese, Japanese, and Hebrew, and Europe's multilingual text.",
+   "url": "https://raskell.io/tags/languages/",
+   "markdown": "https://raskell.io/tags/languages.md",
+   "broader": [
+    "literature"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "project": 1,
+    "work": 5
+   }
+  },
+  {
+   "slug": "legibility",
+   "id": "t:legibility",
+   "name": "Legibility",
+   "kind": "concept",
+   "description": "Making a complex system readable from above: what the measure captures, what it erases, and what breaks when the map replaces the territory.",
+   "url": "https://raskell.io/tags/legibility/",
+   "markdown": "https://raskell.io/tags/legibility.md",
+   "broader": [
+    "complex-systems",
+    "metrics",
+    "observability"
+   ],
+   "narrower": [
+    "high-modernism"
+   ],
+   "filed": {
+    "note": 1,
+    "article": 2,
+    "project": 2
+   }
+  },
+  {
+   "slug": "life-sciences",
+   "id": "t:life-sciences",
+   "name": "Life sciences",
+   "kind": "domain",
+   "description": "Biology and medicine: how living systems work, and how we learn to measure, model, and treat them.",
+   "url": "https://raskell.io/tags/life-sciences/",
+   "markdown": "https://raskell.io/tags/life-sciences.md",
+   "broader": [],
+   "narrower": [
+    "evolution",
+    "genetics",
+    "medicine",
+    "neuroscience",
+    "olfaction",
+    "origins-of-life",
+    "palaeontology",
+    "synthetic-biology"
+   ],
+   "filed": {
+    "article": 1,
+    "note": 1,
+    "project": 1,
+    "work": 14
+   }
+  },
+  {
+   "slug": "linguistics",
+   "id": "t:linguistics",
+   "name": "Linguistics",
+   "kind": "domain",
+   "description": "How human language works: grammar, meaning and culture, how languages differ and change, and what the languages we write for machines borrow from them.",
+   "url": "https://raskell.io/tags/linguistics/",
+   "markdown": "https://raskell.io/tags/linguistics.md",
+   "broader": [],
+   "narrower": [
+    "language",
+    "programming-languages",
+    "semiotics"
+   ],
+   "filed": {
+    "note": 1,
+    "article": 2,
+    "work": 4
+   }
+  },
+  {
+   "slug": "linux",
+   "id": "t:linux",
+   "name": "Linux",
+   "kind": "technology",
+   "description": "Linux distributions and system administration, Void Linux in particular.",
+   "url": "https://raskell.io/tags/linux/",
+   "markdown": "https://raskell.io/tags/linux.md",
+   "broader": [
+    "operating-systems"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2,
+    "project": 1
+   }
+  },
+  {
+   "slug": "literature",
+   "id": "t:literature",
+   "name": "Literature",
+   "kind": "domain",
+   "description": "Fiction and writing about fiction: novels read for their own sake, and the forms they take.",
+   "url": "https://raskell.io/tags#literature",
+   "markdown": "https://raskell.io/tags/literature.md",
+   "broader": [],
+   "narrower": [
+    "languages",
+    "maximalist-novels",
+    "mythology",
+    "science-fiction"
+   ],
+   "filed": {
+    "work": 21
+   }
+  },
+  {
+   "slug": "local-first",
+   "id": "t:local-first",
+   "name": "Local-first",
+   "kind": "concept",
+   "description": "Software that keeps data on your devices and syncs through CRDTs, with the network as an optimisation.",
+   "url": "https://raskell.io/tags/local-first/",
+   "markdown": "https://raskell.io/tags/local-first.md",
+   "broader": [
+    "distributed-systems"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2,
+    "project": 3
+   }
+  },
+  {
+   "slug": "lost-civilisations",
+   "id": "t:lost-civilisations",
+   "name": "Lost civilisations",
+   "kind": "concept",
+   "description": "The fringe of ancient history: Ice Age civilisations, cataclysms, the precession of the equinoxes read into myths and monuments, and the argument with the accepted timeline.",
+   "url": "https://raskell.io/tags#lost-civilisations",
+   "markdown": "https://raskell.io/tags/lost-civilisations.md",
+   "broader": [
+    "antiquity",
+    "mythology"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 2
+   }
+  },
+  {
+   "slug": "machine-learning",
+   "id": "t:machine-learning",
+   "name": "Machine learning",
+   "kind": "domain",
+   "description": "How models learn from data: the mathematics, the training methods, and what the results can and cannot do.",
+   "url": "https://raskell.io/tags/machine-learning/",
+   "markdown": "https://raskell.io/tags/machine-learning.md",
+   "broader": [],
+   "narrower": [
+    "ai-alignment",
+    "game-ai",
+    "intelligence",
+    "neural-networks",
+    "reinforcement-learning",
+    "training-data"
+   ],
+   "filed": {
+    "article": 2,
+    "dataset": 1,
+    "note": 1,
+    "work": 8
+   }
+  },
+  {
+   "slug": "mathematics",
+   "id": "t:mathematics",
+   "name": "Mathematics",
+   "kind": "domain",
+   "description": "The mathematics underneath the systems on this site: probability, linear algebra, optimisation, and proof.",
+   "url": "https://raskell.io/tags/mathematics/",
+   "markdown": "https://raskell.io/tags/mathematics.md",
+   "broader": [],
+   "narrower": [
+    "chaos-theory",
+    "fractals",
+    "game-theory",
+    "probability"
+   ],
+   "filed": {
+    "note": 1,
+    "work": 13
+   }
+  },
+  {
+   "slug": "maximalist-novels",
+   "id": "t:maximalist-novels",
+   "name": "Maximalist novels",
+   "kind": "concept",
+   "description": "Very long, encyclopedic novels that try to hold a whole world: Infinite Jest, The Books of Jacob, and the studies of the form.",
+   "url": "https://raskell.io/tags#maximalist-novels",
+   "markdown": "https://raskell.io/tags/maximalist-novels.md",
+   "broader": [
+    "literature"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 9
+   }
+  },
+  {
+   "slug": "medicine",
+   "id": "t:medicine",
+   "name": "Medicine",
+   "kind": "concept",
+   "description": "How treatments are discovered, tested, and brought to patients, from antisepsis and sulfa drugs to modern drug design.",
+   "url": "https://raskell.io/tags#medicine",
+   "markdown": "https://raskell.io/tags/medicine.md",
+   "broader": [
+    "life-sciences"
+   ],
+   "narrower": [
+    "pandemics"
+   ],
+   "filed": {
+    "work": 6
+   }
+  },
+  {
+   "slug": "metrics",
+   "id": "t:metrics",
+   "name": "Metrics",
+   "kind": "concept",
+   "description": "What to measure, leading versus lagging signals, and vanity numbers that look like insight.",
+   "url": "https://raskell.io/tags/metrics/",
+   "markdown": "https://raskell.io/tags/metrics.md",
+   "broader": [],
+   "narrower": [
+    "evaluation",
+    "legibility"
+   ],
+   "filed": {
+    "article": 3
+   }
+  },
+  {
+   "slug": "middle-east",
+   "id": "t:middle-east",
+   "name": "Middle East",
+   "kind": "concept",
+   "description": "The region between the Mediterranean and Iran: its cities, faiths and empires, and how its modern borders were drawn.",
+   "url": "https://raskell.io/tags#middle-east",
+   "markdown": "https://raskell.io/tags/middle-east.md",
+   "broader": [
+    "geography",
+    "geopolitics"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 3
+   }
+  },
+  {
+   "slug": "money",
+   "id": "t:money",
+   "name": "Money",
+   "kind": "concept",
+   "description": "What money is and who creates it: debt and credit, banks that create money by lending, central banks, and attempts to do without them.",
+   "url": "https://raskell.io/tags/money/",
+   "markdown": "https://raskell.io/tags/money.md",
+   "broader": [
+    "economics",
+    "finance"
+   ],
+   "narrower": [
+    "cryptocurrency"
+   ],
+   "filed": {
+    "article": 1,
+    "work": 7
+   }
+  },
+  {
+   "slug": "mortality",
+   "id": "t:mortality",
+   "name": "Mortality",
+   "kind": "concept",
+   "description": "That everyone dies: priced in life insurance, resisted by those who want to end death, and answered by keeping a person's voice and stories.",
+   "url": "https://raskell.io/tags/mortality/",
+   "markdown": "https://raskell.io/tags/mortality.md",
+   "broader": [
+    "philosophy"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "project": 1,
+    "work": 4
+   }
+  },
+  {
+   "slug": "multiplayer-work",
+   "id": "t:multiplayer-work",
+   "name": "Multiplayer work",
+   "kind": "concept",
+   "description": "People and agents working in one shared, live space, where the conversation and the decisions and artifacts it produces live together.",
+   "url": "https://raskell.io/tags/multiplayer-work/",
+   "markdown": "https://raskell.io/tags/multiplayer-work.md",
+   "broader": [
+    "future-of-work",
+    "interfaces"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "note": 2
+   }
+  },
+  {
+   "slug": "mythology",
+   "id": "t:mythology",
+   "name": "Mythology",
+   "kind": "concept",
+   "description": "Myths and sacred stories as old maps of meaning: gods and heroes, creation and flood stories, and what they encode about the people who told them.",
+   "url": "https://raskell.io/tags#mythology",
+   "markdown": "https://raskell.io/tags/mythology.md",
+   "broader": [
+    "religion",
+    "literature"
+   ],
+   "narrower": [
+    "lost-civilisations"
+   ],
+   "filed": {
+    "work": 9
+   }
+  },
+  {
+   "slug": "networking",
+   "id": "t:networking",
+   "name": "Networking",
+   "kind": "concept",
+   "description": "How machines talk: packets, protocols, sockets, and the networks from ARPANET to the web that carry them.",
+   "url": "https://raskell.io/tags#networking",
+   "markdown": "https://raskell.io/tags/networking.md",
+   "broader": [
+    "distributed-systems",
+    "open-web"
+   ],
+   "narrower": [],
+   "filed": {
+    "project": 1,
+    "work": 5
+   }
+  },
+  {
+   "slug": "neural-networks",
+   "id": "t:neural-networks",
+   "name": "Neural networks",
+   "kind": "concept",
+   "description": "Layers of weights that learn a function from examples: architectures, activations, quantisation, and running them where the data is.",
+   "url": "https://raskell.io/tags/neural-networks/",
+   "markdown": "https://raskell.io/tags/neural-networks.md",
+   "broader": [
+    "machine-learning"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "note": 3,
+    "work": 2
+   }
+  },
+  {
+   "slug": "neuroscience",
+   "id": "t:neuroscience",
+   "name": "Neuroscience",
+   "kind": "concept",
+   "description": "Brains and nervous systems: connectomes, neural recording, and the attempt to model what neurons compute.",
+   "url": "https://raskell.io/tags/neuroscience/",
+   "markdown": "https://raskell.io/tags/neuroscience.md",
+   "broader": [
+    "life-sciences"
+   ],
+   "narrower": [
+    "intelligence",
+    "olfaction"
+   ],
+   "filed": {
+    "article": 3,
+    "note": 2,
+    "project": 1,
+    "work": 9
+   }
+  },
+  {
+   "slug": "observability",
+   "id": "t:observability",
+   "name": "Observability",
+   "kind": "concept",
+   "description": "Seeing what a running system does: traces, metering, glass-box infrastructure, and what not to log.",
+   "url": "https://raskell.io/tags/observability/",
+   "markdown": "https://raskell.io/tags/observability.md",
+   "broader": [
+    "reliability"
+   ],
+   "narrower": [
+    "legibility",
+    "opentelemetry"
+   ],
+   "filed": {
+    "article": 4,
+    "project": 2,
+    "work": 2
+   }
+  },
+  {
+   "slug": "olfaction",
+   "id": "t:olfaction",
+   "name": "Olfaction",
+   "kind": "concept",
+   "description": "Smell and taste as senses: how noses and brains recognise mixtures of molecules, and how far machines are from reading and writing them.",
+   "url": "https://raskell.io/tags/olfaction/",
+   "markdown": "https://raskell.io/tags/olfaction.md",
+   "broader": [
+    "neuroscience",
+    "life-sciences"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "note": 1
+   }
+  },
+  {
+   "slug": "open-data",
+   "id": "t:open-data",
+   "name": "Open data",
+   "kind": "concept",
+   "description": "Data published for anyone to use: government records, archives, and the five-star ladder from a file on the web to linked data with addresses.",
+   "url": "https://raskell.io/tags/open-data/",
+   "markdown": "https://raskell.io/tags/open-data.md",
+   "broader": [
+    "open-web",
+    "policy"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "work": 1
+   }
+  },
+  {
+   "slug": "oss",
+   "id": "t:oss",
+   "name": "Open source",
+   "kind": "concept",
+   "description": "Open source as the point of the work, not just its licence.",
+   "url": "https://raskell.io/tags/oss/",
+   "markdown": "https://raskell.io/tags/oss.md",
+   "broader": [
+    "open-web"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "article": 5,
+    "project": 4
+   }
+  },
+  {
+   "slug": "open-standards",
+   "id": "t:open-standards",
+   "name": "Open standards",
+   "kind": "concept",
+   "description": "Protocols and formats agreed in the open and free to implement: HTTP, HTML, TCP/IP, RSS, and the consortia and working groups that keep them so.",
+   "url": "https://raskell.io/tags/open-standards/",
+   "markdown": "https://raskell.io/tags/open-standards.md",
+   "broader": [
+    "open-web"
+   ],
+   "narrower": [
+    "agent-protocols"
+   ],
+   "filed": {
+    "note": 3,
+    "article": 1
+   }
+  },
+  {
+   "slug": "openbsd",
+   "id": "t:openbsd",
+   "name": "OpenBSD",
+   "kind": "technology",
+   "description": "OpenBSD and the BSD approach to correctness and simplicity.",
+   "url": "https://raskell.io/tags/openbsd/",
+   "markdown": "https://raskell.io/tags/openbsd.md",
+   "broader": [
+    "operating-systems"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   }
+  },
+  {
+   "slug": "opentelemetry",
+   "id": "t:opentelemetry",
+   "name": "OpenTelemetry",
+   "kind": "technology",
+   "description": "The vendor-neutral standard for traces, metrics, and logs, including the GenAI semantic conventions for model calls.",
+   "url": "https://raskell.io/tags/opentelemetry/",
+   "markdown": "https://raskell.io/tags/opentelemetry.md",
+   "broader": [
+    "observability"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   }
+  },
+  {
+   "slug": "operating-systems",
+   "id": "t:operating-systems",
+   "name": "Operating systems",
+   "kind": "domain",
+   "description": "Kernels, virtualisation, and the layer between hardware and everything else, from BSD to inference-native designs.",
+   "url": "https://raskell.io/tags/operating-systems/",
+   "markdown": "https://raskell.io/tags/operating-systems.md",
+   "broader": [],
+   "narrower": [
+    "linux",
+    "openbsd"
+   ],
+   "filed": {
+    "article": 3,
+    "project": 1
+   }
+  },
+  {
+   "slug": "origins-of-life",
+   "id": "t:origins-of-life",
+   "name": "Origins of life",
+   "kind": "concept",
+   "description": "How life began and how its first complexity arose: the chemistry, the information in the cell, and the argument over chance, selection and design.",
+   "url": "https://raskell.io/tags#origins-of-life",
+   "markdown": "https://raskell.io/tags/origins-of-life.md",
+   "broader": [
+    "life-sciences",
+    "evolution"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 3
+   }
+  },
+  {
+   "slug": "palaeontology",
+   "id": "t:palaeontology",
+   "name": "Palaeontology",
+   "kind": "domain",
+   "description": "Life in deep time read from fossils: the dinosaurs, their rise and extinction, and the birds that descend from them.",
+   "url": "https://raskell.io/tags#palaeontology",
+   "markdown": "https://raskell.io/tags/palaeontology.md",
+   "broader": [
+    "life-sciences",
+    "evolution"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 3
+   }
+  },
+  {
+   "slug": "pandemics",
+   "id": "t:pandemics",
+   "name": "Pandemics",
+   "kind": "concept",
+   "description": "Diseases that spread across the world and the responses to them: preparedness exercises, outbreaks real and fictional, and the politics that follow.",
+   "url": "https://raskell.io/tags#pandemics",
+   "markdown": "https://raskell.io/tags/pandemics.md",
+   "broader": [
+    "medicine",
+    "risk"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 4
+   }
+  },
+  {
+   "slug": "personality-types",
+   "id": "t:personality-types",
+   "name": "Personality types",
+   "kind": "concept",
+   "description": "Typologies of character: Jung's types and cognitive functions, MBTI, the Enneagram, astrology, and what such maps capture and miss.",
+   "url": "https://raskell.io/tags#personality-types",
+   "markdown": "https://raskell.io/tags/personality-types.md",
+   "broader": [
+    "psychology"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 2
+   }
+  },
+  {
+   "slug": "philosophy",
+   "id": "t:philosophy",
+   "name": "Philosophy",
+   "kind": "domain",
+   "description": "Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God.",
+   "url": "https://raskell.io/tags/philosophy/",
+   "markdown": "https://raskell.io/tags/philosophy.md",
+   "broader": [],
+   "narrower": [
+    "anarchism",
+    "determinism",
+    "ethics",
+    "mortality",
+    "philosophy-of-science",
+    "religion",
+    "semiotics",
+    "theology",
+    "transhumanism",
+    "utopias"
+   ],
+   "filed": {
+    "note": 2,
+    "project": 1,
+    "work": 27
+   }
+  },
+  {
+   "slug": "philosophy-of-science",
+   "id": "t:philosophy-of-science",
+   "name": "Philosophy of science",
+   "kind": "concept",
+   "description": "How science produces knowledge, what counts as evidence, and where its methods and claims reach their limits.",
+   "url": "https://raskell.io/tags/philosophy-of-science/",
+   "markdown": "https://raskell.io/tags/philosophy-of-science.md",
+   "broader": [
+    "philosophy",
+    "history-of-science"
+   ],
+   "narrower": [
+    "scientific-revolutions"
+   ],
+   "filed": {
+    "article": 1,
+    "project": 1,
+    "work": 12
+   }
+  },
+  {
+   "slug": "physics",
+   "id": "t:physics",
+   "name": "Physics",
+   "kind": "domain",
+   "description": "The laws of matter, energy, space and time, and the people who found them, from Newton to the bomb to cosmology.",
+   "url": "https://raskell.io/tags/physics/",
+   "markdown": "https://raskell.io/tags/physics.md",
+   "broader": [],
+   "narrower": [
+    "space"
+   ],
+   "filed": {
+    "note": 2,
+    "work": 9
+   }
+  },
+  {
+   "slug": "pingora",
+   "id": "t:pingora",
+   "name": "Pingora",
+   "kind": "technology",
+   "description": "Cloudflare's Rust framework for building proxies, the base of Zentinel.",
+   "url": "https://raskell.io/tags/pingora/",
+   "markdown": "https://raskell.io/tags/pingora.md",
+   "broader": [
+    "edge-systems",
+    "rust"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2,
+    "project": 1
+   }
+  },
+  {
+   "slug": "platform-automation",
+   "id": "t:platform-automation",
+   "name": "Platform automation",
+   "kind": "domain",
+   "description": "Self-service, guardrails, deployment, and the tooling that keeps operating software sustainable.",
+   "url": "https://raskell.io/tags/platform-automation/",
+   "markdown": "https://raskell.io/tags/platform-automation.md",
+   "broader": [],
+   "narrower": [
+    "developer-tooling",
+    "durable-execution",
+    "factories",
+    "kubernetes",
+    "self-hosting"
+   ],
+   "filed": {
+    "note": 1,
+    "article": 2,
+    "project": 2,
+    "work": 2
+   }
+  },
+  {
+   "slug": "policy",
+   "id": "t:policy",
+   "name": "Policy",
+   "kind": "domain",
+   "description": "Where engineering meets regulation, public institutions, procurement, and national strategy.",
+   "url": "https://raskell.io/tags/policy/",
+   "markdown": "https://raskell.io/tags/policy.md",
+   "broader": [],
+   "narrower": [
+    "abundance",
+    "democracy",
+    "existential-risk",
+    "intellectual-property",
+    "open-data",
+    "social-reform"
+   ],
+   "filed": {
+    "note": 1,
+    "article": 2,
+    "project": 1,
+    "work": 11
+   }
+  },
+  {
+   "slug": "post-scarcity",
+   "id": "t:post-scarcity",
+   "name": "Post-scarcity",
+   "kind": "concept",
+   "description": "What changes when making things costs next to nothing: copied software, AI labour, mission-built machines, and the economies and societies that might follow.",
+   "url": "https://raskell.io/tags/post-scarcity/",
+   "markdown": "https://raskell.io/tags/post-scarcity.md",
+   "broader": [
+    "abundance",
+    "future-of-work"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 3,
+    "note": 2,
+    "work": 6
+   }
+  },
+  {
+   "slug": "privacy",
+   "id": "t:privacy",
+   "name": "Privacy",
+   "kind": "concept",
+   "description": "Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.",
+   "url": "https://raskell.io/tags#privacy",
+   "markdown": "https://raskell.io/tags/privacy.md",
+   "broader": [
+    "applied-security",
+    "sovereignty"
+   ],
+   "narrower": [
+    "data-sovereignty",
+    "surveillance"
+   ],
+   "filed": {
+    "work": 1
+   }
+  },
+  {
+   "slug": "probability",
+   "id": "t:probability",
+   "name": "Probability",
+   "kind": "concept",
+   "description": "Chance made countable: the law of large numbers behind insurance, error margins on a measurement, and tails that are fatter than they look.",
+   "url": "https://raskell.io/tags/probability/",
+   "markdown": "https://raskell.io/tags/probability.md",
+   "broader": [
+    "mathematics"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "article": 2,
+    "work": 4
+   }
+  },
+  {
+   "slug": "programming-languages",
+   "id": "t:programming-languages",
+   "name": "Programming languages",
+   "kind": "domain",
+   "description": "Languages, type systems, compilers, and how executable intent gets written down.",
+   "url": "https://raskell.io/tags/programming-languages/",
+   "markdown": "https://raskell.io/tags/programming-languages.md",
+   "broader": [
+    "linguistics"
+   ],
+   "narrower": [
+    "abstraction",
+    "compilers",
+    "elixir",
+    "formal-methods",
+    "golang",
+    "haskell",
+    "rust",
+    "type-systems",
+    "typescript"
+   ],
+   "filed": {
+    "article": 7,
+    "project": 4,
+    "work": 2
+   }
+  },
+  {
+   "slug": "provenance",
+   "id": "t:provenance",
+   "name": "Provenance",
+   "kind": "concept",
+   "description": "Where something came from and who vouches for it: signed media, rights-clear training data, and artifacts that carry their own history.",
+   "url": "https://raskell.io/tags/provenance/",
+   "markdown": "https://raskell.io/tags/provenance.md",
+   "broader": [
+    "training-data",
+    "applied-security"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "article": 4,
+    "project": 2,
+    "work": 2
+   }
+  },
+  {
+   "slug": "psychology",
+   "id": "t:psychology",
+   "name": "Psychology",
+   "kind": "domain",
+   "description": "How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.",
+   "url": "https://raskell.io/tags/psychology/",
+   "markdown": "https://raskell.io/tags/psychology.md",
+   "broader": [],
+   "narrower": [
+    "personality-types"
+   ],
+   "filed": {
+    "note": 1,
+    "article": 1,
+    "work": 12
+   }
+  },
+  {
+   "slug": "reinforcement-learning",
+   "id": "t:reinforcement-learning",
+   "name": "Reinforcement learning",
+   "kind": "concept",
+   "description": "Learning from the outcomes of one's own actions: self-play, rewards, and feedback loops that turn experience into skill.",
+   "url": "https://raskell.io/tags/reinforcement-learning/",
+   "markdown": "https://raskell.io/tags/reinforcement-learning.md",
+   "broader": [
+    "machine-learning"
+   ],
+   "narrower": [
+    "self-play"
+   ],
+   "filed": {
+    "article": 3,
+    "project": 1,
+    "work": 3
+   }
+  },
+  {
+   "slug": "reliability",
+   "id": "t:reliability",
+   "name": "Reliability",
+   "kind": "domain",
+   "description": "Failure modes, operability, and keeping systems up when the inputs and the dependencies misbehave.",
+   "url": "https://raskell.io/tags/reliability/",
+   "markdown": "https://raskell.io/tags/reliability.md",
+   "broader": [],
+   "narrower": [
+    "determinism",
+    "isolation",
+    "observability",
+    "risk"
+   ],
+   "filed": {
+    "article": 2,
+    "project": 2,
+    "work": 4
+   }
+  },
+  {
+   "slug": "religion",
+   "id": "t:religion",
+   "name": "Religion",
+   "kind": "concept",
+   "description": "Faith, doubt, and the institutions and cities built around belief, as history and as argument.",
+   "url": "https://raskell.io/tags/religion/",
+   "markdown": "https://raskell.io/tags/religion.md",
+   "broader": [
+    "philosophy",
+    "history"
+   ],
+   "narrower": [
+    "mythology",
+    "theology"
+   ],
+   "filed": {
+    "note": 2,
+    "work": 26
+   }
+  },
+  {
+   "slug": "research-labs",
+   "id": "t:research-labs",
+   "name": "Research labs",
+   "kind": "concept",
+   "description": "The institutions where discovery happens and how they are funded and run: CERN, Bell Labs, ARPA, Los Alamos, DeepMind, and the labs behind modern medicine.",
+   "url": "https://raskell.io/tags/research-labs/",
+   "markdown": "https://raskell.io/tags/research-labs.md",
+   "broader": [
+    "history-of-science",
+    "history-of-technology"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 3,
+    "note": 5,
+    "dataset": 1,
+    "work": 11
+   }
+  },
+  {
+   "slug": "risk",
+   "id": "t:risk",
+   "name": "Risk",
+   "kind": "concept",
+   "description": "Uncertainty, fragility, and systems that fail in ways nobody planned for, from markets to theme parks to production.",
+   "url": "https://raskell.io/tags/risk/",
+   "markdown": "https://raskell.io/tags/risk.md",
+   "broader": [
+    "reliability",
+    "economics"
+   ],
+   "narrower": [
+    "existential-risk",
+    "forecasting",
+    "hubris",
+    "insurance",
+    "pandemics",
+    "trust"
+   ],
+   "filed": {
+    "article": 1,
+    "note": 6,
+    "work": 9
+   }
+  },
+  {
+   "slug": "rust",
+   "id": "t:rust",
+   "name": "Rust",
+   "kind": "technology",
+   "description": "The systems language most of the projects here are written in.",
+   "url": "https://raskell.io/tags/rust/",
+   "markdown": "https://raskell.io/tags/rust.md",
+   "broader": [
+    "programming-languages"
+   ],
+   "narrower": [
+    "pingora"
+   ],
+   "filed": {
+    "article": 12,
+    "project": 21,
+    "work": 3
+   }
+  },
+  {
+   "slug": "science-fiction",
+   "id": "t:science-fiction",
+   "name": "Science fiction",
+   "kind": "concept",
+   "description": "Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcity civilisations, singularities, and stories from the internet read in the same spirit.",
+   "url": "https://raskell.io/tags/science-fiction/",
+   "markdown": "https://raskell.io/tags/science-fiction.md",
+   "broader": [
+    "literature"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "work": 7
+   }
+  },
+  {
+   "slug": "scientific-revolutions",
+   "id": "t:scientific-revolutions",
+   "name": "Scientific revolutions",
+   "kind": "concept",
+   "description": "Moments when a field's picture of the world changes: the invention of modern science, molecular biology, antisepsis, and the first antibiotics.",
+   "url": "https://raskell.io/tags#scientific-revolutions",
+   "markdown": "https://raskell.io/tags/scientific-revolutions.md",
+   "broader": [
+    "philosophy-of-science",
+    "history-of-science"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 5
+   }
+  },
+  {
+   "slug": "self-hosting",
+   "id": "t:self-hosting",
+   "name": "Self-hosting",
+   "kind": "concept",
+   "description": "Running your own infrastructure, from a single bare-metal box to community-operated compute.",
+   "url": "https://raskell.io/tags/self-hosting/",
+   "markdown": "https://raskell.io/tags/self-hosting.md",
+   "broader": [
+    "platform-automation",
+    "sovereignty"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 3,
+    "note": 1,
+    "project": 3
+   }
+  },
+  {
+   "slug": "self-play",
+   "id": "t:self-play",
+   "name": "Self-play",
+   "kind": "concept",
+   "description": "A program improving by playing itself: generating its own training data, learning from the outcomes, and testing each generation against the last.",
+   "url": "https://raskell.io/tags#self-play",
+   "markdown": "https://raskell.io/tags/self-play.md",
+   "broader": [
+    "reinforcement-learning",
+    "game-ai"
+   ],
+   "narrower": [],
+   "filed": {}
+  },
+  {
+   "slug": "semiconductors",
+   "id": "t:semiconductors",
+   "name": "Semiconductors",
+   "kind": "domain",
+   "description": "Chips and the factories that make them: fabrication, the few companies and places that can do it, and why nations compete for them.",
+   "url": "https://raskell.io/tags/semiconductors/",
+   "markdown": "https://raskell.io/tags/semiconductors.md",
+   "broader": [],
+   "narrower": [
+    "gpus"
+   ],
+   "filed": {
+    "note": 1,
+    "article": 3,
+    "work": 1
+   }
+  },
+  {
+   "slug": "semiotics",
+   "id": "t:semiotics",
+   "name": "Semiotics",
+   "kind": "concept",
+   "description": "Signs and how they carry meaning: symbols, codes and interpretation, and the gap between a sign and what it stands for, in texts, myths and machines.",
+   "url": "https://raskell.io/tags/semiotics/",
+   "markdown": "https://raskell.io/tags/semiotics.md",
+   "broader": [
+    "linguistics",
+    "philosophy"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "article": 1,
+    "work": 5
+   }
+  },
+  {
+   "slug": "shogi",
+   "id": "t:shogi",
+   "name": "Shogi",
+   "kind": "domain",
+   "description": "Japanese chess, where captured pieces return to the board, and where the NNUE networks now inside every strong chess engine were invented.",
+   "url": "https://raskell.io/tags/shogi/",
+   "markdown": "https://raskell.io/tags/shogi.md",
+   "broader": [
+    "games"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 3,
+    "project": 1
+   }
+  },
+  {
+   "slug": "simulation",
+   "id": "t:simulation",
+   "name": "Simulation",
+   "kind": "domain",
+   "description": "Interactive worlds that mimic real ones: societies, economies, neuron cultures, and agents left to evolve on their own.",
+   "url": "https://raskell.io/tags/simulation/",
+   "markdown": "https://raskell.io/tags/simulation.md",
+   "broader": [
+    "complex-systems"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 2,
+    "article": 1,
+    "project": 3,
+    "work": 3
+   }
+  },
+  {
+   "slug": "social-reform",
+   "id": "t:social-reform",
+   "name": "Social reform",
+   "kind": "concept",
+   "description": "Plans to redesign society or the economy, from nineteenth-century utopias to high-modernist states and basic income, and what happened when they met people.",
+   "url": "https://raskell.io/tags/social-reform/",
+   "markdown": "https://raskell.io/tags/social-reform.md",
+   "broader": [
+    "economics",
+    "policy"
+   ],
+   "narrower": [
+    "anarchism",
+    "future-of-work",
+    "high-modernism",
+    "utopias"
+   ],
+   "filed": {
+    "note": 2,
+    "project": 1,
+    "work": 8
+   }
+  },
+  {
+   "slug": "sovereignty",
+   "id": "t:sovereignty",
+   "name": "Sovereignty",
+   "kind": "domain",
+   "description": "Who controls compute, data, and infrastructure, and in which jurisdiction; Europe's position in particular.",
+   "url": "https://raskell.io/tags/sovereignty/",
+   "markdown": "https://raskell.io/tags/sovereignty.md",
+   "broader": [],
+   "narrower": [
+    "data-sovereignty",
+    "europe",
+    "privacy",
+    "self-hosting"
+   ],
+   "filed": {
+    "article": 4,
+    "project": 3,
+    "work": 1
+   }
+  },
+  {
+   "slug": "space",
+   "id": "t:space",
+   "name": "Space",
+   "kind": "domain",
+   "description": "Astronomy, the cosmos and leaving the planet: interstellar visitors, other worlds, cosmology, and the plans to settle beyond Earth.",
+   "url": "https://raskell.io/tags/space/",
+   "markdown": "https://raskell.io/tags/space.md",
+   "broader": [
+    "physics"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "work": 6
+   }
+  },
+  {
+   "slug": "starcraft",
+   "id": "t:starcraft",
+   "name": "StarCraft",
+   "kind": "domain",
+   "description": "The real-time strategy game, Brood War above all: hidden information, thousands of decisions a minute, and the next benchmark after board games.",
+   "url": "https://raskell.io/tags/starcraft/",
+   "markdown": "https://raskell.io/tags/starcraft.md",
+   "broader": [
+    "games",
+    "strategy"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2,
+    "project": 1
+   }
+  },
+  {
+   "slug": "strategy",
+   "id": "t:strategy",
+   "name": "Strategy",
+   "kind": "concept",
+   "description": "Winning against an opponent who adapts: in war, in business, and in games, from Sun Tzu to real-time strategy.",
+   "url": "https://raskell.io/tags/strategy/",
+   "markdown": "https://raskell.io/tags/strategy.md",
+   "broader": [
+    "geopolitics"
+   ],
+   "narrower": [
+    "game-theory",
+    "starcraft"
+   ],
+   "filed": {
+    "note": 4,
+    "project": 1,
+    "work": 3
+   }
+  },
+  {
+   "slug": "surveillance",
+   "id": "t:surveillance",
+   "name": "Surveillance",
+   "kind": "concept",
+   "description": "Watching people at scale, by states and by platforms: intelligence agencies, tracking for advertising, and what it costs those being watched.",
+   "url": "https://raskell.io/tags/surveillance/",
+   "markdown": "https://raskell.io/tags/surveillance.md",
+   "broader": [
+    "privacy"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2,
+    "work": 2
+   }
+  },
+  {
+   "slug": "switzerland",
+   "id": "t:switzerland",
+   "name": "Switzerland",
+   "kind": "concept",
+   "description": "The country this site is written from: CERN in Geneva, Basel, Swiss innovation as measured and as lived, and Die Zukunft, the Swiss political party I founded.",
+   "url": "https://raskell.io/tags/switzerland/",
+   "markdown": "https://raskell.io/tags/switzerland.md",
+   "broader": [
+    "europe"
+   ],
+   "narrower": [
+    "basel"
+   ],
+   "filed": {
+    "article": 2,
+    "project": 1,
+    "work": 3
+   }
+  },
+  {
+   "slug": "synthetic-biology",
+   "id": "t:synthetic-biology",
+   "name": "Synthetic biology",
+   "kind": "domain",
+   "description": "Engineering living systems: designing molecules and organisms, growing neurons on chips, and the software that reads and writes biology.",
+   "url": "https://raskell.io/tags/synthetic-biology/",
+   "markdown": "https://raskell.io/tags/synthetic-biology.md",
+   "broader": [
+    "life-sciences"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "note": 1,
+    "project": 2,
+    "work": 3
+   }
+  },
+  {
+   "slug": "technology-races",
+   "id": "t:technology-races",
+   "name": "Technology races",
+   "kind": "concept",
+   "description": "Powers racing to build a technology first, from the bomb and its deterrence to frontier AI and the data it needs.",
+   "url": "https://raskell.io/tags/technology-races/",
+   "markdown": "https://raskell.io/tags/technology-races.md",
+   "broader": [
+    "geopolitics",
+    "existential-risk"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 3,
+    "note": 3,
+    "dataset": 1,
+    "work": 10
+   }
+  },
+  {
+   "slug": "commons",
+   "id": "t:commons",
+   "name": "The commons",
+   "kind": "concept",
+   "description": "Resources held in common and the rules that keep them so: common land, open protocols, open data, and the web before the platforms.",
+   "url": "https://raskell.io/tags/commons/",
+   "markdown": "https://raskell.io/tags/commons.md",
+   "broader": [
+    "open-web",
+    "economics"
+   ],
+   "narrower": [
+    "democratisation"
+   ],
+   "filed": {
+    "note": 2,
+    "article": 1,
+    "project": 1,
+    "work": 6
+   }
+  },
+  {
+   "slug": "open-web",
+   "id": "t:open-web",
+   "name": "The open web",
+   "kind": "domain",
+   "description": "The web as a commons: open protocols, small independent sites, and publishing outside the platforms.",
+   "url": "https://raskell.io/tags/open-web/",
+   "markdown": "https://raskell.io/tags/open-web.md",
+   "broader": [],
+   "narrower": [
+    "attention-economy",
+    "commons",
+    "decentralisation",
+    "hypertext",
+    "internet-culture",
+    "networking",
+    "open-data",
+    "open-standards",
+    "oss",
+    "webassembly",
+    "zola"
+   ],
+   "filed": {
+    "article": 3,
+    "work": 2
+   }
+  },
+  {
+   "slug": "theology",
+   "id": "t:theology",
+   "name": "Theology",
+   "kind": "concept",
+   "description": "Arguments about God: design and chance, faith and doubt, the death of God and its return, and how scripture was read.",
+   "url": "https://raskell.io/tags#theology",
+   "markdown": "https://raskell.io/tags/theology.md",
+   "broader": [
+    "religion",
+    "philosophy"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 6
+   }
+  },
+  {
+   "slug": "meta",
+   "id": "t:meta",
+   "name": "This site",
+   "kind": "site",
+   "description": "Posts about raskell.io itself: why it exists, how it is built, and where it is going.",
+   "url": "https://raskell.io/tags/meta/",
+   "markdown": "https://raskell.io/tags/meta.md",
+   "broader": [],
+   "narrower": [],
+   "filed": {
+    "article": 3
+   }
+  },
+  {
+   "slug": "training-data",
+   "id": "t:training-data",
+   "name": "Training data",
+   "kind": "concept",
+   "description": "What models learn from: web crawls, books, and licensed or unlicensed corpora; who holds what has not been scraped yet, and on what terms.",
+   "url": "https://raskell.io/tags/training-data/",
+   "markdown": "https://raskell.io/tags/training-data.md",
+   "broader": [
+    "machine-learning"
+   ],
+   "narrower": [
+    "provenance"
+   ],
+   "filed": {
+    "article": 3,
+    "work": 3
+   }
+  },
+  {
+   "slug": "transhumanism",
+   "id": "t:transhumanism",
+   "name": "Transhumanism",
+   "kind": "concept",
+   "description": "The hope of outgrowing the human body and mind through technology: the singularity, mind uploading, ending death, and the critics of all three.",
+   "url": "https://raskell.io/tags#transhumanism",
+   "markdown": "https://raskell.io/tags/transhumanism.md",
+   "broader": [
+    "augmentation",
+    "philosophy"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 5
+   }
+  },
+  {
+   "slug": "tree-search",
+   "id": "t:tree-search",
+   "name": "Tree search",
+   "kind": "concept",
+   "description": "Looking ahead by expanding a tree of moves: minimax and alpha-beta, Monte Carlo tree search, and the pruning and ordering that make them tractable.",
+   "url": "https://raskell.io/tags/tree-search/",
+   "markdown": "https://raskell.io/tags/tree-search.md",
+   "broader": [
+    "game-ai"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   }
+  },
+  {
+   "slug": "trust",
+   "id": "t:trust",
+   "name": "Trust",
+   "kind": "concept",
+   "description": "Personal trust and system trust: why people rely on banks, procedures and software they cannot inspect, and how that reliance is earned.",
+   "url": "https://raskell.io/tags/trust/",
+   "markdown": "https://raskell.io/tags/trust.md",
+   "broader": [
+    "risk",
+    "economics"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 6,
+    "note": 3,
+    "project": 1,
+    "work": 2
+   }
+  },
+  {
+   "slug": "type-systems",
+   "id": "t:type-systems",
+   "name": "Type systems",
+   "kind": "concept",
+   "description": "Types as a cheap, mechanical proof that code does what it says, and why they matter more once machines write the code.",
+   "url": "https://raskell.io/tags/type-systems/",
+   "markdown": "https://raskell.io/tags/type-systems.md",
+   "broader": [
+    "programming-languages",
+    "formal-methods"
+   ],
+   "narrower": [
+    "agent-harness"
+   ],
+   "filed": {
+    "note": 1,
+    "article": 7,
+    "work": 1
+   }
+  },
+  {
+   "slug": "typescript",
+   "id": "t:typescript",
+   "name": "TypeScript",
+   "kind": "technology",
+   "description": "TypeScript on Bun, the language of the Agent Platform Handbook code.",
+   "url": "https://raskell.io/tags/typescript/",
+   "markdown": "https://raskell.io/tags/typescript.md",
+   "broader": [
+    "programming-languages"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 9,
+    "project": 3
+   }
+  },
+  {
+   "slug": "united-states",
+   "id": "t:united-states",
+   "name": "United States",
+   "kind": "concept",
+   "description": "America's place in technology and power: where the frontier labs and chips are, its founding ideas, and its race with China.",
+   "url": "https://raskell.io/tags/united-states/",
+   "markdown": "https://raskell.io/tags/united-states.md",
+   "broader": [
+    "geography",
+    "geopolitics"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "article": 2,
+    "work": 10
+   }
+  },
+  {
+   "slug": "utopias",
+   "id": "t:utopias",
+   "name": "Utopias",
+   "kind": "concept",
+   "description": "Designs for a better society, imagined or attempted: colonies, planned economies, post-scarcity civilisations, and what became of them.",
+   "url": "https://raskell.io/tags#utopias",
+   "markdown": "https://raskell.io/tags/utopias.md",
+   "broader": [
+    "social-reform",
+    "philosophy"
+   ],
+   "narrower": [],
+   "filed": {
+    "work": 11
+   }
+  },
+  {
+   "slug": "waf",
+   "id": "t:waf",
+   "name": "WAF and traffic inspection",
+   "kind": "concept",
+   "description": "Web application firewalls, rule tuning, traffic replay, and inspecting requests without drowning operators.",
+   "url": "https://raskell.io/tags/waf/",
+   "markdown": "https://raskell.io/tags/waf.md",
+   "broader": [
+    "applied-security",
+    "edge-systems"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 3,
+    "project": 2
+   }
+  },
+  {
+   "slug": "webassembly",
+   "id": "t:webassembly",
+   "name": "WebAssembly",
+   "kind": "technology",
+   "description": "Portable, sandboxed bytecode for running native-speed code in the browser and beyond.",
+   "url": "https://raskell.io/tags/webassembly/",
+   "markdown": "https://raskell.io/tags/webassembly.md",
+   "broader": [
+    "open-web"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2,
+    "project": 5,
+    "work": 2
+   }
+  },
+  {
+   "slug": "world-history",
+   "id": "t:world-history",
+   "name": "World history",
+   "kind": "concept",
+   "description": "History told at the scale of continents and millennia: why societies diverged, and how the world came to look the way it does.",
+   "url": "https://raskell.io/tags/world-history/",
+   "markdown": "https://raskell.io/tags/world-history.md",
+   "broader": [
+    "history",
+    "geography"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "work": 14
+   }
+  },
+  {
+   "slug": "zola",
+   "id": "t:zola",
+   "name": "Zola",
+   "kind": "technology",
+   "description": "The static site generator this site and several project sites are built with.",
+   "url": "https://raskell.io/tags/zola/",
+   "markdown": "https://raskell.io/tags/zola.md",
+   "broader": [
+    "open-web"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2,
+    "project": 2
+   }
+  }
+ ]
+}

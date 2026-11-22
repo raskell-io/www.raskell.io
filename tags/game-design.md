@@ -1,0 +1,41 @@
+---
+title: "Game design"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags/game-design/
+graph_id: t:game-design
+broader: [games]
+narrower: [board-games]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Game design
+
+Making games: rules that are fun to play, worlds that reward attention, and games that model something larger than themselves.
+
+## Broader topics
+
+- [Games](https://raskell.io/tags/games.md): Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.
+
+## Narrower topics
+
+- [Board games](https://raskell.io/tags/board-games.md): Games on a table, especially the German-style designer games: scarce actions, indirect interaction, and the designer's name on the box.
+
+## Notes
+
+- [Board games already solved agent coordination](https://raskell.io/notes/board-games-already-solved-agent-coordination.md) (2026-11-21): Turn structures from German-style board games, read as agent architectures: role selection, worker placement, auctions, deck-building, automa.
+- [Plan, then let go](https://raskell.io/notes/plan-then-execute.md) (2026-11-20): Wargames call it WEGO, agent builders call it plan-then-execute: commit to the whole plan, lock it in, then watch it run without touching it.
+- [Gangsters: Organized Crime, orders for the week](https://raskell.io/notes/orders-for-the-week.md) (2026-11-01): Gangsters: Organized Crime had you plan a week of orders and then watch the city carry them out. I have not played anything like it since.
+- [Future Cop: L.A.P.D., a duel between genres](https://raskell.io/notes/a-duel-between-genres.md) (2026-11-01): Future Cop: L.A.P.D. had a one-against-one mode where you were the soldier and the general at once. I have not found a game since that does it.
+
+## Projects
+
+- [Paw & Claw](https://pawandclaw.raskell.io): A turn-based strategy game in the spirit of Advance Wars, fought by woodland armies. Raccoons, badgers, lions, red pandas, and moles fight over every thicket and creek. Built in Ru…
+- [Rainbow River](https://rainbowriver.raskell.io): A fishing game in the style of the 32-bit handhelds, inspired by The Legend of the River King. Walk the river, read the water, and fill a fish log of hand-drawn species. Written in…
+- [WASM-AD](https://wasmad.raskell.io): A fantasy console standard with 32-bit handheld hardware: tile layers, sprites, palettes, and save RAM, memory-mapped inside the cartridge. A cartridge is a single WebAssembly modu…
+
+## Reading
+
+- [Das Glasperlenspiel](https://raskell.io/reading/#das-glasperlenspiel) (Hermann Hesse, backlog): A game that connects every field of knowledge, and the man who masters it and then leaves.
+- [The Player of Games](https://raskell.io/reading/#the-player-of-games) (Iain M. Banks, backlog): A game player from the Culture, a post-scarcity civilisation, is sent to play for an empire's throne.

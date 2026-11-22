@@ -1,0 +1,33 @@
+---
+title: "Utopias"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags#utopias
+graph_id: t:utopias
+broader: [social-reform, philosophy]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Utopias
+
+Designs for a better society, imagined or attempted: colonies, planned economies, post-scarcity civilisations, and what became of them.
+
+## Broader topics
+
+- [Social reform](https://raskell.io/tags/social-reform.md): Plans to redesign society or the economy, from nineteenth-century utopias to high-modernist states and basic income, and what happened when they met people.
+- [Philosophy](https://raskell.io/tags/philosophy.md): Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God.
+
+## Reading
+
+- [A City on Mars](https://raskell.io/reading/#a-city-on-mars) (Kelly Weinersmith and Zach Weinersmith, backlog): What it would really take to live on Mars, and why the answer is mostly not rockets.
+- [Against the Day](https://raskell.io/reading/#against-the-day) (Thomas Pynchon, backlog): Mathematicians, anarchists, and balloonists in the decades before the First World War, at about 1,100 pages.
+- [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, backlog): What people would live for once superintelligence has solved every practical problem.
+- [Four Futures](https://raskell.io/reading/#four-futures) (Peter Frase, backlog): Four possible futures after capitalism, from abundance or scarcity crossed with equality or hierarchy.
+- [Red Plenty](https://raskell.io/reading/#red-plenty) (Francis Spufford, backlog): A novel about the Soviet dream of planning the economy into abundance with mathematics and computers.
+- [Slouching Towards Utopia](https://raskell.io/reading/#slouching-towards-utopia) (J. Bradford DeLong, backlog): The economic history of 1870 to 2010, when humanity first escaped scarcity and still did not reach utopia.
+- [The Dispossessed](https://raskell.io/reading/#the-dispossessed) (Ursula K. Le Guin, backlog): Two societies built on opposite answers to property, seen through one physicist who belongs fully to neither.
+- [The Player of Games](https://raskell.io/reading/#the-player-of-games) (Iain M. Banks, backlog): A game player from the Culture, a post-scarcity civilisation, is sent to play for an empire's throne.
+- [Das soziale Problem](https://raskell.io/reading/#das-soziale-problem) (Theodor Hertzka, read): Hertzka on the social question, the problem his novel Freeland set out to answer.
+- [Freeland](https://raskell.io/reading/#freeland) (Theodor Hertzka, read): A utopian novel about a colony in East Africa built on free land and free access to capital.
+- [Pirate Enlightenment, or the Real Libertalia](https://raskell.io/reading/#pirate-enlightenment) (David Graeber, read): Pirate settlements on Madagascar and the Malagasy experiments in self-government that may have fed the European Enlightenment.

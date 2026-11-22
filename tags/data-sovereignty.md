@@ -1,0 +1,32 @@
+---
+title: "Data sovereignty"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags/data-sovereignty/
+graph_id: t:data-sovereignty
+broader: [sovereignty, privacy]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Data sovereignty
+
+Control over one's own data: pods, portability, and the right to choose the software and the agent that reads it; the personal counterpart of national sovereignty.
+
+## Broader topics
+
+- [Sovereignty](https://raskell.io/tags/sovereignty.md): Who controls compute, data, and infrastructure, and in which jurisdiction; Europe's position in particular.
+- [Privacy](https://raskell.io/tags/privacy.md): Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.
+
+## Articles
+
+- [The Web Was the Training Set](https://raskell.io/articles/the-web-was-the-training-set.md) (2026-10-24): Tim Berners-Lee's memoir is the story of a British engineer at a Franco-Swiss lab giving a protocol away. Read in 2026, it is also the origin story of AI's data supply.
+
+## Projects
+
+- [Kurumi](https://kurumi.raskell.io): A local-first, AI-native second brain. Capture notes, links, and meetings, then find them again through wikilinks, backlinks, a graph view, and full-text search. Everything works o…
+- [Manabi](https://manabi.raskell.io): A reading-first language-learning app for Chinese, Japanese, Korean, and Hebrew. It trains recognition, pronunciation, listening, context, and recall separately, with spaced repeti…
+
+## Reading
+
+- [This Is for Everyone](https://raskell.io/articles/the-web-was-the-training-set.md) (Tim Berners-Lee, read, rated 8/10): Read on the shores of Okinawa: the web as a commons, how far what we built drifted from it, and why the models exist at all.

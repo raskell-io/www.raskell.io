@@ -40,7 +40,22 @@
         {
           "href": "https://raskell.io/map.json",
           "type": "application/json",
-          "title": "The site graph: pages, talks, topics, series, categories, works from the reading log, projects, and their links"
+          "title": "The site graph: pages, talks, topics, series, categories, works from the reading log, projects, and their typed, directed links"
+        },
+        {
+          "href": "https://raskell.io/map.schema.json",
+          "type": "application/schema+json",
+          "title": "JSON Schema of map.json (version 2): node fields and what each link type means"
+        },
+        {
+          "href": "https://raskell.io/tags.json",
+          "type": "application/json",
+          "title": "The topic vocabulary: kinds, definitions, broader and narrower topics, and counts; each topic as Markdown at /tags/<slug>.md"
+        },
+        {
+          "href": "https://raskell.io/tags.skos.jsonld",
+          "type": "application/ld+json",
+          "title": "The topic vocabulary as a SKOS concept scheme, with English, Chinese, and Korean labels"
         },
         {
           "href": "https://raskell.io/garden.json",

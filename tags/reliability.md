@@ -1,0 +1,38 @@
+---
+title: "Reliability"
+kind: topic
+topic_kind: domain
+url: https://raskell.io/tags/reliability/
+graph_id: t:reliability
+narrower: [determinism, isolation, observability, risk]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Reliability
+
+Failure modes, operability, and keeping systems up when the inputs and the dependencies misbehave.
+
+## Narrower topics
+
+- [Determinism](https://raskell.io/tags/determinism.md): Machines and institutions that do the same thing every time, what that sameness is worth, and where it breaks against an open world.
+- [Isolation](https://raskell.io/tags/isolation.md): Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely.
+- [Observability](https://raskell.io/tags/observability.md): Seeing what a running system does: traces, metering, glass-box infrastructure, and what not to log.
+- [Risk](https://raskell.io/tags/risk.md): Uncertainty, fragility, and systems that fail in ways nobody planned for, from markets to theme parks to production.
+
+## Articles
+
+- [The Model Is a Dependency](https://raskell.io/articles/the-model-is-a-dependency.md) (2026-07-09): Every layer of the harness has existed to put the right tokens in front of one hardcoded model string. This post pulls that string out and makes the model a dependency: why you route a cheap model for easy turns and a strong one for hard turns, what a fallback looks like when a provider is down, and why 'models are commodities' is a claim about your architecture before it is a claim about the market. Part seven of The Agent Platform Handbook.
+- [Traffic Replay as a Security Primitive](https://raskell.io/articles/traffic-replay-as-a-security-primitive.md) (2026-04-27): WAF tuning is a guessing game because you cannot reproduce the traffic that triggered the rule. Deterministic replay changes that.
+
+## Projects
+
+- [Aqueduct](https://github.com/raskell-io/aqueduct): A durable execution engine in Rust, built for the procedures agents write and people approve. Every step is journaled before it counts, so a run survives crashes, restarts and week…
+- [Sango](https://sango.raskell.io): Edge diagnostics for the modern web. An operator-grade CLI that performs comprehensive endpoint analysis in a single command. TLS inspection, HTTP protocol detection (HTTP/1.1, HTT…
+
+## Reading
+
+- [Airframe](https://raskell.io/reading/#airframe) (Michael Crichton, backlog): An incident investigation in a complex system, where the popular explanation arrives before the evidence.
+- [The Phoenix Project](https://raskell.io/reading/#the-phoenix-project) (Gene Kim, Kevin Behr, and George Spafford, read): A novel about an IT manager saving a failing project, and the DevOps ideas he learns along the way.
+- [Elixir in Action](https://raskell.io/reading/#elixir-in-action) (Saša Jurić, read): Elixir and the BEAM for building concurrent, fault-tolerant systems with processes, supervisors, and OTP.
+- [Site Reliability Engineering](https://raskell.io/reading/#site-reliability-engineering) (Betsy Beyer, Chris Jones, Jennifer Petoff, and Niall Richard Murphy, read): How Google runs production: error budgets, service level objectives, toil, on-call, and postmortems.

@@ -1,0 +1,37 @@
+---
+title: "Forecasting"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags/forecasting/
+graph_id: t:forecasting
+broader: [risk]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Forecasting
+
+Saying what will happen and how sure you are: scenarios, predictions that fail, and the events nobody priced in.
+
+## Broader topics
+
+- [Risk](https://raskell.io/tags/risk.md): Uncertainty, fragility, and systems that fail in ways nobody planned for, from markets to theme parks to production.
+
+## Notes
+
+- [A self-fulfilling prophecy](https://raskell.io/notes/a-self-fulfilling-prophecy.md) (2026-11-14): Karen Hao says scaling laws are like Moore's Law: not a law of nature but a self-fulfilling prophecy. She is half right, and the half matters.
+- [Every layer moves the uncertainty](https://raskell.io/notes/every-layer-moves-the-uncertainty.md) (2026-11-11): Each new layer in computing makes one thing predictable and pushes the uncertainty somewhere else. The useful question about a new layer is where it went.
+
+## Reading
+
+- [AI Snake Oil](https://raskell.io/reading/#ai-snake-oil) (Arvind Narayanan and Sayash Kapoor, backlog): Which kinds of AI work and which are sold as working, with tools to tell the difference.
+- [Chaos](https://raskell.io/reading/#chaos-making-a-new-science) (James Gleick, backlog): The scientists who found order in turbulence, weather, and dripping taps, and founded the science of chaos.
+- [Economic Possibilities for our Grandchildren](https://raskell.io/reading/#economic-possibilities-for-our-grandchildren) (John Maynard Keynes, backlog): Keynes's 1930 prediction that a century of growth would solve the economic problem and leave us with leisure.
+- [Mathematics and the Unexpected](https://raskell.io/reading/#mathematics-and-the-unexpected) (Ivar Ekeland, backlog): Chaos, catastrophe theory, and chance, from Kepler to Thom, and why the future stays hard to predict; one of the inspirations for Ian Malcolm in Jurassic Park.
+- [Situational Awareness](https://raskell.io/reading/#situational-awareness) (Leopold Aschenbrenner, backlog): An essay series arguing that AGI may arrive by 2027 and set off a national-security race for superintelligence.
+- [The Age of Em](https://raskell.io/reading/#the-age-of-em) (Robin Hanson, backlog): An economist works out what a world run by emulated human brains would look like, in detail.
+- [Antifragile](https://raskell.io/reading/#antifragile) (Nassim Nicholas Taleb, read): Things that gain from disorder, and why systems built to avoid all stress grow fragile.
+- [The Black Swan](https://raskell.io/reading/#the-black-swan) (Nassim Nicholas Taleb, read): Rare, high-impact events that nobody predicted and everybody explains afterwards, and why models break exactly where it matters.
+- [Chronik einer angekündigten Krise](https://raskell.io/reading/#chronik-einer-angekuendigten-krise) (Paul Schreyer, read): The pandemic response as a scenario rehearsed for twenty years before the virus arrived.
+- [AI 2027](https://raskell.io/reading/#ai-2027) (Daniel Kokotajlo, Scott Alexander, Thomas Larsen, Eli Lifland, and Romeo Dean, read): A month-by-month scenario of AI progress to superintelligence by 2027, with two endings: a race and a slowdown.
+- [AI 2040: Plan A](https://raskell.io/reading/#ai-2040-plan-a) (Thomas Larsen, Romeo Dean, Brendan Halstead, Eli Lifland, Ryan Greenblatt, and Daniel Kokotajlo, read): A recommended path rather than a forecast: the United States and China slow down, verify each other, and make a deal.

@@ -1,0 +1,8325 @@
+{
+ "@context": {
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "dct": "http://purl.org/dc/terms/"
+ },
+ "@graph": [
+  {
+   "@id": "https://raskell.io/tags/",
+   "@type": "skos:ConceptScheme",
+   "dct:title": "Topics of raskell.io",
+   "dct:creator": "Raffael Schneider",
+   "dct:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "skos:hasTopConcept": [
+    {
+     "@id": "https://raskell.io/tags/aerospace/"
+    },
+    {
+     "@id": "https://raskell.io/tags/ai-for-ops/"
+    },
+    {
+     "@id": "https://raskell.io/tags/ai-platforms/"
+    },
+    {
+     "@id": "https://raskell.io/tags/ai-engineering/"
+    },
+    {
+     "@id": "https://raskell.io/tags/applied-security/"
+    },
+    {
+     "@id": "https://raskell.io/tags/complex-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/distributed-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/edge-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/enterprise-architecture/"
+    },
+    {
+     "@id": "https://raskell.io/tags/games/"
+    },
+    {
+     "@id": "https://raskell.io/tags#geography"
+    },
+    {
+     "@id": "https://raskell.io/tags#history"
+    },
+    {
+     "@id": "https://raskell.io/tags/knowledge-management/"
+    },
+    {
+     "@id": "https://raskell.io/tags/life-sciences/"
+    },
+    {
+     "@id": "https://raskell.io/tags/linguistics/"
+    },
+    {
+     "@id": "https://raskell.io/tags#literature"
+    },
+    {
+     "@id": "https://raskell.io/tags/machine-learning/"
+    },
+    {
+     "@id": "https://raskell.io/tags/mathematics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/metrics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/operating-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/physics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/platform-automation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/policy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/psychology/"
+    },
+    {
+     "@id": "https://raskell.io/tags/reliability/"
+    },
+    {
+     "@id": "https://raskell.io/tags/semiconductors/"
+    },
+    {
+     "@id": "https://raskell.io/tags/sovereignty/"
+    },
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    },
+    {
+     "@id": "https://raskell.io/tags/meta/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/abstraction/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Abstraction",
+     "@language": "en"
+    },
+    {
+     "@value": "抽象",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "추상화",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "abstraction",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Layers that let people stop thinking about the layer below, from assembly and programming languages to orchestrators and agents, and how each new layer becomes the ground for the next.",
+     "@language": "en"
+    },
+    {
+     "@value": "让人们不必再思考下层的层次：从汇编和编程语言到编排器和智能体，以及每一个新层如何成为下一层的基础。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "아래 계층을 더 이상 생각하지 않아도 되게 해 주는 계층입니다. 어셈블리와 프로그래밍 언어에서 오케스트레이터와 에이전트까지, 그리고 새 계층이 어떻게 다음 계층의 토대가 되는지입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/programming-languages/"
+    },
+    {
+     "@id": "https://raskell.io/tags/history-of-technology/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/abundance/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Abundance",
+     "@language": "en"
+    },
+    {
+     "@value": "丰裕",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "풍요",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "abundance",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Making what is scarce plentiful on purpose: building homes, energy, and compute until they are cheap, and the politics of supply that gets there.",
+     "@language": "en"
+    },
+    {
+     "@value": "有意让稀缺之物变得充裕：把住房、能源和算力建到足够便宜，以及实现这一点所需的供给政治。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "부족한 것을 의도적으로 넉넉하게 만드는 일입니다. 주택, 에너지, 컴퓨팅을 값싸질 때까지 짓는 것, 그리고 그곳에 이르게 하는 공급의 정치입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/policy/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/post-scarcity/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/aerospace/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Aerospace",
+     "@language": "en"
+    },
+    {
+     "@value": "航空航天",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "항공우주",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "aerospace",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Machines that fly: aircraft and the engineering that keeps them in the air, fly-by-wire control, rockets, and the craft that leave the atmosphere.",
+     "@language": "en"
+    },
+    {
+     "@value": "会飞的机器：飞机以及让它们留在空中的工程、电传操纵、火箭，以及离开大气层的飞行器。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "나는 기계들입니다. 항공기와 그것을 하늘에 머물게 하는 공학, 플라이 바이 와이어, 로켓, 그리고 대기권을 벗어나는 비행체를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   }
+  },
+  {
+   "@id": "https://raskell.io/tags#agent-experience",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Agent experience",
+     "@language": "en"
+    },
+    {
+     "@value": "智能体体验",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트 경험",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "agent-experience",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.",
+     "@language": "en"
+    },
+    {
+     "@value": "智能体在一个系统中为做对事情而必须猜测的程度：它的工具、错误信息、文档与上下文来源。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트가 한 시스템에서 올바른 일을 하기 위해 추측해야 하는 정도. 도구, 오류 메시지, 문서, 맥락의 출처.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/agents/"
+    },
+    {
+     "@id": "https://raskell.io/tags/developer-tooling/"
+    },
+    {
+     "@id": "https://raskell.io/tags/interfaces/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/agent-harness/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Agent harness",
+     "@language": "en"
+    },
+    {
+     "@value": "智能体框架",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트 하네스",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "agent-harness",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The software around a model that turns it into an agent: the loop, the action surface, typed contracts, state, and how much of it is ordinary code.",
+     "@language": "en"
+    },
+    {
+     "@value": "把模型变成智能体的那层软件：循环、行动界面、类型化契约、状态，以及其中有多少只是普通代码。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "모델을 에이전트로 만드는 주변 소프트웨어: 루프, 행동 표면, 타입이 있는 계약, 상태, 그리고 그중 얼마나 많은 부분이 평범한 코드인가.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/agents/"
+    },
+    {
+     "@id": "https://raskell.io/tags/type-systems/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#agent-identity",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Agent identity",
+     "@language": "en"
+    },
+    {
+     "@value": "智能体身份",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트 아이덴티티",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "agent-identity",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Agents as principals of their own: identities, entitlements, credentials, budgets and audit trails provisioned like an employee's, with a human sponsor, instead of borrowed rights.",
+     "@language": "en"
+    },
+    {
+     "@value": "把智能体当作独立的主体：像为员工那样为它配置身份、权限、凭据、预算和审计记录，并由一位人类担保，而不是借用别人的权限。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트를 독립된 주체로 다루는 일입니다. 빌린 권한 대신, 직원처럼 아이덴티티, 권한, 자격 증명, 예산, 감사 기록을 부여하고 사람 후원자를 둡니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/agents/"
+    },
+    {
+     "@id": "https://raskell.io/tags/applied-security/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/agent-protocols/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Agent protocols",
+     "@language": "en"
+    },
+    {
+     "@value": "智能体协议",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트 프로토콜",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "agent-protocols",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The agreements at each boundary of an agent, MCP for tools, A2A for other agents, and the smaller ones for users, editors and traces, and what each makes replaceable.",
+     "@language": "en"
+    },
+    {
+     "@value": "智能体每条边界上的约定：工具用 MCP，其他智能体用 A2A，还有面向用户、编辑器和追踪的较小协议，以及每一种让什么变得可替换。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트의 각 경계에서 맺는 합의: 도구에는 MCP, 다른 에이전트에는 A2A, 사용자와 편집기와 추적을 위한 더 작은 합의들, 그리고 각각이 무엇을 교체 가능하게 만드는가.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/agents/"
+    },
+    {
+     "@id": "https://raskell.io/tags/open-standards/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/agents/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Agents",
+     "@language": "en"
+    },
+    {
+     "@value": "智能体",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "agents",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
+     "@language": "en"
+    },
+    {
+     "@value": "作为软件的 LLM 智能体：循环、工具、上下文、记忆、沙箱，以及它们底下的平台。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "소프트웨어로서의 LLM 에이전트: 루프, 도구, 컨텍스트, 메모리, 샌드박스, 그리고 그 아래의 플랫폼.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/ai-platforms/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/agent-experience/"
+    },
+    {
+     "@id": "https://raskell.io/tags/agent-harness/"
+    },
+    {
+     "@id": "https://raskell.io/tags/agent-identity/"
+    },
+    {
+     "@id": "https://raskell.io/tags/agent-protocols/"
+    },
+    {
+     "@id": "https://raskell.io/tags/context-engineering/"
+    },
+    {
+     "@id": "https://raskell.io/tags/evaluation/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/ai-alignment/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "AI alignment",
+     "@language": "en"
+    },
+    {
+     "@value": "AI 对齐",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "AI 정렬",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "ai-alignment",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Making AI systems pursue what their builders and users actually intend, and what happens when they do not.",
+     "@language": "en"
+    },
+    {
+     "@value": "让 AI 系统追求其构建者和用户真正想要的东西，以及当它们没有这样做时会发生什么。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "AI 시스템이 그것을 만든 이와 사용자가 실제로 의도한 바를 추구하게 하는 일, 그리고 그렇지 않을 때 벌어지는 일.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/machine-learning/"
+    },
+    {
+     "@id": "https://raskell.io/tags/existential-risk/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/ai-for-ops/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "AI for operations",
+     "@language": "en"
+    },
+    {
+     "@value": "AI 赋能运维",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "운영을 위한 AI",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "ai-for-ops",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "AI applied to running systems: security triage, alert noise, incident work, and keeping a human in the loop.",
+     "@language": "en"
+    },
+    {
+     "@value": "应用于系统运行的 AI：安全分诊、告警噪声、事件处理，以及让人始终参与其中。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "실행 중인 시스템에 적용한 AI: 보안 트리아지, 알림 노이즈, 인시던트 대응, 그리고 사람을 루프 안에 두는 일.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   }
+  },
+  {
+   "@id": "https://raskell.io/tags/ai-platforms/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "AI platforms",
+     "@language": "en"
+    },
+    {
+     "@value": "AI 平台",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "AI 플랫폼",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "ai-platforms",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The shared foundation an organisation builds AI on: model gateways, agent runtimes, governance, observability, and the operating model around them.",
+     "@language": "en"
+    },
+    {
+     "@value": "组织构建 AI 所依托的共享基础：模型网关、智能体运行时、治理、可观测性，以及围绕它们的运营模式。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "조직이 AI를 구축하는 공통 기반: 모델 게이트웨이, 에이전트 런타임, 거버넌스, 관측 가능성, 그리고 이를 둘러싼 운영 모델.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/agents/"
+    },
+    {
+     "@id": "https://raskell.io/tags/inference/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/ai-engineering/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "AI-assisted engineering",
+     "@language": "en"
+    },
+    {
+     "@value": "AI 辅助工程",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "AI 보조 엔지니어링",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "ai-engineering",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "AI as an engineering tool: coding agents, AI-authored code, and what programming becomes when models write most of it.",
+     "@language": "en"
+    },
+    {
+     "@value": "AI 作为工程工具：编码智能体、由 AI 编写的代码，以及当模型写下大部分代码时编程会变成什么样。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "엔지니어링 도구로서의 AI: 코딩 에이전트, AI가 작성한 코드, 그리고 모델이 코드 대부분을 작성할 때 프로그래밍은 무엇이 되는가.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/augmentation/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#anarchism",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Anarchism",
+     "@language": "en"
+    },
+    {
+     "@value": "无政府主义",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "아나키즘",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "anarchism",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Societies without rulers, imagined and attempted: mutual aid, self-government, and what anthropology and fiction say about living without a state.",
+     "@language": "en"
+    },
+    {
+     "@value": "没有统治者的社会，无论是想象的还是尝试过的：互助、自治，以及人类学与小说对没有国家的生活有何说法。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "지배자 없는 사회를 상상하고 시도한 것들입니다. 상호 부조, 자치, 그리고 국가 없이 사는 삶에 대해 인류학과 소설이 말하는 것을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/social-reform/"
+    },
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#antiquity",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Antiquity",
+     "@language": "en"
+    },
+    {
+     "@value": "古代",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "고대",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "antiquity",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The ancient world and the deep past behind it: Egypt, Mesopotamia, the early empires and scriptures, and prehistory as genes and stones tell it.",
+     "@language": "en"
+    },
+    {
+     "@value": "古代世界及其背后的远古：埃及、美索不达米亚、早期帝国与经典，以及基因与石头所讲述的史前时代。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "고대 세계와 그 뒤의 먼 과거입니다. 이집트, 메소포타미아, 초기 제국과 경전, 그리고 유전자와 돌이 들려주는 선사 시대를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/history/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/lost-civilisations/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/applied-security/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Applied security",
+     "@language": "en"
+    },
+    {
+     "@value": "应用安全",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "응용 보안",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "applied-security",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Security under production pressure: adversarial input, signal versus noise, and controls that operators can live with.",
+     "@language": "en"
+    },
+    {
+     "@value": "生产压力下的安全：对抗性输入、信号与噪声，以及运维人员能够接受的控制措施。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "프로덕션의 압박 속에서의 보안: 적대적 입력, 신호와 노이즈의 구분, 그리고 운영자가 감당할 수 있는 통제.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/agent-identity/"
+    },
+    {
+     "@id": "https://raskell.io/tags/cryptography/"
+    },
+    {
+     "@id": "https://raskell.io/tags/isolation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/privacy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/provenance/"
+    },
+    {
+     "@id": "https://raskell.io/tags/waf/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/arcanist/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Arcanist",
+     "@language": "en"
+    },
+    {
+     "@value": "Arcanist",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Arcanist",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "arcanist",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Haskell tooling for code that agents write: the hx package manager, the bhc compiler, and a registry that records what has been verified, at arcanist.sh.",
+     "@language": "en"
+    },
+    {
+     "@value": "为智能体编写的代码打造的 Haskell 工具：hx 包管理器、bhc 编译器，以及记录哪些内容已被验证的注册中心，位于 arcanist.sh。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트가 작성하는 코드를 위한 Haskell 도구: hx 패키지 관리자, bhc 컴파일러, 그리고 무엇이 검증되었는지 기록하는 레지스트리이며, arcanist.sh에 있습니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/haskell/"
+    },
+    {
+     "@id": "https://raskell.io/tags/developer-tooling/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/bhc/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#architecture",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Architecture",
+     "@language": "en"
+    },
+    {
+     "@value": "建筑",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "건축",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "architecture",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Buildings and the cities they make: monuments of the ancient world, planned capitals, and what built form says about the people behind it.",
+     "@language": "en"
+    },
+    {
+     "@value": "建筑以及由它们构成的城市：古代世界的纪念建筑、规划出来的首都，以及建成的形式透露出建造者怎样的信息。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "건물과 그것이 이루는 도시입니다. 고대 세계의 기념물, 계획된 수도, 그리고 지어진 형태가 그 뒤의 사람들에 대해 말해 주는 것을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/art-history/"
+    },
+    {
+     "@id": "https://raskell.io/tags/cities/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#art-history",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Art history",
+     "@language": "en"
+    },
+    {
+     "@value": "艺术史",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "미술사",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "art-history",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How people have made pictures, sculpture and buildings, from cave paintings to the modern era, and what makes a work authentic.",
+     "@language": "en"
+    },
+    {
+     "@value": "人类如何创作绘画、雕塑与建筑，从洞穴壁画到现代，以及是什么让一件作品成为真品。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사람들이 동굴 벽화에서 현대에 이르기까지 그림과 조각과 건축을 어떻게 만들어 왔는지, 그리고 무엇이 작품을 진품으로 만드는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/history/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/architecture/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/attention-economy/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Attention economy",
+     "@language": "en"
+    },
+    {
+     "@value": "注意力经济",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "관심 경제",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "attention-economy",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Platforms that sell attention and optimise for engagement, what that does to the web and to discourse, and the intention economy proposed in its place.",
+     "@language": "en"
+    },
+    {
+     "@value": "出售注意力、以参与度为优化目标的平台，它们对网络和公共讨论造成的影响，以及被提出来取而代之的意图经济。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "관심을 팔고 참여도를 최적화하는 플랫폼, 그것이 웹과 담론에 미치는 영향, 그리고 그 대안으로 제안된 의도 경제.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/augmentation/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Augmentation",
+     "@language": "en"
+    },
+    {
+     "@value": "增强",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "증강",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "augmentation",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Computers that extend what people can do instead of replacing them: Licklider's symbiosis, Kasparov's centaur chess, and working alongside coding agents.",
+     "@language": "en"
+    },
+    {
+     "@value": "扩展人的能力而不是取代人的计算机：利克莱德的人机共生、卡斯帕罗夫的半人马国际象棋，以及与编码智能体并肩工作。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사람을 대체하는 대신 사람이 할 수 있는 일을 넓혀 주는 컴퓨터: 리클라이더의 인간과 컴퓨터의 공생, 카스파로프의 켄타우로스 체스, 그리고 코딩 에이전트와 함께 일하기.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/ai-engineering/"
+    },
+    {
+     "@id": "https://raskell.io/tags/intelligence/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/democratisation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/interfaces/"
+    },
+    {
+     "@id": "https://raskell.io/tags/transhumanism/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/basel/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Basel",
+     "@language": "en"
+    },
+    {
+     "@value": "巴塞尔",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "바젤",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "basel",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The city this site is written from, on the Rhine where Switzerland meets France and Germany: its pharmaceutical cluster, and the thinkers who lived there, Nietzsche as a professor, Hesse as a child and a bookseller, Jung as a medical student.",
+     "@language": "en"
+    },
+    {
+     "@value": "本站写作所在的城市，位于莱茵河畔瑞士、法国与德国交界之处：它的制药产业集群，以及曾在这里生活的思想家：作为教授的尼采，童年时代和做书商时的黑塞，作为医学生的荣格。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "이 사이트가 쓰이는 도시로, 스위스와 프랑스와 독일이 만나는 라인강 가에 있습니다. 이곳의 제약 산업 클러스터, 그리고 이곳에 살았던 사상가들, 곧 교수였던 니체, 어린 시절과 서점 직원 시절의 헤세, 의대생이었던 융을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/switzerland/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/bhc/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/bhc/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "bhc",
+     "@language": "en"
+    },
+    {
+     "@value": "bhc",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "bhc",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "bhc",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The Basel Haskell Compiler, a clean-slate Haskell compiler written in Rust that checks everything it can, part of Arcanist.",
+     "@language": "en"
+    },
+    {
+     "@value": "Basel Haskell Compiler，一个用 Rust 从零编写、尽可能检查一切的 Haskell 编译器，是 Arcanist 的一部分。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Basel Haskell Compiler는 Rust로 처음부터 새로 작성되어 가능한 모든 것을 검사하는 Haskell 컴파일러이며, Arcanist의 일부입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/arcanist/"
+    },
+    {
+     "@id": "https://raskell.io/tags/compilers/"
+    },
+    {
+     "@id": "https://raskell.io/tags/basel/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/board-games/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Board games",
+     "@language": "en"
+    },
+    {
+     "@value": "桌游",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "보드게임",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "board-games",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Games on a table, especially the German-style designer games: scarce actions, indirect interaction, and the designer's name on the box.",
+     "@language": "en"
+    },
+    {
+     "@value": "桌上的游戏，尤其是德式设计师游戏：稀缺的行动、间接的互动，以及印在盒子上的设计师名字。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "테이블 위의 게임, 특히 독일식 디자이너 게임입니다. 부족한 행동, 간접적인 상호작용, 그리고 상자에 적힌 디자이너의 이름이 특징입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/game-design/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/bureaucracy/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Bureaucracy",
+     "@language": "en"
+    },
+    {
+     "@value": "官僚体系",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "관료제",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "bureaucracy",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The work a group spends on holding itself together, which grows faster than the group: in public administration, corporations, and labs.",
+     "@language": "en"
+    },
+    {
+     "@value": "一个群体为维系自身而付出的工作，其增长快于群体本身：在公共行政、企业和实验室中皆是如此。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "집단이 스스로를 유지하는 데 들이는 일로, 집단보다 더 빠르게 커집니다: 공공 행정, 기업, 그리고 연구소에서.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/complex-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/capital-allocation/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Capital allocation",
+     "@language": "en"
+    },
+    {
+     "@value": "资本配置",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "자본 배분",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "capital-allocation",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Who decides where a society's money, time and talent go, how concentrated that decision is, and what gets built because of it.",
+     "@language": "en"
+    },
+    {
+     "@value": "由谁决定一个社会的资金、时间与人才流向何处，这一决定有多集中，以及因此建成了什么。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "한 사회의 돈과 시간과 인재가 어디로 갈지를 누가 결정하는지, 그 결정이 얼마나 집중되어 있는지, 그리고 그 결과 무엇이 만들어지는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/finance/"
+    },
+    {
+     "@id": "https://raskell.io/tags/entrepreneurship/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/chaos-theory/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Chaos theory",
+     "@language": "en"
+    },
+    {
+     "@value": "混沌理论",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "카오스 이론",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "chaos-theory",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How simple deterministic rules produce behaviour nobody can predict: sensitive dependence, strange attractors, and the limits of forecasting.",
+     "@language": "en"
+    },
+    {
+     "@value": "简单的确定性规则如何产生无人能够预测的行为：对初始条件的敏感依赖、奇怪吸引子，以及预测的极限。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "단순한 결정론적 규칙이 어떻게 아무도 예측할 수 없는 행동을 낳는지에 관한 이론입니다. 초기 조건에 대한 민감한 의존, 기묘한 끌개, 그리고 예측의 한계를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/complex-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/mathematics/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/fractals/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/chess/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Chess",
+     "@language": "en"
+    },
+    {
+     "@value": "国际象棋",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "체스",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "chess",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The game that served as the benchmark of machine intelligence for seventy years, from Shannon's paper to Deep Blue and engines that learn.",
+     "@language": "en"
+    },
+    {
+     "@value": "七十年来一直充当机器智能基准的棋类，从香农的论文到深蓝，再到会学习的引擎。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "섀넌의 논문에서 딥 블루, 그리고 스스로 배우는 엔진에 이르기까지 70년 동안 기계 지능의 기준이 되어 온 게임입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/games/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/china/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "China",
+     "@language": "en"
+    },
+    {
+     "@value": "中国",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "중국",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "china",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "China in history and in technology: the Silk Roads and Sun Tzu, its share of patents and research, its race with the United States, and its language.",
+     "@language": "en"
+    },
+    {
+     "@value": "历史与技术中的中国：丝绸之路与孙子，它在专利与研究中的份额，它与美国的竞赛，以及它的语言。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "역사와 기술 속의 중국입니다. 실크로드와 손자, 특허와 연구에서 차지하는 몫, 미국과의 경쟁, 그리고 중국어를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/geography/"
+    },
+    {
+     "@id": "https://raskell.io/tags/geopolitics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/cities/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Cities",
+     "@language": "en"
+    },
+    {
+     "@value": "城市",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "도시",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "cities",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How cities are planned and how they actually grow: Jerusalem over three thousand years, Brasilia drawn on paper, and the rational city the web was designed against.",
+     "@language": "en"
+    },
+    {
+     "@value": "城市如何被规划，又实际上如何生长：三千年来的耶路撒冷、画在纸上的巴西利亚，以及万维网在设计上所反对的理性城市。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "도시가 어떻게 계획되고 실제로는 어떻게 자라는가: 3천 년에 걸친 예루살렘, 종이 위에 그려진 브라질리아, 그리고 웹이 그에 맞서 설계된 합리적 도시.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/geography/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/architecture/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/compilers/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Compilers",
+     "@language": "en"
+    },
+    {
+     "@value": "编译器",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "컴파일러",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "compilers",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Turning programs into other programs: parsers, interpreters, type checkers, and code generation.",
+     "@language": "en"
+    },
+    {
+     "@value": "把程序变成另一些程序：解析器、解释器、类型检查器与代码生成。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "프로그램을 다른 프로그램으로 바꾸는 일: 파서, 인터프리터, 타입 검사기, 코드 생성.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/programming-languages/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/bhc/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/complex-systems/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Complex systems",
+     "@language": "en"
+    },
+    {
+     "@value": "复杂系统",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "복잡계",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "complex-systems",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Emergence and collective dynamics: how simple agents, roles, and rules add up to markets, institutions, and societies.",
+     "@language": "en"
+    },
+    {
+     "@value": "涌现与集体动力学：简单的个体、角色和规则如何汇聚成市场、制度与社会。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "창발과 집단 역학: 단순한 행위자, 역할, 규칙이 모여 어떻게 시장, 제도, 사회가 되는가.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/bureaucracy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/chaos-theory/"
+    },
+    {
+     "@id": "https://raskell.io/tags/cybernetics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/emergence/"
+    },
+    {
+     "@id": "https://raskell.io/tags/factories/"
+    },
+    {
+     "@id": "https://raskell.io/tags/fractals/"
+    },
+    {
+     "@id": "https://raskell.io/tags/legibility/"
+    },
+    {
+     "@id": "https://raskell.io/tags/simulation/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/context-engineering/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Context engineering",
+     "@language": "en"
+    },
+    {
+     "@value": "上下文工程",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "컨텍스트 엔지니어링",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "context-engineering",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.",
+     "@language": "en"
+    },
+    {
+     "@value": "决定模型看到什么：固定上下文、检索、记忆，以及让它们保持可信的约定。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "모델이 무엇을 보게 할지 정하는 일: 고정 컨텍스트, 검색, 메모리, 그리고 이들을 정직하게 유지하는 규약.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/agents/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/data-fusion/"
+    },
+    {
+     "@id": "https://raskell.io/tags/external-memory/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/cryptocurrency/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Cryptocurrency",
+     "@language": "en"
+    },
+    {
+     "@value": "加密货币",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "암호화폐",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "cryptocurrency",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Bitcoin, blockchains and distributed ledgers: the attempt to formalise money and trust so completely that no institution is needed, and the institutions that grew back around it.",
+     "@language": "en"
+    },
+    {
+     "@value": "比特币、区块链与分布式账本：试图把货币与信任彻底形式化，以至于不再需要任何机构，以及随后围绕它重新生长出来的机构。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "비트코인, 블록체인, 분산 원장입니다. 어떤 기관도 필요 없을 만큼 돈과 신뢰를 완전히 형식화하려는 시도, 그리고 그 주위에 다시 자라난 기관들입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/finance/"
+    },
+    {
+     "@id": "https://raskell.io/tags/decentralisation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/money/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#cryptography",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Cryptography",
+     "@language": "en"
+    },
+    {
+     "@value": "密码学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "암호학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "cryptography",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Codes and ciphers, from historical codebreaking to the mathematics that keeps secrets and money safe today.",
+     "@language": "en"
+    },
+    {
+     "@value": "密码与密文，从历史上的破译到今天守护秘密与金钱的数学。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "암호와 부호입니다. 역사 속의 암호 해독에서 오늘날 비밀과 돈을 지키는 수학까지 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/applied-security/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#cybernetics",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Cybernetics",
+     "@language": "en"
+    },
+    {
+     "@value": "控制论",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사이버네틱스",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "cybernetics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The science of control and feedback in machines, organisms, and organisations, and the attempts to run economies and societies with it.",
+     "@language": "en"
+    },
+    {
+     "@value": "关于机器、生物与组织中控制与反馈的科学，以及用它来管理经济与社会的种种尝试。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기계, 생물, 조직에서 일어나는 제어와 피드백의 과학, 그리고 그것으로 경제와 사회를 운영하려 한 시도들입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/complex-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/history-of-technology/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/data-fusion/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Data fusion",
+     "@language": "en"
+    },
+    {
+     "@value": "数据融合",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "데이터 융합",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "data-fusion",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Giving data from many sources one shared meaning, one customer, one revenue figure, and the question of which layer should do that work.",
+     "@language": "en"
+    },
+    {
+     "@value": "让来自多个来源的数据拥有同一个含义，同一个客户，同一个收入数字，以及应该由哪一层来完成这项工作。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "여러 출처의 데이터에 하나의 공통된 의미, 하나의 고객, 하나의 매출 수치를 부여하는 일, 그리고 그 일을 어느 계층이 맡아야 하는가.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/context-engineering/"
+    },
+    {
+     "@id": "https://raskell.io/tags/enterprise-architecture/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/data-sovereignty/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Data sovereignty",
+     "@language": "en"
+    },
+    {
+     "@value": "数据主权",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "데이터 주권",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "data-sovereignty",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Control over one's own data: pods, portability, and the right to choose the software and the agent that reads it; the personal counterpart of national sovereignty.",
+     "@language": "en"
+    },
+    {
+     "@value": "对自身数据的控制：数据存储舱（pod）、可携带性，以及选择读取数据的软件和智能体的权利；是国家主权在个人层面的对应。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "자신의 데이터에 대한 통제권: 포드, 이동성, 그리고 그 데이터를 읽는 소프트웨어와 에이전트를 선택할 권리. 국가 주권에 대응하는 개인 차원의 주권.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/sovereignty/"
+    },
+    {
+     "@id": "https://raskell.io/tags/privacy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/decentralisation/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Decentralisation",
+     "@language": "en"
+    },
+    {
+     "@value": "去中心化",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "탈중앙화",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "decentralisation",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Many small nodes and no central operator: the web's original shape, and the alternative to platforms that own the users and the data.",
+     "@language": "en"
+    },
+    {
+     "@value": "众多小节点、没有中心运营者：网络最初的形态，也是对掌控用户和数据的平台的替代。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "중앙 운영자 없이 수많은 작은 노드로 이루어진 구조: 웹의 본래 모습이자, 사용자와 데이터를 소유하는 플랫폼에 대한 대안.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    },
+    {
+     "@id": "https://raskell.io/tags/distributed-systems/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/cryptocurrency/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#democracy",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Democracy",
+     "@language": "en"
+    },
+    {
+     "@value": "民主",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "민주주의",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "democracy",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Rule by the people in theory and practice: who holds power, how representation limits it, and experiments from pirate settlements to Swiss direct democracy.",
+     "@language": "en"
+    },
+    {
+     "@value": "理论与实践中的人民统治：谁掌握权力，代议制如何限制它，以及从海盗定居点到瑞士直接民主的种种实验。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "이론과 실제의 인민의 통치입니다. 누가 권력을 쥐는지, 대의제가 그것을 어떻게 제한하는지, 그리고 해적 정착지에서 스위스 직접 민주주의에 이르는 실험들을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/policy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/democratisation/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Democratisation",
+     "@language": "en"
+    },
+    {
+     "@value": "普及化",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "민주화",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "democratisation",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A capability that needed money, a team, or years of training becoming available to anyone: printing, the web, and now building software by describing it.",
+     "@language": "en"
+    },
+    {
+     "@value": "过去需要资金、团队或多年训练才能获得的能力，变得人人可用：印刷术、万维网，以及如今靠描述来构建软件。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "돈이나 팀이나 오랜 훈련이 필요하던 역량을 누구나 쓸 수 있게 되는 일입니다. 인쇄술, 웹, 그리고 이제는 설명만으로 소프트웨어를 만드는 일이 그렇습니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/augmentation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/commons/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/determinism/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Determinism",
+     "@language": "en"
+    },
+    {
+     "@value": "确定性",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "결정론",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "determinism",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Machines and institutions that do the same thing every time, what that sameness is worth, and where it breaks against an open world.",
+     "@language": "en"
+    },
+    {
+     "@value": "每次都做同样事情的机器和制度，这种一致性的价值，以及它在开放世界面前失效的地方。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "매번 똑같이 움직이는 기계와 제도, 그 한결같음의 가치, 그리고 열린 세계에 부딪혀 그것이 깨지는 지점입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/reliability/"
+    },
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/developer-tooling/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Developer tooling",
+     "@language": "en"
+    },
+    {
+     "@value": "开发者工具",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "개발자 도구",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "developer-tooling",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Package managers, build tools, CLIs, and the daily toolchain an engineer actually touches.",
+     "@language": "en"
+    },
+    {
+     "@value": "包管理器、构建工具、命令行工具，以及工程师每天真正接触的工具链。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "패키지 관리자, 빌드 도구, CLI, 그리고 엔지니어가 매일 실제로 다루는 툴체인.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/platform-automation/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/agent-experience/"
+    },
+    {
+     "@id": "https://raskell.io/tags/arcanist/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/distributed-systems/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Distributed systems",
+     "@language": "en"
+    },
+    {
+     "@value": "分布式系统",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "분산 시스템",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "distributed-systems",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Replication, coordination, and consistency across machines that fail independently.",
+     "@language": "en"
+    },
+    {
+     "@value": "在各自独立发生故障的多台机器之间进行复制、协调并保持一致性。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "서로 독립적으로 장애가 나는 머신들 사이의 복제, 조정, 일관성.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/decentralisation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/durable-execution/"
+    },
+    {
+     "@id": "https://raskell.io/tags/local-first/"
+    },
+    {
+     "@id": "https://raskell.io/tags/networking/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/durable-execution/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Durable execution",
+     "@language": "en"
+    },
+    {
+     "@value": "持久执行",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "지속 실행",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "durable-execution",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Workflow engines that keep long-running processes alive through crashes and deployments, with a journal of every step: Temporal, Restate and their kin.",
+     "@language": "en"
+    },
+    {
+     "@value": "在崩溃和部署中让长时间运行的流程保持存活、并记录每一步的工作流引擎：Temporal、Restate 及其同类。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "장애와 배포를 거치면서도 오래 걸리는 프로세스를 살려 두고 모든 단계를 기록하는 워크플로 엔진입니다. Temporal, Restate와 그 친척들입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/distributed-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/platform-automation/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/economics/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Economics",
+     "@language": "en"
+    },
+    {
+     "@value": "经济学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "경제",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "economics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Cost, pricing, budgets, and the money side of infrastructure, inference, and innovation.",
+     "@language": "en"
+    },
+    {
+     "@value": "成本、定价、预算，以及基础设施、推理和创新中与钱有关的一面。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "비용, 가격 책정, 예산, 그리고 인프라, 추론, 혁신의 금전적 측면.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/abundance/"
+    },
+    {
+     "@id": "https://raskell.io/tags/attention-economy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/bureaucracy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/commons/"
+    },
+    {
+     "@id": "https://raskell.io/tags/energy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/entrepreneurship/"
+    },
+    {
+     "@id": "https://raskell.io/tags/finance/"
+    },
+    {
+     "@id": "https://raskell.io/tags/future-of-work/"
+    },
+    {
+     "@id": "https://raskell.io/tags/intellectual-property/"
+    },
+    {
+     "@id": "https://raskell.io/tags/money/"
+    },
+    {
+     "@id": "https://raskell.io/tags/risk/"
+    },
+    {
+     "@id": "https://raskell.io/tags/social-reform/"
+    },
+    {
+     "@id": "https://raskell.io/tags/trust/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/edge-systems/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Edge systems",
+     "@language": "en"
+    },
+    {
+     "@value": "边缘系统",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "엣지 시스템",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "edge-systems",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Reverse proxies, policy enforcement, CDNs, and logic that runs close to the user instead of in the backend.",
+     "@language": "en"
+    },
+    {
+     "@value": "反向代理、策略执行、CDN，以及在靠近用户而非后端处运行的逻辑。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "리버스 프록시, 정책 적용, CDN, 그리고 백엔드가 아니라 사용자 가까이에서 실행되는 로직.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/pingora/"
+    },
+    {
+     "@id": "https://raskell.io/tags/waf/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/elixir/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Elixir",
+     "@language": "en"
+    },
+    {
+     "@value": "Elixir",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Elixir",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "elixir",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Elixir, Phoenix, and the BEAM for the long-running, fault-tolerant parts.",
+     "@language": "en"
+    },
+    {
+     "@value": "Elixir、Phoenix 和 BEAM，用于长期运行、容错的部分。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "오래 실행되고 장애에 강해야 하는 부분을 위한 Elixir, Phoenix, BEAM.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/programming-languages/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/emergence/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Emergence",
+     "@language": "en"
+    },
+    {
+     "@value": "涌现",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "창발",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "emergence",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Order nobody designed: reefs, the early web, neuron cultures, and simulated worlds where simple rules add up to behaviour no single part has.",
+     "@language": "en"
+    },
+    {
+     "@value": "无人设计的秩序：珊瑚礁、早期的网络、神经元培养物，以及简单规则汇聚出任何单一部分都不具备的行为的模拟世界。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "아무도 설계하지 않은 질서: 산호초, 초기 웹, 뉴런 배양체, 그리고 단순한 규칙이 모여 어느 한 부분도 지니지 않은 행동을 만들어 내는 시뮬레이션 세계.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/complex-systems/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/energy/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Energy",
+     "@language": "en"
+    },
+    {
+     "@value": "能源",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에너지",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "energy",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Electricity as the input to everything else: the power behind compute, the grids and plants that supply it, and what it costs.",
+     "@language": "en"
+    },
+    {
+     "@value": "作为一切之输入的电力：算力背后的电，供应它的电网与电厂，以及它的成本。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "다른 모든 것의 입력이 되는 전기입니다. 컴퓨팅을 움직이는 전력, 그것을 공급하는 전력망과 발전소, 그리고 그 비용을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/enterprise-architecture/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Enterprise architecture",
+     "@language": "en"
+    },
+    {
+     "@value": "企业架构",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "엔터프라이즈 아키텍처",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "enterprise-architecture",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How a company's capabilities, applications, data and infrastructure fit together, who owns what, and how the landscape is changed on purpose.",
+     "@language": "en"
+    },
+    {
+     "@value": "一家公司的能力、应用、数据和基础设施如何组合在一起，谁负责什么，以及如何有意识地改变整个 IT 版图。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "한 회사의 역량, 애플리케이션, 데이터, 인프라가 어떻게 맞물리는지, 누가 무엇을 책임지는지, 그리고 그 지형을 어떻게 의도적으로 바꾸는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/data-fusion/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/entrepreneurship/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Entrepreneurship",
+     "@language": "en"
+    },
+    {
+     "@value": "创业",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "창업",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "entrepreneurship",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Finding something worth building and building it: ventures, side projects, and what changes when anyone can spot an opportunity and operate a business with AI.",
+     "@language": "en"
+    },
+    {
+     "@value": "找到值得构建的东西并把它做出来：创业公司、业余项目，以及当任何人都能借助 AI 发现机会并经营一门生意时会发生的变化。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "만들 가치가 있는 것을 찾아 실제로 만드는 일입니다. 벤처와 사이드 프로젝트, 그리고 누구나 AI로 기회를 찾고 사업을 운영할 수 있게 될 때 달라지는 것들을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/capital-allocation/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/ethics/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Ethics",
+     "@language": "en"
+    },
+    {
+     "@value": "伦理",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "윤리",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "ethics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Right and wrong under pressure: guilt and freedom in novels, the responsibility of scientists, and what we owe the systems we build and the people they affect.",
+     "@language": "en"
+    },
+    {
+     "@value": "压力之下的对与错：小说中的罪责与自由、科学家的责任，以及我们对自己所建造的系统和受其影响的人负有什么。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "압박 속의 옳고 그름: 소설 속의 죄책감과 자유, 과학자의 책임, 그리고 우리가 만드는 시스템과 그 영향을 받는 사람들에게 우리가 지는 의무.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/hubris/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/europe/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Europe",
+     "@language": "en"
+    },
+    {
+     "@value": "欧洲",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "유럽",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "europe",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Europe's place in technology and history: where the web was invented, what it builds and gives away, and the data and capabilities it still holds.",
+     "@language": "en"
+    },
+    {
+     "@value": "欧洲在技术与历史中的位置：万维网在这里发明，它建造了什么、又送出了什么，以及它仍然掌握的数据和能力。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기술과 역사 속 유럽의 자리: 웹이 발명된 곳, 유럽이 만들고 또 내어 주는 것, 그리고 여전히 보유한 데이터와 역량.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/sovereignty/"
+    },
+    {
+     "@id": "https://raskell.io/tags/geography/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/switzerland/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/evaluation/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Evaluation",
+     "@language": "en"
+    },
+    {
+     "@value": "评估",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "평가",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "evaluation",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Measuring whether an AI system does the right thing: golden sets, structural checks, LLM-as-judge, and regression suites.",
+     "@language": "en"
+    },
+    {
+     "@value": "衡量一个 AI 系统是否做对了事：黄金数据集、结构检查、LLM 评审，以及回归测试套件。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "AI 시스템이 올바른 일을 하는지 측정하는 일: 골든 세트, 구조 검사, LLM-as-judge, 회귀 테스트 스위트.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/agents/"
+    },
+    {
+     "@id": "https://raskell.io/tags/metrics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/evolution/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Evolution",
+     "@language": "en"
+    },
+    {
+     "@value": "进化",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "진화",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "evolution",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Change by variation and selection, in genes, brains, and populations, and the arguments over how much it explains.",
+     "@language": "en"
+    },
+    {
+     "@value": "通过变异与选择发生的变化，发生在基因、大脑与种群之中，以及关于它能解释多少的争论。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "유전자, 뇌, 개체군에서 변이와 선택을 통해 일어나는 변화, 그리고 그것이 얼마나 많은 것을 설명하는지를 둘러싼 논쟁입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/life-sciences/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/origins-of-life/"
+    },
+    {
+     "@id": "https://raskell.io/tags/palaeontology/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#existential-risk",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Existential risk",
+     "@language": "en"
+    },
+    {
+     "@value": "生存风险",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "실존적 위험",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "existential-risk",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Technologies that could end or permanently cripple civilisation, from nuclear weapons to misaligned AI, and how people have tried to contain them.",
+     "@language": "en"
+    },
+    {
+     "@value": "可能终结文明或使其永久瘫痪的技术，从核武器到未对齐的 AI，以及人们试图遏制它们的方式。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "문명을 끝내거나 영구적으로 무력화할 수 있는 기술. 핵무기부터 정렬되지 않은 AI까지, 그리고 사람들이 이를 억제하려 해 온 방식.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/risk/"
+    },
+    {
+     "@id": "https://raskell.io/tags/policy/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/ai-alignment/"
+    },
+    {
+     "@id": "https://raskell.io/tags/technology-races/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/external-memory/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "External memory",
+     "@language": "en"
+    },
+    {
+     "@value": "外部记忆",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "외부 기억",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "external-memory",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.",
+     "@language": "en"
+    },
+    {
+     "@value": "替我们记住事情的笔记、链接和存储：第二大脑、作为共享记忆的网络，以及智能体为下一次会话写下的内容。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "우리 대신 기억하는 노트, 링크, 저장소: 세컨드 브레인, 공유 기억으로서의 웹, 그리고 에이전트가 다음 세션을 위해 적어 두는 것.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/knowledge-management/"
+    },
+    {
+     "@id": "https://raskell.io/tags/context-engineering/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/factories/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Factories",
+     "@language": "en"
+    },
+    {
+     "@value": "工厂",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "공장",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "factories",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Machines that make machines: the factory pattern in code, real plants, universal constructors, and purpose-built things made on demand.",
+     "@language": "en"
+    },
+    {
+     "@value": "制造机器的机器：代码中的工厂模式、真实的工厂、通用构造器，以及按需制造的专用之物。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기계를 만드는 기계입니다. 코드의 팩토리 패턴, 실제 공장, 범용 구성자, 그리고 필요할 때 만들어지는 목적형 사물입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/platform-automation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/complex-systems/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/finance/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Finance",
+     "@language": "en"
+    },
+    {
+     "@value": "金融",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "금융",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "finance",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Banks, insurers, money and credit: abstract businesses that sell kept promises, allocate a society's resources and turn trust into procedure.",
+     "@language": "en"
+    },
+    {
+     "@value": "银行、保险公司、货币与信用：出售被兑现的承诺、分配社会资源、把信任变成流程的抽象业务。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "은행, 보험사, 돈과 신용입니다. 지켜지는 약속을 팔고, 한 사회의 자원을 배분하며, 신뢰를 절차로 바꾸는 추상적인 사업입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/capital-allocation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/cryptocurrency/"
+    },
+    {
+     "@id": "https://raskell.io/tags/insurance/"
+    },
+    {
+     "@id": "https://raskell.io/tags/money/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/forecasting/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Forecasting",
+     "@language": "en"
+    },
+    {
+     "@value": "预测",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "예측",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "forecasting",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Saying what will happen and how sure you are: scenarios, predictions that fail, and the events nobody priced in.",
+     "@language": "en"
+    },
+    {
+     "@value": "说出将会发生什么、以及你有多确定：情景推演、落空的预测，以及没有人计入价格的事件。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "무엇이 일어날지, 그리고 얼마나 확신하는지를 말하는 일입니다. 시나리오, 빗나간 예측, 아무도 가격에 반영하지 않은 사건들을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/risk/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/formal-methods/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Formal methods",
+     "@language": "en"
+    },
+    {
+     "@value": "形式化方法",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "정형 기법",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "formal-methods",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Proofs, verification, and types as specifications, especially once machines write the code.",
+     "@language": "en"
+    },
+    {
+     "@value": "证明、验证，以及作为规约的类型，在由机器编写代码之后尤其重要。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "증명, 검증, 명세로서의 타입. 특히 기계가 코드를 작성하게 된 이후에.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/programming-languages/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/type-systems/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/fractals/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Fractals",
+     "@language": "en"
+    },
+    {
+     "@value": "分形",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "프랙털",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "fractals",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Self-similar patterns that repeat at every scale, from rivers and coastlines to software, organisations and ideas; the lens behind much of this site.",
+     "@language": "en"
+    },
+    {
+     "@value": "在每个尺度上重复出现的自相似模式，从河流和海岸线到软件、组织和想法；这是贯穿本站许多文章的视角。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "강과 해안선에서 소프트웨어, 조직, 아이디어에 이르기까지 모든 규모에서 되풀이되는 자기 유사한 패턴입니다. 이 사이트의 많은 글을 꿰뚫는 관점입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/complex-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/mathematics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/chaos-theory/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/future-of-work/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Future of work",
+     "@language": "en"
+    },
+    {
+     "@value": "工作的未来",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "일의 미래",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "future-of-work",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "What AI does to jobs and livelihoods: the interval before any post-scarcity economy, basic income against basic access, and who gets through the middle.",
+     "@language": "en"
+    },
+    {
+     "@value": "AI 对工作和生计的影响：任何后稀缺经济到来之前的过渡期，基本收入与基本服务之争，以及谁能熬过中间这一段。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "AI가 일자리와 생계에 미치는 영향입니다. 탈희소성 경제가 오기 전의 과도기, 기본소득과 기본 서비스의 대립, 그리고 그 중간을 누가 버텨 내는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/social-reform/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/multiplayer-work/"
+    },
+    {
+     "@id": "https://raskell.io/tags/post-scarcity/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/game-ai/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Game AI",
+     "@language": "en"
+    },
+    {
+     "@value": "游戏 AI",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "게임 AI",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "game-ai",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Programs that play games: search, evaluation, learned networks, and how their strength is measured, from chess engines to Go and real-time strategy.",
+     "@language": "en"
+    },
+    {
+     "@value": "会玩游戏的程序：搜索、评估、学习得到的网络，以及如何衡量它们的棋力，从国际象棋引擎到围棋和即时战略游戏。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "게임을 두는 프로그램: 탐색, 평가, 학습된 신경망, 그리고 그 기력을 측정하는 방법. 체스 엔진부터 바둑과 실시간 전략 게임까지.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/machine-learning/"
+    },
+    {
+     "@id": "https://raskell.io/tags/games/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/self-play/"
+    },
+    {
+     "@id": "https://raskell.io/tags/tree-search/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/game-design/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Game design",
+     "@language": "en"
+    },
+    {
+     "@value": "游戏设计",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "게임 디자인",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "game-design",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Making games: rules that are fun to play, worlds that reward attention, and games that model something larger than themselves.",
+     "@language": "en"
+    },
+    {
+     "@value": "制作游戏：好玩的规则、值得投入注意力的世界，以及模拟比自身更宏大之物的游戏。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "게임을 만드는 일입니다. 재미있는 규칙, 주의를 기울일 만한 세계, 그리고 자신보다 큰 무언가를 모형으로 삼는 게임을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/games/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/board-games/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/game-theory/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Game theory",
+     "@language": "en"
+    },
+    {
+     "@value": "博弈论",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "게임 이론",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "game-theory",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The mathematics of decisions that depend on other people's decisions: deterrence, incentives, payoffs, and who carries the risk.",
+     "@language": "en"
+    },
+    {
+     "@value": "取决于他人决策的决策的数学：威慑、激励、收益，以及由谁承担风险。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "다른 사람의 결정에 달린 결정의 수학입니다. 억지, 인센티브, 보상, 그리고 위험을 누가 지는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/mathematics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/strategy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/games/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Games",
+     "@language": "en"
+    },
+    {
+     "@value": "游戏",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "게임",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "games",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.",
+     "@language": "en"
+    },
+    {
+     "@value": "用心制作的游戏：战术、钓鱼，以及它们所运行的引擎和幻想主机。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "정성 들여 만든 게임: 전술, 낚시, 그리고 그것이 돌아가는 엔진과 판타지 콘솔.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/chess/"
+    },
+    {
+     "@id": "https://raskell.io/tags/game-ai/"
+    },
+    {
+     "@id": "https://raskell.io/tags/game-design/"
+    },
+    {
+     "@id": "https://raskell.io/tags/go-game/"
+    },
+    {
+     "@id": "https://raskell.io/tags/goat/"
+    },
+    {
+     "@id": "https://raskell.io/tags/shogi/"
+    },
+    {
+     "@id": "https://raskell.io/tags/starcraft/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/genetics/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Genetics",
+     "@language": "en"
+    },
+    {
+     "@value": "遗传学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "유전학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "genetics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Heredity and the genome: how the idea of inheritance became a science, how DNA is read and edited, and what ancient DNA says about our past.",
+     "@language": "en"
+    },
+    {
+     "@value": "遗传与基因组：遗传的观念如何成为一门科学，DNA 如何被读取与编辑，以及古代 DNA 讲述了我们怎样的过去。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "유전과 유전체입니다. 유전이라는 생각이 어떻게 과학이 되었는지, DNA를 어떻게 읽고 편집하는지, 그리고 고대 DNA가 우리의 과거에 대해 무엇을 말해 주는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/life-sciences/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#geography",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Geography",
+     "@language": "en"
+    },
+    {
+     "@value": "地理",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "지리",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "geography",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Places, terrain, borders, and spatial data, and how their relationships change over time.",
+     "@language": "en"
+    },
+    {
+     "@value": "地点、地形、边界与空间数据，以及它们之间的关系如何随时间变化。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "장소, 지형, 국경, 공간 데이터, 그리고 이들의 관계가 시간에 따라 어떻게 변하는가.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/china/"
+    },
+    {
+     "@id": "https://raskell.io/tags/cities/"
+    },
+    {
+     "@id": "https://raskell.io/tags/europe/"
+    },
+    {
+     "@id": "https://raskell.io/tags/geopolitics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/middle-east/"
+    },
+    {
+     "@id": "https://raskell.io/tags/united-states/"
+    },
+    {
+     "@id": "https://raskell.io/tags/world-history/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#geopolitics",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Geopolitics",
+     "@language": "en"
+    },
+    {
+     "@value": "地缘政治",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "지정학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "geopolitics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How geography, empires, and arms shape the balance of power between states and regions, as history.",
+     "@language": "en"
+    },
+    {
+     "@value": "地理、帝国和军备如何塑造国家与地区之间的力量平衡，作为历史来看。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "지리, 제국, 군비가 국가와 지역 사이의 세력 균형을 어떻게 형성하는가를 역사로서 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/history/"
+    },
+    {
+     "@id": "https://raskell.io/tags/geography/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/china/"
+    },
+    {
+     "@id": "https://raskell.io/tags/middle-east/"
+    },
+    {
+     "@id": "https://raskell.io/tags/strategy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/technology-races/"
+    },
+    {
+     "@id": "https://raskell.io/tags/united-states/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/go-game/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Go",
+     "@language": "en"
+    },
+    {
+     "@value": "围棋",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "바둑",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "go-game",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The board game whose positions resisted hand-written evaluation until AlphaGo, and the clearest case for learned intuition guiding search.",
+     "@language": "en"
+    },
+    {
+     "@value": "在 AlphaGo 出现之前，其局面一直无法用手写评估函数衡量的棋类，也是习得的直觉引导搜索的最清楚例证。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "AlphaGo 이전까지 손으로 쓴 평가 함수로는 국면을 판단할 수 없던 게임이며, 학습된 직관이 탐색을 이끄는 가장 분명한 사례입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/games/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/golang/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Go",
+     "@language": "en"
+    },
+    {
+     "@value": "Go",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Go",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "golang",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Go, the plain and readable language for services that many teams share.",
+     "@language": "en"
+    },
+    {
+     "@value": "Go：一门朴素易读的语言，适合许多团队共同维护的服务。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "여러 팀이 함께 쓰는 서비스를 위한 단순하고 읽기 쉬운 언어 Go.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/programming-languages/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/goat/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "GOAT",
+     "@language": "en"
+    },
+    {
+     "@value": "史上最佳",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "GOAT",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "goat",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The greatest of all time: my personal charts of the games and films I rate above all others.",
+     "@language": "en"
+    },
+    {
+     "@value": "史上最佳（GOAT）：我个人评出的、高于其他一切作品的游戏和电影榜单。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "역대 최고: 내가 다른 모든 작품보다 높게 평가하는 게임과 영화의 개인 차트.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/games/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/gpus/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "GPUs",
+     "@language": "en"
+    },
+    {
+     "@value": "GPU",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "GPU",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "gpus",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "GPUs as the computer: memory shape, partitioning, and the hardware under inference.",
+     "@language": "en"
+    },
+    {
+     "@value": "GPU 就是计算机：显存形态、分区，以及推理底下的硬件。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "컴퓨터로서의 GPU: 메모리 구조, 파티셔닝, 그리고 추론을 떠받치는 하드웨어.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/inference/"
+    },
+    {
+     "@id": "https://raskell.io/tags/semiconductors/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/haskell/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Haskell",
+     "@language": "en"
+    },
+    {
+     "@value": "Haskell",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Haskell",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "haskell",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The language that shaped how I think about types, effects, and correctness.",
+     "@language": "en"
+    },
+    {
+     "@value": "塑造了我对类型、副作用和正确性的思考方式的语言。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "타입, 이펙트, 정확성에 대한 제 사고방식을 형성한 언어.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/programming-languages/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/arcanist/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#high-modernism",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "High modernism",
+     "@language": "en"
+    },
+    {
+     "@value": "极端现代主义",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "하이 모더니즘",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "high-modernism",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The confidence that society can be planned from above by experts: Le Corbusier's rational city, scientific forestry, and the schemes that failed when they met real life.",
+     "@language": "en"
+    },
+    {
+     "@value": "相信社会可以由专家自上而下地规划：勒·柯布西耶的理性城市、科学林业，以及那些遇到现实生活便失败的方案。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "전문가가 위에서 사회를 계획할 수 있다는 확신: 르 코르뷔지에의 합리적 도시, 과학적 임업, 그리고 실제 삶과 만났을 때 실패한 계획들.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/legibility/"
+    },
+    {
+     "@id": "https://raskell.io/tags/social-reform/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#history",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "History",
+     "@language": "en"
+    },
+    {
+     "@value": "历史",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "역사",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "history",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Events, institutions, and societies through time, with attention to sources, competing accounts, and uncertainty.",
+     "@language": "en"
+    },
+    {
+     "@value": "跨越时间的事件、制度与社会，关注史料、相互竞争的叙述与不确定性。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사료, 엇갈리는 서술, 불확실성에 주의를 기울여 살펴보는 시간 속의 사건, 제도, 사회.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/antiquity/"
+    },
+    {
+     "@id": "https://raskell.io/tags/art-history/"
+    },
+    {
+     "@id": "https://raskell.io/tags/geopolitics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/history-of-science/"
+    },
+    {
+     "@id": "https://raskell.io/tags/history-of-technology/"
+    },
+    {
+     "@id": "https://raskell.io/tags/religion/"
+    },
+    {
+     "@id": "https://raskell.io/tags/world-history/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/history-of-science/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "History of science",
+     "@language": "en"
+    },
+    {
+     "@value": "科学史",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "과학사",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "history-of-science",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How discoveries were actually made: the people, instruments, dead ends, and institutions behind them.",
+     "@language": "en"
+    },
+    {
+     "@value": "发现实际上是如何做出的：背后的人、仪器、死胡同和机构。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "발견이 실제로 어떻게 이루어졌는가: 그 뒤에 있던 사람, 도구, 막다른 길, 제도.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/history/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/philosophy-of-science/"
+    },
+    {
+     "@id": "https://raskell.io/tags/research-labs/"
+    },
+    {
+     "@id": "https://raskell.io/tags/scientific-revolutions/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/history-of-technology/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "History of technology",
+     "@language": "en"
+    },
+    {
+     "@value": "技术史",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기술사",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "history-of-technology",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How tools, machines, and networks came to be built, and the choices that shaped them.",
+     "@language": "en"
+    },
+    {
+     "@value": "工具、机器和网络是如何被建造出来的，以及塑造了它们的那些选择。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "도구, 기계, 네트워크가 어떻게 만들어졌는가, 그리고 그것을 형성한 선택들.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/history/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/abstraction/"
+    },
+    {
+     "@id": "https://raskell.io/tags/cybernetics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/research-labs/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/hubris/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Hubris",
+     "@language": "en"
+    },
+    {
+     "@value": "狂妄",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "오만",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "hubris",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "When builders overestimate their control: an island of cloned dinosaurs, cities planned on paper, the bomb, and systems more capable than their makers understand.",
+     "@language": "en"
+    },
+    {
+     "@value": "当建造者高估了自己的掌控力：一座满是克隆恐龙的岛屿、在纸上规划的城市、原子弹，以及能力超出其创造者理解的系统。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "만드는 이가 자신의 통제력을 과대평가할 때: 복제된 공룡의 섬, 종이 위에서 계획된 도시, 원자폭탄, 그리고 만든 이가 이해하는 것보다 더 많은 능력을 지닌 시스템.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/risk/"
+    },
+    {
+     "@id": "https://raskell.io/tags/ethics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/hypertext/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Hypertext",
+     "@language": "en"
+    },
+    {
+     "@value": "超文本",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "하이퍼텍스트",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "hypertext",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Links as the unit of the web: addresses that can point at anything, the read-write web that was intended, and what a graph of documents can do that a tree cannot.",
+     "@language": "en"
+    },
+    {
+     "@value": "链接是网络的基本单位：可以指向任何东西的地址、原本设想的可读可写网络，以及文档构成的图能做到而树做不到的事。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "웹의 단위로서의 링크: 무엇이든 가리킬 수 있는 주소, 본래 의도되었던 읽고 쓰는 웹, 그리고 트리로는 할 수 없지만 문서의 그래프로는 할 수 있는 일.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/inference/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Inference",
+     "@language": "en"
+    },
+    {
+     "@value": "推理",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "추론",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "inference",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Running models in production: routing, cost, hardware, and inference as a metered utility.",
+     "@language": "en"
+    },
+    {
+     "@value": "在生产环境中运行模型：路由、成本、硬件，以及作为按量计费的公用服务的推理。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "프로덕션에서 모델을 실행하는 일: 라우팅, 비용, 하드웨어, 그리고 사용량 과금형 유틸리티로서의 추론.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/ai-platforms/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/gpus/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/insurance/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Insurance",
+     "@language": "en"
+    },
+    {
+     "@value": "保险",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "보험",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "insurance",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Pooling risk across many so that misfortune does not ruin the few: predictions wrapped in promises, from Halley's life table to cars that price their own drivers.",
+     "@language": "en"
+    },
+    {
+     "@value": "把风险分摊给许多人，使不幸不至于压垮少数人：包裹在承诺里的预测，从哈雷的生命表到为自己的司机定价的汽车。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "불운이 소수를 무너뜨리지 않도록 위험을 다수에게 나누는 일입니다. 약속으로 감싼 예측이며, 핼리의 생명표에서 운전자의 보험료를 스스로 매기는 자동차까지 이어집니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/finance/"
+    },
+    {
+     "@id": "https://raskell.io/tags/risk/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/intellectual-property/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Intellectual property",
+     "@language": "en"
+    },
+    {
+     "@value": "知识产权",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "지식재산",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "intellectual-property",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Patents, copyright, and licences: who owns an invention or a text, from the web given to the public domain to books scraped for training data.",
+     "@language": "en"
+    },
+    {
+     "@value": "专利、版权与许可证：一项发明或一段文本归谁所有，从被交给公有领域的万维网，到被抓取用作训练数据的书籍。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "특허, 저작권, 라이선스: 발명이나 텍스트를 누가 소유하는가. 퍼블릭 도메인으로 내놓은 웹부터 학습 데이터로 스크레이핑된 책까지.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/policy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/intelligence/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Intelligence",
+     "@language": "en"
+    },
+    {
+     "@value": "智能",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "지능",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "intelligence",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "What intelligence is and how it arises, in brains, in neuron cultures, and in machines that learn.",
+     "@language": "en"
+    },
+    {
+     "@value": "智能是什么、如何产生，无论是在大脑中、在神经元培养物中，还是在会学习的机器中。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "지능이란 무엇이며 어떻게 생겨나는가. 뇌에서, 뉴런 배양체에서, 그리고 학습하는 기계에서.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/machine-learning/"
+    },
+    {
+     "@id": "https://raskell.io/tags/neuroscience/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/augmentation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/language/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/interfaces/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Interfaces",
+     "@language": "en"
+    },
+    {
+     "@value": "界面",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "인터페이스",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "interfaces",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Where people meet machines, from command lines to chat and voice, and the goal of an interface so natural that it disappears.",
+     "@language": "en"
+    },
+    {
+     "@value": "人与机器相遇的地方，从命令行到对话与语音，以及一个自然到消失不见的界面这一目标。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사람이 기계를 만나는 자리입니다. 명령줄에서 대화와 음성까지, 그리고 너무 자연스러워서 사라지는 인터페이스라는 목표를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/augmentation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/language/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/agent-experience/"
+    },
+    {
+     "@id": "https://raskell.io/tags/multiplayer-work/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/internet-culture/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Internet culture",
+     "@language": "en"
+    },
+    {
+     "@value": "网络文化",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "인터넷 문화",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "internet-culture",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "What people make of the internet among themselves: forums and imageboards, memes, anonymous storytelling, and the subcultures that grow in them.",
+     "@language": "en"
+    },
+    {
+     "@value": "人们在互联网上彼此之间创造的东西：论坛与图片版、迷因、匿名的讲故事，以及在其中生长的亚文化。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사람들이 인터넷에서 서로 만들어 내는 것들입니다. 포럼과 이미지보드, 밈, 익명의 이야기, 그리고 그 안에서 자라는 하위문화를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/isolation/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Isolation",
+     "@language": "en"
+    },
+    {
+     "@value": "隔离",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "격리",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "isolation",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely.",
+     "@language": "en"
+    },
+    {
+     "@value": "沙箱、进程隔离与故障域隔离，以及安全地运行不受信任或可能出错的工作。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "샌드박스, 프로세스 및 장애 도메인 격리, 그리고 신뢰할 수 없거나 실패할 수 있는 작업을 안전하게 실행하는 일.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/applied-security/"
+    },
+    {
+     "@id": "https://raskell.io/tags/reliability/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/knowledge-management/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Knowledge management",
+     "@language": "en"
+    },
+    {
+     "@value": "知识管理",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "지식 관리",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "knowledge-management",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.",
+     "@language": "en"
+    },
+    {
+     "@value": "第二大脑、知识图谱，以及笔记、链接和记忆如何转化为理解。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "세컨드 브레인, 지식 그래프, 그리고 노트와 링크와 기억이 어떻게 이해로 바뀌는가.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/external-memory/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/kubernetes/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Kubernetes",
+     "@language": "en"
+    },
+    {
+     "@value": "Kubernetes",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Kubernetes",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "kubernetes",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Container orchestration, and the question of when you actually need it.",
+     "@language": "en"
+    },
+    {
+     "@value": "容器编排，以及什么时候你真正需要它的问题。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "컨테이너 오케스트레이션, 그리고 그것이 실제로 언제 필요한가라는 물음.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/platform-automation/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/language/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Language",
+     "@language": "en"
+    },
+    {
+     "@value": "语言",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "언어",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "language",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Language as a faculty and a medium: how it carries thought and knowledge, and whether a machine that learns only text learns the world.",
+     "@language": "en"
+    },
+    {
+     "@value": "作为能力与媒介的语言：它如何承载思想与知识，以及一台只学习文本的机器是否学到了世界。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "능력이자 매체로서의 언어입니다. 언어가 생각과 지식을 어떻게 담는지, 그리고 텍스트만 배우는 기계가 세계를 배우는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/linguistics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/intelligence/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/interfaces/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/languages/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Languages and translation",
+     "@language": "en"
+    },
+    {
+     "@value": "语言与翻译",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "언어와 번역",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "languages",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Human languages and moving meaning between them: translated novels, learning to read Chinese, Japanese, and Hebrew, and Europe's multilingual text.",
+     "@language": "en"
+    },
+    {
+     "@value": "人类语言以及在语言之间传递意义：翻译小说，学习阅读中文、日文和希伯来文，以及欧洲的多语文本。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "인간의 언어와 그 사이에서 의미를 옮기는 일: 번역 소설, 중국어, 일본어, 히브리어 읽기 배우기, 그리고 유럽의 다국어 텍스트.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/literature/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/legibility/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Legibility",
+     "@language": "en"
+    },
+    {
+     "@value": "清晰性",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "가독성",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "legibility",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Making a complex system readable from above: what the measure captures, what it erases, and what breaks when the map replaces the territory.",
+     "@language": "en"
+    },
+    {
+     "@value": "让一个复杂系统能够被自上而下地读懂：度量捕捉了什么、抹去了什么，以及当地图取代疆域时什么会崩坏。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "복잡한 시스템을 위에서 읽어낼 수 있게 만드는 일: 척도가 포착하는 것, 지워 버리는 것, 그리고 지도가 영토를 대신할 때 무너지는 것.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/complex-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/metrics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/observability/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/high-modernism/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/life-sciences/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Life sciences",
+     "@language": "en"
+    },
+    {
+     "@value": "生命科学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "생명과학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "life-sciences",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Biology and medicine: how living systems work, and how we learn to measure, model, and treat them.",
+     "@language": "en"
+    },
+    {
+     "@value": "生物学与医学：生命系统如何运作，以及我们如何学会测量、建模和治疗它们。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "생물학과 의학: 생명 시스템이 어떻게 작동하는가, 그리고 우리가 이를 측정하고 모델링하고 치료하는 법을 어떻게 익혀 가는가.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/evolution/"
+    },
+    {
+     "@id": "https://raskell.io/tags/genetics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/medicine/"
+    },
+    {
+     "@id": "https://raskell.io/tags/neuroscience/"
+    },
+    {
+     "@id": "https://raskell.io/tags/olfaction/"
+    },
+    {
+     "@id": "https://raskell.io/tags/origins-of-life/"
+    },
+    {
+     "@id": "https://raskell.io/tags/palaeontology/"
+    },
+    {
+     "@id": "https://raskell.io/tags/synthetic-biology/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/linguistics/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Linguistics",
+     "@language": "en"
+    },
+    {
+     "@value": "语言学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "언어학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "linguistics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How human language works: grammar, meaning and culture, how languages differ and change, and what the languages we write for machines borrow from them.",
+     "@language": "en"
+    },
+    {
+     "@value": "人类语言如何运作：语法、意义与文化，语言之间的差异与演变，以及我们为机器编写的语言从中借鉴了什么。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "인간의 언어가 어떻게 작동하는지를 다룹니다. 문법, 의미와 문화, 언어들이 어떻게 다르고 변하는지, 그리고 우리가 기계를 위해 쓰는 언어가 거기서 무엇을 빌려 오는지입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/language/"
+    },
+    {
+     "@id": "https://raskell.io/tags/programming-languages/"
+    },
+    {
+     "@id": "https://raskell.io/tags/semiotics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/linux/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Linux",
+     "@language": "en"
+    },
+    {
+     "@value": "Linux",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Linux",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "linux",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Linux distributions and system administration, Void Linux in particular.",
+     "@language": "en"
+    },
+    {
+     "@value": "Linux 发行版与系统管理，尤其是 Void Linux。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Linux 배포판과 시스템 관리, 특히 Void Linux.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/operating-systems/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#literature",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Literature",
+     "@language": "en"
+    },
+    {
+     "@value": "文学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "문학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "literature",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Fiction and writing about fiction: novels read for their own sake, and the forms they take.",
+     "@language": "en"
+    },
+    {
+     "@value": "小说及关于小说的写作：为小说本身而读的长篇，以及它们所采取的形式。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "소설과 소설에 관한 글: 그 자체를 위해 읽는 장편소설과 그것이 취하는 형식.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/languages/"
+    },
+    {
+     "@id": "https://raskell.io/tags/maximalist-novels/"
+    },
+    {
+     "@id": "https://raskell.io/tags/mythology/"
+    },
+    {
+     "@id": "https://raskell.io/tags/science-fiction/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/local-first/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Local-first",
+     "@language": "en"
+    },
+    {
+     "@value": "本地优先",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "로컬 퍼스트",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "local-first",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Software that keeps data on your devices and syncs through CRDTs, with the network as an optimisation.",
+     "@language": "en"
+    },
+    {
+     "@value": "把数据保存在你自己的设备上、通过 CRDT 同步的软件，网络只是一种优化。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "데이터를 사용자의 기기에 보관하고 CRDT로 동기화하며, 네트워크는 최적화 수단으로 다루는 소프트웨어.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/distributed-systems/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#lost-civilisations",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Lost civilisations",
+     "@language": "en"
+    },
+    {
+     "@value": "失落的文明",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "잃어버린 문명",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "lost-civilisations",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The fringe of ancient history: Ice Age civilisations, cataclysms, the precession of the equinoxes read into myths and monuments, and the argument with the accepted timeline.",
+     "@language": "en"
+    },
+    {
+     "@value": "古代史的边缘：冰河时代的文明、大灾变、在神话与古迹中读出的岁差，以及与主流年表的争论。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "고대사의 변두리입니다. 빙하기 문명, 대격변, 신화와 기념물에서 읽어 낸 세차 운동, 그리고 통설의 연대표와 벌이는 논쟁을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/antiquity/"
+    },
+    {
+     "@id": "https://raskell.io/tags/mythology/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/machine-learning/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Machine learning",
+     "@language": "en"
+    },
+    {
+     "@value": "机器学习",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "머신러닝",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "machine-learning",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How models learn from data: the mathematics, the training methods, and what the results can and cannot do.",
+     "@language": "en"
+    },
+    {
+     "@value": "模型如何从数据中学习：其中的数学、训练方法，以及结果能做到和做不到什么。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "모델이 데이터로부터 학습하는 방식: 그 수학, 훈련 방법, 그리고 그 결과가 할 수 있는 것과 할 수 없는 것.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/ai-alignment/"
+    },
+    {
+     "@id": "https://raskell.io/tags/game-ai/"
+    },
+    {
+     "@id": "https://raskell.io/tags/intelligence/"
+    },
+    {
+     "@id": "https://raskell.io/tags/neural-networks/"
+    },
+    {
+     "@id": "https://raskell.io/tags/reinforcement-learning/"
+    },
+    {
+     "@id": "https://raskell.io/tags/training-data/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/mathematics/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Mathematics",
+     "@language": "en"
+    },
+    {
+     "@value": "数学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "수학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "mathematics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The mathematics underneath the systems on this site: probability, linear algebra, optimisation, and proof.",
+     "@language": "en"
+    },
+    {
+     "@value": "本站各个系统背后的数学：概率、线性代数、最优化与证明。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "이 사이트의 시스템 밑바탕에 있는 수학: 확률, 선형대수, 최적화, 증명.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/chaos-theory/"
+    },
+    {
+     "@id": "https://raskell.io/tags/fractals/"
+    },
+    {
+     "@id": "https://raskell.io/tags/game-theory/"
+    },
+    {
+     "@id": "https://raskell.io/tags/probability/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#maximalist-novels",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Maximalist novels",
+     "@language": "en"
+    },
+    {
+     "@value": "百科全书式小说",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "맥시멀리즘 소설",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "maximalist-novels",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Very long, encyclopedic novels that try to hold a whole world: Infinite Jest, The Books of Jacob, and the studies of the form.",
+     "@language": "en"
+    },
+    {
+     "@value": "试图容纳整个世界的超长篇百科全书式小说：《无尽的玩笑》（Infinite Jest）、《雅各布之书》（The Books of Jacob），以及对这一形式的研究。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "하나의 세계 전체를 담으려 하는 아주 길고 백과사전적인 소설: Infinite Jest, The Books of Jacob, 그리고 이 형식에 관한 연구.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/literature/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#medicine",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Medicine",
+     "@language": "en"
+    },
+    {
+     "@value": "医学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "의학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "medicine",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How treatments are discovered, tested, and brought to patients, from antisepsis and sulfa drugs to modern drug design.",
+     "@language": "en"
+    },
+    {
+     "@value": "疗法如何被发现、检验并送到患者手中，从消毒防腐和磺胺类药物到现代药物设计。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "치료법이 어떻게 발견되고 시험되어 환자에게 전달되는가. 소독법과 설파제부터 현대 약물 설계까지.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/life-sciences/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/pandemics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/metrics/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Metrics",
+     "@language": "en"
+    },
+    {
+     "@value": "指标",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "지표",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "metrics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "What to measure, leading versus lagging signals, and vanity numbers that look like insight.",
+     "@language": "en"
+    },
+    {
+     "@value": "该衡量什么、领先信号与滞后信号，以及看似洞见的虚荣数字。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "무엇을 측정할 것인가, 선행 신호와 후행 신호, 그리고 통찰처럼 보이는 허영 지표.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/evaluation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/legibility/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#middle-east",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Middle East",
+     "@language": "en"
+    },
+    {
+     "@value": "中东",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "중동",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "middle-east",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The region between the Mediterranean and Iran: its cities, faiths and empires, and how its modern borders were drawn.",
+     "@language": "en"
+    },
+    {
+     "@value": "地中海与伊朗之间的地区：它的城市、信仰与帝国，以及它的现代边界是如何划定的。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "지중해와 이란 사이의 지역입니다. 그곳의 도시와 신앙과 제국, 그리고 현대의 국경이 어떻게 그어졌는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/geography/"
+    },
+    {
+     "@id": "https://raskell.io/tags/geopolitics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/money/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Money",
+     "@language": "en"
+    },
+    {
+     "@value": "货币",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "화폐",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "money",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "What money is and who creates it: debt and credit, banks that create money by lending, central banks, and attempts to do without them.",
+     "@language": "en"
+    },
+    {
+     "@value": "货币是什么、由谁创造：债务与信用，通过放贷创造货币的银行，中央银行，以及绕开它们的种种尝试。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "화폐란 무엇이며 누가 만드는지를 다룹니다. 부채와 신용, 대출로 돈을 만들어 내는 은행, 중앙은행, 그리고 그것들 없이 해 보려는 시도들입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/finance/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/cryptocurrency/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/mortality/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Mortality",
+     "@language": "en"
+    },
+    {
+     "@value": "死亡",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "죽음",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "mortality",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "That everyone dies: priced in life insurance, resisted by those who want to end death, and answered by keeping a person's voice and stories.",
+     "@language": "en"
+    },
+    {
+     "@value": "人人都会死：寿险为它定价，想要终结死亡的人抗拒它，而保存一个人的声音与故事则是对它的一种回应。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "누구나 죽는다는 사실입니다. 생명보험은 그것에 값을 매기고, 죽음을 끝내려는 사람들은 그것에 맞서며, 한 사람의 목소리와 이야기를 간직하는 일은 그것에 응답합니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/multiplayer-work/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Multiplayer work",
+     "@language": "en"
+    },
+    {
+     "@value": "多人协作",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "멀티플레이어 작업",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "multiplayer-work",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "People and agents working in one shared, live space, where the conversation and the decisions and artifacts it produces live together.",
+     "@language": "en"
+    },
+    {
+     "@value": "人和智能体在同一个共享的实时空间里工作，对话与它产生的决定和成果放在一起。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사람과 에이전트가 하나의 공유된 실시간 공간에서 일하며, 대화와 그 대화가 만든 결정과 산출물이 함께 있는 방식.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/future-of-work/"
+    },
+    {
+     "@id": "https://raskell.io/tags/interfaces/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#mythology",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Mythology",
+     "@language": "en"
+    },
+    {
+     "@value": "神话",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "신화",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "mythology",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Myths and sacred stories as old maps of meaning: gods and heroes, creation and flood stories, and what they encode about the people who told them.",
+     "@language": "en"
+    },
+    {
+     "@value": "作为古老意义地图的神话与神圣故事：神与英雄、创世与洪水的故事，以及它们记录了讲述者的什么。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "오래된 의미의 지도로서의 신화와 성스러운 이야기입니다. 신과 영웅, 창조와 홍수 이야기, 그리고 그것들이 이야기한 사람들에 대해 무엇을 담고 있는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/religion/"
+    },
+    {
+     "@id": "https://raskell.io/tags/literature/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/lost-civilisations/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#networking",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Networking",
+     "@language": "en"
+    },
+    {
+     "@value": "计算机网络",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "네트워킹",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "networking",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How machines talk: packets, protocols, sockets, and the networks from ARPANET to the web that carry them.",
+     "@language": "en"
+    },
+    {
+     "@value": "机器之间如何对话：数据包、协议、套接字，以及从 ARPANET 到万维网承载它们的网络。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기계들이 서로 통신하는 방식: 패킷, 프로토콜, 소켓, 그리고 이를 실어 나르는 ARPANET부터 웹까지의 네트워크.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/distributed-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/neural-networks/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Neural networks",
+     "@language": "en"
+    },
+    {
+     "@value": "神经网络",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "신경망",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "neural-networks",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Layers of weights that learn a function from examples: architectures, activations, quantisation, and running them where the data is.",
+     "@language": "en"
+    },
+    {
+     "@value": "从样例中学习一个函数的多层权重：架构、激活函数、量化，以及在数据所在之处运行它们。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "예시로부터 함수를 학습하는 가중치의 층: 아키텍처, 활성화 함수, 양자화, 그리고 데이터가 있는 곳에서 이를 실행하는 일.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/machine-learning/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/neuroscience/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Neuroscience",
+     "@language": "en"
+    },
+    {
+     "@value": "神经科学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "신경과학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "neuroscience",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Brains and nervous systems: connectomes, neural recording, and the attempt to model what neurons compute.",
+     "@language": "en"
+    },
+    {
+     "@value": "大脑与神经系统：连接组、神经记录，以及为神经元的计算建模的尝试。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "뇌와 신경계: 커넥톰, 신경 기록, 그리고 뉴런이 무엇을 계산하는지 모델링하려는 시도.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/life-sciences/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/intelligence/"
+    },
+    {
+     "@id": "https://raskell.io/tags/olfaction/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/observability/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Observability",
+     "@language": "en"
+    },
+    {
+     "@value": "可观测性",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "관측 가능성",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "observability",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Seeing what a running system does: traces, metering, glass-box infrastructure, and what not to log.",
+     "@language": "en"
+    },
+    {
+     "@value": "看清一个运行中的系统在做什么：追踪、计量、玻璃盒式基础设施，以及哪些内容不该记录。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "실행 중인 시스템이 무엇을 하는지 보는 일: 트레이스, 사용량 계측, 글래스 박스 인프라, 그리고 로그로 남기지 말아야 할 것.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/reliability/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/legibility/"
+    },
+    {
+     "@id": "https://raskell.io/tags/opentelemetry/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/olfaction/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Olfaction",
+     "@language": "en"
+    },
+    {
+     "@value": "嗅觉",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "후각",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "olfaction",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Smell and taste as senses: how noses and brains recognise mixtures of molecules, and how far machines are from reading and writing them.",
+     "@language": "en"
+    },
+    {
+     "@value": "作为感官的嗅觉与味觉：鼻子和大脑如何识别分子的混合物，以及机器离读取和写出它们还有多远。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "감각으로서의 후각과 미각: 코와 뇌가 분자의 혼합물을 어떻게 알아보는지, 그리고 기계가 그것을 읽고 쓰기까지 얼마나 남았는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/neuroscience/"
+    },
+    {
+     "@id": "https://raskell.io/tags/life-sciences/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/open-data/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Open data",
+     "@language": "en"
+    },
+    {
+     "@value": "开放数据",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "오픈 데이터",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "open-data",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Data published for anyone to use: government records, archives, and the five-star ladder from a file on the web to linked data with addresses.",
+     "@language": "en"
+    },
+    {
+     "@value": "发布出来供任何人使用的数据：政府记录、档案，以及从网上的一个文件到带有地址的关联数据的五星阶梯。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "누구나 쓸 수 있도록 공개된 데이터: 정부 기록, 아카이브, 그리고 웹에 올린 파일 하나에서 주소를 가진 링크드 데이터에 이르는 5성 단계.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    },
+    {
+     "@id": "https://raskell.io/tags/policy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/oss/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Open source",
+     "@language": "en"
+    },
+    {
+     "@value": "开源",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "오픈 소스",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "oss",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Open source as the point of the work, not just its licence.",
+     "@language": "en"
+    },
+    {
+     "@value": "开源是这项工作的意义所在，而不只是它的许可证。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "단순한 라이선스가 아니라 작업의 목적 그 자체로서의 오픈 소스.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/open-standards/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Open standards",
+     "@language": "en"
+    },
+    {
+     "@value": "开放标准",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "개방형 표준",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "open-standards",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Protocols and formats agreed in the open and free to implement: HTTP, HTML, TCP/IP, RSS, and the consortia and working groups that keep them so.",
+     "@language": "en"
+    },
+    {
+     "@value": "公开商定、可自由实现的协议与格式：HTTP、HTML、TCP/IP、RSS，以及让它们保持开放的联盟和工作组。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "공개적으로 합의되고 누구나 자유롭게 구현할 수 있는 프로토콜과 형식: HTTP, HTML, TCP/IP, RSS, 그리고 이를 그렇게 유지하는 컨소시엄과 워킹 그룹.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/agent-protocols/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/openbsd/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "OpenBSD",
+     "@language": "en"
+    },
+    {
+     "@value": "OpenBSD",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "OpenBSD",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "openbsd",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "OpenBSD and the BSD approach to correctness and simplicity.",
+     "@language": "en"
+    },
+    {
+     "@value": "OpenBSD，以及 BSD 追求正确与简洁的做法。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "OpenBSD, 그리고 정확성과 단순성을 대하는 BSD의 접근 방식.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/operating-systems/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/opentelemetry/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "OpenTelemetry",
+     "@language": "en"
+    },
+    {
+     "@value": "OpenTelemetry",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "OpenTelemetry",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "opentelemetry",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The vendor-neutral standard for traces, metrics, and logs, including the GenAI semantic conventions for model calls.",
+     "@language": "en"
+    },
+    {
+     "@value": "与厂商无关的追踪、指标和日志标准，包括用于模型调用的 GenAI 语义约定。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "트레이스, 메트릭, 로그를 위한 벤더 중립 표준으로, 모델 호출을 위한 GenAI 시맨틱 컨벤션을 포함합니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/observability/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/operating-systems/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Operating systems",
+     "@language": "en"
+    },
+    {
+     "@value": "操作系统",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "운영체제",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "operating-systems",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Kernels, virtualisation, and the layer between hardware and everything else, from BSD to inference-native designs.",
+     "@language": "en"
+    },
+    {
+     "@value": "内核、虚拟化，以及介于硬件与其他一切之间的那一层，从 BSD 到原生面向推理的设计。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "커널, 가상화, 그리고 하드웨어와 그 밖의 모든 것 사이에 놓인 계층. BSD부터 추론 네이티브 설계까지.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/linux/"
+    },
+    {
+     "@id": "https://raskell.io/tags/openbsd/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#origins-of-life",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Origins of life",
+     "@language": "en"
+    },
+    {
+     "@value": "生命起源",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "생명의 기원",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "origins-of-life",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How life began and how its first complexity arose: the chemistry, the information in the cell, and the argument over chance, selection and design.",
+     "@language": "en"
+    },
+    {
+     "@value": "生命如何开始，最初的复杂性如何出现：化学、细胞中的信息，以及关于偶然、选择与设计的争论。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "생명이 어떻게 시작되었고 최초의 복잡성이 어떻게 생겨났는지를 다룹니다. 화학, 세포 속의 정보, 그리고 우연과 선택과 설계를 둘러싼 논쟁입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/life-sciences/"
+    },
+    {
+     "@id": "https://raskell.io/tags/evolution/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#palaeontology",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Palaeontology",
+     "@language": "en"
+    },
+    {
+     "@value": "古生物学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "고생물학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "palaeontology",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Life in deep time read from fossils: the dinosaurs, their rise and extinction, and the birds that descend from them.",
+     "@language": "en"
+    },
+    {
+     "@value": "从化石中读出的深时之中的生命：恐龙的兴起与灭绝，以及作为它们后代的鸟类。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "화석으로 읽는 깊은 시간 속의 생명입니다. 공룡의 등장과 멸종, 그리고 그 후손인 새를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/life-sciences/"
+    },
+    {
+     "@id": "https://raskell.io/tags/evolution/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#pandemics",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Pandemics",
+     "@language": "en"
+    },
+    {
+     "@value": "大流行病",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "팬데믹",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "pandemics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Diseases that spread across the world and the responses to them: preparedness exercises, outbreaks real and fictional, and the politics that follow.",
+     "@language": "en"
+    },
+    {
+     "@value": "在全球蔓延的疾病以及对它们的应对：防范演练、真实与虚构的疫情，以及随之而来的政治。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "세계로 퍼지는 질병과 그에 대한 대응입니다. 대비 훈련, 실제와 허구의 발병, 그리고 그 뒤를 따르는 정치를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/medicine/"
+    },
+    {
+     "@id": "https://raskell.io/tags/risk/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#personality-types",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Personality types",
+     "@language": "en"
+    },
+    {
+     "@value": "人格类型",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "성격 유형",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "personality-types",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Typologies of character: Jung's types and cognitive functions, MBTI, the Enneagram, astrology, and what such maps capture and miss.",
+     "@language": "en"
+    },
+    {
+     "@value": "性格的类型学：荣格的类型与认知功能、MBTI、九型人格、占星，以及这些地图能捕捉什么、又遗漏了什么。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "성격의 유형론입니다. 융의 유형과 인지 기능, MBTI, 에니어그램, 점성술, 그리고 이런 지도들이 무엇을 담고 무엇을 놓치는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/psychology/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/philosophy/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Philosophy",
+     "@language": "en"
+    },
+    {
+     "@value": "哲学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "철학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "philosophy",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God.",
+     "@language": "en"
+    },
+    {
+     "@value": "关于知识、心灵、道德与信仰的问题，从科学如何认识事物，到与上帝争辩的小说。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "지식, 마음, 도덕, 믿음에 관한 물음. 과학이 무언가를 아는 방식부터 신과 논쟁하는 소설까지.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/anarchism/"
+    },
+    {
+     "@id": "https://raskell.io/tags/determinism/"
+    },
+    {
+     "@id": "https://raskell.io/tags/ethics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/mortality/"
+    },
+    {
+     "@id": "https://raskell.io/tags/philosophy-of-science/"
+    },
+    {
+     "@id": "https://raskell.io/tags/religion/"
+    },
+    {
+     "@id": "https://raskell.io/tags/semiotics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/theology/"
+    },
+    {
+     "@id": "https://raskell.io/tags/transhumanism/"
+    },
+    {
+     "@id": "https://raskell.io/tags/utopias/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/philosophy-of-science/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Philosophy of science",
+     "@language": "en"
+    },
+    {
+     "@value": "科学哲学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "과학철학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "philosophy-of-science",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How science produces knowledge, what counts as evidence, and where its methods and claims reach their limits.",
+     "@language": "en"
+    },
+    {
+     "@value": "科学如何产生知识，什么算作证据，以及其方法和主张在哪里触及极限。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "과학이 어떻게 지식을 생산하는가, 무엇이 증거로 인정되는가, 그리고 그 방법과 주장이 어디에서 한계에 이르는가.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/history-of-science/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/scientific-revolutions/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/physics/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Physics",
+     "@language": "en"
+    },
+    {
+     "@value": "物理学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "물리학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "physics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The laws of matter, energy, space and time, and the people who found them, from Newton to the bomb to cosmology.",
+     "@language": "en"
+    },
+    {
+     "@value": "关于物质、能量、空间与时间的定律，以及发现它们的人，从牛顿到原子弹，再到宇宙学。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "물질, 에너지, 공간, 시간의 법칙과 그것을 발견한 사람들입니다. 뉴턴에서 원자폭탄을 거쳐 우주론까지 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/space/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/pingora/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Pingora",
+     "@language": "en"
+    },
+    {
+     "@value": "Pingora",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Pingora",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "pingora",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Cloudflare's Rust framework for building proxies, the base of Zentinel.",
+     "@language": "en"
+    },
+    {
+     "@value": "Cloudflare 用于构建代理的 Rust 框架，Zentinel 的基础。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "프록시를 구축하기 위한 Cloudflare의 Rust 프레임워크로, Zentinel의 기반입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/edge-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/rust/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/platform-automation/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Platform automation",
+     "@language": "en"
+    },
+    {
+     "@value": "平台自动化",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "플랫폼 자동화",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "platform-automation",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Self-service, guardrails, deployment, and the tooling that keeps operating software sustainable.",
+     "@language": "en"
+    },
+    {
+     "@value": "自助服务、护栏、部署，以及让软件运营可持续的工具。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "셀프서비스, 가드레일, 배포, 그리고 소프트웨어 운영을 지속 가능하게 하는 도구.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/developer-tooling/"
+    },
+    {
+     "@id": "https://raskell.io/tags/durable-execution/"
+    },
+    {
+     "@id": "https://raskell.io/tags/factories/"
+    },
+    {
+     "@id": "https://raskell.io/tags/kubernetes/"
+    },
+    {
+     "@id": "https://raskell.io/tags/self-hosting/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/policy/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Policy",
+     "@language": "en"
+    },
+    {
+     "@value": "政策",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "정책",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "policy",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Where engineering meets regulation, public institutions, procurement, and national strategy.",
+     "@language": "en"
+    },
+    {
+     "@value": "工程与监管、公共机构、公共采购和国家战略的交汇之处。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "엔지니어링이 규제, 공공 기관, 공공 조달, 국가 전략과 만나는 지점.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/abundance/"
+    },
+    {
+     "@id": "https://raskell.io/tags/democracy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/existential-risk/"
+    },
+    {
+     "@id": "https://raskell.io/tags/intellectual-property/"
+    },
+    {
+     "@id": "https://raskell.io/tags/open-data/"
+    },
+    {
+     "@id": "https://raskell.io/tags/social-reform/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/post-scarcity/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Post-scarcity",
+     "@language": "en"
+    },
+    {
+     "@value": "后稀缺",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "탈희소성",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "post-scarcity",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "What changes when making things costs next to nothing: copied software, AI labour, mission-built machines, and the economies and societies that might follow.",
+     "@language": "en"
+    },
+    {
+     "@value": "当制造东西几乎不再花费成本时会改变什么：被复制的软件、AI 劳动、为任务而造的机器，以及可能随之而来的经济与社会。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "무언가를 만드는 비용이 거의 사라질 때 달라지는 것들입니다. 복제되는 소프트웨어, AI의 노동, 임무에 맞춰 만들어지는 기계, 그리고 그 뒤에 올 수 있는 경제와 사회입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/abundance/"
+    },
+    {
+     "@id": "https://raskell.io/tags/future-of-work/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#privacy",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Privacy",
+     "@language": "en"
+    },
+    {
+     "@value": "隐私",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "프라이버시",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "privacy",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.",
+     "@language": "en"
+    },
+    {
+     "@value": "网络上的追踪、用户画像与同意，以及从一开始就避免收集数据的设计。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "웹에서의 추적, 프로파일링, 동의, 그리고 애초에 데이터를 수집하지 않는 설계.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/applied-security/"
+    },
+    {
+     "@id": "https://raskell.io/tags/sovereignty/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/data-sovereignty/"
+    },
+    {
+     "@id": "https://raskell.io/tags/surveillance/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/probability/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Probability",
+     "@language": "en"
+    },
+    {
+     "@value": "概率",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "확률",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "probability",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Chance made countable: the law of large numbers behind insurance, error margins on a measurement, and tails that are fatter than they look.",
+     "@language": "en"
+    },
+    {
+     "@value": "让偶然变得可以计算：保险背后的大数定律、测量结果的误差范围，以及比看上去更厚的尾部。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "우연을 셀 수 있게 만드는 일입니다. 보험의 바탕이 되는 대수의 법칙, 측정값의 오차 범위, 그리고 보기보다 두꺼운 꼬리를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/mathematics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/programming-languages/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Programming languages",
+     "@language": "en"
+    },
+    {
+     "@value": "编程语言",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "프로그래밍 언어",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "programming-languages",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Languages, type systems, compilers, and how executable intent gets written down.",
+     "@language": "en"
+    },
+    {
+     "@value": "语言、类型系统、编译器，以及可执行的意图如何被写下来。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "언어, 타입 시스템, 컴파일러, 그리고 실행 가능한 의도를 글로 적는 방식.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/linguistics/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/abstraction/"
+    },
+    {
+     "@id": "https://raskell.io/tags/compilers/"
+    },
+    {
+     "@id": "https://raskell.io/tags/elixir/"
+    },
+    {
+     "@id": "https://raskell.io/tags/formal-methods/"
+    },
+    {
+     "@id": "https://raskell.io/tags/golang/"
+    },
+    {
+     "@id": "https://raskell.io/tags/haskell/"
+    },
+    {
+     "@id": "https://raskell.io/tags/rust/"
+    },
+    {
+     "@id": "https://raskell.io/tags/type-systems/"
+    },
+    {
+     "@id": "https://raskell.io/tags/typescript/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/provenance/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Provenance",
+     "@language": "en"
+    },
+    {
+     "@value": "来源溯源",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "출처",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "provenance",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Where something came from and who vouches for it: signed media, rights-clear training data, and artifacts that carry their own history.",
+     "@language": "en"
+    },
+    {
+     "@value": "某样东西从何而来，由谁为它担保：带签名的媒体、权利清晰的训练数据，以及自带历史记录的制品。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "무언가가 어디에서 왔으며 누가 이를 보증하는가: 서명된 미디어, 권리 관계가 정리된 학습 데이터, 그리고 자신의 이력을 지니고 다니는 아티팩트.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/training-data/"
+    },
+    {
+     "@id": "https://raskell.io/tags/applied-security/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/psychology/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Psychology",
+     "@language": "en"
+    },
+    {
+     "@value": "心理学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "심리학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "psychology",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.",
+     "@language": "en"
+    },
+    {
+     "@value": "心智如何运作，以及人们如何看待自己的人生：人格与类型、无意识及其象征、意义、秩序与混沌。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "마음이 어떻게 작동하는지, 그리고 사람들이 자신의 삶을 어떻게 이해하는지를 다룹니다. 성격과 유형, 무의식과 그 상징, 의미, 질서와 혼돈입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/personality-types/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/reinforcement-learning/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Reinforcement learning",
+     "@language": "en"
+    },
+    {
+     "@value": "强化学习",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "강화학습",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "reinforcement-learning",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Learning from the outcomes of one's own actions: self-play, rewards, and feedback loops that turn experience into skill.",
+     "@language": "en"
+    },
+    {
+     "@value": "从自身行动的结果中学习：自我对弈、奖励，以及把经验转化为技能的反馈回路。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "자기 행동의 결과로부터 배우는 일: 자기 대국, 보상, 그리고 경험을 기술로 바꾸는 피드백 루프.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/machine-learning/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/self-play/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/reliability/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Reliability",
+     "@language": "en"
+    },
+    {
+     "@value": "可靠性",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "신뢰성",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "reliability",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Failure modes, operability, and keeping systems up when the inputs and the dependencies misbehave.",
+     "@language": "en"
+    },
+    {
+     "@value": "故障模式、可运维性，以及在输入和依赖出问题时保持系统正常运行。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "장애 모드, 운영 용이성, 그리고 입력과 의존성이 제대로 동작하지 않을 때에도 시스템을 계속 가동하는 일.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/determinism/"
+    },
+    {
+     "@id": "https://raskell.io/tags/isolation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/observability/"
+    },
+    {
+     "@id": "https://raskell.io/tags/risk/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/religion/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Religion",
+     "@language": "en"
+    },
+    {
+     "@value": "宗教",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "종교",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "religion",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Faith, doubt, and the institutions and cities built around belief, as history and as argument.",
+     "@language": "en"
+    },
+    {
+     "@value": "信仰、怀疑，以及围绕信仰建立起来的制度和城市，既作为历史，也作为论辩。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "믿음, 의심, 그리고 신앙을 중심으로 세워진 제도와 도시. 역사로서, 그리고 논쟁으로서.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/history/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/mythology/"
+    },
+    {
+     "@id": "https://raskell.io/tags/theology/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/research-labs/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Research labs",
+     "@language": "en"
+    },
+    {
+     "@value": "研究实验室",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "연구소",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "research-labs",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The institutions where discovery happens and how they are funded and run: CERN, Bell Labs, ARPA, Los Alamos, DeepMind, and the labs behind modern medicine.",
+     "@language": "en"
+    },
+    {
+     "@value": "发现发生的机构，以及它们如何获得资助和运作：CERN、贝尔实验室、ARPA、洛斯阿拉莫斯、DeepMind，以及现代医学背后的实验室。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "발견이 일어나는 기관, 그리고 그곳이 자금을 조달하고 운영되는 방식: CERN, 벨 연구소, ARPA, 로스앨러모스, DeepMind, 그리고 현대 의학을 뒷받침한 연구소들.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/history-of-science/"
+    },
+    {
+     "@id": "https://raskell.io/tags/history-of-technology/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/risk/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Risk",
+     "@language": "en"
+    },
+    {
+     "@value": "风险",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "위험",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "risk",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Uncertainty, fragility, and systems that fail in ways nobody planned for, from markets to theme parks to production.",
+     "@language": "en"
+    },
+    {
+     "@value": "不确定性、脆弱性，以及以无人预料的方式失效的系统，从市场到主题公园再到生产环境。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "불확실성, 취약성, 그리고 아무도 계획하지 않은 방식으로 실패하는 시스템. 시장에서 테마파크, 프로덕션 환경까지.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/reliability/"
+    },
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/existential-risk/"
+    },
+    {
+     "@id": "https://raskell.io/tags/forecasting/"
+    },
+    {
+     "@id": "https://raskell.io/tags/hubris/"
+    },
+    {
+     "@id": "https://raskell.io/tags/insurance/"
+    },
+    {
+     "@id": "https://raskell.io/tags/pandemics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/trust/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/rust/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Rust",
+     "@language": "en"
+    },
+    {
+     "@value": "Rust",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Rust",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "rust",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The systems language most of the projects here are written in.",
+     "@language": "en"
+    },
+    {
+     "@value": "这里大多数项目所使用的系统编程语言。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "이곳 프로젝트 대부분이 작성된 시스템 언어.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/programming-languages/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/pingora/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/science-fiction/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Science fiction",
+     "@language": "en"
+    },
+    {
+     "@value": "科幻",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "SF",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "science-fiction",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcity civilisations, singularities, and stories from the internet read in the same spirit.",
+     "@language": "en"
+    },
+    {
+     "@value": "作为思想实验的小说：克隆恐龙与混沌理论、后稀缺文明、奇点，以及以同样心态阅读的网络故事。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사고 실험으로서의 픽션입니다. 복제된 공룡과 카오스 이론, 탈희소성 문명, 특이점, 그리고 같은 마음으로 읽는 인터넷의 이야기들입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/literature/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#scientific-revolutions",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Scientific revolutions",
+     "@language": "en"
+    },
+    {
+     "@value": "科学革命",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "과학 혁명",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "scientific-revolutions",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Moments when a field's picture of the world changes: the invention of modern science, molecular biology, antisepsis, and the first antibiotics.",
+     "@language": "en"
+    },
+    {
+     "@value": "一个领域的世界图景发生改变的时刻：现代科学的诞生、分子生物学、消毒防腐法，以及最早的抗生素。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "한 분야가 그리는 세계상이 바뀌는 순간: 근대 과학의 발명, 분자생물학, 소독법, 그리고 최초의 항생제.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/philosophy-of-science/"
+    },
+    {
+     "@id": "https://raskell.io/tags/history-of-science/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/self-hosting/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Self-hosting",
+     "@language": "en"
+    },
+    {
+     "@value": "自托管",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "셀프 호스팅",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "self-hosting",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Running your own infrastructure, from a single bare-metal box to community-operated compute.",
+     "@language": "en"
+    },
+    {
+     "@value": "运行自己的基础设施，从一台裸金属服务器到由社区运营的算力。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "자신의 인프라를 직접 운영하는 일. 베어메탈 서버 한 대부터 커뮤니티가 운영하는 컴퓨팅까지.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/platform-automation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/sovereignty/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#self-play",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Self-play",
+     "@language": "en"
+    },
+    {
+     "@value": "自我对弈",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "자기 대국",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "self-play",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A program improving by playing itself: generating its own training data, learning from the outcomes, and testing each generation against the last.",
+     "@language": "en"
+    },
+    {
+     "@value": "程序通过与自己对弈而进步：自己生成训练数据，从结果中学习，并让每一代与上一代对战检验。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "자기 자신과 대국하며 발전하는 프로그램: 스스로 훈련 데이터를 생성하고, 그 결과로부터 학습하며, 각 세대를 이전 세대와 겨루게 해 검증합니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/reinforcement-learning/"
+    },
+    {
+     "@id": "https://raskell.io/tags/game-ai/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/semiconductors/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Semiconductors",
+     "@language": "en"
+    },
+    {
+     "@value": "半导体",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "반도체",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "semiconductors",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Chips and the factories that make them: fabrication, the few companies and places that can do it, and why nations compete for them.",
+     "@language": "en"
+    },
+    {
+     "@value": "芯片以及制造芯片的工厂：制程，少数能够做到的公司与地方，以及各国为何争夺它们。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "칩과 칩을 만드는 공장입니다. 제조 공정, 그것을 해낼 수 있는 몇 안 되는 회사와 지역, 그리고 국가들이 왜 반도체를 두고 경쟁하는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/gpus/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/semiotics/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Semiotics",
+     "@language": "en"
+    },
+    {
+     "@value": "符号学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기호학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "semiotics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Signs and how they carry meaning: symbols, codes and interpretation, and the gap between a sign and what it stands for, in texts, myths and machines.",
+     "@language": "en"
+    },
+    {
+     "@value": "符号及其如何承载意义：象征、编码与诠释，以及符号与其所指之间的距离，无论在文本、神话还是机器之中。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기호가 어떻게 의미를 실어 나르는지를 다룹니다. 상징, 코드, 해석, 그리고 기호와 그것이 가리키는 것 사이의 간극을 텍스트, 신화, 기계에서 살펴봅니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/linguistics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/shogi/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Shogi",
+     "@language": "en"
+    },
+    {
+     "@value": "将棋",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "쇼기",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "shogi",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Japanese chess, where captured pieces return to the board, and where the NNUE networks now inside every strong chess engine were invented.",
+     "@language": "en"
+    },
+    {
+     "@value": "日本的象棋，吃掉的棋子可以重新放回棋盘；如今每个强大国际象棋引擎里的 NNUE 网络就是在这里发明的。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "잡은 말을 다시 판에 놓을 수 있는 일본의 장기입니다. 지금 모든 강한 체스 엔진에 들어 있는 NNUE 신경망이 이 게임에서 발명되었습니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/games/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/simulation/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Simulation",
+     "@language": "en"
+    },
+    {
+     "@value": "模拟",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "시뮬레이션",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "simulation",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Interactive worlds that mimic real ones: societies, economies, neuron cultures, and agents left to evolve on their own.",
+     "@language": "en"
+    },
+    {
+     "@value": "模仿真实世界的交互式世界：社会、经济、神经元培养物，以及任其自行演化的智能体。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "실제 세계를 모방하는 인터랙티브 세계: 사회, 경제, 뉴런 배양체, 그리고 스스로 진화하도록 놓아둔 에이전트.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/complex-systems/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/social-reform/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Social reform",
+     "@language": "en"
+    },
+    {
+     "@value": "社会改革",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사회 개혁",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "social-reform",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Plans to redesign society or the economy, from nineteenth-century utopias to high-modernist states and basic income, and what happened when they met people.",
+     "@language": "en"
+    },
+    {
+     "@value": "重新设计社会或经济的计划，从十九世纪的乌托邦到极端现代主义国家和基本收入，以及它们遇到真实的人之后发生了什么。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사회나 경제를 새로 설계하려는 계획. 19세기 유토피아부터 하이 모더니즘 국가와 기본소득까지, 그리고 그것이 사람들과 만났을 때 벌어진 일.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/policy/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/anarchism/"
+    },
+    {
+     "@id": "https://raskell.io/tags/future-of-work/"
+    },
+    {
+     "@id": "https://raskell.io/tags/high-modernism/"
+    },
+    {
+     "@id": "https://raskell.io/tags/utopias/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/sovereignty/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Sovereignty",
+     "@language": "en"
+    },
+    {
+     "@value": "主权",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "주권",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "sovereignty",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Who controls compute, data, and infrastructure, and in which jurisdiction; Europe's position in particular.",
+     "@language": "en"
+    },
+    {
+     "@value": "谁掌控算力、数据和基础设施，又处于哪个司法管辖区之下；尤其是欧洲的处境。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "누가 어느 관할권에서 컴퓨팅, 데이터, 인프라를 통제하는가. 특히 유럽의 위치.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/data-sovereignty/"
+    },
+    {
+     "@id": "https://raskell.io/tags/europe/"
+    },
+    {
+     "@id": "https://raskell.io/tags/privacy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/self-hosting/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/space/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Space",
+     "@language": "en"
+    },
+    {
+     "@value": "太空",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "우주",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "space",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Astronomy, the cosmos and leaving the planet: interstellar visitors, other worlds, cosmology, and the plans to settle beyond Earth.",
+     "@language": "en"
+    },
+    {
+     "@value": "天文学、宇宙与离开地球：星际访客、其他世界、宇宙学，以及到地球之外定居的种种计划。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "천문학, 우주, 그리고 지구를 떠나는 일입니다. 성간 방문자, 다른 세계, 우주론, 그리고 지구 너머에 정착하려는 계획들을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/physics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/starcraft/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "StarCraft",
+     "@language": "en"
+    },
+    {
+     "@value": "星际争霸",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "스타크래프트",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "starcraft",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The real-time strategy game, Brood War above all: hidden information, thousands of decisions a minute, and the next benchmark after board games.",
+     "@language": "en"
+    },
+    {
+     "@value": "即时战略游戏，尤其是《母巢之战》：信息不完全、每分钟成千上万个决策，也是棋类之后的下一个基准。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "실시간 전략 게임, 그중에서도 브루드 워입니다. 숨겨진 정보, 분당 수천 번의 결정, 그리고 보드게임 다음의 기준점입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/games/"
+    },
+    {
+     "@id": "https://raskell.io/tags/strategy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/strategy/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Strategy",
+     "@language": "en"
+    },
+    {
+     "@value": "战略",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "전략",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "strategy",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Winning against an opponent who adapts: in war, in business, and in games, from Sun Tzu to real-time strategy.",
+     "@language": "en"
+    },
+    {
+     "@value": "战胜一个会随之调整的对手：在战争中、在商业中、在游戏中，从孙子到即时战略游戏。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "적응하는 상대를 이기는 일입니다. 전쟁, 사업, 게임에서, 손자에서 실시간 전략 게임까지 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/geopolitics/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/game-theory/"
+    },
+    {
+     "@id": "https://raskell.io/tags/starcraft/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/surveillance/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Surveillance",
+     "@language": "en"
+    },
+    {
+     "@value": "监控",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "감시",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "surveillance",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Watching people at scale, by states and by platforms: intelligence agencies, tracking for advertising, and what it costs those being watched.",
+     "@language": "en"
+    },
+    {
+     "@value": "国家和平台对人的大规模监视：情报机构、为广告而进行的追踪，以及被监视者为此付出的代价。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "국가와 플랫폼이 사람들을 대규모로 지켜보는 일입니다. 정보기관, 광고를 위한 추적, 그리고 감시당하는 사람들이 치르는 대가를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/privacy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/switzerland/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Switzerland",
+     "@language": "en"
+    },
+    {
+     "@value": "瑞士",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "스위스",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "switzerland",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The country this site is written from: CERN in Geneva, Basel, Swiss innovation as measured and as lived, and Die Zukunft, the Swiss political party I founded.",
+     "@language": "en"
+    },
+    {
+     "@value": "本站写作所在的国家：日内瓦的 CERN、巴塞尔、被衡量的和被亲历的瑞士创新，以及我创立的瑞士政党 Die Zukunft。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "이 사이트가 쓰이는 나라: 제네바의 CERN, 바젤, 수치로 측정되고 또 삶으로 경험되는 스위스의 혁신, 그리고 제가 창립한 스위스 정당 Die Zukunft.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/europe/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/basel/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/synthetic-biology/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Synthetic biology",
+     "@language": "en"
+    },
+    {
+     "@value": "合成生物学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "합성생물학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "synthetic-biology",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Engineering living systems: designing molecules and organisms, growing neurons on chips, and the software that reads and writes biology.",
+     "@language": "en"
+    },
+    {
+     "@value": "以工程方法改造生命系统：设计分子与生物体，在芯片上培养神经元，以及读写生物信息的软件。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "생명 시스템을 공학적으로 다루는 일입니다. 분자와 생물을 설계하고, 칩 위에서 뉴런을 기르고, 생물학을 읽고 쓰는 소프트웨어를 만듭니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/life-sciences/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/technology-races/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Technology races",
+     "@language": "en"
+    },
+    {
+     "@value": "技术竞赛",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기술 경쟁",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "technology-races",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Powers racing to build a technology first, from the bomb and its deterrence to frontier AI and the data it needs.",
+     "@language": "en"
+    },
+    {
+     "@value": "大国竞相率先造出某项技术，从原子弹及其威慑，到前沿 AI 及其所需的数据。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "어떤 기술을 먼저 만들기 위해 경쟁하는 강대국들. 원자폭탄과 그 억지력부터 프런티어 AI와 그것에 필요한 데이터까지.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/geopolitics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/existential-risk/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/commons/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "The commons",
+     "@language": "en"
+    },
+    {
+     "@value": "公地",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "공유지",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "commons",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Resources held in common and the rules that keep them so: common land, open protocols, open data, and the web before the platforms.",
+     "@language": "en"
+    },
+    {
+     "@value": "共同持有的资源以及让它们保持共有的规则：公共土地、开放协议、开放数据，以及平台出现之前的网络。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "공동으로 보유한 자원과 이를 그렇게 유지하는 규칙: 공유 토지, 개방형 프로토콜, 오픈 데이터, 그리고 플랫폼 이전의 웹.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    },
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/democratisation/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/open-web/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "The open web",
+     "@language": "en"
+    },
+    {
+     "@value": "开放网络",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "열린 웹",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "open-web",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The web as a commons: open protocols, small independent sites, and publishing outside the platforms.",
+     "@language": "en"
+    },
+    {
+     "@value": "作为公地的网络：开放协议、小型独立网站，以及在平台之外发布内容。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "공유지로서의 웹: 개방형 프로토콜, 작은 독립 사이트, 그리고 플랫폼 바깥에서의 출판.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/attention-economy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/commons/"
+    },
+    {
+     "@id": "https://raskell.io/tags/decentralisation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/hypertext/"
+    },
+    {
+     "@id": "https://raskell.io/tags/internet-culture/"
+    },
+    {
+     "@id": "https://raskell.io/tags/networking/"
+    },
+    {
+     "@id": "https://raskell.io/tags/open-data/"
+    },
+    {
+     "@id": "https://raskell.io/tags/open-standards/"
+    },
+    {
+     "@id": "https://raskell.io/tags/oss/"
+    },
+    {
+     "@id": "https://raskell.io/tags/webassembly/"
+    },
+    {
+     "@id": "https://raskell.io/tags/zola/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#theology",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Theology",
+     "@language": "en"
+    },
+    {
+     "@value": "神学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "신학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "theology",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Arguments about God: design and chance, faith and doubt, the death of God and its return, and how scripture was read.",
+     "@language": "en"
+    },
+    {
+     "@value": "关于上帝的论证：设计与偶然、信仰与怀疑、上帝之死与回归，以及经典是如何被阅读的。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "신에 관한 논증입니다. 설계와 우연, 믿음과 의심, 신의 죽음과 귀환, 그리고 경전이 어떻게 읽혀 왔는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/religion/"
+    },
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/meta/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "This site",
+     "@language": "en"
+    },
+    {
+     "@value": "关于本站",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "이 사이트",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "meta",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Posts about raskell.io itself: why it exists, how it is built, and where it is going.",
+     "@language": "en"
+    },
+    {
+     "@value": "关于 raskell.io 本身的文章：它为何存在、如何构建，以及将走向何方。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "raskell.io 자체에 관한 글: 이 사이트가 왜 존재하는지, 어떻게 만들어졌는지, 어디로 향하고 있는지.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   }
+  },
+  {
+   "@id": "https://raskell.io/tags/training-data/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Training data",
+     "@language": "en"
+    },
+    {
+     "@value": "训练数据",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "학습 데이터",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "training-data",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "What models learn from: web crawls, books, and licensed or unlicensed corpora; who holds what has not been scraped yet, and on what terms.",
+     "@language": "en"
+    },
+    {
+     "@value": "模型从中学习的东西：网络爬取、书籍，以及已获授权或未获授权的语料库；谁掌握着尚未被抓取的内容，又以什么条件提供。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "모델이 무엇으로부터 학습하는가: 웹 크롤, 책, 라이선스를 받았거나 받지 않은 말뭉치. 그리고 아직 스크레이핑되지 않은 것을 누가 어떤 조건으로 보유하고 있는가.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/machine-learning/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/provenance/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#transhumanism",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Transhumanism",
+     "@language": "en"
+    },
+    {
+     "@value": "超人类主义",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "트랜스휴머니즘",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "transhumanism",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The hope of outgrowing the human body and mind through technology: the singularity, mind uploading, ending death, and the critics of all three.",
+     "@language": "en"
+    },
+    {
+     "@value": "借助技术超越人类身体与心智的愿望：奇点、意识上传、终结死亡，以及对这三者的批评。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기술로 인간의 몸과 마음을 넘어서려는 희망입니다. 특이점, 마음 업로드, 죽음의 극복, 그리고 이 세 가지에 대한 비판을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/augmentation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/tree-search/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Tree search",
+     "@language": "en"
+    },
+    {
+     "@value": "树搜索",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "트리 탐색",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "tree-search",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Looking ahead by expanding a tree of moves: minimax and alpha-beta, Monte Carlo tree search, and the pruning and ordering that make them tractable.",
+     "@language": "en"
+    },
+    {
+     "@value": "通过展开着法树来向前看：极小化极大与 alpha-beta 剪枝、蒙特卡洛树搜索，以及让它们变得可行的剪枝和排序。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "수의 트리를 펼쳐 앞을 내다보는 일: 미니맥스와 알파-베타, 몬테카를로 트리 탐색, 그리고 이를 다룰 만한 규모로 만드는 가지치기와 수 순서 정렬.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/game-ai/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/trust/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Trust",
+     "@language": "en"
+    },
+    {
+     "@value": "信任",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "신뢰",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "trust",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Personal trust and system trust: why people rely on banks, procedures and software they cannot inspect, and how that reliance is earned.",
+     "@language": "en"
+    },
+    {
+     "@value": "人际信任与系统信任：人们为何依赖自己无法查验的银行、流程和软件，以及这种依赖如何赢得。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "개인적 신뢰와 시스템 신뢰입니다. 사람들이 들여다볼 수 없는 은행, 절차, 소프트웨어에 기대는 이유와 그 신뢰가 쌓이는 방식입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/risk/"
+    },
+    {
+     "@id": "https://raskell.io/tags/economics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/type-systems/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Type systems",
+     "@language": "en"
+    },
+    {
+     "@value": "类型系统",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "타입 시스템",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "type-systems",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Types as a cheap, mechanical proof that code does what it says, and why they matter more once machines write the code.",
+     "@language": "en"
+    },
+    {
+     "@value": "类型是一种廉价、机械的证明，表明代码确实做了它声称要做的事；以及为什么当代码由机器编写时，它们变得更加重要。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "코드가 말한 대로 동작한다는 값싸고 기계적인 증명으로서의 타입, 그리고 기계가 코드를 쓰게 될수록 타입이 왜 더 중요해지는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/programming-languages/"
+    },
+    {
+     "@id": "https://raskell.io/tags/formal-methods/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/agent-harness/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/typescript/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "TypeScript",
+     "@language": "en"
+    },
+    {
+     "@value": "TypeScript",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "TypeScript",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "typescript",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "TypeScript on Bun, the language of the Agent Platform Handbook code.",
+     "@language": "en"
+    },
+    {
+     "@value": "运行在 Bun 上的 TypeScript，Agent Platform Handbook 代码所用的语言。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Bun 위에서 실행하는 TypeScript, Agent Platform Handbook 코드의 언어.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/programming-languages/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/united-states/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "United States",
+     "@language": "en"
+    },
+    {
+     "@value": "美国",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "미국",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "united-states",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "America's place in technology and power: where the frontier labs and chips are, its founding ideas, and its race with China.",
+     "@language": "en"
+    },
+    {
+     "@value": "美国在技术与权力中的位置：前沿实验室与芯片所在之地、它的建国理念，以及它与中国的竞赛。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기술과 권력에서 미국이 차지하는 자리입니다. 최전선 연구소와 칩이 있는 곳, 건국의 이념, 그리고 중국과의 경쟁을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/geography/"
+    },
+    {
+     "@id": "https://raskell.io/tags/geopolitics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#utopias",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Utopias",
+     "@language": "en"
+    },
+    {
+     "@value": "乌托邦",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "유토피아",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "utopias",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Designs for a better society, imagined or attempted: colonies, planned economies, post-scarcity civilisations, and what became of them.",
+     "@language": "en"
+    },
+    {
+     "@value": "关于更好社会的设计，无论是想象的还是付诸实践的：殖民地、计划经济、后稀缺文明，以及它们后来的结局。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "상상했거나 실제로 시도한 더 나은 사회의 설계입니다. 정착지, 계획경제, 탈희소성 문명, 그리고 그것들이 어떻게 되었는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/social-reform/"
+    },
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/waf/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "WAF and traffic inspection",
+     "@language": "en"
+    },
+    {
+     "@value": "WAF 与流量检测",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "WAF와 트래픽 검사",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "waf",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Web application firewalls, rule tuning, traffic replay, and inspecting requests without drowning operators.",
+     "@language": "en"
+    },
+    {
+     "@value": "Web 应用防火墙、规则调优、流量回放，以及在不让运维人员淹没其中的前提下检查请求。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "웹 애플리케이션 방화벽, 규칙 튜닝, 트래픽 재생, 그리고 운영자를 압도하지 않으면서 요청을 검사하는 일.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/applied-security/"
+    },
+    {
+     "@id": "https://raskell.io/tags/edge-systems/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/webassembly/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "WebAssembly",
+     "@language": "en"
+    },
+    {
+     "@value": "WebAssembly",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "WebAssembly",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "webassembly",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Portable, sandboxed bytecode for running native-speed code in the browser and beyond.",
+     "@language": "en"
+    },
+    {
+     "@value": "可移植、沙箱化的字节码，用于在浏览器内外以原生速度运行代码。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "브라우저와 그 너머에서 네이티브에 가까운 속도로 코드를 실행하기 위한, 이식 가능하고 샌드박스화된 바이트코드.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/world-history/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "World history",
+     "@language": "en"
+    },
+    {
+     "@value": "世界史",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "세계사",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "world-history",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "History told at the scale of continents and millennia: why societies diverged, and how the world came to look the way it does.",
+     "@language": "en"
+    },
+    {
+     "@value": "以大陆和千年为尺度讲述的历史：各个社会为何走向分化，世界又如何变成今天的样子。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "대륙과 천 년 단위의 규모로 서술한 역사: 사회들은 왜 서로 다른 길을 걸었는가, 그리고 세계는 어떻게 지금의 모습이 되었는가.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/history/"
+    },
+    {
+     "@id": "https://raskell.io/tags/geography/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/zola/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Zola",
+     "@language": "en"
+    },
+    {
+     "@value": "Zola",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Zola",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "zola",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The static site generator this site and several project sites are built with.",
+     "@language": "en"
+    },
+    {
+     "@value": "构建本站和若干项目网站所用的静态网站生成器。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "이 사이트와 여러 프로젝트 사이트를 만드는 데 쓰인 정적 사이트 생성기.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    }
+   ]
+  }
+ ]
+}

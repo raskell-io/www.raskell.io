@@ -1,0 +1,29 @@
+---
+title: "Attention economy"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags/attention-economy/
+graph_id: t:attention-economy
+broader: [economics, open-web]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Attention economy
+
+Platforms that sell attention and optimise for engagement, what that does to the web and to discourse, and the intention economy proposed in its place.
+
+## Broader topics
+
+- [Economics](https://raskell.io/tags/economics.md): Cost, pricing, budgets, and the money side of infrastructure, inference, and innovation.
+- [The open web](https://raskell.io/tags/open-web.md): The web as a commons: open protocols, small independent sites, and publishing outside the platforms.
+
+## Articles
+
+- [Looking back on 2025](https://raskell.io/articles/looking-back-on-2025.md) (2025-12-31): On reading Tim Berners-Lee in Okinawa, and why AI might accidentally save the web from itself.
+
+## Reading
+
+- [Faster](https://raskell.io/reading/#faster) (James Gleick, backlog): How technology sped up daily life, from the elevator door-close button to the minute-by-minute schedule.
+- [Infinite Jest](https://raskell.io/reading/#infinite-jest) (David Foster Wallace, read): A tennis academy, a halfway house, and a film so entertaining it kills, in a near-future North America.
+- [This Is for Everyone](https://raskell.io/articles/the-web-was-the-training-set.md) (Tim Berners-Lee, read, rated 8/10): Read on the shores of Okinawa: the web as a commons, how far what we built drifted from it, and why the models exist at all.

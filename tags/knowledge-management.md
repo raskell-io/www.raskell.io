@@ -1,0 +1,40 @@
+---
+title: "Knowledge management"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags/knowledge-management/
+graph_id: t:knowledge-management
+narrower: [external-memory]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Knowledge management
+
+Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.
+
+## Narrower topics
+
+- [External memory](https://raskell.io/tags/external-memory.md): Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.
+
+## Articles
+
+- [Building IT Intelligence: A Reference Implementation in One Repository](https://raskell.io/articles/building-it-intelligence.md) (2026-11-16): How to build an Enterprise Context Platform from open source parts: ontology, connectors, workflows, store, API, MCP and UI, in one repository you can run.
+- [IT Intelligence: The Missing Data Layer of Enterprise IT](https://raskell.io/articles/it-intelligence.md) (2026-11-04): Business intelligence tells a company how it sells. Nothing tells it how its IT fits together. Why I started building an Enterprise Context Platform.
+- [This Site Is Becoming a Map](https://raskell.io/articles/this-site-is-becoming-a-map.md) (2026-10-15): A blog shows what I wrote last. The new map on raskell.io shows what I keep coming back to, and it is the start of a public second brain.
+- [Memory Is a Write Path](https://raskell.io/articles/memory-is-a-write-path.md) (2026-06-23): Retrieval reads context the project authored. Memory is the agent writing context for its own future sessions, and the write is the part that is dangerous. Why session memory comes free from the transcript, why cross-session memory needs a separate write surface, and how to let an agent remember without letting it corrupt its own ground truth. Part six of The Agent Platform Handbook.
+
+## Notes
+
+- [Memory that dreams](https://raskell.io/notes/memory-that-dreams.md) (2026-11-15): A colleague showed me that agent memory should dream before Anthropic published on it. Replay the day, and check the notes against what happened.
+- [Strategic forgetting](https://raskell.io/notes/strategic-forgetting.md) (2026-10-26): Breunig's prediction for the context problem of 2027: memories that accumulate for months stop helping. Old facts are not deleted, they are contradicted.
+
+## Projects
+
+- [Chronicle of Earth](https://chronicle-of-earth.github.io/): An evidence-linked historical atlas, starting with 1900–2026: choose a place and a date, see what changed, and inspect the evidence behind every assertion. Control, territorial cla…
+- [Human Macroscope](https://human-macroscope.github.io/): A long-term interdisciplinary research project on humans and human collectives across scales: how individual traits, roles, relations, institutions, and cultural transmission combi…
+- [Kurumi](https://kurumi.raskell.io): A local-first, AI-native second brain. Capture notes, links, and meetings, then find them again through wikilinks, backlinks, a graph view, and full-text search. Everything works o…
+
+## Reading
+
+- [Building a Second Brain](https://raskell.io/reading/#building-a-second-brain) (Tiago Forte, read): A method for keeping notes outside your head: capture, organise, distil, and express, with the PARA folders.

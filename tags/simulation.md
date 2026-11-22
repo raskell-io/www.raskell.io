@@ -1,0 +1,39 @@
+---
+title: "Simulation"
+kind: topic
+topic_kind: domain
+url: https://raskell.io/tags/simulation/
+graph_id: t:simulation
+broader: [complex-systems]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Simulation
+
+Interactive worlds that mimic real ones: societies, economies, neuron cultures, and agents left to evolve on their own.
+
+## Broader topics
+
+- [Complex systems](https://raskell.io/tags/complex-systems.md): Emergence and collective dynamics: how simple agents, roles, and rules add up to markets, institutions, and societies.
+
+## Articles
+
+- [Brain Emulation, Read as an Infrastructure Problem](https://raskell.io/articles/brain-emulation-as-an-infrastructure-problem.md) (2026-06-28): An MIT thesis argues brain emulation has crossed into engineering. Read as infrastructure, the numbers describe a workload your AI cluster was not built for.
+
+## Notes
+
+- [Plan, then let go](https://raskell.io/notes/plan-then-execute.md) (2026-11-20): Wargames call it WEGO, agent builders call it plan-then-execute: commit to the whole plan, lock it in, then watch it run without touching it.
+- [Gangsters: Organized Crime, orders for the week](https://raskell.io/notes/orders-for-the-week.md) (2026-11-01): Gangsters: Organized Crime had you plan a week of orders and then watch the city carry them out. I have not played anything like it since.
+
+## Projects
+
+- [Aqueduct](https://github.com/raskell-io/aqueduct): A durable execution engine in Rust, built for the procedures agents write and people approve. Every step is journaled before it counts, so a run survives crashes, restarts and week…
+- [Hotaru](https://hotaru.raskell.io): Simulated neuron cultures on a 60-electrode array play Pong in your browser, as in the DishBrain experiment. Feedback for hits and misses alone did not make them better. Input that…
+- [Terrarium](https://terrarium.raskell.io): A societal simulation engine where LLM-powered agents form emergent civilizations. Each agent has a personality, needs, memories, and beliefs that can be wrong. You set the rules o…
+
+## Reading
+
+- [The Age of Em](https://raskell.io/reading/#the-age-of-em) (Robin Hanson, backlog): An economist works out what a world run by emulated human brains would look like, in detail.
+- [From Worm to Human: Scaling Brain Emulation](https://raskell.io/reading/#from-worm-to-human) (Isaak Freeman, read): A thesis that treats brain emulation as an engineering programme, and whose numbers read like a capacity plan.
+- [State of Brain Emulation Report 2025](https://raskell.io/reading/#state-of-brain-emulation-2025) (Zanichelli, Schons, Freeman, Shiu, and Arkhipov, read): The field's own survey of where connectomics, recording, and modelling stand, and how far apart they still are.

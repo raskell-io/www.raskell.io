@@ -1,0 +1,49 @@
+---
+title: "Future of work"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags/future-of-work/
+graph_id: t:future-of-work
+broader: [economics, social-reform]
+narrower: [multiplayer-work, post-scarcity]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Future of work
+
+What AI does to jobs and livelihoods: the interval before any post-scarcity economy, basic income against basic access, and who gets through the middle.
+
+## Broader topics
+
+- [Economics](https://raskell.io/tags/economics.md): Cost, pricing, budgets, and the money side of infrastructure, inference, and innovation.
+- [Social reform](https://raskell.io/tags/social-reform.md): Plans to redesign society or the economy, from nineteenth-century utopias to high-modernist states and basic income, and what happened when they met people.
+
+## Narrower topics
+
+- [Multiplayer work](https://raskell.io/tags/multiplayer-work.md): People and agents working in one shared, live space, where the conversation and the decisions and artifacts it produces live together.
+- [Post-scarcity](https://raskell.io/tags/post-scarcity.md): What changes when making things costs next to nothing: copied software, AI labour, mission-built machines, and the economies and societies that might follow.
+
+## Articles
+
+- [The Phrase That Stayed](https://raskell.io/articles/review-skin-in-the-game.md) (2026-11-21): I kept one phrase from Taleb's Skin in the Game. Now that code is cheap, I think it names what is left: someone who owns the outcome.
+- [IT Intelligence: The Missing Data Layer of Enterprise IT](https://raskell.io/articles/it-intelligence.md) (2026-11-04): Business intelligence tells a company how it sells. Nothing tells it how its IT fits together. Why I started building an Enterprise Context Platform.
+
+## Notes
+
+- [The perfect employee has nothing to lose](https://raskell.io/notes/the-perfect-employee-has-nothing-to-lose.md) (2026-11-21): Taleb says firms hire employees because employees have a reputation to protect. An AI agent has none, so its owner carries all of it.
+- [The conversation is the workspace](https://raskell.io/notes/the-conversation-is-the-workspace.md) (2026-11-20): Work is moving into shared conversations between several people and several agents, with the decisions and artifacts living inside the conversation.
+- [Something closer to a religion](https://raskell.io/notes/something-closer-to-a-religion.md) (2026-11-14): In 2013 Sam Altman wrote that great founders create something closer to a religion. Karen Hao reads it as a warning; I read it as a forecast.
+- [Small, focused, high-trust](https://raskell.io/notes/small-focused-high-trust.md) (2026-11-14): Altman wanted OpenAI to stay small. Every large group spends more of its work holding itself together, and AI may change that arithmetic.
+- [The tumult in between](https://raskell.io/notes/the-tumult-in-between.md) (2026-10-25): If AI ends in post-scarcity, the dangerous part is the interval: jobs going before goods become nearly free, with no agreed idea of where the ship steers.
+- [The move to the city](https://raskell.io/notes/the-move-to-the-city.md) (2026-10-25): Urbanisation was miserable for the people who lived through it and better for everyone who came after. The argument about AI and work has the same shape.
+- [The agent factory](https://raskell.io/notes/the-agent-factory.md) (2026-10-25): Coding agents on short-lived microVMs, orchestrated like a remote team and working in the same tickets and pull requests as employees. The new work style.
+- [Citizen entrepreneurs](https://raskell.io/notes/citizen-entrepreneurs.md) (2026-10-25): My friend's answer to the transition: with AI, ordinary people can find a business opportunity, build the business, and run it. He built an idea factory.
+
+## Reading
+
+- [Economic Possibilities for our Grandchildren](https://raskell.io/reading/#economic-possibilities-for-our-grandchildren) (John Maynard Keynes, backlog): Keynes's 1930 prediction that a century of growth would solve the economic problem and leave us with leisure.
+- [Four Futures](https://raskell.io/reading/#four-futures) (Peter Frase, backlog): Four possible futures after capitalism, from abundance or scarcity crossed with equality or hierarchy.
+- [The Age of Em](https://raskell.io/reading/#the-age-of-em) (Robin Hanson, backlog): An economist works out what a world run by emulated human brains would look like, in detail.
+- [Die Befreiung der Schweiz](https://raskell.io/reading/#die-befreiung-der-schweiz) (Christian Müller and Daniel Straub, read): The case for an unconditional basic income in Switzerland, from the people who put it to a vote.
+- [Der überflüssige Mensch](https://raskell.io/reading/#der-ueberfluessige-mensch) (Ilija Trojanow, read): On an economy that no longer needs many of the people living in it, and how that is talked about.

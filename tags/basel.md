@@ -1,0 +1,50 @@
+---
+title: "Basel"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags/basel/
+graph_id: t:basel
+broader: [switzerland]
+narrower: [bhc]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Basel
+
+The city this site is written from, on the Rhine where Switzerland meets France and Germany: its pharmaceutical cluster, and the thinkers who lived there, Nietzsche as a professor, Hesse as a child and a bookseller, Jung as a medical student.
+
+## Broader topics
+
+- [Switzerland](https://raskell.io/tags/switzerland.md): The country this site is written from: CERN in Geneva, Basel, Swiss innovation as measured and as lived, and Die Zukunft, the Swiss political party I founded.
+
+## Narrower topics
+
+- [bhc](https://raskell.io/tags/bhc.md): The Basel Haskell Compiler, a clean-slate Haskell compiler written in Rust that checks everything it can, part of Arcanist.
+
+## Articles
+
+- [Patents Per Capita Is a Vanity Metric](https://raskell.io/articles/patents-per-capita-is-a-vanity-metric.md) (2026-05-01): Switzerland tops the Global Innovation Index for the fifteenth year running. As an engineer, that should make you suspicious of the metric, not proud of the country.
+
+## Talks
+
+- [I Stopped Writing Most of My Code](https://raskell.io/talks/iat-13-basel.md) (2026-06-10): Slide deck for IT's ABOUT TECH #13 in Basel. A 15-minute story about what changed for a long-time engineer after Claude Opus 4.5 and Claude Code arrived, and what happens to a backlog of years-old ideas when the bottleneck stops being time.
+
+## Projects
+
+- [Die Zukunft](https://die-zukunft.ch): A new Swiss party for the age of AI and robotics: its own compute and open Swiss models, top talent, production at home, and a dividend for everyone.
+- [bhc](https://arcanist.sh/bhc/): The Basel Haskell Compiler, a clean-slate compiler for the Haskell you already write. Written in Rust, it compiles to native code through LLVM and to WebAssembly, with a runtime pr…
+
+## Reading
+
+- [Das Glasperlenspiel](https://raskell.io/reading/#das-glasperlenspiel) (Hermann Hesse, backlog): A game that connects every field of knowledge, and the man who masters it and then leaves.
+- [Also sprach Zarathustra](https://raskell.io/reading/#also-sprach-zarathustra) (Friedrich Nietzsche, read): Nietzsche's philosophy as a prophet's book: God is dead, and what humans become next.
+- [Siddhartha](https://raskell.io/reading/#siddhartha) (Hermann Hesse, read): Wisdom that cannot be taught, only lived, found at last by a river.
+- [Der Steppenwolf](https://raskell.io/reading/#der-steppenwolf) (Hermann Hesse, read): A man who thinks he is two selves learns that he is many.
+- [Jenseits von Gut und Böse](https://raskell.io/reading/#jenseits-von-gut-und-bose) (Friedrich Nietzsche, read): A suspicion of every morality that presents itself as truth.
+- [Man and His Symbols](https://raskell.io/reading/#man-and-his-symbols) (C. G. Jung, Marie-Louise von Franz, Joseph L. Henderson, Jolande Jacobi and Aniela Jaffé, read): Jung's own introduction to the unconscious, dreams and symbols, written with his closest collaborators for readers without training.
+- [Psychological Types](https://raskell.io/reading/#psychological-types) (C. G. Jung, read): Jung's theory of introversion, extraversion and the four functions, the basis of later typologies such as the Myers-Briggs Type Indicator.
+- [Demian](https://raskell.io/reading/#demian) (Hermann Hesse, read): Growing up as leaving the bright world of the parents and finding your own.
+- [Narziß und Goldmund](https://raskell.io/reading/#narziss-und-goldmund) (Hermann Hesse, read): The thinker and the artist, two ways of living, and the friendship between them.
+- [Die Psychologie von C. G. Jung](https://raskell.io/reading/#die-psychologie-von-c-g-jung) (Jolande Jacobi, read): An introduction to Jung's analytical psychology by one of his closest collaborators, with a foreword by Jung.
+- [Nietzsche](https://raskell.io/reading/#nietzsche-safranski) (Rüdiger Safranski, read): A biography of Nietzsche told through his ideas rather than his days.

@@ -1,0 +1,47 @@
+---
+title: "Machine learning"
+kind: topic
+topic_kind: domain
+url: https://raskell.io/tags/machine-learning/
+graph_id: t:machine-learning
+narrower: [ai-alignment, game-ai, intelligence, neural-networks, reinforcement-learning, training-data]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Machine learning
+
+How models learn from data: the mathematics, the training methods, and what the results can and cannot do.
+
+## Narrower topics
+
+- [AI alignment](https://raskell.io/tags/ai-alignment.md): Making AI systems pursue what their builders and users actually intend, and what happens when they do not.
+- [Game AI](https://raskell.io/tags/game-ai.md): Programs that play games: search, evaluation, learned networks, and how their strength is measured, from chess engines to Go and real-time strategy.
+- [Intelligence](https://raskell.io/tags/intelligence.md): What intelligence is and how it arises, in brains, in neuron cultures, and in machines that learn.
+- [Neural networks](https://raskell.io/tags/neural-networks.md): Layers of weights that learn a function from examples: architectures, activations, quantisation, and running them where the data is.
+- [Reinforcement learning](https://raskell.io/tags/reinforcement-learning.md): Learning from the outcomes of one's own actions: self-play, rewards, and feedback loops that turn experience into skill.
+- [Training data](https://raskell.io/tags/training-data.md): What models learn from: web crawls, books, and licensed or unlicensed corpora; who holds what has not been scraped yet, and on what terms.
+
+## Articles
+
+- [The Original Data Company](https://raskell.io/articles/the-original-data-company.md) (2026-11-01): Insurers say they are not tech companies. Yet an insurer sells a prediction wrapped in a promise, and has since a 1693 life table: the original data company.
+- [Learning to Play](https://raskell.io/articles/learning-to-play.md) (2026-10-25): A chess prodigy's handbook, three old games and one laptop: rebuilding the ideas behind game-playing AI in Rust for a browser on my phone, and measuring them.
+
+## Notes
+
+- [Who contributed to AI](https://raskell.io/notes/who-contributed-to-ai.md) (2026-11-01): A companion piece to Karen Hao's Empire of AI and Sebastian Mallaby's The Infinity Machine: who built AI, where, and which idea led to which product.
+
+## Datasets
+
+- [People of the AI labs, 1955 to 2026](https://raskell.io/data/ai-people.md) (2026-11-01): Who worked where in AI and when, how they were tied to each other, and which idea led to which product, under the paradigms of their time, from two books.
+
+## Reading
+
+- [AI Snake Oil](https://raskell.io/reading/#ai-snake-oil) (Arvind Narayanan and Sayash Kapoor, backlog): Which kinds of AI work and which are sold as working, with tools to tell the difference.
+- [Artificial Intelligence](https://raskell.io/reading/#ai-a-guide-for-thinking-humans) (Melanie Mitchell, backlog): What AI can and cannot do, from vision to language, by a researcher who studies analogy and abstraction.
+- [Deep Learning](https://raskell.io/reading/#deep-learning-foundations-and-concepts) (Christopher M. Bishop and Hugh Bishop, backlog): A textbook on the core ideas of deep learning, from probability and neural networks to transformers and diffusion.
+- [Probabilistic Machine Learning: An Introduction](https://raskell.io/reading/#probabilistic-machine-learning) (Kevin P. Murphy, backlog): Machine learning from a probabilistic point of view, the first of Murphy's two volumes.
+- [Reinforcement Learning: An Introduction](https://raskell.io/reading/#reinforcement-learning-an-introduction) (Richard S. Sutton and Andrew G. Barto, backlog): The standard text on reinforcement learning: bandits, dynamic programming, temporal difference learning, and policy gradients.
+- [The Scaling Era](https://raskell.io/reading/#the-scaling-era) (Dwarkesh Patel, with Gavin Leech, backlog): An oral history of the years when scaling models became the path to AI, in the words of the people building them.
+- [Understanding Deep Learning](https://raskell.io/reading/#understanding-deep-learning) (Simon J. D. Prince, backlog): A modern textbook on deep learning, from the basics through transformers, diffusion models, and reinforcement learning.
+- [Why Machines Learn](https://raskell.io/reading/#why-machines-learn) (Anil Ananthaswamy, backlog): The mathematics behind machine learning, from the perceptron to deep networks, with the people who found it.

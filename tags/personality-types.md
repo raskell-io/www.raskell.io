@@ -1,0 +1,23 @@
+---
+title: "Personality types"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags#personality-types
+graph_id: t:personality-types
+broader: [psychology]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Personality types
+
+Typologies of character: Jung's types and cognitive functions, MBTI, the Enneagram, astrology, and what such maps capture and miss.
+
+## Broader topics
+
+- [Psychology](https://raskell.io/tags/psychology.md): How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.
+
+## Reading
+
+- [Psychological Types](https://raskell.io/reading/#psychological-types) (C. G. Jung, read): Jung's theory of introversion, extraversion and the four functions, the basis of later typologies such as the Myers-Briggs Type Indicator.
+- [Die Psychologie von C. G. Jung](https://raskell.io/reading/#die-psychologie-von-c-g-jung) (Jolande Jacobi, read): An introduction to Jung's analytical psychology by one of his closest collaborators, with a foreword by Jung.
