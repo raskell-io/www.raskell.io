@@ -29,10 +29,6 @@ LLM agents as software: the loop, tools, context, memory, sandboxes, and the pla
 
 ## Articles
 
-- [Your Agents Are a Cluster](https://raskell.io/articles/your-agents-are-a-cluster.md) (2026-12-15): Multi-agent systems fail the way distributed systems fail: stale context, split decisions, false reports. The fixes are decades old.
-- [Context Is King: The Layer That Makes a Model Yours](https://raskell.io/articles/context-is-king.md) (2026-12-01): Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents.
-- [The Run Outlives the Process](https://raskell.io/articles/the-run-outlives-the-process.md) (2026-11-26): Processes die mid-run. This part journals every model response and tool result, so a run resumes after a crash, and waits a week for an approval, without repeating anything.
-- [Agent Experience: The Third Reader of Everything You Build](https://raskell.io/articles/agent-experience.md) (2026-11-24): UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern.
 - [The Phrase That Stayed](https://raskell.io/articles/review-skin-in-the-game.md) (2026-11-21): I kept one phrase from Taleb's Skin in the Game. Now that code is cheap, I think it names what is left: someone who owns the outcome.
 - [The Constraint Moves: A Day at Agentic Engineering Days Zurich](https://raskell.io/articles/agentic-engineering-days-zurich-2026.md) (2026-11-20): Seven talks at Agentic Engineering Days Zurich 2026, and the thread through them: agents do not remove a constraint, they move it somewhere else.
 - [The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share](https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal.md) (2026-11-19): How I would build an enterprise platform many teams share: Next.js in front, a Go API and CLI, and Temporal running the connectors.

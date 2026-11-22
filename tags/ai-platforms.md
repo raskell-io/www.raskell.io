@@ -20,8 +20,6 @@ The shared foundation an organisation builds AI on: model gateways, agent runtim
 
 ## Articles
 
-- [Your Agents Are a Cluster](https://raskell.io/articles/your-agents-are-a-cluster.md) (2026-12-15): Multi-agent systems fail the way distributed systems fail: stale context, split decisions, false reports. The fixes are decades old.
-- [The Run Outlives the Process](https://raskell.io/articles/the-run-outlives-the-process.md) (2026-11-26): Processes die mid-run. This part journals every model response and tool result, so a run resumes after a crash, and waits a week for an approval, without repeating anything.
 - [The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share](https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal.md) (2026-11-19): How I would build an enterprise platform many teams share: Next.js in front, a Go API and CLI, and Temporal running the connectors.
 - [Evaluation Closes the Loop](https://raskell.io/articles/evaluation-closes-the-loop.md) (2026-11-12): A trace shows what an agent did, not whether it was right. This part scores the agent against known cases and fails the build when a passing case breaks.
 - [Observability Is Not Logging](https://raskell.io/articles/observability-is-not-logging.md) (2026-10-20): A cost total says nothing about how a run went. This part turns each agent run into a trace: which turn escalated, which tool failed, where the money went.

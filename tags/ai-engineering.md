@@ -19,8 +19,6 @@ AI as an engineering tool: coding agents, AI-authored code, and what programming
 
 ## Articles
 
-- [Your Agents Are a Cluster](https://raskell.io/articles/your-agents-are-a-cluster.md) (2026-12-15): Multi-agent systems fail the way distributed systems fail: stale context, split decisions, false reports. The fixes are decades old.
-- [Agent Experience: The Third Reader of Everything You Build](https://raskell.io/articles/agent-experience.md) (2026-11-24): UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern.
 - [Almost Irrelevant: Choosing a Language When Agents Write the Code](https://raskell.io/articles/almost-irrelevant.md) (2026-11-19): When agents write most of the code, the language matters less than it did, but not nothing. What Rust, Go, Elixir and Haskell still buy you.
 - [The Behavioural Turn in Software Engineering](https://raskell.io/articles/the-behavioural-turn.md) (2026-11-05): Moving from assembly to C changed what we read. Coding agents change whether we read. What psychology learned about black boxes, and what it got wrong.
 - [The Proof You Only Have to Write Once](https://raskell.io/articles/the-proof-you-only-have-to-write-once.md) (2026-06-19): Generation is cheap, so verification is the bottleneck — and we throw the verification away every time. What if a proof, once written, could be named, shared, and vouched for? A content-addressed commons for verified Haskell, and the move I left for after the semantic-artifact trilogy.

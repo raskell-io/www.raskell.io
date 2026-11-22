@@ -26,7 +26,6 @@ Biology and medicine: how living systems work, and how we learn to measure, mode
 
 ## Articles
 
-- [I Stopped Consuming](https://raskell.io/articles/i-stopped-consuming.md) (2026-12-08): I stopped renting my entertainment and started building it, and it made me the polymath I always wanted to be. It is the most fun I have had.
 - [Its Own Metaphor](https://raskell.io/articles/review-how-life-works.md) (2026-11-14): Philip Ball's How Life Works is the popular science book I wish every other one were: deep, clear, and honest about how we came to know what we know.
 
 ## Notes

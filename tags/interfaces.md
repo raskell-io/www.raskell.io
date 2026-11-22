@@ -24,10 +24,6 @@ Where people meet machines, from command lines to chat and voice, and the goal o
 - [Agent experience](https://raskell.io/tags/agent-experience.md): How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.
 - [Multiplayer work](https://raskell.io/tags/multiplayer-work.md): People and agents working in one shared, live space, where the conversation and the decisions and artifacts it produces live together.
 
-## Articles
-
-- [Agent Experience: The Third Reader of Everything You Build](https://raskell.io/articles/agent-experience.md) (2026-11-24): UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern.
-
 ## Notes
 
 - [The most intolerant wins](https://raskell.io/notes/the-most-intolerant-wins.md) (2026-11-21): Taleb's minority rule: a strict few win when the flexible many do not mind. It is how formats, standards, and this site's files for agents spread.

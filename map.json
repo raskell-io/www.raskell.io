@@ -2,14 +2,14 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-11-22T10:40:12+00:00",
+ "generated": "2026-11-22T15:32:38+00:00",
  "description": "Articles, notes, talks, datasets, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 556,
-  "links": 2642,
+  "nodes": 551,
+  "links": 2566,
   "kinds": {
-   "article": 62,
+   "article": 57,
    "note": 78,
    "talk": 1,
    "dataset": 2,
@@ -22,12 +22,12 @@
    "hub": 6
   },
   "relations": {
-   "about": 1667,
+   "about": 1635,
    "broader": 229,
-   "part_of": 15,
+   "part_of": 14,
    "in_category": 6,
-   "links_to": 392,
-   "mentions": 139,
+   "links_to": 361,
+   "mentions": 127,
    "in_group": 35,
    "related": 8,
    "discusses": 68,
@@ -52,66 +52,6 @@
  },
  "nodes": [
   {
-   "id": "a:/articles/your-agents-are-a-cluster/",
-   "kind": "article",
-   "label": "Your Agents Are a Cluster",
-   "url": "https://raskell.io/articles/your-agents-are-a-cluster/",
-   "meta": "2026-12-15 · 16 min",
-   "description": "Multi-agent systems fail the way distributed systems fail: stale context, split decisions, false reports. The fixes are decades old.",
-   "date": "2026-12-15",
-   "minutes": 16,
-   "markdown": "https://raskell.io/articles/your-agents-are-a-cluster.md",
-   "degree": 9
-  },
-  {
-   "id": "a:/articles/i-stopped-consuming/",
-   "kind": "article",
-   "label": "I Stopped Consuming",
-   "url": "https://raskell.io/articles/i-stopped-consuming/",
-   "meta": "2026-12-08 · 11 min",
-   "description": "I stopped renting my entertainment and started building it, and it made me the polymath I always wanted to be. It is the most fun I have had.",
-   "date": "2026-12-08",
-   "minutes": 11,
-   "markdown": "https://raskell.io/articles/i-stopped-consuming.md",
-   "degree": 26
-  },
-  {
-   "id": "a:/articles/context-is-king/",
-   "kind": "article",
-   "label": "Context Is King: The Layer That Makes a Model Yours",
-   "url": "https://raskell.io/articles/context-is-king/",
-   "meta": "2026-12-01 · 21 min",
-   "description": "Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents.",
-   "date": "2026-12-01",
-   "minutes": 21,
-   "markdown": "https://raskell.io/articles/context-is-king.md",
-   "degree": 13
-  },
-  {
-   "id": "a:/articles/the-run-outlives-the-process/",
-   "kind": "article",
-   "label": "The Run Outlives the Process",
-   "url": "https://raskell.io/articles/the-run-outlives-the-process/",
-   "meta": "2026-11-26 · 18 min",
-   "description": "Processes die mid-run. This part journals every model response and tool result, so a run resumes after a crash, and waits a week for an approval, without repeating anything.",
-   "date": "2026-11-26",
-   "minutes": 18,
-   "markdown": "https://raskell.io/articles/the-run-outlives-the-process.md",
-   "degree": 10
-  },
-  {
-   "id": "a:/articles/agent-experience/",
-   "kind": "article",
-   "label": "Agent Experience: The Third Reader of Everything You Build",
-   "url": "https://raskell.io/articles/agent-experience/",
-   "meta": "2026-11-24 · 26 min",
-   "description": "UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern.",
-   "date": "2026-11-24",
-   "minutes": 26,
-   "markdown": "https://raskell.io/articles/agent-experience.md",
-   "degree": 16
-  },
-  {
    "id": "a:/articles/review-a-brief-history-of-intelligence/",
    "kind": "article",
    "label": "Five Breakthroughs and a Dishwasher",
@@ -123,7 +63,7 @@
    "minutes": 20,
    "review_of": "a-brief-history-of-intelligence",
    "markdown": "https://raskell.io/articles/review-a-brief-history-of-intelligence.md",
-   "degree": 17
+   "degree": 16
   },
   {
    "id": "a:/articles/review-skin-in-the-game/",
@@ -137,7 +77,7 @@
    "minutes": 11,
    "review_of": "skin-in-the-game",
    "markdown": "https://raskell.io/articles/review-skin-in-the-game.md",
-   "degree": 22
+   "degree": 21
   },
   {
    "id": "a:/articles/agentic-engineering-days-zurich-2026/",
@@ -156,12 +96,12 @@
    "kind": "article",
    "label": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
    "url": "https://raskell.io/articles/almost-irrelevant/",
-   "meta": "2026-11-19 · 28 min",
+   "meta": "2026-11-19 · 27 min",
    "description": "When agents write most of the code, the language matters less than it did, but not nothing. What Rust, Go, Elixir and Haskell still buy you.",
    "date": "2026-11-19",
-   "minutes": 28,
+   "minutes": 27,
    "markdown": "https://raskell.io/articles/almost-irrelevant.md",
-   "degree": 29
+   "degree": 28
   },
   {
    "id": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
@@ -173,7 +113,7 @@
    "date": "2026-11-19",
    "minutes": 21,
    "markdown": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal.md",
-   "degree": 15
+   "degree": 13
   },
   {
    "id": "a:/articles/the-solo-stack-elixir-and-phoenix/",
@@ -197,7 +137,7 @@
    "date": "2026-11-16",
    "minutes": 27,
    "markdown": "https://raskell.io/articles/building-it-intelligence.md",
-   "degree": 17
+   "degree": 15
   },
   {
    "id": "a:/articles/review-empire-of-ai/",
@@ -225,7 +165,7 @@
    "minutes": 10,
    "review_of": "how-life-works",
    "markdown": "https://raskell.io/articles/review-how-life-works.md",
-   "degree": 14
+   "degree": 13
   },
   {
    "id": "a:/articles/evaluation-closes-the-loop/",
@@ -237,7 +177,7 @@
    "date": "2026-11-12",
    "minutes": 14,
    "markdown": "https://raskell.io/articles/evaluation-closes-the-loop.md",
-   "degree": 13
+   "degree": 11
   },
   {
    "id": "a:/articles/the-behavioural-turn/",
@@ -273,7 +213,7 @@
    "date": "2026-11-04",
    "minutes": 50,
    "markdown": "https://raskell.io/articles/it-intelligence.md",
-   "degree": 27
+   "degree": 25
   },
   {
    "id": "a:/articles/the-original-data-company/",
@@ -297,7 +237,7 @@
    "date": "2026-10-31",
    "minutes": 51,
    "markdown": "https://raskell.io/articles/the-river-and-the-canal.md",
-   "degree": 40
+   "degree": 39
   },
   {
    "id": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
@@ -371,7 +311,7 @@
    "date": "2026-10-25",
    "minutes": 22,
    "markdown": "https://raskell.io/articles/learning-to-play.md",
-   "degree": 25
+   "degree": 24
   },
   {
    "id": "a:/articles/the-web-was-the-training-set/",
@@ -409,7 +349,7 @@
    "date": "2026-10-15",
    "minutes": 9,
    "markdown": "https://raskell.io/articles/this-site-is-becoming-a-map.md",
-   "degree": 19
+   "degree": 18
   },
   {
    "id": "a:/articles/the-bill-is-part-of-the-loop/",
@@ -493,7 +433,7 @@
    "date": "2026-06-17",
    "minutes": 16,
    "markdown": "https://raskell.io/articles/retrieval-is-a-tool-not-a-layer.md",
-   "degree": 13
+   "degree": 12
   },
   {
    "id": "a:/articles/context-is-the-product/",
@@ -505,7 +445,7 @@
    "date": "2026-06-13",
    "minutes": 26,
    "markdown": "https://raskell.io/articles/context-is-the-product.md",
-   "degree": 21
+   "degree": 19
   },
   {
    "id": "a:/articles/tools-how-agents-actually-do-things/",
@@ -529,7 +469,7 @@
    "date": "2026-06-05",
    "minutes": 16,
    "markdown": "https://raskell.io/articles/your-agent-wants-root.md",
-   "degree": 14
+   "degree": 13
   },
   {
    "id": "a:/articles/what-an-agent-actually-is/",
@@ -637,7 +577,7 @@
    "date": "2026-04-16",
    "minutes": 19,
    "markdown": "https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management.md",
-   "degree": 15
+   "degree": 14
   },
   {
    "id": "a:/articles/why-we-built-a-haskell-package-manager-in-rust/",
@@ -825,7 +765,7 @@
    "description": "Turn structures from German-style board games, read as agent architectures: role selection, worker placement, auctions, deck-building, automa.",
    "date": "2026-11-21",
    "markdown": "https://raskell.io/notes/board-games-already-solved-agent-coordination.md",
-   "degree": 9
+   "degree": 7
   },
   {
    "id": "a:/notes/bureaucracy-separates-people-from-consequences/",
@@ -880,7 +820,7 @@
    "description": "Max Bennett explains neural networks with the nose. For the brain, smell is the easiest pattern to recognise; for machines, the hardest sense to build.",
    "date": "2026-11-21",
    "markdown": "https://raskell.io/notes/smell-is-pattern-recognition.md",
-   "degree": 9
+   "degree": 8
   },
   {
    "id": "a:/notes/the-most-intolerant-wins/",
@@ -990,7 +930,7 @@
    "description": "A colleague showed me that agent memory should dream before Anthropic published on it. Replay the day, and check the notes against what happened.",
    "date": "2026-11-15",
    "markdown": "https://raskell.io/notes/memory-that-dreams.md",
-   "degree": 7
+   "degree": 6
   },
   {
    "id": "a:/notes/the-model-goes-to-whoever-sees-the-road/",
@@ -1265,7 +1205,7 @@
    "description": "My twenty-five greatest games of all time as one chart, from Phantasy Star Online to Anno 1602.",
    "date": "2026-11-03",
    "markdown": "https://raskell.io/notes/goat-games.md",
-   "degree": 5
+   "degree": 4
   },
   {
    "id": "a:/notes/who-built-the-web/",
@@ -1540,7 +1480,7 @@
    "description": "In 2026 the backlog of ideas I carried for years is turning into things that exist. On why this year feels like a window that will not stay open.",
    "date": "2026-10-25",
    "markdown": "https://raskell.io/notes/ideas-stop-waiting.md",
-   "degree": 10
+   "degree": 9
   },
   {
    "id": "a:/notes/power-in-the-good-sense/",
@@ -1551,7 +1491,7 @@
    "description": "The right word for what AI gives an individual builder is power, meant as capability rather than domination. It is refreshing to say so.",
    "date": "2026-10-25",
    "markdown": "https://raskell.io/notes/power-in-the-good-sense.md",
-   "degree": 10
+   "degree": 9
   },
   {
    "id": "a:/notes/the-agent-factory/",
@@ -1745,26 +1685,15 @@
    "degree": 3
   },
   {
-   "id": "t:agent-experience",
-   "kind": "tag",
-   "label": "Agent experience",
-   "url": "https://raskell.io/tags/agent-experience/",
-   "meta": "Concept · 2 pages",
-   "description": "How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.",
-   "topic_kind": "concept",
-   "pages": 2,
-   "degree": 5
-  },
-  {
    "id": "t:agent-harness",
    "kind": "tag",
    "label": "Agent harness",
    "url": "https://raskell.io/tags/agent-harness/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 5 pages",
    "description": "The software around a model that turns it into an agent: the loop, the action surface, typed contracts, state, and how much of it is ordinary code.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 8
+   "pages": 5,
+   "degree": 7
   },
   {
    "id": "t:agent-identity",
@@ -1793,11 +1722,11 @@
    "kind": "tag",
    "label": "Agents",
    "url": "https://raskell.io/tags/agents/",
-   "meta": "Concept · 51 pages",
+   "meta": "Concept · 47 pages",
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
-   "pages": 51,
-   "degree": 63
+   "pages": 47,
+   "degree": 59
   },
   {
    "id": "t:ai-alignment",
@@ -1815,11 +1744,11 @@
    "kind": "tag",
    "label": "AI-assisted engineering",
    "url": "https://raskell.io/tags/ai-engineering/",
-   "meta": "Domain · 19 pages",
+   "meta": "Domain · 17 pages",
    "description": "AI as an engineering tool: coding agents, AI-authored code, and what programming becomes when models write most of it.",
    "topic_kind": "domain",
-   "pages": 19,
-   "degree": 20
+   "pages": 17,
+   "degree": 18
   },
   {
    "id": "t:ai-for-ops",
@@ -1837,11 +1766,11 @@
    "kind": "tag",
    "label": "AI platforms",
    "url": "https://raskell.io/tags/ai-platforms/",
-   "meta": "Domain · 13 pages",
+   "meta": "Domain · 11 pages",
    "description": "The shared foundation an organisation builds AI on: model gateways, agent runtimes, governance, observability, and the operating model around them.",
    "topic_kind": "domain",
-   "pages": 13,
-   "degree": 17
+   "pages": 11,
+   "degree": 15
   },
   {
    "id": "t:applied-security",
@@ -1870,22 +1799,22 @@
    "kind": "tag",
    "label": "Attention economy",
    "url": "https://raskell.io/tags/attention-economy/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 1 page",
    "description": "Platforms that sell attention and optimise for engagement, what that does to the web and to discourse, and the intention economy proposed in its place.",
    "topic_kind": "concept",
-   "pages": 2,
-   "degree": 7
+   "pages": 1,
+   "degree": 6
   },
   {
    "id": "t:augmentation",
    "kind": "tag",
    "label": "Augmentation",
    "url": "https://raskell.io/tags/augmentation/",
-   "meta": "Concept · 11 pages",
+   "meta": "Concept · 10 pages",
    "description": "Computers that extend what people can do instead of replacing them: Licklider's symbiosis, Kasparov's centaur chess, and working alongside coding agents.",
    "topic_kind": "concept",
-   "pages": 11,
-   "degree": 20
+   "pages": 10,
+   "degree": 19
   },
   {
    "id": "t:basel",
@@ -2024,11 +1953,11 @@
    "kind": "tag",
    "label": "Context engineering",
    "url": "https://raskell.io/tags/context-engineering/",
-   "meta": "Concept · 17 pages",
+   "meta": "Concept · 15 pages",
    "description": "Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.",
    "topic_kind": "concept",
-   "pages": 17,
-   "degree": 20
+   "pages": 15,
+   "degree": 18
   },
   {
    "id": "t:cryptocurrency",
@@ -2101,33 +2030,33 @@
    "kind": "tag",
    "label": "Developer tooling",
    "url": "https://raskell.io/tags/developer-tooling/",
-   "meta": "Concept · 9 pages",
+   "meta": "Concept · 8 pages",
    "description": "Package managers, build tools, CLIs, and the daily toolchain an engineer actually touches.",
    "topic_kind": "concept",
-   "pages": 9,
-   "degree": 18
+   "pages": 8,
+   "degree": 17
   },
   {
    "id": "t:distributed-systems",
    "kind": "tag",
    "label": "Distributed systems",
    "url": "https://raskell.io/tags/distributed-systems/",
-   "meta": "Domain · 6 pages",
+   "meta": "Domain · 5 pages",
    "description": "Replication, coordination, and consistency across machines that fail independently.",
    "topic_kind": "domain",
-   "pages": 6,
-   "degree": 17
+   "pages": 5,
+   "degree": 16
   },
   {
    "id": "t:durable-execution",
    "kind": "tag",
    "label": "Durable execution",
    "url": "https://raskell.io/tags/durable-execution/",
-   "meta": "Technology · 6 pages",
+   "meta": "Technology · 5 pages",
    "description": "Workflow engines that keep long-running processes alive through crashes and deployments, with a journal of every step: Temporal, Restate and their kin.",
    "topic_kind": "technology",
-   "pages": 6,
-   "degree": 9
+   "pages": 5,
+   "degree": 8
   },
   {
    "id": "t:economics",
@@ -2255,11 +2184,11 @@
    "kind": "tag",
    "label": "External memory",
    "url": "https://raskell.io/tags/external-memory/",
-   "meta": "Concept · 9 pages",
+   "meta": "Concept · 8 pages",
    "description": "Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.",
    "topic_kind": "concept",
-   "pages": 9,
-   "degree": 19
+   "pages": 8,
+   "degree": 18
   },
   {
    "id": "t:factories",
@@ -2321,11 +2250,11 @@
    "kind": "tag",
    "label": "Future of work",
    "url": "https://raskell.io/tags/future-of-work/",
-   "meta": "Concept · 12 pages",
+   "meta": "Concept · 11 pages",
    "description": "What AI does to jobs and livelihoods: the interval before any post-scarcity economy, basic income against basic access, and who gets through the middle.",
    "topic_kind": "concept",
-   "pages": 12,
-   "degree": 21
+   "pages": 11,
+   "degree": 20
   },
   {
    "id": "t:game-ai",
@@ -2365,11 +2294,11 @@
    "kind": "tag",
    "label": "Games",
    "url": "https://raskell.io/tags/games/",
-   "meta": "Domain · 6 pages",
+   "meta": "Domain · 5 pages",
    "description": "Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.",
    "topic_kind": "domain",
-   "pages": 6,
-   "degree": 22
+   "pages": 5,
+   "degree": 21
   },
   {
    "id": "t:genetics",
@@ -2552,11 +2481,11 @@
    "kind": "tag",
    "label": "Interfaces",
    "url": "https://raskell.io/tags/interfaces/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 3 pages",
    "description": "Where people meet machines, from command lines to chat and voice, and the goal of an interface so natural that it disappears.",
    "topic_kind": "concept",
-   "pages": 4,
-   "degree": 8
+   "pages": 3,
+   "degree": 7
   },
   {
    "id": "t:internet-culture",
@@ -2585,11 +2514,11 @@
    "kind": "tag",
    "label": "Knowledge management",
    "url": "https://raskell.io/tags/knowledge-management/",
-   "meta": "Concept · 13 pages",
+   "meta": "Concept · 12 pages",
    "description": "Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.",
    "topic_kind": "concept",
-   "pages": 13,
-   "degree": 18
+   "pages": 12,
+   "degree": 17
   },
   {
    "id": "t:kubernetes",
@@ -2629,22 +2558,22 @@
    "kind": "tag",
    "label": "Legibility",
    "url": "https://raskell.io/tags/legibility/",
-   "meta": "Concept · 7 pages",
+   "meta": "Concept · 6 pages",
    "description": "Making a complex system readable from above: what the measure captures, what it erases, and what breaks when the map replaces the territory.",
    "topic_kind": "concept",
-   "pages": 7,
-   "degree": 13
+   "pages": 6,
+   "degree": 12
   },
   {
    "id": "t:life-sciences",
    "kind": "tag",
    "label": "Life sciences",
    "url": "https://raskell.io/tags/life-sciences/",
-   "meta": "Domain · 5 pages",
+   "meta": "Domain · 4 pages",
    "description": "Biology and medicine: how living systems work, and how we learn to measure, model, and treat them.",
    "topic_kind": "domain",
-   "pages": 5,
-   "degree": 28
+   "pages": 4,
+   "degree": 27
   },
   {
    "id": "t:linguistics",
@@ -2673,11 +2602,11 @@
    "kind": "tag",
    "label": "Local-first",
    "url": "https://raskell.io/tags/local-first/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 4 pages",
    "description": "Software that keeps data on your devices and syncs through CRDTs, with the network as an optimisation.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 10
+   "pages": 4,
+   "degree": 8
   },
   {
    "id": "t:machine-learning",
@@ -3003,11 +2932,11 @@
    "kind": "tag",
    "label": "Provenance",
    "url": "https://raskell.io/tags/provenance/",
-   "meta": "Concept · 9 pages",
+   "meta": "Concept · 8 pages",
    "description": "Where something came from and who vouches for it: signed media, rights-clear training data, and artifacts that carry their own history.",
    "topic_kind": "concept",
-   "pages": 9,
-   "degree": 15
+   "pages": 8,
+   "degree": 14
   },
   {
    "id": "t:psychology",
@@ -3036,11 +2965,11 @@
    "kind": "tag",
    "label": "Reliability",
    "url": "https://raskell.io/tags/reliability/",
-   "meta": "Domain · 5 pages",
+   "meta": "Domain · 3 pages",
    "description": "Failure modes, operability, and keeping systems up when the inputs and the dependencies misbehave.",
    "topic_kind": "domain",
-   "pages": 5,
-   "degree": 15
+   "pages": 3,
+   "degree": 13
   },
   {
    "id": "t:religion",
@@ -3168,11 +3097,11 @@
    "kind": "tag",
    "label": "Simulation",
    "url": "https://raskell.io/tags/simulation/",
-   "meta": "Domain · 4 pages",
+   "meta": "Domain · 3 pages",
    "description": "Interactive worlds that mimic real ones: societies, economies, neuron cultures, and agents left to evolve on their own.",
    "topic_kind": "domain",
-   "pages": 4,
-   "degree": 11
+   "pages": 3,
+   "degree": 10
   },
   {
    "id": "t:social-reform",
@@ -3322,11 +3251,11 @@
    "kind": "tag",
    "label": "TypeScript",
    "url": "https://raskell.io/tags/typescript/",
-   "meta": "Technology · 11 pages",
+   "meta": "Technology · 10 pages",
    "description": "TypeScript on Bun, the language of the Agent Platform Handbook code.",
    "topic_kind": "technology",
-   "pages": 11,
-   "degree": 15
+   "pages": 10,
+   "degree": 14
   },
   {
    "id": "t:united-states",
@@ -3382,6 +3311,17 @@
    "topic_kind": "technology",
    "pages": 2,
    "degree": 5
+  },
+  {
+   "id": "t:agent-experience",
+   "kind": "tag",
+   "label": "Agent experience",
+   "url": "https://raskell.io/tags#agent-experience",
+   "meta": "Concept · no pages yet",
+   "description": "How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.",
+   "topic_kind": "concept",
+   "pages": 0,
+   "degree": 3
   },
   {
    "id": "t:anarchism",
@@ -3649,8 +3589,8 @@
    "kind": "series",
    "label": "The Agent Platform Handbook",
    "url": "https://raskell.io/series/the-agent-platform-handbook/",
-   "meta": "11 parts",
-   "degree": 11
+   "meta": "10 parts",
+   "degree": 10
   },
   {
    "id": "c:reviews",
@@ -3681,7 +3621,7 @@
    "description": "Bioinformatics notebooks that actually re-run. Write, run, and share analyses that execute in your browser on WebAssembly, with nothing to install. Every notebook, dataset, and out…",
    "slug": "cyanea",
    "status": "live",
-   "degree": 15
+   "degree": 14
   },
   {
    "id": "p:humankind",
@@ -3758,7 +3698,7 @@
    "description": "A durable execution engine in Rust, built for the procedures agents write and people approve. Every step is journaled before it counts, so a run survives crashes, restarts and week…",
    "slug": "aqueduct",
    "status": "early",
-   "degree": 14
+   "degree": 12
   },
   {
    "id": "p:refrakt",
@@ -3868,7 +3808,7 @@
    "description": "A societal simulation engine where LLM-powered agents form emergent civilizations. Each agent has a personality, needs, memories, and beliefs that can be wrong. You set the rules o…",
    "slug": "terrarium",
    "status": "dev",
-   "degree": 12
+   "degree": 11
   },
   {
    "id": "p:hotaru",
@@ -3879,7 +3819,7 @@
    "description": "Simulated neuron cultures on a 60-electrode array play Pong in your browser, as in the DishBrain experiment. Feedback for hits and misses alone did not make them better. Input that…",
    "slug": "hotaru",
    "status": "live",
-   "degree": 16
+   "degree": 15
   },
   {
    "id": "p:kishi",
@@ -3890,7 +3830,7 @@
    "description": "Chess, shogi and Go against engines written in Rust and compiled to WebAssembly. They play in the browser on your own device, offline, from novice to full strength, on a quiet boar…",
    "slug": "kishi",
    "status": "live",
-   "degree": 19
+   "degree": 18
   },
   {
    "id": "p:sango",
@@ -3934,7 +3874,7 @@
    "description": "Ambient soundscape platform. composable, location-aware, AI-powered background music.",
    "slug": "driftscape",
    "status": "dev",
-   "degree": 4
+   "degree": 3
   },
   {
    "id": "p:robogym",
@@ -3945,7 +3885,7 @@
    "description": "Rust/Bevy PWA for training robotic agents. Democratizing robotics through browser-based simulation.",
    "slug": "robogym",
    "status": "early",
-   "degree": 3
+   "degree": 2
   },
   {
    "id": "p:awesomeify",
@@ -3978,7 +3918,7 @@
    "description": "A reading-first language-learning app for Chinese, Japanese, Korean, and Hebrew. It trains recognition, pronunciation, listening, context, and recall separately, with spaced repeti…",
    "slug": "manabi",
    "status": "live",
-   "degree": 9
+   "degree": 8
   },
   {
    "id": "p:kurumi",
@@ -3989,7 +3929,7 @@
    "description": "A local-first, AI-native second brain. Capture notes, links, and meetings, then find them again through wikilinks, backlinks, a graph view, and full-text search. Everything works o…",
    "slug": "kurumi",
    "status": "live",
-   "degree": 14
+   "degree": 13
   },
   {
    "id": "p:paw-and-claw",
@@ -4000,7 +3940,7 @@
    "description": "A turn-based strategy game in the spirit of Advance Wars, fought by woodland armies. Raccoons, badgers, lions, red pandas, and moles fight over every thicket and creek. Built in Ru…",
    "slug": "paw-and-claw",
    "status": "live",
-   "degree": 7
+   "degree": 6
   },
   {
    "id": "p:rainbow-river",
@@ -4011,7 +3951,7 @@
    "description": "A fishing game in the style of the 32-bit handhelds, inspired by The Legend of the River King. Walk the river, read the water, and fill a fish log of hand-drawn species. Written in…",
    "slug": "rainbow-river",
    "status": "live",
-   "degree": 7
+   "degree": 6
   },
   {
    "id": "w:the-code-breaker",
@@ -6701,36 +6641,6 @@
    "rel": "about"
   },
   {
-   "source": "a:/articles/context-is-king/",
-   "target": "t:agent-experience",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/agent-experience/",
-   "target": "t:agent-experience",
-   "rel": "about"
-  },
-  {
-   "source": "t:agent-experience",
-   "target": "t:agents",
-   "rel": "broader"
-  },
-  {
-   "source": "t:agent-experience",
-   "target": "t:developer-tooling",
-   "rel": "broader"
-  },
-  {
-   "source": "t:agent-experience",
-   "target": "t:interfaces",
-   "rel": "broader"
-  },
-  {
-   "source": "a:/articles/your-agents-are-a-cluster/",
-   "target": "t:agent-harness",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/board-games-already-solved-agent-coordination/",
    "target": "t:agent-harness",
    "rel": "about"
@@ -6814,26 +6724,6 @@
    "source": "t:agent-protocols",
    "target": "t:open-standards",
    "rel": "broader"
-  },
-  {
-   "source": "a:/articles/your-agents-are-a-cluster/",
-   "target": "t:agents",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/context-is-king/",
-   "target": "t:agents",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/the-run-outlives-the-process/",
-   "target": "t:agents",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/agent-experience/",
-   "target": "t:agents",
-   "rel": "about"
   },
   {
    "source": "a:/articles/review-skin-in-the-game/",
@@ -7091,16 +6981,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/your-agents-are-a-cluster/",
-   "target": "t:ai-engineering",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/agent-experience/",
-   "target": "t:ai-engineering",
-   "rel": "about"
-  },
-  {
    "source": "a:/articles/almost-irrelevant/",
    "target": "t:ai-engineering",
    "rel": "about"
@@ -7193,16 +7073,6 @@
   {
    "source": "a:/articles/notes-from-rsac-2026/",
    "target": "t:ai-for-ops",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/your-agents-are-a-cluster/",
-   "target": "t:ai-platforms",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/the-run-outlives-the-process/",
-   "target": "t:ai-platforms",
    "rel": "about"
   },
   {
@@ -7326,11 +7196,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "t:attention-economy",
-   "rel": "about"
-  },
-  {
    "source": "a:/articles/looking-back-on-2025/",
    "target": "t:attention-economy",
    "rel": "about"
@@ -7344,11 +7209,6 @@
    "source": "t:attention-economy",
    "target": "t:open-web",
    "rel": "broader"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "t:augmentation",
-   "rel": "about"
   },
   {
    "source": "a:/notes/the-interface-that-disappears/",
@@ -7661,16 +7521,6 @@
    "rel": "about"
   },
   {
-   "source": "a:/articles/context-is-king/",
-   "target": "t:context-engineering",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/agent-experience/",
-   "target": "t:context-engineering",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/data-fusion-belongs-in-the-store/",
    "target": "t:context-engineering",
    "rel": "about"
@@ -7956,11 +7806,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/agent-experience/",
-   "target": "t:developer-tooling",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/lindy-for-software/",
    "target": "t:developer-tooling",
    "rel": "about"
@@ -8006,11 +7851,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/your-agents-are-a-cluster/",
-   "target": "t:distributed-systems",
-   "rel": "about"
-  },
-  {
    "source": "a:/articles/the-solo-stack-elixir-and-phoenix/",
    "target": "t:distributed-systems",
    "rel": "about"
@@ -8033,11 +7873,6 @@
   {
    "source": "a:/articles/edge-systems-are-the-new-backend/",
    "target": "t:distributed-systems",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/the-run-outlives-the-process/",
-   "target": "t:durable-execution",
    "rel": "about"
   },
   {
@@ -8526,11 +8361,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/context-is-king/",
-   "target": "t:external-memory",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/memory-that-dreams/",
    "target": "t:external-memory",
    "rel": "about"
@@ -8736,11 +8566,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "t:future-of-work",
-   "rel": "about"
-  },
-  {
    "source": "a:/articles/review-skin-in-the-game/",
    "target": "t:future-of-work",
    "rel": "about"
@@ -8894,11 +8719,6 @@
    "source": "t:game-theory",
    "target": "t:strategy",
    "rel": "broader"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "t:games",
-   "rel": "about"
   },
   {
    "source": "a:/articles/three-parts-and-no-brain/",
@@ -9436,11 +9256,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/agent-experience/",
-   "target": "t:interfaces",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/the-most-intolerant-wins/",
    "target": "t:interfaces",
    "rel": "about"
@@ -9514,11 +9329,6 @@
    "source": "t:isolation",
    "target": "t:reliability",
    "rel": "broader"
-  },
-  {
-   "source": "a:/articles/context-is-king/",
-   "target": "t:knowledge-management",
-   "rel": "about"
   },
   {
    "source": "a:/articles/building-it-intelligence/",
@@ -9631,11 +9441,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/agent-experience/",
-   "target": "t:legibility",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/in-vivo-not-in-vitro/",
    "target": "t:legibility",
    "rel": "about"
@@ -9679,11 +9484,6 @@
    "source": "t:legibility",
    "target": "t:observability",
    "rel": "broader"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "t:life-sciences",
-   "rel": "about"
   },
   {
    "source": "a:/articles/review-how-life-works/",
@@ -9734,16 +9534,6 @@
    "source": "t:linux",
    "target": "t:operating-systems",
    "rel": "broader"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "t:local-first",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/context-is-king/",
-   "target": "t:local-first",
-   "rel": "about"
   },
   {
    "source": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
@@ -10446,11 +10236,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/context-is-king/",
-   "target": "t:provenance",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/testing-deltadb/",
    "target": "t:provenance",
    "rel": "about"
@@ -10534,16 +10319,6 @@
    "source": "t:reinforcement-learning",
    "target": "t:machine-learning",
    "rel": "broader"
-  },
-  {
-   "source": "a:/articles/your-agents-are-a-cluster/",
-   "target": "t:reliability",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/the-run-outlives-the-process/",
-   "target": "t:reliability",
-   "rel": "about"
   },
   {
    "source": "a:/articles/the-model-is-a-dependency/",
@@ -10956,11 +10731,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "t:simulation",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/plan-then-execute/",
    "target": "t:simulation",
    "rel": "about"
@@ -11346,11 +11116,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/the-run-outlives-the-process/",
-   "target": "t:typescript",
-   "rel": "about"
-  },
-  {
    "source": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
    "target": "t:typescript",
    "rel": "about"
@@ -11508,6 +11273,21 @@
   {
    "source": "t:zola",
    "target": "t:open-web",
+   "rel": "broader"
+  },
+  {
+   "source": "t:agent-experience",
+   "target": "t:agents",
+   "rel": "broader"
+  },
+  {
+   "source": "t:agent-experience",
+   "target": "t:developer-tooling",
+   "rel": "broader"
+  },
+  {
+   "source": "t:agent-experience",
+   "target": "t:interfaces",
    "rel": "broader"
   },
   {
@@ -11706,11 +11486,6 @@
    "rel": "part_of"
   },
   {
-   "source": "a:/articles/the-run-outlives-the-process/",
-   "target": "s:the-agent-platform-handbook",
-   "rel": "part_of"
-  },
-  {
    "source": "a:/articles/evaluation-closes-the-loop/",
    "target": "s:the-agent-platform-handbook",
    "rel": "part_of"
@@ -11789,136 +11564,6 @@
    "source": "a:/articles/the-web-was-the-training-set/",
    "target": "c:reviews",
    "rel": "in_category"
-  },
-  {
-   "source": "a:/articles/your-agents-are-a-cluster/",
-   "target": "a:/articles/evaluation-closes-the-loop/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/your-agents-are-a-cluster/",
-   "target": "a:/articles/what-sixteen-ai-agents-taught-me-about-management/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/your-agents-are-a-cluster/",
-   "target": "a:/notes/board-games-already-solved-agent-coordination/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "a:/articles/review-a-brief-history-of-intelligence/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "a:/articles/review-skin-in-the-game/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "a:/articles/review-how-life-works/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "a:/articles/learning-to-play/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "a:/articles/this-site-is-becoming-a-map/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "a:/notes/board-games-already-solved-agent-coordination/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "a:/notes/smell-is-pattern-recognition/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "a:/notes/goat-games/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "a:/notes/ideas-stop-waiting/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "a:/notes/power-in-the-good-sense/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/context-is-king/",
-   "target": "a:/articles/agent-experience/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/context-is-king/",
-   "target": "a:/articles/building-it-intelligence/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/context-is-king/",
-   "target": "a:/articles/it-intelligence/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/context-is-king/",
-   "target": "a:/articles/context-is-the-product/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/context-is-king/",
-   "target": "a:/notes/memory-that-dreams/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/the-run-outlives-the-process/",
-   "target": "a:/articles/evaluation-closes-the-loop/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/the-run-outlives-the-process/",
-   "target": "a:/articles/the-river-and-the-canal/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/agent-experience/",
-   "target": "a:/articles/almost-irrelevant/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/agent-experience/",
-   "target": "a:/articles/building-it-intelligence/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/agent-experience/",
-   "target": "a:/articles/it-intelligence/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/agent-experience/",
-   "target": "a:/articles/retrieval-is-a-tool-not-a-layer/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/agent-experience/",
-   "target": "a:/articles/context-is-the-product/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/agent-experience/",
-   "target": "a:/articles/your-agent-wants-root/",
-   "rel": "links_to"
   },
   {
    "source": "a:/articles/review-a-brief-history-of-intelligence/",
@@ -12052,11 +11697,6 @@
   },
   {
    "source": "a:/articles/almost-irrelevant/",
-   "target": "a:/articles/agent-experience/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/almost-irrelevant/",
    "target": "a:/articles/building-it-intelligence/",
    "rel": "links_to"
   },
@@ -12112,16 +11752,6 @@
   },
   {
    "source": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
-   "target": "a:/articles/the-run-outlives-the-process/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
-   "target": "a:/articles/agent-experience/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
    "target": "a:/articles/almost-irrelevant/",
    "rel": "links_to"
   },
@@ -12168,11 +11798,6 @@
   {
    "source": "a:/articles/the-solo-stack-elixir-and-phoenix/",
    "target": "a:/articles/how-ai-makes-bare-metal-viable-again/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/building-it-intelligence/",
-   "target": "a:/articles/agent-experience/",
    "rel": "links_to"
   },
   {
@@ -12263,11 +11888,6 @@
   {
    "source": "a:/articles/review-how-life-works/",
    "target": "a:/notes/intelligence-is-compression/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/evaluation-closes-the-loop/",
-   "target": "a:/articles/the-run-outlives-the-process/",
    "rel": "links_to"
   },
   {
@@ -13816,11 +13436,6 @@
    "rel": "mentions"
   },
   {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "p:cyanea",
-   "rel": "mentions"
-  },
-  {
    "source": "a:/articles/the-solo-stack-elixir-and-phoenix/",
    "target": "p:cyanea",
    "rel": "mentions"
@@ -14106,16 +13721,6 @@
    "rel": "mentions"
   },
   {
-   "source": "a:/articles/the-run-outlives-the-process/",
-   "target": "p:aqueduct",
-   "rel": "mentions"
-  },
-  {
-   "source": "a:/articles/agent-experience/",
-   "target": "p:aqueduct",
-   "rel": "mentions"
-  },
-  {
    "source": "a:/articles/almost-irrelevant/",
    "target": "p:aqueduct",
    "rel": "mentions"
@@ -14221,11 +13826,6 @@
    "rel": "mentions"
   },
   {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "p:terrarium",
-   "rel": "mentions"
-  },
-  {
    "source": "a:/articles/learning-to-play/",
    "target": "p:terrarium",
    "rel": "mentions"
@@ -14238,11 +13838,6 @@
   {
    "source": "a:/talks/iat-13-basel/",
    "target": "p:terrarium",
-   "rel": "mentions"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "p:hotaru",
    "rel": "mentions"
   },
   {
@@ -14263,11 +13858,6 @@
   {
    "source": "a:/notes/an-emergent-property-of-matter/",
    "target": "p:hotaru",
-   "rel": "mentions"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "p:kishi",
    "rel": "mentions"
   },
   {
@@ -14366,23 +13956,8 @@
    "rel": "mentions"
   },
   {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "p:driftscape",
-   "rel": "mentions"
-  },
-  {
    "source": "a:/articles/the-solo-stack-elixir-and-phoenix/",
    "target": "p:driftscape",
-   "rel": "mentions"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "p:robogym",
-   "rel": "mentions"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "p:manabi",
    "rel": "mentions"
   },
   {
@@ -14393,11 +13968,6 @@
   {
    "source": "a:/articles/this-site-is-becoming-a-map/",
    "target": "p:manabi",
-   "rel": "mentions"
-  },
-  {
-   "source": "a:/articles/context-is-king/",
-   "target": "p:kurumi",
    "rel": "mentions"
   },
   {
@@ -14431,18 +14001,8 @@
    "rel": "mentions"
   },
   {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "p:paw-and-claw",
-   "rel": "mentions"
-  },
-  {
    "source": "a:/articles/this-site-is-becoming-a-map/",
    "target": "p:paw-and-claw",
-   "rel": "mentions"
-  },
-  {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "p:rainbow-river",
    "rel": "mentions"
   },
   {
