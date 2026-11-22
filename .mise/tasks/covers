@@ -96,6 +96,8 @@ def main(slugs):
         m = re.search(r'^image = "([^"]+)"', open(md).read(), re.M)
         if not m:
             continue
+        if re.search(r'^hero = "bleed"', open(md).read(), re.M):
+            continue   # a full-bleed hero: `mise run hero` wrote its cover from the picture itself
         name = m.group(1)
         src = os.path.join("static", name)
         if not os.path.exists(src):

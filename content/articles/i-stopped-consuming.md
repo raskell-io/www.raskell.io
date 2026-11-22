@@ -8,6 +8,9 @@ description = "I stopped renting my entertainment and started building it, and i
 tags = ["attention-economy", "games", "local-first", "augmentation", "simulation", "life-sciences", "future-of-work"]
 
 [extra]
+hero = "bleed"
+cover = "covers/i-stopped-consuming.avif"
+image = "i-stopped-consuming.avif"
 author = "Raffael"
 +++
 

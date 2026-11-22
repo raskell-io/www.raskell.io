@@ -8,6 +8,8 @@
   them before writing prose for the site when they are present.
 - The `curate` skill (`.claude/skills/curate/`) walks through adding or changing content end to end:
   register, validate, generate, look at every sink, commit in the right order.
+- The `images` skill (`.claude/skills/images/`) covers every picture that goes on the site: article heroes
+  (`mise run hero`), review cards, photos in articles and in the gallery, covers, and the media kit.
 - Verify visually before reporting done: screenshots with headless Chrome via playwright-core in the
   session scratchpad (light, dark, and phone width), not just a successful build.
 - Facts about the outside world (release dates, prices, quotations) come from a source checked in the

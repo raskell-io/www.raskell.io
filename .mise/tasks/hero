@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+#MISE description="Make an article's hero from a picture: crop to 3:1, add the raskell badge (and a caption), write the PNG, the AVIF and the on-page cover, and set them in the front matter"
+"""
+mise run hero <slug> <picture> [--caption "One line."] [--focus north|center|south|west|east] [--badge auto|top-right|top-left|bottom-right|bottom-left|none]
+
+From one picture (any size, ideally 3:1 and at least 1440 px wide) this writes
+
+  static/<slug>.png           the hero, 1440x480, with the raskell badge in a corner and, with --caption,
+                              a line in a white box at the bottom left (the site's mono, thickened
+                              a little to stand in for the bold of the hand-made heroes)
+  static/<slug>.avif          the same, for the page and the social card
+  static/covers/<slug>.avif   the on-page cover: the picture without badge or caption, 400 px high
+
+and sets `image`, `cover` and `hero = "bleed"` under [extra] in content/articles/<slug>.md and its translations
+(`hero = "bleed"` tells `mise run covers` to leave the cover alone: it only knows the older heroes, a picture
+on a white 960x300 canvas).
+
+The badge is the lockup from the media kit (static/brand/, `mise run brand-kit`) with the wordmark first, at the
+same relative size as on the older heroes. It may sit in any corner: --badge auto (the default) takes the corner
+with the least detail under it and prints the ranking; name a corner when the picture calls for another one, for
+instance when the calmest corner holds a face or the one thing the picture is about. A picture that is not 3:1 is cropped to
+it around --focus (default center). No metadata is kept.
+
+Requires ImageMagick 7 (`magick`); --caption also needs fontTools with brotli (to read the site's mono font).
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+W, H = 1440, 480
+F = H / 300.0   # the badge geometry below is in pixels of a 300 px high hero, as measured on the older ones
+
+
+def run(*args):
+    return subprocess.run(args, capture_output=True, text=True, check=True).stdout
+
+
+def set_extra(md, fields):
+    """Set key = "value" lines under [extra] in a page's front matter, replacing existing ones."""
+    text = open(md).read()
+    m = re.match(r"(\+\+\+\n)(.*?)(\n\+\+\+)", text, re.S)
+    fm = m.group(2)
+    if not re.search(r"^\[extra\]\s*$", fm, re.M):
+        fm += "\n\n[extra]"
+    for key, value in fields.items():
+        line = '%s = "%s"' % (key, value)
+        if re.search(r"^%s\s*=.*$" % key, fm, re.M):
+            fm = re.sub(r"^%s\s*=.*$" % key, line, fm, count=1, flags=re.M)
+        else:
+            fm = re.sub(r"^(\[extra\]\s*)$", lambda mm: mm.group(1) + "\n" + line, fm, count=1, flags=re.M)
+    open(md, "w").write(m.group(1) + fm + m.group(3) + text[m.end():])
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.strip().split("\n")[0])
+    ap.add_argument("slug")
+    ap.add_argument("picture")
+    ap.add_argument("--caption", default="")
+    ap.add_argument("--focus", default="center", choices=["north", "center", "south", "west", "east"])
+    ap.add_argument("--badge", default="auto", choices=["auto", "top-right", "top-left", "bottom-right", "bottom-left", "none"])
+    a = ap.parse_args()
+
+    md = os.path.join(ROOT, "content/articles", a.slug + ".md")
+    if not os.path.isfile(md):
+        sys.exit("hero: no article content/articles/%s.md" % a.slug)
+    if not os.path.isfile(a.picture):
+        sys.exit("hero: no picture at %s" % a.picture)
+    sw, sh = map(int, run("magick", "identify", "-format", "%w %h", a.picture + "[0]").split())
+    if sw < W:
+        print("hero: the picture is %d px wide; under %d it will look soft" % (sw, W))
+
+    tmp = tempfile.mkdtemp(prefix="hero-")
+    base = os.path.join(tmp, "base.png")
+    # Fill 3:1 around the focus, then scale: the picture as it goes on the page, before anything is laid on it.
+    run("magick", a.picture + "[0]", "-auto-orient", "-alpha", "off", "-gravity", a.focus,
+        "-resize", "%dx%d^" % (W, H), "-extent", "%dx%d" % (W, H), "-strip", base)
+
+    layers = ["magick", base]
+    where = "none"
+    if a.badge != "none":
+        brand = os.path.join(ROOT, "static/brand")
+        frame = round(36 * F)                      # the 64-unit frame the mark and the wordmark share
+        word, mark = os.path.join(tmp, "word.png"), os.path.join(tmp, "mark.png")
+        for src, dst in (("raskell-wordmark-ink.svg", word), ("raskell-mark-ink.svg", mark)):
+            run("magick", "-background", "none", "-density", "1200", os.path.join(brand, src), "-resize", "x%d" % frame, dst)
+        ww = int(run("magick", "identify", "-format", "%w", word))
+        box_w, box_h, edge = round(184 * F), round(36 * F), round(43 * F)
+        corners = {"top-right": (W - box_w, edge), "top-left": (0, edge),
+                   "bottom-right": (W - box_w, H - edge - box_h), "bottom-left": (0, H - edge - box_h)}
+        where = a.badge
+        if where == "auto":
+            # The calmest corner: the one whose patch under the badge (with a margin) has the least detail.
+            # A guess from the pixels only; it does not know a face from a wall, so look at the result.
+            def busy(c):
+                x, y = corners[c]
+                m = round(12 * F)
+                geom = "%dx%d+%d+%d" % (box_w + m, box_h + 2 * m, max(0, x - (m if x else 0)), y - m)
+                return float(run("magick", base, "-crop", geom, "+repage", "-colorspace", "gray", "-format", "%[fx:standard_deviation]", "info:"))
+            scores = {c: busy(c) for c in corners}
+            where = min(corners, key=lambda c: (round(scores[c], 3), list(corners).index(c)))
+            print("hero: badge corners by detail: " + ", ".join("%s %.3f" % (c, scores[c]) for c in sorted(scores, key=scores.get)) + "; using " + where)
+        box_x, box_y = corners[where]
+        content = ww + round(7 * F) + frame
+        # Wordmark first, then the mark; the wider margin (30) is on the side of the picture's edge.
+        word_x = box_x + round(13 * F) if where.endswith("right") else box_x + box_w - round(13 * F) - content
+        mark_x = word_x + ww + round(7 * F)
+        layers += ["-fill", "white", "-draw", "rectangle %d,%d %d,%d" % (box_x, box_y, box_x + box_w - 1, box_y + box_h - 1),
+                   word, "-gravity", "northwest", "-geometry", "+%d+%d" % (word_x, box_y), "-composite",
+                   mark, "-gravity", "northwest", "-geometry", "+%d+%d" % (mark_x, box_y), "-composite"]
+    if a.caption:
+        from fontTools.ttLib import TTFont
+        font = os.path.join(tmp, "mono.ttf")
+        f = TTFont(os.path.join(ROOT, "themes/seijaku/static/fonts/ibm-plex-mono-medium.woff2"))
+        f.flavor = None
+        f.save(font)
+        cap = os.path.join(tmp, "caption.png")
+        size, pad_x, pad_y = round(24 * F), round(16 * F), round(7 * F)
+        run("magick", "-background", "white", "-fill", "#111111", "-font", font, "-pointsize", str(size),
+            "-stroke", "#111111", "-strokewidth", "%.1f" % (0.45 * F), "label:" + a.caption, "-bordercolor", "white", "-border", "%dx%d" % (pad_x, pad_y), cap)
+        cw = int(run("magick", "identify", "-format", "%w", cap))
+        if cw > W * 0.86:
+            sys.exit("hero: the caption is too long (%d px of %d); keep it to one short line" % (cw, W))
+        # Bottom left, as on the older heroes; bottom right when the badge has taken that corner.
+        layers += [cap, "-gravity", "southeast" if where == "bottom-left" else "southwest",
+                   "-geometry", "+%d+%d" % (round(8 * F), round(12 * F)), "-composite"]
+
+    png = os.path.join(ROOT, "static", a.slug + ".png")
+    avif = os.path.join(ROOT, "static", a.slug + ".avif")
+    cover = os.path.join(ROOT, "static/covers", a.slug + ".avif")
+    run(*layers, "-strip", png)
+    run("magick", png, "-quality", "55", avif)
+    os.makedirs(os.path.dirname(cover), exist_ok=True)
+    run("magick", base, "-resize", "x400", "-quality", "60", cover)
+
+    fields = {"image": a.slug + ".avif", "cover": "covers/%s.avif" % a.slug, "hero": "bleed"}
+    pages = [md] + [p for p in (os.path.join(ROOT, "content/articles", "%s.%s.md" % (a.slug, c)) for c in ("zh", "ko")) if os.path.isfile(p)]
+    for p in pages:
+        set_extra(p, fields)
+    print("hero %s: static/%s.png and .avif (%dx%d), static/covers/%s.avif; front matter set in %d page%s"
+          % (a.slug, a.slug, W, H, a.slug, len(pages), "" if len(pages) == 1 else "s"))
+    print("look at static/%s.png before committing" % a.slug)
+
+
+if __name__ == "__main__":
+    main()

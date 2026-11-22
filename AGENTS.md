@@ -25,7 +25,7 @@ Every kind of content has exactly one source of truth.
 
 | Kind | Register | Required | Notes |
 |---|---|---|---|
-| Article | `content/articles/<slug>.md` | title, date, description (under 160 chars), `tags` | `extra.image` (social banner) and `extra.cover` (via `mise run covers <slug>`) optional |
+| Article | `content/articles/<slug>.md` | title, date, description (under 160 chars), `tags` | `extra.image` (hero), `extra.cover`, and `extra.hero`, all three written by `mise run hero <slug> <picture>`, optional |
 | Review | an article (or note) with `extra.review = "<work-id>"` and `categories = ["reviews"]` | the work in `data/reading.toml` with `status = "read"`, `finished`, `rating` | `mise run review <work-id>` scaffolds it |
 | Note | `content/notes/<slug>.md` | title, date, description, `tags` | no image, cover, or series; a paragraph or a page |
 | Talk | `content/talks/<slug>.md` with `template = "slide-deck.html"` | title, date, description, `extra.event`, `extra.venue`, `extra.event_url` | slides are HTML sections; assets in `static/talks/<slug>/`; add a card to `content/speaking.md` |
@@ -97,7 +97,14 @@ external memory, legibility). Ideas are what make the map interesting.
    references in links.json and search.
 4. If the article discusses a work from the reading log without reviewing it, add `reads = ["<id>"]`
    under `[extra]`.
-5. Hero image: PNG in `static/`, AVIF beside it, `extra.image`; then `mise run covers <slug>`.
+5. Hero image: `mise run hero <slug> <picture>` takes one picture (3:1, at least 1440 px wide; anything else is
+   cropped to 3:1 around `--focus`) and writes `static/<slug>.png` and `.avif` at 1440x480 with the raskell badge
+   in a corner, the on-page cover `static/covers/<slug>.avif` without the badge, and `image`, `cover`, and
+   `hero = "bleed"` in the front matter of the article and its translations. The badge goes where it suits the
+   picture: `--badge auto` (the default) takes the corner with the least detail and prints its ranking;
+   `--badge top-right|top-left|bottom-right|bottom-left` names one, `none` leaves it off. `--caption "One line."`
+   adds a caption box at the bottom. Look at the PNG before committing. Heroes made before November 2026 are a
+   picture on a white 960x300 canvas; `mise run covers <slug>` crops those and skips the new ones.
 6. Remove the `draft` line to publish.
 
 ### A new review
