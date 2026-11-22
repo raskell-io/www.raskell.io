@@ -5,7 +5,7 @@ template = "ontology.html"
 
 [extra]
 headings = { kinds = "种类", relations = "关系", topics = "主题的种类", statuses = "阅读状态" }
-decks = { kinds = "地图上有三种颜色，每组一种。每个种类的画法都一样，是一个带图标的圆盘，节点的连接越多就越大。", relations = "地图上的每条线都是下面其中一种。它们大多来自页面或数据文件里的一个字段。", topics = "主题来自同一套词汇。学科说明一页讲的是什么；概念是跨越学科的想法，正是它们让地图值得一读。", statuses = "阅读记录里的每部作品都有一个状态。每个状态在阅读页面上是一个书架，在地图上是一个枢纽。" }
+decks = { kinds = "地图上有三种颜色，每组一种。每个种类的画法都一样，是一个带图标的圆盘，节点的连接越多就越大。", relations = "地图上的每条线都是下面其中一种。它们大多来自页面或数据文件里的一个字段。", topics = "主题来自同一套词汇。学科说明一页讲的是什么；概念是跨越学科的想法，正是它们让地图值得一读。", statuses = "阅读记录里的每部作品都有一个状态。每个状态在阅读页面上是一个书架。地图只显示文章引用到的作品；要看其余的，打开整个阅读记录。" }
 
 [[extra.groups]]
 title = "我写的东西"
@@ -15,7 +15,6 @@ kinds = [
   { key = "article", name = "文章", desc = "长文：一个论点、一次构建或一篇书评，通常分成几章。", where = "content/articles/" },
   { key = "review", name = "书评", desc = "关于阅读记录中一部作品的文章，带有评分。书评是书评分类里的文章。", where = "extra.review" },
   { key = "note", name = "笔记", desc = "关于一个想法的一段话或一页。笔记以后可能会长成一篇文章。", where = "content/notes/" },
-  { key = "shelf", icon = "journal", name = "书架", desc = "阅读记录里的一个状态，比如待读或已读，画成把它的作品聚到一起的枢纽。", where = "status, data/reading.toml" },
   { key = "group", name = "项目组", desc = "一档项目，比如创业项目或实验项目，画成把它的项目聚到一起的枢纽。", where = "tiers, content/projects/" },
 ]
 
@@ -87,10 +86,10 @@ to = "category"
 desc = "一个页面和它的分类，也就是一种写作形式。"
 
 [[extra.relations]]
-from = "book"
-verb = "放在"
-to = "journal"
-desc = "一部作品和它在阅读记录里的书架。"
+from = "article"
+verb = "提到"
+to = "project"
+desc = "一页文字提到某个项目，或链接到它的网站。"
 
 [[extra.relations]]
 from = "project"

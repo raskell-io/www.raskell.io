@@ -45,6 +45,11 @@
 {%- set_global md_tag = lang %}{% for l in config.extra.seijaku.languages | default(value=[]) %}{% if l.code == lang %}{% set_global md_tag = l.hreflang %}{% endif %}{% endfor %}
 <link rel="alternate" type="text/markdown" hreflang="{{ md_tag }}" title="{{ page.title }} (Markdown)" href="{{ get_url(path=lpre ~ psec ~ '/' ~ page.slug ~ '.md') | safe }}">
 {%- endif %}
+{#- A topic page: its Markdown copy (written by `mise run map-json` from the graph). -#}
+{%- if term is defined and taxonomy is defined and taxonomy.name == "tags" %}
+{%- set tdm = load_data(path="data/tags.toml", required=false) %}{% set tname = term.name %}{% if tdm and term.slug in tdm %}{% set tname = tdm[term.slug].name %}{% endif %}
+<link rel="alternate" type="text/markdown" hreflang="en" title="{{ tname }} (Markdown)" href="{{ get_url(path='tags/' ~ term.slug ~ '.md') | safe }}">
+{%- endif %}
 {%- if page is defined and page.date and psec == "data" and page.extra.file %}
 <link rel="alternate" type="text/markdown" hreflang="en" title="{{ page.title }} (Markdown)" href="{{ get_url(path='data/' ~ page.slug ~ '.md') | safe }}">
 <link rel="alternate" type="application/json" title="{{ page.title }} (the data)" href="{{ get_url(path=page.extra.file) | safe }}">

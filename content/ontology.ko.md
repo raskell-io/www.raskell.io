@@ -5,7 +5,7 @@ template = "ontology.html"
 
 [extra]
 headings = { kinds = "종류", relations = "관계", topics = "주제의 종류", statuses = "읽기 상태" }
-decks = { kinds = "지도에는 그룹마다 하나씩 세 가지 색이 있습니다. 모든 종류는 아이콘이 든 원반으로 똑같이 그려지며, 노드는 연결이 많을수록 커집니다.", relations = "지도 위의 모든 선은 다음 중 하나입니다. 대부분은 페이지나 데이터 파일의 필드 하나에서 나옵니다.", topics = "주제는 하나의 어휘에서 나옵니다. 분야는 페이지가 무엇에 관한 것인지 말해 주고, 개념은 분야를 가로지르는 생각이며, 지도를 읽을 만하게 만드는 것은 바로 개념입니다.", statuses = "읽기 기록의 모든 작품에는 상태가 있습니다. 각 상태는 읽기 페이지에서는 책장이고, 지도에서는 허브입니다." }
+decks = { kinds = "지도에는 그룹마다 하나씩 세 가지 색이 있습니다. 모든 종류는 아이콘이 든 원반으로 똑같이 그려지며, 노드는 연결이 많을수록 커집니다.", relations = "지도 위의 모든 선은 다음 중 하나입니다. 대부분은 페이지나 데이터 파일의 필드 하나에서 나옵니다.", topics = "주제는 하나의 어휘에서 나옵니다. 분야는 페이지가 무엇에 관한 것인지 말해 주고, 개념은 분야를 가로지르는 생각이며, 지도를 읽을 만하게 만드는 것은 바로 개념입니다.", statuses = "읽기 기록의 모든 작품에는 상태가 있습니다. 각 상태는 읽기 페이지에서 책장입니다. 지도는 글이 다루는 작품만 보여 주며, 나머지는 전체 읽기 기록을 켜면 나타납니다." }
 
 [[extra.groups]]
 title = "제가 쓴 것"
@@ -15,7 +15,6 @@ kinds = [
   { key = "article", name = "글", desc = "긴 글입니다. 하나의 주장, 하나의 구축 과정, 또는 서평이며 보통 여러 장으로 나뉩니다.", where = "content/articles/" },
   { key = "review", name = "서평", desc = "읽기 기록의 작품 하나를 다룬 글로, 평점이 붙습니다. 서평은 서평 분류에 속한 글입니다.", where = "extra.review" },
   { key = "note", name = "노트", desc = "하나의 생각을 다룬 한 단락이나 한 페이지입니다. 노트는 나중에 글로 자랄 수 있습니다.", where = "content/notes/" },
-  { key = "shelf", icon = "journal", name = "책장", desc = "읽기 기록의 상태 하나로, 예를 들어 읽을 목록이나 읽음이며, 그 작품들을 모으는 허브로 그려집니다.", where = "status, data/reading.toml" },
   { key = "group", name = "프로젝트 그룹", desc = "벤처나 실험실 같은 프로젝트 단계 하나로, 그 프로젝트들을 모으는 허브로 그려집니다.", where = "tiers, content/projects/" },
 ]
 
@@ -87,10 +86,10 @@ to = "category"
 desc = "페이지와 그 분류, 곧 글의 형식입니다."
 
 [[extra.relations]]
-from = "book"
-verb = "꽂혀 있다"
-to = "journal"
-desc = "작품과 읽기 기록에서 그 작품이 놓인 책장입니다."
+from = "article"
+verb = "언급한다"
+to = "project"
+desc = "프로젝트를 이름으로 언급하거나 그 사이트로 링크하는 페이지입니다."
 
 [[extra.relations]]
 from = "project"

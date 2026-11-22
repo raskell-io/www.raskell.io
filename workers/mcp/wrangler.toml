@@ -1,0 +1,14 @@
+# The raskell.io MCP server (src/index.js): read-only, stateless, no bindings or secrets.
+# Local: npx wrangler dev --var DATA_ORIGIN:http://127.0.0.1:8000 (serve public/ there after a full local build)
+# Deploy: npx wrangler deploy (from this folder; the custom domain is created on the raskell.io zone)
+name = "raskell-mcp"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [{ pattern = "mcp.raskell.io", custom_domain = true }]
+
+[vars]
+DATA_ORIGIN = "https://raskell.io"
+
+[observability]
+enabled = true

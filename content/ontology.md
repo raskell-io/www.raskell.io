@@ -5,7 +5,7 @@ template = "ontology.html"
 
 [extra]
 headings = { kinds = "Kinds", relations = "Relations", topics = "Topic kinds", statuses = "Reading statuses" }
-decks = { kinds = "Three colours on the map, one for each group. Every kind is drawn the same way, as a disc with its icon, and a node grows with its connections.", relations = "Every line on the map is one of these. Most of them come from a single field on a page or in a data file.", topics = "Topics come from one vocabulary. Subjects say what a page is about; concepts are the ideas that cut across subjects, and they make the map worth reading.", statuses = "Every work in the reading log has a status. Each status is a shelf on the reading page and a hub on the map." }
+decks = { kinds = "Three colours on the map, one for each group. Every kind is drawn the same way, as a disc with its icon, and a node grows with its connections.", relations = "Every line on the map is one of these. Most of them come from a single field on a page or in a data file.", topics = "Topics come from one vocabulary. Subjects say what a page is about; concepts are the ideas that cut across subjects, and they make the map worth reading.", statuses = "Every work in the reading log has a status. Each status is a shelf on the reading page. The map shows the works the writing draws on; the rest of the log appears when you ask for the whole reading log." }
 
 [[extra.groups]]
 title = "My writing"
@@ -15,7 +15,6 @@ kinds = [
   { key = "article", name = "Article", desc = "Long-form writing: an argument, a build, or a review, usually in chapters.", where = "content/articles/" },
   { key = "review", name = "Review", desc = "An article about one work from the reading log, with a rating. Reviews are articles in the Reviews category.", where = "extra.review" },
   { key = "note", name = "Note", desc = "A paragraph or a page on one idea. A note may later grow into an article.", where = "content/notes/" },
-  { key = "shelf", icon = "journal", name = "Shelf", desc = "A status in the reading log, such as Backlog or Read, drawn as a hub that gathers its works.", where = "status, data/reading.toml" },
   { key = "group", name = "Project group", desc = "A tier of projects, such as Ventures or Labs, drawn as a hub that gathers its projects.", where = "tiers, content/projects/" },
 ]
 
@@ -87,10 +86,10 @@ to = "category"
 desc = "A page and its category, a form of writing."
 
 [[extra.relations]]
-from = "book"
-verb = "is on"
-to = "journal"
-desc = "A work and its shelf in the reading log."
+from = "article"
+verb = "mentions"
+to = "project"
+desc = "A page that names a project or links to one of its sites."
 
 [[extra.relations]]
 from = "project"

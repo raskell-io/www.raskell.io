@@ -575,11 +575,14 @@ if TRANSLATED:
                 full_l += ["", "=" * 80, "", article_markdown(a)]
             open("static/%s/llms-full.txt" % code, "w").write("\n".join(full_l))
 
+MCP_URL = (re.search(r'^mcp_url\s*=\s*"([^"]+)"', config, re.M) or [None, None])[1]
 lines += ["## For agents", "",
+          *(["- MCP server: %s (Streamable HTTP, read-only, no authentication): search_site, get_page_markdown, list_topics, get_topic, get_connections, find_path, list_reading, list_datasets, find_links, get_site_index" % MCP_URL] if MCP_URL else []),
           "- Each article and note as Markdown: its URL with `.md` instead of the trailing slash, e.g. %s/articles/the-model-is-a-dependency.md" % BASE,
           "- Each talk as Markdown too, e.g. %s/talks/iat-13-basel.md" % BASE,
           "- Each translated article as Markdown in its language, e.g. %s/zh/articles/the-river-and-the-canal.md (see Translations)" % BASE,
-          "- [map.json](%s/map.json): the site graph (articles, notes, talks, topics with definitions, series, categories, works from the reading log, projects, and their links)" % BASE,
+          "- [map.json](%s/map.json): the site graph (articles, notes, talks, topics with definitions, series, categories, works from the reading log, projects, and their typed, directed links: about, broader, links_to, reviews, discusses, mentions, ...); schema at [map.schema.json](%s/map.schema.json)" % (BASE, BASE),
+          "- Each topic as Markdown: %s/tags/<slug>.md (definition, broader and narrower topics, everything filed under it); the vocabulary as [tags.json](%s/tags.json) and as SKOS JSON-LD, [tags.skos.jsonld](%s/tags.skos.jsonld), with Chinese and Korean labels" % (BASE, BASE, BASE),
           "- [garden.json](%s/garden.json): the search index as data: every article, review, note, talk, work, project, topic, and cited link, with kinds, topics, and dates" % BASE,
           "- [links.json](%s/links.json): every external link the writing cites, with the pages that cite it and whether it is a reference" % BASE,
           "- [reading.json](%s/reading.json): the reading log, with status, dates, ratings, and reviews" % BASE,

@@ -2,8 +2,8 @@
 #MISE description="After `zola build`: publish the map graph as public/map.json"
 """
 The map page carries its graph as inline JSON (built by the theme's map.html). This copies it
-out into public/map.json in the same shape as the map's own JSON export, so agents and
-answer engines can read the site's structure without running the page.
+out into public/map.json (version 2: directed, typed links and structured node fields; the schema is
+static/map.schema.json), so agents and answer engines can read the site's structure without running the page.
 """
 import datetime
 import json
@@ -14,29 +14,193 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 html = open(os.path.join(ROOT, "public", "map", "index.html")).read()
 raw = json.loads(re.search(r'id="?map-data"?[^>]*>(.*?)</script>', html, re.S).group(1))
 nodes = {n["id"]: n for n in raw["nodes"] if n}
+# What each relation means, subject first. The theme's graph_data.html writes links as [subject, object, relation].
+RELATIONS = {
+    "about": "a page, project, or work is filed under a topic",
+    "broader": "a topic sits under a broader topic",
+    "links_to": "a page links to another page in its text",
+    "part_of": "a page is a part of a series",
+    "in_category": "a page is in a category (a form of writing, e.g. reviews)",
+    "mentions": "a page names a project or links to one of its URLs",
+    "in_group": "a project is in a group on /projects/ or /apps/",
+    "related": "a project is related to another project",
+    "reviews": "a page reviews a work from the reading log",
+    "discusses": "a page discusses a work without reviewing it",
+    "cites": "a page links to a work's own URL",
+}
 seen, links = set(), []
 for link in raw["links"]:
     if not link or link[0] not in nodes or link[1] not in nodes or link[0] == link[1]:
         continue
-    key = tuple(sorted(link))
+    rel = link[2] if len(link) > 2 else "related"
+    key = (link[0], link[1], rel)
     if key not in seen:
         seen.add(key)
-        links.append({"source": link[0], "target": link[1]})
-degree = {}
+        links.append({"source": link[0], "target": link[1], "rel": rel})
+degree, pairs = {}, set()
 for l in links:
-    for end in (l["source"], l["target"]):
+    pair = tuple(sorted((l["source"], l["target"])))
+    if pair in pairs:
+        continue
+    pairs.add(pair)
+    for end in pair:
         degree[end] = degree.get(end, 0) + 1
+
+def markdown(url):
+    m = re.match(r"^(https://raskell\.io/(?:articles|notes|talks|data)/[^/]+)/$", url or "")
+    return m.group(1) + ".md" if m else None
+
+KEEP = ("date", "updated", "minutes", "review_of", "event", "file", "topic_kind", "pages", "slug", "status",
+        "author", "work_kind", "year", "finished", "rating")
+out_nodes = []
+for n in nodes.values():
+    if not degree.get(n["id"]):
+        continue
+    o = {"id": n["id"], "kind": n["kind"], "label": n["label"], "url": n["url"], "meta": n.get("meta"),
+         "description": n.get("desc") or None}
+    if n.get("review"):
+        o["review"] = True
+    for k in KEEP:
+        if n.get(k) not in (None, ""):
+            o[k] = n[k]
+    o["markdown"] = markdown(n["url"])
+    o["degree"] = degree[n["id"]]
+    out_nodes.append({k: v for k, v in o.items() if v not in (None, "")})
+counts = {"nodes": len(out_nodes), "links": len(links), "kinds": {}, "relations": {}}
+for n in out_nodes:
+    counts["kinds"][n["kind"]] = counts["kinds"].get(n["kind"], 0) + 1
+for l in links:
+    counts["relations"][l["rel"]] = counts["relations"].get(l["rel"], 0) + 1
 out = {
+    "$schema": "https://raskell.io/map.schema.json",
+    "version": 2,
     "source": "https://raskell.io/map/",
     "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-    "description": "Articles, notes, topics, series, projects, and the reading log on raskell.io, and how they connect.",
-    "nodes": [
-        {k: v for k, v in {"id": n["id"], "kind": n["kind"], "label": n["label"], "url": n["url"], "meta": n.get("meta"),
-                           "description": n.get("desc") or None, "degree": degree.get(n["id"], 0)}.items() if v not in (None, "")}
-        for n in nodes.values() if degree.get(n["id"])
-    ],
+    "description": "Articles, notes, talks, datasets, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "counts": counts,
+    "relations": RELATIONS,
+    "nodes": out_nodes,
     "links": links,
 }
 with open(os.path.join(ROOT, "public", "map.json"), "w") as f:
     json.dump(out, f, indent=1, ensure_ascii=False)
-print("map.json: %d nodes, %d links" % (len(out["nodes"]), len(links)))
+print("map.json: %d nodes, %d links (%s)" % (len(out_nodes), len(links), ", ".join("%s %d" % kv for kv in sorted(counts["relations"].items()))))
+
+# Topics for agents ----------------------------------------------------------------------------------------------
+# From the same graph: public/tags.json (the vocabulary with its hierarchy and counts), public/tags.skos.jsonld (the
+# vocabulary as a SKOS concept scheme, with the Chinese and Korean names and definitions), and a Markdown copy of
+# every topic page, public/tags/<slug>.md (definition, broader and narrower topics, and everything filed under it).
+
+
+def read_simple_toml(path):
+    """[slug] tables of single-line `key = "value"` strings, the shape of data/tags.<code>.toml."""
+    out, cur = {}, None
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        m = re.match(r"^\[([^\]]+)\]$", line)
+        if m:
+            cur = out.setdefault(m.group(1), {})
+            continue
+        m = re.match(r'^(\w+)\s*=\s*"((?:[^"\\]|\\.)*)"', line)
+        if m and cur is not None:
+            cur[m.group(1)] = json.loads('"%s"' % m.group(2))
+    return out
+
+
+BASE = "https://raskell.io"
+byid = {n["id"]: n for n in out_nodes}
+topics = [n for n in out_nodes if n["kind"] == "tag"]
+broader, narrower, filed = {}, {}, {}
+for l in links:
+    if l["rel"] == "broader":
+        broader.setdefault(l["source"], []).append(l["target"])
+        narrower.setdefault(l["target"], []).append(l["source"])
+    elif l["rel"] == "about" and l["target"].startswith("t:"):
+        filed.setdefault(l["target"], []).append(l["source"])
+slug = lambda tid: tid[2:]
+md_url = lambda tid: "%s/tags/%s.md" % (BASE, slug(tid))
+tr = {code: read_simple_toml(os.path.join(ROOT, "data", "tags.%s.toml" % code)) for code in ("zh", "ko")}
+
+vocab = []
+for t in sorted(topics, key=lambda n: n["label"].lower()):
+    items = [byid[i] for i in filed.get(t["id"], []) if i in byid]
+    count = {}
+    for i in items:
+        count[i["kind"]] = count.get(i["kind"], 0) + 1
+    vocab.append({"slug": slug(t["id"]), "id": t["id"], "name": t["label"], "kind": t.get("topic_kind"),
+                  "description": t.get("description"), "url": t["url"], "markdown": md_url(t["id"]),
+                  "broader": [slug(b) for b in broader.get(t["id"], [])], "narrower": sorted(slug(n) for n in narrower.get(t["id"], [])),
+                  "filed": count})
+with open(os.path.join(ROOT, "public", "tags.json"), "w") as f:
+    json.dump({"source": BASE + "/tags/", "generated": out["generated"], "license": out["license"],
+               "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. The same as SKOS: " + BASE + "/tags.skos.jsonld",
+               "topics": vocab}, f, indent=1, ensure_ascii=False)
+
+SCHEME = BASE + "/tags/"
+concepts = []
+for v in vocab:
+    labels = [{"@value": v["name"], "@language": "en"}]
+    defs = [{"@value": v["description"], "@language": "en"}] if v["description"] else []
+    for code, lang in (("zh", "zh-Hans"), ("ko", "ko")):
+        t = tr[code].get(v["slug"], {})
+        if t.get("name"):
+            labels.append({"@value": t["name"], "@language": lang})
+        if t.get("description"):
+            defs.append({"@value": t["description"], "@language": lang})
+    c = {"@id": v["url"], "@type": "skos:Concept", "skos:prefLabel": labels, "skos:notation": v["slug"], "skos:inScheme": {"@id": SCHEME}}
+    if defs:
+        c["skos:definition"] = defs
+    if v["broader"]:
+        c["skos:broader"] = [{"@id": "%s/tags/%s/" % (BASE, b)} for b in v["broader"]]
+    else:
+        c["skos:topConceptOf"] = {"@id": SCHEME}
+    if v["narrower"]:
+        c["skos:narrower"] = [{"@id": "%s/tags/%s/" % (BASE, n)} for n in v["narrower"]]
+    concepts.append(c)
+skos = {"@context": {"skos": "http://www.w3.org/2004/02/skos/core#", "dct": "http://purl.org/dc/terms/"},
+        "@graph": [{"@id": SCHEME, "@type": "skos:ConceptScheme", "dct:title": "Topics of raskell.io",
+                    "dct:creator": "Raffael Schneider", "dct:license": {"@id": out["license"]},
+                    "skos:hasTopConcept": [{"@id": v["url"]} for v in vocab if not v["broader"]]}] + concepts}
+with open(os.path.join(ROOT, "public", "tags.skos.jsonld"), "w") as f:
+    json.dump(skos, f, indent=1, ensure_ascii=False)
+
+KIND_HEAD = [("article", "Articles"), ("note", "Notes"), ("talk", "Talks"), ("dataset", "Datasets"), ("project", "Projects"), ("work", "Reading")]
+os.makedirs(os.path.join(ROOT, "public", "tags"), exist_ok=True)
+for v in vocab:
+    t = byid[v["id"]]
+    items = [byid[i] for i in filed.get(v["id"], []) if i in byid]
+    fm = ["---", "title: %s" % json.dumps(v["name"], ensure_ascii=False), "kind: topic", "topic_kind: %s" % (v["kind"] or ""),
+          "url: %s" % v["url"], "graph_id: %s" % v["id"]]
+    if v["broader"]:
+        fm.append("broader: [%s]" % ", ".join(v["broader"]))
+    if v["narrower"]:
+        fm.append("narrower: [%s]" % ", ".join(v["narrower"]))
+    fm += ["source: %s/map.json" % BASE, "license: %s" % out["license"], "---", ""]
+    body = ["# %s" % v["name"], ""]
+    if v["description"]:
+        body += [v["description"], ""]
+    for key, head in (("broader", "Broader topics"), ("narrower", "Narrower topics")):
+        if v[key]:
+            body += ["## %s" % head, ""] + ["- [%s](%s): %s" % (byid["t:" + s]["label"], md_url("t:" + s), byid["t:" + s].get("description", "")) for s in v[key] if "t:" + s in byid] + [""]
+    for kind, head in KIND_HEAD:
+        rows = sorted([i for i in items if i["kind"] == kind], key=lambda i: (i.get("date") or i.get("finished") or "", i["label"]), reverse=kind in ("article", "note", "talk", "dataset"))
+        if not rows:
+            continue
+        body += ["## %s" % head, ""]
+        for i in rows:
+            link = i.get("markdown") or i.get("url") or ""
+            if kind == "work":
+                extra = ", ".join(x for x in (i.get("author"), i.get("status"), ("rated %s/10" % i["rating"]) if i.get("rating") else None) if x)
+                line = "- [%s](%s) (%s)" % (i["label"], link, extra) if link else "- %s (%s)" % (i["label"], extra)
+            else:
+                line = "- [%s](%s)%s" % (i["label"], link, " (%s)" % i["date"] if i.get("date") else "")
+            if i.get("description"):
+                line += ": " + i["description"]
+            body.append(line)
+        body.append("")
+    with open(os.path.join(ROOT, "public", "tags", v["slug"] + ".md"), "w") as f:
+        f.write("\n".join(fm + body))
+print("tags.json, tags.skos.jsonld, and %d topic Markdown copies" % len(vocab))

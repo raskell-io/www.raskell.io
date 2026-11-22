@@ -49,7 +49,9 @@ Once registered, content reaches all of these without further work, unless the t
 |---|---|---|
 | Pages, section lists, topic pages, category pages, series pages | Zola | content files, taxonomies |
 | `/reading/` (shelves, covers, ratings, review links) | theme `reading.html` | `data/reading.toml`, reviews |
-| The map `/map/` and `/map.json` | theme `partials/graph_data.html`; `mise run map-json` after the build | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works, projects, every in-text link between pages |
+| The map `/map/` and `/map.json` | theme `partials/graph_data.html` (links as `[subject, object, relation]`); `mise run map-json` after the build (version 2, schema in `static/map.schema.json`) | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works, projects, every in-text link between pages |
+| `/tags.json`, `/tags.skos.jsonld`, topic Markdown copies `/tags/<slug>.md` | `mise run map-json` after the build, from the same graph | `data/tags.toml` and its translations (SKOS labels), everything filed under each topic |
+| MCP server `https://mcp.raskell.io/mcp` | Cloudflare Worker in `workers/mcp/` (`npx wrangler deploy` there; not part of CI) | reads the published map.json, tags.json, topic Markdown, garden.json, reading.json, llms.txt, and Markdown copies, so it follows every deploy without redeploying; set `mcp_url` under `[extra.seijaku]` once it is live |
 | Search `/search/`, the `/` dialog, `/garden.json`, `/links.json` | theme `partials/garden_data.html` and `static/seijaku-search.js`; `mise run garden-json` after the build | pages (datasets with their file and licence), works, projects, topics, every external link in page bodies (links under a `## References` heading are marked as references) |
 | `/llms.txt`, `/llms-full.txt`, Markdown copies (`<url>.md` for articles, notes, talks, dataset pages), `/reading.json` | `mise run llms` before the build | content front matter and bodies, `data/reading.toml`, `data/tags.toml`, project tiers |
 | Feeds | Zola | `/rss.xml`, `/atom.xml`, `/articles/rss.xml`, `/notes/rss.xml`, `/talks/rss.xml`, `/categories/reviews/rss.xml`, plus one per topic and series |
@@ -151,7 +153,7 @@ A new kind (say, podcasts or bookmarks) has to be taught to every sink. Touch po
 
 - Register: a section in `content/` or a data file in `data/`, with its fields documented at the top.
 - Validation: `.mise/tasks/tags-check` (topics used, required fields, allowed values).
-- Map: `graph_data.html` (node kind and edges), `static/seijaku-map.js` (`STYLE`, `REST`, `KIND_NAME`),
+- Map: `graph_data.html` (node kind and edges, each edge with its relation; a new relation also goes into `RELATIONS` in `.mise/tasks/map-json` and the enum in `static/map.schema.json`), `static/seijaku-map.js` (`STYLE`, `REST`, `KIND_NAME`),
   `map.html` (legend button with the kind's icon), `sass/components/_map.scss` (legend colour).
 - Search: `garden_data.html` (rows), `static/seijaku-search.js` (a chip in `CHIPS`, badge, browse order),
   `.mise/tasks/garden-json`.
@@ -159,7 +161,8 @@ A new kind (say, podcasts or bookmarks) has to be taught to every sink. Touch po
   it is data), `templates/partials/head_extra.html` (alternate links, JSON-LD).
 - Discovery: `static/robots.txt`, `static/ai.txt`, `static/.well-known/api-catalog`,
   `static/.well-known/auth.md`, and the "For agents" list in the llms task.
-- WebMCP: `static/js/webmcp.js` (search kinds, a tool if the kind deserves one, `get_current_page`).
+- WebMCP: `static/js/webmcp.js` (search kinds, a tool if the kind deserves one, `get_current_page`), and the
+  same in the MCP server, `workers/mcp/src/index.js` (search kinds, Markdown paths, a tool if needed).
 - Social card: `og_card.html` and `og/card.html` if it needs its own layout.
 - Icon: a Phosphor duotone `<symbol>` in the theme's `partials/kind_icons.html` and the kind in `macros/icons.html`.
 - Docs: this file, and the theme README for anything in the theme.
