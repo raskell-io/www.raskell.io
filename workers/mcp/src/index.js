@@ -111,7 +111,7 @@ const TOOLS = [
     description: "Search everything on raskell.io: articles, reviews, notes, talks, datasets, books and papers from the reading log, projects, topics, and the external sources the writing cites. Matches titles, descriptions, topics, and authors. Read a result with get_page_markdown.",
     inputSchema: { type: "object", properties: {
       query: { type: "string", minLength: 1, description: "Search terms, e.g. 'model gateway' or 'Berners-Lee'" },
-      kind: { type: "string", enum: ["any", "article", "review", "note", "talk", "dataset", "work", "project", "topic", "link"], description: "Only this kind (default any). work = a book or paper from the reading log; link = a cited external source." },
+      kind: { type: "string", enum: ["any", "article", "review", "note", "talk", "dataset", "work", "project", "photo", "topic", "link"], description: "Only this kind (default any). work = a book or paper from the reading log; link = a cited external source." },
       limit: { type: "integer", minimum: 1, maximum: 50, description: "Max results (default 10)" } }, required: ["query"], additionalProperties: false },
     async run(env, a) {
       const g = await fetchJson(env, "/garden.json"), ws = words(a.query), kind = a.kind && a.kind !== "any" ? a.kind : null;

@@ -12,6 +12,7 @@ This writes, from content/ and data/:
   static/data/<slug>.md        a Markdown copy of each dataset page (content/data/), with the data file's URL,
                                format, licence, and sources in its front matter (the file itself is static/data/<slug>.json)
   static/reading.json          the reading log as data: every work, its status, dates, rating, and review
+  static/gallery.json          the gallery as data: every photo, its image file, caption, place, month, and topics
   static/<lang>/llms.txt       per translation language: a short index, in that language, of the translated
                                articles and pages
   static/<lang>/llms-full.txt  per translation language: every translated article in full, in that language
@@ -433,6 +434,46 @@ reading_json = {
 with open("static/reading.json", "w") as f:
     json.dump(reading_json, f, indent=1, ensure_ascii=False)
 
+# The gallery (data/gallery.toml): a section in llms.txt and the photos as data, static/gallery.json.
+def parse_photos():
+    if not os.path.exists("data/gallery.toml"):
+        return []
+    out = []
+    for block in re.split(r"^\[\[photos\]\]\s*$", open("data/gallery.toml").read(), flags=re.M)[1:]:
+        p = {k: fm_str(block, k) for k in ("id", "file", "alt", "caption", "place", "taken", "page", "work")}
+        p["width"], p["height"], p["topics"] = fm_num(block, "width"), fm_num(block, "height"), fm_list(block, "topics")
+        out.append(p)
+    return sorted(out, key=lambda p: p["taken"], reverse=True)
+
+
+photos = parse_photos()
+if photos:
+    lines += ["## Gallery", "", "Photographs at %s/gallery/ (as data: [gallery.json](%s/gallery.json)), each with a caption, the month it was "
+              "taken, a place where one is given, its topics, and the page it illustrates." % (BASE, BASE), ""]
+    for p in photos:
+        where = ", ".join(x for x in (p["place"], month(p["taken"])) if x)
+        line = "- [%s](%s/gallery/#%s) (%s): %s" % (p["alt"], BASE, p["id"], where, p["caption"])
+        if p["page"]:
+            line += " Illustrates %s/%s/" % (BASE, p["page"])
+        lines.append(line)
+    lines.append("")
+    gallery_json = {
+        "source": BASE + "/gallery/",
+        "generated": datetime.date.today().isoformat(),
+        "description": "The gallery of raskell.io by %s: photographs with captions, places, months, and topics. "
+                       "The image files carry no location metadata; `place` is a city or a region, written by hand." % AUTHOR,
+        "license": "Photographs are not covered by the site's CC BY 4.0 licence (see %s/license/); captions are." % BASE,
+        "photos": [{k: v for k, v in {
+            "id": p["id"], "page": "%s/gallery/#%s" % (BASE, p["id"]), "image": "%s/%s" % (BASE, p["file"]),
+            "width": p["width"], "height": p["height"], "alt": p["alt"], "caption": p["caption"],
+            "place": p["place"] or None, "taken": p["taken"], "topics": p["topics"] or None,
+            "illustrates": "%s/%s/" % (BASE, p["page"]) if p["page"] else None,
+            "depicts_work": "%s/reading/#%s" % (BASE, p["work"]) if p["work"] else None,
+        }.items() if v is not None} for p in photos],
+    }
+    with open("static/gallery.json", "w") as f:
+        json.dump(gallery_json, f, indent=1, ensure_ascii=False)
+
 # The sources the writing cites most: Markdown links to other sites, counted once per page.
 cites = {}
 for a in articles + notes + talks:
@@ -599,8 +640,9 @@ lines += ["## For agents", "",
           "- [garden.json](%s/garden.json): the search index as data: every article, review, note, talk, work, project, topic, and cited link, with kinds, topics, and dates" % BASE,
           "- [links.json](%s/links.json): every external link the writing cites, with the pages that cite it and whether it is a reference" % BASE,
           "- [reading.json](%s/reading.json): the reading log, with status, dates, ratings, and reviews" % BASE,
+          *(["- [gallery.json](%s/gallery.json): the gallery, every photo with its image file, caption, place, month, and topics" % BASE] if photos else []),
           "- Datasets at %s/data/: each one a JSON file at %s/data/<slug>.json beside its page %s/data/<slug>/ (Markdown: %s/data/<slug>.md); see Data above" % (BASE, BASE, BASE, BASE),
-          "- Search as a URL: %s/search/?q={query}&type={article|review|note|talk|dataset|work|project|topic|link}" % BASE,
+          "- Search as a URL: %s/search/?q={query}&type={article|review|note|talk|dataset|work|project|photo|topic|link}" % BASE,
           "- [api-catalog](%s/.well-known/api-catalog): RFC 9727 discovery of the machine-readable files" % BASE,
           "- Feeds: [RSS](%s/rss.xml), [Atom](%s/atom.xml), [articles](%s/articles/rss.xml), [notes](%s/notes/rss.xml), [reviews](%s/categories/reviews/rss.xml), [talks](%s/talks/rss.xml)" % (BASE, BASE, BASE, BASE, BASE, BASE),
           "- In the browser: WebMCP tools (search_site, list_reading, list_datasets, find_links, get_current_page, get_page_markdown, get_site_index, list_topics, get_connections, cite_current_page, open_page) register when an agent exposes `document.modelContext`.",

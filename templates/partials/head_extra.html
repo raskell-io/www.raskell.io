@@ -66,6 +66,8 @@
 <link rel="alternate" type="application/json" title="Every external link the writing cites" href="{{ get_url(path='links.json') | safe }}">
 {%- elif page is defined and page.path == "/reading/" %}
 <link rel="alternate" type="application/json" title="The reading log as data" href="{{ get_url(path='reading.json') | safe }}">
+{%- elif page is defined and page.path == "/gallery/" %}
+<link rel="alternate" type="application/json" title="The gallery as data" href="{{ get_url(path='gallery.json') | safe }}">
 {%- endif %}
 {#- Languages (config extra.seijaku.languages): this page's tag, the site's tags, and this page's translations. -#}
 {%- set langs = config.extra.seijaku.languages | default(value=[]) %}
@@ -327,6 +329,20 @@
         ]
       },
       "encoding": { "@type": "MediaObject", "encodingFormat": "application/json", "contentUrl": {{ get_url(path="reading.json") | json_encode | safe }} }
+    }
+    {%- elif page is defined and page.path == "/gallery/" %}{% set gdata = load_data(path="data/gallery.toml", required=false) %},
+    {
+      "@type": ["CollectionPage", "ImageGallery"],
+      "@id": {{ id_webpage | json_encode | safe }},
+      "url": {{ here | json_encode | safe }},
+      "name": "Gallery",
+      "description": {{ page.description | default(value="") | json_encode | safe }},
+      "isPartOf": { "@id": {{ id_site | json_encode | safe }} },
+      "author": { "@id": {{ id_person | json_encode | safe }} },
+      "image": [{% if gdata %}{% for ph in gdata.photos | sort(attribute="taken") | reverse %}{% set phurl = here ~ "#" ~ ph.id %}
+        { "@type": "ImageObject", "@id": {{ phurl | json_encode | safe }}, "contentUrl": {{ get_url(path=ph.file) | json_encode | safe }}, "name": {{ ph.alt | json_encode | safe }}, "caption": {{ ph.caption | json_encode | safe }}, "width": {{ ph.width }}, "height": {{ ph.height }}, "dateCreated": {{ ph.taken | json_encode | safe }}{% if ph.place %}, "contentLocation": { "@type": "Place", "name": {{ ph.place | json_encode | safe }} }{% endif %}, "creator": { "@id": {{ id_person | json_encode | safe }} }{% if ph.page %}, "isPartOf": { "@id": {% set phpage = get_page(path=ph.page ~ ".md") %}{{ phpage.permalink | json_encode | safe }} }{% endif %} }{% if not loop.last %},{% endif %}{% endfor %}{% endif %}
+      ],
+      "encoding": { "@type": "MediaObject", "encodingFormat": "application/json", "contentUrl": {{ get_url(path="gallery.json") | json_encode | safe }} }
     }
     {%- elif page is defined and page.path == "/search/" %},
     {

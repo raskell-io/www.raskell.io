@@ -31,6 +31,7 @@ Every kind of content has exactly one source of truth.
 | Talk | `content/talks/<slug>.md` with `template = "slide-deck.html"` | title, date, description, `extra.event`, `extra.venue`, `extra.event_url` | slides are HTML sections; assets in `static/talks/<slug>/`; add a card to `content/speaking.md` |
 | Dataset | `content/data/<slug>.md` beside its file `static/data/<slug>.json` | title, date, description (under 160 chars), `tags`, `extra.file` (`"data/<slug>.json"`, a path under `static/`), `extra.licence` | `extra.licence_url`, `extra.sources = [{ title, author, publisher, year, isbn, url }]`, `extra.reads`, `extra.counts` (top-level arrays to count), `updated` when the data changes; served at `/data/<slug>/` and `/data/<slug>.json`; listed on `/data/` |
 | Work (book, novel, paper, report, article, essay, journal) | `data/reading.toml`, one `[[works]]` block | id, title, author, kind, status | dates are months, `"YYYY-MM"`; `rating` 1 to 10 (half steps allowed) when reviewed; cover via `mise run reading-covers <id>` |
+| Photo | `data/gallery.toml`, one `[[photos]]` block, beside its file under `static/` (new ones in `static/gallery/`) | id, file, width, height, alt, caption, taken, topics | `place` (a city or a region, written by hand), `page` (the page it illustrates), `work` (a work it shows), `graded = true` when the file already carries the tritone; AVIF, at most 2400 px wide, no EXIF or XMP (`tags-check` rejects a file that still has any) |
 | Project or app | `data/projects/<slug>.toml` | title, description, status, links, topics | listed by adding the slug to a tier in `content/projects/_index.md` or `content/apps/_index.md`; `schema_type` (default SoftwareApplication; VideoGame, Book, ResearchProject, Project) and `app_category` (default DeveloperApplication) set its JSON-LD; `entity_id` is the `@id` the project's own site uses for itself in its JSON-LD, added to `sameAs` |
 | Topic | `data/tags.toml` | name, kind (domain, concept, technology, site), description | `broader` links it into the graph; define it before using it; translate it in `data/tags.<code>.toml` |
 | Category | `config.toml`, `extra.seijaku.categories_descriptions` | a one-line description | a form of writing, not a subject; today only `reviews` |
@@ -49,14 +50,15 @@ Once registered, content reaches all of these without further work, unless the t
 |---|---|---|
 | Pages, section lists, topic pages, category pages, series pages | Zola | content files, taxonomies |
 | `/reading/` (shelves, covers, ratings, review links) | theme `reading.html` | `data/reading.toml`, reviews |
-| The map `/map/` and `/map.json` | theme `partials/graph_data.html` (links as `[subject, object, relation]`); `mise run map-json` after the build (version 2, schema in `static/map.schema.json`) | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works and their authors (a node for anyone with two or more works in `data/reading.toml`), projects, every in-text link between pages |
+| `/gallery/` (the stream, filters by topic, place, and year), the photo strip on topic pages, `/gallery.json` | theme `gallery.html` and `partials/photo_strip.html`; `mise run llms` writes the JSON file | `data/gallery.toml` |
+| The map `/map/` and `/map.json` | theme `partials/graph_data.html` (links as `[subject, object, relation]`); `mise run map-json` after the build (version 2, schema in `static/map.schema.json`) | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works and their authors (a node for anyone with two or more works in `data/reading.toml`), projects, photos (to their topics, the page they illustrate, and the work they show), every in-text link between pages |
 | `/tags.json`, `/tags.skos.jsonld`, topic Markdown copies `/tags/<slug>.md` | `mise run map-json` after the build, from the same graph | `data/tags.toml` and its translations (SKOS labels), everything filed under each topic |
 | MCP server `https://mcp.raskell.io/mcp` | Cloudflare Worker `raskell-mcp` in `workers/mcp/` (`npx wrangler deploy` there, or paste `src/index.js` into the dashboard editor; not part of CI). Tools include `search` and `fetch` in the shape ChatGPT connectors and deep research expect; keep those two schemas as they are | reads the published map.json, tags.json, topic Markdown, garden.json, reading.json, llms.txt, and Markdown copies, so it follows every deploy without redeploying; set `mcp_url` under `[extra.seijaku]` once it is live |
-| Search `/search/`, the `/` dialog, `/garden.json`, `/links.json` | theme `partials/garden_data.html` and `static/seijaku-search.js`; `mise run garden-json` after the build | pages (datasets with their file and licence), works, projects, topics, every external link in page bodies (links under a `## References` heading are marked as references) |
+| Search `/search/`, the `/` dialog, `/garden.json`, `/links.json` | theme `partials/garden_data.html` and `static/seijaku-search.js`; `mise run garden-json` after the build | pages (datasets with their file and licence), works, projects, photos, topics, every external link in page bodies (links under a `## References` heading are marked as references) |
 | `/llms.txt`, `/llms-full.txt`, Markdown copies (`<url>.md` for articles, notes, talks, dataset pages), `/reading.json` | `mise run llms` before the build | content front matter and bodies, `data/reading.toml`, `data/tags.toml`, project tiers |
 | Feeds | Zola | `/rss.xml`, `/atom.xml`, `/articles/rss.xml`, `/notes/rss.xml`, `/talks/rss.xml`, `/categories/reviews/rss.xml`, plus one per topic and series |
 | Social cards `og/<path>.png` | `mise run og` after the build, template `og/card.html` | page title, description, date, cover; reviews get the book cover and rating |
-| JSON-LD | `templates/partials/head_extra.html` (talks: `templates/slide-deck.html`) | BlogPosting and Review (itemReviewed, reviewRating), DefinedTerm topics, every project as an entity on /projects/ and /apps/ (with the author, its site and repository), the reading log as an ItemList, Datasets for the data files (map, search, and one per dataset page, with `isBasedOn` its sources and a DataDownload), a DataCatalog on `/data/`, a SearchAction |
+| JSON-LD | `templates/partials/head_extra.html` (talks: `templates/slide-deck.html`) | BlogPosting and Review (itemReviewed, reviewRating), DefinedTerm topics, every project as an entity on /projects/ and /apps/ (with the author, its site and repository), the reading log as an ItemList, the gallery as an ImageGallery of ImageObjects, Datasets for the data files (map, search, and one per dataset page, with `isBasedOn` its sources and a DataDownload), a DataCatalog on `/data/`, a SearchAction |
 | Discovery files | static, hand-maintained; `sitemap_files` in config.toml lists the machine files at the end of sitemap.xml | `static/robots.txt`, `static/ai.txt`, `static/.well-known/api-catalog`, `static/.well-known/auth.md`, `static/.well-known/mcp/server-card.json` (and the same as `mcp.json`) |
 | WebMCP tools for in-browser agents | `static/js/webmcp.js` | reads llms.txt, the Markdown copies, map.json, garden.json (`list_datasets` too), reading.json |
 | Sitemap, IndexNow ping | Zola; CI on push | every page |
@@ -134,6 +136,19 @@ links. A note may later grow into an article; link the two.
 Add a `[[works]]` block to `data/reading.toml` (fields documented at the top of the file), run
 `mise run reading-covers <id>`, look at the cover, and commit the image in `static/covers/reading/`.
 Covers are fetched once and committed; CI does not fetch them.
+
+### A new photo
+1. Export the photo and convert it: `magick in.heic -auto-orient -resize '2400x>' -strip -quality 60 static/gallery/<id>.avif`.
+   `-strip` removes the EXIF block, which is where a phone writes the GPS position; `tags-check` fails on a file
+   that still carries metadata. A photo already used in an article is registered with its existing path, not copied.
+2. Add a `[[photos]]` block to `data/gallery.toml` (fields documented at the top of the file): `width` and `height`
+   from `magick identify`, `alt`, a caption, `taken` as a month, a `place` no finer than a city, and topics for what
+   the picture shows. Set `page` when it illustrates an article and `work` when it shows a book from the reading log.
+3. Leave `graded` out for a photo in colour: the page lays the tritone over it. Set `graded = true` only when the
+   file itself is already toned.
+4. It reaches `/gallery/`, the strip on each of its topic pages, the map as a photo node, search under Photos,
+   llms.txt, `/gallery.json`, and the ImageGallery JSON-LD. A new place name needs a label in each language in
+   `config.toml`.
 
 ### A new project or app
 Add `data/projects/<slug>.toml`, then add the slug to a tier in `content/projects/_index.md` or
@@ -268,5 +283,5 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - This repo pushes to GitHub and Codeberg (two push URLs on `origin`).
 - Never commit `linkedin-*.md` drafts in the repo root.
 - Generated files are gitignored: `static/llms*.txt`, `static/{articles,notes}/`, `static/talks/*.md`, `static/data/*.md`,
-  `static/reading.json`, `public/`. Committed by hand: covers in `static/covers/`, reading covers in
+  `static/reading.json`, `static/gallery.json`, `public/`. Committed by hand: covers in `static/covers/`, reading covers in
   `static/covers/reading/`.

@@ -25,7 +25,7 @@ html = open(os.path.join(PUBLIC, "search", "index.html"), encoding="utf-8").read
 rows = [r for r in json.loads(re.search(r'id="?garden-data"?[^>]*>(.*?)</script>', html, re.S).group(1))["items"] if r]
 now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
-KINDS = {"article": "article", "note": "note", "talk": "talk", "dataset": "dataset", "work": "work", "project": "project", "topic": "topic"}
+KINDS = {"article": "article", "note": "note", "talk": "talk", "dataset": "dataset", "work": "work", "project": "project", "photo": "photo", "topic": "topic"}
 
 items, seen, links = [], set(), {}
 for r in rows:
@@ -49,6 +49,8 @@ for r in rows:
             "topics": r.get("g") or None, "categories": r.get("c") or None, "meta": r.get("m") or None}
     if r["k"] == "dataset":   # its data file and licence (x, l, lu in the inline index)
         item.update(file=r.get("x") or None, licence=r.get("l") or None, licence_url=r.get("lu") or None)
+    if r["k"] == "photo":     # its image file (x in the inline index)
+        item.update(image=r.get("x") or None)
     items.append({k: v for k, v in item.items() if v})
 
 link_list = sorted(links.values(), key=lambda l: (-len(l["cited_in"]), l["url"]))

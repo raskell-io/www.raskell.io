@@ -49,7 +49,7 @@ keywords = "platform automation, edge systems, applied security, open standards,
 # The read-only MCP server (workers/mcp, Cloudflare Worker raskell-mcp on mcp.raskell.io): linked from /map/ and llms.txt
 mcp_url = "https://mcp.raskell.io/mcp"
 # Files for agents listed at the end of sitemap.xml (paths under the site root)
-sitemap_files = ["llms.txt", "llms-full.txt", "zh/llms.txt", "ko/llms.txt", "zh/llms-full.txt", "ko/llms-full.txt", "map.json", "map.schema.json", "tags.json", "tags.skos.jsonld", "garden.json", "links.json", "reading.json", "data/ai-people.json", "data/web-people.json", ".well-known/api-catalog", ".well-known/mcp/server-card.json"]
+sitemap_files = ["llms.txt", "llms-full.txt", "zh/llms.txt", "ko/llms.txt", "zh/llms-full.txt", "ko/llms-full.txt", "map.json", "map.schema.json", "tags.json", "tags.skos.jsonld", "garden.json", "links.json", "reading.json", "gallery.json", "data/ai-people.json", "data/web-people.json", ".well-known/api-catalog", ".well-known/mcp/server-card.json"]
 copyright = false   # the licence line below carries the notice
 privacy = "@/privacy.md"
 license = { name = "CC BY 4.0", url = "https://creativecommons.org/licenses/by/4.0/", page = "@/license.md", code_name = "MIT", code_url = "https://opensource.org/license/mit" }
@@ -92,6 +92,8 @@ cta = { name = "Start here", url = "@/start-here.md" }
 map = "@/map.md"
 ontology = "@/ontology.md"   # the key to kinds, icons, colours and relations; linked from the map
 reading = "@/reading.md"
+gallery = "@/gallery.md"
+gallery_data = "data/gallery.toml"
 # Languages: English first (the default, at /), then translations under /<code>/. URLs keep the English
 # names (/zh/about/), because a translation is named after its source file (about.zh.md). Labels and the
 # footer text per language live under [extra.seijaku.i18n.<code>] at the end of this file.
@@ -119,6 +121,7 @@ explore = [
   { name = "Topics", url = "/tags" },
   { name = "Notes", url = "@/notes/_index.md" },
   { name = "Reading", url = "@/reading.md" },
+  { name = "Gallery", url = "@/gallery.md" },
   { name = "Reviews", url = "/categories/reviews/" },
   { name = "Talks", url = "@/talks/_index.md" },
   { name = "Data", url = "@/data/_index.md" },
@@ -161,6 +164,7 @@ footer_columns = [
       { name = "Topics", url = "/tags" },
       { name = "Series", url = "/series" },
       { name = "Reading", url = "@/reading.md" },
+      { name = "Gallery", url = "@/gallery.md" },
       { name = "Data", url = "@/data/_index.md" },
       { name = "Search", url = "@/search.md" },
     ] },
@@ -298,6 +302,18 @@ Raskell 是我在网络上的一角，也是通往我所构建的一切的入口
 "Data" = "数据"
 "Dataset" = "数据集"
 "Datasets" = "数据集"
+"Gallery" = "相册"
+"Photos" = "照片"
+"Photo" = "照片"
+"photo" = "张照片"
+"photos" = "张照片"
+"place" = "个地点"
+"places" = "个地点"
+"Place" = "地点"
+"Year" = "年份"
+"From" = "出自"
+"Zurich" = "苏黎世"
+"Basel" = "巴塞尔"
 "1 dataset" = "1 个数据集"
 "{n} datasets" = "{n} 个数据集"
 "No datasets yet." = "还没有数据集。"
@@ -640,6 +656,18 @@ Raskell은 웹 위의 제 작은 공간이자, 제가 만드는 모든 것으로
 "Data" = "데이터"
 "Dataset" = "데이터셋"
 "Datasets" = "데이터셋"
+"Gallery" = "갤러리"
+"Photos" = "사진"
+"Photo" = "사진"
+"photo" = "장의 사진"
+"photos" = "장의 사진"
+"place" = "곳"
+"places" = "곳"
+"Place" = "장소"
+"Year" = "연도"
+"From" = "출처:"
+"Zurich" = "취리히"
+"Basel" = "바젤"
 "1 dataset" = "데이터셋 1개"
 "{n} datasets" = "데이터셋 {n}개"
 "No datasets yet." = "아직 데이터셋이 없습니다."

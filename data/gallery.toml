@@ -1,0 +1,137 @@
+# The gallery of raskell.io: photographs, most of them taken on a phone, one [[photos]] block each.
+# It drives /gallery/, the photo strip on topic pages, the photo nodes on /map/, Photos in search, and
+# /gallery.json. A photo that already illustrates an article is registered here once more, not copied.
+#
+#   id        slug, unique; the anchor on /gallery/ (#id) and the map node (g:id)
+#   file      path under static/ (AVIF, at most 2400 px wide, no metadata: `magick in.heic -auto-orient
+#             -resize '2400x>' -strip -quality 60 out.avif`); new photos go in static/gallery/
+#   width, height   of the file in pixels (the grid reserves the space before the image loads)
+#   alt       what is in the picture, for someone who cannot see it
+#   caption   one or two sentences in the site's voice; quote with “ and ”, not a straight " inside a value
+#   place     a city or a region, written by hand (never read from GPS); optional
+#   taken     the month it was taken, "YYYY-MM", shown as "November 2026", or "YYYY"
+#   topics    tag slugs from data/tags.toml (checked by `mise run tags-check`), only what the picture shows
+#   page      the page it illustrates, as a content path ("articles/<slug>"); optional
+#   work      the id of a work in data/reading.toml the picture shows; optional
+#   graded    true when the file already carries the theme's tritone grade; without it the page lays
+#             the grade over the photo and fades it away on hover or focus
+#
+# `mise run tags-check` rejects a missing field, a missing file, an unknown topic, page, or work, and
+# a file that still carries GPS metadata. Order on the page is by `taken`, newest first; within a
+# month, later blocks come first.
+
+[[photos]]
+id = "agentic-days-foyer"
+file = "agentic-days-2026-foyer.avif"
+width = 1600
+height = 667
+alt = "The foyer of the Marriott before the first talk, out of focus, with people standing in groups under strings of lights"
+caption = "The foyer of the Marriott at Zurich main station, half an hour before the opening of Agentic Engineering Days. Most of the conversations I remember happened here, not in the rooms."
+place = "Zurich"
+taken = "2026-11"
+topics = ["switzerland", "agents"]
+page = "articles/agentic-engineering-days-zurich-2026"
+graded = true
+
+[[photos]]
+id = "agentic-days-reznik"
+file = "agentic-days-2026-reznik.avif"
+width = 1600
+height = 800
+alt = "Pini Reznik sitting beside a projected chart of software complexity against developer count"
+caption = "Pini Reznik of re:cinq at his chart “Who Builds Software with AI?”: every band of complexity moves one step to the left."
+place = "Zurich"
+taken = "2026-11"
+topics = ["ai-engineering", "democratisation"]
+page = "articles/agentic-engineering-days-zurich-2026"
+graded = true
+
+[[photos]]
+id = "agentic-days-protocol-stage"
+file = "agentic-days-2026-protocol-stage.avif"
+width = 1600
+height = 800
+alt = "Stefano Maestri at the lectern and Alessio Soldano beside him on stage"
+caption = "Stefano Maestri and Alessio Soldano under the line that carried their talk: “The simplest protocol that reduces the most uncertainty wins.”"
+place = "Zurich"
+taken = "2026-11"
+topics = ["agent-protocols", "open-standards"]
+page = "articles/agentic-engineering-days-zurich-2026"
+graded = true
+
+[[photos]]
+id = "agentic-days-nooa-stage"
+file = "agentic-days-2026-nooa-stage.avif"
+width = 1600
+height = 800
+alt = "Matt Staats on stage with a microphone, a slide behind him"
+caption = "Matt Staats of NVIDIA in front of “Zoom out: now everything is software”, the slide where the agent loop becomes an object with internal state."
+place = "Zurich"
+taken = "2026-11"
+topics = ["agent-harness", "agents"]
+page = "articles/agentic-engineering-days-zurich-2026"
+graded = true
+
+[[photos]]
+id = "agentic-days-cieslak"
+file = "agentic-days-2026-cieslak.avif"
+width = 1600
+height = 800
+alt = "Krzysztof Cieślak pointing at a slide that reads: Code is cheap. Shared understanding and trust aren't."
+caption = "Krzysztof Cieślak of GitHub Next: “Code is cheap. Shared understanding and trust aren't.” The slide that got the room."
+place = "Zurich"
+taken = "2026-11"
+topics = ["multiplayer-work", "trust"]
+page = "articles/agentic-engineering-days-zurich-2026"
+graded = true
+
+[[photos]]
+id = "agentic-days-colleagues"
+file = "agentic-days-2026-colleagues.avif"
+width = 1600
+height = 800
+alt = "Four colleagues with conference badges, close to the camera, in a crowded hall"
+caption = "With my colleagues at the apéro, the part of a conference no talk replaces."
+place = "Zurich"
+taken = "2026-11"
+topics = ["switzerland"]
+page = "articles/agentic-engineering-days-zurich-2026"
+graded = true
+
+[[photos]]
+id = "zurich-main-station-dusk"
+file = "agentic-days-2026-zurich.avif"
+width = 1600
+height = 800
+alt = "Zurich main station at dusk behind bare trees, a parked bicycle in the foreground"
+caption = "Zurich main station at dusk, on the way back to Basel."
+place = "Zurich"
+taken = "2026-11"
+topics = ["switzerland", "cities"]
+page = "articles/agentic-engineering-days-zurich-2026"
+graded = true
+
+[[photos]]
+id = "a-brief-history-of-intelligence-copy"
+file = "review-a-brief-history-of-intelligence-copy.avif"
+width = 1600
+height = 800
+alt = "My copy of A Brief History of Intelligence, held up in a café"
+caption = "My copy of A Brief History of Intelligence, the morning after I finished it."
+taken = "2026-11"
+topics = ["intelligence", "neuroscience"]
+page = "articles/review-a-brief-history-of-intelligence"
+work = "a-brief-history-of-intelligence"
+graded = true
+
+[[photos]]
+id = "desk-march-2026"
+file = "how-i-work-these-days-desk.avif"
+width = 2400
+height = 1350
+alt = "A white desk by a window with an iMac, a MacBook Pro with a terminal open, an Apple Vision Pro, and a bottle of water"
+caption = "My desk in March 2026: an iMac, a MacBook Pro with Ghostty open, and an Apple Vision Pro."
+place = "Basel"
+taken = "2026-03"
+topics = ["developer-tooling", "interfaces", "basel"]
+page = "articles/how-i-work-these-days"

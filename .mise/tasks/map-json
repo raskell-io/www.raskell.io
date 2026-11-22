@@ -28,6 +28,8 @@ RELATIONS = {
     "discusses": "a page discusses a work without reviewing it",
     "cites": "a page links to a work's own URL",
     "by": "a work from the reading log is by an author (authors with two or more works in the log)",
+    "illustrates": "a photo from the gallery illustrates a page",
+    "depicts": "a photo from the gallery shows a work from the reading log",
 }
 seen, links = set(), []
 for link in raw["links"]:
@@ -52,7 +54,7 @@ def markdown(url):
     return m.group(1) + ".md" if m else None
 
 KEEP = ("date", "updated", "minutes", "review_of", "event", "file", "topic_kind", "pages", "slug", "status",
-        "author", "work_kind", "year", "finished", "rating", "works")
+        "author", "work_kind", "year", "finished", "rating", "works", "image", "taken", "place")
 out_nodes = []
 for n in nodes.values():
     if not degree.get(n["id"]):
@@ -77,7 +79,7 @@ out = {
     "version": 2,
     "source": "https://raskell.io/map/",
     "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-    "description": "Articles, notes, talks, datasets, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
+    "description": "Articles, notes, talks, datasets, photos, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "counts": counts,
     "relations": RELATIONS,

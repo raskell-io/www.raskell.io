@@ -78,7 +78,7 @@
       description: "Search everything on raskell.io: articles, reviews, notes, talks, datasets, books and papers from the reading log, projects, topics, and every external link the writing cites. Matches titles, descriptions, topics, and authors, plus the full text of pages. Filter with kind. Read a page with get_page_markdown.",
       inputSchema: { type: "object", properties: {
         query: { type: "string", minLength: 1, description: "Search terms, e.g. 'model gateway' or 'Berners-Lee'" },
-        kind: { type: "string", enum: ["any", "article", "review", "note", "talk", "dataset", "work", "project", "topic", "link"], description: "Only this kind (default any). dataset = a data file with its page (list_datasets gives the file URLs); work = a book or paper from the reading log; link = an external source the writing cites." },
+        kind: { type: "string", enum: ["any", "article", "review", "note", "talk", "dataset", "work", "project", "photo", "topic", "link"], description: "Only this kind (default any). dataset = a data file with its page (list_datasets gives the file URLs); work = a book or paper from the reading log; link = an external source the writing cites." },
         limit: { type: "integer", minimum: 1, maximum: 50, description: "Max results (default 10)" } }, required: ["query"], additionalProperties: false },
       annotations: { readOnlyHint: true },
       execute: function (input) {

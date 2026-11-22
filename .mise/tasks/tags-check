@@ -7,6 +7,8 @@ The topic vocabulary in data/tags.toml is the source of truth for tags. This rep
   - vocabulary entries nothing uses yet (a note, not an error: the graph still shows them).
   - dataset pages (content/data/) without title, date, description, tags, extra.file, or extra.licence, or whose
     file is missing under static/ (an error); their reads must name works in the reading log like any page's.
+  - photos in data/gallery.toml without their fields, with a missing file, a file that still carries EXIF or XMP
+    metadata, or an unknown topic, page, or work (an error).
 Exit status 1 when there is an error, so CI or a pre-commit hook can use it.
   - translations of the vocabulary (data/tags.<lang>.toml) with slugs it does not define (an error),
     and topics they do not translate yet (a note).
@@ -117,6 +119,42 @@ for path in sorted(glob.glob("content/data/*.md")):
     for p in problems:
         errors += 1
         print("dataset %s: %s" % (path, p))
+
+# The gallery (data/gallery.toml): each photo needs its fields, a unique id, a file under static/ without
+# embedded metadata (EXIF or XMP, which is where a phone writes the GPS position), known topics, and, when
+# named, a page that exists and a work from the reading log.
+if os.path.exists("data/gallery.toml"):
+    ids = set()
+    for block in re.split(r"^\[\[photos\]\]\s*$", open("data/gallery.toml").read(), flags=re.M)[1:]:
+        field = lambda k: (re.search(r'^%s\s*=\s*"([^"]*)"' % k, block, re.M) or [None, None])[1]
+        pid = field("id") or "?"
+        m = re.search(r"^topics\s*=\s*\[(.*?)\]", block, re.M)
+        for tg in re.findall(r'"([^"]+)"', m.group(1)) if m else []:
+            used.setdefault(tg, []).append("data/gallery.toml (%s)" % pid)
+        problems = ["missing %s" % k for k in ("id", "file", "alt", "caption", "taken") if not field(k)]
+        problems += ["missing %s" % k for k in ("width", "height") if not re.search(r"^%s\s*=\s*\d+\s*$" % k, block, re.M)]
+        if not m:
+            problems.append("missing topics")
+        if field("taken") and not re.match(r"^\d{4}(-(0[1-9]|1[0-2]))?$", field("taken")):
+            problems.append("taken is not a month (YYYY-MM) or a year (YYYY)")
+        if field("file"):
+            fpath = os.path.join("static", field("file"))
+            if not os.path.isfile(fpath):
+                problems.append("file %s does not exist" % fpath)
+            else:
+                raw = open(fpath, "rb").read()
+                if b"Exif" in raw or b"<x:xmpmeta" in raw:
+                    problems.append("file %s still carries metadata (strip it: magick %s -strip %s)" % (fpath, fpath, fpath))
+        if field("page") and not os.path.isfile(os.path.join("content", field("page") + ".md")):
+            problems.append("page content/%s.md does not exist" % field("page"))
+        if field("work") and field("work") not in works:
+            problems.append("unknown work %s" % field("work"))
+        if pid in ids:
+            problems.append("duplicate id")
+        ids.add(pid)
+        for p in problems:
+            errors += 1
+            print("gallery %-24s %s" % (pid, p))
 
 for t, where in sorted(used.items()):
     if t not in vocab:
