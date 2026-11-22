@@ -1,7 +1,6 @@
 +++
 title = "Technology is formalised trust"
 date = 2026-11-08
-draft = true
 description = "Strip away the hardware and technology is the formalisation of trust into procedure. By that definition, every bank and insurer has always been a tech company."
 
 [taxonomies]

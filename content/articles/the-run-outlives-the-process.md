@@ -1,7 +1,6 @@
 +++
 title = "The Run Outlives the Process"
 date = 2026-11-26
-draft = true
 description = "Processes die mid-run. This part journals every model response and tool result, so a run resumes after a crash, and waits a week for an approval, without repeating anything."
 
 [taxonomies]

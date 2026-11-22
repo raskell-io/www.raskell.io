@@ -1,7 +1,6 @@
 +++
 title = "Context inertia, and the cure is forgetting"
 date = 2026-10-26
-draft = true
 description = "Long-running agents fixate on a subtask and will not let go. The fix is the oldest tool in the box: clear the context and keep the work."
 
 [taxonomies]

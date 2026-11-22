@@ -1,7 +1,6 @@
 +++
 title = "Credit came first"
 date = 2026-11-09
-draft = true
 description = "Money did not start as coins replacing barter. Records of who owes what came thousands of years earlier. Money is, and always was, a record of trust."
 
 [taxonomies]

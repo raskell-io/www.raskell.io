@@ -47,7 +47,10 @@ MCP_URL = (re.search(r'^mcp_url\s*=\s*"([^"]+)"', config, re.M) or [None, None])
 
 def split_front_matter(text):
     m = re.match(r"\+\+\+\n(.*?)\n\+\+\+\n?(.*)", text, re.S)
-    return (m.group(1), m.group(2)) if m else ("", text)
+    fm, body = (m.group(1), m.group(2)) if m else ("", text)
+    # HTML comments never leave the source: draft notes, reading notes, and <!-- more --> stay out of every copy.
+    body = re.sub(r"\n?<!--.*?-->[ \t]*", "", body, flags=re.S)
+    return fm, body
 
 
 def fm_str(fm, key):

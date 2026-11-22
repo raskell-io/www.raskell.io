@@ -1,7 +1,6 @@
 +++
 title = "The Engine Plays Itself"
 date = 2026-10-28
-draft = true
 description = "Self-play as reinforcement learning: the engine makes its own training data, a network learns to predict the outcome, and one unfitted constant cost 176 Elo."
 
 [taxonomies]

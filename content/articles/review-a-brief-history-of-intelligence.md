@@ -8,6 +8,7 @@ tags = ["intelligence", "neuroscience", "reinforcement-learning", "neural-networ
 categories = ["reviews"]
 
 [extra]
+reads = ["empire-of-ai", "how-life-works"]
 author = "Raffael"
 review = "a-brief-history-of-intelligence"
 og_image = "review-a-brief-history-of-intelligence.png"   # hand-made social card, 1200x630

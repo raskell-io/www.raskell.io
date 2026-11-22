@@ -7,7 +7,7 @@ description = "Max Bennett explains neural networks with the nose. For the brain
 tags = ["olfaction", "neural-networks", "neuroscience", "evolution", "intelligence"]
 
 [extra]
-reads = ["a-brief-history-of-intelligence"]
+reads = ["a-brief-history-of-intelligence", "empire-of-ai"]
 +++
 
 Chapter 7 of Max Bennett's *A Brief History of Intelligence*, "The Problems of Pattern Recognition", explains neural networks with the nose, and that is why I am writing this down. I love everything that goes through the nose: I keep a fragrance collection, I cook mostly for taste, I like wine and spirit tastings, cocktails, and the craft of essential oils and aromas. It is a pleasure to find smell at the centre of a book about intelligence.

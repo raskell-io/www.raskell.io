@@ -1,7 +1,6 @@
 +++
 title = "Allocation is the same act at every scale"
 date = 2026-11-16
-draft = true
 description = "A person spending their time, a family choosing a school, a bank choosing a borrower: the same act of betting on the future with limited resources."
 
 [taxonomies]

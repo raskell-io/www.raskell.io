@@ -1,7 +1,6 @@
 +++
 title = "An Evaluation You Can Learn"
 date = 2026-10-27
-draft = true
 description = "NNUE from scratch: a piece-square table with a hidden layer, updated two rows at a time, quantised to integers, fast enough for a million calls a second."
 
 [taxonomies]

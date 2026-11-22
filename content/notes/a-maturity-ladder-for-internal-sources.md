@@ -1,7 +1,6 @@
 +++
 title = "A maturity ladder for internal sources"
 date = 2026-10-26
-draft = true
 description = "Rate every internal system on how readable it is, five-star style, and measure the time from asking to the first record. Two numbers for how far a company is."
 
 [taxonomies]

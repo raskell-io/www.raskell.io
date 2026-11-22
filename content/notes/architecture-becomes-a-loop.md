@@ -1,7 +1,6 @@
 +++
 title = "Architecture becomes a loop"
 date = 2026-10-25
-draft = true
 description = "Enterprise architecture used to be a quarterly document. With agents it is a loop: context, proposal, risk gate, change, and context again."
 
 [taxonomies]

@@ -1,7 +1,6 @@
 +++
 title = "The warehouse knows the network"
 date = 2026-10-25
-draft = true
 description = "The warehouse needs runtime truth as well: every service, domain and endpoint, the API registry, and the public documentation of the stack it runs."
 
 [taxonomies]

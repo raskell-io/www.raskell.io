@@ -1,7 +1,6 @@
 +++
 title = "Notes are the smallest unit"
 date = 2026-10-17
-draft = true
 description = "Why this site now has notes next to articles, and what a note is for."
 
 [taxonomies]

@@ -1,7 +1,6 @@
 +++
 title = "Context Is King: The Layer That Makes a Model Yours"
 date = 2026-12-01
-draft = true
 description = "Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents."
 
 [taxonomies]

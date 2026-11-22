@@ -1,7 +1,6 @@
 +++
 title = "A-plus on the science, F on the business model"
 date = 2026-10-26
-draft = true
 description = "Peter Thiel's verdict on DeepMind in 2010, and why he invested anyway: a missionary founder with one company in him."
 
 [taxonomies]

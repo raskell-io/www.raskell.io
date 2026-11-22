@@ -1,7 +1,6 @@
 +++
 title = "A different spin"
 date = 2026-10-26
-draft = true
 description = "I share the transhumanist instinct that minds built outside biology will carry us past our limits. Mine comes from the oldest texts, not the newest valley."
 
 [taxonomies]

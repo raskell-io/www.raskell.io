@@ -1,7 +1,6 @@
 +++
 title = "The annotations are the most valuable records"
 date = 2026-10-26
-draft = true
 description = "Every ontology of a company is wrong where the company runs on informal knowledge. The records that say so are the best thing in it."
 
 [taxonomies]

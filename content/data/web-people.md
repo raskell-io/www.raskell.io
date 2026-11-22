@@ -2,7 +2,6 @@
 title = "People of the World Wide Web, 1945 to 2026"
 date = 2026-11-03
 description = "Who worked where on the web and when, how they were tied to each other, and which idea led to which product, from Tim Berners-Lee's memoir."
-draft = true
 
 [taxonomies]
 tags = ["history-of-technology", "hypertext", "open-data", "decentralisation", "training-data"]

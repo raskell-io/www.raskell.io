@@ -1,7 +1,6 @@
 +++
 title = "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things"
 date = 2026-11-19
-draft = true
 description = "When a project outgrows the static web and there is still only one of me: Elixir, Phoenix and the BEAM doing the heavy lifting."
 
 [taxonomies]

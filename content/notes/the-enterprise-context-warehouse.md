@@ -1,7 +1,6 @@
 +++
 title = "The enterprise context warehouse"
 date = 2026-10-25
-draft = true
 description = "What the company knows about itself, exported from its systems of record into text a model reads natively, with provenance on every record."
 
 [taxonomies]

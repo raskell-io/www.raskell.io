@@ -8,6 +8,7 @@ tags = ["life-sciences", "genetics", "emergence", "complex-systems", "philosophy
 categories = ["reviews"]
 
 [extra]
+reads = ["the-code-breaker", "the-infinity-machine"]
 author = "Raffael"
 review = "how-life-works"
 og_image = "review-how-life-works.png"   # hand-made social card, 1200x630

@@ -1,7 +1,6 @@
 +++
 title = "What the architect does now"
 date = 2026-10-26
-draft = true
 description = "If agents propose changes and a gate scores them, the architect stops reviewing designs and starts setting thresholds and owning escalations."
 
 [taxonomies]

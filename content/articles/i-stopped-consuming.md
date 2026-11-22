@@ -1,7 +1,6 @@
 +++
 title = "I Stopped Consuming"
 date = 2026-12-08
-draft = true
 description = "I stopped renting my entertainment and started building it, and it made me the polymath I always wanted to be. It is the most fun I have had."
 
 [taxonomies]

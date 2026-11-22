@@ -1,7 +1,6 @@
 +++
 title = "An agent's own data pod"
 date = 2026-10-26
-draft = true
 description = "If an agent is a principal of its own, it needs its own data as well as its own identity: what it learned, what it was told, what it may keep."
 
 [taxonomies]

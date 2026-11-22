@@ -1,7 +1,6 @@
 +++
 title = "The factory is the only permanent thing"
 date = 2026-11-13
-draft = true
 description = "When making things gets cheap, you stop maintaining general-purpose machines and start producing purpose-built ones that are retired after the mission."
 
 [taxonomies]

@@ -8,6 +8,7 @@ tags = ["risk", "ethics", "trust", "entrepreneurship", "future-of-work", "agents
 categories = ["reviews"]
 
 [extra]
+reads = ["the-black-swan", "antifragile"]
 author = "Raffael"
 review = "skin-in-the-game"
 og_image = "review-skin-in-the-game.png"   # hand-made social card, 1200x630

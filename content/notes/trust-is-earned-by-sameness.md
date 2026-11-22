@@ -1,7 +1,6 @@
 +++
 title = "Trust is earned by sameness"
 date = 2026-11-12
-draft = true
 description = "Banks, procedures and compilers are trusted for sameness: consistency over time, integrity throughout. When machines write the procedures, it has to be shown."
 
 [taxonomies]

@@ -1,7 +1,6 @@
 +++
 title = "Own identity, human sponsor"
 date = 2026-10-26
-draft = true
 description = "An agent that can act needs its own identity and a named human who answers for it, the way a contractor has a manager. The rule on its own."
 
 [taxonomies]

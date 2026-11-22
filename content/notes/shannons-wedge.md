@@ -1,7 +1,6 @@
 +++
 title = "Shannon's wedge"
 date = 2026-10-26
-draft = true
 description = "In 1950 Shannon called chess programs useless and worth building anyway, as a wedge into harder problems. The wedge reached proteins."
 
 [taxonomies]

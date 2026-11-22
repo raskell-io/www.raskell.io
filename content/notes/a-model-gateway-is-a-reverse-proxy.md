@@ -1,7 +1,6 @@
 +++
 title = "A model gateway is a reverse proxy"
 date = 2026-10-17
-draft = true
 description = "Routing, fallback, metering, and policy for model calls are the problems edge proxies solved for HTTP. The vocabulary carries over almost unchanged."
 
 [taxonomies]

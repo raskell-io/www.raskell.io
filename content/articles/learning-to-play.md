@@ -8,6 +8,7 @@ tags = ["game-ai", "machine-learning", "reinforcement-learning", "games", "rust"
 series = ["learning-to-play"]
 
 [extra]
+reads = ["the-infinity-machine"]
 author = "Raffael"
 image = "learning-to-play.avif"
 cover = "covers/learning-to-play.avif"

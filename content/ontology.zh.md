@@ -41,6 +41,7 @@ kinds = [
   { key = "paper", color = "#a9e8e9", name = "论文", desc = "一篇论文或学位论文。", where = "data/reading.toml" },
   { key = "report", color = "#a9e8e9", name = "报告", desc = "一份报告或一个长篇情景，比如 AI 2027。", where = "data/reading.toml" },
   { key = "essay", color = "#a9e8e9", name = "随笔", desc = "一篇随笔或一组随笔。", where = "data/reading.toml" },
+  { key = "author", color = "#a9e8e9", name = "作者", desc = "在阅读记录里有两部或更多作品的人，与每部作品相连。", where = "author, data/reading.toml" },
 ]
 
 [[extra.relations]]
@@ -78,6 +79,12 @@ from = "article"
 verb = "讨论"
 to = "book"
 desc = "讨论一部作品但不评论它的页面。"
+
+[[extra.relations]]
+from = "book"
+verb = "作者是"
+to = "author"
+desc = "一部作品和它的作者，只限在阅读记录里反复出现的作者。"
 
 [[extra.relations]]
 from = "review"

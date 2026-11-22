@@ -41,6 +41,7 @@ kinds = [
   { key = "paper", color = "#a9e8e9", name = "논문", desc = "논문이나 학위논문입니다.", where = "data/reading.toml" },
   { key = "report", color = "#a9e8e9", name = "보고서", desc = "AI 2027 같은 보고서나 긴 시나리오입니다.", where = "data/reading.toml" },
   { key = "essay", color = "#a9e8e9", name = "에세이", desc = "에세이 한 편이나 에세이 연재입니다.", where = "data/reading.toml" },
+  { key = "author", color = "#a9e8e9", name = "저자", desc = "읽기 기록에 작품이 두 편 이상 있는 사람으로, 각 작품과 연결됩니다.", where = "author, data/reading.toml" },
 ]
 
 [[extra.relations]]
@@ -78,6 +79,12 @@ from = "article"
 verb = "논한다"
 to = "book"
 desc = "작품을 평하지 않고 논하는 페이지입니다."
+
+[[extra.relations]]
+from = "book"
+verb = "저자는"
+to = "author"
+desc = "작품과 그 저자입니다. 읽기 기록에 거듭 등장하는 저자에 한합니다."
 
 [[extra.relations]]
 from = "review"

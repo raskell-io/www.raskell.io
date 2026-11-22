@@ -2,7 +2,6 @@
 title = "Who built the web"
 date = 2026-11-03
 description = "A companion piece to Tim Berners-Lee's This Is for Everyone: who built the web, where they worked, and which idea led to which product."
-draft = true
 
 [taxonomies]
 tags = ["history-of-technology", "hypertext", "open-data", "decentralisation", "training-data"]

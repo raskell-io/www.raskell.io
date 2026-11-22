@@ -1,7 +1,6 @@
 +++
 title = "A taxonomy agents can read"
 date = 2026-10-25
-draft = true
 description = "The ontology lets agents reason over the warehouse. It also makes the company legible to them, and the map is wrong wherever the company is informal."
 
 [taxonomies]

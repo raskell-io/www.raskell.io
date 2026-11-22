@@ -1,7 +1,6 @@
 +++
 title = "Design-time risk, with a threshold"
 date = 2026-10-25
-draft = true
 description = "Agents propose a change, other agents score its risk at design time, and the score decides: self-approve below a threshold, escalate to an architect above it."
 
 [taxonomies]

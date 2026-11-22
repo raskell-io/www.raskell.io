@@ -1,7 +1,6 @@
 +++
 title = "A prediction wrapped in a promise"
 date = 2026-11-14
-draft = true
 description = "An insurance policy is a prediction about the world, wrapped in a contract that promises what happens if it goes wrong for you. That is a data product."
 
 [taxonomies]

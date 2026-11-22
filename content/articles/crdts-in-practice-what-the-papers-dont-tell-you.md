@@ -1,7 +1,6 @@
 +++
 title = "CRDTs in Practice: What the Papers Do Not Tell You"
 date = 2026-04-16
-draft = true
 description = "The guarantees of CRDTs hold. What building Conflux taught me about the rest: clock drift, semantic conflicts, garbage, and schema change."
 
 [taxonomies]

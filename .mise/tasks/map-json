@@ -27,6 +27,7 @@ RELATIONS = {
     "reviews": "a page reviews a work from the reading log",
     "discusses": "a page discusses a work without reviewing it",
     "cites": "a page links to a work's own URL",
+    "by": "a work from the reading log is by an author (authors with two or more works in the log)",
 }
 seen, links = set(), []
 for link in raw["links"]:
@@ -51,7 +52,7 @@ def markdown(url):
     return m.group(1) + ".md" if m else None
 
 KEEP = ("date", "updated", "minutes", "review_of", "event", "file", "topic_kind", "pages", "slug", "status",
-        "author", "work_kind", "year", "finished", "rating")
+        "author", "work_kind", "year", "finished", "rating", "works")
 out_nodes = []
 for n in nodes.values():
     if not degree.get(n["id"]):

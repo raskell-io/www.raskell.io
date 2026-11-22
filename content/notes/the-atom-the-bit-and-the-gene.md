@@ -1,7 +1,6 @@
 +++
 title = "The atom, the bit, and the gene"
 date = 2026-11-14
-draft = true
 description = "Walter Isaacson sees three revolutions: physics, information, and now life science. I agree, and I think the third has barely begun."
 
 [taxonomies]

@@ -1,7 +1,6 @@
 +++
 title = "Beautiful, and useful"
 date = 2026-11-14
-draft = true
 description = "Isaacson sets curiosity-driven science against applied work. I am on the side that builds, and I think the two need each other more than the split suggests."
 
 [taxonomies]

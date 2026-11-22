@@ -1,7 +1,6 @@
 +++
 title = "The bottleneck is read access"
 date = 2026-10-25
-draft = true
 description = "The loop assumes the sources can be read. In a large company that is the hard part: data has owners, ownership feels like standing, APIs mature slowly."
 
 [taxonomies]

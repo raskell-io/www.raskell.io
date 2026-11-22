@@ -1,7 +1,6 @@
 +++
 title = "Goals in a wide range of environments"
 date = 2026-10-26
-draft = true
 description = "Shane Legg could not build intelligence without measuring it, so he defined it. My agents and my chess engines both sit under the definition."
 
 [taxonomies]

@@ -41,6 +41,7 @@ kinds = [
   { key = "paper", color = "#a9e8e9", name = "Paper", desc = "A paper or a thesis.", where = "data/reading.toml" },
   { key = "report", color = "#a9e8e9", name = "Report", desc = "A report or a long scenario, such as AI 2027.", where = "data/reading.toml" },
   { key = "essay", color = "#a9e8e9", name = "Essay", desc = "An essay or a series of essays.", where = "data/reading.toml" },
+  { key = "author", color = "#a9e8e9", name = "Author", desc = "Someone with two or more works in the reading log, joined to each of them.", where = "author, data/reading.toml" },
 ]
 
 [[extra.relations]]
@@ -78,6 +79,12 @@ from = "article"
 verb = "discusses"
 to = "book"
 desc = "A page that discusses a work without reviewing it."
+
+[[extra.relations]]
+from = "book"
+verb = "is by"
+to = "author"
+desc = "A work and its author, for authors who recur in the reading log."
 
 [[extra.relations]]
 from = "review"

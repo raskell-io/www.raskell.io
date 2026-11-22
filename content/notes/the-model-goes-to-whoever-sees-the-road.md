@@ -1,7 +1,6 @@
 +++
 title = "The model goes to whoever sees the road"
 date = 2026-11-15
-draft = true
 description = "Whoever has the best model of a risk can offer the best price for it, and the best model goes to whoever has the sensors. Cars, phones and watches already do."
 
 [taxonomies]

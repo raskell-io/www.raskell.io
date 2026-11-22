@@ -8,6 +8,7 @@ tags = ["research-labs", "technology-races", "hubris", "training-data", "capital
 categories = ["reviews"]
 
 [extra]
+reads = ["the-infinity-machine"]
 author = "Raffael"
 review = "empire-of-ai"
 og_image = "review-empire-of-ai.png"   # hand-made social card, 1200x630

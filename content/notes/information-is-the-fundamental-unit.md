@@ -1,7 +1,6 @@
 +++
 title = "Information is the fundamental unit"
 date = 2026-10-26
-draft = true
 description = "Hassabis's Cambridge epiphany: information at the bottom, computation on top, and machines that design their own computation above that."
 
 [taxonomies]

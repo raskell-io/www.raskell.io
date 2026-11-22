@@ -1,7 +1,6 @@
 +++
 title = "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share"
 date = 2026-11-19
-draft = true
 description = "How I would build an enterprise platform many teams share: Next.js in front, a Go API and CLI, and Temporal running the connectors."
 
 [taxonomies]

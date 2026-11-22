@@ -1,7 +1,6 @@
 +++
 title = "Agents are their own principals"
 date = 2026-10-25
-draft = true
 description = "On-behalf-of is already outdated. An agent needs its own identity, entitlements, budget and audit trail, like an employee, plus a human sponsor."
 
 [taxonomies]

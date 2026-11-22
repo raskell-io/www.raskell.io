@@ -1,7 +1,6 @@
 +++
 title = "The job is choosing when to be deterministic"
 date = 2026-10-26
-draft = true
 description = "Prompt engineering, context engineering, harness engineering: three names in three years for one job, moving context assembly from model calls into code."
 
 [taxonomies]

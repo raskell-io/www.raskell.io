@@ -1,7 +1,6 @@
 +++
 title = "Alert triage is a context problem"
 date = 2026-10-17
-draft = true
 description = "An LLM does not make a noisy WAF quieter. Giving it the context an operator would look up first does."
 
 [taxonomies]
