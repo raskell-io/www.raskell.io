@@ -1,14 +1,31 @@
 {#- Cover chart in the manner of Topsters: {{ cover_chart(data="static/data/goat-games.json") }}
-    Rows of covers, plain HTML and CSS. Each cover has its title as alt text; put the list of titles in the page as a table. -#}
+    Rows of covers, plain HTML and CSS, and under them the same entries as a table. Everything comes from the
+    data file: `rows` (lists of entries: title, cover, url, and one field per column), `columns`
+    ([{ key, label }], what the overlay shows, in order) and `table` (the keys the table shows). `mise run chart-art`
+    adds the larger artwork (`art`, `art_width`, `art_height`) and who made each entry; `note` is an optional line
+    of one's own. Each cover links to its row in the table; with static/js/cover-chart.js it opens an overlay
+    with the artwork and the facts instead, and the address keeps the entry (#<chart>-<title>). -#}
 {%- set d = load_data(path=data) -%}
-<figure class="cover-chart">
+{%- set cid = data | split(pat="/") | last | replace(from=".json", to="") -%}
+{%- set_global ckeys = [] %}{% set_global clabels = [] %}{% for c in d.columns | default(value=[]) %}{% set_global ckeys = ckeys | concat(with=c.key) %}{% set_global clabels = clabels | concat(with=c.label) %}{% endfor -%}
+{%- set shown = d.table | default(value=ckeys) -%}
+<figure class="cover-chart" data-cover-chart="{{ cid }}" data-keys="{{ ckeys | join(sep="|") }}" data-labels="{{ clabels | join(sep="|") }}" data-base="{{ get_url(path="") | safe }}">
   {%- for row in d.rows %}
   <div class="cc-row">
     <ul class="cc-covers">
-      {%- for g in row %}
-      <li><img src="{{ get_url(path=g.cover) }}" alt="{{ g.title }}" title="{{ g.title }}" width="121" height="162" loading="lazy" decoding="async"></li>
+      {%- for g in row %}{% set gslug = g.title | slugify %}{% set gid = cid ~ "-" ~ gslug %}
+      <li><a class="cc-item" href="#{{ gid }}" data-cc="{{ gid }}" data-title="{{ g.title }}"{% if g.url %} data-url="{{ g.url | safe }}"{% endif %}{% if g.art %} data-art="{{ g.art }}" data-art-w="{{ g.art_width }}" data-art-h="{{ g.art_height }}"{% endif %}{% if g.note %} data-note="{{ g.note }}"{% endif %}{% for k in ckeys %}{% if g[k] %} data-m-{{ k }}="{{ g[k] }}"{% endif %}{% endfor %}><img src="{{ get_url(path=g.cover) }}" alt="{{ g.title }}" width="121" height="162" loading="lazy" decoding="async"></a></li>
       {%- endfor %}
     </ul>
   </div>
   {%- endfor %}
 </figure>
+<table class="cc-table">
+  <thead><tr><th>Title</th>{% for k in shown %}{% for c in d.columns %}{% if c.key == k %}<th>{{ c.label }}</th>{% endif %}{% endfor %}{% endfor %}</tr></thead>
+  <tbody>
+    {%- for row in d.rows %}{% for g in row %}{% set gslug = g.title | slugify %}
+    <tr id="{{ cid }}-{{ gslug }}"><td>{% if g.url %}<a href="{{ g.url | safe }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %}</td>{% for k in shown %}<td>{% if g[k] %}{{ g[k] }}{% endif %}</td>{% endfor %}</tr>
+    {%- endfor %}{% endfor %}
+  </tbody>
+</table>
+<script src="{{ get_url(path="js/cover-chart.js", cachebust=true) | safe }}" defer></script>

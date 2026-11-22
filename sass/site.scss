@@ -420,6 +420,46 @@ svg.chart {
 .cover-chart li::before, .cover-chart li::marker { content: none; }
 .cc-covers { display: grid; grid-template-columns: repeat(5, 123px); column-gap: 2rem; }
 .cover-chart .cc-covers img { display: block; width: 100%; height: auto; aspect-ratio: 121 / 162; object-fit: contain; max-width: none; margin: 0; border-radius: 0; box-shadow: none; }
+// Each cover is a link: to its row in the table, or with cover-chart.js to the overlay.
+.cc-item { display: block; border-radius: 3px; outline-offset: 3px; transition: transform 160ms ease, box-shadow 160ms ease; }
+.cc-item:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6); }
+.cc-item:focus-visible { outline: 2px solid #f4f0df; }
+@media (prefers-reduced-motion: reduce) { .cc-item { transition: none; } .cc-item:hover { transform: none; } }
+.cc-table tr:target { background: var(--tint-bar); }
+
+// The overlay: the artwork beside the facts, stacked on a phone.
+.cc-dialog {
+  width: min(46rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 0;
+  border: 0; border-radius: 1rem; overflow: auto;
+  background: var(--paper); color: var(--ink); box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.5);
+}
+.cc-dialog[open] { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.cc-dialog::backdrop { background: rgba(8, 11, 10, 0.82); backdrop-filter: blur(6px); }
+@media (prefers-reduced-motion: no-preference) { .cc-dialog[open] { animation: lightbox-in 180ms ease-out; } }
+.cc-dialog__art { display: grid; place-items: center; padding: 1.75rem; background: #0b1412; }
+.cc-dialog__art img { display: block; max-width: 100%; max-height: 26rem; width: auto; height: auto; border-radius: 4px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55); }
+.cc-dialog__art img.is-small { width: 60%; image-rendering: auto; }
+.cc-dialog__body { display: flex; flex-direction: column; gap: 0.9rem; padding: 2rem 1.75rem 1.5rem; min-width: 0; }
+.cc-dialog__body p { margin: 0; }
+.cc-dialog__count { color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; }
+.cc-dialog__title { margin: 0; padding-inline-end: 2rem; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
+.cc-dialog__facts { margin: 0.25rem 0 0; display: grid; gap: 0; }
+.cc-dialog__facts div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.75rem; padding-block: 0.55rem; border-top: 1px solid var(--line); }
+.cc-dialog__facts dt { color: var(--muted); font-size: 0.85rem; }
+.cc-dialog__facts dd { margin: 0; font-size: 0.95rem; }
+.cc-dialog__note { font-size: 0.98rem; line-height: 1.5; text-wrap: pretty; }
+.cc-dialog__more a { color: var(--ink); font-size: 0.9rem; text-underline-offset: 0.18em; }
+.cc-dialog__nav { display: flex; justify-content: space-between; gap: 0.75rem; margin-block-start: auto !important; padding-block-start: 0.75rem; }
+.cc-dialog__nav button { padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 100px; background: transparent; color: var(--ink); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.cc-dialog__nav button:hover, .cc-dialog__nav button:focus-visible { border-color: var(--line-strong); background: var(--tint-bar); outline: none; }
+.cc-dialog__close { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; }
+.cc-dialog__close:hover, .cc-dialog__close:focus-visible { border-color: var(--line-strong); outline: none; }
+@media (max-width: 40rem) {
+  .cc-dialog[open] { grid-template-columns: minmax(0, 1fr); }
+  .cc-dialog__art { padding: 1.25rem; }
+  .cc-dialog__art img { max-height: 15rem; }
+  .cc-dialog__body { padding: 1.25rem 1.25rem 1.1rem; }
+}
 @media (max-width: 900px) {
   .cover-chart { width: 100%; padding: 0.75rem; }
   .cc-row { padding: 0.2rem 0; }

@@ -118,6 +118,17 @@ def figure_shortcodes(body):
     # the copy says so and points to the data file it is drawn from.
     def one(m):
         data = re.search(r'data\s*=\s*"static/([^"]+)"', m.group(2))
+        if m.group(1) == "cover_chart" and data and os.path.exists("static/" + data.group(1)):
+            # A cover chart is its entries: the copy carries them as the table the page shows under the covers.
+            chart = json.load(open("static/" + data.group(1)))
+            label = {c["key"]: c["label"] for c in chart.get("columns", [])}
+            keys = chart.get("table") or list(label)
+            out = ["| Title | %s |" % " | ".join(label.get(k, k) for k in keys), "|---|%s" % ("---|" * len(keys))]
+            for row in chart["rows"]:
+                for e in row:
+                    title = "[%s](%s)" % (e["title"], e["url"]) if e.get("url") else e["title"]
+                    out.append("| %s | %s |" % (title, " | ".join(str(e.get(k, "")) for k in keys)))
+            return "\n".join(out) + "\n\nAs data: %s/%s" % (BASE, data.group(1))
         return "*[An interactive figure (%s) is drawn here on the HTML page%s.]*" % (
             m.group(1).replace("_", " "), "; its data: %s/%s" % (BASE, data.group(1)) if data else "")
     return re.sub(r"^[ \t]*\{\{\s*([a-z_]+)\((.*?)\)\s*\}\}[ \t]*$", one, body, flags=re.M)

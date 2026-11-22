@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+#MISE description="Fill a cover chart's data file from Wikipedia: larger artwork for the overlay, and who made each entry"
+"""
+mise run chart-art static/data/<chart>.json [--force]
+
+A cover chart (the cover_chart shortcode; static/data/goat-games.json is the first) is rows of entries, each with
+a title, a small cover for the grid, and a link to its English Wikipedia article (`url`). For every entry with
+such a link this fetches what the overlay shows and the entry does not have yet:
+
+  art, art_width, art_height   the article's lead image, saved as WebP (at most 640 px) under
+                               static/images/charts/<chart>/art/<slug>.webp
+  developer, publisher         for games, from the article's Wikidata item (P178, P123)
+  director                     for films (P57)
+  wikidata                     the item id, so the next run and a reader can find the source
+
+Fields already present are kept (edit the file by hand to correct one); --force fetches them again. Like the
+reading covers, this runs locally and its results are committed: CI does not fetch. Look at every piece of
+artwork afterwards. Wikipedia's lead image is not always the box art you grew up with; to use your own, put a
+file in the art folder and set `art` (and its width and height) by hand.
+
+Requires ImageMagick 7 (`magick`). Talks to en.wikipedia.org and www.wikidata.org and sends nothing but the
+article titles.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+UA = {"User-Agent": "static-site-build/1.0 (cover chart artwork)"}
+PEOPLE = {"game": (("developer", "P178"), ("publisher", "P123")), "film": (("director", "P57"),)}
+
+
+def get(url, binary=False):
+    # Slowly, and again after a pause when the server says "too many requests" (it does, for images).
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                data = r.read()
+            time.sleep(1.5 if binary else 0.3)
+            return data if binary else json.loads(data)
+        except urllib.error.HTTPError as err:
+            if err.code != 429 or attempt == 4:
+                raise
+            time.sleep(15 * (attempt + 1))
+
+
+def slug(title):
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+
+def labels(ids):
+    if not ids:
+        return {}
+    d = get("https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels&languages=en&format=json&ids=" + "|".join(ids))
+    return {i: e.get("labels", {}).get("en", {}).get("value") for i, e in d.get("entities", {}).items()}
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    force = "--force" in sys.argv
+    if len(args) != 1:
+        sys.exit(__doc__.strip().split("\n")[0])
+    path = args[0] if os.path.isabs(args[0]) else os.path.join(ROOT, args[0])
+    chart = json.load(open(path))
+    name = os.path.splitext(os.path.basename(path))[0]
+    art_dir = os.path.join(ROOT, "static/images/charts", name, "art")
+    os.makedirs(art_dir, exist_ok=True)
+    people = PEOPLE.get(chart.get("kind", "game"), ())
+    for row in chart["rows"]:
+        for e in row:
+            m = re.match(r"https://en\.wikipedia\.org/wiki/(.+)$", e.get("url", ""))
+            if not m:
+                print("skip  %s: no English Wikipedia link" % e["title"])
+                continue
+            need_art = force or not e.get("art")
+            need_people = force or any(not e.get(k) for k, _ in people)
+            if not (need_art or need_people):
+                continue
+            try:
+                s = get("https://en.wikipedia.org/api/rest_v1/page/summary/" + m.group(1))
+                note = []
+                if need_art and s.get("originalimage"):
+                    src = s["originalimage"]["source"]
+                    raw = os.path.join(art_dir, "raw")
+                    open(raw, "wb").write(get(src, binary=True))
+                    dst = os.path.join(art_dir, slug(e["title"]) + ".webp")
+                    subprocess.run(["magick", raw + "[0]", "-resize", "640x640>", "-strip", "-quality", "82", dst], check=True)
+                    os.remove(raw)
+                    w, h = subprocess.run(["magick", "identify", "-format", "%w %h", dst], capture_output=True, text=True, check=True).stdout.split()
+                    e["art"] = os.path.relpath(dst, os.path.join(ROOT, "static"))
+                    e["art_width"], e["art_height"] = int(w), int(h)
+                    note.append("art %sx%s" % (w, h))
+                elif need_art:
+                    note.append("no lead image")
+                qid = s.get("wikibase_item")
+                if need_people and qid:
+                    e["wikidata"] = qid
+                    claims = get("https://www.wikidata.org/w/api.php?action=wbgetentities&props=claims&format=json&ids=" + qid)["entities"][qid]["claims"]
+                    wanted = {k: [c["mainsnak"]["datavalue"]["value"]["id"] for c in claims.get(p, []) if c["mainsnak"].get("datavalue")] for k, p in people}
+                    names = labels(sorted({i for ids in wanted.values() for i in ids}))
+                    for k, ids in wanted.items():
+                        val = ", ".join(n for n in (names.get(i) for i in ids) if n)
+                        if val and (force or not e.get(k)):
+                            e[k] = val
+                            note.append("%s: %s" % (k, val))
+            except Exception as err:
+                print("fail  %s: %s" % (e["title"], err), flush=True)
+                continue
+            print("ok    %s: %s" % (e["title"], "; ".join(note) or "nothing new"), flush=True)
+            save(path, chart)   # after every entry, so a failed run keeps what it has
+
+
+def save(path, chart):
+    with open(path, "w") as f:
+        json.dump(chart, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+
+
+if __name__ == "__main__":
+    main()

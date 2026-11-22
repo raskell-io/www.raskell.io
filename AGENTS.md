@@ -145,6 +145,20 @@ links. A note may later grow into an article; link the two.
    Data, llms.txt (page and file URL), its Markdown copy at `/data/<slug>.md`, Dataset JSON-LD, the DataCatalog,
    and WebMCP `list_datasets`. Remove the `draft` line to publish; the file itself is served from the start.
 
+### A cover chart (a GOAT list)
+A chart of covers, such as the games on `/notes/goat-games/`, is one data file and one line in a note.
+1. Write `static/data/<chart>.json`: `title`, `kind` (`"game"` or `"film"`), `columns` (`[{ "key", "label" }]`, the
+   facts the overlay shows, in order), `table` (the keys the table under the chart shows), and `rows`, a list of
+   rows of entries. An entry has `title`, `cover` (a small image for the grid, 121x162, under
+   `static/images/charts/<chart>/`), `url` (its English Wikipedia article), one field per column, and optionally
+   `note`, a line of your own that the overlay shows.
+2. `mise run chart-art static/data/<chart>.json` fetches the larger artwork for the overlay and who made each entry
+   (developer and publisher for games, director for films) from Wikipedia and Wikidata. It keeps what is already
+   there, so correct a field by hand and it stays. Look at every piece of artwork, and commit the files.
+3. Put `{{ cover_chart(data="static/data/<chart>.json") }}` on a line of its own in the note. It draws the chart
+   and the table; a click on a cover opens the overlay, and `#<chart>-<title-slug>` links to an entry. The Markdown
+   copy of the note carries the table. Say in the note where the facts come from.
+
 ### A new work in the reading log
 Add a `[[works]]` block to `data/reading.toml` (fields documented at the top of the file), run
 `mise run reading-covers <id>`, look at the cover, and commit the image in `static/covers/reading/`.
