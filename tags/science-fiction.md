@@ -19,6 +19,7 @@ Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcit
 
 ## Notes
 
+- [My GOAT films](https://raskell.io/notes/goat-films.md) (2026-11-23): My twenty-five greatest films of all time as one chart, from Eyes Wide Shut to Lost in Translation.
 - [Everything is a fractal](https://raskell.io/notes/everything-is-a-fractal.md) (2026-10-31): The idea I have carried longest: the same patterns recur at every scale. When something holds at three scales, it is usually something real about the world.
 
 ## Reading

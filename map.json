@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-11-23T07:11:10+00:00",
+ "generated": "2026-11-23T07:53:39+00:00",
  "description": "Articles, notes, talks, datasets, photos, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 561,
-  "links": 2595,
+  "nodes": 562,
+  "links": 2600,
   "kinds": {
    "article": 57,
-   "note": 78,
+   "note": 79,
    "talk": 1,
    "dataset": 2,
    "tag": 176,
@@ -23,11 +23,11 @@
    "hub": 6
   },
   "relations": {
-   "about": 1653,
+   "about": 1656,
    "broader": 230,
    "part_of": 14,
    "in_category": 6,
-   "links_to": 361,
+   "links_to": 363,
    "mentions": 127,
    "in_group": 35,
    "related": 8,
@@ -762,6 +762,17 @@
    "degree": 4
   },
   {
+   "id": "a:/notes/goat-films/",
+   "kind": "note",
+   "label": "My GOAT films",
+   "url": "https://raskell.io/notes/goat-films/",
+   "meta": "2026-11-23",
+   "description": "My twenty-five greatest films of all time as one chart, from Eyes Wide Shut to Lost in Translation.",
+   "date": "2026-11-23",
+   "markdown": "https://raskell.io/notes/goat-films.md",
+   "degree": 4
+  },
+  {
    "id": "a:/notes/board-games-already-solved-agent-coordination/",
    "kind": "note",
    "label": "Board games already solved agent coordination",
@@ -1210,7 +1221,7 @@
    "description": "My twenty-five greatest games of all time as one chart, from Phantasy Star Online to Anno 1602.",
    "date": "2026-11-03",
    "markdown": "https://raskell.io/notes/goat-games.md",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "a:/notes/who-built-the-web/",
@@ -2207,6 +2218,17 @@
    "degree": 6
   },
   {
+   "id": "t:films",
+   "kind": "tag",
+   "label": "Films",
+   "url": "https://raskell.io/tags/films/",
+   "meta": "Domain · 1 page",
+   "description": "Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what they do that other forms cannot.",
+   "topic_kind": "domain",
+   "pages": 1,
+   "degree": 2
+  },
+  {
    "id": "t:finance",
    "kind": "tag",
    "label": "Finance",
@@ -2332,11 +2354,11 @@
    "kind": "tag",
    "label": "GOAT",
    "url": "https://raskell.io/tags/goat/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 2 pages",
    "description": "The greatest of all time: my personal charts of the games and films I rate above all others.",
    "topic_kind": "concept",
-   "pages": 1,
-   "degree": 3
+   "pages": 2,
+   "degree": 4
   },
   {
    "id": "t:golang",
@@ -3025,11 +3047,11 @@
    "kind": "tag",
    "label": "Science fiction",
    "url": "https://raskell.io/tags/science-fiction/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 2 pages",
    "description": "Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcity civilisations, singularities, and stories from the internet read in the same spirit.",
    "topic_kind": "concept",
-   "pages": 1,
-   "degree": 9
+   "pages": 2,
+   "degree": 10
   },
   {
    "id": "t:scientific-revolutions",
@@ -3415,17 +3437,6 @@
    "topic_kind": "concept",
    "pages": 0,
    "degree": 11
-  },
-  {
-   "id": "t:films",
-   "kind": "tag",
-   "label": "Films",
-   "url": "https://raskell.io/tags#films",
-   "meta": "Domain · no pages yet",
-   "description": "Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what they do that other forms cannot.",
-   "topic_kind": "domain",
-   "pages": 0,
-   "degree": 1
   },
   {
    "id": "t:geography",
@@ -8564,6 +8575,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/goat-films/",
+   "target": "t:films",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/allocation-is-the-same-act-at-every-scale/",
    "target": "t:finance",
    "rel": "about"
@@ -8912,6 +8928,11 @@
    "source": "t:go-game",
    "target": "t:games",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/goat-films/",
+   "target": "t:goat",
+   "rel": "about"
   },
   {
    "source": "a:/notes/goat-games/",
@@ -10712,6 +10733,11 @@
    "source": "t:rust",
    "target": "t:programming-languages",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/goat-films/",
+   "target": "t:science-fiction",
+   "rel": "about"
   },
   {
    "source": "a:/notes/everything-is-a-fractal/",
@@ -12664,6 +12690,11 @@
    "rel": "links_to"
   },
   {
+   "source": "a:/notes/goat-films/",
+   "target": "a:/notes/goat-games/",
+   "rel": "links_to"
+  },
+  {
    "source": "a:/notes/board-games-already-solved-agent-coordination/",
    "target": "a:/articles/evaluation-closes-the-loop/",
    "rel": "links_to"
@@ -13006,6 +13037,11 @@
   {
    "source": "a:/notes/context-is-cheaper-than-exploration/",
    "target": "a:/articles/the-economics-of-inference/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/goat-games/",
+   "target": "a:/notes/goat-films/",
    "rel": "links_to"
   },
   {

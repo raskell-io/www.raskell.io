@@ -2,7 +2,7 @@
 title: "Films"
 kind: topic
 topic_kind: domain
-url: https://raskell.io/tags#films
+url: https://raskell.io/tags/films/
 graph_id: t:films
 narrower: [goat]
 source: https://raskell.io/map.json
@@ -16,3 +16,7 @@ Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what the
 ## Narrower topics
 
 - [GOAT](https://raskell.io/tags/goat.md): The greatest of all time: my personal charts of the games and films I rate above all others.
+
+## Notes
+
+- [My GOAT films](https://raskell.io/notes/goat-films.md) (2026-11-23): My twenty-five greatest films of all time as one chart, from Eyes Wide Shut to Lost in Translation.
