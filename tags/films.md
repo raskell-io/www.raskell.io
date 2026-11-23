@@ -1,0 +1,18 @@
+---
+title: "Films"
+kind: topic
+topic_kind: domain
+url: https://raskell.io/tags#films
+graph_id: t:films
+narrower: [goat]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Films
+
+Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what they do that other forms cannot.
+
+## Narrower topics
+
+- [GOAT](https://raskell.io/tags/goat.md): The greatest of all time: my personal charts of the games and films I rate above all others.

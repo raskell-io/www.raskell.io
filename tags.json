@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-11-23T06:25:43+00:00",
+ "generated": "2026-11-23T07:11:10+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -1132,6 +1132,20 @@
    }
   },
   {
+   "slug": "films",
+   "id": "t:films",
+   "name": "Films",
+   "kind": "domain",
+   "description": "Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what they do that other forms cannot.",
+   "url": "https://raskell.io/tags#films",
+   "markdown": "https://raskell.io/tags/films.md",
+   "broader": [],
+   "narrower": [
+    "goat"
+   ],
+   "filed": {}
+  },
+  {
    "slug": "finance",
    "id": "t:finance",
    "name": "Finance",
@@ -1426,7 +1440,8 @@
    "url": "https://raskell.io/tags/goat/",
    "markdown": "https://raskell.io/tags/goat.md",
    "broader": [
-    "games"
+    "games",
+    "films"
    ],
    "narrower": [],
    "filed": {

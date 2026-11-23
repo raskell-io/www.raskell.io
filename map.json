@@ -2,18 +2,18 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-11-23T06:25:43+00:00",
+ "generated": "2026-11-23T07:11:10+00:00",
  "description": "Articles, notes, talks, datasets, photos, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 560,
-  "links": 2594,
+  "nodes": 561,
+  "links": 2595,
   "kinds": {
    "article": 57,
    "note": 78,
    "talk": 1,
    "dataset": 2,
-   "tag": 175,
+   "tag": 176,
    "series": 2,
    "category": 1,
    "project": 32,
@@ -24,7 +24,7 @@
   },
   "relations": {
    "about": 1653,
-   "broader": 229,
+   "broader": 230,
    "part_of": 14,
    "in_category": 6,
    "links_to": 361,
@@ -2336,7 +2336,7 @@
    "description": "The greatest of all time: my personal charts of the games and films I rate above all others.",
    "topic_kind": "concept",
    "pages": 1,
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "t:golang",
@@ -3415,6 +3415,17 @@
    "topic_kind": "concept",
    "pages": 0,
    "degree": 11
+  },
+  {
+   "id": "t:films",
+   "kind": "tag",
+   "label": "Films",
+   "url": "https://raskell.io/tags#films",
+   "meta": "Domain · no pages yet",
+   "description": "Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what they do that other forms cannot.",
+   "topic_kind": "domain",
+   "pages": 0,
+   "degree": 1
   },
   {
    "id": "t:geography",
@@ -8910,6 +8921,11 @@
   {
    "source": "t:goat",
    "target": "t:games",
+   "rel": "broader"
+  },
+  {
+   "source": "t:goat",
+   "target": "t:films",
    "rel": "broader"
   },
   {
