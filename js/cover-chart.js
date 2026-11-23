@@ -39,7 +39,7 @@
     if (!items.length) { return; }
     at = (i + items.length) % items.length;
     var a = items[at], d = a.dataset, img = a.querySelector("img");
-    var art = d.art ? base + d.art : img.currentSrc || img.src;
+    var art = d.art || img.currentSrc || img.src;
     dlg.querySelector(".cc-dialog__art").innerHTML = '<img src="' + esc(art) + '" alt="' + esc(d.title) + '"' +
       (d.art ? ' width="' + esc(d.artW) + '" height="' + esc(d.artH) + '"' : ' class="is-small"') + ' decoding="async">';
     dlg.querySelector(".cc-dialog__count").textContent = (at + 1) + " / " + items.length;
