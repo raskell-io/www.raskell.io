@@ -200,8 +200,18 @@ svg.chart {
 // Split-flap board for the hero term (static/js/split-flap.js): one flap per character, a hairline
 // across the middle like a Solari board, and a short drop as each flap turns.
 .hero-term.is-flap { display: flex; width: fit-content; align-items: baseline; }   // the board always takes its own line
-// Phones: the headline column is narrow, so size the flaps to fit "field research." (15 flaps) on one line.
-@media (max-width: 44rem) { .hero-home__body h1 .hero-term.is-flap { font-size: calc((100vw - 2 * 9.5vw) / 12.4); white-space: nowrap; } }
+// Phones: the column is narrow. The board is sized so its longest phrase ("field research.", 15 flaps, 9.9em
+// with the narrower flaps below) fills the column, and the first line comes down to meet it, so the two lines
+// read as one headline: the board is about 0.73 of the first line (0.86 on wide screens; it was 0.47 here when
+// the first line kept its size). --hero-col is the column: the viewport less the hero's side padding.
+@media (max-width: 44rem) {
+  .hero-home__body { --hero-col: calc(100vw - 2 * 9.5vw); }
+  .hero-home__body h1:has(.hero-term.is-flap) { font-size: calc(var(--hero-col) / 7.3); }
+  .hero-home__body h1 .hero-term.is-flap { font-size: calc(var(--hero-col) / 10); white-space: nowrap; }
+  .hero-term.is-flap .flap { width: 0.62em; }
+  .hero-term.is-flap .flap-board { gap: 0.04em; }
+}
+@media (max-width: 25rem) { .hero-home__body { --hero-col: calc(100vw - 2.5rem); } }
 .flap-board { display: inline-flex; gap: 0.06em; letter-spacing: 0; }
 .flap {
   position: relative; display: inline-block; width: 0.66em; text-align: center;
@@ -223,8 +233,8 @@ svg.chart {
 .hero-term:is(:lang(zh), :lang(ko)) .flap--space { width: 0.4em; }
 // Phones: size the board to its longest phrase, 5 cells in Chinese ("实地研究。"), 10 in Korean ("콜드 스토리지에서.").
 @media (max-width: 44rem) {
-  .hero-home__body h1 .hero-term.is-flap:lang(zh) { font-size: calc((100vw - 2 * 9.5vw) / 6.4); }
-  .hero-home__body h1 .hero-term.is-flap:lang(ko) { font-size: calc((100vw - 2 * 9.5vw) / 10.6); }
+  .hero-home__body h1 .hero-term.is-flap:lang(zh) { font-size: 0.86em; }   // five cells fit at the wide-screen ratio
+  .hero-home__body h1 .hero-term.is-flap:lang(ko) { font-size: calc(var(--hero-col) / 10.9); }
 }
 
 // People timeline (templates/shortcodes/people_timeline.html, static/js/people-timeline.js): wider than
