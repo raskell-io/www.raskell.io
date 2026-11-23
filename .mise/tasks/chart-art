@@ -11,6 +11,9 @@ such a link this fetches what the overlay shows and the entry does not have yet:
                                static/images/charts/<chart>/art/<slug>.webp
   developer, publisher         for games, from the article's Wikidata item (P178, P123)
   director                     for films (P57)
+                               Wikidata is a first guess, not a source to print: it lists porting studios and
+                               later publishers beside the original ones, and misses some. Check each against
+                               the article's infobox and correct the file by hand.
   wikidata                     the item id, so the next run and a reader can find the source
 
 Fields already present are kept (edit the file by hand to correct one); --force fetches them again. Like the
@@ -41,7 +44,7 @@ def get(url, binary=False):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
                 data = r.read()
-            time.sleep(1.5 if binary else 0.3)
+            time.sleep(4 if binary else 0.5)
             return data if binary else json.loads(data)
         except urllib.error.HTTPError as err:
             if err.code != 429 or attempt == 4:
@@ -89,7 +92,10 @@ def main():
                     raw = os.path.join(art_dir, "raw")
                     open(raw, "wb").write(get(src, binary=True))
                     dst = os.path.join(art_dir, slug(e["title"]) + ".webp")
-                    subprocess.run(["magick", raw + "[0]", "-resize", "640x640>", "-strip", "-quality", "82", dst], check=True)
+                    done = subprocess.run(["magick", raw + "[0]", "-resize", "640x640>", "-strip", "-quality", "82", dst], capture_output=True)
+                if done.returncode:
+                    os.remove(raw)
+                    raise RuntimeError("cannot read the lead image %s" % src.split("?")[0])
                     os.remove(raw)
                     w, h = subprocess.run(["magick", "identify", "-format", "%w %h", dst], capture_output=True, text=True, check=True).stdout.split()
                     e["art"] = os.path.relpath(dst, os.path.join(ROOT, "static"))

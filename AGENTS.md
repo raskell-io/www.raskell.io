@@ -154,7 +154,9 @@ A chart of covers, such as the games on `/notes/goat-games/`, is one data file a
    `note`, a line of your own that the overlay shows.
 2. `mise run chart-art static/data/<chart>.json` fetches the larger artwork for the overlay and who made each entry
    (developer and publisher for games, director for films) from Wikipedia and Wikidata. It keeps what is already
-   there, so correct a field by hand and it stays. Look at every piece of artwork, and commit the files.
+   there, so correct a field by hand and it stays. Wikidata is only a first guess for the makers: check each against
+   the article's infobox. Wikipedia throttles image downloads, so a long chart may need a second run for the entries
+   it could not fetch. Look at every piece of artwork, and commit the files.
 3. Put `{{ cover_chart(data="static/data/<chart>.json") }}` on a line of its own in the note. It draws the chart
    and the table; a click on a cover opens the overlay, and `#<chart>-<title-slug>` links to an entry. The Markdown
    copy of the note carries the table. Say in the note where the facts come from.
