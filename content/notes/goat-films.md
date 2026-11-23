@@ -1,7 +1,6 @@
 +++
 title = "My GOAT films"
 date = 2026-11-23
-draft = true
 description = "My twenty-five greatest films of all time as one chart, from Eyes Wide Shut to Lost in Translation."
 
 [taxonomies]
