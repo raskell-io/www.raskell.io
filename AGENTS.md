@@ -200,7 +200,7 @@ line holding only `---`. A LinkedIn draft is plain text.
    no hashtags and an image X accepts with alt text. Contractions are allowed in posts.
 2. `mise run x-post <slug>` shows what would be posted and what it costs. With `--yes`, and only after the author
    approved the wording, it posts through the X API with credentials from the environment (`X_API_KEY`,
-   `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET`) and refuses a page that is still a draft. Not part of CI.
+   `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET`) and refuses a page that is still a draft or not online yet. Not part of CI.
 3. What was posted is appended to `data/social.toml` (channel, page, date, post ids, URL); commit it. Delete the
    draft afterwards. LinkedIn posts are still pasted by hand.
 

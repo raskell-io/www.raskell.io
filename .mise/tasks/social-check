@@ -22,7 +22,8 @@ Errors (exit status 1):
   - X: no front matter or no `page`, an empty post, a post over 280 characters (a link counts as 23), a hashtag,
     an image that is missing, in a format X does not take, over 5 MB, or without alt text; alt text over 1000;
   - LinkedIn: a post over 3000 characters.
-Notes (no error): a page that is still a draft, an X draft that never links its page.
+Notes (no error): a page that is still a draft, an X draft that never links its page, an X draft without a
+picture.
 
 Contractions are allowed: the social posts are written the way Raffael talks, not the way the site is written.
 """
@@ -161,6 +162,8 @@ def check(draft, strict=False):
                 errors.append("image without alt text")
             elif len(alt) > X_ALT_LIMIT:
                 errors.append("alt text is %d characters, over %d" % (len(alt), X_ALT_LIMIT))
+        else:
+            notes.append("no picture: add `image` and `alt` to the front matter")
     elif ch == "linkedin":
         n = len(posts[0])
         if n > LINKEDIN_LIMIT:

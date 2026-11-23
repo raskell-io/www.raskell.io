@@ -22,7 +22,7 @@ never committed (`.gitignore` covers `x-*.md` and `linkedin-*.md`); what went ou
   carries the piece.
 - Read two or three of the drafts already in the repository root for voice.
 - The page must be published before its post goes out. A draft for an unpublished page is fine; the check notes
-  it and `x-post` refuses it.
+  it and `x-post` refuses it, as it refuses a link to a page the deploy has not put online yet.
 - A quotation is exact and names its source. A claim about what a book or a person says is checked against the
   page, which was checked against the source.
 
@@ -55,7 +55,9 @@ The first post.
 The second post, if it is a thread.
 ```
 
-- `page` is the path on the site. `image` is optional: a PNG, JPEG, GIF, or WebP in the repository, at most
+- Every X post goes out with a picture; the check notes a draft that has none. Check that the subject of a
+  wide hero sits in the middle, in case the timeline crops its sides.
+- `page` is the path on the site. `image` is a PNG, JPEG, GIF, or WebP in the repository, at most
   5 MB (X does not take AVIF). For an article use the hero PNG, `static/<slug>.png`; for a review, the review
   card or the work's cover. `alt` is required with an image.
 - One post for a note, a reading take, a photo, a chart entry. A thread of three to five for an article, one idea

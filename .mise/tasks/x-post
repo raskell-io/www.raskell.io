@@ -11,8 +11,8 @@ first post, and the rest as replies to it, as a thread. The draft format is desc
     mise run x-post <slug> --yes --again
                                       post a draft the log says was posted already
 
-Nothing is posted unless the draft passes `social-check --strict` (so the page must be published) and --yes is
-given. A person reads the draft first; this task is not part of CI.
+Nothing is posted unless the draft passes `social-check --strict` (so the page must be published), every link
+to the site answers (so the deploy must be through), and --yes is given. A person reads the draft first; this task is not part of CI.
 
 Credentials come from the environment and are never written anywhere: X_API_KEY, X_API_SECRET (the app's
 consumer key and secret), X_ACCESS_TOKEN, X_ACCESS_SECRET (the account's OAuth 1.0a user token, which does not
@@ -117,6 +117,16 @@ def post_json(path, keys, payload):
     return call(path, keys, json.dumps(payload).encode(), "application/json")
 
 
+def live(url):
+    """Whether a page of the site is online: a post must not link to a page the deploy has not published yet."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "x-post"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status == 200
+    except (urllib.error.URLError, OSError):
+        return False
+
+
 def handle():
     m = re.search(r'^twitter_handle\s*=\s*"([^"]+)"', open(os.path.join(ROOT, "config.toml")).read(), re.M)
     return m.group(1) if m else "i"
@@ -213,6 +223,10 @@ def main():
     missing = [k for k in KEYS if not keys[k]]
     if missing:
         sys.exit("Not posted: %s not in the environment." % ", ".join(missing))
+
+    for url in sorted(set(u.rstrip(".,;:!?") for post in posts for u in social.URL.findall(post))):
+        if url.startswith(social.SITE) and not live(url):
+            sys.exit("Not posted: %s does not answer yet. Wait for the deploy, then run this again." % url)
 
     ids = []
     try:
