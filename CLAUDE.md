@@ -10,6 +10,9 @@
   register, validate, generate, look at every sink, commit in the right order.
 - The `images` skill (`.claude/skills/images/`) covers every picture that goes on the site: article heroes
   (`mise run hero`), review cards, photos in articles and in the gallery, covers, and the media kit.
+- The `social` skill (`.claude/skills/social/`) drafts, checks, and posts what the site says on X and LinkedIn:
+  `x-<slug>.md` and `linkedin-<slug>.md` in the repo root, `mise run social-check`, `mise run x-post`. Nothing is
+  posted before the author has read the draft and said so.
 - Verify visually before reporting done: screenshots with headless Chrome via playwright-core in the
   session scratchpad (light, dark, and phone width), not just a successful build.
 - Facts about the outside world (release dates, prices, quotations) come from a source checked in the

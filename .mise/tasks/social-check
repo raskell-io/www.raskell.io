@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+#MISE description="Check the social drafts in the repo root (x-*.md, linkedin-*.md): mise run social-check [file ...] [--strict]"
+"""
+Social drafts live in the repository root and are never committed: x-<slug>.md for X, linkedin-<slug>.md for
+LinkedIn. This checks them before they are posted. `mise run x-post` loads this file for its parser and runs
+the same checks with --strict.
+
+A draft may start with a front matter block between two `+++` lines (required for X, optional for LinkedIn):
+
+    +++
+    page = "articles/almost-irrelevant"      # the page on the site, without slashes around it
+    image = "static/almost-irrelevant.png"   # optional, a path in the repository; PNG, JPEG, GIF or WebP
+    alt = "What the picture shows."          # required when there is an image
+    +++
+
+The body of an X draft is one post, or a thread: posts separated by a line holding only `---`. What is written
+is what is posted, the link included. The body of a LinkedIn draft is one post. `<!-- comments -->` are dropped.
+
+Errors (exit status 1):
+  - an em or en dash, a filler word from AGENTS.md, "Archipelag" without ".io";
+  - a link to a page of this site that does not exist; with --strict, also a page that is still a draft;
+  - X: no front matter or no `page`, an empty post, a post over 280 characters (a link counts as 23), a hashtag,
+    an image that is missing, in a format X does not take, over 5 MB, or without alt text; alt text over 1000;
+  - LinkedIn: a post over 3000 characters.
+Notes (no error): a page that is still a draft, an X draft that never links its page.
+
+Contractions are allowed: the social posts are written the way Raffael talks, not the way the site is written.
+"""
+import glob
+import os
+import re
+import sys
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+SITE = "https://raskell.io"
+X_LIMIT = 280
+X_URL_LENGTH = 23          # every link is wrapped by t.co and counts as 23, whatever its length
+X_IMAGE_TYPES = (".png", ".jpg", ".jpeg", ".gif", ".webp")   # docs.x.com/x-api/media/upload-media, 2026-11-23
+X_IMAGE_BYTES = 5 * 1024 * 1024
+X_ALT_LIMIT = 1000         # docs.x.com/x-api/media/create-media-metadata, 2026-11-23
+LINKEDIN_LIMIT = 3000
+FILLER = r"\b(delv(?:e|es|ed|ing)|leverag(?:e|es|ed|ing)|unlock(?:s|ed|ing)?|robust(?:ly|ness)?|synerg(?:y|ies)|transformative|paradigms?)\b"
+URL = re.compile(r"https?://[^\s<>\"')\]]+")
+GENERATED = ("tags/", "categories/", "series/", "og/")   # built by Zola or a task, no content file to look for
+
+
+def channel_of(path):
+    name = os.path.basename(path)
+    return "x" if name.startswith("x-") else "linkedin" if name.startswith("linkedin-") else None
+
+
+def parse(path):
+    """Returns {"path", "channel", "meta": {key: value}, "posts": [text, ...]}."""
+    text = open(path, encoding="utf-8").read()
+    meta = {}
+    m = re.match(r"\s*\+\+\+\n(.*?)\n\+\+\+\n?", text, re.S)
+    if m:
+        for line in m.group(1).splitlines():
+            kv = re.match(r'^([a-z_]+)\s*=\s*"((?:[^"\\]|\\.)*)"\s*(?:#.*)?$', line.strip())
+            if kv:
+                meta[kv.group(1)] = kv.group(2).replace('\\"', '"')
+        text = text[m.end():]
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    channel = channel_of(path)
+    parts = re.split(r"^---[ \t]*$", text, flags=re.M) if channel == "x" else [text]
+    return {"path": path, "channel": channel, "meta": meta, "posts": [p.strip() for p in parts]}
+
+
+def page_url(draft):
+    page = draft["meta"].get("page", "").strip("/")
+    return "%s/%s/" % (SITE, page) if page else SITE + "/"
+
+
+def x_length(text):
+    """The length X counts: a link is 23, and a character outside the ranges below counts double (CJK, emoji)."""
+    n = 0
+    for ch in URL.sub("\x00", text):
+        if ch == "\x00":
+            n += X_URL_LENGTH
+            continue
+        c = ord(ch)
+        n += 1 if (c <= 4351 or 8192 <= c <= 8205 or 8208 <= c <= 8223 or 8242 <= c <= 8247) else 2
+    return n
+
+
+def content_file(url):
+    """The content file behind a link to this site; None when there is none; "" when it cannot be told."""
+    path = re.sub(r"[#?].*$", "", url[len(SITE):]).strip("/")
+    if not path or path.startswith(GENERATED) or re.search(r"\.[a-z0-9]{2,5}$", path):
+        return ""
+    lang = ""
+    m = re.match(r"^(zh|ko)(?:/(.*))?$", path)
+    if m:
+        lang, path = "." + m.group(1), m.group(2) or ""
+        if not path:
+            return ""
+    for cand in ("content/%s%s.md", "content/%s/_index%s.md", "content/%s/index%s.md"):
+        f = os.path.join(ROOT, cand % (path, lang))
+        if os.path.exists(f):
+            return f
+    for f in glob.glob(os.path.join(ROOT, "content", "**", "*.md"), recursive=True):   # an explicit `path = "..."`
+        if re.search(r'^path\s*=\s*"%s/?"' % re.escape((m.group(1) + "/" if m else "") + path), open(f).read(), re.M):
+            return f
+    return None
+
+
+def check(draft, strict=False):
+    """Returns (errors, notes), each a list of lines."""
+    errors, notes = [], []
+    ch, meta, posts = draft["channel"], draft["meta"], draft["posts"]
+    many = len(posts) > 1
+
+    def where(i):
+        return "post %d: " % (i + 1) if many else ""
+
+    for i, post in enumerate(posts):
+        for line in post.splitlines():
+            if re.search("[—–]", line):
+                errors.append("%sa dash: %s" % (where(i), line.strip()[:70]))
+        for w in sorted(set(x.lower() for x in re.findall(FILLER, post, flags=re.I))):
+            errors.append('%sfiller word "%s"' % (where(i), w))
+        if re.search(r"Archipelag(?!\.io)", post):
+            errors.append('%s"Archipelag" without ".io"' % where(i))
+        for url in URL.findall(post):
+            url = url.rstrip(".,;:!?")
+            if not re.match(r"https?://(www\.)?raskell\.io(/|$)", url):
+                continue
+            f = content_file(re.sub(r"^https?://(www\.)?raskell\.io", SITE, url))
+            if f is None:
+                errors.append("%sno page behind %s" % (where(i), url))
+            elif f and re.search(r"^draft\s*=\s*true", open(f).read(), re.M):
+                (errors if strict else notes).append("%s%s is still a draft" % (where(i), url))
+
+    if ch == "x":
+        if not meta.get("page"):
+            errors.append('no `page = "..."` in the front matter')
+        elif content_file(page_url(draft)) is None:
+            errors.append("no page behind %s" % page_url(draft))
+        for i, post in enumerate(posts):
+            n = x_length(post)
+            if not post:
+                errors.append("%sempty" % (where(i) or "the post is "))
+            if n > X_LIMIT:
+                errors.append("%s%d characters, %d over" % (where(i), n, n - X_LIMIT))
+            tags = re.findall(r"(?<![\w/&])#[A-Za-z_]\w*", post)
+            if tags:
+                errors.append("%shashtags on X: %s" % (where(i), " ".join(tags)))
+        if meta.get("page") and not any(page_url(draft).rstrip("/") in p for p in posts):
+            notes.append("no post links %s" % page_url(draft))
+        image, alt = meta.get("image"), meta.get("alt", "")
+        if image:
+            f = os.path.join(ROOT, image)
+            if not os.path.exists(f):
+                errors.append("image %s does not exist" % image)
+            else:
+                if not image.lower().endswith(X_IMAGE_TYPES):
+                    errors.append("image %s: X takes PNG, JPEG, GIF and WebP" % image)
+                if os.path.getsize(f) > X_IMAGE_BYTES:
+                    errors.append("image %s is %.1f MB, over 5 MB" % (image, os.path.getsize(f) / 1048576.0))
+            if not alt.strip():
+                errors.append("image without alt text")
+            elif len(alt) > X_ALT_LIMIT:
+                errors.append("alt text is %d characters, over %d" % (len(alt), X_ALT_LIMIT))
+    elif ch == "linkedin":
+        n = len(posts[0])
+        if n > LINKEDIN_LIMIT:
+            errors.append("%d characters, %d over" % (n, n - LINKEDIN_LIMIT))
+    return errors, notes
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a]
+    strict = "--strict" in args
+    files = [a for a in args if not a.startswith("--")]
+    if not files:
+        files = sorted(glob.glob(os.path.join(ROOT, "x-*.md")) + glob.glob(os.path.join(ROOT, "linkedin-*.md")))
+    failed = 0
+    for path in files:
+        if not os.path.exists(path):
+            path = os.path.join(ROOT, path)
+        name = os.path.relpath(path, ROOT)
+        if channel_of(path) is None or not os.path.exists(path):
+            print("%s: not a draft (x-<slug>.md or linkedin-<slug>.md in the repo root)" % name)
+            failed += 1
+            continue
+        draft = parse(path)
+        errors, notes = check(draft, strict)
+        if draft["channel"] == "x":
+            size = ", ".join(str(x_length(p)) for p in draft["posts"])
+            what = "%d post%s (%s of %d)" % (len(draft["posts"]), "" if len(draft["posts"]) == 1 else "s", size, X_LIMIT)
+        else:
+            what = "%d of %d characters" % (len(draft["posts"][0]), LINKEDIN_LIMIT)
+        print("%s: %s%s" % (name, what, "" if errors else ", ok"))
+        for e in errors:
+            print("  error: " + e)
+        for n in notes:
+            print("  note:  " + n)
+        failed += 1 if errors else 0
+    print("social-check: %d draft%s, %d with errors" % (len(files), "" if len(files) == 1 else "s", failed))
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

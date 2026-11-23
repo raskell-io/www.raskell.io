@@ -190,6 +190,20 @@ If the project has its own site under *.raskell.io, give it the discovery kit: r
 naming the author as `https://raskell.io/#person` (put that JSON-LD's own `@id` in the project file as `entity_id`), a few sentences of text readable without JavaScript, and a
 quiet `rel="author"` link back to https://raskell.io/.
 
+### A social post
+X and LinkedIn posts are drafted into the repo root, `x-<slug>.md` and `linkedin-<slug>.md`, and never committed.
+An X draft starts with a front matter block between `+++` lines (`page`, the path on the site; optionally `image`,
+a PNG, JPEG, GIF, or WebP in the repository, with `alt`), followed by one post or a thread, posts separated by a
+line holding only `---`. A LinkedIn draft is plain text.
+1. `mise run social-check` checks every draft: length (280 a post on X with a link counted as 23, 3000 on
+   LinkedIn), no em or en dashes, no filler words, "Archipelag.io" in full, links to pages that exist, and on X
+   no hashtags and an image X accepts with alt text. Contractions are allowed in posts.
+2. `mise run x-post <slug>` shows what would be posted and what it costs. With `--yes`, and only after the author
+   approved the wording, it posts through the X API with credentials from the environment (`X_API_KEY`,
+   `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET`) and refuses a page that is still a draft. Not part of CI.
+3. What was posted is appended to `data/social.toml` (channel, page, date, post ids, URL); commit it. Delete the
+   draft afterwards. LinkedIn posts are still pasted by hand.
+
 ### A new category
 Describe it in `config.toml` under `categories_descriptions` first; `tags-check` rejects undescribed
 categories. Categories are forms of writing; subjects are topics.
@@ -313,7 +327,7 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - Theme first: commit in `themes/seijaku`, push it, fast-forward the standalone checkout
   (`../seijaku`), then commit and push this repo (CI checks the submodule out from GitHub).
 - This repo pushes to GitHub and Codeberg (two push URLs on `origin`).
-- Never commit `linkedin-*.md` drafts in the repo root.
+- Never commit `linkedin-*.md` or `x-*.md` drafts in the repo root (both are gitignored).
 - Generated files are gitignored: `static/llms*.txt`, `static/{articles,notes}/`, `static/talks/*.md`, `static/data/*.md`,
   `static/reading.json`, `static/gallery.json`, `public/`. Committed by hand: covers in `static/covers/`, reading covers in
   `static/covers/reading/`.
