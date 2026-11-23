@@ -99,10 +99,10 @@ def main():
                     open(raw, "wb").write(get(src, binary=True))
                     dst = os.path.join(art_dir, slug(e["title"]) + ".webp")
                     done = subprocess.run(["magick", raw + "[0]", "-resize", "640x640>", "-strip", "-quality", "82", dst], capture_output=True)
-                if done.returncode:
                     os.remove(raw)
-                    raise RuntimeError("cannot read the lead image %s" % src.split("?")[0])
-                    os.remove(raw)
+                    if not os.path.isfile(dst):   # magick warns on some PNGs and still writes the file
+                        raise RuntimeError("cannot read the lead image %s" % src.split("?")[0])
+                    e["art_source"] = "Wikipedia"
                     w, h = subprocess.run(["magick", "identify", "-format", "%w %h", dst], capture_output=True, text=True, check=True).stdout.split()
                     e["art"] = os.path.relpath(dst, os.path.join(ROOT, "static"))
                     e["art_width"], e["art_height"] = int(w), int(h)
