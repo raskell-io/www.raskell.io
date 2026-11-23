@@ -157,6 +157,9 @@ A chart of covers, such as the games on `/notes/goat-games/`, is one data file a
    there, so correct a field by hand and it stays. Wikidata is only a first guess for the makers: check each against
    the article's infobox. Wikipedia throttles image downloads, so a long chart may need a second run for the entries
    it could not fetch. Look at every piece of artwork, and commit the files.
+   Wikipedia's images are small; for sharper box art in the edition the reader knew, the task's header names better
+   sources (libretro-thumbnails by console and region, Internet Archive box scans, Steam library artwork). Record
+   where each came from in `art_source` and the edition in `edition`, and rebuild the small cover from the artwork.
 3. Put `{{ cover_chart(data="static/data/<chart>.json") }}` on a line of its own in the note. It draws the chart
    and the table; a click on a cover opens the overlay, and `#<chart>-<title-slug>` links to an entry. The Markdown
    copy of the note carries the table. Say in the note where the facts come from.

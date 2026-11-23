@@ -16,6 +16,12 @@ such a link this fetches what the overlay shows and the entry does not have yet:
                                the article's infobox and correct the file by hand.
   wikidata                     the item id, so the next run and a reader can find the source
 
+Wikipedia's images are small (about 300 px) and its lead image is not always the box you knew. For better box art,
+by region, look in the libretro-thumbnails repositories on GitHub (one per console, Named_Boxarts/<title> (Europe).png),
+at box scans on the Internet Archive, or at Steam's library artwork, save the file in the art folder, and set `art`,
+`art_width`, `art_height`, `art_source` and `edition` by hand; then rebuild the grid cover from it
+(`magick art/<slug>.webp -resize 363x486 <cover>`).
+
 Fields already present are kept (edit the file by hand to correct one); --force fetches them again. Like the
 reading covers, this runs locally and its results are committed: CI does not fetch. Look at every piece of
 artwork afterwards. Wikipedia's lead image is not always the box art you grew up with; to use your own, put a

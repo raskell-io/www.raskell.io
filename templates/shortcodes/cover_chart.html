@@ -14,7 +14,7 @@
   <div class="cc-row">
     <ul class="cc-covers">
       {%- for g in row %}{% set gslug = g.title | slugify %}{% set gid = cid ~ "-" ~ gslug %}
-      <li><a class="cc-item" href="#{{ gid }}" data-cc="{{ gid }}" data-title="{{ g.title }}"{% if g.url %} data-url="{{ g.url | safe }}"{% endif %}{% if g.art %} data-art="{{ g.art }}" data-art-w="{{ g.art_width }}" data-art-h="{{ g.art_height }}"{% endif %}{% if g.note %} data-note="{{ g.note }}"{% endif %}{% for k in ckeys %}{% if g[k] %} data-m-{{ k }}="{{ g[k] }}"{% endif %}{% endfor %}><img src="{{ get_url(path=g.cover) }}" alt="{{ g.title }}" width="121" height="162" loading="lazy" decoding="async"></a></li>
+      <li><a class="cc-item" href="#{{ gid }}" data-cc="{{ gid }}" data-title="{{ g.title }}"{% if g.url %} data-url="{{ g.url | safe }}"{% endif %}{% if g.art %} data-art="{{ get_url(path=g.art, cachebust=true) | safe }}" data-art-w="{{ g.art_width }}" data-art-h="{{ g.art_height }}"{% endif %}{% if g.note %} data-note="{{ g.note }}"{% endif %}{% for k in ckeys %}{% if g[k] %} data-m-{{ k }}="{{ g[k] }}"{% endif %}{% endfor %}><img src="{{ get_url(path=g.cover, cachebust=true) | safe }}" alt="{{ g.title }}" width="121" height="162" loading="lazy" decoding="async"></a></li>
       {%- endfor %}
     </ul>
   </div>
