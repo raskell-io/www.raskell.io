@@ -1,71 +1,35 @@
 # raskell.io
 
-Personal tech blog powered by Zola and managed with mise.
+The source of [raskell.io](https://raskell.io), Raffael Schneider's site and digital garden: articles, reviews,
+notes, talks, datasets, a reading log, projects, and a topic vocabulary, connected on one map and in one search
+index, and published again for machines (llms.txt, Markdown copies, JSON files, JSON-LD, an MCP server).
 
-## Prerequisites
+Built with [Zola](https://www.getzola.org/) 0.22.1 and the [seijaku](https://github.com/raskell-io/seijaku) theme,
+run through [mise](https://mise.jdx.dev/), hosted on GitHub Pages behind Cloudflare.
 
-- [mise](https://mise.jdx.dev/) - Development tool version manager and task runner
+## Quick start
 
-## Quick Start
+```sh
+git clone --recurse-submodules https://github.com/raskell-io/www.raskell.io.git
+cd www.raskell.io
+mise install
+mise exec zola@0.22.1 -- zola serve --drafts --port 1111
+```
 
-1. Install mise if you haven't already:
-   ```bash
-   curl https://mise.run | sh
-   ```
-
-2. Setup the project (downloads fonts and converts images):
-   ```bash
-   mise run setup
-   ```
-
-3. Start the development server:
-   ```bash
-   mise run serve
-   ```
-
-4. Visit http://127.0.0.1:1025
-
-## Available Tasks
-
-Run `mise tasks` to see all available tasks:
-
-- `mise run serve` - Start development server
-- `mise run build` - Build for production
-- `mise run setup` - Download fonts and convert images
-- `mise run download-fonts` - Download Geist fonts
-- `mise run convert-images` - Convert images to AVIF format
-- `mise run new <slug>` - Create a new article
-- `mise run clean` - Remove the public directory
-- `mise run social-check` - Check the X and LinkedIn drafts in the repo root
-- `mise run x-post <slug>` - Show what an X draft would post; `--yes` posts it
+Then open http://127.0.0.1:1111. Always run Zola through mise: the site needs 0.22.1, and a newer Zola is not
+compatible.
 
 ## Documentation
 
-- [AGENTS.md](AGENTS.md) - the contract for adding content: registers, sinks, recipes
-- [docs/social.md](docs/social.md) - posting to X and LinkedIn: setup, workflow, costs, open work
+| Read | For |
+|---|---|
+| [AGENTS.md](AGENTS.md) | The contract for content: where each kind is registered, every place it flows to, the recipes, the writing rules. For agents and people |
+| [docs/authoring.md](docs/authoring.md) | Writing and publishing a piece, from idea to announcement |
+| [docs/development.md](docs/development.md) | The layout, the theme, the build and deploy pipeline, the machine-readable files |
+| [docs/tasks.md](docs/tasks.md) | Every `mise run` task |
+| [docs/social.md](docs/social.md) | Posting to X and LinkedIn |
 
-## Image Conversion
+## Licence
 
-The project automatically converts images to AVIF format for better performance. This requires ImageMagick or ffmpeg:
-
-```bash
-# macOS
-brew install imagemagick
-
-# Linux
-apt-get install imagemagick
-```
-
-Images are served using the `<picture>` element with AVIF format and PNG/JPG fallbacks.
-
-## Fonts
-
-The project uses Geist fonts from Vercel, automatically downloaded via mise tasks. No npm dependencies required.
-
-## Tech Stack
-
-- **Static Site Generator**: [Zola](https://www.getzola.org/)
-- **Typography**: Geist & Geist Mono (variable fonts)
-- **Color Theme**: Catppuccin (Latte for light, Mocha for dark)
-- **Task Runner**: [mise](https://mise.jdx.dev/)
-- **Image Format**: AVIF with fallbacks
+Writing is CC BY 4.0, code is MIT, images and marks are excluded. See [the licence page](https://raskell.io/license/)
+and [LICENSE](LICENSE).

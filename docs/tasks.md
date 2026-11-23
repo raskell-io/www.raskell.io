@@ -1,0 +1,85 @@
+# Tasks
+
+Every task runs as `mise run <task>`. Tasks are files in `.mise/tasks/` (Python with the standard library, or
+shell) or entries in `mise.toml`. The header of each file is its full documentation; this page says when to reach
+for which. `mise tasks` lists them all.
+
+## Every day
+
+| Task | What it does |
+|---|---|
+| `serve` | Starts the Zola development server. With drafts and a fixed port: `mise exec zola@0.22.1 -- zola serve --drafts --port 1111` |
+| `build` | Builds the site into `public/` |
+| `check` | Checks the site without building. Without external links: `mise exec zola@0.22.1 -- zola check --skip-external-links` |
+| `tags-check` | Validates the registers: topics, the reading log, categories, reviews, datasets, photos, translations of the vocabulary. Run it before every commit that touches content; CI runs it first and fails on an error |
+
+## Starting a piece
+
+| Task | What it does |
+|---|---|
+| `new <slug>` | Writes an empty `content/articles/<slug>.md`. Add `draft = true` yourself |
+| `review <work-id> [slug]` | Writes a draft review of a work in `data/reading.toml`, with its topics and the questions a review answers |
+
+## Pictures
+
+| Task | What it does | Needs |
+|---|---|---|
+| `hero <slug> <picture>` | Makes an article's hero from one picture: crops to 3:1, adds the badge, writes the PNG, the AVIF, and the on-page cover, and sets `image`, `cover`, and `hero` in the front matter | ImageMagick 7 |
+| `covers [slug ...]` | Crops the on-page cover out of an older 960x300 hero. Skips articles with `hero = "bleed"` | ImageMagick 7 |
+| `reading-covers [id]` | Fetches book covers from Open Library into `static/covers/reading/`. Run locally and commit; CI does not fetch | ImageMagick, network |
+| `chart-art <file>` | Fills a cover chart's data file from Wikipedia and Wikidata: artwork and makers. Check every result by hand | network |
+| `brand-kit` | Writes the media kit in `static/brand/` from the mark, the wordmark font, the favicon, the mascot, and the portrait | ImageMagick, `fonttools`, `brotli` |
+
+## Generated before the build
+
+CI runs these before `zola build`. Run them locally to see their output; what they write is gitignored.
+
+| Task | Writes |
+|---|---|
+| `security-txt` | `static/.well-known/security.txt`, with an expiry one year ahead |
+| `llms` | `static/llms.txt`, `static/llms-full.txt`, a Markdown copy of every article, note, talk, and dataset page, `static/reading.json`, `static/gallery.json`, and the per-language llms files. `-- --drafts` includes drafts locally |
+| `topic-pages` | One topic page per topic for each translated language, `content/taxonomy-tags-<slug>.<lang>.md`. Run it after changing `data/tags.toml` or its translations |
+
+## Generated after the build
+
+These read `public/`, so they need a build first.
+
+| Task | Writes | Needs |
+|---|---|---|
+| `map-json` | `public/map.json`, `public/tags.json`, `public/tags.skos.jsonld`, and the topic Markdown copies | |
+| `garden-json` | `public/garden.json` and `public/links.json`, from the search page's index | |
+| `og [path ...]` | A 1200x630 social card for every page, or only for the paths given (`articles/<slug>`), in `public/og/`. With `OG_CACHE=<dir>` it only draws cards that changed | Chrome or Chromium (`CHROME` to name its path) |
+| `indexnow [since-commit]` | Tells IndexNow which pages changed. CI runs it after a deploy; there is rarely a reason to run it by hand | network |
+
+## Social posts
+
+| Task | What it does |
+|---|---|
+| `social-check [file ...]` | Checks the X and LinkedIn drafts in the repository root |
+| `x-post <slug>` | Shows what an X draft would post and what it costs; with `--yes` it posts. See [social.md](social.md) |
+
+## Older tasks
+
+These date from the first version of the site, before the seijaku theme. They are not part of CI, and some no
+longer work. Do not rely on them without reading them first.
+
+| Task | State |
+|---|---|
+| `setup` | Calls `download-fonts`, which no longer exists, so it stops there |
+| `assets`, `dev-build`, `convert-images`, `create-branding`, `install-tools` | The old asset pipeline: converted pictures from `static/src/` to AVIF and built the favicon from the mascot. Superseded by `hero`, `covers`, and `brand-kit` |
+| `clean` | Removes `public/`, and also **every `.avif` under `static/`**. Those files are committed heroes, covers, and photos now, so this task deletes real content from the working tree. `git checkout -- static` brings them back; `rm -rf public` is the safe way to clean |
+
+## The order that matters
+
+The same order CI uses, for a full local build:
+
+```sh
+mise run tags-check
+mise run security-txt
+mise run llms
+mise run topic-pages
+mise exec zola@0.22.1 -- zola build
+mise run map-json
+mise run garden-json
+mise run og
+```

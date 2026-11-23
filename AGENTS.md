@@ -228,8 +228,8 @@ A new kind (say, podcasts or bookmarks) has to be taught to every sink. Touch po
   same in the MCP server, `workers/mcp/src/index.js` (search kinds, Markdown paths, a tool if needed).
 - Social card: `og_card.html` and `og/card.html` if it needs its own layout.
 - Icon: a Phosphor duotone `<symbol>` in the theme's `partials/kind_icons.html` and the kind in `macros/icons.html`.
-- Docs: this file, the theme README for anything in the theme, and `docs/` for a guide to one workflow
-  (`docs/social.md`).
+- Docs: this file, the theme README for anything in the theme, and the guides in `docs/` (`authoring.md`,
+  `development.md`, `tasks.md`; a new task gets a row in `tasks.md`).
 
 ## Translations
 

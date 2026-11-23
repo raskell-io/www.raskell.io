@@ -13,6 +13,8 @@
 - The `social` skill (`.claude/skills/social/`) drafts, checks, and posts what the site says on X and LinkedIn:
   `x-<slug>.md` and `linkedin-<slug>.md` in the repo root, `mise run social-check`, `mise run x-post`. Nothing is
   posted before the author has read the draft and said so.
+- `docs/` holds the guides for people (authoring, development, tasks, social). They follow `AGENTS.md`; when a
+  register, a sink, a task, or the pipeline changes, update the guide that describes it.
 - Verify visually before reporting done: screenshots with headless Chrome via playwright-core in the
   session scratchpad (light, dark, and phone width), not just a successful build.
 - Facts about the outside world (release dates, prices, quotations) come from a source checked in the

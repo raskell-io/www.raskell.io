@@ -1,0 +1,171 @@
+# Authoring
+
+From an idea to a published piece, for the person writing it. This guide gives the path and the reasons; the exact
+fields and the recipe for each kind of content are in [`AGENTS.md`](../AGENTS.md), which is the source of truth.
+
+## Which kind of piece
+
+| You have | It is | It lives in |
+|---|---|---|
+| An argument that needs sections, evidence, and counterarguments | an article | `content/articles/<slug>.md` |
+| One idea, observation, table, or open question; a paragraph or a page | a note | `content/notes/<slug>.md` |
+| Something specific to say about a book or a paper you finished | a review: an article with `review = "<work-id>"` | `content/articles/`, and the work in `data/reading.toml` |
+| A slide deck you gave | a talk | `content/talks/<slug>.md`, and a card on `content/speaking.md` |
+| A data file others could use | a dataset | `static/data/<slug>.json` and its page `content/data/<slug>.md` |
+| A book, paper, or essay you are reading or have read | a work | one `[[works]]` block in `data/reading.toml` |
+| A photograph | a photo | `static/gallery/` and one `[[photos]]` block in `data/gallery.toml` |
+| A thing you built | a project or app | `data/projects/<slug>.toml`, listed in a tier |
+
+A note may grow into an article later; link the two. If it fits none of these, it is a new kind of content, which
+is a development task: see "Adding a new kind of content" in `AGENTS.md`.
+
+## The path of an article
+
+### 1. Start as a draft
+
+`mise run new <slug>` writes the file; add `draft = true` to the front matter. A draft is built locally with
+`--drafts` and never deployed.
+
+```toml
++++
+title = "Title Here"
+date = 2026-11-24
+draft = true
+description = "One or two concrete sentences, under 160 characters."
+
+[taxonomies]
+tags = ["topic-one", "topic-two", "topic-three"]
+
+[extra]
+author = "Raffael"
+in_short = [
+  "The piece in a few sentences, one claim per line.",
+]
++++
+```
+
+Keep the server running while you write: `mise exec zola@0.22.1 -- zola serve --drafts --port 1111`.
+
+### 2. Topics
+
+Topics are what puts a piece on the map, so they deserve a minute.
+
+- Three to seven, from `data/tags.toml`, the most specific that apply. A topic's `broader` parents connect it
+  upward on their own, so do not add the parent as well.
+- A missing topic is added to `data/tags.toml` first (name, kind, description, `broader`), with a translation in
+  `data/tags.zh.toml` and `data/tags.ko.toml`, then used.
+- Prefer topics that join different kinds of things: a book, an article, a project. Tag an idea only where the
+  text discusses it.
+- A category is a form of writing, not a subject. Today there is one, `reviews`.
+
+`mise run tags-check` tells you when a topic is undefined.
+
+### 3. Links are edges
+
+Every link in the body to another page of the site is a line on the map and a "Linked from" entry on that page.
+Link what the piece builds on, and add a link back from the older piece where it helps a reader.
+
+Sources go under a `## References` heading at the end. Links there are marked as references in search and in
+`links.json`. If the piece discusses a work from the reading log without reviewing it, list it: `reads = ["<id>"]`
+under `[extra]`.
+
+### 4. Facts and quotations
+
+- A fact about the outside world (a date, a price, a number, a name) comes from a source you looked at while
+  writing, and the source goes into the references.
+- A quotation is exact, in italics with quotation marks, with its source. Keep apart what the source says, what
+  evidence it offers, and what you infer.
+- Notes to yourself can sit in an HTML comment at the top of the draft. Remove them before publishing.
+
+### 5. The picture
+
+One picture, ideally 3:1 and at least 1440 px wide, with one calm corner for the badge.
+
+```sh
+mise run hero <slug> <picture>
+```
+
+That writes the hero (`static/<slug>.png` and `.avif`), the on-page cover, and the three front matter fields.
+Look at the PNG: if the badge covers something that matters, name another corner with `--badge`. The `images`
+skill has the whole procedure, including the prompt for a generated picture.
+
+The social card is not drawn by hand. It is generated from the title, the description, the date, and the cover.
+
+### 6. Read it as a reader
+
+In the browser, in light and dark, and at phone width. Then the checks:
+
+- the description is under 160 characters and says something concrete;
+- the opening earns the second paragraph;
+- counterarguments are answered, not ignored;
+- every internal link resolves (`zola check --skip-external-links`);
+- `mise run tags-check` passes.
+
+The writing rules are in `AGENTS.md`: no em or en dashes, no contractions, no filler words, first person,
+"Archipelag.io" in full, no politics.
+
+### 7. Publish
+
+1. Delete the `draft = true` line. Do not set it to `false`.
+2. Set the date to the day of publication.
+3. Remove the draft notes.
+4. Build without `--drafts` and look once more.
+5. Commit the article and its pictures, and push. The site deploys itself; a few minutes later the page is live.
+
+After the deploy, the piece is in the article list and its feed, on the map, in search, in `llms.txt` with a
+Markdown copy, and has its social card. None of that needs a further step.
+
+### 8. Announce it
+
+Once the page is live: a post on X and one on LinkedIn, each written for its place. See [social.md](social.md).
+
+## The other kinds, briefly
+
+- **A review.** Put the work in `data/reading.toml` with `status = "read"`, `finished`, and `rating`. Fetch its
+  cover with `mise run reading-covers <id>` and check that it is the right edition. `mise run review <id>` writes
+  the draft. From there it is an article; the "Review of" row, the rating, the book cover, and the Reviews
+  category follow on their own.
+- **A note.** Title, date, description, topics. No picture, no cover, no series. Keep it short.
+- **A talk.** A page with `template = "slide-deck.html"` and the event fields; assets in `static/talks/<slug>/`;
+  a card on `content/speaking.md`.
+- **A dataset.** The file first, with an `about` object so it makes sense on its own; then its page, which says
+  what a record is, where each fact comes from, and where the data is thin. Add the file to
+  `static/.well-known/api-catalog`.
+- **A work in the reading log.** One block in `data/reading.toml`, then `mise run reading-covers <id>`, look at
+  the cover, commit the image.
+- **A photo.** Convert it with `-strip` so no position data leaves the machine; one block in
+  `data/gallery.toml`.
+- **A project.** A file in `data/projects/`, the slug in a tier, and the two translation tables at its end.
+
+Each has a recipe in `AGENTS.md` with every field.
+
+## Places that are curated by hand
+
+Nothing generates these. Update them when they should change:
+
+- the "What I am working on" list on the homepage (`content/_index.md`);
+- the reading tracks on `content/start-here.md`;
+- the talk cards on `content/speaking.md`;
+- the order of projects inside a tier, and `featured = true` for the homepage cards.
+
+## Translations
+
+Most writing is English only, and that is by design. An article is translated by adding `<slug>.zh.md` and
+`<slug>.ko.md` beside it, with the same `[extra]`, a translated title, description, `in_short`, and body, and no
+`[taxonomies]` table. Headings keep their English anchors; links, code, and diagrams stay identical. Korean is
+written in the formal 합니다체, and a Chinese paragraph goes on one line. The "Translations" section of
+`AGENTS.md` has the rest.
+
+## When something does not show up
+
+| Missing | Look at |
+|---|---|
+| The page itself | `draft = true` still set, or the date |
+| The page on the map or in search | run the full local build in [tasks.md](tasks.md); the map and the search index are made after the build |
+| A topic page | the topic is not in `data/tags.toml`, or `tags-check` failed in CI |
+| The cover or the hero | the three fields under `[extra]`, and whether the files were committed |
+| The social card | it is drawn in CI; locally, `mise run og articles/<slug>` after a build |
+| A review on `/reading/` | `review = "<id>"` under `[extra]` and `categories = ["reviews"]` |
+| Anything, after a push | whether the deploy workflow passed |
+
+The fix is always in the source file or in the generator, never in the generated output.
