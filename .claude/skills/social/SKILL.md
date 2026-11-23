@@ -7,7 +7,7 @@ description: Draft, check, and post what raskell.io says on X and LinkedIn. Use 
 
 A post is drafted into a file in the repository root, checked, read by Raffael, and only then posted. Drafts are
 never committed (`.gitignore` covers `x-*.md` and `linkedin-*.md`); what went out is recorded in
-`data/social.toml`.
+`data/social.toml`. `docs/social.md` is the guide for people: setup, costs, and what to do when a post fails.
 
 | Step | X | LinkedIn |
 |---|---|---|

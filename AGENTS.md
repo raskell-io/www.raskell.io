@@ -191,6 +191,7 @@ naming the author as `https://raskell.io/#person` (put that JSON-LD's own `@id` 
 quiet `rel="author"` link back to https://raskell.io/.
 
 ### A social post
+The full guide, with the one-time setup, the costs, and what to do when a post fails, is `docs/social.md`.
 X and LinkedIn posts are drafted into the repo root, `x-<slug>.md` and `linkedin-<slug>.md`, and never committed.
 An X draft starts with a front matter block between `+++` lines (`page`, the path on the site; optionally `image`,
 a PNG, JPEG, GIF, or WebP in the repository, with `alt`), followed by one post or a thread, posts separated by a
@@ -227,7 +228,8 @@ A new kind (say, podcasts or bookmarks) has to be taught to every sink. Touch po
   same in the MCP server, `workers/mcp/src/index.js` (search kinds, Markdown paths, a tool if needed).
 - Social card: `og_card.html` and `og/card.html` if it needs its own layout.
 - Icon: a Phosphor duotone `<symbol>` in the theme's `partials/kind_icons.html` and the kind in `macros/icons.html`.
-- Docs: this file, and the theme README for anything in the theme.
+- Docs: this file, the theme README for anything in the theme, and `docs/` for a guide to one workflow
+  (`docs/social.md`).
 
 ## Translations
 

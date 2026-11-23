@@ -36,6 +36,13 @@ Run `mise tasks` to see all available tasks:
 - `mise run convert-images` - Convert images to AVIF format
 - `mise run new <slug>` - Create a new article
 - `mise run clean` - Remove the public directory
+- `mise run social-check` - Check the X and LinkedIn drafts in the repo root
+- `mise run x-post <slug>` - Show what an X draft would post; `--yes` posts it
+
+## Documentation
+
+- [AGENTS.md](AGENTS.md) - the contract for adding content: registers, sinks, recipes
+- [docs/social.md](docs/social.md) - posting to X and LinkedIn: setup, workflow, costs, open work
 
 ## Image Conversion
 
