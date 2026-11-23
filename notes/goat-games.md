@@ -41,6 +41,6 @@ These are my twenty-five GOAT games, as one chart. Pick a cover to see the game.
 
 As data: https://raskell.io/data/goat-games.json
 
-The console is where the game first came out, and the year is its first release anywhere. Consoles, years and genres come from the Wikipedia article linked on each title, developers and publishers from its Wikidata entry, and the larger artwork from the article too, so it is not always the box I had on my shelf.
+The console is where the game first came out, and the year is its first release anywhere. Consoles, years, genres, developers and publishers come from the Wikipedia article linked on each title; the publisher is that of the first release. The larger artwork is the article's too, so it is not always the box I had on my shelf.
 
 About a third of the chart is strategy of one kind or another, and [Gangsters](https://raskell.io/notes/orders-for-the-week/) has a note of its own.
