@@ -19,6 +19,7 @@ Software that keeps data on your devices and syncs through CRDTs, with the netwo
 
 ## Articles
 
+- [I Stopped Consuming](https://raskell.io/articles/i-stopped-consuming.md) (2026-11-24): I stopped renting my entertainment and started building it: games, a language app, a chess app, ambient music. What it costs, and why it feels like play.
 - [Shiioo, Re-imagined, and the Home AI Lab It Runs On](https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab.md) (2026-10-30): How I re-imagined Shiioo with what 2026 taught me about agent systems, and why my local setup moves to a Mac Studio and DGX Sparks.
 - [CRDTs in Practice: What the Papers Do Not Tell You](https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you.md) (2026-04-16): The guarantees of CRDTs hold. What building Conflux taught me about the rest: clock drift, semantic conflicts, garbage, and schema change.
 - [Edge Systems Are the New Backend](https://raskell.io/articles/edge-systems-are-the-new-backend.md) (2026-02-11): Auth, policy, and business logic are migrating to the edge. The traditional backend is becoming a persistence layer.

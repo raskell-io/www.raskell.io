@@ -22,6 +22,10 @@ Making games: rules that are fun to play, worlds that reward attention, and game
 
 - [Board games](https://raskell.io/tags/board-games.md): Games on a table, especially the German-style designer games: scarce actions, indirect interaction, and the designer's name on the box.
 
+## Articles
+
+- [I Stopped Consuming](https://raskell.io/articles/i-stopped-consuming.md) (2026-11-24): I stopped renting my entertainment and started building it: games, a language app, a chess app, ambient music. What it costs, and why it feels like play.
+
 ## Notes
 
 - [Board games already solved agent coordination](https://raskell.io/notes/board-games-already-solved-agent-coordination.md) (2026-11-21): Turn structures from German-style board games, read as agent architectures: role selection, worker placement, auctions, deck-building, automa.
