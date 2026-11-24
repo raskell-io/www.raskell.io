@@ -1,7 +1,6 @@
 +++
 title = "I Stopped Consuming"
 date = 2026-11-24
-draft = true
 description = "I stopped renting my entertainment and started building it: games, a language app, a chess app, ambient music. What it costs, and why it feels like play."
 
 [taxonomies]
@@ -22,22 +21,6 @@ in_short = [
   "Next I want to build worlds: city builders, god games, and stories that write themselves.",
 ]
 +++
-
-<!--
-DRAFT NOTES (remove before publish)
-1. GTA VI: the opening says it came out on 19 November 2026 (Wikipedia, checked 2026-11-22) and that you have
-   not played it yet, following your LinkedIn post. Correct it if that has changed by the release.
-2. The "year in first commits" table and the weekend share come from the public Git history of the eight public
-   repositories, counted on 2026-11-23 (341 commits since 31 December 2025, 208 of them on a Saturday or Sunday,
-   29 distinct days). Waterfront is private, so it is in the table by month only.
-3. "Two hundred dollars a month" is your own figure from How I Work These Days (March 2026). Update it if the
-   plan or the price has changed. I name no other subscription prices, because I do not know yours.
-4. Sources cited second-hand: Kevin Roose's New York Times piece (through Wikipedia's Vibe coding article), the
-   IKEA effect paper (through its Wikipedia article; check the year against the journal), and Clay Shirky's
-   argument (through the Wikipedia summary).
-5. Waterfront is described only as far as the two published notes go.
-6. On release day: the back-link from the note "Ideas stop waiting".
--->
 
 [Grand Theft Auto VI](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) came out on 19 November, after two delays. I really want to play it. The problem is that my terminal has become a surprisingly good open-world game, and it keeps winning.
 
