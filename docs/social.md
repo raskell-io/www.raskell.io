@@ -13,7 +13,7 @@ paste.
 |---|---|
 | Drafting for X and LinkedIn | works, through the `social` skill |
 | Checking drafts | works, `mise run social-check` |
-| Posting to X | built; tested against a local stand-in for the API only. The first real post is planned for 2026-11-24, with the article "I Stopped Consuming" |
+| Posting to X | works. First real post on 2026-11-24: a five-post thread with a picture, alt text, and a link, for the article "I Stopped Consuming" |
 | Posting to LinkedIn | by hand; an API route is described in the issues, not built |
 | Scheduling, a queue | not built |
 | Replies, likes, follows, direct messages | never automated, on purpose |
@@ -26,7 +26,7 @@ paste.
 | `.mise/tasks/social-check` | Checks every draft in the repository root. Its header documents the draft format |
 | `.mise/tasks/x-post` | Posts an approved X draft through the X API. Its header documents the options and the endpoints |
 | `x-<slug>.md`, `linkedin-<slug>.md` | The drafts, in the repository root. Gitignored; deleted after posting |
-| `data/social.toml` | The log of what was posted to X. Created by the first real post; committed |
+| `data/social.toml` | The log of what was posted to X; committed |
 | `AGENTS.md`, "A social post" | The same workflow as a recipe, for any agent or person |
 
 ## Posting to X, step by step
@@ -60,7 +60,7 @@ The second post, if it is a thread.
 - `page` is the path of the page on the site.
 - `image` is a PNG, JPEG, GIF, or WebP in the repository, at most 5 MB. X does not take AVIF, so an article uses
   its hero PNG, `static/<slug>.png`. `alt` is required with an image. Every X post should carry a picture; the
-  check notes a draft without one.
+  check notes a draft without one. A 3:1 hero is shown whole on the post's own page.
 - Posts are separated by a line holding only `---`. Each has at most 280 characters, and a link counts as 23.
 - What is written is what is posted. The task adds nothing, so the link is written where it should appear: at
   the end of a single post, or in the last post of a thread.
@@ -172,15 +172,15 @@ subscription plays no part; API access comes from a developer app.
 | `/2/media/upload` fails | the image; nothing has been posted at that point, so fix it and run again |
 | The thread broke off | run the continuation command the task printed |
 
-The causes for the status codes are expectations, not observations: until the first real post, the task has only
-run against a local server that imitates the three endpoints.
+The causes for the status codes are expectations, not observations: the first real post went through without an
+error, so none of the failures above has been seen yet.
 
 ## Open work
 
 | Issue | What |
 |---|---|
 | #7 | X account: what is left is checking how a shared page looks, and closing the issue |
-| #8, #9, #10 | The skill, the check, and the posting task: built; close after the first real post |
+| #8, #9, #10 | The skill, the check, and the posting task: built and used for the first real post |
 | #11 | Drafts from notes, the reading log, charts, photos, and datasets |
 | #12 | A queue and scheduled posting |
 | #13 | `mise run linkedin-post` |

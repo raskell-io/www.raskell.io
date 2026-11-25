@@ -10,7 +10,14 @@ selected = ["articles/learning-to-play.md", "articles/building-it-intelligence.m
 # the articles off the homepage.
 latest_notes = false
 
-# "What I am working on" on the homepage. Remove [[extra.now]] blocks to hide the section.
+# The homepage's now section: the projects under "Currently hacking on" (the heading is now_title in config.toml).
+# Remove [[extra.now]] blocks to hide the section.
+# The reading block is filled in from data/reading.toml (whatever has status "reading"). It shows as a row of its
+# own above the heading, and switches on the "Reading now" line in the hero.
+[[extra.now]]
+reading = true
+text = "Everything else I read, have read, and plan to read is in the reading log."
+
 [[extra.now]]
 name = "Shiioo"
 text = "A virtual company of AI agents on your Mac, run from your phone. Claude Code, Codex and local models work in their own branches; a rules file decides what they may do alone, and the rest reaches you on Telegram as a question."
@@ -26,10 +33,6 @@ name = "Archipelag.io"
 text = "Decentralised AI compute on community-operated GPU hosts, in free open beta. Jobs prefer nearby hosts and a chosen region, and every job records where it ran."
 url = "https://archipelag.io"
 
-# Filled in from data/reading.toml: whatever has status "reading".
-[[extra.now]]
-reading = true
-text = "Everything else I read, have read, and plan to read is in the reading log."
 +++
 
 # Notes from the <span class="hero-term" data-flap="data plane.|agent loop.|rabbit hole.|latent space.|night shift.|training run.|field research.|frontier.|control plane.|simulation.|test kitchen.|event horizon.|packet capture.|singularity.|cold storage.|future.">machine room.</span>

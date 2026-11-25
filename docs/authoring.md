@@ -143,7 +143,7 @@ Each has a recipe in `AGENTS.md` with every field.
 
 Nothing generates these. Update them when they should change:
 
-- the "What I am working on" list on the homepage (`content/_index.md`);
+- the "Currently hacking on" list on the homepage (`content/_index.md`);
 - the reading tracks on `content/start-here.md`;
 - the talk cards on `content/speaking.md`;
 - the order of projects inside a tier, and `featured = true` for the homepage cards.

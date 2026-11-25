@@ -3,6 +3,10 @@ title = "홈"
 
 # 노트, <span class="hero-term" data-flap="데이터 플레인에서.|에이전트 루프에서.|토끼굴에서.|잠재 공간에서.|야간 근무에서.|트레이닝 런에서.|현장 연구에서.|프런티어에서.|컨트롤 플레인에서.|시뮬레이션에서.|시험 주방에서.|사건의 지평선에서.|패킷 캡처에서.|특이점에서.|콜드 스토리지에서.|미래에서.">기계실에서.</span>
 [[extra.now]]
+reading = true
+text = "읽고 있는 책, 읽은 책, 읽을 책은 모두 독서 기록에 있습니다."
+
+[[extra.now]]
 name = "The Agent Platform Handbook"
 text = "에이전트 플랫폼을 첫 원리부터 만들어 가는 연재입니다. 아홉 편이 나왔고, 에이전트 실행 평가를 다루는 열 번째 편을 쓰고 있습니다."
 url = "/series/the-agent-platform-handbook/"
@@ -17,9 +21,6 @@ name = "WASM-AD"
 text = "카트리지가 WebAssembly 모듈인 판타지 콘솔입니다. 첫 번째 카트리지는 낚시 게임 Rainbow River입니다."
 url = "https://wasmad.raskell.io"
 
-[[extra.now]]
-reading = true
-text = "읽고 있는 책, 읽은 책, 읽을 책은 모두 독서 기록에 있습니다."
 +++
 
 # 노트, <span class="hero-term" data-flap="데이터 플레인에서.|에이전트 루프에서.|토끼굴에서.|잠재 공간에서.|야간 근무에서.|트레이닝 런에서.|현장 연구에서.|프런티어에서.|컨트롤 플레인에서.|시뮬레이션에서.|시험 주방에서.|사건의 지평선에서.|패킷 캡처에서.|특이점에서.|콜드 스토리지에서.|미래에서.">기계실에서.</span>

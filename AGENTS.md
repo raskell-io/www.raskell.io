@@ -43,8 +43,9 @@ the mascot, and the portrait. Run the task and commit the files when one of thos
 typefaces on the page are listed by hand in `templates/shortcodes/brand_palette.html` and `brand_type.html`, so
 update them when the theme's tokens or fonts change.
 
-Hand-curated places that are not generated: the homepage "What I am working on" list
-(`content/_index.md`, `[[extra.now]]`; the `reading = true` item fills itself from the reading log),
+Hand-curated places that are not generated: the homepage "Currently hacking on" list
+(`content/_index.md`, `[[extra.now]]`; the `reading = true` block fills itself from the reading log: a "Reading now"
+row above that heading, and a line under the buttons of the hero),
 the reading tracks on `content/start-here.md`, the talk cards on `content/speaking.md`, the project
 order inside tiers, and `featured = true` for homepage project cards.
 
