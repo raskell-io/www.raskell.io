@@ -1,10 +1,10 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-11-25T06:45:04+00:00",
+ "generated": "2026-11-26T06:34:03+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "article": 52,
+  "article": 53,
   "review": 6,
   "note": 79,
   "talk": 1,
@@ -13,7 +13,7 @@
   "project": 32,
   "photo": 9,
   "topic": 176,
-  "link": 818
+  "link": 842
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -24,6 +24,23 @@
   "data": "https://raskell.io/data/"
  },
  "items": [
+  {
+   "kind": "article",
+   "title": "Agent Experience: The Third Reader of Everything You Build",
+   "url": "https://raskell.io/articles/agent-experience/",
+   "description": "UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern.",
+   "date": "2026-11-26",
+   "topics": [
+    "agent-experience",
+    "agents",
+    "ai-engineering",
+    "developer-tooling",
+    "context-engineering",
+    "legibility",
+    "interfaces"
+   ],
+   "meta": "26 min"
+  },
   {
    "kind": "article",
    "title": "I Stopped Consuming",
@@ -111,7 +128,7 @@
     "haskell",
     "type-systems"
    ],
-   "meta": "27 min"
+   "meta": "28 min"
   },
   {
    "kind": "article",
@@ -5063,7 +5080,7 @@
   {
    "kind": "topic",
    "title": "Agent experience",
-   "url": "https://raskell.io/tags#agent-experience",
+   "url": "https://raskell.io/tags/agent-experience/",
    "description": "How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.",
    "meta": "Concept"
   },
@@ -6689,6 +6706,31 @@
   },
   {
    "kind": "link",
+   "title": "Model Context Protocol",
+   "url": "https://modelcontextprotocol.io/",
+   "domain": "modelcontextprotocol.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
+     "url": "https://raskell.io/articles/building-it-intelligence/"
+    },
+    {
+     "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
+     "url": "https://raskell.io/articles/it-intelligence/"
+    },
+    {
+     "title": "The bottleneck is read access",
+     "url": "https://raskell.io/notes/the-bottleneck-is-read-access/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Software Is Made Between Commits",
    "url": "https://zed.dev/blog/introducing-deltadb",
    "domain": "zed.dev",
@@ -6945,27 +6987,6 @@
   },
   {
    "kind": "link",
-   "title": "Model Context Protocol",
-   "url": "https://modelcontextprotocol.io/",
-   "domain": "modelcontextprotocol.io",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
-     "url": "https://raskell.io/articles/building-it-intelligence/"
-    },
-    {
-     "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
-     "url": "https://raskell.io/articles/it-intelligence/"
-    },
-    {
-     "title": "The bottleneck is read access",
-     "url": "https://raskell.io/notes/the-bottleneck-is-read-access/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "Hacker News discussion",
    "url": "https://news.ycombinator.com/item?id=50235780",
    "domain": "news.ycombinator.com",
@@ -7062,6 +7083,27 @@
     {
      "title": "The Proof You Only Have to Write Once",
      "url": "https://raskell.io/articles/the-proof-you-only-have-to-write-once/"
+    },
+    {
+     "title": "Source Code Is the New Assembly",
+     "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "PROV-O: The PROV Ontology",
+   "url": "https://www.w3.org/TR/prov-o/",
+   "domain": "w3.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
+     "url": "https://raskell.io/articles/building-it-intelligence/"
     },
     {
      "title": "Source Code Is the New Assembly",
@@ -7555,6 +7597,23 @@
   },
   {
    "kind": "link",
+   "title": "Aqueduct",
+   "url": "https://github.com/raskell-io/aqueduct",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
+     "url": "https://raskell.io/articles/building-it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Kurumi",
    "url": "https://github.com/raskell-io/kurumi",
    "domain": "github.com",
@@ -7754,6 +7813,23 @@
     {
      "title": "What Zentinel Is Really Optimizing For",
      "url": "https://raskell.io/articles/what-zentinel-is-really-optimizing-for/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "llms.txt",
+   "url": "https://llmstxt.org/",
+   "domain": "llmstxt.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "After PHP Gate: A Blueprint for the Static Web",
+     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
     }
    ]
   },
@@ -8014,6 +8090,57 @@
   },
   {
    "kind": "link",
+   "title": "Building a C compiler with parallel Claudes",
+   "url": "https://www.anthropic.com/engineering/building-c-compiler",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "The Behavioural Turn in Software Engineering",
+     "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Building effective agents”",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "The River and the Canal",
+     "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Effective harnesses for long-running agents",
+   "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "The Behavioural Turn in Software Engineering",
+     "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Introducing Claude Opus 4.5",
    "url": "https://www.anthropic.com/news/claude-opus-4-5",
    "domain": "anthropic.com",
@@ -8162,23 +8289,6 @@
     {
      "title": "Hello and outlook",
      "url": "https://raskell.io/articles/hello-and-outlook/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "PROV-O: The PROV Ontology",
-   "url": "https://www.w3.org/TR/prov-o/",
-   "domain": "w3.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
-     "url": "https://raskell.io/articles/building-it-intelligence/"
-    },
-    {
-     "title": "Source Code Is the New Assembly",
-     "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
     }
    ]
   },
@@ -8684,6 +8794,19 @@
   },
   {
    "kind": "link",
+   "title": "AGENTS.md",
+   "url": "https://agents.md/",
+   "domain": "agents.md",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Apache Airflow",
    "url": "https://airflow.apache.org/docs/apache-airflow/stable/index.html",
    "domain": "airflow.apache.org",
@@ -9074,6 +9197,19 @@
   },
   {
    "kind": "link",
+   "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+   "url": "https://arxiv.org/abs/2405.15793",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Konstantinou and colleagues",
    "url": "https://arxiv.org/abs/2410.21136",
    "domain": "arxiv.org",
@@ -9438,6 +9574,19 @@
   },
   {
    "kind": "link",
+   "title": "catalog-info.yaml",
+   "url": "https://backstage.io/docs/features/software-catalog/descriptor-format",
+   "domain": "backstage.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "What is Backstage?",
    "url": "https://backstage.io/docs/overview/what-is-backstage",
    "domain": "backstage.io",
@@ -9477,6 +9626,19 @@
   },
   {
    "kind": "link",
+   "title": "Introducing AX: Why Agent Experience Matters",
+   "url": "https://biilmann.blog/articles/introducing-ax",
+   "domain": "biilmann.blog",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "“Bitcoin: A Peer-to-Peer Electronic Cash System”",
    "url": "https://bitcoin.org/bitcoin.pdf",
    "domain": "bitcoin.org",
@@ -9485,6 +9647,32 @@
     {
      "title": "The Original Data Company",
      "url": "https://raskell.io/articles/the-original-data-company/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Introducing Markdown for Agents",
+   "url": "https://blog.cloudflare.com/markdown-for-agents/",
+   "domain": "blog.cloudflare.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Slashing agent token costs by 98% with RFC 9457-compliant error responses",
+   "url": "https://blog.cloudflare.com/rfc-9457-agent-error-pages/",
+   "domain": "blog.cloudflare.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -9576,6 +9764,45 @@
     {
      "title": "Brain Emulation, Read as an Infrastructure Problem",
      "url": "https://raskell.io/articles/brain-emulation-as-an-infrastructure-problem/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Rewriting Bun in Rust",
+   "url": "https://bun.com/blog/bun-in-rust",
+   "domain": "bun.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Bun is joining Anthropic",
+   "url": "https://bun.com/blog/bun-joins-anthropic",
+   "domain": "bun.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Bun 1.4",
+   "url": "https://bun.com/blog/bun-v1.4",
+   "domain": "bun.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -10153,6 +10380,19 @@
   },
   {
    "kind": "link",
+   "title": "rustc’s JSON",
+   "url": "https://doc.rust-lang.org/rustc/json.html",
+   "domain": "doc.rust-lang.org",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Rust and WebAssembly",
    "url": "https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html",
    "domain": "doc.rust-lang.org",
@@ -10265,6 +10505,19 @@
     {
      "title": "Shiioo, Re-imagined, and the Home AI Lab It Runs On",
      "url": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "SARIF 2.1.0",
+   "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html",
+   "domain": "docs.oasis-open.org",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -13000,6 +13253,19 @@
   },
   {
    "kind": "link",
+   "title": "Rewrite Bun in Rust",
+   "url": "https://github.com/oven-sh/bun/pull/30412",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "GHSA-6wmf-4rv5-p3rp",
    "url": "https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp",
    "domain": "github.com",
@@ -13034,19 +13300,6 @@
     {
      "title": "Traffic Replay as a Security Primitive",
      "url": "https://raskell.io/articles/traffic-replay-as-a-security-primitive/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Aqueduct",
-   "url": "https://github.com/raskell-io/aqueduct",
-   "domain": "github.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
-     "url": "https://raskell.io/articles/building-it-intelligence/"
     }
    ]
   },
@@ -14027,19 +14280,6 @@
   },
   {
    "kind": "link",
-   "title": "llms.txt",
-   "url": "https://llmstxt.org/",
-   "domain": "llmstxt.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "After PHP Gate: A Blueprint for the Static Web",
-     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "LM Studio",
    "url": "https://lmstudio.ai",
    "domain": "lmstudio.ai",
@@ -14295,6 +14535,32 @@
     {
      "title": "Source Code Is the New Assembly",
      "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "schema",
+   "url": "https://modelcontextprotocol.io/specification/2026-07-28/schema",
+   "domain": "modelcontextprotocol.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "tools",
+   "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "domain": "modelcontextprotocol.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -15010,6 +15276,19 @@
     {
      "title": "Patents Per Capita Is a Vanity Metric",
      "url": "https://raskell.io/articles/patents-per-capita-is-a-vanity-metric/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "What is AX (Agent Experience) and how to improve it",
+   "url": "https://resend.com/blog/agent-experience",
+   "domain": "resend.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -15899,6 +16178,19 @@
   },
   {
    "kind": "link",
+   "title": "/llms.txt: a proposal to provide information to help LLMs use websites",
+   "url": "https://www.answer.ai/posts/2024-09-03-llmstxt.html",
+   "domain": "answer.ai",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Claude Code",
    "url": "https://www.anthropic.com/claude-code",
    "domain": "anthropic.com",
@@ -15964,40 +16256,27 @@
   },
   {
    "kind": "link",
-   "title": "built a C compiler",
-   "url": "https://www.anthropic.com/engineering/building-c-compiler",
-   "domain": "anthropic.com",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "The Behavioural Turn in Software Engineering",
-     "url": "https://raskell.io/articles/the-behavioural-turn/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "“Building effective agents”",
-   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "title": "Code execution with MCP: Building more efficient agents",
+   "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
    "domain": "anthropic.com",
    "reference": true,
    "cited_in": [
     {
-     "title": "The River and the Canal",
-     "url": "https://raskell.io/articles/the-river-and-the-canal/"
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
   {
    "kind": "link",
-   "title": "describes agents",
-   "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+   "title": "Effective context engineering for AI agents",
+   "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
    "domain": "anthropic.com",
-   "reference": false,
+   "reference": true,
    "cited_in": [
     {
-     "title": "The Behavioural Turn in Software Engineering",
-     "url": "https://raskell.io/articles/the-behavioural-turn/"
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -16016,6 +16295,19 @@
   },
   {
    "kind": "link",
+   "title": "Writing effective tools for agents, with agents",
+   "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Project Glasswing",
    "url": "https://www.anthropic.com/glasswing",
    "domain": "anthropic.com",
@@ -16029,6 +16321,19 @@
   },
   {
    "kind": "link",
+   "title": "Agent Skills",
+   "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
+   "domain": "anthropic.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "The components of agent memory",
    "url": "https://www.anthropic.com/research/components-of-agent-memory",
    "domain": "anthropic.com",
@@ -16037,6 +16342,19 @@
     {
      "title": "Memory that dreams",
      "url": "https://raskell.io/notes/memory-that-dreams/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Redesigning source control at Anthropic",
+   "url": "https://www.anthropic.com/research/redesigning-source-control",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },
@@ -16796,6 +17114,19 @@
   },
   {
    "kind": "link",
+   "title": "Linux Foundation Announces the Formation of the Agentic AI Foundation",
+   "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation",
+   "domain": "linuxfoundation.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Elixir in Action",
    "url": "https://www.manning.com/books/elixir-in-action-second-edition",
    "domain": "manning.com",
@@ -17251,6 +17582,19 @@
   },
   {
    "kind": "link",
+   "title": "RFC 9457: Problem Details for HTTP APIs",
+   "url": "https://www.rfc-editor.org/rfc/rfc9457",
+   "domain": "rfc-editor.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "RFC 9727: api-catalog",
    "url": "https://www.rfc-editor.org/rfc/rfc9727",
    "domain": "rfc-editor.org",
@@ -17402,6 +17746,19 @@
     {
      "title": "This Site Is Becoming a Map",
      "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Zig creator calls Bun’s Claude Rust rewrite “unreviewed slop”",
+   "url": "https://www.theregister.com/devops/2026/07/14/zig-creator-calls-buns-claude-rust-rewrite-unreviewed-slop/5270743",
+   "domain": "theregister.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
     }
    ]
   },

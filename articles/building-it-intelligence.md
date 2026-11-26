@@ -438,7 +438,7 @@ To let a coding agent use it, the repository carries a project-scoped MCP config
 }
 ```
 
-In a company, the same entry points at the shared instance and goes into the template every new repository starts from. From then on, every coding agent on every notebook can ask who owns a service before it writes code against it.
+In a company, the same entry points at the shared instance and goes into the template every new repository starts from. From then on, every coding agent on every notebook can ask who owns a service before it writes code against it. That is the part of [agent experience](https://raskell.io/articles/agent-experience/) no public standard supplies: the content behind the channel.
 
 ## Layer eight: the frontend
 

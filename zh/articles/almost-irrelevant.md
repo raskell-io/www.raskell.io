@@ -320,6 +320,8 @@ Type errors:
 
 当写代码的成本趋近于零，一门语言就不再是写作的工具，而成为关于没人亲手敲过的代码的一组承诺。按照智能体离开房间之后它仍然做出的承诺来选择它。
 
+智能体无法替你消化的，是代码周围的体验：文档、错误信息，以及交给它的上下文。这一部分我写在了 [Agent Experience](https://raskell.io/zh/articles/agent-experience/) 里。
+
 ## 参考资料 {#references}
 
 - Jeff Vander Stoep 和 Alex Rebert，[Eliminating Memory Safety Vulnerabilities at the Source](https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html)，Google Security Blog，2024 年 9 月 25 日。

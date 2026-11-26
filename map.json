@@ -2,14 +2,14 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-11-25T06:45:04+00:00",
+ "generated": "2026-11-26T06:34:03+00:00",
  "description": "Articles, notes, talks, datasets, photos, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 563,
-  "links": 2632,
+  "nodes": 564,
+  "links": 2649,
   "kinds": {
-   "article": 58,
+   "article": 59,
    "note": 79,
    "talk": 1,
    "dataset": 2,
@@ -23,12 +23,12 @@
    "hub": 6
   },
   "relations": {
-   "about": 1663,
+   "about": 1670,
    "broader": 230,
    "part_of": 14,
    "in_category": 6,
-   "links_to": 378,
-   "mentions": 137,
+   "links_to": 387,
+   "mentions": 138,
    "in_group": 35,
    "related": 8,
    "discusses": 68,
@@ -56,6 +56,18 @@
   "depicts": "a photo from the gallery shows a work from the reading log"
  },
  "nodes": [
+  {
+   "id": "a:/articles/agent-experience/",
+   "kind": "article",
+   "label": "Agent Experience: The Third Reader of Everything You Build",
+   "url": "https://raskell.io/articles/agent-experience/",
+   "meta": "2026-11-26 · 26 min",
+   "description": "UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern.",
+   "date": "2026-11-26",
+   "minutes": 26,
+   "markdown": "https://raskell.io/articles/agent-experience.md",
+   "degree": 15
+  },
   {
    "id": "a:/articles/i-stopped-consuming/",
    "kind": "article",
@@ -113,12 +125,12 @@
    "kind": "article",
    "label": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
    "url": "https://raskell.io/articles/almost-irrelevant/",
-   "meta": "2026-11-19 · 27 min",
+   "meta": "2026-11-19 · 28 min",
    "description": "When agents write most of the code, the language matters less than it did, but not nothing. What Rust, Go, Elixir and Haskell still buy you.",
    "date": "2026-11-19",
-   "minutes": 27,
+   "minutes": 28,
    "markdown": "https://raskell.io/articles/almost-irrelevant.md",
-   "degree": 28
+   "degree": 29
   },
   {
    "id": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
@@ -130,7 +142,7 @@
    "date": "2026-11-19",
    "minutes": 21,
    "markdown": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal.md",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "a:/articles/the-solo-stack-elixir-and-phoenix/",
@@ -154,7 +166,7 @@
    "date": "2026-11-16",
    "minutes": 27,
    "markdown": "https://raskell.io/articles/building-it-intelligence.md",
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "a:/articles/review-empire-of-ai/",
@@ -230,7 +242,7 @@
    "date": "2026-11-04",
    "minutes": 50,
    "markdown": "https://raskell.io/articles/it-intelligence.md",
-   "degree": 25
+   "degree": 26
   },
   {
    "id": "a:/articles/the-original-data-company/",
@@ -450,7 +462,7 @@
    "date": "2026-06-17",
    "minutes": 16,
    "markdown": "https://raskell.io/articles/retrieval-is-a-tool-not-a-layer.md",
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "a:/articles/context-is-the-product/",
@@ -462,7 +474,7 @@
    "date": "2026-06-13",
    "minutes": 26,
    "markdown": "https://raskell.io/articles/context-is-the-product.md",
-   "degree": 19
+   "degree": 20
   },
   {
    "id": "a:/articles/tools-how-agents-actually-do-things/",
@@ -486,7 +498,7 @@
    "date": "2026-06-05",
    "minutes": 16,
    "markdown": "https://raskell.io/articles/your-agent-wants-root.md",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "a:/articles/what-an-agent-actually-is/",
@@ -1714,6 +1726,17 @@
    "degree": 3
   },
   {
+   "id": "t:agent-experience",
+   "kind": "tag",
+   "label": "Agent experience",
+   "url": "https://raskell.io/tags/agent-experience/",
+   "meta": "Concept · 1 page",
+   "description": "How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 4
+  },
+  {
    "id": "t:agent-harness",
    "kind": "tag",
    "label": "Agent harness",
@@ -1751,11 +1774,11 @@
    "kind": "tag",
    "label": "Agents",
    "url": "https://raskell.io/tags/agents/",
-   "meta": "Concept · 47 pages",
+   "meta": "Concept · 48 pages",
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
-   "pages": 47,
-   "degree": 61
+   "pages": 48,
+   "degree": 62
   },
   {
    "id": "t:ai-alignment",
@@ -1773,11 +1796,11 @@
    "kind": "tag",
    "label": "AI-assisted engineering",
    "url": "https://raskell.io/tags/ai-engineering/",
-   "meta": "Domain · 17 pages",
+   "meta": "Domain · 18 pages",
    "description": "AI as an engineering tool: coding agents, AI-authored code, and what programming becomes when models write most of it.",
    "topic_kind": "domain",
-   "pages": 17,
-   "degree": 19
+   "pages": 18,
+   "degree": 20
   },
   {
    "id": "t:ai-for-ops",
@@ -1982,11 +2005,11 @@
    "kind": "tag",
    "label": "Context engineering",
    "url": "https://raskell.io/tags/context-engineering/",
-   "meta": "Concept · 15 pages",
+   "meta": "Concept · 16 pages",
    "description": "Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.",
    "topic_kind": "concept",
-   "pages": 15,
-   "degree": 18
+   "pages": 16,
+   "degree": 19
   },
   {
    "id": "t:cryptocurrency",
@@ -2059,11 +2082,11 @@
    "kind": "tag",
    "label": "Developer tooling",
    "url": "https://raskell.io/tags/developer-tooling/",
-   "meta": "Concept · 8 pages",
+   "meta": "Concept · 9 pages",
    "description": "Package managers, build tools, CLIs, and the daily toolchain an engineer actually touches.",
    "topic_kind": "concept",
-   "pages": 8,
-   "degree": 18
+   "pages": 9,
+   "degree": 19
   },
   {
    "id": "t:distributed-systems",
@@ -2521,11 +2544,11 @@
    "kind": "tag",
    "label": "Interfaces",
    "url": "https://raskell.io/tags/interfaces/",
-   "meta": "Concept · 3 pages",
+   "meta": "Concept · 4 pages",
    "description": "Where people meet machines, from command lines to chat and voice, and the goal of an interface so natural that it disappears.",
    "topic_kind": "concept",
-   "pages": 3,
-   "degree": 8
+   "pages": 4,
+   "degree": 9
   },
   {
    "id": "t:internet-culture",
@@ -2598,11 +2621,11 @@
    "kind": "tag",
    "label": "Legibility",
    "url": "https://raskell.io/tags/legibility/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 7 pages",
    "description": "Making a complex system readable from above: what the measure captures, what it erases, and what breaks when the map replaces the territory.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 12
+   "pages": 7,
+   "degree": 13
   },
   {
    "id": "t:life-sciences",
@@ -3353,17 +3376,6 @@
    "degree": 5
   },
   {
-   "id": "t:agent-experience",
-   "kind": "tag",
-   "label": "Agent experience",
-   "url": "https://raskell.io/tags#agent-experience",
-   "meta": "Concept · no pages yet",
-   "description": "How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.",
-   "topic_kind": "concept",
-   "pages": 0,
-   "degree": 3
-  },
-  {
    "id": "t:anarchism",
    "kind": "tag",
    "label": "Anarchism",
@@ -3738,7 +3750,7 @@
    "description": "A durable execution engine in Rust, built for the procedures agents write and people approve. Every step is journaled before it counts, so a run survives crashes, restarts and week…",
    "slug": "aqueduct",
    "status": "early",
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "p:refrakt",
@@ -6788,6 +6800,26 @@
    "rel": "about"
   },
   {
+   "source": "a:/articles/agent-experience/",
+   "target": "t:agent-experience",
+   "rel": "about"
+  },
+  {
+   "source": "t:agent-experience",
+   "target": "t:agents",
+   "rel": "broader"
+  },
+  {
+   "source": "t:agent-experience",
+   "target": "t:developer-tooling",
+   "rel": "broader"
+  },
+  {
+   "source": "t:agent-experience",
+   "target": "t:interfaces",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/board-games-already-solved-agent-coordination/",
    "target": "t:agent-harness",
    "rel": "about"
@@ -6871,6 +6903,11 @@
    "source": "t:agent-protocols",
    "target": "t:open-standards",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/agent-experience/",
+   "target": "t:agents",
+   "rel": "about"
   },
   {
    "source": "a:/articles/review-skin-in-the-game/",
@@ -7126,6 +7163,11 @@
    "source": "t:ai-alignment",
    "target": "t:existential-risk",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/agent-experience/",
+   "target": "t:ai-engineering",
+   "rel": "about"
   },
   {
    "source": "a:/articles/almost-irrelevant/",
@@ -7678,6 +7720,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/articles/agent-experience/",
+   "target": "t:context-engineering",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/data-fusion-belongs-in-the-store/",
    "target": "t:context-engineering",
    "rel": "about"
@@ -7961,6 +8008,11 @@
    "source": "t:determinism",
    "target": "t:philosophy",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/agent-experience/",
+   "target": "t:developer-tooling",
+   "rel": "about"
   },
   {
    "source": "a:/notes/lindy-for-software/",
@@ -9443,6 +9495,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/agent-experience/",
+   "target": "t:interfaces",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-most-intolerant-wins/",
    "target": "t:interfaces",
    "rel": "about"
@@ -9626,6 +9683,11 @@
    "source": "t:languages",
    "target": "t:literature",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/agent-experience/",
+   "target": "t:legibility",
+   "rel": "about"
   },
   {
    "source": "a:/notes/in-vivo-not-in-vitro/",
@@ -11478,21 +11540,6 @@
    "rel": "broader"
   },
   {
-   "source": "t:agent-experience",
-   "target": "t:agents",
-   "rel": "broader"
-  },
-  {
-   "source": "t:agent-experience",
-   "target": "t:developer-tooling",
-   "rel": "broader"
-  },
-  {
-   "source": "t:agent-experience",
-   "target": "t:interfaces",
-   "rel": "broader"
-  },
-  {
    "source": "t:anarchism",
    "target": "t:social-reform",
    "rel": "broader"
@@ -11768,6 +11815,36 @@
    "rel": "in_category"
   },
   {
+   "source": "a:/articles/agent-experience/",
+   "target": "a:/articles/almost-irrelevant/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/agent-experience/",
+   "target": "a:/articles/building-it-intelligence/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/agent-experience/",
+   "target": "a:/articles/it-intelligence/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/agent-experience/",
+   "target": "a:/articles/retrieval-is-a-tool-not-a-layer/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/agent-experience/",
+   "target": "a:/articles/context-is-the-product/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/agent-experience/",
+   "target": "a:/articles/your-agent-wants-root/",
+   "rel": "links_to"
+  },
+  {
    "source": "a:/articles/i-stopped-consuming/",
    "target": "a:/articles/review-a-brief-history-of-intelligence/",
    "rel": "links_to"
@@ -11969,6 +12046,11 @@
   },
   {
    "source": "a:/articles/almost-irrelevant/",
+   "target": "a:/articles/agent-experience/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/almost-irrelevant/",
    "target": "a:/articles/building-it-intelligence/",
    "rel": "links_to"
   },
@@ -12024,6 +12106,11 @@
   },
   {
    "source": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
+   "target": "a:/articles/agent-experience/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
    "target": "a:/articles/almost-irrelevant/",
    "rel": "links_to"
   },
@@ -12070,6 +12157,11 @@
   {
    "source": "a:/articles/the-solo-stack-elixir-and-phoenix/",
    "target": "a:/articles/how-ai-makes-bare-metal-viable-again/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/building-it-intelligence/",
+   "target": "a:/articles/agent-experience/",
    "rel": "links_to"
   },
   {
@@ -14010,6 +14102,11 @@
   {
    "source": "a:/talks/iat-13-basel/",
    "target": "p:shiioo",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/articles/agent-experience/",
+   "target": "p:aqueduct",
    "rel": "mentions"
   },
   {
