@@ -1,13 +1,15 @@
 +++
 title = "Agent Experience: The Third Reader of Everything You Build"
-date = 2026-12-01
-draft = true
+date = 2026-11-26
 description = "UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern."
 
 [taxonomies]
 tags = ["agent-experience", "agents", "ai-engineering", "developer-tooling", "context-engineering", "legibility", "interfaces"]
 
 [extra]
+hero = "bleed"
+cover = "covers/agent-experience.avif"
+image = "agent-experience.avif"
 author = "Raffael"
 in_short = [
   "When agents write the code, developers spend less time on syntax and patterns and more on architecture, integration and requirements, and the tools the agents drive matter more than they did.",

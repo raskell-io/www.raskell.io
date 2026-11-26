@@ -319,6 +319,8 @@ Basel Haskell Compiler인 [bhc](https://arcanist.sh/bhc/)는 같은 언어를 �
 
 코드를 쓰는 비용이 0으로 가면, 언어는 쓰기 위한 도구이기를 멈추고 아무도 타이핑하지 않은 코드에 대한 약속의 집합이 됩니다. 에이전트가 방을 떠난 뒤에도 그 언어가 여전히 약속하는 것을 보고 고르십시오.
 
+에이전트가 흡수하지 못하는 것은 코드를 둘러싼 경험입니다. 문서, 오류 메시지, 그리고 에이전트에게 주어지는 컨텍스트입니다. 그 부분은 [Agent Experience](/ko/articles/agent-experience/)에 정리했습니다.
+
 ## 참고 자료 {#references}
 
 - Jeff Vander Stoep, Alex Rebert, [Eliminating Memory Safety Vulnerabilities at the Source](https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html), Google Security Blog, 2024년 9월 25일.

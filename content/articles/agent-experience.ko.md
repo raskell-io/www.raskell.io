@@ -1,10 +1,12 @@
 +++
 title = "에이전트 경험: 여러분이 만드는 모든 것의 세 번째 독자"
-date = 2026-12-01
-draft = true
+date = 2026-11-26
 description = "UX는 시스템을 쓰는 사람을, DX는 시스템을 만드는 사람을 위한 것입니다. 이제 에이전트가 두 일을 모두 하고, 에이전트가 얼마나 추측해야 하는지가 설계의 문제가 되었습니다."
 
 [extra]
+hero = "bleed"
+cover = "covers/agent-experience.avif"
+image = "agent-experience.avif"
 author = "Raffael"
 in_short = [
   "에이전트가 코드를 쓰게 되면 개발자는 문법과 패턴에 쓰는 시간이 줄고 아키텍처, 통합, 요구사항에 쓰는 시간이 늘어납니다. 그리고 에이전트가 다루는 도구는 예전보다 더 중요해집니다.",

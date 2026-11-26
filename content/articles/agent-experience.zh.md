@@ -1,10 +1,12 @@
 +++
 title = "智能体体验：你构建的一切的第三位读者"
-date = 2026-12-01
-draft = true
+date = 2026-11-26
 description = "UX 服务于使用系统的人，DX 服务于构建系统的人。如今智能体两件事都在做，而它们需要猜多少，已经成了一个设计问题。"
 
 [extra]
+hero = "bleed"
+cover = "covers/agent-experience.avif"
+image = "agent-experience.avif"
 author = "Raffael"
 in_short = [
   "当智能体来写代码，开发者花在语法和模式上的时间变少，花在架构、集成和需求上的时间变多，而智能体所驱动的工具比以前更重要了。",
