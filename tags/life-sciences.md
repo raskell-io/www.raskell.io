@@ -41,7 +41,6 @@ Biology and medicine: how living systems work, and how we learn to measure, mode
 ## Reading
 
 - [The Andromeda Strain](https://raskell.io/reading/#the-andromeda-strain) (Michael Crichton, backlog): A scientific investigation of an unknown organism, told almost as a case file.
-- [The Code Breaker](https://raskell.io/reading/#the-code-breaker) (Walter Isaacson, reading): How CRISPR became a gene editing tool, told through Jennifer Doudna and the scientists racing alongside her.
 - [The Eighth Day of Creation](https://raskell.io/reading/#the-eighth-day-of-creation) (Horace Freeland Judson, backlog): The founding of molecular biology, from the structure of DNA to the genetic code, from the scientists themselves.
 - [The Rise and Fall of the Dinosaurs](https://raskell.io/reading/#the-rise-and-fall-of-the-dinosaurs) (Steve Brusatte, backlog): The dinosaurs from their origins to the asteroid, as recent fossil discoveries have rewritten the story.
 - [The Story of Birds](https://raskell.io/reading/#the-story-of-birds) (Steve Brusatte, backlog): Birds as the dinosaurs that survived, from their feathered ancestors to the species alive now.
@@ -54,3 +53,4 @@ Biology and medicine: how living systems work, and how we learn to measure, mode
 - [Jurassic Park](https://raskell.io/reading/#jurassic-park) (Michael Crichton, read): A park of cloned dinosaurs, and a mathematician who uses chaos theory to explain why it cannot stay under control.
 - [Ocean](https://raskell.io/reading/#ocean-earths-last-wilderness) (David Attenborough and Colin Butfield, read): Life in the ocean, what it has lost, and how protecting the sea lets it recover.
 - [A Brief History of Intelligence](https://raskell.io/articles/review-a-brief-history-of-intelligence.md) (Max Bennett, read, rated 7.5/10): Five breakthroughs in the evolution of the brain, each paired with the AI technique that echoes it: a strong premise and real depth, slow going on a first read.
+- [The Code Breaker](https://raskell.io/articles/review-the-code-breaker.md) (Walter Isaacson, read, rated 7.5/10): How CRISPR became a gene editing tool, told through Jennifer Doudna and the scientists racing alongside her.

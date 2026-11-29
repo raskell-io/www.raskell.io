@@ -24,6 +24,7 @@ Right and wrong under pressure: guilt and freedom in novels, the responsibility 
 
 ## Articles
 
+- [The Fire and the Apple](https://raskell.io/articles/review-the-code-breaker.md) (2026-11-29): Walter Isaacson's The Code Breaker tells how CRISPR became a tool, one insight at a time. A page-turner that admires too much and explains too little.
 - [The Phrase That Stayed](https://raskell.io/articles/review-skin-in-the-game.md) (2026-11-21): I kept one phrase from Taleb's Skin in the Game. Now that code is cheap, I think it names what is left: someone who owns the outcome.
 
 ## Notes
@@ -43,7 +44,6 @@ Right and wrong under pressure: guilt and freedom in novels, the responsibility 
 
 - [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, backlog): What people would live for once superintelligence has solved every practical problem.
 - [The Alignment Problem](https://raskell.io/reading/#the-alignment-problem) (Brian Christian, backlog): How machine learning systems come to do what we did not intend, and the research trying to fix it.
-- [The Code Breaker](https://raskell.io/reading/#the-code-breaker) (Walter Isaacson, reading): How CRISPR became a gene editing tool, told through Jennifer Doudna and the scientists racing alongside her.
 - [The Making of the Atomic Bomb](https://raskell.io/reading/#the-making-of-the-atomic-bomb) (Richard Rhodes, backlog): The history of the atomic bomb from the physics of the atom to Hiroshima, and the scientists who built it.
 - [Über das Mitleid](https://raskell.io/reading/#uber-das-mitleid) (Arthur Schopenhauer, read): Morality as compassion: the moral act begins where another's suffering becomes your own.
 - [Also sprach Zarathustra](https://raskell.io/reading/#also-sprach-zarathustra) (Friedrich Nietzsche, read): Nietzsche's philosophy as a prophet's book: God is dead, and what humans become next.
@@ -59,3 +59,4 @@ Right and wrong under pressure: guilt and freedom in novels, the responsibility 
 - [12 Rules for Life](https://raskell.io/reading/#12-rules-for-life) (Jordan B. Peterson, read): Personal responsibility as an answer to chaos, told through lobsters, Bible stories and clinical cases.
 - [Beyond Order](https://raskell.io/reading/#beyond-order) (Jordan B. Peterson, read): Twelve more rules, this time about the risk of too much order rather than too little.
 - [Skin in the Game](https://raskell.io/articles/review-skin-in-the-game.md) (Nassim Nicholas Taleb, read, rated 8.5/10): Why whoever takes risks for others should carry the consequences, from Hammurabi's builders to bankers and insurers.
+- [The Code Breaker](https://raskell.io/articles/review-the-code-breaker.md) (Walter Isaacson, read, rated 7.5/10): How CRISPR became a gene editing tool, told through Jennifer Doudna and the scientists racing alongside her.

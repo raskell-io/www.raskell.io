@@ -1,19 +1,19 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-11-29T08:39:57+00:00",
+ "generated": "2026-11-29T08:42:15+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
+  "review": 7,
   "article": 53,
-  "review": 6,
   "note": 79,
   "talk": 1,
   "dataset": 2,
   "work": 169,
   "project": 32,
-  "photo": 9,
+  "photo": 10,
   "topic": 176,
-  "link": 842
+  "link": 873
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -24,6 +24,26 @@
   "data": "https://raskell.io/data/"
  },
  "items": [
+  {
+   "kind": "review",
+   "title": "The Fire and the Apple",
+   "url": "https://raskell.io/articles/review-the-code-breaker/",
+   "description": "Walter Isaacson's The Code Breaker tells how CRISPR became a tool, one insight at a time. A page-turner that admires too much and explains too little.",
+   "date": "2026-11-29",
+   "topics": [
+    "genetics",
+    "synthetic-biology",
+    "history-of-science",
+    "ethics",
+    "hubris",
+    "mythology",
+    "technology-races"
+   ],
+   "categories": [
+    "reviews"
+   ],
+   "meta": "24 min"
+  },
   {
    "kind": "article",
    "title": "Agent Experience: The Third Reader of Everything You Build",
@@ -2150,23 +2170,6 @@
   },
   {
    "kind": "work",
-   "title": "The Code Breaker",
-   "url": "https://raskell.io/reading/#the-code-breaker",
-   "description": "How CRISPR became a gene editing tool, told through Jennifer Doudna and the scientists racing alongside her.",
-   "date": "2026-11",
-   "topics": [
-    "life-sciences",
-    "synthetic-biology",
-    "history-of-science",
-    "ethics",
-    "medicine",
-    "genetics",
-    "pandemics"
-   ],
-   "meta": "Book · Walter Isaacson · Reading now"
-  },
-  {
-   "kind": "work",
    "title": "Empire of AI",
    "url": "https://raskell.io/articles/review-empire-of-ai/",
    "description": "OpenAI from the inside: its founding ideals, Sam Altman, the costs of scale, and the people and places that pay them.",
@@ -2195,6 +2198,23 @@
     "origins-of-life"
    ],
    "meta": "Book · Max Bennett · Read"
+  },
+  {
+   "kind": "work",
+   "title": "The Code Breaker",
+   "url": "https://raskell.io/articles/review-the-code-breaker/",
+   "description": "How CRISPR became a gene editing tool, told through Jennifer Doudna and the scientists racing alongside her.",
+   "date": "2026-11",
+   "topics": [
+    "life-sciences",
+    "synthetic-biology",
+    "history-of-science",
+    "ethics",
+    "medicine",
+    "genetics",
+    "pandemics"
+   ],
+   "meta": "Book · Walter Isaacson · Read"
   },
   {
    "kind": "work",
@@ -5031,6 +5051,18 @@
   },
   {
    "kind": "photo",
+   "title": "My copy of The Code Breaker, held up in a quiet café with wooden tables and a large projected picture on a concrete wall",
+   "url": "https://raskell.io/gallery/#the-code-breaker-copy",
+   "description": "My copy of The Code Breaker, on a Sunday morning.",
+   "date": "2026-11",
+   "topics": [
+    "genetics"
+   ],
+   "meta": "November 2026",
+   "image": "https://raskell.io/review-the-code-breaker-copy.avif"
+  },
+  {
+   "kind": "photo",
    "title": "My copy of A Brief History of Intelligence, held up in a café",
    "url": "https://raskell.io/gallery/#a-brief-history-of-intelligence-copy",
    "description": "My copy of A Brief History of Intelligence, the morning after I finished it.",
@@ -5836,7 +5868,7 @@
   {
    "kind": "topic",
    "title": "Mythology",
-   "url": "https://raskell.io/tags#mythology",
+   "url": "https://raskell.io/tags/mythology/",
    "description": "Myths and sacred stories as old maps of meaning: gods and heroes, creation and flood stories, and what they encode about the people who told them.",
    "meta": "Concept"
   },
@@ -6409,6 +6441,10 @@
    "domain": "cyanea.bio",
    "reference": false,
    "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    },
     {
      "title": "I Stopped Consuming",
      "url": "https://raskell.io/articles/i-stopped-consuming/"
@@ -7932,6 +7968,23 @@
     {
      "title": "This Site Is Becoming a Map",
      "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22745249/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    },
+    {
+     "title": "How CRISPR works",
+     "url": "https://raskell.io/notes/how-crispr-works/"
     }
    ]
   },
@@ -10783,6 +10836,19 @@
   },
   {
    "kind": "link",
+   "title": "“The Heroes of CRISPR”",
+   "url": "https://doi.org/10.1016/j.cell.2015.12.041",
+   "domain": "doi.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "The IKEA effect: When labor leads to love",
    "url": "https://doi.org/10.1016/j.jcps.2011.08.002",
    "domain": "doi.org",
@@ -10856,6 +10922,19 @@
     {
      "title": "Building IT Intelligence: A Reference Implementation in One Repository",
      "url": "https://raskell.io/articles/building-it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Heterogeneous Diversity of Spacers within CRISPR”",
+   "url": "https://doi.org/10.1103/PhysRevLett.105.128102",
+   "domain": "doi.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
     }
    ]
   },
@@ -12858,6 +12937,19 @@
     {
      "title": "Traffic Replay as a Security Primitive",
      "url": "https://raskell.io/articles/traffic-replay-as-a-security-primitive/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“A Whig History of CRISPR”",
+   "url": "https://genotopia.scienceblog.com/573/a-whig-history-of-crispr",
+   "domain": "genotopia.scienceblog.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
     }
    ]
   },
@@ -15151,14 +15243,261 @@
   },
   {
    "kind": "link",
-   "title": "A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/22745249/",
+   "title": "“Identification of Genes That Are Associated with DNA Repeats in Prokaryotes”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11952905/",
    "domain": "pubmed.ncbi.nlm.nih.gov",
    "reference": true,
    "cited_in": [
     {
-     "title": "How CRISPR works",
-     "url": "https://raskell.io/notes/how-crispr-works/"
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Soft-Tissue Vessels and Cellular Preservation in Tyrannosaurus rex”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15790853/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Intervening Sequences of Regularly Spaced Prokaryotic Repeats Derive from Foreign Genetic Elements”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15791728/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“A Putative RNA-Interference-Based Immune System in Prokaryotes”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16545108/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“CRISPR Provides Acquired Resistance against Viruses in Prokaryotes”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17379808/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Analyses of Soft Tissue from Tyrannosaurus rex Suggest the Presence of Protein”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17431179/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“CRISPR Interference Limits Horizontal Gene Transfer in Staphylococci by Targeting DNA”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19095942/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“The CRISPR/Cas Bacterial Immune System Cleaves Bacteriophage and Plasmid DNA”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21048762/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“CRISPR RNA Maturation by Trans-encoded Small RNA and Host Factor RNase III”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21455174/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Cas9-crRNA Ribonucleoprotein Complex Mediates Specific DNA Cleavage for Adaptive Immunity in Bacteria”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22949671/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Multiplex Genome Engineering Using CRISPR/Cas Systems”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23287718/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“RNA-Guided Human Genome Engineering via Cas9”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23287722/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“RNA-Programmed Genome Editing in Human Cells”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23386978/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Programmable Editing of a Target Base in Genomic DNA without Double-stranded DNA Cleavage”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27096365/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Nucleic Acid Detection with CRISPR-Cas13a/C2c2”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28408723/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“CRISPR-Cas12a Target Binding Unleashes Indiscriminate Single-Stranded DNase Activity”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29449511/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Search-and-Replace Genome Editing without Double-Strand Breaks or Donor DNA”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31634902/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Nucleotide Sequence of the iap Gene, Responsible for Alkaline Phosphatase Isozyme Conversion in Escherichia coli”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/3316184/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“CRISPR-Cas9 Gene Editing for Sickle Cell Disease and β-Thalassemia”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33283989/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Long Stretches of Short Tandem Repeats Are Present in the Largest Replicons of the Archaea Haloferax mediterranei…",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7476211/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
     }
    ]
   },
@@ -15939,6 +16278,19 @@
     {
      "title": "The River and the Canal",
      "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“How One Man Tried to Write Women Out of CRISPR, the Biggest Biotech Innovation in Decades”",
+   "url": "https://web.archive.org/web/20261103080053/https://www.jezebel.com/how-one-man-tried-to-write-women-out-of-crispr-the-big-1753996281/",
+   "domain": "web.archive.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
     }
    ]
   },
@@ -16763,6 +17115,19 @@
   },
   {
    "kind": "link",
+   "title": "NC State news release",
+   "url": "https://www.eurekalert.org/pub_releases/2005-03/ncsu-nss032405.php",
+   "domain": "eurekalert.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "europeana.eu/en/about-us",
    "url": "https://www.europeana.eu/en/about-us",
    "domain": "europeana.eu",
@@ -17257,6 +17622,19 @@
   },
   {
    "kind": "link",
+   "title": "“A biotech company says it has bred three pups with traits of the extinct dire wolf”",
+   "url": "https://www.npr.org/2025/04/08/nx-s1-5355686/dire-wolf-extinct-colossal-biosciences",
+   "domain": "npr.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "“Anthropic to pay $1.5 billion to authors in landmark AI settlement”",
    "url": "https://www.npr.org/2025/09/05/nx-s1-5529404/anthropic-settlement-authors-copyright-ai",
    "domain": "npr.org",
@@ -17270,6 +17648,19 @@
   },
   {
    "kind": "link",
+   "title": "“A Year In, 1st Patient to Get Gene Editing for Sickle Cell Disease Is Thriving”",
+   "url": "https://www.npr.org/sections/health-shots/2020/06/23/877543610/a-year-in-1st-patient-to-get-gene-editing-for-sickle-cell-disease-is-thriving",
+   "domain": "npr.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "How the Web Was Lost",
    "url": "https://www.nybooks.com/contributors/james-gleick/",
    "domain": "nybooks.com",
@@ -17278,6 +17669,19 @@
     {
      "title": "The Web Was the Training Set",
      "url": "https://raskell.io/articles/the-web-was-the-training-set/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Regenerating a Mammoth for $10 Million”",
+   "url": "https://www.nytimes.com/2008/11/20/science/20mammoth.html",
+   "domain": "nytimes.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
     }
    ]
   },
@@ -17673,6 +18077,19 @@
   },
   {
    "kind": "link",
+   "title": "“The Untold Story of the ‘Circle of Trust’ behind the World’s First Gene-Edited Babies”",
+   "url": "https://www.science.org/content/article/untold-story-circle-trust-behind-world-s-first-gene-edited-babies",
+   "domain": "science.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play",
    "url": "https://www.science.org/doi/10.1126/science.aar6404",
    "domain": "science.org",
@@ -17725,6 +18142,19 @@
   },
   {
    "kind": "link",
+   "title": "“Exclusive: Chinese Scientists Are Creating CRISPR Babies”",
+   "url": "https://www.technologyreview.com/2018/11/25/138962/exclusive-chinese-scientists-are-creating-crispr-babies/",
+   "domain": "technologyreview.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Fiddler",
    "url": "https://www.telerik.com/fiddler",
    "domain": "telerik.com",
@@ -17746,6 +18176,19 @@
     {
      "title": "This Site Is Becoming a Map",
      "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“A Biohacker Regrets Publicly Injecting Himself with CRISPR”",
+   "url": "https://www.theatlantic.com/science/archive/2018/02/biohacking-stunts-crispr/553511/",
+   "domain": "theatlantic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
     }
    ]
   },

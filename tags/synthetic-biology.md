@@ -19,6 +19,7 @@ Engineering living systems: designing molecules and organisms, growing neurons o
 
 ## Articles
 
+- [The Fire and the Apple](https://raskell.io/articles/review-the-code-breaker.md) (2026-11-29): Walter Isaacson's The Code Breaker tells how CRISPR became a tool, one insight at a time. A page-turner that admires too much and explains too little.
 - [Its Own Metaphor](https://raskell.io/articles/review-how-life-works.md) (2026-11-14): Philip Ball's How Life Works is the popular science book I wish every other one were: deep, clear, and honest about how we came to know what we know.
 
 ## Notes
@@ -33,5 +34,5 @@ Engineering living systems: designing molecules and organisms, growing neurons o
 ## Reading
 
 - [The Billion-Dollar Molecule](https://raskell.io/reading/#the-billion-dollar-molecule) (Barry Werth, backlog): Inside Vertex Pharmaceuticals in its early years, as it tried to design drugs from the structure of proteins.
-- [The Code Breaker](https://raskell.io/reading/#the-code-breaker) (Walter Isaacson, reading): How CRISPR became a gene editing tool, told through Jennifer Doudna and the scientists racing alongside her.
 - [Jurassic Park](https://raskell.io/reading/#jurassic-park) (Michael Crichton, read): A park of cloned dinosaurs, and a mathematician who uses chaos theory to explain why it cannot stay under control.
+- [The Code Breaker](https://raskell.io/articles/review-the-code-breaker.md) (Walter Isaacson, read, rated 7.5/10): How CRISPR became a gene editing tool, told through Jennifer Doudna and the scientists racing alongside her.

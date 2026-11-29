@@ -20,6 +20,7 @@ Powers racing to build a technology first, from the bomb and its deterrence to f
 
 ## Articles
 
+- [The Fire and the Apple](https://raskell.io/articles/review-the-code-breaker.md) (2026-11-29): Walter Isaacson's The Code Breaker tells how CRISPR became a tool, one insight at a time. A page-turner that admires too much and explains too little.
 - [An Empire of People](https://raskell.io/articles/review-empire-of-ai.md) (2026-11-14): Karen Hao's Empire of AI tells the story of OpenAI through its people. Gripping as reporting, and uneven where it argues.
 - [Win Everything, Control No One](https://raskell.io/articles/win-everything-control-no-one.md) (2026-10-29): Sebastian Mallaby's biography of Demis Hassabis is the best history of modern AI I know, and an honest study of a man who hates control and exercises it.
 - [The Bottleneck Is Data, and Europe Is Sitting on It](https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it.md) (2026-06-30): Frontier AI is running short on public text, not compute. Europe's edge is the high-quality data it never put online. Capturing it needs coordination.

@@ -2,7 +2,7 @@
 title: "Mythology"
 kind: topic
 topic_kind: concept
-url: https://raskell.io/tags#mythology
+url: https://raskell.io/tags/mythology/
 graph_id: t:mythology
 broader: [religion, literature]
 narrower: [lost-civilisations]
@@ -22,6 +22,10 @@ Myths and sacred stories as old maps of meaning: gods and heroes, creation and f
 ## Narrower topics
 
 - [Lost civilisations](https://raskell.io/tags/lost-civilisations.md): The fringe of ancient history: Ice Age civilisations, cataclysms, the precession of the equinoxes read into myths and monuments, and the argument with the accepted timeline.
+
+## Articles
+
+- [The Fire and the Apple](https://raskell.io/articles/review-the-code-breaker.md) (2026-11-29): Walter Isaacson's The Code Breaker tells how CRISPR became a tool, one insight at a time. A page-turner that admires too much and explains too little.
 
 ## Reading
 

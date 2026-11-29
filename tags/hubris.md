@@ -20,6 +20,7 @@ When builders overestimate their control: an island of cloned dinosaurs, cities 
 
 ## Articles
 
+- [The Fire and the Apple](https://raskell.io/articles/review-the-code-breaker.md) (2026-11-29): Walter Isaacson's The Code Breaker tells how CRISPR became a tool, one insight at a time. A page-turner that admires too much and explains too little.
 - [An Empire of People](https://raskell.io/articles/review-empire-of-ai.md) (2026-11-14): Karen Hao's Empire of AI tells the story of OpenAI through its people. Gripping as reporting, and uneven where it argues.
 
 ## Notes
