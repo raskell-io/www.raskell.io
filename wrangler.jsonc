@@ -1,0 +1,11 @@
+// Cloudflare Worker that serves the built site (static assets only).
+// CI deploys it with `wrangler deploy` after the build; see .github/workflows.
+{
+  "name": "www-raskell-io",
+  "compatibility_date": "2026-11-27",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "raskell.io", "custom_domain": true },
+    { "pattern": "www.raskell.io", "custom_domain": true }
+  ]
+}

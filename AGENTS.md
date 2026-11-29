@@ -16,8 +16,8 @@ Zola 0.22.1, always through mise (`mise exec zola@0.22.1 -- zola ...`; the zola 
 incompatible). The theme is seijaku, a git submodule in `themes/seijaku` (standalone repo
 `raskell-io/seijaku`). Anything another site could use belongs in the theme; raskell-specific things stay
 here (`templates/partials/head_extra.html`, `templates/partials/body_end.html`, `sass/site.scss`,
-`static/`, `.mise/tasks/`). Hosting is GitHub Pages behind Cloudflare; CI is
-`.github/workflows/deploy.yml`.
+`static/`, `.mise/tasks/`). Hosting is a Cloudflare Worker with static assets (`wrangler.jsonc`), deployed by CI,
+`.github/workflows/deploy.yml`, which also pushes the `gh-pages` branch as a fallback.
 
 ## Registers: where content lives
 

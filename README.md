@@ -5,7 +5,7 @@ notes, talks, datasets, a reading log, projects, and a topic vocabulary, connect
 index, and published again for machines (llms.txt, Markdown copies, JSON files, JSON-LD, an MCP server).
 
 Built with [Zola](https://www.getzola.org/) 0.22.1 and the [seijaku](https://github.com/raskell-io/seijaku) theme,
-run through [mise](https://mise.jdx.dev/), hosted on GitHub Pages behind Cloudflare.
+run through [mise](https://mise.jdx.dev/), hosted on Cloudflare (a Worker with static assets).
 
 ## Quick start
 

@@ -91,11 +91,14 @@ tags-check → security-txt → llms → topic-pages → zola build → map-json
 - `tags-check` comes first and fails the run on an undefined topic, a broken reading-log entry, or an undescribed
   category. Run it locally before pushing.
 - Social cards are cached between runs by fingerprint, so only changed cards are drawn.
-- The deploy step publishes `public/` to GitHub Pages, on `main` only. IndexNow is told which pages changed, on a
+- The deploy steps publish `public/` to the Cloudflare Worker in `wrangler.jsonc` (`wrangler deploy`, once the
+  repository has the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets) and to the `gh-pages` branch as
+  a fallback, on `main` only. IndexNow is told which pages changed, on a
   push only.
 
-**Hosting.** GitHub Pages behind Cloudflare. GitHub Pages cannot set response headers, so header rules live in
-Cloudflare, not in this repository.
+**Hosting.** A Cloudflare Worker with static assets, `www-raskell-io`, configured in `wrangler.jsonc`, on raskell.io
+and www.raskell.io. Until November 2026 the site was served by GitHub Pages; the `gh-pages` branch is still
+pushed, so switching back only takes DNS. Header rules live in Cloudflare, not in this repository.
 
 **Remotes.** `origin` has two push URLs, GitHub and Codeberg, so one `git push` updates both. Only GitHub builds.
 
