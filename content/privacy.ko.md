@@ -14,16 +14,14 @@ Raffael Schneider, 스위스 바젤. 이 사이트는 개인적이고 비상업�
 
 ## 호스팅과 전송 {#hosting-and-delivery}
 
-이 사이트는 [GitHub Pages](https://docs.github.com/en/pages)에 호스팅되고
-[Cloudflare](https://www.cloudflare.com/)를 통해 전송되는 정적 파일의 모음입니다. 여느 웹 서버와 마찬가지로, 이들은 페이지를 전송하고
+이 사이트는 [Cloudflare Pages](https://pages.cloudflare.com/)에 호스팅되고
+[Cloudflare](https://www.cloudflare.com/)의 네트워크를 통해 전송되는 정적 파일의 모음입니다. 여느 웹 서버와 마찬가지로, 이 서버는 페이지를 전송하고
 사이트를 악용으로부터 보호하기 위해 여러분의 IP 주소와 일반적인 요청 정보(페이지, 시각, 브라우저의 사용자 에이전트)를 처리합니다.
-저는 이 로그를 받지 않으며 사용하지도 않습니다. GitHub와
-Cloudflare는 각자의 조건에 따라 이 로그를 처리합니다.
+저는 이 로그를 받지 않으며 사용하지도 않습니다. Cloudflare는 자체 조건에 따라 이 로그를 처리합니다.
 
-- [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/)
 
-두 회사 모두 미국에 본사를 두고 있으므로, 이 처리는 스위스와 EU 밖에서 이루어질 수 있습니다.
+Cloudflare는 미국에 본사를 두고 있으므로, 이 처리는 스위스와 EU 밖에서 이루어질 수 있습니다.
 
 ## 브라우저 안에서 {#in-your-browser}
 

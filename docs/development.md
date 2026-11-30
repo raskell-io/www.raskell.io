@@ -91,14 +91,16 @@ tags-check → security-txt → llms → topic-pages → zola build → map-json
 - `tags-check` comes first and fails the run on an undefined topic, a broken reading-log entry, or an undescribed
   category. Run it locally before pushing.
 - Social cards are cached between runs by fingerprint, so only changed cards are drawn.
-- The deploy steps publish `public/` to the Cloudflare Worker in `wrangler.jsonc` (`wrangler deploy`, once the
-  repository has the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets) and to the `gh-pages` branch as
-  a fallback, on `main` only. IndexNow is told which pages changed, on a
-  push only.
+- The deploy step pushes `public/` to the `gh-pages` branch, on `main` only. IndexNow is told which pages changed,
+  on a push only.
 
-**Hosting.** A Cloudflare Worker with static assets, `www-raskell-io`, configured in `wrangler.jsonc`, on raskell.io
-and www.raskell.io. Until November 2026 the site was served by GitHub Pages; the `gh-pages` branch is still
-pushed, so switching back only takes DNS. Header rules live in Cloudflare, not in this repository.
+**Hosting.** The Cloudflare Pages project `raskell-io`, on raskell.io and www.raskell.io. It is connected to this
+repository with `gh-pages` as its production branch, no build command, and the output at the root, so Cloudflare
+publishes what CI built without building anything itself; preview deployments are off. A push to `main` is live a
+few minutes after CI finishes; the project's deployments are listed with
+`npx wrangler pages deployment list --project-name raskell-io`. Header rules live in Cloudflare, not in this
+repository. Until November 2026 the site was served by GitHub Pages, and for a few days after by a Cloudflare
+Worker deployed by hand.
 
 **Remotes.** `origin` has two push URLs, GitHub and Codeberg, so one `git push` updates both. Only GitHub builds.
 

@@ -14,16 +14,15 @@ the channels under [Contact](@/about.md#contact).
 
 ## Hosting and delivery
 
-The site is a set of static files hosted on [GitHub Pages](https://docs.github.com/en/pages) and
-delivered through [Cloudflare](https://www.cloudflare.com/). Like any web server, they process your IP
+The site is a set of static files hosted on [Cloudflare Pages](https://pages.cloudflare.com/) and
+delivered through [Cloudflare](https://www.cloudflare.com/)'s network. Like any web server, it processes your IP
 address and the usual request details (the page, the time, your browser's user agent) to deliver the page
-and to protect the site against abuse. I do not receive these logs and do not use them. GitHub and
-Cloudflare handle them under their own terms:
+and to protect the site against abuse. I do not receive these logs and do not use them. Cloudflare handles
+them under its own terms:
 
-- [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/)
 
-Both companies are based in the United States, so this processing can happen outside Switzerland and the EU.
+Cloudflare is based in the United States, so this processing can happen outside Switzerland and the EU.
 
 ## In your browser
 

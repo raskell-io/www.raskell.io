@@ -11,12 +11,11 @@ Raffael Schneider，瑞士巴塞尔。这是一个个人的、非商业性的网
 
 ## 托管与分发 {#hosting-and-delivery}
 
-本站是一组静态文件，托管在 [GitHub Pages](https://docs.github.com/en/pages) 上，并通过 [Cloudflare](https://www.cloudflare.com/) 分发。和任何 Web 服务器一样，它们会处理你的 IP 地址和常规的请求信息（页面、时间、你浏览器的用户代理），以便提供页面并保护本站免受滥用。我不会收到这些日志，也不会使用它们。GitHub 和 Cloudflare 按照它们各自的条款处理这些信息：
+本站是一组静态文件，托管在 [Cloudflare Pages](https://pages.cloudflare.com/) 上，并通过 [Cloudflare](https://www.cloudflare.com/) 的网络分发。和任何 Web 服务器一样，它会处理你的 IP 地址和常规的请求信息（页面、时间、你浏览器的用户代理），以便提供页面并保护本站免受滥用。我不会收到这些日志，也不会使用它们。Cloudflare 按照它自己的条款处理这些信息：
 
-- [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/)
 
-这两家公司都设在美国，因此这些处理可能发生在瑞士和欧盟之外。
+Cloudflare 设在美国，因此这些处理可能发生在瑞士和欧盟之外。
 
 ## 在你的浏览器中 {#in-your-browser}
 
