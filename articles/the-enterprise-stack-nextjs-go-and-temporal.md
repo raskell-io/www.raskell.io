@@ -3,6 +3,7 @@ title: "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams 
 url: https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/
 author: Raffael Schneider
 date: 2026-11-19
+updated: 2026-12-01
 description: "How I would build an enterprise platform many teams share: Next.js in front, a Go API and CLI, and Temporal running the connectors."
 tags: [enterprise-architecture, golang, typescript, durable-execution, platform-automation, ai-platforms, agents]
 ---
@@ -199,6 +200,29 @@ Temporal is my default, not the only reasonable choice:
 | Postgres with `skip locked` | your own runs table and workers | how [IT Intelligence](https://raskell.io/articles/building-it-intelligence/) does it, and the right way to learn | you will rebuild timers, signals and versioning |
 
 If the organisation is all in on one cloud, Step Functions is a fair choice. If the people who own the processes want diagrams they can sign off, Camunda has a real point. For a platform many teams build on, in code, across clouds, Temporal is the one I would bet on.
+
+## Where I would start
+
+Everything above is the platform after a few years. Nobody should build it in that shape on day one, and Team Topologies says why: the goal is the *Thinnest Viable Platform*, not the largest one. The thinnest version of this one is a single process that one team already does by hand, carried end to end through every layer, with every layer as small as it can be.
+
+I would pick access requests, or whatever plays that role in your organisation: a process that crosses at least one system next door, waits for a person, and currently lives in a ticket queue and someone's memory. Then I would build in this order.
+
+| Order | Build | Why it comes here | Leave for later |
+|---|---|---|---|
+| 1 | The contract: an OpenAPI document with three to five actions, and the generated Go server and client | everything else is a client of it, so it has to exist first | every action nobody has asked for yet |
+| 2 | The Go API: authorization, validation, the audit log, idempotency keys | these are cheap on day one and painful to add once teams depend on the API | fine-grained roles beyond the first process |
+| 3 | One connector: a worker and a task queue for the one system the process touches | it is where the rate limits, retries and duplicate webhooks show up for real | the other systems next door |
+| 4 | One workflow: the process itself, with the approval as an update and the status as a query | it proves that waiting for a person works, which is the reason Temporal is here | namespaces per team and Nexus |
+| 5 | The CLI, and the MCP server on the same client | the cheapest front doors, and the honest test of the contract: if the CLI needs something the API lacks, the API is wrong | a curated command for every action; `api` as an escape hatch covers the rest |
+| 6 | The portal, thin | people need it, but building it last keeps business rules out of it | micro-frontends, zones, and a shared design system |
+
+The order inside that table matters more than the tools in it. Starting with the portal is tempting, because it is the part people can see and the part stakeholders ask about. A portal built before the API tends to grow the rules itself, and then the CLI, the agents and the other teams all have to go through a browser or around it. Starting with the CLI forces every action into the contract, and the MCP server comes almost for free from the same generated client, which makes agents a client of the platform from the first week instead of a project for next year.
+
+For Temporal itself, I would run it the cheapest way available at the start and postpone the question of Cloud or self-hosted until there are workflows worth operating. The programming model is the part a team has to learn early: determinism, activities that run at least once, and versioning before the first deploy that changes a running workflow. Those habits are much harder to retrofit than a hosting decision is to change.
+
+Three things I would deliberately not build in the first version: the marketplace for citizen apps, which needs a stable API and a permission manifest before it needs a storefront; the hub for agents, because an agent that calls the API is just another client until there are enough of them to need their own place; and any second process before the first one runs in production with real approvals.
+
+I would know the thin platform works on the day a second team ships its own workflow on it without asking the platform team for anything except a namespace. Until then it is a project. After that it is a platform, and the rest of this article is what it grows into.
 
 ## What changes from the solo stack
 
