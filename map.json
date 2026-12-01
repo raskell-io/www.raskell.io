@@ -2,14 +2,14 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-11-30T06:46:08+00:00",
+ "generated": "2026-12-01T07:02:02+00:00",
  "description": "Articles, notes, talks, datasets, photos, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 567,
-  "links": 2674,
+  "nodes": 568,
+  "links": 2687,
   "kinds": {
-   "article": 60,
+   "article": 61,
    "note": 79,
    "talk": 1,
    "dataset": 2,
@@ -23,12 +23,12 @@
    "hub": 6
   },
   "relations": {
-   "about": 1683,
+   "about": 1690,
    "broader": 230,
    "part_of": 14,
    "in_category": 7,
-   "links_to": 392,
-   "mentions": 139,
+   "links_to": 397,
+   "mentions": 140,
    "in_group": 35,
    "related": 8,
    "discusses": 70,
@@ -57,6 +57,18 @@
  },
  "nodes": [
   {
+   "id": "a:/articles/context-is-king/",
+   "kind": "article",
+   "label": "Context Is King: The Layer That Makes a Model Yours",
+   "url": "https://raskell.io/articles/context-is-king/",
+   "meta": "2026-12-01 · 20 min",
+   "description": "Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents.",
+   "date": "2026-12-01",
+   "minutes": 20,
+   "markdown": "https://raskell.io/articles/context-is-king.md",
+   "degree": 13
+  },
+  {
    "id": "a:/articles/review-the-code-breaker/",
    "kind": "article",
    "label": "The Fire and the Apple",
@@ -80,7 +92,7 @@
    "date": "2026-11-26",
    "minutes": 26,
    "markdown": "https://raskell.io/articles/agent-experience.md",
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "a:/articles/i-stopped-consuming/",
@@ -180,7 +192,7 @@
    "date": "2026-11-16",
    "minutes": 27,
    "markdown": "https://raskell.io/articles/building-it-intelligence.md",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "a:/articles/review-empire-of-ai/",
@@ -256,7 +268,7 @@
    "date": "2026-11-04",
    "minutes": 50,
    "markdown": "https://raskell.io/articles/it-intelligence.md",
-   "degree": 26
+   "degree": 27
   },
   {
    "id": "a:/articles/the-original-data-company/",
@@ -488,7 +500,7 @@
    "date": "2026-06-13",
    "minutes": 26,
    "markdown": "https://raskell.io/articles/context-is-the-product.md",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "a:/articles/tools-how-agents-actually-do-things/",
@@ -984,7 +996,7 @@
    "description": "A colleague showed me that agent memory should dream before Anthropic published on it. Replay the day, and check the notes against what happened.",
    "date": "2026-11-15",
    "markdown": "https://raskell.io/notes/memory-that-dreams.md",
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "a:/notes/the-model-goes-to-whoever-sees-the-road/",
@@ -1744,11 +1756,11 @@
    "kind": "tag",
    "label": "Agent experience",
    "url": "https://raskell.io/tags/agent-experience/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 2 pages",
    "description": "How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.",
    "topic_kind": "concept",
-   "pages": 1,
-   "degree": 4
+   "pages": 2,
+   "degree": 5
   },
   {
    "id": "t:agent-harness",
@@ -1788,11 +1800,11 @@
    "kind": "tag",
    "label": "Agents",
    "url": "https://raskell.io/tags/agents/",
-   "meta": "Concept · 48 pages",
+   "meta": "Concept · 49 pages",
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
-   "pages": 48,
-   "degree": 62
+   "pages": 49,
+   "degree": 63
   },
   {
    "id": "t:ai-alignment",
@@ -2019,11 +2031,11 @@
    "kind": "tag",
    "label": "Context engineering",
    "url": "https://raskell.io/tags/context-engineering/",
-   "meta": "Concept · 16 pages",
+   "meta": "Concept · 17 pages",
    "description": "Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.",
    "topic_kind": "concept",
-   "pages": 16,
-   "degree": 19
+   "pages": 17,
+   "degree": 20
   },
   {
    "id": "t:cryptocurrency",
@@ -2250,11 +2262,11 @@
    "kind": "tag",
    "label": "External memory",
    "url": "https://raskell.io/tags/external-memory/",
-   "meta": "Concept · 8 pages",
+   "meta": "Concept · 9 pages",
    "description": "Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.",
    "topic_kind": "concept",
-   "pages": 8,
-   "degree": 18
+   "pages": 9,
+   "degree": 19
   },
   {
    "id": "t:factories",
@@ -2591,11 +2603,11 @@
    "kind": "tag",
    "label": "Knowledge management",
    "url": "https://raskell.io/tags/knowledge-management/",
-   "meta": "Concept · 12 pages",
+   "meta": "Concept · 13 pages",
    "description": "Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.",
    "topic_kind": "concept",
-   "pages": 12,
-   "degree": 17
+   "pages": 13,
+   "degree": 18
   },
   {
    "id": "t:kubernetes",
@@ -2679,11 +2691,11 @@
    "kind": "tag",
    "label": "Local-first",
    "url": "https://raskell.io/tags/local-first/",
-   "meta": "Concept · 5 pages",
+   "meta": "Concept · 6 pages",
    "description": "Software that keeps data on your devices and syncs through CRDTs, with the network as an optimisation.",
    "topic_kind": "concept",
-   "pages": 5,
-   "degree": 9
+   "pages": 6,
+   "degree": 10
   },
   {
    "id": "t:machine-learning",
@@ -3020,11 +3032,11 @@
    "kind": "tag",
    "label": "Provenance",
    "url": "https://raskell.io/tags/provenance/",
-   "meta": "Concept · 8 pages",
+   "meta": "Concept · 9 pages",
    "description": "Where something came from and who vouches for it: signed media, rights-clear training data, and artifacts that carry their own history.",
    "topic_kind": "concept",
-   "pages": 8,
-   "degree": 14
+   "pages": 9,
+   "degree": 15
   },
   {
    "id": "t:psychology",
@@ -3995,7 +4007,7 @@
    "description": "A local-first, AI-native second brain. Capture notes, links, and meetings, then find them again through wikilinks, backlinks, a graph view, and full-text search. Everything works o…",
    "slug": "kurumi",
    "status": "live",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "p:paw-and-claw",
@@ -6841,6 +6853,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/articles/context-is-king/",
+   "target": "t:agent-experience",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/agent-experience/",
    "target": "t:agent-experience",
    "rel": "about"
@@ -6944,6 +6961,11 @@
    "source": "t:agent-protocols",
    "target": "t:open-standards",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/context-is-king/",
+   "target": "t:agents",
+   "rel": "about"
   },
   {
    "source": "a:/articles/agent-experience/",
@@ -7758,6 +7780,11 @@
   {
    "source": "a:/articles/review-how-life-works/",
    "target": "t:complex-systems",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/context-is-king/",
+   "target": "t:context-engineering",
    "rel": "about"
   },
   {
@@ -8614,6 +8641,11 @@
    "source": "t:evolution",
    "target": "t:life-sciences",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/context-is-king/",
+   "target": "t:external-memory",
+   "rel": "about"
   },
   {
    "source": "a:/notes/memory-that-dreams/",
@@ -9636,6 +9668,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/context-is-king/",
+   "target": "t:knowledge-management",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/building-it-intelligence/",
    "target": "t:knowledge-management",
    "rel": "about"
@@ -9844,6 +9881,11 @@
    "source": "t:linux",
    "target": "t:operating-systems",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/context-is-king/",
+   "target": "t:local-first",
+   "rel": "about"
   },
   {
    "source": "a:/articles/i-stopped-consuming/",
@@ -10564,6 +10606,11 @@
    "source": "t:programming-languages",
    "target": "t:linguistics",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/context-is-king/",
+   "target": "t:provenance",
+   "rel": "about"
   },
   {
    "source": "a:/notes/testing-deltadb/",
@@ -11894,6 +11941,31 @@
    "source": "a:/articles/the-web-was-the-training-set/",
    "target": "c:reviews",
    "rel": "in_category"
+  },
+  {
+   "source": "a:/articles/context-is-king/",
+   "target": "a:/articles/agent-experience/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/context-is-king/",
+   "target": "a:/articles/building-it-intelligence/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/context-is-king/",
+   "target": "a:/articles/it-intelligence/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/context-is-king/",
+   "target": "a:/articles/context-is-the-product/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/context-is-king/",
+   "target": "a:/notes/memory-that-dreams/",
+   "rel": "links_to"
   },
   {
    "source": "a:/articles/review-the-code-breaker/",
@@ -14503,6 +14575,11 @@
   {
    "source": "a:/articles/this-site-is-becoming-a-map/",
    "target": "p:manabi",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/articles/context-is-king/",
+   "target": "p:kurumi",
    "rel": "mentions"
   },
   {

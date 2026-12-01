@@ -1,11 +1,11 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-11-30T06:46:08+00:00",
+ "generated": "2026-12-01T07:02:02+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
+  "article": 54,
   "review": 7,
-  "article": 53,
   "note": 79,
   "talk": 1,
   "dataset": 2,
@@ -13,7 +13,7 @@
   "project": 32,
   "photo": 10,
   "topic": 176,
-  "link": 873
+  "link": 878
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -24,6 +24,23 @@
   "data": "https://raskell.io/data/"
  },
  "items": [
+  {
+   "kind": "article",
+   "title": "Context Is King: The Layer That Makes a Model Yours",
+   "url": "https://raskell.io/articles/context-is-king/",
+   "description": "Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents.",
+   "date": "2026-12-01",
+   "topics": [
+    "agent-experience",
+    "context-engineering",
+    "knowledge-management",
+    "external-memory",
+    "provenance",
+    "local-first",
+    "agents"
+   ],
+   "meta": "20 min"
+  },
   {
    "kind": "review",
    "title": "The Fire and the Apple",
@@ -6757,6 +6774,31 @@
   },
   {
    "kind": "link",
+   "title": "Kurumi",
+   "url": "https://kurumi.raskell.io",
+   "domain": "kurumi.raskell.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    },
+    {
+     "title": "After PHP Gate: A Blueprint for the Static Web",
+     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
+    },
+    {
+     "title": "This Site Is Becoming a Map",
+     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
+    },
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Model Context Protocol",
    "url": "https://modelcontextprotocol.io/",
    "domain": "modelcontextprotocol.io",
@@ -6991,27 +7033,6 @@
     {
      "title": "I Stopped Writing Most of My Code",
      "url": "https://raskell.io/talks/iat-13-basel/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Kurumi",
-   "url": "https://kurumi.raskell.io",
-   "domain": "kurumi.raskell.io",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "After PHP Gate: A Blueprint for the Static Web",
-     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
-    },
-    {
-     "title": "This Site Is Becoming a Map",
-     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
-    },
-    {
-     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
-     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
     }
    ]
   },
@@ -7971,6 +7992,23 @@
   },
   {
    "kind": "link",
+   "title": "evergreen notes",
+   "url": "https://notes.andymatuschak.org/Evergreen_notes",
+   "domain": "notes.andymatuschak.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    },
+    {
+     "title": "This Site Is Becoming a Map",
+     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Paw &amp; Claw",
    "url": "https://pawandclaw.raskell.io",
    "domain": "pawandclaw.raskell.io",
@@ -8226,6 +8264,23 @@
   },
   {
    "kind": "link",
+   "title": "The components of agent memory",
+   "url": "https://www.anthropic.com/research/components-of-agent-memory",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    },
+    {
+     "title": "Memory that dreams",
+     "url": "https://raskell.io/notes/memory-that-dreams/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Efficiently Updatable Neural-Network-based Evaluation Functions for Computer Shogi",
    "url": "https://www.apply.computer-shogi.org/wcsc28/appeal/the_end_of_genesis_T.N.K.evolution_turbo_type_D/nnue.pdf",
    "domain": "apply.computer-shogi.org",
@@ -8323,6 +8378,40 @@
     {
      "title": "Looking back on 2025",
      "url": "https://raskell.io/articles/looking-back-on-2025/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "sleep-time compute",
+   "url": "https://www.letta.com/blog/sleep-time-compute",
+   "domain": "letta.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    },
+    {
+     "title": "Memory that dreams",
+     "url": "https://raskell.io/notes/memory-that-dreams/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Joachim Prinzbach",
+   "url": "https://www.linkedin.com/in/joachimprinzbach/",
+   "domain": "linkedin.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    },
+    {
+     "title": "Memory that dreams",
+     "url": "https://raskell.io/notes/memory-that-dreams/"
     }
    ]
   },
@@ -9200,6 +9289,19 @@
   },
   {
    "kind": "link",
+   "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+   "url": "https://arxiv.org/abs/2304.03442",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Wang et al., 2023",
    "url": "https://arxiv.org/abs/2305.17926",
    "domain": "arxiv.org",
@@ -9234,6 +9336,19 @@
     {
      "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
      "url": "https://raskell.io/articles/almost-irrelevant/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "MemGPT: Towards LLMs as Operating Systems",
+   "url": "https://arxiv.org/abs/2310.08560",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
     }
    ]
   },
@@ -9936,6 +10051,19 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "New in Claude Managed Agents: dreaming, outcomes, and multiagent orchestration",
+   "url": "https://claude.com/blog/new-in-claude-managed-agents",
+   "domain": "claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
     }
    ]
   },
@@ -13490,6 +13618,19 @@
   },
   {
    "kind": "link",
+   "title": "documentation on AI and the agent",
+   "url": "https://github.com/raskell-io/kurumi/blob/main/docs/ai.md",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Refrakt",
    "url": "https://github.com/raskell-io/refrakt",
    "domain": "github.com",
@@ -14855,19 +14996,6 @@
   },
   {
    "kind": "link",
-   "title": "evergreen notes",
-   "url": "https://notes.andymatuschak.org/Evergreen_notes",
-   "domain": "notes.andymatuschak.org",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "This Site Is Becoming a Map",
-     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "CVE-2026-109618",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618",
    "domain": "nvd.nist.gov",
@@ -15734,6 +15862,19 @@
     {
      "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
      "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "quoted by Simon Willison",
+   "url": "https://simonwillison.net/2025/Jun/27/context-engineering/",
+   "domain": "simonwillison.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
     }
    ]
   },
@@ -16701,19 +16842,6 @@
   },
   {
    "kind": "link",
-   "title": "The components of agent memory",
-   "url": "https://www.anthropic.com/research/components-of-agent-memory",
-   "domain": "anthropic.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Memory that dreams",
-     "url": "https://raskell.io/notes/memory-that-dreams/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "Redesigning source control at Anthropic",
    "url": "https://www.anthropic.com/research/redesigning-source-control",
    "domain": "anthropic.com",
@@ -17455,19 +17583,6 @@
   },
   {
    "kind": "link",
-   "title": "Sleep-time Compute",
-   "url": "https://www.letta.com/blog/sleep-time-compute",
-   "domain": "letta.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Memory that dreams",
-     "url": "https://raskell.io/notes/memory-that-dreams/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "virsh(1)",
    "url": "https://www.libvirt.org/manpages/virsh.html",
    "domain": "libvirt.org",
@@ -17476,19 +17591,6 @@
     {
      "title": "My OpenBSD journey: Getting it virtualized with libvirt (1)",
      "url": "https://raskell.io/articles/my-openbsd-journey-getting-it-virtualized-with-libvirt-1/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Joachim Prinzbach",
-   "url": "https://www.linkedin.com/in/joachimprinzbach/",
-   "domain": "linkedin.com",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "Memory that dreams",
-     "url": "https://raskell.io/notes/memory-that-dreams/"
     }
    ]
   },
