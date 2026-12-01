@@ -27,7 +27,7 @@ recipes; this skill is the order of work and the judgement the commands cannot m
 |---|---|---|
 | Article hero | `mise run hero <slug> <picture>` | `static/<slug>.png`, `.avif`, `static/covers/<slug>.avif`; `image`, `cover`, `hero` in the front matter |
 | Review card (book reviews) | a 1200x630 PNG the user makes | `static/review-<id>.png`, `og_image` in the review; it shows on the Start here cards |
-| Photo in an article | `magick ... -strip`, a `<figure>` in the body | `static/<slug>-<what>.avif`, and a block in `data/gallery.toml` |
+| Photo in an article | `mise run photo <picture> <slug>-<what>`: 2:1, 1600 px, in the tritone, stripped | `static/<slug>-<what>.avif`, a `<figure>` in the body, and a block in `data/gallery.toml` with `graded = true` |
 | Gallery photo | recipe "A new photo" in `AGENTS.md` | `static/gallery/<id>.avif`, a block in `data/gallery.toml` |
 | Cover of a work | `mise run reading-covers <id>` | `static/covers/reading/` |
 | Logo, mark, portrait for others | `mise run brand-kit` | `static/brand/`, shown on `/brand/` |
@@ -58,13 +58,24 @@ they are; `mise run covers <slug>` still crops those, and skips the new ones (`h
 ## 4. A photo
 
 - People and places, not plates of food or close-ups of slides. A photo with other people's faces is the
-  user's call: ask before adding one that is not already on the site.
-- `magick in.heic -auto-orient -resize '2400x>' -strip -quality 60 out.avif`.
-- In an article: `<figure><img src="/<file>.avif" alt="..." width="W" height="H" loading="lazy"><figcaption>...</figcaption></figure>`.
+  user's call: ask before adding one that is not already on the site. Strangers recognisable in the background
+  are worth a question too: blur them or accept them, the user decides.
+- **A photo in an article gets the house treatment by default, without being asked:** cropped to 2:1, 1600 px
+  wide, toned in the site's tritone, metadata stripped. That is what the photos of Agentic Engineering Days Zurich
+  have, and it is one command: `mise run photo <picture> <slug>-<what>`. The tone is read from the theme's
+  `seijaku-grade` filter (`themes/seijaku/templates/partials/grade_filter.html`), so it matches the covers and the
+  gallery exactly. `--focus north|south` when the centre crop would cut a face (2:1 costs a 16:9 phone photo about
+  a tenth of its height; say what was cut). `--ratio 2.4:1` for a wide scene, as the conference foyer has.
+  `--no-grade` only when the user wants the colour kept.
+- The task prints the `<figure>` with the real width and height and a `[[photos]]` block; fill in the alt text
+  (what is in the picture, without naming people unless the caption does) and a caption in the site's voice.
   Captions are numbered by the page.
+- Gallery photos that are not in an article: `magick in.heic -auto-orient -resize '2400x>' -strip -quality 60
+  static/gallery/<id>.avif`, in colour; the gallery lays the tritone over them.
 - Register it in `data/gallery.toml` (fields at the top of that file): place no finer than a city, the month,
-  topics for what it shows, `page` for the article it illustrates. Leave `graded` out unless the file itself
-  is already in the site's tritone.
+  topics for what it shows, `page` for the article it illustrates. `graded = true` for a photo made with
+  `mise run photo` (the file already carries the tritone); leave it out for one in colour. Register an article's
+  photo when the article is published, not while it is a draft.
 
 ## 5. Report
 

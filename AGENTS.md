@@ -172,7 +172,10 @@ Add a `[[works]]` block to `data/reading.toml` (fields documented at the top of 
 Covers are fetched once and committed; CI does not fetch them.
 
 ### A new photo
-1. Export the photo and convert it: `magick in.heic -auto-orient -resize '2400x>' -strip -quality 60 static/gallery/<id>.avif`.
+1. Export the photo and convert it. For a photo in an article: `mise run photo <picture> <slug>-<what>`, which crops
+   it to 2:1 (`--ratio`), scales it to 1600 px, tones it in the theme's tritone (the `seijaku-grade` filter), strips
+   the metadata, and prints the `<figure>` and the `[[photos]]` block (with `graded = true`). For a gallery photo in
+   colour: `magick in.heic -auto-orient -resize '2400x>' -strip -quality 60 static/gallery/<id>.avif`.
    `-strip` removes the EXIF block, which is where a phone writes the GPS position; `tags-check` fails on a file
    that still carries metadata. A photo already used in an article is registered with its existing path, not copied.
 2. Add a `[[photos]]` block to `data/gallery.toml` (fields documented at the top of the file): `width` and `height`

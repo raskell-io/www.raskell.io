@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+#MISE description="Prepare a photo for an article: crop to a ratio (default 2:1), tone it in the site's tritone, strip the metadata, write static/<name>.avif"
+"""
+mise run photo <picture> <name> [--ratio 2:1] [--width 1600] [--focus north|center|south] [--no-grade]
+
+Writes static/<name>.avif: the picture cropped to the ratio around --focus, scaled to --width (never up), toned
+in the theme's tritone, with every metadata block removed (EXIF, GPS, XMP), and prints a <figure> snippet with the
+real width and height, and a [[photos]] block for data/gallery.toml with graded = true.
+
+The tritone is the one the theme lays over ungraded photos and covers, seijaku-grade in
+themes/seijaku/templates/partials/grade_filter.html: Rec. 709 luma on the sRGB values, then each channel mapped
+through a four-stop table. Baking it into the file is what the photos of Agentic Engineering Days Zurich have
+(2:1, 1600 px wide, graded = true in data/gallery.toml); --no-grade leaves the colour, and the gallery then tones
+the photo itself.
+"""
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+FILTER = os.path.join(ROOT, "themes", "seijaku", "templates", "partials", "grade_filter.html")
+
+
+def usage(msg=""):
+    sys.exit((msg + "\n" if msg else "") + "usage: mise run photo <picture> <name> [--ratio 2:1] [--width 1600] "
+             "[--focus north|center|south] [--no-grade]")
+
+
+def tables():
+    """The four-stop tables of the theme's grade filter, so the task and the CSS never drift apart."""
+    src = open(FILTER, encoding="utf-8").read()
+    out = {}
+    for ch in "RGB":
+        m = re.search(r'<feFunc%s type="table" tableValues="([^"]+)"' % ch, src)
+        if not m:
+            sys.exit("photo: no feFunc%s table in %s" % (ch, FILTER))
+        out[ch] = [float(v) for v in m.group(1).split()]
+    return out
+
+
+def main():
+    args = sys.argv[1:]
+    opts = {"--ratio": "2:1", "--width": "1600", "--focus": "center"}
+    grade, pos = True, []
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--no-grade":
+            grade = False
+        elif a in opts:
+            if i + 1 >= len(args):
+                usage("photo: %s needs a value" % a)
+            opts[a] = args[i + 1]
+            i += 1
+        elif a.startswith("--"):
+            usage("photo: unknown option %s" % a)
+        else:
+            pos.append(a)
+        i += 1
+    if len(pos) != 2:
+        usage()
+    src, name = pos
+    if not os.path.exists(src):
+        sys.exit("photo: no such file %s" % src)
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
+        usage("photo: <name> is the file name without extension, lowercase with dashes")
+    m = re.fullmatch(r"(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)", opts["--ratio"])
+    if not m:
+        usage("photo: --ratio looks like 2:1 or 2.4:1")
+    ratio = float(m.group(1)) / float(m.group(2))
+    width = int(opts["--width"])
+    gravity = {"north": "North", "center": "Center", "south": "South"}.get(opts["--focus"])
+    if not gravity:
+        usage("photo: --focus is north, center or south")
+
+    w, h = map(int, subprocess.run(["magick", "identify", "-format", "%w %h", src + "[0]"],
+                                   check=True, capture_output=True, text=True).stdout.split())
+    # Crop to the ratio: full width when the picture is taller than the ratio, else full height.
+    if w / h > ratio:
+        cw, ch = round(h * ratio), h
+    else:
+        cw, ch = w, round(w / ratio)
+    out_w = min(width, cw)
+    out_h = round(out_w / ratio)
+    dest = os.path.join(ROOT, "static", name + ".avif")
+
+    cmd = ["magick", src + "[0]", "-auto-orient", "-gravity", gravity, "-crop", "%dx%d+0+0" % (cw, ch), "+repage",
+           "-resize", "%dx%d!" % (out_w, out_h)]
+    with tempfile.TemporaryDirectory() as tmp:
+        if grade:
+            t = tables()
+            # A 4x1 lookup image, one pixel per stop; -clut with bilinear interpolation maps a grey value v to
+            # position v * 3 between the stops, which is what an feFuncX table does.
+            stops = ["xc:rgb(%s)" % ",".join("%.4f%%" % (t[c][k] * 100) for c in "RGB") for k in range(4)]
+            clut = os.path.join(tmp, "clut.png")
+            subprocess.run(["magick", "-size", "1x1", *stops, "+append", clut], check=True)
+            cmd += ["-colorspace", "sRGB", "-grayscale", "Rec709Luma", "-colorspace", "sRGB", "-type", "TrueColor",
+                    "-interpolate", "Bilinear", clut, "-clut"]
+        cmd += ["-strip", "-quality", "60", dest]
+        subprocess.run(cmd, check=True)
+
+    meta = subprocess.run(["magick", "identify", "-format", "%[EXIF:*]%[XMP:*]", dest],
+                          capture_output=True, text=True).stdout.strip()
+    if meta:
+        sys.exit("photo: %s still carries metadata; not using it" % dest)
+    rel = os.path.relpath(dest, ROOT)
+    print("photo: %s, %dx%d (%s, cropped from %dx%d to %dx%d around %s)%s" % (
+        rel, out_w, out_h, opts["--ratio"], w, h, cw, ch, opts["--focus"], ", in the tritone" if grade else ", in colour"))
+    print()
+    print('<figure>\n<img src="/%s.avif" alt="..." width="%d" height="%d" loading="lazy">\n'
+          '<figcaption>...</figcaption>\n</figure>' % (name, out_w, out_h))
+    print()
+    print('[[photos]]\nid = "%s"\nfile = "%s.avif"\nwidth = %d\nheight = %d\nalt = "..."\ncaption = "..."\n'
+          'place = "..."\ntaken = "YYYY-MM"\ntopics = []\npage = "articles/..."%s' % (
+              name, name, out_w, out_h, "\ngraded = true" if grade else ""))
+
+
+if __name__ == "__main__":
+    main()

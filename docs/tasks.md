@@ -25,6 +25,7 @@ for which. `mise tasks` lists them all.
 | Task | What it does | Needs |
 |---|---|---|
 | `hero <slug> <picture>` | Makes an article's hero from one picture: crops to 3:1, adds the badge, writes the PNG, the AVIF, and the on-page cover, and sets `image`, `cover`, and `hero` in the front matter | ImageMagick 7 |
+| `photo <picture> <name>` | Prepares a photo for an article: crops to 2:1 (`--ratio`), scales to 1600 px (`--width`), tones it in the theme's tritone (`--no-grade` keeps the colour), strips the metadata, writes `static/<name>.avif`, and prints the `<figure>` and the `[[photos]]` block | ImageMagick 7 |
 | `covers [slug ...]` | Crops the on-page cover out of an older 960x300 hero. Skips articles with `hero = "bleed"` | ImageMagick 7 |
 | `reading-covers [id]` | Fetches book covers from Open Library into `static/covers/reading/`. Run locally and commit; CI does not fetch | ImageMagick, network |
 | `chart-art <file>` | Fills a cover chart's data file from Wikipedia and Wikidata: artwork and makers. Check every result by hand | network |
