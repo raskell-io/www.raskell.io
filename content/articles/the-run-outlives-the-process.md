@@ -1,6 +1,6 @@
 +++
 title = "The Run Outlives the Process"
-date = 2026-11-26
+date = 2026-12-03
 draft = true
 description = "Processes die mid-run. This part journals every model response and tool result, so a run resumes after a crash, and waits a week for an approval, without repeating anything."
 
@@ -34,9 +34,9 @@ DRAFT NOTES (remove before publish)
 2. The code is on branch post-11-wip (commit dd327d0) in the handbook repo, on top of post-10.
    After post-10 is tagged with its real baseline: rebase post-11-wip onto main, fast-forward
    main, tag post-11, push.
-3. Hero: hero-prompt-the-run-outlives-the-process.md is written; image (960x300 PNG), then AVIF, `mise run covers`.
+3. Hero: hero-prompt-the-run-outlives-the-process.md is written (3:1, 1440 px or wider); then `mise run hero the-run-outlives-the-process <picture>`.
 4. Part 12 has no title yet; the "Next:" line says "identity", per the plan in part one. Link it when Part 12 exists.
-5. Done: Part 10's "Next:" line links here; date set to Thursday 2026-11-26.
+5. Done: Part 10's "Next:" line links here; date set to Thursday 2026-12-03 (Agent Experience took 2026-11-26, Context Is King took Tuesday 2026-12-01).
 6. Sources checked 2026-11-21. Temporal's about page gives no years for Cadence's open-sourcing or Temporal's founding,
    so none are claimed; the sagas link points to the Princeton report (the Cornell scan could not be read).
 7. Code excerpts checked against the handbook repo at main (dd327d0): journal.ts, registry.ts, agent.ts, eval.ts,
