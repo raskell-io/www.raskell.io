@@ -49,6 +49,6 @@ Computers that extend what people can do instead of replacing them: Licklider's 
 
 - [Accelerando](https://raskell.io/reading/#accelerando) (Charles Stross, backlog): The singularity across three generations of one family, from present-day hackers to post-human minds.
 - [Deep Thinking](https://raskell.io/reading/#deep-thinking) (Garry Kasparov, backlog): Kasparov on his matches against Deep Blue and what machine intelligence means for human creativity.
-- [Geschichte vom Rande der Stadt](https://raskell.io/reading/#geschichte-vom-rande-der-stadt) (Carlo Leone Spiller, reading): A dye that makes you sharper, in the city whose chemical industry began with dyes.
+- [Geschichte vom Rande der Stadt](https://raskell.io/reading/#geschichte-vom-rande-der-stadt) (Carlo Leone Spiller, on-hold): A dye that makes you sharper, in the city whose chemical industry began with dyes.
 - [The Dream Machine](https://raskell.io/reading/#the-dream-machine) (M. Mitchell Waldrop, backlog): How ARPA funding and a small group of researchers led from batch processing to interactive computing and the networks that followed.
 - [To Be a Machine](https://raskell.io/reading/#to-be-a-machine) (Mark O'Connell, backlog): A journalist among transhumanists: cryonics, mind uploading, cyborgs, and the people who want to end death.

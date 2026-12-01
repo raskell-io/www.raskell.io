@@ -42,7 +42,7 @@ Biology and medicine: how living systems work, and how we learn to measure, mode
 
 - [The Andromeda Strain](https://raskell.io/reading/#the-andromeda-strain) (Michael Crichton, backlog): A scientific investigation of an unknown organism, told almost as a case file.
 - [The Eighth Day of Creation](https://raskell.io/reading/#the-eighth-day-of-creation) (Horace Freeland Judson, backlog): The founding of molecular biology, from the structure of DNA to the genetic code, from the scientists themselves.
-- [The Rise and Fall of the Dinosaurs](https://raskell.io/reading/#the-rise-and-fall-of-the-dinosaurs) (Steve Brusatte, backlog): The dinosaurs from their origins to the asteroid, as recent fossil discoveries have rewritten the story.
+- [The Rise and Fall of the Dinosaurs](https://raskell.io/reading/#the-rise-and-fall-of-the-dinosaurs) (Steve Brusatte, reading): The dinosaurs from their origins to the asteroid, as recent fossil discoveries have rewritten the story.
 - [The Story of Birds](https://raskell.io/reading/#the-story-of-birds) (Steve Brusatte, backlog): Birds as the dinosaurs that survived, from their feathered ancestors to the species alive now.
 - [Vererbung](https://raskell.io/reading/#vererbung) (Hans-Jörg Rheinberger and Staffan Müller-Wille, read): How heredity became a biological concept, from theories of generation to the genome.
 - [Das Tagebuch der Menschheit](https://raskell.io/reading/#das-tagebuch-der-menschheit) (Carel van Schaik and Kai Michel, read): The Bible read as a record of how people coped with settled life, property, and disease, seen through evolution.

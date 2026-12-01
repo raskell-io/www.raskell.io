@@ -38,7 +38,7 @@ The city this site is written from, on the Rhine where Switzerland meets France 
 ## Reading
 
 - [Das Glasperlenspiel](https://raskell.io/reading/#das-glasperlenspiel) (Hermann Hesse, backlog): A game that connects every field of knowledge, and the man who masters it and then leaves.
-- [Geschichte vom Rande der Stadt](https://raskell.io/reading/#geschichte-vom-rande-der-stadt) (Carlo Leone Spiller, reading): A dye that makes you sharper, in the city whose chemical industry began with dyes.
+- [Geschichte vom Rande der Stadt](https://raskell.io/reading/#geschichte-vom-rande-der-stadt) (Carlo Leone Spiller, on-hold): A dye that makes you sharper, in the city whose chemical industry began with dyes.
 - [Also sprach Zarathustra](https://raskell.io/reading/#also-sprach-zarathustra) (Friedrich Nietzsche, read): Nietzsche's philosophy as a prophet's book: God is dead, and what humans become next.
 - [Siddhartha](https://raskell.io/reading/#siddhartha) (Hermann Hesse, read): Wisdom that cannot be taught, only lived, found at last by a river.
 - [Der Steppenwolf](https://raskell.io/reading/#der-steppenwolf) (Hermann Hesse, read): A man who thinks he is two selves learns that he is many.

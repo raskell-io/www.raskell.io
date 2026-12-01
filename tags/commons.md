@@ -39,7 +39,7 @@ Resources held in common and the rules that keep them so: common land, open prot
 ## Reading
 
 - [From Counterculture to Cyberculture](https://raskell.io/reading/#from-counterculture-to-cyberculture) (Fred Turner, backlog): How Stewart Brand and the Whole Earth network turned the counterculture into Silicon Valley's belief in networks.
-- [Geschichte vom Rande der Stadt](https://raskell.io/reading/#geschichte-vom-rande-der-stadt) (Carlo Leone Spiller, reading): A dye that makes you sharper, in the city whose chemical industry began with dyes.
+- [Geschichte vom Rande der Stadt](https://raskell.io/reading/#geschichte-vom-rande-der-stadt) (Carlo Leone Spiller, on-hold): A dye that makes you sharper, in the city whose chemical industry began with dyes.
 - [Seeing Like a State](https://raskell.io/reading/#seeing-like-a-state) (James C. Scott, backlog): Why grand state plans fail when they make the world legible and simple, and ignore local, practical knowledge.
 - [Freeland](https://raskell.io/reading/#freeland) (Theodor Hertzka, read): A utopian novel about a colony in East Africa built on free land and free access to capital.
 - [Pirate Enlightenment, or the Real Libertalia](https://raskell.io/reading/#pirate-enlightenment) (David Graeber, read): Pirate settlements on Madagascar and the Malagasy experiments in self-government that may have fed the European Enlightenment.

@@ -33,7 +33,7 @@ Change by variation and selection, in genes, brains, and populations, and the ar
 
 ## Reading
 
-- [The Rise and Fall of the Dinosaurs](https://raskell.io/reading/#the-rise-and-fall-of-the-dinosaurs) (Steve Brusatte, backlog): The dinosaurs from their origins to the asteroid, as recent fossil discoveries have rewritten the story.
+- [The Rise and Fall of the Dinosaurs](https://raskell.io/reading/#the-rise-and-fall-of-the-dinosaurs) (Steve Brusatte, reading): The dinosaurs from their origins to the asteroid, as recent fossil discoveries have rewritten the story.
 - [The Story of Birds](https://raskell.io/reading/#the-story-of-birds) (Steve Brusatte, backlog): Birds as the dinosaurs that survived, from their feathered ancestors to the species alive now.
 - [Liebe](https://raskell.io/reading/#liebe) (Richard David Precht, read): Love examined through biology, brain research and philosophy, and why none of them alone explains it.
 - [Vererbung](https://raskell.io/reading/#vererbung) (Hans-Jörg Rheinberger and Staffan Müller-Wille, read): How heredity became a biological concept, from theories of generation to the genome.
