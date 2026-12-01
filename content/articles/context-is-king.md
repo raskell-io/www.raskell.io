@@ -27,7 +27,7 @@ That somewhere else is context, and I think it is where the next large step in w
 
 ## The general model and the missing context
 
-Generality is the gift of these models and it is also their gap. A model that can do almost anything does not know which of those things you need, in which style, under which constraints, with which history. Every session with an assistant that lacks that knowledge starts with a stranger, and you pay for it twice: in effectiveness, because the stranger guesses and some guesses are wrong, and in efficiency, because it spends tokens and minutes rediscovering your world before it does anything useful.
+Generality is the gift of these models and it is also their gap. A model that can do almost anything does not know which of those things you need, in which style, under which constraints, with which history. Every session with an assistant that lacks that knowledge starts with a stranger, and you pay for it twice: in effectiveness, because the stranger guesses and some guesses are wrong, and in efficiency, because it spends tokens and minutes rediscovering your world before it does anything useful. I made the same argument for companies in [Context is cheaper than exploration](/notes/context-is-cheaper-than-exploration/): context is a cache, computed once and read many times.
 
 Context closes both gaps. In [Context Is the Product](/articles/context-is-the-product/) I argued that models are becoming commodities and context is not. In [Agent Experience](/articles/agent-experience/) I described how much an agent has to guess as the measure of how well a system serves it. A personal context layer is agent experience for a person: the same model, given a short page about who you are, what you are building and which mistakes not to repeat, asks fewer questions, guesses less, spends fewer tokens getting oriented, and makes the kind of change you would have made. It becomes bespoke without being retrained.
 
@@ -149,7 +149,7 @@ The gates are what make this defensible without a person reviewing it. The trans
 
 The first real run took about three minutes. It read three sessions and the tools' own memory files and committed thirteen files. It corrected a stale claim in the notes I had written by hand to seed the brain. It took rules one agent tool had written into its private memory and turned them into notes the other tool could see. And it raised one open question, about two positions of mine that pull against each other, which is exactly what I want a second brain to do and what I would never have written down myself.
 
-Anthropic's post has a good example of why the transcript matters as ground truth. In a long run of a game, a memory note held the wrong location for a place Claude needed, and dreaming *"checked the note against the session transcript, caught its error, and rewrote it"*. With the corrected note Claude went straight on; with the uncorrected one it *"dropped back onto that earlier route three times"*. A memory that is never checked against what happened does not stay neutral. It drifts, and the agent follows it.
+Anthropic's post has a good example of why the transcript matters as ground truth. In a long run of a game, a memory note held the wrong location for a place Claude needed, and dreaming *"checked the note against the session transcript, caught its error, and rewrote it"*. With the corrected note Claude went straight on; with the uncorrected one it *"dropped back onto that earlier route three times"*. A memory that is never checked against what happened does not stay neutral. It drifts, and the agent follows it. Pruning is the other half of the job, because a memory that only grows ends up contradicting itself, the problem I called [strategic forgetting](/notes/strategic-forgetting/).
 
 ## Kurumi: the assistant on top of the layer
 
@@ -176,7 +176,7 @@ In [IT Intelligence](/articles/it-intelligence/) and the [reference implementati
 | How people read it | a web interface with entity pages and graphs | Kurumi |
 | What must never happen | an inferred link silently promoted to fact | one context's content in another's repository |
 
-In both cases the design rests on the same few decisions: keep what sources said apart from what was concluded, say how far each fact can be trusted, let machines do the consolidation under gates that do not depend on their judgement, give agents a small and stable way in, and give people a readable view of the same thing. I did not plan the parallel; it appeared because the problem is the same: a general model, dropped into a specific world, needs a map of that world it can trust.
+In both cases the design rests on the same few decisions: keep what sources said apart from what was concluded, say how far each fact can be trusted, let machines do the consolidation under gates that do not depend on their judgement, give agents a small and stable way in, and give people a readable view of the same thing. I did not plan the parallel; it appeared because the problem is the same: a general model, dropped into a specific world, needs a map of that world it can trust. The note on [the enterprise context warehouse](/notes/the-enterprise-context-warehouse/) sketches the company version from the side of the systems of record.
 
 ## What to copy
 
