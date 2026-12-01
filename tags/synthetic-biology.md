@@ -24,6 +24,7 @@ Engineering living systems: designing molecules and organisms, growing neurons o
 
 ## Notes
 
+- [The first transistor did not look like a computer](https://raskell.io/notes/the-first-transistor.md) (2026-12-01): Three wolf pups with twenty edits to fourteen genes are not dire wolves. They are what a first step looks like.
 - [How CRISPR works](https://raskell.io/notes/how-crispr-works.md) (2026-11-14): Bacteria keep mug shots of the viruses that attacked them, and Cas9 uses them to cut. A 3D model to step through, from the discovery to the tool.
 
 ## Projects

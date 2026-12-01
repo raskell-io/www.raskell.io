@@ -29,6 +29,7 @@ Right and wrong under pressure: guilt and freedom in novels, the responsibility 
 
 ## Notes
 
+- [Whose consent?](https://raskell.io/notes/whose-consent.md) (2026-12-01): An edit made in an embryo changes a person who cannot sign the form. He Jiankui had consent forms too.
 - [Courage is the only virtue you cannot fake](https://raskell.io/notes/courage-is-the-only-virtue-you-cannot-fake.md) (2026-11-21): Taleb's advice to young people who want to save the world: do not signal virtue, put yourself on the line, start a business.
 - [I wrote a short book about peace](https://raskell.io/notes/the-art-of-peace.md) (2026-11-13): The Art of Peace is a short web book on living together without thinking alike: thirteen chapters, 104 passages, free to read.
 - [One person can make a difference](https://raskell.io/notes/one-person-can-make-a-difference.md) (2026-11-08): Sam Altman had a line from Admiral Rickover painted on OpenAI's walls. It says one person can make a difference, and it was used to ask for unity.
