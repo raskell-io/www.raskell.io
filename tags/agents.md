@@ -52,6 +52,7 @@ LLM agents as software: the loop, tools, context, memory, sandboxes, and the pla
 
 ## Notes
 
+- [The zookeeper](https://raskell.io/notes/the-zookeeper.md) (2026-12-01): In 2026 my job became keeping a zoo of Claude Code and Codex sessions, at work and at home. I like it more than I expected.
 - [The perfect employee has nothing to lose](https://raskell.io/notes/the-perfect-employee-has-nothing-to-lose.md) (2026-11-21): Taleb says firms hire employees because employees have a reputation to protect. An AI agent has none, so its owner carries all of it.
 - [The most intolerant wins](https://raskell.io/notes/the-most-intolerant-wins.md) (2026-11-21): Taleb's minority rule: a strict few win when the flexible many do not mind. It is how formats, standards, and this site's files for agents spread.
 - [Rationality is avoidance of ruin](https://raskell.io/notes/rationality-is-avoidance-of-ruin.md) (2026-11-21): One hundred people at a casino are not one person a hundred times. For agents, it means reversible actions can run free and irreversible ones need a gate.

@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-01T08:21:23+00:00",
+ "generated": "2026-12-01T09:14:18+00:00",
  "description": "Articles, notes, talks, datasets, photos, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 570,
-  "links": 2711,
+  "nodes": 571,
+  "links": 2718,
   "kinds": {
    "article": 61,
-   "note": 81,
+   "note": 82,
    "talk": 1,
    "dataset": 2,
    "tag": 176,
@@ -23,11 +23,11 @@
    "hub": 6
   },
   "relations": {
-   "about": 1695,
+   "about": 1698,
    "broader": 230,
    "part_of": 14,
    "in_category": 7,
-   "links_to": 413,
+   "links_to": 417,
    "mentions": 140,
    "in_group": 35,
    "related": 8,
@@ -66,7 +66,7 @@
    "date": "2026-12-01",
    "minutes": 21,
    "markdown": "https://raskell.io/articles/context-is-king.md",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "a:/articles/review-the-code-breaker/",
@@ -92,7 +92,7 @@
    "date": "2026-11-26",
    "minutes": 26,
    "markdown": "https://raskell.io/articles/agent-experience.md",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "a:/articles/i-stopped-consuming/",
@@ -525,7 +525,7 @@
    "date": "2026-06-05",
    "minutes": 16,
    "markdown": "https://raskell.io/articles/your-agent-wants-root.md",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "a:/articles/what-an-agent-actually-is/",
@@ -633,7 +633,7 @@
    "date": "2026-04-16",
    "minutes": 19,
    "markdown": "https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management.md",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "a:/articles/why-we-built-a-haskell-package-manager-in-rust/",
@@ -821,6 +821,17 @@
    "description": "Three wolf pups with twenty edits to fourteen genes are not dire wolves. They are what a first step looks like.",
    "date": "2026-12-01",
    "markdown": "https://raskell.io/notes/the-first-transistor.md",
+   "degree": 7
+  },
+  {
+   "id": "a:/notes/the-zookeeper/",
+   "kind": "note",
+   "label": "The zookeeper",
+   "url": "https://raskell.io/notes/the-zookeeper/",
+   "meta": "2026-12-01",
+   "description": "In 2026 my job became keeping a zoo of Claude Code and Codex sessions, at work and at home. I like it more than I expected.",
+   "date": "2026-12-01",
+   "markdown": "https://raskell.io/notes/the-zookeeper.md",
    "degree": 7
   },
   {
@@ -1790,11 +1801,11 @@
    "kind": "tag",
    "label": "Agent harness",
    "url": "https://raskell.io/tags/agent-harness/",
-   "meta": "Concept · 5 pages",
+   "meta": "Concept · 6 pages",
    "description": "The software around a model that turns it into an agent: the loop, the action surface, typed contracts, state, and how much of it is ordinary code.",
    "topic_kind": "concept",
-   "pages": 5,
-   "degree": 8
+   "pages": 6,
+   "degree": 9
   },
   {
    "id": "t:agent-identity",
@@ -1823,11 +1834,11 @@
    "kind": "tag",
    "label": "Agents",
    "url": "https://raskell.io/tags/agents/",
-   "meta": "Concept · 49 pages",
+   "meta": "Concept · 50 pages",
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
-   "pages": 49,
-   "degree": 63
+   "pages": 50,
+   "degree": 64
   },
   {
    "id": "t:ai-alignment",
@@ -2362,11 +2373,11 @@
    "kind": "tag",
    "label": "Future of work",
    "url": "https://raskell.io/tags/future-of-work/",
-   "meta": "Concept · 12 pages",
+   "meta": "Concept · 13 pages",
    "description": "What AI does to jobs and livelihoods: the interval before any post-scarcity economy, basic income against basic access, and who gets through the middle.",
    "topic_kind": "concept",
-   "pages": 12,
-   "degree": 21
+   "pages": 13,
+   "degree": 22
   },
   {
    "id": "t:game-ai",
@@ -6901,6 +6912,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/the-zookeeper/",
+   "target": "t:agent-harness",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/board-games-already-solved-agent-coordination/",
    "target": "t:agent-harness",
    "rel": "about"
@@ -6987,6 +7003,11 @@
   },
   {
    "source": "a:/articles/context-is-king/",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/the-zookeeper/",
    "target": "t:agents",
    "rel": "about"
   },
@@ -8884,6 +8905,11 @@
    "source": "t:fractals",
    "target": "t:chaos-theory",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-zookeeper/",
+   "target": "t:future-of-work",
+   "rel": "about"
   },
   {
    "source": "a:/articles/i-stopped-consuming/",
@@ -13168,6 +13194,26 @@
   {
    "source": "a:/notes/the-first-transistor/",
    "target": "a:/notes/the-atom-the-bit-and-the-gene/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-zookeeper/",
+   "target": "a:/articles/context-is-king/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-zookeeper/",
+   "target": "a:/articles/agent-experience/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-zookeeper/",
+   "target": "a:/articles/your-agent-wants-root/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-zookeeper/",
+   "target": "a:/articles/what-sixteen-ai-agents-taught-me-about-management/",
    "rel": "links_to"
   },
   {

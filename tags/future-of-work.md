@@ -32,6 +32,7 @@ What AI does to jobs and livelihoods: the interval before any post-scarcity econ
 
 ## Notes
 
+- [The zookeeper](https://raskell.io/notes/the-zookeeper.md) (2026-12-01): In 2026 my job became keeping a zoo of Claude Code and Codex sessions, at work and at home. I like it more than I expected.
 - [The perfect employee has nothing to lose](https://raskell.io/notes/the-perfect-employee-has-nothing-to-lose.md) (2026-11-21): Taleb says firms hire employees because employees have a reputation to protect. An AI agent has none, so its owner carries all of it.
 - [The conversation is the workspace](https://raskell.io/notes/the-conversation-is-the-workspace.md) (2026-11-20): Work is moving into shared conversations between several people and several agents, with the decisions and artifacts living inside the conversation.
 - [Something closer to a religion](https://raskell.io/notes/something-closer-to-a-religion.md) (2026-11-14): In 2013 Sam Altman wrote that great founders create something closer to a religion. Karen Hao reads it as a warning; I read it as a forecast.

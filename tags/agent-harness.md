@@ -24,6 +24,7 @@ The software around a model that turns it into an agent: the loop, the action su
 
 ## Notes
 
+- [The zookeeper](https://raskell.io/notes/the-zookeeper.md) (2026-12-01): In 2026 my job became keeping a zoo of Claude Code and Codex sessions, at work and at home. I like it more than I expected.
 - [Rationality is avoidance of ruin](https://raskell.io/notes/rationality-is-avoidance-of-ruin.md) (2026-11-21): One hundred people at a casino are not one person a hundred times. For agents, it means reversible actions can run free and irreversible ones need a gate.
 - [Board games already solved agent coordination](https://raskell.io/notes/board-games-already-solved-agent-coordination.md) (2026-11-21): Turn structures from German-style board games, read as agent architectures: role selection, worker placement, auctions, deck-building, automa.
 - [Plan, then let go](https://raskell.io/notes/plan-then-execute.md) (2026-11-20): Wargames call it WEGO, agent builders call it plan-then-execute: commit to the whole plan, lock it in, then watch it run without touching it.
