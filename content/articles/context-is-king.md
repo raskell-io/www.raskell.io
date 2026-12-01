@@ -1,13 +1,15 @@
 +++
 title = "Context Is King: The Layer That Makes a Model Yours"
-date = 2026-12-08
-draft = true
+date = 2026-12-01
 description = "Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents."
 
 [taxonomies]
 tags = ["agent-experience", "context-engineering", "knowledge-management", "external-memory", "provenance", "local-first", "agents"]
 
 [extra]
+hero = "bleed"
+cover = "covers/context-is-king.avif"
+image = "context-is-king.avif"
 author = "Raffael"
 in_short = [
   "Generative pre-trained transformers made capability general and cheap; what makes them effective for a particular person is context, and that is where the next large gains in effectiveness and efficiency come from.",
@@ -18,24 +20,10 @@ in_short = [
 ]
 +++
 
-<!--
-DRAFT NOTES (remove before publish)
-1. Sources checked 2026-11-21: every quote from Anthropic's memory post, the Managed Agents post, Letta, MemGPT,
-   Generative Agents, Simon Willison and Andy Matuschak is verbatim from that day's fetch. Dreaming in Managed Agents
-   is a research preview, and Letta's post names no university, so neither is claimed. The arXiv sleep paper
-   (2605.26099) was dropped: it is about model architecture, not agent memory. Bush's "As We May Think" and Wilson and
-   McNaughton (1994) could not be fetched, so they are not cited.
-2. "What is not proven yet" was updated from the brain's own history: scheduled dreams on 16, 17, 18 and 21
-   November, per context; the second agent tool starts from the same command. The Kurumi mirror has been tried in
-   the running app (confirmed by Raffael, 2026-11-21).
-3. The brain is private: the text speaks of "contexts" in general terms and never names one, and it describes the
-   design, not the brain's contents. Keep it that way in edits and translations.
-4. Hero: hero-prompt-context-is-king.md is written; no image yet. Translations: context-is-king.zh.md and .ko.md.
--->
 
 The large language models of the last few years made capability general. A generative pre-trained transformer has read a large part of what humanity has written, and it can draft, reason, translate and write code in almost any domain. That was the revolution. What it did not do is make the model know anything about you: your projects, your rules, the decisions you already made and why, the people you work with, the mistakes you do not want repeated. The model is the same for everyone. Whatever makes it yours has to come from somewhere else.
 
-That somewhere else is context, and I think it is where the next large step in what these systems can do will come from: the same model, given the right two kilobytes about the person it works for. Most people underrate that layer. I think every person who works with agents will end up with one, and building mine taught me more about it than any paper did.
+That somewhere else is context, and I think it is where the next large step in what these systems can do will come from: the same model, given the right few kilobytes about the person it works for. Most people underrate that layer, and building my own taught me more about it than any paper did.
 
 ## The general model and the missing context
 
@@ -52,6 +40,8 @@ There is measured evidence that a curated layer adds something that search alone
 I think every person who works with agents will have something like this within a few years, and that the way people interact with their assistants will be shaped by it. You will not prompt a model; you will talk to an assistant, by text or by voice, that already knows your projects, your commitments and your way of working, and that acts for you across your tools. Several assistants, probably, from different vendors, for different jobs. What makes them yours, and what keeps them consistent with each other, is the layer they all draw from.
 
 The important question is who owns that layer. Today memory mostly lives inside products. Each agent tool keeps its own, in its own format, and what one learns about you stays there. That is convenient and it is a trap: the more an assistant knows about you, the harder it is to leave, and the more of your working life sits in a store you cannot read, move or correct. The alternative is a context layer that belongs to the person, in open formats on their own devices, versioned like code, and offered to whichever assistant they choose through a small interface. The model is rented. The context should be owned.
+
+{{ context_graph(kind="layer") }}
 
 Owning it also means building it, at least for now. What follows is how I built mine, in general terms and with simplified names, and the decisions I would keep.
 
@@ -113,9 +103,11 @@ A linter rejects broken links, unknown types, an entry page that has grown too l
 
 Separating contexts by folders inside one repository does not work, because anything that can read the repository can read all of it. The design instead has one core repository for what is true of the person in every context, such as working style and general rules, and one repository per context for its projects and lessons. A session loads core plus exactly one context. A note in a context can link to core, and cannot express a link into another context at all, because ids only resolve within core and the current context.
 
+{{ context_graph(kind="router") }}
+
 That is separation at read time. The harder problem is separation at write time, when something leaves the machine. Telling an agent not to mix contexts is an instruction, and instructions are followed most of the time. A hook that refuses the commit is a wall. So the wall became code: hooks on commit, commit message and push, and a hook on the agent's outward-facing shell commands. Each works out which context the repository belongs to and blocks content, author identity, commit messages and push targets that carry another context's identifying terms. It fails closed, and it was tested against nine cases in a throwaway repository before it was switched on.
 
-The most useful hour of the whole session came from running the wall's audit over repositories that already existed. It found things nobody had looked for: a tool's local cache file committed by accident to a public repository, with an internal account name inside; absolute home-directory paths in public files, which reveal the machine's user name; an agent instruction file whose contents agents had copied into project instruction files. Some fixes were ordinary commits, one needed a history rewrite, and one repository became private. Two limits are worth knowing before you rely on a rewrite: a hosting provider can keep old commits reachable by hash, and a fork someone else owns stays public. The general lesson is that **separation has to be enforced where content leaves the machine, not in the prompt**, and that building the guard is worth it for the audit alone.
+The most useful hour of the whole session came from running the wall's audit over repositories that already existed. It found things nobody had looked for: a tool's local cache file committed by accident to a public repository, with an internal account name inside; absolute home-directory paths in public files, which reveal the machine's user name; an agent instruction file whose contents agents had copied into project instruction files. Some fixes were ordinary commits, one needed a history rewrite, and one repository became private. Two limits are worth knowing before you rely on a rewrite: a hosting provider can keep old commits reachable by hash, and a fork someone else owns stays public. **Separation has to be enforced where content leaves the machine, not in the prompt**, and the guard is worth building for the audit alone.
 
 The same idea applies to the rules themselves. A small set of axioms, things that must never change, are sealed with a lock file of hashes, and sealing needs an interactive terminal, so no agent can do it. Everything else, including rules I stated myself, is open to challenge. I first wanted every rule I had written to be protected from the dream, and the agent pushed back: that is too broad, because it freezes rules that turn out to be wrong, and too weak, because a protection the dream could edit protects nothing. Few axioms, mechanically sealed, and the rest open, was the better answer.
 
@@ -127,7 +119,7 @@ This is the least exciting part of the design and the one I would copy first. In
 
 ## Dreaming
 
-The part that makes the brain grow is a nightly consolidation, which I call dreaming because Anthropic and others do. The idea of letting my notes dream came from [Joachim Prinzbach](https://www.linkedin.com/in/joachimprinzbach/), a colleague at Helvetia, who showed it to me before Anthropic published its post on agent memory; the short version of that story is in [Memory that dreams](/notes/memory-that-dreams/). The idea comes from how memory is thought to work in people: during sleep and quiet rest, *"the hippocampus replays our recent experiences"*, and some of them are distilled into lasting knowledge (Anthropic). The agent version has a short history. [Generative Agents](https://arxiv.org/abs/2304.03442), by Joon Sung Park and colleagues in 2023, kept a full record of each simulated character's experiences and let it *"synthesize those memories over time into higher-level reflections"*. Letta proposed [sleep-time compute](https://www.letta.com/blog/sleep-time-compute) in April 2025, in a paper by Kevin Lin, Charlie Snell and colleagues, for agents *"using their downtime to reorganize information"*. And Anthropic launched [dreaming in Claude Managed Agents](https://claude.com/blog/new-in-claude-managed-agents) as a research preview in May 2026.
+The part that makes the brain grow is a nightly consolidation, which I call dreaming because Anthropic and others do. The idea of letting my notes dream came from [Joachim Prinzbach](https://www.linkedin.com/in/joachimprinzbach/), a colleague at Helvetia, who showed it to me before Anthropic published its post on agent memory; the short version of that story is in [Memory that dreams](/notes/memory-that-dreams/). The idea comes from how memory is thought to work in people: during sleep and quiet rest, as Anthropic's post puts it, *"the hippocampus replays our recent experiences"*, and some of them are distilled into lasting knowledge. The agent version has a short history. [Generative Agents](https://arxiv.org/abs/2304.03442), by Joon Sung Park and colleagues in 2023, kept a full record of each simulated character's experiences and let it *"synthesize those memories over time into higher-level reflections"*. Letta proposed [sleep-time compute](https://www.letta.com/blog/sleep-time-compute) in April 2025, in a paper by Kevin Lin, Charlie Snell and colleagues, for agents *"using their downtime to reorganize information"*. And Anthropic launched [dreaming in Claude Managed Agents](https://claude.com/blog/new-in-claude-managed-agents) as a research preview in May 2026.
 
 Each night, for each context separately:
 
@@ -184,7 +176,7 @@ In [IT Intelligence](/articles/it-intelligence/) and the [reference implementati
 | How people read it | a web interface with entity pages and graphs | Kurumi |
 | What must never happen | an inferred link silently promoted to fact | one context's content in another's repository |
 
-In both cases the design rests on the same few decisions: keep what sources said apart from what was concluded, say how far each fact can be trusted, let machines do the consolidation under gates that do not depend on their judgement, give agents a small and stable way in, and give people a readable view of the same thing. I did not plan the parallel. It appeared because the problem is the same: a general model, dropped into a specific world, needs a map of that world it can trust.
+In both cases the design rests on the same few decisions: keep what sources said apart from what was concluded, say how far each fact can be trusted, let machines do the consolidation under gates that do not depend on their judgement, give agents a small and stable way in, and give people a readable view of the same thing. I did not plan the parallel; it appeared because the problem is the same: a general model, dropped into a specific world, needs a map of that world it can trust.
 
 ## What to copy
 
@@ -201,7 +193,7 @@ If you want to build your own, these are the decisions I would keep, in order of
 
 ## What is not proven yet
 
-This is a working system, but a young one. The first dream was run by hand, for one context. Since then the scheduled job has dreamed on its own, at half past three in the morning, for each context, on four nights of its first week, and both agent tools start their sessions from the same command. A week is not a track record. The mirror into Kurumi was first checked against Kurumi's code, its parser, link resolver and record reader, and has since been tried in the running app. The linked folder vault, which would replace it, has unit tests on a branch and nothing more. I will write about how it holds up after a few months of nights.
+This is a working system, but a young one. The first dream was run by hand, for one context. Since mid-November the scheduled job has dreamed on its own, at half past three in the morning, for each context, on most nights of its first two weeks; a few nights it did not run. Both agent tools start their sessions from the same command. Two weeks are not a track record. The mirror into Kurumi was first checked against Kurumi's code, its parser, link resolver and record reader, and has since been tried in the running app. The linked folder vault, which would replace it, has unit tests on a branch and nothing more. I will write about how it holds up after a few months of nights.
 
 ## The model is rented
 

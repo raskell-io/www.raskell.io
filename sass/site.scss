@@ -565,3 +565,28 @@ svg.chart {
   .brandkit--logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brandkit--type { grid-template-columns: minmax(0, 1fr); }
 }
+
+// Context graph figures (templates/shortcodes/context_graph.html): static SVG in the site's tokens.
+.cg { --cg-accent: #b8862b; margin-block: 2.5em; }
+:root[data-theme="dark"] .cg { --cg-accent: #e2b65c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cg { --cg-accent: #e2b65c; } }
+.cg svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+.cg .cg-label { font-size: 13px; fill: var(--ink); }
+.cg .cg-strong { font-weight: 600; }
+.cg .cg-small { font-size: 11.5px; fill: var(--muted); }
+.cg .cg-box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.cg .cg-dashed { stroke-dasharray: 4 3; }
+.cg .cg-accent-box { fill: color-mix(in srgb, var(--cg-accent) 18%, var(--paper)); stroke: var(--cg-accent); stroke-width: 1.6; }
+.cg .cg-region { fill: color-mix(in srgb, var(--ink) 4%, var(--paper)); stroke: var(--line-strong); stroke-width: 1; }
+.cg .cg-edge { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.cg .cg-accent-line { stroke: var(--cg-accent); stroke-width: 1.8; }
+.cg .cg-head { fill: var(--muted); }
+.cg .cg-link { stroke: var(--line-strong); stroke-width: 1.2; }
+.cg .cg-node { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.cg .cg-hub { fill: var(--cg-accent); stroke: var(--ink); stroke-width: 1.4; }
+.cg .cg-doc { fill: var(--paper-deep); stroke: var(--line-strong); stroke-width: 1; }
+.cg .cg-wall { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 10 6; }
+.cg .cg-wall-label { fill: var(--ink); }
+.cg .cg-faded { opacity: 0.38; }
+.cg .cg-lock { fill: var(--cg-accent); }
+.cg .cg-lock-shackle { fill: none; stroke: var(--cg-accent); stroke-width: 1.6; }

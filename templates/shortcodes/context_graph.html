@@ -1,0 +1,127 @@
+{#- Context graph: {{ context_graph(kind="layer") }} or {{ context_graph(kind="router") }}
+    Two static SVG figures for Context Is King, drawn in the site's colour tokens (sass/site.scss, .cg) so they follow
+    light and dark. Labels come from data/context-graph.toml, by the page language (en, zh, ko). The Markdown copy gets a line instead. -#}
+{%- set l = lang | default(value="en") -%}
+{%- set t = load_data(path="data/context-graph.toml") -%}
+{%- if l in t %}{% set s = t[l] %}{% else %}{% set s = t.en %}{% endif -%}
+{%- set id = "cg-" ~ kind -%}
+{%- if kind == "layer" %}
+<figure class="cg">
+  <svg viewBox="0 0 760 300" role="img" aria-labelledby="{{ id }}-t {{ id }}-d">
+    <title id="{{ id }}-t">{{ s.layer_title }}</title>
+    <desc id="{{ id }}-d">{{ s.layer_desc }}</desc>
+    <defs>
+      <marker id="{{ id }}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cg-head"/></marker>
+    </defs>
+    {#- the assistants, on rented models -#}
+    {%- for k in ["coding", "chat", "voice", "next"] %}
+    {%- set y = 34 + loop.index0 * 52 %}
+    <rect x="30" y="{{ y }}" width="190" height="38" rx="8" class="cg-box{% if k == 'next' %} cg-dashed{% endif %}"/>
+    <text x="125" y="{{ y + 24 }}" class="cg-label" text-anchor="middle">{{ s[k] }}</text>
+    <path d="M330 150 C 280 150, 270 {{ y + 19 }}, 224 {{ y + 19 }}" class="cg-edge" marker-end="url(#{{ id }}-arrow)"/>
+    {%- endfor %}
+    <text x="125" y="268" class="cg-small" text-anchor="middle">{{ s.models }}</text>
+    {#- one command -#}
+    <rect x="330" y="131" width="120" height="38" rx="19" class="cg-accent-box"/>
+    <text x="390" y="155" class="cg-label cg-strong" text-anchor="middle">{{ s.command }}</text>
+    <path d="M512 150 L 454 150" class="cg-edge cg-accent-line" marker-end="url(#{{ id }}-arrow)"/>
+    {#- the context layer: a small graph -#}
+    <rect x="490" y="22" width="250" height="256" rx="18" class="cg-region"/>
+    <text x="615" y="46" class="cg-label cg-strong" text-anchor="middle">{{ s.layer }}</text>
+    <text x="615" y="264" class="cg-small" text-anchor="middle">{{ s.owned }}</text>
+    <line x1="560" y1="90" x2="650" y2="82" class="cg-link"/>
+    <line x1="650" y1="82" x2="700" y2="130" class="cg-link"/>
+    <line x1="560" y1="90" x2="600" y2="140" class="cg-link"/>
+    <line x1="600" y1="140" x2="530" y2="150" class="cg-link"/>
+    <line x1="600" y1="140" x2="670" y2="190" class="cg-link"/>
+    <line x1="700" y1="130" x2="670" y2="190" class="cg-link"/>
+    <line x1="600" y1="140" x2="580" y2="210" class="cg-link"/>
+    <line x1="580" y1="210" x2="640" y2="240" class="cg-link"/>
+    <line x1="670" y1="190" x2="640" y2="240" class="cg-link"/>
+    <line x1="530" y1="150" x2="520" y2="215" class="cg-link"/>
+    <line x1="580" y1="210" x2="520" y2="215" class="cg-link"/>
+    <line x1="650" y1="82" x2="600" y2="140" class="cg-link"/>
+    <circle cx="560" cy="90" r="7" class="cg-node"/>
+    <circle cx="650" cy="82" r="7" class="cg-node"/>
+    <circle cx="700" cy="130" r="7" class="cg-node cg-dashed"/>
+    <circle cx="600" cy="140" r="11" class="cg-hub"/>
+    <circle cx="530" cy="150" r="7" class="cg-node"/>
+    <circle cx="670" cy="190" r="7" class="cg-node"/>
+    <circle cx="580" cy="210" r="7" class="cg-node"/>
+    <circle cx="640" cy="240" r="7" class="cg-node"/>
+    <circle cx="520" cy="215" r="7" class="cg-node cg-dashed"/>
+  </svg>
+  <figcaption>{{ s.layer_caption }}</figcaption>
+</figure>
+{%- elif kind == "router" %}
+<figure class="cg">
+  <svg viewBox="0 0 760 424" role="img" aria-labelledby="{{ id }}-t {{ id }}-d">
+    <title id="{{ id }}-t">{{ s.router_title }}</title>
+    <desc id="{{ id }}-d">{{ s.router_desc }}</desc>
+    <defs>
+      <marker id="{{ id }}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="cg-head"/></marker>
+    </defs>
+    {#- legend -#}
+    <rect x="20" y="16" width="34" height="18" rx="9" class="cg-box"/>
+    <text x="62" y="30" class="cg-small">{{ s.confirmed }}</text>
+    <rect x="20" y="42" width="34" height="18" rx="9" class="cg-box cg-dashed"/>
+    <text x="62" y="56" class="cg-small">{{ s.inferred }}</text>
+    <path d="M20 77 L 54 77" class="cg-edge cg-dashed" marker-end="url(#{{ id }}-arrow)"/>
+    <text x="62" y="82" class="cg-small">{{ s.points }}</text>
+    {#- entry page and core -#}
+    <rect x="320" y="18" width="120" height="34" rx="8" class="cg-accent-box"/>
+    <text x="380" y="40" class="cg-label cg-strong" text-anchor="middle">{{ s.entry }}</text>
+    <line x1="380" y1="52" x2="230" y2="96" class="cg-link"/>
+    <rect x="170" y="96" width="120" height="32" rx="16" class="cg-box"/>
+    <text x="230" y="117" class="cg-label" text-anchor="middle">{{ s.style }}</text>
+    <line x1="380" y1="52" x2="380" y2="96" class="cg-link"/>
+    <rect x="320" y="96" width="120" height="32" rx="16" class="cg-box"/>
+    <text x="380" y="117" class="cg-label" text-anchor="middle">{{ s.rules }}</text>
+    <line x1="380" y1="52" x2="530" y2="96" class="cg-link"/>
+    <rect x="470" y="96" width="120" height="32" rx="16" class="cg-box"/>
+    <text x="530" y="117" class="cg-label" text-anchor="middle">{{ s.axioms }}</text>
+    {#- a small lock on the axioms -#}
+    <rect x="598" y="107" width="12" height="10" rx="2" class="cg-lock"/>
+    <path d="M600.5 107 v-3 a3.5 3.5 0 0 1 7 0 v3" class="cg-lock-shackle"/>
+    {#- context A, this session -#}
+    <rect x="20" y="152" width="345" height="236" rx="16" class="cg-region"/>
+    <text x="40" y="176" class="cg-label cg-strong">{{ s.ctx_a }}</text>
+    <line x1="230" y1="128" x2="110" y2="200" class="cg-link"/>
+    <line x1="380" y1="128" x2="260" y2="200" class="cg-link"/>
+    <rect x="50" y="200" width="120" height="32" rx="16" class="cg-box"/>
+    <text x="110" y="221" class="cg-label" text-anchor="middle">{{ s.project }}</text>
+    <rect x="200" y="200" width="120" height="32" rx="16" class="cg-box"/>
+    <text x="260" y="221" class="cg-label" text-anchor="middle">{{ s.project }}</text>
+    <line x1="110" y1="232" x2="185" y2="262" class="cg-link"/>
+    <line x1="260" y1="232" x2="185" y2="262" class="cg-link"/>
+    <rect x="125" y="262" width="120" height="32" rx="16" class="cg-box cg-dashed"/>
+    <text x="185" y="283" class="cg-label" text-anchor="middle">{{ s.lesson }}</text>
+    <rect x="18" y="334" width="104" height="34" rx="3" class="cg-doc"/>
+    <text x="70" y="355" class="cg-small" text-anchor="middle">{{ s.readme }}</text>
+    <rect x="133" y="334" width="104" height="34" rx="3" class="cg-doc"/>
+    <text x="185" y="355" class="cg-small" text-anchor="middle">{{ s.decisions }}</text>
+    <rect x="248" y="334" width="104" height="34" rx="3" class="cg-doc"/>
+    <text x="300" y="355" class="cg-small" text-anchor="middle">{{ s.status }}</text>
+    <path d="M95 232 L 72 330" class="cg-edge cg-dashed" marker-end="url(#{{ id }}-arrow)"/>
+    <path d="M185 294 L 185 330" class="cg-edge cg-dashed" marker-end="url(#{{ id }}-arrow)"/>
+    <path d="M280 232 L 298 330" class="cg-edge cg-dashed" marker-end="url(#{{ id }}-arrow)"/>
+    {#- the wall -#}
+    <line x1="380" y1="148" x2="380" y2="392" class="cg-wall"/>
+    {#- context B, out of reach -#}
+    <g class="cg-faded">
+      <rect x="395" y="152" width="345" height="236" rx="16" class="cg-region"/>
+      <text x="415" y="176" class="cg-label cg-strong">{{ s.ctx_b }}</text>
+      <rect x="425" y="200" width="120" height="32" rx="16" class="cg-box"/>
+      <text x="485" y="221" class="cg-label" text-anchor="middle">{{ s.project }}</text>
+      <rect x="575" y="200" width="140" height="32" rx="16" class="cg-box cg-dashed"/>
+      <text x="645" y="221" class="cg-label" text-anchor="middle">{{ s.question }}</text>
+      <line x1="545" y1="216" x2="575" y2="216" class="cg-link"/>
+      <rect x="433" y="334" width="104" height="34" rx="3" class="cg-doc"/>
+      <text x="485" y="355" class="cg-small" text-anchor="middle">{{ s.readme }}</text>
+      <path d="M485 232 L 485 330" class="cg-edge cg-dashed" marker-end="url(#{{ id }}-arrow)"/>
+    </g>
+    <text x="380" y="414" class="cg-small cg-wall-label" text-anchor="middle">{{ s.wall }}</text>
+  </svg>
+  <figcaption>{{ s.router_caption }}</figcaption>
+</figure>
+{%- endif %}
