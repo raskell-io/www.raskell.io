@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-01T09:14:18+00:00",
+ "generated": "2026-12-01T18:53:25+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -1201,6 +1201,7 @@
     "programming-languages"
    ],
    "narrower": [
+    "lean",
     "type-systems"
    ],
    "filed": {
@@ -1828,6 +1829,22 @@
     "article": 1,
     "project": 1,
     "work": 5
+   }
+  },
+  {
+   "slug": "lean",
+   "id": "t:lean",
+   "name": "Lean",
+   "kind": "technology",
+   "description": "A functional programming language and proof assistant with a small trusted kernel: statements are types, proofs are programs, and a specification can be checked.",
+   "url": "https://raskell.io/tags/lean/",
+   "markdown": "https://raskell.io/tags/lean.md",
+   "broader": [
+    "formal-methods"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
    }
   },
   {

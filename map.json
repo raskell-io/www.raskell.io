@@ -2,18 +2,18 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-01T09:14:18+00:00",
+ "generated": "2026-12-01T18:53:25+00:00",
  "description": "Articles, notes, talks, datasets, photos, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 571,
-  "links": 2718,
+  "nodes": 572,
+  "links": 2720,
   "kinds": {
    "article": 61,
    "note": 82,
    "talk": 1,
    "dataset": 2,
-   "tag": 176,
+   "tag": 177,
    "series": 2,
    "category": 1,
    "project": 32,
@@ -23,8 +23,8 @@
    "hub": 6
   },
   "relations": {
-   "about": 1698,
-   "broader": 230,
+   "about": 1699,
+   "broader": 231,
    "part_of": 14,
    "in_category": 7,
    "links_to": 417,
@@ -561,7 +561,7 @@
    "date": "2026-05-07",
    "minutes": 27,
    "markdown": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines.md",
-   "degree": 19
+   "degree": 20
   },
   {
    "id": "a:/articles/patents-per-capita-is-a-vanity-metric/",
@@ -2355,7 +2355,7 @@
    "description": "Proofs, verification, and types as specifications, especially once machines write the code.",
    "topic_kind": "concept",
    "pages": 5,
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "t:fractals",
@@ -2675,6 +2675,17 @@
    "topic_kind": "concept",
    "pages": 1,
    "degree": 8
+  },
+  {
+   "id": "t:lean",
+   "kind": "tag",
+   "label": "Lean",
+   "url": "https://raskell.io/tags/lean/",
+   "meta": "Technology · 1 page",
+   "description": "A functional programming language and proof assistant with a small trusted kernel: statements are types, proofs are programs, and a specification can be checked.",
+   "topic_kind": "technology",
+   "pages": 1,
+   "degree": 2
   },
   {
    "id": "t:legibility",
@@ -9844,6 +9855,16 @@
   {
    "source": "t:languages",
    "target": "t:literature",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/articles/semantic-artifacts-and-meaning-engines/",
+   "target": "t:lean",
+   "rel": "about"
+  },
+  {
+   "source": "t:lean",
+   "target": "t:formal-methods",
    "rel": "broader"
   },
   {

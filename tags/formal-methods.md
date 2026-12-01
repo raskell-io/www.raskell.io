@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/formal-methods/
 graph_id: t:formal-methods
 broader: [programming-languages]
-narrower: [type-systems]
+narrower: [lean, type-systems]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -20,6 +20,7 @@ Proofs, verification, and types as specifications, especially once machines writ
 
 ## Narrower topics
 
+- [Lean](https://raskell.io/tags/lean.md): A functional programming language and proof assistant with a small trusted kernel: statements are types, proofs are programs, and a specification can be checked.
 - [Type systems](https://raskell.io/tags/type-systems.md): Types as a cheap, mechanical proof that code does what it says, and why they matter more once machines write the code.
 
 ## Articles

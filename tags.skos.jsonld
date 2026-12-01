@@ -3000,6 +3000,9 @@
    ],
    "skos:narrower": [
     {
+     "@id": "https://raskell.io/tags/lean/"
+    },
+    {
      "@id": "https://raskell.io/tags/type-systems/"
     }
    ]
@@ -4477,6 +4480,47 @@
    "skos:broader": [
     {
      "@id": "https://raskell.io/tags/literature/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/lean/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Lean",
+     "@language": "en"
+    },
+    {
+     "@value": "Lean",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Lean",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "lean",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A functional programming language and proof assistant with a small trusted kernel: statements are types, proofs are programs, and a specification can be checked.",
+     "@language": "en"
+    },
+    {
+     "@value": "一门函数式编程语言兼证明助手，有一个小而可信的内核：命题是类型，证明是程序，规约可以被检查。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "작고 신뢰할 수 있는 커널을 갖춘 함수형 프로그래밍 언어이자 증명 보조기입니다. 명제는 타입이고 증명은 프로그램이며, 명세를 검사할 수 있습니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/formal-methods/"
     }
    ]
   },
