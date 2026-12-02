@@ -24,6 +24,7 @@ The city this site is written from, on the Rhine where Switzerland meets France 
 
 ## Articles
 
+- [The Spec the Agent Does Not Write](https://raskell.io/articles/the-spec-the-agent-does-not-write.md) (2026-12-02): Two lunches with the founders of mynatix, a Basel compiler startup, on why compilers matter again when agents write the code: for speed, and for proof.
 - [Patents Per Capita Is a Vanity Metric](https://raskell.io/articles/patents-per-capita-is-a-vanity-metric.md) (2026-05-01): Switzerland tops the Global Innovation Index for the fifteenth year running. As an engineer, that should make you suspicious of the metric, not proud of the country.
 
 ## Talks

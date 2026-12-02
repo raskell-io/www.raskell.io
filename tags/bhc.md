@@ -19,6 +19,10 @@ The Basel Haskell Compiler, a clean-slate Haskell compiler written in Rust that 
 - [Compilers](https://raskell.io/tags/compilers.md): Turning programs into other programs: parsers, interpreters, type checkers, and code generation.
 - [Basel](https://raskell.io/tags/basel.md): The city this site is written from, on the Rhine where Switzerland meets France and Germany: its pharmaceutical cluster, and the thinkers who lived there, Nietzsche as a professor, Hesse as a child and a bookseller, Jung as a medical student.
 
+## Articles
+
+- [The Spec the Agent Does Not Write](https://raskell.io/articles/the-spec-the-agent-does-not-write.md) (2026-12-02): Two lunches with the founders of mynatix, a Basel compiler startup, on why compilers matter again when agents write the code: for speed, and for proof.
+
 ## Notes
 
 - [Harness types in the compiler](https://raskell.io/notes/harness-types-in-the-compiler.md) (2026-11-20): NVIDIA's NOOA makes an agent a Python object with typed contracts. A language that enforces types could make the harness a compiler primitive. An open question.

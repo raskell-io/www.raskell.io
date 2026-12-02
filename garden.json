@@ -1,19 +1,19 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-01T22:39:51+00:00",
+ "generated": "2026-12-02T05:10:53+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "article": 54,
+  "article": 55,
   "review": 7,
   "note": 82,
   "talk": 1,
   "dataset": 2,
   "work": 170,
   "project": 32,
-  "photo": 10,
+  "photo": 11,
   "topic": 177,
-  "link": 878
+  "link": 900
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -24,6 +24,23 @@
   "data": "https://raskell.io/data/"
  },
  "items": [
+  {
+   "kind": "article",
+   "title": "The Spec the Agent Does Not Write",
+   "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/",
+   "description": "Two lunches with the founders of mynatix, a Basel compiler startup, on why compilers matter again when agents write the code: for speed, and for proof.",
+   "date": "2026-12-02",
+   "topics": [
+    "formal-methods",
+    "lean",
+    "compilers",
+    "bhc",
+    "ai-engineering",
+    "context-engineering",
+    "basel"
+   ],
+   "meta": "21 min"
+  },
   {
    "kind": "article",
    "title": "Context Is King: The Layer That Makes a Model Yours",
@@ -716,7 +733,7 @@
     "compilers",
     "type-systems"
    ],
-   "meta": "7 min"
+   "meta": "8 min"
   },
   {
    "kind": "article",
@@ -5158,6 +5175,20 @@
    "image": "https://raskell.io/how-i-work-these-days-desk.avif"
   },
   {
+   "kind": "photo",
+   "title": "Four men smile into the camera at a long table with white tablecloths in a wood-panelled restaurant, plates and a bread basket between them, the busy room behind them blurred.",
+   "url": "https://raskell.io/gallery/#the-spec-the-agent-does-not-write-lunch",
+   "description": "Lunch at Restaurant Aeschenplatz with the mynatix team, and not a free table in the room.",
+   "date": "2026-12",
+   "topics": [
+    "compilers",
+    "formal-methods",
+    "basel"
+   ],
+   "meta": "Basel · December 2026",
+   "image": "https://raskell.io/the-spec-the-agent-does-not-write-lunch.avif"
+  },
+  {
    "kind": "topic",
    "title": "Abstraction",
    "url": "https://raskell.io/tags/abstraction/",
@@ -6600,6 +6631,10 @@
    "reference": true,
    "cited_in": [
     {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    },
+    {
      "title": "The Constraint Moves: A Day at Agentic Engineering Days Zurich",
      "url": "https://raskell.io/articles/agentic-engineering-days-zurich-2026/"
     },
@@ -6909,6 +6944,27 @@
     {
      "title": "How I Work These Days",
      "url": "https://raskell.io/articles/how-i-work-these-days/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "arcanist.sh manifesto",
+   "url": "https://arcanist.sh/manifesto/",
+   "domain": "arcanist.sh",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    },
+    {
+     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
+     "url": "https://raskell.io/articles/almost-irrelevant/"
+    },
+    {
+     "title": "The Proof You Only Have to Write Once",
+     "url": "https://raskell.io/articles/the-proof-you-only-have-to-write-once/"
     }
    ]
   },
@@ -7305,6 +7361,23 @@
   },
   {
    "kind": "link",
+   "title": "The commons",
+   "url": "https://arcanist.sh/commons/",
+   "domain": "arcanist.sh",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    },
+    {
+     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
+     "url": "https://raskell.io/articles/almost-irrelevant/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "hx",
    "url": "https://arcanist.sh/hx/",
    "domain": "arcanist.sh",
@@ -7317,23 +7390,6 @@
     {
      "title": "The Last Programming Language Might Not Be for Humans",
      "url": "https://raskell.io/articles/what-programming-languages-become-when-ai-writes-the-code/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "arcanist.sh",
-   "url": "https://arcanist.sh/manifesto/",
-   "domain": "arcanist.sh",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
-     "url": "https://raskell.io/articles/almost-irrelevant/"
-    },
-    {
-     "title": "The Proof You Only Have to Write Once",
-     "url": "https://raskell.io/articles/the-proof-you-only-have-to-write-once/"
     }
    ]
   },
@@ -7929,6 +7985,23 @@
     {
      "title": "What Zentinel Is Really Optimizing For",
      "url": "https://raskell.io/articles/what-zentinel-is-really-optimizing-for/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "homepage",
+   "url": "https://lean-lang.org/",
+   "domain": "lean-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    },
+    {
+     "title": "Source Code Is the New Assembly",
+     "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
     }
    ]
   },
@@ -9188,6 +9261,45 @@
   },
   {
    "kind": "link",
+   "title": "concurrent, not parallel",
+   "url": "https://arcanist.sh/bhc/blog/threads-honestly/",
+   "domain": "arcanist.sh",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Numeric performance",
+   "url": "https://arcanist.sh/bhc/numeric/",
+   "domain": "arcanist.sh",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Runtime profiles",
+   "url": "https://arcanist.sh/bhc/profiles/",
+   "domain": "arcanist.sh",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "where bhc stands",
    "url": "https://arcanist.sh/bhc/status/",
    "domain": "arcanist.sh",
@@ -9240,14 +9352,14 @@
   },
   {
    "kind": "link",
-   "title": "the commons",
-   "url": "https://arcanist.sh/commons/",
+   "title": "arcanist.sh glossary",
+   "url": "https://arcanist.sh/glossary/",
    "domain": "arcanist.sh",
    "reference": true,
    "cited_in": [
     {
-     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
-     "url": "https://raskell.io/articles/almost-irrelevant/"
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
     }
    ]
   },
@@ -9534,6 +9646,19 @@
     {
      "title": "Agent Experience: The Third Reader of Everything You Build",
      "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "How We Built Cedar: A Verification-Guided Approach",
+   "url": "https://arxiv.org/abs/2407.01688",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
     }
    ]
   },
@@ -9890,6 +10015,19 @@
   },
   {
    "kind": "link",
+   "title": "Lean into verified software development",
+   "url": "https://aws.amazon.com/blogs/opensource/lean-into-verified-software-development/",
+   "domain": "aws.amazon.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Announcing Backstage",
    "url": "https://backstage.io/blog/2020/03/16/announcing-backstage/",
    "domain": "backstage.io",
@@ -10137,6 +10275,19 @@
   },
   {
    "kind": "link",
+   "title": "Formal verification of a realistic compiler",
+   "url": "https://cacm.acm.org/magazines/2009/7/32099-formal-verification-of-a-realistic-compiler/fulltext",
+   "domain": "cacm.acm.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "The Computer for the 21st Century",
    "url": "https://calmtech.com/papers/computer-for-the-21st-century",
    "domain": "calmtech.com",
@@ -10314,6 +10465,19 @@
     {
      "title": "The Bottleneck Is Data, and Europe Is Sitting on It",
      "url": "https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "CompCert",
+   "url": "https://compcert.org/",
+   "domain": "compcert.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
     }
    ]
   },
@@ -10704,6 +10868,19 @@
     {
      "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
      "url": "https://raskell.io/articles/almost-irrelevant/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Using Read-After-Read Dependencies to Control Task-Granularity",
+   "url": "https://dl.acm.org/doi/10.1145/3659914.3659921",
+   "domain": "dl.acm.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
     }
    ]
   },
@@ -12061,6 +12238,19 @@
   },
   {
    "kind": "link",
+   "title": "Hammering Man",
+   "url": "https://en.wikipedia.org/wiki/Hammering_Man",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Hanabi",
    "url": "https://en.wikipedia.org/wiki/Hanabi_(card_game)",
    "domain": "en.wikipedia.org",
@@ -12238,6 +12428,19 @@
     {
      "title": "All beginning is Haskell",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Lean (proof assistant)",
+   "url": "https://en.wikipedia.org/wiki/Lean_(proof_assistant)",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
     }
    ]
   },
@@ -14570,14 +14773,66 @@
   },
   {
    "kind": "link",
-   "title": "Lean",
-   "url": "https://lean-lang.org/",
+   "title": "Lean FRO",
+   "url": "https://lean-lang.org/fro/about",
    "domain": "lean-lang.org",
-   "reference": false,
+   "reference": true,
    "cited_in": [
     {
-     "title": "Source Code Is the New Assembly",
-     "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Learn Lean",
+   "url": "https://lean-lang.org/learn/",
+   "domain": "lean-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Use cases",
+   "url": "https://lean-lang.org/use-cases/",
+   "domain": "lean-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Lean community",
+   "url": "https://leanprover-community.github.io/",
+   "domain": "leanprover-community.github.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Mathlib",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/",
+   "domain": "leanprover-community.github.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
     }
    ]
   },
@@ -14981,6 +15236,58 @@
     {
      "title": "The Original Data Company",
      "url": "https://raskell.io/articles/the-original-data-company/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "mynatix",
+   "url": "https://mynatix.com/",
+   "domain": "mynatix.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Company",
+   "url": "https://mynatix.com/company/",
+   "domain": "mynatix.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Core areas",
+   "url": "https://mynatix.com/core-areas/",
+   "domain": "mynatix.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "technology page",
+   "url": "https://mynatix.com/technology/",
+   "domain": "mynatix.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
     }
    ]
   },
@@ -16429,6 +16736,19 @@
   },
   {
    "kind": "link",
+   "title": "seL4: Formal Verification of an OS Kernel",
+   "url": "https://trustworthy.systems/publications/papers/Klein_EHACDEEKNSTW_09.pdf",
+   "domain": "trustworthy.systems",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Turso",
    "url": "https://turso.tech/",
    "domain": "turso.tech",
@@ -17022,6 +17342,19 @@
     {
      "title": "The Original Data Company",
      "url": "https://raskell.io/articles/the-original-data-company/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Restaurant Aeschenplatz",
+   "url": "https://www.basel.com/en/restaurants-nightlife/aeschenplatz-91ca436272",
+   "domain": "basel.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
     }
    ]
   },
