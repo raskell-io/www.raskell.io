@@ -7,6 +7,9 @@ description = "Two lunches with the founders of mynatix, a Basel compiler startu
 tags = ["formal-methods", "lean", "compilers", "bhc", "ai-engineering", "context-engineering", "basel"]
 
 [extra]
+hero = "bleed"
+cover = "covers/the-spec-the-agent-does-not-write.avif"
+image = "the-spec-the-agent-does-not-write.avif"
 author = "Raffael"
 +++
 
