@@ -52,7 +52,7 @@ This series builds a small agent in TypeScript, one piece per part, and every pa
 
 All of that assumes one thing nobody wrote down: that a run finishes in the process that started it. The loop holds the conversation in an array. If the process dies in turn six, the array dies with it, and the only way forward is to start again from turn one. That means paying for turns one to five a second time, hoping the model takes the same path, and running every tool again, including the ones that changed something.
 
-Processes die all the time. A deploy restarts the container. The machine runs out of memory. The laptop lid closes. A provider times out in the middle of a turn. And some runs are meant to stop: when an agent needs a person to approve something, the honest answer is often "tomorrow", and no process should sit in memory for a day waiting for it.
+Processes die all the time: a deploy restarts the container, the machine runs out of memory, the laptop lid closes, or a provider times out in the middle of a turn. And some runs are meant to stop: when an agent needs a person to approve something, the honest answer is often "tomorrow", and no process should sit in memory for a day waiting for it.
 
 This part makes a run outlive the process running it. Every model response and every tool result goes into a journal on disk before the run acts on it, and a run can be resumed from that journal at any time, by any process. The code is at tag [`post-11`](https://github.com/raskell-io/the-agent-platform-handbook/tree/post-11).
 
@@ -78,7 +78,7 @@ Side effects repeat. If turn three wrote a memory, sent a message, or opened a t
 
 The wait is lost. A run that was waiting for a person has nowhere to wait except in memory. Kill the process and the question it asked is gone, along with everything that led up to it.
 
-A journal fixes the first three, and turns the fourth from a problem into a feature.
+A journal fixes the first three, and turns the fourth into something a run can do on purpose.
 
 ## The shape of it
 
@@ -132,7 +132,7 @@ append(entry: Entry): void {
 }
 ```
 
-A crash can still land in the middle of a write and leave half a line at the end of the file. Every line before it was flushed whole, so reading the journal stops at the first line that does not parse. The torn step is simply not in the journal, and the resume does it again.
+A crash can still land in the middle of a write and leave half a line at the end of the file. Every line before it was flushed whole, so reading the journal stops at the first line that does not parse. The torn step is not in the journal, and the resume does it again.
 
 A file per run is the smallest thing that works, and it is honest about where it stops working: one machine, one disk. Moving the journal to a database table, or to a service built for it, changes `append` and `open` and nothing else.
 
@@ -164,7 +164,7 @@ const r = await once(journal, "model", `turn ${i + 1}`, async () => {
 
 So does every tool call, keyed by the `tool_use` id the model gave it. The keys are what make replay work. A key has to come out the same on every replay, and both do: the turn number because the loop counts the same way, the tool call id because it comes from a model response that was itself read back from the journal.
 
-That is also the answer to the question every durable execution system has to answer, which is what to do about nondeterminism. Temporal asks you to write workflow code that is deterministic and to push everything that is not, network calls, clocks, random numbers, into activities whose results get recorded. An agent loop has one big source of nondeterminism, the model, and it already sits behind a single call. Record that call, and the loop around it becomes deterministic: given the same recorded responses, it builds the same messages, asks for the same tools, with the same ids, in the same order. The replay does not have to hope the model repeats itself, because the model is not asked.
+The keys also settle what every durable execution system has to decide: what to do about nondeterminism. Temporal asks you to write workflow code that is deterministic and to push everything that is not, network calls, clocks, random numbers, into activities whose results get recorded. An agent loop has one big source of nondeterminism, the model, and it already sits behind a single call. Record that call, and the loop around it becomes deterministic: given the same recorded responses, it builds the same messages, asks for the same tools, with the same ids, in the same order. The replay does not have to hope the model repeats itself, because the model is not asked.
 
 Two consequences follow. A replay costs nothing: the recorded responses come from a file, with no tokens and no latency. The budget from part eight still counts them, because the ledger adds each replayed turn's recorded cost back in; a run that was interrupted at forty cents of a fifty-cent ceiling does not get a fresh fifty cents by crashing. And a replay reproduces decisions, not the world. If a file changed on disk between the crash and the resume, the replayed turns still see the old content they read the first time, and the first live turn after them sees the new one. That is the right behavior, because the replayed turns already acted on what they saw, but it is worth knowing when a resumed run surprises you.
 
@@ -172,7 +172,7 @@ Two consequences follow. A replay costs nothing: the recorded responses come fro
 
 There is one window `once` cannot close: after a tool has done its work and before its result is in the journal. A crash there means the journal has no record of the call, so the resume makes it again. Every durable execution system has this window, and the name for the guarantee it leaves you is at-least-once: a step runs one or more times, never zero, and usually once.
 
-The fix is not in the journal, it is in the tools. A tool with side effects has to be safe to run twice. `memory_write` already is, because it writes a memory by name, and writing the same memory twice leaves the same file. A tool that charges a card or sends an email has to be made safe, and the usual way is an idempotency key: the tool passes a unique id with the request, and the receiving system ignores a second request with an id it has already seen. Stripe's API works exactly [this way](https://docs.stripe.com/api/idempotent_requests). The `tool_use` id the model assigns to each call is a ready-made key, stable across replays, and a tool that forwards it downstream gets exactly-once effects out of an at-least-once loop.
+The fix belongs in the tools. A tool with side effects has to be safe to run twice. `memory_write` already is, because it writes a memory by name, and writing the same memory twice leaves the same file. A tool that charges a card or sends an email has to be made safe, and the usual way is an idempotency key: the tool passes a unique id with the request, and the receiving system ignores a second request with an id it has already seen. Stripe's API works exactly [this way](https://docs.stripe.com/api/idempotent_requests). The `tool_use` id the model assigns to each call is a ready-made key, stable across replays, and a tool that forwards it downstream gets exactly-once effects out of an at-least-once loop.
 
 ## Waiting for a person
 
@@ -204,7 +204,7 @@ if (pending.length > 0 && approvals === "wait") {
 
 `bun agent.ts approve <run-id>` appends a decision for each open wait, and `deny` appends a refusal, which the model sees as an error result on that call and has to work around. Then `bun agent.ts resume <run-id>` replays the run up to the waiting turn, finds the decision, and carries on live. Between the stop and the resume there is no process at all. The run is a file, and it can wait a minute or a month.
 
-This is the part I find most useful in practice, because it removes a false choice. Without durability, an agent either does everything without asking, or keeps a process alive while it asks, which is fragile and does not scale past a demo. With a journal, asking is just another kind of step.
+This is the part I find most useful in practice, because it removes a false choice. Without durability, an agent either does everything without asking, or keeps a process alive while it asks, which is fragile and does not scale past a demo. With a journal, asking is one more kind of step.
 
 The evaluator from part ten gets one new option for this. An eval run must not wait for a person, and must not change anything a person would have had to approve, so `eval.ts` runs the agent with `approvals: "deny"`, and gives every run a throwaway directory for its journal, the way it already did for memory.
 
@@ -301,7 +301,7 @@ Concurrent resumes are not prevented, as above. And at-least-once remains at-lea
 
 ## Where this lands in the platform
 
-The loop can now route a turn, fail over, stay inside a budget, explain itself, be scored, and survive its process. The run is no longer a variable in memory. It is a file that any process can pick up, and that makes two things possible that were not before: an agent that keeps going after a restart, and an agent that stops on purpose to ask.
+The loop can now route a turn, fail over, stay inside a budget, explain itself, be scored, and survive its process. The run has moved out of memory into a file that any process can pick up, which makes two things possible that were not before: an agent that keeps going after a restart, and an agent that stops on purpose to ask.
 
 Asking raises the next question. When the agent waits for approval, who is asking, and on whose behalf? So far the agent has borrowed the identity of whoever started it: their API key, their file permissions, their name in the logs. The next part gives the agent an identity of its own, with its own credentials, its own permissions, and a person who answers for it.
 
