@@ -131,7 +131,7 @@ This is the part that keeps pulling me back to Haskell.
 
 Functional purity is not just beautiful. It is useful. It makes dependencies visible. It makes transformations local. It reduces the hidden state an agent has to simulate. It gives the compiler more leverage. It gives verification machinery more structure.
 
-And Haskell is verbose in exactly the right places. Not verbose like boilerplate. Verbose like meaning. Type signatures, algebraic data types, explicit transformations, pure functions. These are things an agent can generate, a compiler can check, and a human can audit later when something matters enough to read.
+And Haskell is verbose in exactly the right places. Not verbose like boilerplate. Verbose like meaning. Type signatures, algebraic data types, explicit transformations, pure functions. These are things an agent can generate, a compiler can check, and a human can audit later when something matters enough to read. A parallelising compiler for a language that hides its dependencies has to reconstruct them first; I met one in Basel and wrote about it in [The Spec the Agent Does Not Write](/articles/the-spec-the-agent-does-not-write/).
 
 That is the bet behind BHC and hx.
 

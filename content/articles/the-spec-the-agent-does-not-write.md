@@ -1,7 +1,6 @@
 +++
 title = "The Spec the Agent Does Not Write"
 date = 2026-12-02
-draft = true
 description = "Two lunches with the founders of mynatix, a Basel compiler startup, on why compilers matter again when agents write the code: for speed, and for proof."
 
 [taxonomies]
@@ -11,32 +10,8 @@ tags = ["formal-methods", "lean", "compilers", "bhc", "ai-engineering", "context
 author = "Raffael"
 +++
 
-<!--
-DRAFT NOTES (remove before publish)
-1. Ask Andres before publishing: may I describe the Lean-based spec layer at this level? Nothing about it is on
-   mynatix.com (checked 2026-12-01: no mention of Lean, specification, verification or coding agents). Send him the
-   draft; adjust or cut the section "A spec beside the code" to what he is comfortable with.
-2. The intern is Salah Eddine Al Khiati, research intern at mynatix from EPFL (identified by Raffael on LinkedIn,
-   2026-12-01; not listed on mynatix.com). Ask whether he is happy to be named.
-3. Christian C. Moesch also holds a political office in Basel. Left out on purpose (no politics on the blog).
-4. TODO sections are Raffael's: what was concluded about market fit, and the lunch conversation. Also confirm the
-   account of the apero (what Andres picked up on).
-5. bhc claims are kept to what arcanist.sh says today (checked 2026-12-01): threads are concurrent, not parallel;
-   numeric parallel loops are designed but not wired into native output; bhc-verifier checks that packages build,
-   nothing more; solver-backed refinements and Lean appear only in the draft commons RFC. Keep it that way.
-6. Facts checked 2026-12-01: mynatix.com (home, company, technology, core areas, news, imprint), the PASC24 listing,
-   arcanist.sh (manifesto, bhc pages, profiles, numeric, status, blog), Wikipedia and basel.com on the Hammering Man.
-7. Hero prompt, translations, social posts.
-8. The lunch photo (static/the-spec-the-agent-does-not-write-lunch.avif, made with `mise run photo`: 2:1, 1600 px,
-   in the tritone, stripped of metadata; register it with graded = true): ask the three whether
-   they are happy to be in it. Other diners are recognisable in the background; blur them before publishing, or
-   accept it. Names left to right for the caption, if wanted. Register it in data/gallery.toml when publishing
-   (page = this article), not before.
--->
 
 On 10 June I gave a short talk at [IT's ABOUT TECH #13](/talks/iat-13-basel/) in the Aula of the FHNW in Basel, about how I stopped writing most of my code. One slide lists the projects I work on in the evenings, and one of them is the [Basel Haskell Compiler](https://arcanist.sh/bhc/). At the apero afterwards, Andres Gartmann came over to one of the standing tables, and of everything I had mentioned, the compiler was what he wanted to talk about.
-
-<!-- TODO (Raffael): confirm or correct, in a sentence or two, what Andres picked up on and what he said first. -->
 
 Andres builds compilers too, with a company of his own, [mynatix](https://mynatix.com/), a few steps from my office on Aeschenplatz, under Jonathan Borofsky's *Hammering Man*. Since then we have had lunch twice. The first time he told me about his compiler. Yesterday, in his office, with his co-founder Christian C. Moesch and Salah Eddine Al Khiati, a research intern from EPFL, he showed me something new. Both conversations were about the same question, from two sides: what is a compiler for, now that a growing share of the code it compiles was not written by a person?
 
@@ -56,7 +31,7 @@ head :: [a] -> a
 head :: NonEmpty a -> a
 ```
 
-With the second, an agent cannot write code that takes the head of an empty list: the program does not compile until it has shown, in the types, that the list has an element. A whole class of crash is gone, and nobody had to review for it. But look at what a type does not say. `sort :: Ord a => [a] -> [a]` is satisfied by a function that returns the empty list for every input. The type knows the shape of the answer, not whether it is sorted or contains the same elements. Haskell's types rule out more than most languages', and they still stop well short of what the code is for. Everything beyond that point is left to tests, which, when an agent writes them, check what the agent believed.
+With the second, an agent cannot write code that takes the head of an empty list: the program does not compile until it has shown, in the types, that the list has an element. A whole class of crash is gone, and nobody had to review for it. A type does not say everything, though. `sort :: Ord a => [a] -> [a]` is satisfied by a function that returns the empty list for every input. The type knows the shape of the answer, not whether it is sorted or contains the same elements. Haskell's types rule out more than most languages', and they still stop well short of what the code is for. Everything beyond that point is left to tests, which, when an agent writes them, check what the agent believed.
 
 That is the correctness side. Andres came at it from the other one.
 
@@ -84,7 +59,7 @@ for (i = 0; i < n; i++) b[i] = g(x[i]);
 
 We talked about it over lunch at [Restaurant Aeschenplatz](https://www.basel.com/en/restaurants-nightlife/aeschenplatz-91ca436272), and what struck me was how close it sits to the reason I like Haskell. Parallelising a program is mostly a question of dependencies: what has to wait for what. In most languages that is buried in shared mutable state, and the compiler has to dig it out, conservatively, before it dares to split anything. In [The Field Exists Now](/articles/the-field-exists-now/) I wrote that functional purity makes dependencies visible and gives the compiler more to work with. Both halves of that apply here. What a pure language makes explicit for the person reading it, a compiler like LAYCOS has to reconstruct for a language that hides it.
 
-BHC is not there, and I would rather say so plainly. Its threads today are [concurrent, not parallel](https://arcanist.sh/bhc/blog/threads-honestly/); they interleave on one core, because parallel execution waits on a real garbage collector and an audit of shared state. Its `numeric` profile is designed for strict, fused, unboxed code with SIMD and parallel loops, and the [numeric page](https://arcanist.sh/bhc/numeric/) is honest that native code does not use those parallel loops yet. Talking to someone who has spent years on exactly the part I have postponed was humbling and useful in equal measure.
+BHC is not there. Its threads today are [concurrent, not parallel](https://arcanist.sh/bhc/blog/threads-honestly/); they interleave on one core, because parallel execution waits on a real garbage collector and an audit of shared state. Its `numeric` profile is designed for strict, fused, unboxed code with SIMD and parallel loops, and the [numeric page](https://arcanist.sh/bhc/numeric/) is honest that native code does not use those parallel loops yet. Talking to someone who has spent years on exactly the part I have postponed was useful, and a little humbling.
 
 ## The second lunch: a spec beside the code
 
@@ -105,7 +80,7 @@ Two lines that say what a suite of example-based tests only samples. The functio
 
 None of this is new as an idea. [CompCert](https://compcert.org/), a C compiler whose correctness Xavier Leroy's team proved in Coq starting in 2005, and [seL4](https://trustworthy.systems/publications/papers/Klein_EHACDEEKNSTW_09.pdf), the microkernel whose functional correctness was proved in Isabelle/HOL and published in 2009, showed that a specification and a machine-checked proof can stand behind real systems software. They also showed the price: a handful of experts, for years, for one program. The closest precedent for what mynatix showed me is more recent. AWS built its authorisation language Cedar with what its team calls [verification-guided development](https://arxiv.org/abs/2407.01688): an executable model of each core component in Lean, proofs of its key properties, production code in Rust, and differential random testing that runs millions of inputs through both and compares the answers. The proofs found four bugs, the testing twenty-one more, and a new version is not released unless its model, proofs and tests are up to date. The spec stands beside the code, in another language, and gates the release. What agents change is the economics: if a model writes the implementation, the expensive human work shrinks to the part that was always the point, saying precisely what the code must do.
 
-It is also a different answer to the same problem from the one I am building, and the difference is instructive.
+It is also a different answer to the same problem from the one I am building.
 
 | | Checking inside the language (BHC) | Checking beside the language (mynatix, as shown to me) |
 |---|---|---|
@@ -123,9 +98,7 @@ The hard questions are the old ones of formal methods, and they do not go away b
 
 Lean is worth a short detour, because most programmers have heard the name and few have looked inside. Leonardo de Moura started it at Microsoft Research; the first commit to its repository is from July 2013. He had worked on automated reasoning for years before, and he is now at AWS. Lean 3, in 2017, was the first version stable enough for wide use, and around it grew Mathlib, a library of formalised mathematics started the same year that had passed 210,000 theorems and 100,000 definitions by May 2025. Lean 4 is a rewrite, begun in 2018 and officially released in 2023, and it is written largely in Lean itself. Since 2023 a non-profit, the [Lean FRO](https://lean-lang.org/fro/about), founded by de Moura and Sebastian Ullrich, has carried its development.
 
-Underneath is a dependent type theory, the calculus of constructions with inductive types, in which a statement is a type and a proof is a program of that type. A small trusted kernel checks every proof down to that foundation, so you do not have to trust the clever automation that found a proof, only the kernel that accepts it. And Lean is a real programming language as well as a proof assistant: it compiles to native code, and the [homepage](https://lean-lang.org/) makes the point that you write proofs in the same language as your program, with no separate spec language.
-
-Here is what that looks like:
+Underneath is a dependent type theory, the calculus of constructions with inductive types, in which a statement is a type and a proof is a program of that type. A small trusted kernel checks every proof down to that foundation, so you do not have to trust the clever automation that found a proof, only the kernel that accepts it. And Lean is a real programming language as well as a proof assistant: it compiles to native code, and the [homepage](https://lean-lang.org/) makes the point that you write proofs in the same language as your program, with no separate spec language. A definition and a theorem about it:
 
 ```lean
 -- a definition, as in any functional language
@@ -162,28 +135,26 @@ It will not replace the Markdown, and I would distrust anyone who claims it will
 
 ## Who buys it
 
-<!-- TODO (Raffael): what we ping-ponged about market fit, and where we landed. Candidates I would name myself,
-     to confirm or cut: regulated industries where a reviewer has to sign off on code nobody typed (finance,
-     insurance, medical devices, avionics); hardware and high-level synthesis, which mynatix already works in;
-     and platform teams that let agents change code at scale and want a gate that does not depend on the agent. -->
+A checker nobody is obliged to run does not get run, so the question of who pays decides more than the technology does. What follows is my own reading, not mynatix's plan: three places I would look first.
+
+The first is regulated software, where someone has to sign off on code: banks, insurers, medical devices, avionics. These industries already pay for reviews, audits and certification, and agents make the signature harder to give, because the person signing did not write the code and cannot read all of it. A spec a reviewer can read, with a checker that shows the code meets it, is evidence an auditor could accept. Whether auditors will is a separate question, and auditors move slowly.
+
+The second is hardware. High-level synthesis and chip design are among mynatix's core areas, and there a bug found after tape-out costs a new run of silicon, so formal verification already has a line in the budget. Specifications are not a new idea to sell there; a checker that works with designs an agent produced might be.
+
+The third is closer to my own days: platform teams that let agents change code across many repositories and want a gate that does not depend on the agent having understood the task. Today that gate is review and CI. A spec is a stronger one, but someone has to write it, and that cost settles the question. If a model can draft the spec and a person can review it in a fraction of the time the code would take, the sums work. If every spec needs a Lean expert, they do not, and the market shrinks to the few teams that already employ one.
 
 ## Lunch, and the fabric of reality
 
-Then we crossed the square, and the restaurant was full to the brim. <!-- TODO (Raffael): the conversation.
-Innovation in Switzerland, Europe and the rest of the world (my take on capital and risk is in
-[A billion without a plan](/notes/a-billion-without-a-plan/)); what makes a startup work (and the friend's view in
-[Citizen entrepreneurs](/notes/citizen-entrepreneurs/)); philosophy after AI; and what reality may be made of,
-which I touched in [An emergent property of matter](/notes/an-emergent-property-of-matter/). One or two things
-each of them said that stayed with you. -->
+Then we crossed the square to lunch, and the restaurant was full to the brim. Over schnitzel and pasta the conversation left compilers behind for the rest of the hour: innovation in Switzerland, in Europe and in the rest of the world (my own view on capital and risk is in [A billion without a plan](/notes/a-billion-without-a-plan/)); what makes a startup work, which a friend once answered for me in [Citizen entrepreneurs](/notes/citizen-entrepreneurs/); what philosophy is for once machines can argue; and what reality may be made of, a question I touched in [An emergent property of matter](/notes/an-emergent-property-of-matter/). Not one of those has an answer a compiler could check, which made a pleasant change after an hour of specifications.
 
 <figure>
-<img src="/the-spec-the-agent-does-not-write-lunch.avif" alt="Four men smile into the camera at a long table with white tablecloths in a wood-panelled restaurant, plates and a bread basket between them, and every other table in the room taken." width="1600" height="800" loading="lazy">
+<img src="/the-spec-the-agent-does-not-write-lunch.avif" alt="Four men smile into the camera at a long table with white tablecloths in a wood-panelled restaurant, plates and a bread basket between them, and the busy room behind them blurred." width="1600" height="800" loading="lazy">
 <figcaption>Lunch at Restaurant Aeschenplatz with the mynatix team, and not a free table in the room.</figcaption>
 </figure>
 
 ## Two halves of one job
 
-What I took home from both lunches is that compiler work has two halves again, and agents make both of them urgent. One half is speed: getting code, increasingly written by machines that do not care how it performs, to use the hardware it runs on. The other is proof: making sure that code does what was meant before anything runs it. For thirty years most of us could ignore both, because a person wrote the code and a person read it. That is ending.
+What I took home from both lunches is that compiler work has two halves again, and agents make both of them urgent. One half is speed: getting code, increasingly written by machines that do not care how it performs, to use the hardware it runs on. The other is proof: making sure that code does what was meant before anything runs it. For thirty years most of us could ignore both, because a person wrote the code and a person read it, and that arrangement is ending.
 
 The two halves also meet in one place, and it is the place my trilogy on languages kept arriving at: describe what, not how. A specification that states only what must be true leaves the compiler free to decide how, and that freedom is exactly what a parallelising compiler needs. Code that spells out every step in order is hard to check and hard to split; a statement of the result is easy to check and leaves the order open. The less a program says about how, the more there is for a compiler like LAYCOS to optimise and for a checker to prove. I did not expect a lunch about read-after-read dependencies and a lunch about Lean to end up making the same argument, but they did.
 
