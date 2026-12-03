@@ -1,7 +1,6 @@
 +++
 title = "The Run Outlives the Process"
 date = 2026-12-03
-draft = true
 description = "Processes die mid-run. This part journals every model response and tool result, so a run resumes after a crash, and waits a week for an approval, without repeating anything."
 
 [taxonomies]
@@ -9,6 +8,9 @@ tags = ["agents", "durable-execution", "reliability", "ai-platforms", "typescrip
 series = ["the-agent-platform-handbook"]
 
 [extra]
+hero = "bleed"
+cover = "covers/the-run-outlives-the-process.avif"
+image = "the-run-outlives-the-process.avif"
 author = "Raffael"
 in_short = [
   "So far a run lived exactly as long as the process running it, so a crash, a deploy, or an approval that took a day meant starting over, paying again, and repeating side effects.",
@@ -19,32 +21,6 @@ in_short = [
 ]
 +++
 
-<!--
-DRAFT NOTES (remove before publish)
-1. REAL RUN: the two run blocks in "Trying it" are illustrative. They match the format of a
-   run against a mock of the Messages API (the machinery is real: crash, resume, approval and
-   replay were all exercised; the model replies, costs and run ids are not). Run the demo with
-   ANTHROPIC_API_KEY in the handbook repo and paste the real output:
-     CRASH_AFTER_TURN=2 bun agent.ts "What do the release tags in this repository mean? Remember the answer."
-     bun agent.ts runs
-     bun agent.ts resume <run-id>
-     bun agent.ts approve <run-id>
-     bun agent.ts resume <run-id>
-   If the model takes a different path (say, no memory_write), rewrite the walkthrough around it.
-2. The code is on branch post-11-wip (commit dd327d0) in the handbook repo, on top of post-10.
-   After post-10 is tagged with its real baseline: rebase post-11-wip onto main, fast-forward
-   main, tag post-11, push.
-3. Hero: hero-prompt-the-run-outlives-the-process.md is written (3:1, 1440 px or wider); then `mise run hero the-run-outlives-the-process <picture>`.
-4. Part 12 has no title yet; the "Next:" line says "identity", per the plan in part one. Link it when Part 12 exists.
-5. Done: Part 10's "Next:" line links here; date set to Thursday 2026-12-03 (Agent Experience took 2026-11-26, Context Is King took Tuesday 2026-12-01).
-6. Sources checked 2026-11-21. Temporal's about page gives no years for Cadence's open-sourcing or Temporal's founding,
-   so none are claimed; the sagas link points to the Princeton report (the Cornell scan could not be read).
-7. Code excerpts checked against the handbook repo at main (dd327d0): journal.ts, registry.ts, agent.ts, eval.ts,
-   tools/memory_write.ts. The repo asks for claude-haiku-4-5; the run blocks show the dated id the API returns,
-   which the real run will confirm.
-8. Release: the post-11 tag does not exist yet (main already holds dd327d0, post-10 is tagged). Tag and push
-   before the article goes live, since it links to tree/post-11. Handbook parts are not translated.
--->
 
 > Part 11 of *The Agent Platform Handbook. From Loop to Platform.* Previous: [Evaluation Closes the Loop](/articles/evaluation-closes-the-loop/). Next: identity.
 
@@ -232,7 +208,7 @@ Model calls already had their own version of this. The SDK retries transient err
 
 ## Trying it
 
-`CRASH_AFTER_TURN` makes the agent kill itself, the hard way, after a given turn, so the whole cycle can be seen in a minute. Here a run is asked what the release tags mean and to remember the answer, and dies after its second turn:
+`CRASH_AFTER_TURN` makes the agent kill itself, the hard way, after a given turn, so the whole cycle can be seen in a minute. Here a run is asked what the release tags mean and to remember the answer, and dies after its second turn. The output below is illustrative: the crash, the replay and the approval are what the code does, while the model replies, costs and run id stand in for a real run, which will differ in its details:
 
 ```
 $ CRASH_AFTER_TURN=2 bun agent.ts "What do the release tags in this repository mean? Remember the answer."
