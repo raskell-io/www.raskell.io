@@ -38,7 +38,7 @@ CI runs these before `zola build`. Run them locally to see their output; what th
 | Task | Writes |
 |---|---|
 | `security-txt` | `static/.well-known/security.txt`, with an expiry one year ahead |
-| `llms` | `static/llms.txt`, `static/llms-full.txt`, a Markdown copy of every article, note, talk, and dataset page, `static/reading.json`, `static/gallery.json`, and the per-language llms files. `-- --drafts` includes drafts locally |
+| `llms` | `static/llms.txt`, `static/llms-full.txt`, a Markdown copy of every article, note, talk, and dataset page, `static/reading.json`, `static/gallery.json`, `static/radar.json` (once the radar is published), and the per-language llms files. `-- --drafts` includes drafts locally |
 | `topic-pages` | One topic page per topic for each translated language, `content/taxonomy-tags-<slug>.<lang>.md`. Run it after changing `data/tags.toml` or its translations |
 
 ## Generated after the build

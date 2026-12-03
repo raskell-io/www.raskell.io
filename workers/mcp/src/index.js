@@ -111,7 +111,7 @@ const TOOLS = [
     description: "Search everything on raskell.io: articles, reviews, notes, talks, datasets, books and papers from the reading log, projects, topics, and the external sources the writing cites. Matches titles, descriptions, topics, and authors. Read a result with get_page_markdown.",
     inputSchema: { type: "object", properties: {
       query: { type: "string", minLength: 1, description: "Search terms, e.g. 'model gateway' or 'Berners-Lee'" },
-      kind: { type: "string", enum: ["any", "article", "review", "note", "talk", "dataset", "work", "project", "photo", "topic", "link"], description: "Only this kind (default any). work = a book or paper from the reading log; link = a cited external source." },
+      kind: { type: "string", enum: ["any", "article", "review", "note", "talk", "dataset", "work", "project", "photo", "radar", "topic", "link"], description: "Only this kind (default any). work = a book or paper from the reading log; link = a cited external source." },
       limit: { type: "integer", minimum: 1, maximum: 50, description: "Max results (default 10)" } }, required: ["query"], additionalProperties: false },
     async run(env, a) {
       const g = await fetchJson(env, "/garden.json"), ws = words(a.query), kind = a.kind && a.kind !== "any" ? a.kind : null;
@@ -228,6 +228,40 @@ const TOOLS = [
     async run(env, a) {
       const d = await fetchJson(env, "/reading.json"), st = a.status && a.status !== "any" ? a.status : null;
       return { source: d.source, works: d.works.filter((w) => !st || w.status === st) };
+    }
+  },
+  {
+    name: "list_radar",
+    title: "Read the technology radar",
+    description: "The Raskell Radar, a technology radar: tools, languages, protocols, and fields with a ring (rely-on, build-with, try, watch, let-go), who each fits (solo, small company, enterprise), what it asks you to trust, evidence, and the month it was last reviewed. Personal opinion; useful when choosing a stack. Filter by sector, ring, topic, who it fits, or security entries only.",
+    inputSchema: { type: "object", properties: { sector: { type: "string", enum: ["agents", "languages", "platforms", "frontier"] }, ring: { type: "string", enum: ["rely-on", "build-with", "try", "watch", "let-go"] }, topic: { type: "string", description: "A topic slug, e.g. rust" }, fits: { type: "string", enum: ["solo", "small", "enterprise"] }, security: { type: "boolean", description: "Only entries about security" } }, additionalProperties: false },
+    async run(env, a) {
+      const d = await fetchJson(env, "/radar.json"), sec = new Set(d.security_topics || []);
+      return { source: d.source, edition: d.edition, updated: d.updated, note: d.description, rings: d.rings, sizes: d.sizes, blips: d.blips.filter((b) =>
+        (!a.sector || b.sector === a.sector) && (!a.ring || b.ring === a.ring) && (!a.topic || (b.topics || []).includes(a.topic)) &&
+        (!a.fits || (b.fits || []).includes(a.fits)) && (!a.security || (b.topics || []).some((t) => sec.has(t)))) };
+    }
+  },
+  {
+    name: "get_blip",
+    title: "Read one entry of the technology radar",
+    description: "One entry of the Raskell Radar by id or name: its ring, opinion, security line, evidence, and every move between rings.",
+    inputSchema: { type: "object", properties: { id: { type: "string", description: "An id (claude-code) or a name (Claude Code)" } }, required: ["id"], additionalProperties: false },
+    async run(env, a) {
+      const d = await fetchJson(env, "/radar.json"), k = String(a.id || "").trim().toLowerCase();
+      const blip = d.blips.find((b) => b.id === k) || d.blips.find((b) => b.name.toLowerCase() === k);
+      return blip ? { edition: d.edition, ...blip } : { error: `No radar entry ${a.id}`, ids: d.blips.map((b) => b.id) };
+    }
+  },
+  {
+    name: "radar_changes",
+    title: "What moved on the technology radar",
+    description: "Entries of the Raskell Radar that were added or changed ring in or after a month (YYYY-MM), newest first.",
+    inputSchema: { type: "object", properties: { since: { type: "string", pattern: "^\\d{4}-\\d{2}$" } }, required: ["since"], additionalProperties: false },
+    async run(env, a) {
+      const d = await fetchJson(env, "/radar.json");
+      const changes = d.blips.flatMap((b) => (b.moves || []).map((m, i) => ({ date: m.date, id: b.id, name: b.name, from: i ? b.moves[i - 1].ring : null, to: m.ring, url: b.url })));
+      return { source: d.source, edition: d.edition, changes: changes.filter((c) => c.date >= a.since).sort((x, y) => y.date.localeCompare(x.date)) };
     }
   },
   {

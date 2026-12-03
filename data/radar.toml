@@ -1,0 +1,610 @@
+# The Raskell Radar: a technology radar. Shown on /radar/ (theme template radar.html) and, once the page is published,
+# in radar.json, llms.txt, the map, search, WebMCP, and the MCP server. While content/radar.md is a draft, none of them
+# carries it. `mise run tags-check` validates this file; a published page has stricter rules (marked * below).
+#
+#   id          stable, lowercase with dashes; the address /radar/#<id>
+#   name        what it is, by name: a tool, protocol, language, technique, or field
+#   sector      a [[sectors]] id
+#   ring        a [[rings]] id; must equal the ring of the last move
+#   fits        a list of [[sizes]] ids: who it fits
+#   take        * one or two sentences of opinion, in the first person: why this ring, what would change it
+#   security    what it protects, what it exposes, what you have to trust; required on every blip
+#   topics      from data/tags.toml
+#   evidence    pages on this site (articles/<slug>, notes/<slug>); * required for rely-on, build-with and let-go.
+#               Three or more pages show the "written about" mark
+#   moves       append-only history, oldest first: [{ date = "YYYY-MM", ring = "<id>" }, ...]
+#   reviewed    month the entry was last looked at, "YYYY-MM"
+#   disclosure  a conflict of interest, if there is one
+#   confirm     * why the entry is not settled; not allowed on a published page
+#
+# Rings rest on public sources and personal projects only. Nothing an employer runs is evidence.
+# * At most ten blips per sector on a published page.
+edition = "2026-Q4"
+updated = "2026-12-03"
+security_topics = ["applied-security", "isolation", "agent-identity", "waf", "cryptography", "privacy", "provenance"]
+
+[[sectors]]
+id = "agents"
+name = "Agents and Models"
+description = "How machines reason, remember, and act."
+
+[[sectors]]
+id = "languages"
+name = "Languages and Proof"
+description = "What code is written in, and how it is checked."
+
+[[sectors]]
+id = "platforms"
+name = "Platforms and Edge"
+description = "What software runs on, from the data centre to the server closest to the user."
+
+[[sectors]]
+id = "frontier"
+name = "Frontier"
+description = "Genes, chips, robots, and other things beyond software."
+
+[[rings]]
+id = "rely-on"
+name = "Rely on"
+description = "I would be stuck without it."
+
+[[rings]]
+id = "build-with"
+name = "Build with"
+description = "In something real, not yet trusted."
+
+[[rings]]
+id = "try"
+name = "Try"
+description = "I have had my hands on it, or am about to."
+
+[[rings]]
+id = "watch"
+name = "Watch"
+description = "I only read about it."
+
+[[rings]]
+id = "let-go"
+name = "Let go"
+description = "I stopped, or advise against it."
+
+[[sizes]]
+id = "solo"
+name = "solo"
+label = "Fits solo"
+description = "One person, who builds it and runs it."
+
+[[sizes]]
+id = "small"
+name = "small company"
+label = "Fits a small company"
+description = "A startup still finding its product, or a company without a platform team."
+
+[[sizes]]
+id = "enterprise"
+name = "enterprise"
+label = "Fits enterprise"
+description = "Many teams, with a platform team, procurement, and audits."
+
+# Agents and Models
+
+[[blips]]
+id = "claude-code"
+name = "Claude Code"
+sector = "agents"
+ring = "rely-on"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Acts with your shell and credentials; you trust the vendor, the permission rules and every file it reads."
+topics = ["agents", "agent-harness", "ai-engineering"]
+evidence = ["articles/how-i-work-these-days", "articles/context-is-king", "notes/the-zookeeper", "notes/opus-5-5-is-the-best-opus-since-4-5"]
+moves = [{ date = "2026-12", ring = "rely-on" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "codex-cli"
+name = "Codex CLI"
+sector = "agents"
+ring = "rely-on"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Same exposure as any agent with a shell; open source helps only if someone reads it."
+topics = ["agents", "agent-harness", "ai-engineering"]
+evidence = ["articles/shiioo-reimagined-and-a-home-ai-lab", "notes/the-zookeeper"]
+moves = [{ date = "2026-12", ring = "rely-on" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "mcp"
+name = "MCP"
+sector = "agents"
+ring = "rely-on"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Opens a channel, not an agreement: tool descriptions and results are untrusted input."
+topics = ["agent-protocols", "agents", "open-standards"]
+evidence = ["articles/a-blueprint-for-the-static-web", "articles/agent-experience", "notes/the-simplest-protocol-wins"]
+moves = [{ date = "2026-12", ring = "rely-on" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "agent-skills"
+name = "Agent Skills"
+sector = "agents"
+ring = "rely-on"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Instructions an agent follows are code; a shared skill is a dependency to review."
+topics = ["agents", "agent-experience", "context-engineering"]
+evidence = ["articles/agent-experience"]
+moves = [{ date = "2026-12", ring = "rely-on" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "context-layer"
+name = "A context layer your agents read"
+sector = "agents"
+ring = "rely-on"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Concentrates private knowledge; separation has to be a hook that refuses, not an instruction."
+topics = ["context-engineering", "knowledge-management", "external-memory"]
+evidence = ["articles/context-is-king", "articles/context-is-the-product", "notes/memory-that-dreams"]
+moves = [{ date = "2026-12", ring = "rely-on" }]
+reviewed = "2026-12"
+confirm = "ring open; ring read from the site, not asked"
+
+[[blips]]
+id = "openspec"
+name = "OpenSpec"
+sector = "agents"
+ring = "build-with"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Specs steer the agent, so a change to a spec needs the same review as a change to code."
+topics = ["ai-engineering", "context-engineering"]
+evidence = []
+moves = [{ date = "2026-12", ring = "build-with" }]
+reviewed = "2026-12"
+confirm = "no page yet as evidence for this ring"
+
+[[blips]]
+id = "opencode"
+name = "OpenCode"
+sector = "agents"
+ring = "build-with"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "One harness, many providers: know which one sees your code."
+topics = ["agent-harness", "ai-engineering", "oss"]
+evidence = []
+moves = [{ date = "2026-12", ring = "build-with" }]
+reviewed = "2026-12"
+confirm = "no page yet as evidence for this ring"
+
+[[blips]]
+id = "deepseek"
+name = "DeepSeek V4.1 Flash"
+sector = "agents"
+ring = "build-with"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Run it yourself and the code stays home; the hosted API is a different decision."
+topics = ["inference", "ai-engineering", "self-hosting"]
+evidence = []
+moves = [{ date = "2026-12", ring = "build-with" }]
+reviewed = "2026-12"
+confirm = "no page yet as evidence for this ring"
+
+[[blips]]
+id = "kimi"
+name = "Kimi K3.1 Pro"
+sector = "agents"
+ring = "build-with"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "As above: open weights and the hosted service have different trust."
+topics = ["inference", "ai-engineering", "self-hosting"]
+evidence = []
+moves = [{ date = "2026-12", ring = "build-with" }]
+reviewed = "2026-12"
+confirm = "no page yet as evidence for this ring"
+
+[[blips]]
+id = "golden-set-evaluation"
+name = "Evaluation against a golden set"
+sector = "agents"
+ring = "build-with"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Catches regressions, not attacks, unless attack cases are in the set."
+topics = ["evaluation", "agents"]
+evidence = ["articles/evaluation-closes-the-loop"]
+moves = [{ date = "2026-12", ring = "build-with" }]
+reviewed = "2026-12"
+confirm = "ring read from the site, not asked"
+
+[[blips]]
+id = "pi"
+name = "Pi"
+sector = "agents"
+ring = "watch"
+fits = ["solo"]
+take = ""
+security = "Minimal means you add the guard rails yourself."
+topics = ["agent-harness", "oss"]
+evidence = []
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "spec-kit"
+name = "GitHub Spec Kit"
+sector = "agents"
+ring = "watch"
+fits = ["small", "enterprise"]
+take = ""
+security = "Generated plans look authoritative; someone still has to read them."
+topics = ["ai-engineering", "context-engineering"]
+evidence = []
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "kiro"
+name = "Kiro"
+sector = "agents"
+ring = "watch"
+fits = ["small", "enterprise"]
+take = ""
+security = "The method arrives with an editor and a vendor account."
+topics = ["ai-engineering", "developer-tooling"]
+evidence = []
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "tessl"
+name = "Tessl"
+sector = "agents"
+ring = "watch"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "If the spec is the source, the generator is part of what you must trust."
+topics = ["ai-engineering", "context-engineering"]
+evidence = []
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "a2a"
+name = "A2A"
+sector = "agents"
+ring = "watch"
+fits = ["enterprise"]
+take = ""
+security = "Delegates to a party whose internals stay hidden; authority is the hard part."
+topics = ["agent-protocols", "agent-identity", "open-standards"]
+evidence = ["notes/the-simplest-protocol-wins"]
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+confirm = "ring read from the site, not asked"
+
+# Languages and Proof
+
+[[blips]]
+id = "rust"
+name = "Rust"
+sector = "languages"
+ring = "rely-on"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Memory safety outside unsafe; you still trust a deep tree of crates."
+topics = ["rust", "programming-languages"]
+evidence = ["articles/almost-irrelevant", "articles/what-zentinel-is-really-optimizing-for", "articles/why-we-built-a-haskell-package-manager-in-rust"]
+moves = [{ date = "2026-12", ring = "rely-on" }]
+reviewed = "2026-12"
+confirm = "ring read from the site, not asked"
+
+[[blips]]
+id = "elixir-and-phoenix"
+name = "Elixir and Phoenix"
+sector = "languages"
+ring = "rely-on"
+fits = ["solo", "small"]
+take = ""
+security = "Isolated processes contain failures, not attackers; native code bypasses that isolation."
+topics = ["elixir", "programming-languages"]
+evidence = ["articles/the-solo-stack-elixir-and-phoenix", "articles/how-ai-makes-bare-metal-viable-again", "articles/almost-irrelevant"]
+moves = [{ date = "2026-12", ring = "rely-on" }]
+reviewed = "2026-12"
+confirm = "ring read from the site, not asked"
+
+[[blips]]
+id = "haskell-for-agents"
+name = "Haskell for agent-written code"
+sector = "languages"
+ring = "try"
+fits = ["solo"]
+take = ""
+security = "Types rule out whole classes of mistake, not a wrong intent."
+topics = ["haskell", "type-systems", "ai-engineering"]
+evidence = ["articles/the-proof-you-only-have-to-write-once", "articles/the-field-exists-now", "articles/what-programming-languages-become-when-ai-writes-the-code"]
+moves = [{ date = "2026-12", ring = "try" }]
+reviewed = "2026-12"
+confirm = "Try needs a sentence of explanation next to the Haskell articles"
+
+[[blips]]
+id = "gleam"
+name = "Gleam"
+sector = "languages"
+ring = "try"
+fits = ["solo"]
+take = ""
+security = "Types on the BEAM; foreign Erlang and JavaScript calls are where they stop."
+topics = ["programming-languages", "type-systems"]
+evidence = ["articles/almost-irrelevant"]
+moves = [{ date = "2026-12", ring = "try" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "lean"
+name = "Lean as a specification language"
+sector = "languages"
+ring = "watch"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "A small kernel checks every proof; a wrong spec is proved perfectly."
+topics = ["lean", "formal-methods"]
+evidence = ["articles/the-spec-the-agent-does-not-write"]
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+confirm = "ring read from the site, not asked"
+
+[[blips]]
+id = "vera"
+name = "Vera"
+sector = "languages"
+ring = "watch"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Verification by design, from a young tool with few eyes on it."
+topics = ["programming-languages", "formal-methods", "ai-engineering"]
+evidence = ["articles/the-field-exists-now", "articles/what-comes-after-the-last-programming-language", "articles/semantic-artifacts-and-meaning-engines"]
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+confirm = "ring read from the site, not asked"
+
+[[blips]]
+id = "zig"
+name = "Zig"
+sector = "languages"
+ring = "watch"
+fits = ["solo"]
+take = ""
+security = "Safer defaults than C, but memory safety stays your job."
+topics = ["programming-languages"]
+evidence = []
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+
+# Platforms and Edge
+
+[[blips]]
+id = "mise"
+name = "mise"
+sector = "platforms"
+ring = "rely-on"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Runs tasks and installs binaries from a repository's config; trust the repository first."
+topics = ["developer-tooling"]
+evidence = ["articles/mise-ate-my-makefile"]
+moves = [{ date = "2026-12", ring = "rely-on" }]
+reviewed = "2026-12"
+confirm = "ring read from the site, not asked"
+
+[[blips]]
+id = "zola"
+name = "Zola, published as static files"
+sector = "platforms"
+ring = "rely-on"
+fits = ["solo", "small"]
+take = ""
+security = "Almost no runtime to attack; the build pipeline and DNS account become the target."
+topics = ["zola", "open-web"]
+evidence = ["articles/a-blueprint-for-the-static-web"]
+moves = [{ date = "2026-12", ring = "rely-on" }]
+reviewed = "2026-12"
+confirm = "ring read from the site, not asked"
+
+[[blips]]
+id = "workers-durable-objects"
+name = "Cloudflare Workers with Durable Objects"
+sector = "platforms"
+ring = "build-with"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "One vendor holds code, data and the network path."
+topics = ["edge-systems", "distributed-systems"]
+evidence = ["articles/edge-systems-are-the-new-backend"]
+moves = [{ date = "2026-12", ring = "build-with" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "pingora"
+name = "Pingora"
+sector = "platforms"
+ring = "build-with"
+fits = ["enterprise"]
+take = ""
+security = "A framework, not a finished proxy: policy and defaults are yours."
+topics = ["pingora", "edge-systems", "networking"]
+evidence = ["articles/what-zentinel-is-really-optimizing-for"]
+moves = [{ date = "2026-12", ring = "build-with" }]
+reviewed = "2026-12"
+confirm = "ring read from the site, not asked"
+
+[[blips]]
+id = "temporal"
+name = "Temporal"
+sector = "platforms"
+ring = "build-with"
+fits = ["small", "enterprise"]
+take = ""
+security = "Event histories carry business data; plan payload encryption first."
+topics = ["durable-execution", "distributed-systems"]
+evidence = ["articles/the-enterprise-stack-nextjs-go-and-temporal"]
+moves = [{ date = "2026-12", ring = "build-with" }]
+reviewed = "2026-12"
+confirm = "needs a public project as evidence"
+
+[[blips]]
+id = "microvm-sandboxes"
+name = "Firecracker and gVisor for agents"
+sector = "platforms"
+ring = "build-with"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "A real boundary under the tool; the network and the credentials you mount still leak."
+topics = ["isolation", "agents", "applied-security"]
+evidence = ["articles/your-agent-wants-root"]
+moves = [{ date = "2026-12", ring = "build-with" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "git-worktrees"
+name = "Git worktrees, one per agent"
+sector = "platforms"
+ring = "build-with"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Keeps work apart, isolates nothing: same user, same secrets."
+topics = ["isolation", "developer-tooling", "agents"]
+evidence = ["articles/shiioo-reimagined-and-a-home-ai-lab"]
+moves = [{ date = "2026-12", ring = "build-with" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "wasmtime"
+name = "Wasmtime with WASI 0.3"
+sector = "platforms"
+ring = "watch"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Capabilities passed in, nothing ambient; the host functions are the attack surface."
+topics = ["webassembly", "isolation", "edge-systems"]
+evidence = ["articles/your-agent-wants-root", "articles/edge-systems-are-the-new-backend"]
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "plain-docker-sandbox"
+name = "Plain Docker as an agent sandbox"
+sector = "platforms"
+ring = "let-go"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Shares the host kernel; hardened, enough only for single-tenant, low-stakes work."
+topics = ["isolation", "applied-security", "agents"]
+evidence = ["articles/your-agent-wants-root"]
+moves = [{ date = "2026-12", ring = "let-go" }]
+reviewed = "2026-12"
+confirm = "ring open; ring read from the site, not asked"
+
+[[blips]]
+id = "kubernetes-solo"
+name = "Kubernetes for a solo product"
+sector = "platforms"
+ring = "let-go"
+fits = ["solo"]
+take = ""
+security = "Large configuration surface for one person; leaving it makes patching the box your job."
+topics = ["kubernetes", "self-hosting"]
+evidence = ["articles/how-ai-makes-bare-metal-viable-again"]
+moves = [{ date = "2026-12", ring = "let-go" }]
+reviewed = "2026-12"
+confirm = "ring read from the site, not asked"
+
+# Frontier
+
+[[blips]]
+id = "mac-studio"
+name = "Mac Studio M5 Ultra for local models"
+sector = "frontier"
+ring = "rely-on"
+fits = ["solo", "small"]
+take = ""
+security = "Documents stay home; patching and physical access become yours."
+topics = ["self-hosting", "inference", "gpus"]
+evidence = ["articles/shiioo-reimagined-and-a-home-ai-lab"]
+moves = [{ date = "2026-12", ring = "rely-on" }]
+reviewed = "2026-12"
+confirm = "the article still says it has not arrived"
+
+[[blips]]
+id = "personalised-gene-editing"
+name = "Personalised gene editing"
+sector = "frontier"
+ring = "watch"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "The body yes, heritable edits no: descendants cannot consent."
+topics = ["genetics", "life-sciences", "ethics"]
+evidence = ["articles/review-the-code-breaker", "notes/whose-consent", "notes/how-crispr-works"]
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "evo-2"
+name = "Evo 2"
+sector = "frontier"
+ring = "watch"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "Open models that design genomes raise a biosecurity question."
+topics = ["synthetic-biology", "genetics", "machine-learning"]
+evidence = []
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "nvidia-cosmos"
+name = "NVIDIA Cosmos"
+sector = "frontier"
+ring = "watch"
+fits = ["solo", "small", "enterprise"]
+take = ""
+security = "A policy that is safe in simulation is not thereby safe around people."
+topics = ["simulation", "machine-learning"]
+evidence = []
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "quantinuum-helios"
+name = "Quantinuum Helios"
+sector = "frontier"
+ring = "watch"
+fits = ["enterprise"]
+take = ""
+security = "Progress here is the reason to plan post-quantum key exchange."
+topics = ["physics", "cryptography"]
+evidence = []
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+
+[[blips]]
+id = "laycos"
+name = "LAYCOS (mynatix)"
+sector = "frontier"
+ring = "watch"
+fits = ["enterprise"]
+take = ""
+security = "A wrong dependency analysis gives silent races."
+topics = ["compilers", "distributed-systems", "basel"]
+evidence = ["articles/the-spec-the-agent-does-not-write"]
+moves = [{ date = "2026-12", ring = "watch" }]
+reviewed = "2026-12"
+disclosure = "I know the founders of mynatix."
+confirm = "ring read from the site, not asked"

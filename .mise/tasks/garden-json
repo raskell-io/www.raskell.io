@@ -25,7 +25,7 @@ html = open(os.path.join(PUBLIC, "search", "index.html"), encoding="utf-8").read
 rows = [r for r in json.loads(re.search(r'id="?garden-data"?[^>]*>(.*?)</script>', html, re.S).group(1))["items"] if r]
 now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
-KINDS = {"article": "article", "note": "note", "talk": "talk", "dataset": "dataset", "work": "work", "project": "project", "photo": "photo", "topic": "topic"}
+KINDS = {"article": "article", "note": "note", "talk": "talk", "dataset": "dataset", "work": "work", "project": "project", "photo": "photo", "radar": "radar", "topic": "topic"}
 
 items, seen, links = [], set(), {}
 for r in rows:

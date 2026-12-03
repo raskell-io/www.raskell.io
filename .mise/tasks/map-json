@@ -29,6 +29,7 @@ RELATIONS = {
     "cites": "a page links to a work's own URL",
     "by": "a work from the reading log is by an author (authors with two or more works in the log)",
     "illustrates": "a photo from the gallery illustrates a page",
+    "evidence": "an entry of the technology radar rests on a page",
     "depicts": "a photo from the gallery shows a work from the reading log",
 }
 seen, links = set(), []
@@ -79,7 +80,7 @@ out = {
     "version": 2,
     "source": "https://raskell.io/map/",
     "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-    "description": "Articles, notes, talks, datasets, photos, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
+    "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "counts": counts,
     "relations": RELATIONS,

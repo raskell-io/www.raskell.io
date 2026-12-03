@@ -78,7 +78,7 @@
       description: "Search everything on raskell.io: articles, reviews, notes, talks, datasets, books and papers from the reading log, projects, topics, and every external link the writing cites. Matches titles, descriptions, topics, and authors, plus the full text of pages. Filter with kind. Read a page with get_page_markdown.",
       inputSchema: { type: "object", properties: {
         query: { type: "string", minLength: 1, description: "Search terms, e.g. 'model gateway' or 'Berners-Lee'" },
-        kind: { type: "string", enum: ["any", "article", "review", "note", "talk", "dataset", "work", "project", "photo", "topic", "link"], description: "Only this kind (default any). dataset = a data file with its page (list_datasets gives the file URLs); work = a book or paper from the reading log; link = an external source the writing cites." },
+        kind: { type: "string", enum: ["any", "article", "review", "note", "talk", "dataset", "work", "project", "photo", "radar", "topic", "link"], description: "Only this kind (default any). dataset = a data file with its page (list_datasets gives the file URLs); work = a book or paper from the reading log; link = an external source the writing cites." },
         limit: { type: "integer", minimum: 1, maximum: 50, description: "Max results (default 10)" } }, required: ["query"], additionalProperties: false },
       annotations: { readOnlyHint: true },
       execute: function (input) {
@@ -119,6 +119,20 @@
           var st = input.status && input.status !== "any" ? input.status : null;
           return { source: d.source, works: d.works.filter(function (w) { return !st || w.status === st; }) };
         });
+      }
+    },
+    {
+      name: "list_radar",
+      title: "Read the technology radar",
+      description: "The Raskell Radar, a technology radar: tools, languages, protocols, and fields with a ring (rely-on, build-with, try, watch, let-go), who each fits, what it asks you to trust, evidence, and when it was last reviewed. Personal opinion. Filter by sector, ring, topic, or who it fits.",
+      inputSchema: { type: "object", properties: { sector: { type: "string", enum: ["agents", "languages", "platforms", "frontier"] }, ring: { type: "string", enum: ["rely-on", "build-with", "try", "watch", "let-go"] }, topic: { type: "string" }, fits: { type: "string", enum: ["solo", "small", "enterprise"] } }, additionalProperties: false },
+      annotations: { readOnlyHint: true },
+      execute: function (input) {
+        return json("/radar.json").then(function (d) {
+          return { source: d.source, edition: d.edition, updated: d.updated, note: d.description, rings: d.rings, sizes: d.sizes, blips: d.blips.filter(function (b) {
+            return (!input.sector || b.sector === input.sector) && (!input.ring || b.ring === input.ring) && (!input.topic || (b.topics || []).indexOf(input.topic) >= 0) && (!input.fits || (b.fits || []).indexOf(input.fits) >= 0);
+          }) };
+        }, function () { return { error: "The radar is not published yet." }; });
       }
     },
     {

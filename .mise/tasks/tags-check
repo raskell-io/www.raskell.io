@@ -9,6 +9,8 @@ The topic vocabulary in data/tags.toml is the source of truth for tags. This rep
     file is missing under static/ (an error); their reads must name works in the reading log like any page's.
   - photos in data/gallery.toml without their fields, with a missing file, a file that still carries EXIF or XMP
     metadata, or an unknown topic, page, or work (an error).
+  - the radar (data/radar.toml): fields, sectors, rings, topics, evidence, and moves (an error); once its page is
+    published also a missing take or evidence, an open question, or more than ten blips in a sector.
 Exit status 1 when there is an error, so CI or a pre-commit hook can use it.
   - translations of the vocabulary (data/tags.<lang>.toml) with slugs it does not define (an error),
     and topics they do not translate yet (a note).
@@ -155,6 +157,73 @@ if os.path.exists("data/gallery.toml"):
         for p in problems:
             errors += 1
             print("gallery %-24s %s" % (pid, p))
+
+# The radar (data/radar.toml): fields, known sectors, rings, topics and pages. Once content/radar.md is published, an
+# entry also needs its opinion, evidence where the ring asks for it, and nothing left to confirm.
+if os.path.exists("data/radar.toml"):
+    raw = open("data/radar.toml").read()
+    page = open("content/radar.md").read() if os.path.exists("content/radar.md") else "draft = true"
+    live = not re.search(r"^draft\s*=\s*true", page, re.M)
+    names = lambda kind: re.findall(r'^\[\[%s\]\]\s*\nid = "([^"]+)"' % kind, raw, re.M)
+    sectors, rings, sizes, ids, per, pending = names("sectors"), names("rings"), names("sizes"), set(), {}, 0
+    if len(sectors) != 4 or len(rings) != 5:
+        errors += 1
+        print("radar: the drawing needs four sectors and five rings")
+    sec_topics = re.search(r"^security_topics\s*=\s*\[(.*?)\]", raw, re.M)
+    for tg in re.findall(r'"([^"]+)"', sec_topics.group(1)) if sec_topics else []:
+        if tg not in vocab:
+            errors += 1
+            print("radar: security topic %s is not defined" % tg)
+    for block in re.split(r"^\[\[blips\]\]\s*$", raw, flags=re.M)[1:]:
+        field = lambda k: (re.search(r'^%s\s*=\s*"([^"]*)"' % k, block, re.M) or [None, None])[1]
+        lst = lambda k: re.findall(r'"([^"]+)"', (re.search(r"^%s\s*=\s*\[(.*?)\]" % k, block, re.M) or [None, ""])[1])
+        bid = field("id") or "?"
+        problems = ["missing %s" % k for k in ("id", "name", "sector", "ring", "security", "reviewed") if not field(k)]
+        if field("sector") not in sectors:
+            problems.append("unknown sector %s" % field("sector"))
+        if field("ring") not in rings:
+            problems.append("unknown ring %s" % field("ring"))
+        if not lst("fits") or any(f not in sizes for f in lst("fits")) or len(set(lst("fits"))) != len(lst("fits")):
+            problems.append("fits is a list of sizes: " + ", ".join(sizes))
+        if bid in ids or bid in sectors:
+            problems.append("duplicate id")
+        ids.add(bid)
+        per[field("sector")] = per.get(field("sector"), 0) + 1
+        if not lst("topics"):
+            problems.append("missing topics")
+        for tg in lst("topics"):
+            used.setdefault(tg, []).append("data/radar.toml (%s)" % bid)
+        for e in lst("evidence"):
+            path = os.path.join("content", e + ".md")
+            if not os.path.isfile(path):
+                problems.append("evidence %s does not exist" % path)
+            elif re.search(r"^draft\s*=\s*true", open(path).read(), re.M):
+                problems.append("evidence %s is a draft" % path)
+        moves = re.findall(r'date\s*=\s*"(\d{4}-\d{2})",\s*ring\s*=\s*"([^"]+)"', block)
+        if not moves or moves[-1][1] != field("ring"):
+            problems.append("the last move must be to ring %s" % field("ring"))
+        if [d for d, _ in moves] != sorted(d for d, _ in moves) or any(r not in rings for _, r in moves):
+            problems.append("moves are oldest first, to known rings")
+        strict = []
+        if not field("take"):
+            strict.append("no take")
+        if field("ring") in ("rely-on", "build-with", "let-go") and not lst("evidence"):
+            strict.append("ring %s needs evidence" % field("ring"))
+        if field("confirm"):
+            strict.append("to confirm: " + field("confirm"))
+        if live:
+            problems += strict
+        elif strict:
+            pending += 1
+        for p in problems:
+            errors += 1
+            print("radar %-26s %s" % (bid, p))
+    over = ["%s has %d" % (s, n) for s, n in per.items() if n > 10]
+    if over and live:
+        errors += 1
+        print("radar: at most ten blips per sector, " + ", ".join(over))
+    if not live and (pending or over):
+        print("radar (draft): %d blips not ready to publish%s" % (pending, "; over the cap of ten: " + ", ".join(over) if over else ""))
 
 for t, where in sorted(used.items()):
     if t not in vocab:

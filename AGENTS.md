@@ -33,6 +33,7 @@ Every kind of content has exactly one source of truth.
 | Dataset | `content/data/<slug>.md` beside its file `static/data/<slug>.json` | title, date, description (under 160 chars), `tags`, `extra.file` (`"data/<slug>.json"`, a path under `static/`), `extra.licence` | `extra.licence_url`, `extra.sources = [{ title, author, publisher, year, isbn, url }]`, `extra.reads`, `extra.counts` (top-level arrays to count), `updated` when the data changes; served at `/data/<slug>/` and `/data/<slug>.json`; listed on `/data/` |
 | Work (book, novel, paper, report, article, essay, journal) | `data/reading.toml`, one `[[works]]` block | id, title, author, kind, status | dates are months, `"YYYY-MM"`; `rating` 1 to 10 (half steps allowed) when reviewed; cover via `mise run reading-covers <id>` |
 | Photo | `data/gallery.toml`, one `[[photos]]` block, beside its file under `static/` (new ones in `static/gallery/`) | id, file, width, height, alt, caption, taken, topics | `place` (a city or a region, written by hand), `page` (the page it illustrates), `work` (a work it shows), `graded = true` when the file already carries the tritone; AVIF, at most 2400 px wide, no EXIF or XMP (`tags-check` rejects a file that still has any) |
+| Radar entry | `data/radar.toml`, one `[[blips]]` block | id, name, sector, ring, fits, security, topics, moves, reviewed; once `content/radar.md` is published also `take`, and evidence for rely-on, build-with, and let-go | fields at the top of the file; rings rest on personal projects and public sources, never on what an employer runs; `disclosure` for a conflict of interest; at most ten per sector |
 | Project or app | `data/projects/<slug>.toml` | title, description, status, links, topics | listed by adding the slug to a tier in `content/projects/_index.md` or `content/apps/_index.md`; `schema_type` (default SoftwareApplication; VideoGame, Book, ResearchProject, Project) and `app_category` (default DeveloperApplication) set its JSON-LD; `entity_id` is the `@id` the project's own site uses for itself in its JSON-LD, added to `sameAs` |
 | Topic | `data/tags.toml` | name, kind (domain, concept, technology, site), description | `broader` links it into the graph; define it before using it; translate it in `data/tags.<code>.toml` |
 | Category | `config.toml`, `extra.seijaku.categories_descriptions` | a one-line description | a form of writing, not a subject; today only `reviews` |
@@ -59,6 +60,7 @@ Once registered, content reaches all of these without further work, unless the t
 | Pages, section lists, topic pages, category pages, series pages | Zola | content files, taxonomies |
 | `/reading/` (shelves, covers, ratings, review links) | theme `reading.html` | `data/reading.toml`, reviews |
 | `/gallery/` (the stream, filters by topic, place, and year), the photo strip on topic pages, `/gallery.json` | theme `gallery.html` and `partials/photo_strip.html`; `mise run llms` writes the JSON file | `data/gallery.toml` |
+| `/radar/` (the technology radar), `/radar.json`, MCP `list_radar`, `get_blip`, `radar_changes` | theme `radar.html`; `mise run llms` writes the JSON file | `data/radar.toml`; while `content/radar.md` is a draft, no sink carries it |
 | The map `/map/` and `/map.json` | theme `partials/graph_data.html` (links as `[subject, object, relation]`); `mise run map-json` after the build (version 2, schema in `static/map.schema.json`) | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works and their authors (a node for anyone with two or more works in `data/reading.toml`), projects, photos (to their topics, the page they illustrate, and the work they show), every in-text link between pages |
 | `/tags.json`, `/tags.skos.jsonld`, topic Markdown copies `/tags/<slug>.md` | `mise run map-json` after the build, from the same graph | `data/tags.toml` and its translations (SKOS labels), everything filed under each topic |
 | MCP server `https://mcp.raskell.io/mcp` | Cloudflare Worker `raskell-mcp` in `workers/mcp/` (`npx wrangler deploy` there, or paste `src/index.js` into the dashboard editor; not part of CI). Tools include `search` and `fetch` in the shape ChatGPT connectors and deep research expect; keep those two schemas as they are | reads the published map.json, tags.json, topic Markdown, garden.json, reading.json, llms.txt, and Markdown copies, so it follows every deploy without redeploying; set `mcp_url` under `[extra.seijaku]` once it is live |
@@ -186,6 +188,15 @@ Covers are fetched once and committed; CI does not fetch them.
 4. It reaches `/gallery/`, the strip on each of its topic pages, the map as a photo node, search under Photos,
    llms.txt, `/gallery.json`, and the ImageGallery JSON-LD. A new place name needs a label in each language in
    `config.toml`.
+
+### A radar entry, or a move
+1. Add a `[[blips]]` block to `data/radar.toml`, or change `ring`, append to `moves`, and set `reviewed`. Never edit
+   an old move. A new entry in a full sector (ten) replaces another.
+2. Write the `take` in the first person, and a `security` line: what it protects, exposes, and asks you to trust.
+3. `mise run tags-check`, then look at `/radar/`. `edition` and `updated` change with each quarterly edition.
+4. First publication, beyond removing `draft`: translations of the page and its labels (`config.toml`), a footer
+   link, the `technology-radar` topic, redirects from `/technology-radar/` and `/tech-radar/`, `radar.json` in
+   `sitemap_files`, `robots.txt`, `ai.txt`, the api-catalog, `auth.md`, and the MCP server card, and a deploy of the MCP worker.
 
 ### A new project or app
 Add `data/projects/<slug>.toml`, then add the slug to a tier in `content/projects/_index.md` or

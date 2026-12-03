@@ -486,6 +486,53 @@ if photos:
     with open("static/gallery.json", "w") as f:
         json.dump(gallery_json, f, indent=1, ensure_ascii=False)
 
+# The radar (data/radar.toml): a section in llms.txt and static/radar.json, only once content/radar.md is published.
+def parse_radar():
+    if not os.path.exists("data/radar.toml") or not os.path.exists("content/radar.md"):
+        return None
+    if re.search(r"^draft\s*=\s*true", open("content/radar.md").read(), re.M) and not DRAFTS:
+        return None
+    raw = open("data/radar.toml").read()
+
+    def blocks(kind):
+        return [re.split(r"^\[\[|^# ", b, flags=re.M)[0] for b in re.split(r"^\[\[%s\]\]\s*$" % kind, raw, flags=re.M)[1:]]
+    group = lambda kind: [{k: fm_str(b, k) for k in ("id", "name", "description")} for b in blocks(kind)]
+    out = {"edition": fm_str(raw, "edition"), "updated": fm_str(raw, "updated"), "sectors": group("sectors"), "rings": group("rings"), "sizes": group("sizes"),
+           "security_topics": fm_list(raw, "security_topics"), "blips": []}
+    for b in blocks("blips"):
+        blip = {k: fm_str(b, k) for k in ("id", "name", "sector", "ring", "take", "security", "reviewed", "disclosure")}
+        blip["fits"], blip["topics"], blip["evidence"] = fm_list(b, "fits"), fm_list(b, "topics"), fm_list(b, "evidence")
+        blip["moves"] = [{"date": d, "ring": r} for d, r in re.findall(r'date\s*=\s*"([^"]+)",\s*ring\s*=\s*"([^"]+)"', b)]
+        out["blips"].append(blip)
+    return out
+
+
+radar = parse_radar()
+if radar:
+    ring_names = {r["id"]: r["name"] for r in radar["rings"]}
+    size_names = {z["id"]: z["name"] for z in radar["sizes"]}
+    lines += ["## Raskell Radar", "", "A technology radar at %s/radar/ (as data: [radar.json](%s/radar.json)), edition %s. Rings: %s. It is the opinion of %s, "
+              "not of an employer." % (BASE, BASE, radar["edition"], "; ".join("%s (%s)" % (r["name"], r["description"].rstrip(".")) for r in radar["rings"]), AUTHOR), ""]
+    for s in radar["sectors"]:
+        for r in radar["rings"]:
+            for b in radar["blips"]:
+                if b["sector"] == s["id"] and b["ring"] == r["id"]:
+                    lines.append("- [%s](%s/radar/#%s) (%s, %s, fits %s): %s" % (b["name"], BASE, b["id"], s["name"], ring_names[b["ring"]], ", ".join(size_names[f] for f in b["fits"]), b["take"] or b["security"]))
+    lines.append("")
+    with open("static/radar.json", "w") as f:
+        json.dump({
+            "source": BASE + "/radar/",
+            "generated": datetime.date.today().isoformat(),
+            "description": "The Raskell Radar, a technology radar by %s: opinions on tools, languages, protocols, and fields, each with a ring, who it fits, "
+                           "what it asks you to trust, evidence, and its moves. Personal opinion, not an employer's position; discount entries by `reviewed`." % AUTHOR,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "edition": radar["edition"], "updated": radar["updated"], "sectors": radar["sectors"], "rings": radar["rings"], "sizes": radar["sizes"],
+            "security_topics": radar["security_topics"],
+            "blips": [{k: v for k, v in dict(b, url="%s/radar/#%s" % (BASE, b["id"]), evidence=["%s/%s/" % (BASE, e) for e in b["evidence"]]).items() if v} for b in radar["blips"]],
+        }, f, indent=1, ensure_ascii=False)
+elif os.path.exists("static/radar.json"):
+    os.remove("static/radar.json")
+
 # The sources the writing cites most: Markdown links to other sites, counted once per page.
 cites = {}
 for a in articles + notes + talks:
@@ -653,8 +700,9 @@ lines += ["## For agents", "",
           "- [links.json](%s/links.json): every external link the writing cites, with the pages that cite it and whether it is a reference" % BASE,
           "- [reading.json](%s/reading.json): the reading log, with status, dates, ratings, and reviews" % BASE,
           *(["- [gallery.json](%s/gallery.json): the gallery, every photo with its image file, caption, place, month, and topics" % BASE] if photos else []),
+          *(["- [radar.json](%s/radar.json): the Raskell Radar, a technology radar: every entry with its ring, who it fits, security, evidence, and moves" % BASE] if radar else []),
           "- Datasets at %s/data/: each one a JSON file at %s/data/<slug>.json beside its page %s/data/<slug>/ (Markdown: %s/data/<slug>.md); see Data above" % (BASE, BASE, BASE, BASE),
-          "- Search as a URL: %s/search/?q={query}&type={article|review|note|talk|dataset|work|project|photo|topic|link}" % BASE,
+          "- Search as a URL: %s/search/?q={query}&type={article|review|note|talk|dataset|work|project|photo|radar|topic|link}" % BASE,
           "- [api-catalog](%s/.well-known/api-catalog): RFC 9727 discovery of the machine-readable files" % BASE,
           "- Feeds: [RSS](%s/rss.xml), [Atom](%s/atom.xml), [articles](%s/articles/rss.xml), [notes](%s/notes/rss.xml), [reviews](%s/categories/reviews/rss.xml), [talks](%s/talks/rss.xml)" % (BASE, BASE, BASE, BASE, BASE, BASE),
           "- In the browser: WebMCP tools (search_site, list_reading, list_datasets, find_links, get_current_page, get_page_markdown, get_site_index, list_topics, get_connections, cite_current_page, open_page) register when an agent exposes `document.modelContext`.",

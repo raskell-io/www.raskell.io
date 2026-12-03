@@ -13,6 +13,7 @@ fields and the recipe for each kind of content are in [`AGENTS.md`](../AGENTS.md
 | A slide deck you gave | a talk | `content/talks/<slug>.md`, and a card on `content/speaking.md` |
 | A data file others could use | a dataset | `static/data/<slug>.json` and its page `content/data/<slug>.md` |
 | A book, paper, or essay you are reading or have read | a work | one `[[works]]` block in `data/reading.toml` |
+| An opinion on a tool, language, or field | a radar entry | one `[[blips]]` block in `data/radar.toml` |
 | A photograph | a photo | `static/gallery/` and one `[[photos]]` block in `data/gallery.toml` |
 | A thing you built | a project or app | `data/projects/<slug>.toml`, listed in a tier |
 
