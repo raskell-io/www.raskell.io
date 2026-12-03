@@ -4,7 +4,7 @@ kind: topic
 topic_kind: concept
 url: https://raskell.io/tags/knowledge-management/
 graph_id: t:knowledge-management
-narrower: [external-memory]
+narrower: [external-memory, technology-radar]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -16,6 +16,7 @@ Second brains, knowledge graphs, and how notes, links, and memory turn into unde
 ## Narrower topics
 
 - [External memory](https://raskell.io/tags/external-memory.md): Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.
+- [Technology radar](https://raskell.io/tags/technology-radar.md): A dated map of tools, languages, and techniques, each placed in a ring that says how ready it is and how far its author would trust it.
 
 ## Articles
 

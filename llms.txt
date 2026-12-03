@@ -425,6 +425,49 @@ Photographs at https://raskell.io/gallery/ (as data: [gallery.json](https://rask
 - [My copy of A Brief History of Intelligence, held up in a café](https://raskell.io/gallery/#a-brief-history-of-intelligence-copy) (November 2026): My copy of A Brief History of Intelligence, the morning after I finished it. Illustrates https://raskell.io/articles/review-a-brief-history-of-intelligence/
 - [A white desk by a window with an iMac, a MacBook Pro with a terminal open, an Apple Vision Pro, and a bottle of water](https://raskell.io/gallery/#desk-march-2026) (Basel, March 2026): My desk in March 2026: an iMac, a MacBook Pro with Ghostty open, and an Apple Vision Pro. Illustrates https://raskell.io/articles/how-i-work-these-days/
 
+## Raskell Radar
+
+A technology radar at https://raskell.io/radar/ (as data: [radar.json](https://raskell.io/radar.json)), edition 2026-Q4. Rings: Rely on (I would be stuck without it); Build with (In something real, not yet trusted); Try (I have had my hands on it, or am about to); Watch (I only read about it); Let go (I stopped, or advise against it). It is the opinion of Raffael Schneider, not of an employer.
+
+- [Claude Code](https://raskell.io/radar/#claude-code) (Agents and Models, Rely on, fits solo, small company, enterprise): Acts with your shell and credentials; you trust the vendor, the permission rules and every file it reads.
+- [Codex CLI](https://raskell.io/radar/#codex-cli) (Agents and Models, Rely on, fits solo, small company, enterprise): Same exposure as any agent with a shell; open source helps only if someone reads it.
+- [MCP](https://raskell.io/radar/#mcp) (Agents and Models, Rely on, fits solo, small company, enterprise): Opens a channel, not an agreement: tool descriptions and results are untrusted input.
+- [Agent Skills](https://raskell.io/radar/#agent-skills) (Agents and Models, Rely on, fits solo, small company, enterprise): Instructions an agent follows are code; a shared skill is a dependency to review.
+- [A context layer your agents read](https://raskell.io/radar/#context-layer) (Agents and Models, Rely on, fits solo, small company, enterprise): Concentrates private knowledge; separation has to be a hook that refuses, not an instruction.
+- [OpenSpec](https://raskell.io/radar/#openspec) (Agents and Models, Build with, fits solo, small company, enterprise): Specs steer the agent, so a change to a spec needs the same review as a change to code.
+- [OpenCode](https://raskell.io/radar/#opencode) (Agents and Models, Build with, fits solo, small company, enterprise): One harness, many providers: know which one sees your code.
+- [DeepSeek V4.1 Flash](https://raskell.io/radar/#deepseek) (Agents and Models, Build with, fits solo, small company, enterprise): Run it yourself and the code stays home; the hosted API is a different decision.
+- [Kimi K3.1 Pro](https://raskell.io/radar/#kimi) (Agents and Models, Build with, fits solo, small company, enterprise): As above: open weights and the hosted service have different trust.
+- [Evaluation against a golden set](https://raskell.io/radar/#golden-set-evaluation) (Agents and Models, Build with, fits solo, small company, enterprise): Catches regressions, not attacks, unless attack cases are in the set.
+- [Pi](https://raskell.io/radar/#pi) (Agents and Models, Watch, fits solo): Minimal means you add the guard rails yourself.
+- [GitHub Spec Kit](https://raskell.io/radar/#spec-kit) (Agents and Models, Watch, fits small company, enterprise): Generated plans look authoritative; someone still has to read them.
+- [Kiro](https://raskell.io/radar/#kiro) (Agents and Models, Watch, fits small company, enterprise): The method arrives with a vendor's tools and sign-in.
+- [Tessl](https://raskell.io/radar/#tessl) (Agents and Models, Watch, fits solo, small company, enterprise): A registry of skills and specs is a supply chain: what you install steers your agent.
+- [A2A](https://raskell.io/radar/#a2a) (Agents and Models, Watch, fits enterprise): Delegates to a party whose internals stay hidden; authority is the hard part.
+- [Rust](https://raskell.io/radar/#rust) (Languages and Proof, Rely on, fits solo, small company, enterprise): Memory safety outside unsafe; you still trust a deep tree of crates.
+- [Elixir and Phoenix](https://raskell.io/radar/#elixir-and-phoenix) (Languages and Proof, Rely on, fits solo, small company): Isolated processes contain failures, not attackers; native code bypasses that isolation.
+- [Haskell for agent-written code](https://raskell.io/radar/#haskell-for-agents) (Languages and Proof, Try, fits solo): Types rule out whole classes of mistake, not a wrong intent.
+- [Gleam](https://raskell.io/radar/#gleam) (Languages and Proof, Try, fits solo): Types on the BEAM; foreign Erlang and JavaScript calls are where they stop.
+- [Lean as a specification language](https://raskell.io/radar/#lean) (Languages and Proof, Watch, fits solo, small company, enterprise): A small kernel checks every proof; a wrong spec is proved perfectly.
+- [Vera](https://raskell.io/radar/#vera) (Languages and Proof, Watch, fits solo, small company, enterprise): Verification by design, from a young tool with few eyes on it.
+- [Zig](https://raskell.io/radar/#zig) (Languages and Proof, Watch, fits solo): Safer defaults than C, but memory safety stays your job.
+- [mise](https://raskell.io/radar/#mise) (Platforms and Edge, Rely on, fits solo, small company, enterprise): Runs tasks and installs binaries from a repository's config; trust the repository first.
+- [Zola, published as static files](https://raskell.io/radar/#zola) (Platforms and Edge, Rely on, fits solo, small company): Almost no runtime to attack; the build pipeline and DNS account become the target.
+- [Cloudflare Workers with Durable Objects](https://raskell.io/radar/#workers-durable-objects) (Platforms and Edge, Build with, fits solo, small company, enterprise): One vendor holds code, data and the network path.
+- [Pingora](https://raskell.io/radar/#pingora) (Platforms and Edge, Build with, fits enterprise): A framework, not a finished proxy: policy and defaults are yours.
+- [Temporal](https://raskell.io/radar/#temporal) (Platforms and Edge, Build with, fits small company, enterprise): Event histories carry business data; plan payload encryption first.
+- [Firecracker and gVisor for agents](https://raskell.io/radar/#microvm-sandboxes) (Platforms and Edge, Build with, fits solo, small company, enterprise): A real boundary under the tool; the network and the credentials you mount still leak.
+- [Git worktrees, one per agent](https://raskell.io/radar/#git-worktrees) (Platforms and Edge, Build with, fits solo, small company, enterprise): Keeps work apart, isolates nothing: same user, same secrets.
+- [Wasmtime with WASI 0.3](https://raskell.io/radar/#wasmtime) (Platforms and Edge, Watch, fits solo, small company, enterprise): Capabilities passed in, nothing ambient; the runtime and the host functions are the attack surface.
+- [Plain Docker as an agent sandbox](https://raskell.io/radar/#plain-docker-sandbox) (Platforms and Edge, Let go, fits solo, small company, enterprise): Shares the host kernel; hardened, enough only for single-tenant, low-stakes work.
+- [Kubernetes for a solo product](https://raskell.io/radar/#kubernetes-solo) (Platforms and Edge, Let go, fits solo): Large configuration surface for one person; leaving it makes patching the box your job.
+- [Mac Studio M5 Ultra for local models](https://raskell.io/radar/#mac-studio) (Frontier, Rely on, fits solo, small company): Documents stay home; patching and physical access become yours.
+- [Personalised gene editing](https://raskell.io/radar/#personalised-gene-editing) (Frontier, Watch, fits solo, small company, enterprise): The body yes, heritable edits no: descendants cannot consent.
+- [Evo 2](https://raskell.io/radar/#evo-2) (Frontier, Watch, fits solo, small company, enterprise): Open models that design genomes raise a biosecurity question.
+- [NVIDIA Cosmos](https://raskell.io/radar/#nvidia-cosmos) (Frontier, Watch, fits solo, small company, enterprise): A policy that is safe in simulation is not thereby safe around people.
+- [Quantinuum Helios](https://raskell.io/radar/#quantinuum-helios) (Frontier, Watch, fits enterprise): Progress here is the reason to plan post-quantum key exchange.
+- [LAYCOS (mynatix)](https://raskell.io/radar/#laycos) (Frontier, Watch, fits enterprise): A wrong dependency analysis gives silent races.
+
 ## Sources cited most
 
 External links cited on more than one page (all 884 are searchable at https://raskell.io/search/?type=link and listed in [links.json](https://raskell.io/links.json)).
@@ -618,6 +661,7 @@ The topic vocabulary every page is filed under, with broader topics in brackets.
 - Agent protocols (`agent-protocols`) [within Agents, Open standards]: The agreements at each boundary of an agent, MCP for tools, A2A for other agents, and the smaller ones for users, editors and traces, and what each makes replaceable.
 - Data fusion (`data-fusion`) [within Context engineering, Enterprise architecture]: Giving data from many sources one shared meaning, one customer, one revenue figure, and the question of which layer should do that work.
 - Multiplayer work (`multiplayer-work`) [within Future of work, Interfaces]: People and agents working in one shared, live space, where the conversation and the decisions and artifacts it produces live together.
+- Technology radar (`technology-radar`) [within Developer tooling, Knowledge management]: A dated map of tools, languages, and techniques, each placed in a ring that says how ready it is and how far its author would trust it.
 
 ### Technologies
 
@@ -723,6 +767,7 @@ The site is written in English. Some articles and pages are also translated; a t
 - [Humankind](https://raskell.io/zh/invest/humankind/): translation of [Humankind](https://raskell.io/invest/humankind/)
 - [隐私](https://raskell.io/zh/privacy/): translation of [Privacy](https://raskell.io/privacy/)
 - [项目](https://raskell.io/zh/projects/): translation of [Projects](https://raskell.io/projects/)
+- [Raskell Radar](https://raskell.io/zh/radar/): translation of [Raskell Radar](https://raskell.io/radar/)
 - [阅读](https://raskell.io/zh/reading/): translation of [Reading](https://raskell.io/reading/)
 - [搜索](https://raskell.io/zh/search/): translation of [Search](https://raskell.io/search/)
 - [演讲](https://raskell.io/zh/speaking/): translation of [Speaking](https://raskell.io/speaking/)
@@ -774,6 +819,7 @@ The site is written in English. Some articles and pages are also translated; a t
 - [Humankind](https://raskell.io/ko/invest/humankind/): translation of [Humankind](https://raskell.io/invest/humankind/)
 - [개인정보 보호](https://raskell.io/ko/privacy/): translation of [Privacy](https://raskell.io/privacy/)
 - [프로젝트](https://raskell.io/ko/projects/): translation of [Projects](https://raskell.io/projects/)
+- [Raskell Radar](https://raskell.io/ko/radar/): translation of [Raskell Radar](https://raskell.io/radar/)
 - [독서](https://raskell.io/ko/reading/): translation of [Reading](https://raskell.io/reading/)
 - [검색](https://raskell.io/ko/search/): translation of [Search](https://raskell.io/search/)
 - [강연](https://raskell.io/ko/speaking/): translation of [Speaking](https://raskell.io/speaking/)
@@ -798,6 +844,7 @@ The site is written in English. Some articles and pages are also translated; a t
 - [links.json](https://raskell.io/links.json): every external link the writing cites, with the pages that cite it and whether it is a reference
 - [reading.json](https://raskell.io/reading.json): the reading log, with status, dates, ratings, and reviews
 - [gallery.json](https://raskell.io/gallery.json): the gallery, every photo with its image file, caption, place, month, and topics
+- [radar.json](https://raskell.io/radar.json): the Raskell Radar, a technology radar: every entry with its ring, who it fits, security, evidence, and moves
 - Datasets at https://raskell.io/data/: each one a JSON file at https://raskell.io/data/<slug>.json beside its page https://raskell.io/data/<slug>/ (Markdown: https://raskell.io/data/<slug>.md); see Data above
 - Search as a URL: https://raskell.io/search/?q={query}&type={article|review|note|talk|dataset|work|project|photo|radar|topic|link}
 - [api-catalog](https://raskell.io/.well-known/api-catalog): RFC 9727 discovery of the machine-readable files

@@ -2050,6 +2050,9 @@
     },
     {
      "@id": "https://raskell.io/tags/arcanist/"
+    },
+    {
+     "@id": "https://raskell.io/tags/technology-radar/"
     }
    ]
   },
@@ -4349,6 +4352,9 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/external-memory/"
+    },
+    {
+     "@id": "https://raskell.io/tags/technology-radar/"
     }
    ]
   },
@@ -7683,6 +7689,50 @@
     },
     {
      "@id": "https://raskell.io/tags/existential-risk/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/technology-radar/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Technology radar",
+     "@language": "en"
+    },
+    {
+     "@value": "技术雷达",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기술 레이더",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "technology-radar",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A dated map of tools, languages, and techniques, each placed in a ring that says how ready it is and how far its author would trust it.",
+     "@language": "en"
+    },
+    {
+     "@value": "一张标有日期的工具、语言和技术地图，每一项都放在某一环里，说明它有多成熟，以及作者愿意信任它到什么程度。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "도구, 언어, 기법을 날짜와 함께 담은 지도이며, 각 항목은 얼마나 준비되었고 저자가 얼마나 신뢰하는지를 나타내는 고리에 놓입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/developer-tooling/"
+    },
+    {
+     "@id": "https://raskell.io/tags/knowledge-management/"
     }
    ]
   },

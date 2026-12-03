@@ -15,7 +15,8 @@ no account, no API key, no registration, and no rate limit to negotiate.
 - The topics: https://raskell.io/tags.json, as SKOS https://raskell.io/tags.skos.jsonld, each as Markdown at
   https://raskell.io/tags/<slug>.md
 - The search index (articles, reviews, talks, books, projects, topics, cited links): https://raskell.io/garden.json
-- Every cited source: https://raskell.io/links.json; the reading log: https://raskell.io/reading.json; the gallery: https://raskell.io/gallery.json
+- Every cited source: https://raskell.io/links.json; the reading log: https://raskell.io/reading.json; the gallery: https://raskell.io/gallery.json;
+  the technology radar: https://raskell.io/radar.json
 - Datasets: https://raskell.io/data/; each one is a JSON file at https://raskell.io/data/<slug>.json beside its
   page, e.g. https://raskell.io/data/ai-people.json
 - Search as a URL: https://raskell.io/search/?q=...&type=link

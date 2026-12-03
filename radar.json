@@ -1,0 +1,1089 @@
+{
+ "source": "https://raskell.io/radar/",
+ "generated": "2026-12-03",
+ "description": "The Raskell Radar, a technology radar by Raffael Schneider: opinions on tools, languages, protocols, and fields, each with a ring, who it fits, what it asks you to trust, evidence, and its moves. Personal opinion, not an employer's position; discount entries by `reviewed`.",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "edition": "2026-Q4",
+ "updated": "2026-12-03",
+ "sectors": [
+  {
+   "id": "agents",
+   "name": "Agents and Models",
+   "description": "How machines reason, remember, and act."
+  },
+  {
+   "id": "languages",
+   "name": "Languages and Proof",
+   "description": "What code is written in, and how it is checked."
+  },
+  {
+   "id": "platforms",
+   "name": "Platforms and Edge",
+   "description": "What software runs on, from the data centre to the server closest to the user."
+  },
+  {
+   "id": "frontier",
+   "name": "Frontier",
+   "description": "Genes, chips, robots, and other things beyond software."
+  }
+ ],
+ "rings": [
+  {
+   "id": "rely-on",
+   "name": "Rely on",
+   "description": "I would be stuck without it."
+  },
+  {
+   "id": "build-with",
+   "name": "Build with",
+   "description": "In something real, not yet trusted."
+  },
+  {
+   "id": "try",
+   "name": "Try",
+   "description": "I have had my hands on it, or am about to."
+  },
+  {
+   "id": "watch",
+   "name": "Watch",
+   "description": "I only read about it."
+  },
+  {
+   "id": "let-go",
+   "name": "Let go",
+   "description": "I stopped, or advise against it."
+  }
+ ],
+ "sizes": [
+  {
+   "id": "solo",
+   "name": "solo",
+   "description": "One person, who builds it and runs it."
+  },
+  {
+   "id": "small",
+   "name": "small company",
+   "description": "A startup still finding its product, or a company without a platform team."
+  },
+  {
+   "id": "enterprise",
+   "name": "enterprise",
+   "description": "Many teams, with a platform team, procurement, and audits."
+  }
+ ],
+ "security_topics": [
+  "applied-security",
+  "isolation",
+  "agent-identity",
+  "waf",
+  "cryptography",
+  "privacy",
+  "provenance"
+ ],
+ "blips": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "sector": "agents",
+   "ring": "rely-on",
+   "security": "Acts with your shell and credentials; you trust the vendor, the permission rules and every file it reads.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "agents",
+    "agent-harness",
+    "ai-engineering"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/how-i-work-these-days/",
+    "https://raskell.io/articles/context-is-king/",
+    "https://raskell.io/notes/the-zookeeper/",
+    "https://raskell.io/notes/opus-5-5-is-the-best-opus-since-4-5/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "rely-on"
+    }
+   ],
+   "url": "https://raskell.io/radar/#claude-code"
+  },
+  {
+   "id": "codex-cli",
+   "name": "Codex CLI",
+   "sector": "agents",
+   "ring": "rely-on",
+   "security": "Same exposure as any agent with a shell; open source helps only if someone reads it.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "agents",
+    "agent-harness",
+    "ai-engineering"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/",
+    "https://raskell.io/notes/the-zookeeper/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "rely-on"
+    }
+   ],
+   "url": "https://raskell.io/radar/#codex-cli"
+  },
+  {
+   "id": "mcp",
+   "name": "MCP",
+   "sector": "agents",
+   "ring": "rely-on",
+   "security": "Opens a channel, not an agreement: tool descriptions and results are untrusted input.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "agent-protocols",
+    "agents",
+    "open-standards"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/a-blueprint-for-the-static-web/",
+    "https://raskell.io/articles/agent-experience/",
+    "https://raskell.io/notes/the-simplest-protocol-wins/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "rely-on"
+    }
+   ],
+   "url": "https://raskell.io/radar/#mcp"
+  },
+  {
+   "id": "agent-skills",
+   "name": "Agent Skills",
+   "sector": "agents",
+   "ring": "rely-on",
+   "security": "Instructions an agent follows are code; a shared skill is a dependency to review.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "agents",
+    "agent-experience",
+    "context-engineering"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/agent-experience/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "rely-on"
+    }
+   ],
+   "url": "https://raskell.io/radar/#agent-skills"
+  },
+  {
+   "id": "context-layer",
+   "name": "A context layer your agents read",
+   "sector": "agents",
+   "ring": "rely-on",
+   "security": "Concentrates private knowledge; separation has to be a hook that refuses, not an instruction.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "context-engineering",
+    "knowledge-management",
+    "external-memory"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/context-is-king/",
+    "https://raskell.io/articles/context-is-the-product/",
+    "https://raskell.io/notes/memory-that-dreams/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "rely-on"
+    }
+   ],
+   "url": "https://raskell.io/radar/#context-layer"
+  },
+  {
+   "id": "openspec",
+   "name": "OpenSpec",
+   "sector": "agents",
+   "ring": "build-with",
+   "security": "Specs steer the agent, so a change to a spec needs the same review as a change to code.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "ai-engineering",
+    "context-engineering"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "build-with"
+    }
+   ],
+   "url": "https://raskell.io/radar/#openspec"
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode",
+   "sector": "agents",
+   "ring": "build-with",
+   "security": "One harness, many providers: know which one sees your code.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "agent-harness",
+    "ai-engineering",
+    "oss"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "build-with"
+    }
+   ],
+   "url": "https://raskell.io/radar/#opencode"
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek V4.1 Flash",
+   "sector": "agents",
+   "ring": "build-with",
+   "security": "Run it yourself and the code stays home; the hosted API is a different decision.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "inference",
+    "ai-engineering",
+    "self-hosting"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "build-with"
+    }
+   ],
+   "url": "https://raskell.io/radar/#deepseek"
+  },
+  {
+   "id": "kimi",
+   "name": "Kimi K3.1 Pro",
+   "sector": "agents",
+   "ring": "build-with",
+   "security": "As above: open weights and the hosted service have different trust.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "inference",
+    "ai-engineering",
+    "self-hosting"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "build-with"
+    }
+   ],
+   "url": "https://raskell.io/radar/#kimi"
+  },
+  {
+   "id": "golden-set-evaluation",
+   "name": "Evaluation against a golden set",
+   "sector": "agents",
+   "ring": "build-with",
+   "security": "Catches regressions, not attacks, unless attack cases are in the set.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "evaluation",
+    "agents"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/evaluation-closes-the-loop/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "build-with"
+    }
+   ],
+   "url": "https://raskell.io/radar/#golden-set-evaluation"
+  },
+  {
+   "id": "pi",
+   "name": "Pi",
+   "sector": "agents",
+   "ring": "watch",
+   "security": "Minimal means you add the guard rails yourself.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo"
+   ],
+   "topics": [
+    "agent-harness",
+    "oss"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#pi"
+  },
+  {
+   "id": "spec-kit",
+   "name": "GitHub Spec Kit",
+   "sector": "agents",
+   "ring": "watch",
+   "security": "Generated plans look authoritative; someone still has to read them.",
+   "reviewed": "2026-12",
+   "fits": [
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "ai-engineering",
+    "context-engineering"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#spec-kit"
+  },
+  {
+   "id": "kiro",
+   "name": "Kiro",
+   "sector": "agents",
+   "ring": "watch",
+   "security": "The method arrives with a vendor's tools and sign-in.",
+   "reviewed": "2026-12",
+   "fits": [
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "ai-engineering",
+    "developer-tooling"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#kiro"
+  },
+  {
+   "id": "tessl",
+   "name": "Tessl",
+   "sector": "agents",
+   "ring": "watch",
+   "security": "A registry of skills and specs is a supply chain: what you install steers your agent.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "ai-engineering",
+    "context-engineering"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#tessl"
+  },
+  {
+   "id": "a2a",
+   "name": "A2A",
+   "sector": "agents",
+   "ring": "watch",
+   "security": "Delegates to a party whose internals stay hidden; authority is the hard part.",
+   "reviewed": "2026-12",
+   "fits": [
+    "enterprise"
+   ],
+   "topics": [
+    "agent-protocols",
+    "agent-identity",
+    "open-standards"
+   ],
+   "evidence": [
+    "https://raskell.io/notes/the-simplest-protocol-wins/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#a2a"
+  },
+  {
+   "id": "rust",
+   "name": "Rust",
+   "sector": "languages",
+   "ring": "rely-on",
+   "security": "Memory safety outside unsafe; you still trust a deep tree of crates.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "rust",
+    "programming-languages"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/almost-irrelevant/",
+    "https://raskell.io/articles/what-zentinel-is-really-optimizing-for/",
+    "https://raskell.io/articles/why-we-built-a-haskell-package-manager-in-rust/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "rely-on"
+    }
+   ],
+   "url": "https://raskell.io/radar/#rust"
+  },
+  {
+   "id": "elixir-and-phoenix",
+   "name": "Elixir and Phoenix",
+   "sector": "languages",
+   "ring": "rely-on",
+   "security": "Isolated processes contain failures, not attackers; native code bypasses that isolation.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small"
+   ],
+   "topics": [
+    "elixir",
+    "programming-languages"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/",
+    "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/",
+    "https://raskell.io/articles/almost-irrelevant/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "rely-on"
+    }
+   ],
+   "url": "https://raskell.io/radar/#elixir-and-phoenix"
+  },
+  {
+   "id": "haskell-for-agents",
+   "name": "Haskell for agent-written code",
+   "sector": "languages",
+   "ring": "try",
+   "security": "Types rule out whole classes of mistake, not a wrong intent.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo"
+   ],
+   "topics": [
+    "haskell",
+    "type-systems",
+    "ai-engineering"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/the-proof-you-only-have-to-write-once/",
+    "https://raskell.io/articles/the-field-exists-now/",
+    "https://raskell.io/articles/what-programming-languages-become-when-ai-writes-the-code/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "try"
+    }
+   ],
+   "url": "https://raskell.io/radar/#haskell-for-agents"
+  },
+  {
+   "id": "gleam",
+   "name": "Gleam",
+   "sector": "languages",
+   "ring": "try",
+   "security": "Types on the BEAM; foreign Erlang and JavaScript calls are where they stop.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo"
+   ],
+   "topics": [
+    "programming-languages",
+    "type-systems"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/almost-irrelevant/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "try"
+    }
+   ],
+   "url": "https://raskell.io/radar/#gleam"
+  },
+  {
+   "id": "lean",
+   "name": "Lean as a specification language",
+   "sector": "languages",
+   "ring": "watch",
+   "security": "A small kernel checks every proof; a wrong spec is proved perfectly.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "lean",
+    "formal-methods"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#lean"
+  },
+  {
+   "id": "vera",
+   "name": "Vera",
+   "sector": "languages",
+   "ring": "watch",
+   "security": "Verification by design, from a young tool with few eyes on it.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "programming-languages",
+    "formal-methods",
+    "ai-engineering"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/the-field-exists-now/",
+    "https://raskell.io/articles/what-comes-after-the-last-programming-language/",
+    "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#vera"
+  },
+  {
+   "id": "zig",
+   "name": "Zig",
+   "sector": "languages",
+   "ring": "watch",
+   "security": "Safer defaults than C, but memory safety stays your job.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo"
+   ],
+   "topics": [
+    "programming-languages"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#zig"
+  },
+  {
+   "id": "mise",
+   "name": "mise",
+   "sector": "platforms",
+   "ring": "rely-on",
+   "security": "Runs tasks and installs binaries from a repository's config; trust the repository first.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "developer-tooling"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/mise-ate-my-makefile/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "rely-on"
+    }
+   ],
+   "url": "https://raskell.io/radar/#mise"
+  },
+  {
+   "id": "zola",
+   "name": "Zola, published as static files",
+   "sector": "platforms",
+   "ring": "rely-on",
+   "security": "Almost no runtime to attack; the build pipeline and DNS account become the target.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small"
+   ],
+   "topics": [
+    "zola",
+    "open-web"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/a-blueprint-for-the-static-web/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "rely-on"
+    }
+   ],
+   "url": "https://raskell.io/radar/#zola"
+  },
+  {
+   "id": "workers-durable-objects",
+   "name": "Cloudflare Workers with Durable Objects",
+   "sector": "platforms",
+   "ring": "build-with",
+   "security": "One vendor holds code, data and the network path.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "edge-systems",
+    "distributed-systems"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/edge-systems-are-the-new-backend/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "build-with"
+    }
+   ],
+   "url": "https://raskell.io/radar/#workers-durable-objects"
+  },
+  {
+   "id": "pingora",
+   "name": "Pingora",
+   "sector": "platforms",
+   "ring": "build-with",
+   "security": "A framework, not a finished proxy: policy and defaults are yours.",
+   "reviewed": "2026-12",
+   "fits": [
+    "enterprise"
+   ],
+   "topics": [
+    "pingora",
+    "edge-systems",
+    "networking"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/what-zentinel-is-really-optimizing-for/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "build-with"
+    }
+   ],
+   "url": "https://raskell.io/radar/#pingora"
+  },
+  {
+   "id": "temporal",
+   "name": "Temporal",
+   "sector": "platforms",
+   "ring": "build-with",
+   "security": "Event histories carry business data; plan payload encryption first.",
+   "reviewed": "2026-12",
+   "fits": [
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "durable-execution",
+    "distributed-systems"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "build-with"
+    }
+   ],
+   "url": "https://raskell.io/radar/#temporal"
+  },
+  {
+   "id": "microvm-sandboxes",
+   "name": "Firecracker and gVisor for agents",
+   "sector": "platforms",
+   "ring": "build-with",
+   "security": "A real boundary under the tool; the network and the credentials you mount still leak.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "isolation",
+    "agents",
+    "applied-security"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/your-agent-wants-root/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "build-with"
+    }
+   ],
+   "url": "https://raskell.io/radar/#microvm-sandboxes"
+  },
+  {
+   "id": "git-worktrees",
+   "name": "Git worktrees, one per agent",
+   "sector": "platforms",
+   "ring": "build-with",
+   "security": "Keeps work apart, isolates nothing: same user, same secrets.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "isolation",
+    "developer-tooling",
+    "agents"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "build-with"
+    }
+   ],
+   "url": "https://raskell.io/radar/#git-worktrees"
+  },
+  {
+   "id": "wasmtime",
+   "name": "Wasmtime with WASI 0.3",
+   "sector": "platforms",
+   "ring": "watch",
+   "security": "Capabilities passed in, nothing ambient; the runtime and the host functions are the attack surface.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "webassembly",
+    "isolation",
+    "edge-systems"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/your-agent-wants-root/",
+    "https://raskell.io/articles/edge-systems-are-the-new-backend/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#wasmtime"
+  },
+  {
+   "id": "plain-docker-sandbox",
+   "name": "Plain Docker as an agent sandbox",
+   "sector": "platforms",
+   "ring": "let-go",
+   "security": "Shares the host kernel; hardened, enough only for single-tenant, low-stakes work.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "isolation",
+    "applied-security",
+    "agents"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/your-agent-wants-root/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "let-go"
+    }
+   ],
+   "url": "https://raskell.io/radar/#plain-docker-sandbox"
+  },
+  {
+   "id": "kubernetes-solo",
+   "name": "Kubernetes for a solo product",
+   "sector": "platforms",
+   "ring": "let-go",
+   "security": "Large configuration surface for one person; leaving it makes patching the box your job.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo"
+   ],
+   "topics": [
+    "kubernetes",
+    "self-hosting"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "let-go"
+    }
+   ],
+   "url": "https://raskell.io/radar/#kubernetes-solo"
+  },
+  {
+   "id": "mac-studio",
+   "name": "Mac Studio M5 Ultra for local models",
+   "sector": "frontier",
+   "ring": "rely-on",
+   "security": "Documents stay home; patching and physical access become yours.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small"
+   ],
+   "topics": [
+    "self-hosting",
+    "inference",
+    "gpus"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "rely-on"
+    }
+   ],
+   "url": "https://raskell.io/radar/#mac-studio"
+  },
+  {
+   "id": "personalised-gene-editing",
+   "name": "Personalised gene editing",
+   "sector": "frontier",
+   "ring": "watch",
+   "security": "The body yes, heritable edits no: descendants cannot consent.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "genetics",
+    "life-sciences",
+    "ethics"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/review-the-code-breaker/",
+    "https://raskell.io/notes/whose-consent/",
+    "https://raskell.io/notes/how-crispr-works/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#personalised-gene-editing"
+  },
+  {
+   "id": "evo-2",
+   "name": "Evo 2",
+   "sector": "frontier",
+   "ring": "watch",
+   "security": "Open models that design genomes raise a biosecurity question.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "synthetic-biology",
+    "genetics",
+    "machine-learning"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#evo-2"
+  },
+  {
+   "id": "nvidia-cosmos",
+   "name": "NVIDIA Cosmos",
+   "sector": "frontier",
+   "ring": "watch",
+   "security": "A policy that is safe in simulation is not thereby safe around people.",
+   "reviewed": "2026-12",
+   "fits": [
+    "solo",
+    "small",
+    "enterprise"
+   ],
+   "topics": [
+    "simulation",
+    "machine-learning"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#nvidia-cosmos"
+  },
+  {
+   "id": "quantinuum-helios",
+   "name": "Quantinuum Helios",
+   "sector": "frontier",
+   "ring": "watch",
+   "security": "Progress here is the reason to plan post-quantum key exchange.",
+   "reviewed": "2026-12",
+   "fits": [
+    "enterprise"
+   ],
+   "topics": [
+    "physics",
+    "cryptography"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#quantinuum-helios"
+  },
+  {
+   "id": "laycos",
+   "name": "LAYCOS (mynatix)",
+   "sector": "frontier",
+   "ring": "watch",
+   "security": "A wrong dependency analysis gives silent races.",
+   "reviewed": "2026-12",
+   "disclosure": "I know the founders of mynatix.",
+   "fits": [
+    "enterprise"
+   ],
+   "topics": [
+    "compilers",
+    "distributed-systems",
+    "basel"
+   ],
+   "evidence": [
+    "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+   ],
+   "moves": [
+    {
+     "date": "2026-12",
+     "ring": "watch"
+    }
+   ],
+   "url": "https://raskell.io/radar/#laycos"
+  }
+ ]
+}

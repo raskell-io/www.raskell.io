@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/developer-tooling/
 graph_id: t:developer-tooling
 broader: [platform-automation]
-narrower: [agent-experience, arcanist]
+narrower: [agent-experience, arcanist, technology-radar]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -22,6 +22,7 @@ Package managers, build tools, CLIs, and the daily toolchain an engineer actuall
 
 - [Agent experience](https://raskell.io/tags/agent-experience.md): How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.
 - [Arcanist](https://raskell.io/tags/arcanist.md): Haskell tooling for code that agents write: the hx package manager, the bhc compiler, and a registry that records what has been verified, at arcanist.sh.
+- [Technology radar](https://raskell.io/tags/technology-radar.md): A dated map of tools, languages, and techniques, each placed in a ring that says how ready it is and how far its author would trust it.
 
 ## Articles
 

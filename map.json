@@ -2,29 +2,30 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-03T08:55:26+00:00",
+ "generated": "2026-12-03T09:22:16+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 575,
-  "links": 2758,
+  "nodes": 614,
+  "links": 2899,
   "kinds": {
    "article": 63,
    "note": 82,
    "talk": 1,
    "dataset": 2,
-   "tag": 177,
+   "tag": 178,
    "series": 2,
    "category": 1,
    "project": 32,
    "work": 170,
    "author": 28,
    "photo": 11,
+   "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 1714,
-   "broader": 231,
+   "about": 1808,
+   "broader": 233,
    "part_of": 15,
    "in_category": 7,
    "links_to": 435,
@@ -36,7 +37,8 @@
    "reviews": 7,
    "cites": 5,
    "illustrates": 11,
-   "depicts": 2
+   "depicts": 2,
+   "evidence": 45
   }
  },
  "relations": {
@@ -79,7 +81,7 @@
    "date": "2026-12-02",
    "minutes": 21,
    "markdown": "https://raskell.io/articles/the-spec-the-agent-does-not-write.md",
-   "degree": 22
+   "degree": 24
   },
   {
    "id": "a:/articles/context-is-king/",
@@ -91,7 +93,7 @@
    "date": "2026-12-01",
    "minutes": 21,
    "markdown": "https://raskell.io/articles/context-is-king.md",
-   "degree": 18
+   "degree": 20
   },
   {
    "id": "a:/articles/review-the-code-breaker/",
@@ -105,7 +107,7 @@
    "minutes": 25,
    "review_of": "the-code-breaker",
    "markdown": "https://raskell.io/articles/review-the-code-breaker.md",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "a:/articles/agent-experience/",
@@ -117,7 +119,7 @@
    "date": "2026-11-26",
    "minutes": 26,
    "markdown": "https://raskell.io/articles/agent-experience.md",
-   "degree": 18
+   "degree": 20
   },
   {
    "id": "a:/articles/i-stopped-consuming/",
@@ -181,7 +183,7 @@
    "date": "2026-11-19",
    "minutes": 28,
    "markdown": "https://raskell.io/articles/almost-irrelevant.md",
-   "degree": 30
+   "degree": 33
   },
   {
    "id": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
@@ -194,7 +196,7 @@
    "updated": "2026-12-01",
    "minutes": 24,
    "markdown": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal.md",
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "a:/articles/the-solo-stack-elixir-and-phoenix/",
@@ -206,7 +208,7 @@
    "date": "2026-11-19",
    "minutes": 18,
    "markdown": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix.md",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "a:/articles/building-it-intelligence/",
@@ -258,7 +260,7 @@
    "date": "2026-11-12",
    "minutes": 14,
    "markdown": "https://raskell.io/articles/evaluation-closes-the-loop.md",
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "a:/articles/the-behavioural-turn/",
@@ -330,7 +332,7 @@
    "date": "2026-10-30",
    "minutes": 25,
    "markdown": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab.md",
-   "degree": 15
+   "degree": 18
   },
   {
    "id": "a:/articles/win-everything-control-no-one/",
@@ -380,7 +382,7 @@
    "date": "2026-10-26",
    "minutes": 27,
    "markdown": "https://raskell.io/articles/a-blueprint-for-the-static-web.md",
-   "degree": 23
+   "degree": 25
   },
   {
    "id": "a:/articles/learning-to-play/",
@@ -502,7 +504,7 @@
    "date": "2026-06-19",
    "minutes": 13,
    "markdown": "https://raskell.io/articles/the-proof-you-only-have-to-write-once.md",
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "a:/articles/retrieval-is-a-tool-not-a-layer/",
@@ -526,7 +528,7 @@
    "date": "2026-06-13",
    "minutes": 26,
    "markdown": "https://raskell.io/articles/context-is-the-product.md",
-   "degree": 21
+   "degree": 22
   },
   {
    "id": "a:/articles/tools-how-agents-actually-do-things/",
@@ -550,7 +552,7 @@
    "date": "2026-06-05",
    "minutes": 16,
    "markdown": "https://raskell.io/articles/your-agent-wants-root.md",
-   "degree": 15
+   "degree": 18
   },
   {
    "id": "a:/articles/what-an-agent-actually-is/",
@@ -574,7 +576,7 @@
    "date": "2026-05-22",
    "minutes": 8,
    "markdown": "https://raskell.io/articles/the-field-exists-now.md",
-   "degree": 11
+   "degree": 13
   },
   {
    "id": "a:/articles/semantic-artifacts-and-meaning-engines/",
@@ -586,7 +588,7 @@
    "date": "2026-05-07",
    "minutes": 27,
    "markdown": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines.md",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "a:/articles/patents-per-capita-is-a-vanity-metric/",
@@ -634,7 +636,7 @@
    "date": "2026-04-19",
    "minutes": 23,
    "markdown": "https://raskell.io/articles/what-comes-after-the-last-programming-language.md",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "a:/articles/crdts-in-practice-what-the-papers-dont-tell-you/",
@@ -670,7 +672,7 @@
    "date": "2026-04-13",
    "minutes": 19,
    "markdown": "https://raskell.io/articles/why-we-built-a-haskell-package-manager-in-rust.md",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "a:/articles/what-programming-languages-become-when-ai-writes-the-code/",
@@ -682,7 +684,7 @@
    "date": "2026-04-11",
    "minutes": 26,
    "markdown": "https://raskell.io/articles/what-programming-languages-become-when-ai-writes-the-code.md",
-   "degree": 23
+   "degree": 24
   },
   {
    "id": "a:/articles/notes-from-rsac-2026/",
@@ -706,7 +708,7 @@
    "date": "2026-03-22",
    "minutes": 18,
    "markdown": "https://raskell.io/articles/what-zentinel-is-really-optimizing-for.md",
-   "degree": 13
+   "degree": 15
   },
   {
    "id": "a:/articles/how-i-work-these-days/",
@@ -719,7 +721,7 @@
    "updated": "2026-03-15",
    "minutes": 10,
    "markdown": "https://raskell.io/articles/how-i-work-these-days.md",
-   "degree": 23
+   "degree": 24
   },
   {
    "id": "a:/articles/archipelag-io-distributed-compute-from-mining-rigs-to-open-beta/",
@@ -744,7 +746,7 @@
    "updated": "2026-03-08",
    "minutes": 29,
    "markdown": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again.md",
-   "degree": 16
+   "degree": 18
   },
   {
    "id": "a:/articles/edge-systems-are-the-new-backend/",
@@ -757,7 +759,7 @@
    "updated": "2026-03-08",
    "minutes": 30,
    "markdown": "https://raskell.io/articles/edge-systems-are-the-new-backend.md",
-   "degree": 18
+   "degree": 20
   },
   {
    "id": "a:/articles/looking-back-on-2025/",
@@ -783,7 +785,7 @@
    "updated": "2026-03-09",
    "minutes": 12,
    "markdown": "https://raskell.io/articles/mise-ate-my-makefile.md",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "a:/articles/disk-space-void-linux-maintenance/",
@@ -857,7 +859,7 @@
    "description": "In 2026 my job became keeping a zoo of Claude Code and Codex sessions, at work and at home. I like it more than I expected.",
    "date": "2026-12-01",
    "markdown": "https://raskell.io/notes/the-zookeeper.md",
-   "degree": 7
+   "degree": 9
   },
   {
    "id": "a:/notes/whose-consent/",
@@ -868,7 +870,7 @@
    "description": "An edit made in an embryo changes a person who cannot sign the form. He Jiankui had consent forms too.",
    "date": "2026-12-01",
    "markdown": "https://raskell.io/notes/whose-consent.md",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "a:/notes/goat-films/",
@@ -1033,7 +1035,7 @@
    "description": "A lens from a talk on agent protocols: judge a standard by how many decisions it removes from your application, and ask what it makes replaceable.",
    "date": "2026-11-20",
    "markdown": "https://raskell.io/notes/the-simplest-protocol-wins.md",
-   "degree": 7
+   "degree": 9
   },
   {
    "id": "a:/notes/allocation-is-the-same-act-at-every-scale/",
@@ -1055,7 +1057,7 @@
    "description": "A colleague showed me that agent memory should dream before Anthropic published on it. Replay the day, and check the notes against what happened.",
    "date": "2026-11-15",
    "markdown": "https://raskell.io/notes/memory-that-dreams.md",
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "a:/notes/the-model-goes-to-whoever-sees-the-road/",
@@ -1121,7 +1123,7 @@
    "description": "Bacteria keep mug shots of the viruses that attacked them, and Cas9 uses them to cut. A 3D model to step through, from the discovery to the tool.",
    "date": "2026-11-14",
    "markdown": "https://raskell.io/notes/how-crispr-works.md",
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "a:/notes/intelligence-is-compression/",
@@ -1705,7 +1707,7 @@
    "description": "A month in, Claude Opus 5.5 feels like the next milestone after Opus 4.5: the same jump in what Claude Code can carry, now faster and cheaper per task.",
    "date": "2026-10-24",
    "markdown": "https://raskell.io/notes/opus-5-5-is-the-best-opus-since-4-5.md",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "a:/notes/a-model-gateway-is-a-reverse-proxy/",
@@ -1819,7 +1821,7 @@
    "description": "How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.",
    "topic_kind": "concept",
    "pages": 2,
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "t:agent-harness",
@@ -1830,7 +1832,7 @@
    "description": "The software around a model that turns it into an agent: the loop, the action surface, typed contracts, state, and how much of it is ordinary code.",
    "topic_kind": "concept",
    "pages": 6,
-   "degree": 9
+   "degree": 13
   },
   {
    "id": "t:agent-identity",
@@ -1841,7 +1843,7 @@
    "description": "Agents as principals of their own: identities, entitlements, credentials, budgets and audit trails provisioned like an employee's, with a human sponsor, instead of borrowed rights.",
    "topic_kind": "concept",
    "pages": 3,
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "t:agent-protocols",
@@ -1852,7 +1854,7 @@
    "description": "The agreements at each boundary of an agent, MCP for tools, A2A for other agents, and the smaller ones for users, editors and traces, and what each makes replaceable.",
    "topic_kind": "concept",
    "pages": 3,
-   "degree": 6
+   "degree": 8
   },
   {
    "id": "t:agents",
@@ -1863,7 +1865,7 @@
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
    "pages": 51,
-   "degree": 65
+   "degree": 73
   },
   {
    "id": "t:ai-alignment",
@@ -1885,7 +1887,7 @@
    "description": "AI as an engineering tool: coding agents, AI-authored code, and what programming becomes when models write most of it.",
    "topic_kind": "domain",
    "pages": 19,
-   "degree": 21
+   "degree": 32
   },
   {
    "id": "t:ai-for-ops",
@@ -1918,7 +1920,7 @@
    "description": "Security under production pressure: adversarial input, signal versus noise, and controls that operators can live with.",
    "topic_kind": "domain",
    "pages": 10,
-   "degree": 22
+   "degree": 24
   },
   {
    "id": "t:arcanist",
@@ -1962,7 +1964,7 @@
    "description": "The city this site is written from, on the Rhine where Switzerland meets France and Germany: its pharmaceutical cluster, and the thinkers who lived there, Nietzsche as a professor, Hesse as a child and a bookseller, Jung as a medical student.",
    "topic_kind": "concept",
    "pages": 3,
-   "degree": 21
+   "degree": 22
   },
   {
    "id": "t:bhc",
@@ -2072,7 +2074,7 @@
    "description": "Turning programs into other programs: parsers, interpreters, type checkers, and code generation.",
    "topic_kind": "concept",
    "pages": 7,
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "t:complex-systems",
@@ -2094,7 +2096,7 @@
    "description": "Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.",
    "topic_kind": "concept",
    "pages": 18,
-   "degree": 21
+   "degree": 26
   },
   {
    "id": "t:cryptocurrency",
@@ -2171,7 +2173,7 @@
    "description": "Package managers, build tools, CLIs, and the daily toolchain an engineer actually touches.",
    "topic_kind": "concept",
    "pages": 9,
-   "degree": 19
+   "degree": 23
   },
   {
    "id": "t:distributed-systems",
@@ -2182,7 +2184,7 @@
    "description": "Replication, coordination, and consistency across machines that fail independently.",
    "topic_kind": "domain",
    "pages": 5,
-   "degree": 16
+   "degree": 19
   },
   {
    "id": "t:durable-execution",
@@ -2193,7 +2195,7 @@
    "description": "Workflow engines that keep long-running processes alive through crashes and deployments, with a journal of every step: Temporal, Restate and their kin.",
    "topic_kind": "technology",
    "pages": 6,
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "t:economics",
@@ -2215,7 +2217,7 @@
    "description": "Reverse proxies, policy enforcement, CDNs, and logic that runs close to the user instead of in the backend.",
    "topic_kind": "domain",
    "pages": 9,
-   "degree": 16
+   "degree": 19
   },
   {
    "id": "t:elixir",
@@ -2226,7 +2228,7 @@
    "description": "Elixir, Phoenix, and the BEAM for the long-running, fault-tolerant parts.",
    "topic_kind": "technology",
    "pages": 4,
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "t:emergence",
@@ -2281,7 +2283,7 @@
    "description": "Right and wrong under pressure: guilt and freedom in novels, the responsibility of scientists, and what we owe the systems we build and the people they affect.",
    "topic_kind": "concept",
    "pages": 9,
-   "degree": 30
+   "degree": 31
   },
   {
    "id": "t:europe",
@@ -2303,7 +2305,7 @@
    "description": "Measuring whether an AI system does the right thing: golden sets, structural checks, LLM-as-judge, and regression suites.",
    "topic_kind": "concept",
    "pages": 6,
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "t:evolution",
@@ -2325,7 +2327,7 @@
    "description": "Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.",
    "topic_kind": "concept",
    "pages": 9,
-   "degree": 19
+   "degree": 20
   },
   {
    "id": "t:factories",
@@ -2380,7 +2382,7 @@
    "description": "Proofs, verification, and types as specifications, especially once machines write the code.",
    "topic_kind": "concept",
    "pages": 6,
-   "degree": 12
+   "degree": 14
   },
   {
    "id": "t:fractals",
@@ -2457,7 +2459,7 @@
    "description": "Heredity and the genome: how the idea of inheritance became a science, how DNA is read and edited, and what ancient DNA says about our past.",
    "topic_kind": "domain",
    "pages": 6,
-   "degree": 14
+   "degree": 16
   },
   {
    "id": "t:go-game",
@@ -2501,7 +2503,7 @@
    "description": "GPUs as the computer: memory shape, partitioning, and the hardware under inference.",
    "topic_kind": "technology",
    "pages": 4,
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "t:haskell",
@@ -2512,7 +2514,7 @@
    "description": "The language that shaped how I think about types, effects, and correctness.",
    "topic_kind": "technology",
    "pages": 8,
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "t:high-modernism",
@@ -2589,7 +2591,7 @@
    "description": "Running models in production: routing, cost, hardware, and inference as a metered utility.",
    "topic_kind": "concept",
    "pages": 10,
-   "degree": 15
+   "degree": 18
   },
   {
    "id": "t:insurance",
@@ -2655,7 +2657,7 @@
    "description": "Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely.",
    "topic_kind": "concept",
    "pages": 6,
-   "degree": 11
+   "degree": 15
   },
   {
    "id": "t:knowledge-management",
@@ -2666,7 +2668,7 @@
    "description": "Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.",
    "topic_kind": "concept",
    "pages": 13,
-   "degree": 18
+   "degree": 20
   },
   {
    "id": "t:kubernetes",
@@ -2677,7 +2679,7 @@
    "description": "Container orchestration, and the question of when you actually need it.",
    "topic_kind": "technology",
    "pages": 1,
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "t:language",
@@ -2710,7 +2712,7 @@
    "description": "A functional programming language and proof assistant with a small trusted kernel: statements are types, proofs are programs, and a specification can be checked.",
    "topic_kind": "technology",
    "pages": 2,
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "t:legibility",
@@ -2732,7 +2734,7 @@
    "description": "Biology and medicine: how living systems work, and how we learn to measure, model, and treat them.",
    "topic_kind": "domain",
    "pages": 4,
-   "degree": 27
+   "degree": 28
   },
   {
    "id": "t:linguistics",
@@ -2776,7 +2778,7 @@
    "description": "How models learn from data: the mathematics, the training methods, and what the results can and cannot do.",
    "topic_kind": "domain",
    "pages": 8,
-   "degree": 22
+   "degree": 24
   },
   {
    "id": "t:mathematics",
@@ -2864,7 +2866,7 @@
    "description": "How machines talk: packets, protocols, sockets, and the networks from ARPANET to the web that carry them.",
    "topic_kind": "concept",
    "pages": 1,
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "t:neural-networks",
@@ -2930,7 +2932,7 @@
    "description": "Protocols and formats agreed in the open and free to implement: HTTP, HTML, TCP/IP, RSS, and the consortia and working groups that keep them so.",
    "topic_kind": "concept",
    "pages": 6,
-   "degree": 9
+   "degree": 11
   },
   {
    "id": "t:open-web",
@@ -2941,7 +2943,7 @@
    "description": "The web as a commons: open protocols, small independent sites, and publishing outside the platforms.",
    "topic_kind": "domain",
    "pages": 3,
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "t:openbsd",
@@ -2985,7 +2987,7 @@
    "description": "Open source as the point of the work, not just its licence.",
    "topic_kind": "concept",
    "pages": 6,
-   "degree": 11
+   "degree": 13
   },
   {
    "id": "t:palaeontology",
@@ -3029,7 +3031,7 @@
    "description": "The laws of matter, energy, space and time, and the people who found them, from Newton to the bomb to cosmology.",
    "topic_kind": "domain",
    "pages": 3,
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "t:pingora",
@@ -3040,7 +3042,7 @@
    "description": "Cloudflare's Rust framework for building proxies, the base of Zentinel.",
    "topic_kind": "technology",
    "pages": 2,
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "t:platform-automation",
@@ -3106,7 +3108,7 @@
    "description": "Languages, type systems, compilers, and how executable intent gets written down.",
    "topic_kind": "domain",
    "pages": 7,
-   "degree": 23
+   "degree": 28
   },
   {
    "id": "t:provenance",
@@ -3194,7 +3196,7 @@
    "description": "The systems language most of the projects here are written in.",
    "topic_kind": "technology",
    "pages": 15,
-   "degree": 41
+   "degree": 42
   },
   {
    "id": "t:science-fiction",
@@ -3227,7 +3229,7 @@
    "description": "Running your own infrastructure, from a single bare-metal box to community-operated compute.",
    "topic_kind": "concept",
    "pages": 5,
-   "degree": 10
+   "degree": 14
   },
   {
    "id": "t:self-play",
@@ -3282,7 +3284,7 @@
    "description": "Interactive worlds that mimic real ones: societies, economies, neuron cultures, and agents left to evolve on their own.",
    "topic_kind": "domain",
    "pages": 4,
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "t:social-reform",
@@ -3370,7 +3372,7 @@
    "description": "Engineering living systems: designing molecules and organisms, growing neurons on chips, and the software that reads and writes biology.",
    "topic_kind": "domain",
    "pages": 4,
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "t:technology-races",
@@ -3382,6 +3384,17 @@
    "topic_kind": "concept",
    "pages": 9,
    "degree": 21
+  },
+  {
+   "id": "t:technology-radar",
+   "kind": "tag",
+   "label": "Technology radar",
+   "url": "https://raskell.io/tags/technology-radar/",
+   "meta": "Concept · 1 page",
+   "description": "A dated map of tools, languages, and techniques, each placed in a ring that says how ready it is and how far its author would trust it.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 2
   },
   {
    "id": "t:training-data",
@@ -3425,7 +3438,7 @@
    "description": "Types as a cheap, mechanical proof that code does what it says, and why they matter more once machines write the code.",
    "topic_kind": "concept",
    "pages": 8,
-   "degree": 12
+   "degree": 14
   },
   {
    "id": "t:typescript",
@@ -3469,7 +3482,7 @@
    "description": "Portable, sandboxed bytecode for running native-speed code in the browser and beyond.",
    "topic_kind": "technology",
    "pages": 2,
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "t:world-history",
@@ -3491,7 +3504,7 @@
    "description": "The static site generator this site and several project sites are built with.",
    "topic_kind": "technology",
    "pages": 2,
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "t:anarchism",
@@ -3546,7 +3559,7 @@
    "description": "Codes and ciphers, from historical codebreaking to the mathematics that keeps secrets and money safe today.",
    "topic_kind": "domain",
    "pages": 0,
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "t:cybernetics",
@@ -6802,6 +6815,348 @@
    "image": "https://raskell.io/the-spec-the-agent-does-not-write-lunch.avif",
    "taken": "2026-12",
    "place": "Basel",
+   "degree": 4
+  },
+  {
+   "id": "r:claude-code",
+   "kind": "radar",
+   "label": "Claude Code",
+   "url": "https://raskell.io/radar/#claude-code",
+   "meta": "Rely on · fits solo, small, enterprise",
+   "description": "Acts with your shell and credentials; you trust the vendor, the permission rules and every file it reads.",
+   "degree": 7
+  },
+  {
+   "id": "r:codex-cli",
+   "kind": "radar",
+   "label": "Codex CLI",
+   "url": "https://raskell.io/radar/#codex-cli",
+   "meta": "Rely on · fits solo, small, enterprise",
+   "description": "Same exposure as any agent with a shell; open source helps only if someone reads it.",
+   "degree": 5
+  },
+  {
+   "id": "r:mcp",
+   "kind": "radar",
+   "label": "MCP",
+   "url": "https://raskell.io/radar/#mcp",
+   "meta": "Rely on · fits solo, small, enterprise",
+   "description": "Opens a channel, not an agreement: tool descriptions and results are untrusted input.",
+   "degree": 6
+  },
+  {
+   "id": "r:agent-skills",
+   "kind": "radar",
+   "label": "Agent Skills",
+   "url": "https://raskell.io/radar/#agent-skills",
+   "meta": "Rely on · fits solo, small, enterprise",
+   "description": "Instructions an agent follows are code; a shared skill is a dependency to review.",
+   "degree": 4
+  },
+  {
+   "id": "r:context-layer",
+   "kind": "radar",
+   "label": "A context layer your agents read",
+   "url": "https://raskell.io/radar/#context-layer",
+   "meta": "Rely on · fits solo, small, enterprise",
+   "description": "Concentrates private knowledge; separation has to be a hook that refuses, not an instruction.",
+   "degree": 6
+  },
+  {
+   "id": "r:openspec",
+   "kind": "radar",
+   "label": "OpenSpec",
+   "url": "https://raskell.io/radar/#openspec",
+   "meta": "Build with · fits solo, small, enterprise",
+   "description": "Specs steer the agent, so a change to a spec needs the same review as a change to code.",
+   "degree": 2
+  },
+  {
+   "id": "r:opencode",
+   "kind": "radar",
+   "label": "OpenCode",
+   "url": "https://raskell.io/radar/#opencode",
+   "meta": "Build with · fits solo, small, enterprise",
+   "description": "One harness, many providers: know which one sees your code.",
+   "degree": 3
+  },
+  {
+   "id": "r:deepseek",
+   "kind": "radar",
+   "label": "DeepSeek V4.1 Flash",
+   "url": "https://raskell.io/radar/#deepseek",
+   "meta": "Build with · fits solo, small, enterprise",
+   "description": "Run it yourself and the code stays home; the hosted API is a different decision.",
+   "degree": 3
+  },
+  {
+   "id": "r:kimi",
+   "kind": "radar",
+   "label": "Kimi K3.1 Pro",
+   "url": "https://raskell.io/radar/#kimi",
+   "meta": "Build with · fits solo, small, enterprise",
+   "description": "As above: open weights and the hosted service have different trust.",
+   "degree": 3
+  },
+  {
+   "id": "r:golden-set-evaluation",
+   "kind": "radar",
+   "label": "Evaluation against a golden set",
+   "url": "https://raskell.io/radar/#golden-set-evaluation",
+   "meta": "Build with · fits solo, small, enterprise",
+   "description": "Catches regressions, not attacks, unless attack cases are in the set.",
+   "degree": 3
+  },
+  {
+   "id": "r:pi",
+   "kind": "radar",
+   "label": "Pi",
+   "url": "https://raskell.io/radar/#pi",
+   "meta": "Watch · fits solo",
+   "description": "Minimal means you add the guard rails yourself.",
+   "degree": 2
+  },
+  {
+   "id": "r:spec-kit",
+   "kind": "radar",
+   "label": "GitHub Spec Kit",
+   "url": "https://raskell.io/radar/#spec-kit",
+   "meta": "Watch · fits small, enterprise",
+   "description": "Generated plans look authoritative; someone still has to read them.",
+   "degree": 2
+  },
+  {
+   "id": "r:kiro",
+   "kind": "radar",
+   "label": "Kiro",
+   "url": "https://raskell.io/radar/#kiro",
+   "meta": "Watch · fits small, enterprise",
+   "description": "The method arrives with a vendor's tools and sign-in.",
+   "degree": 2
+  },
+  {
+   "id": "r:tessl",
+   "kind": "radar",
+   "label": "Tessl",
+   "url": "https://raskell.io/radar/#tessl",
+   "meta": "Watch · fits solo, small, enterprise",
+   "description": "A registry of skills and specs is a supply chain: what you install steers your agent.",
+   "degree": 2
+  },
+  {
+   "id": "r:a2a",
+   "kind": "radar",
+   "label": "A2A",
+   "url": "https://raskell.io/radar/#a2a",
+   "meta": "Watch · fits enterprise",
+   "description": "Delegates to a party whose internals stay hidden; authority is the hard part.",
+   "degree": 4
+  },
+  {
+   "id": "r:rust",
+   "kind": "radar",
+   "label": "Rust",
+   "url": "https://raskell.io/radar/#rust",
+   "meta": "Rely on · fits solo, small, enterprise",
+   "description": "Memory safety outside unsafe; you still trust a deep tree of crates.",
+   "degree": 5
+  },
+  {
+   "id": "r:elixir-and-phoenix",
+   "kind": "radar",
+   "label": "Elixir and Phoenix",
+   "url": "https://raskell.io/radar/#elixir-and-phoenix",
+   "meta": "Rely on · fits solo, small",
+   "description": "Isolated processes contain failures, not attackers; native code bypasses that isolation.",
+   "degree": 5
+  },
+  {
+   "id": "r:haskell-for-agents",
+   "kind": "radar",
+   "label": "Haskell for agent-written code",
+   "url": "https://raskell.io/radar/#haskell-for-agents",
+   "meta": "Try · fits solo",
+   "description": "Types rule out whole classes of mistake, not a wrong intent.",
+   "degree": 6
+  },
+  {
+   "id": "r:gleam",
+   "kind": "radar",
+   "label": "Gleam",
+   "url": "https://raskell.io/radar/#gleam",
+   "meta": "Try · fits solo",
+   "description": "Types on the BEAM; foreign Erlang and JavaScript calls are where they stop.",
+   "degree": 3
+  },
+  {
+   "id": "r:lean",
+   "kind": "radar",
+   "label": "Lean as a specification language",
+   "url": "https://raskell.io/radar/#lean",
+   "meta": "Watch · fits solo, small, enterprise",
+   "description": "A small kernel checks every proof; a wrong spec is proved perfectly.",
+   "degree": 3
+  },
+  {
+   "id": "r:vera",
+   "kind": "radar",
+   "label": "Vera",
+   "url": "https://raskell.io/radar/#vera",
+   "meta": "Watch · fits solo, small, enterprise",
+   "description": "Verification by design, from a young tool with few eyes on it.",
+   "degree": 6
+  },
+  {
+   "id": "r:zig",
+   "kind": "radar",
+   "label": "Zig",
+   "url": "https://raskell.io/radar/#zig",
+   "meta": "Watch · fits solo",
+   "description": "Safer defaults than C, but memory safety stays your job.",
+   "degree": 1
+  },
+  {
+   "id": "r:mise",
+   "kind": "radar",
+   "label": "mise",
+   "url": "https://raskell.io/radar/#mise",
+   "meta": "Rely on · fits solo, small, enterprise",
+   "description": "Runs tasks and installs binaries from a repository's config; trust the repository first.",
+   "degree": 2
+  },
+  {
+   "id": "r:zola",
+   "kind": "radar",
+   "label": "Zola, published as static files",
+   "url": "https://raskell.io/radar/#zola",
+   "meta": "Rely on · fits solo, small",
+   "description": "Almost no runtime to attack; the build pipeline and DNS account become the target.",
+   "degree": 3
+  },
+  {
+   "id": "r:workers-durable-objects",
+   "kind": "radar",
+   "label": "Cloudflare Workers with Durable Objects",
+   "url": "https://raskell.io/radar/#workers-durable-objects",
+   "meta": "Build with · fits solo, small, enterprise",
+   "description": "One vendor holds code, data and the network path.",
+   "degree": 3
+  },
+  {
+   "id": "r:pingora",
+   "kind": "radar",
+   "label": "Pingora",
+   "url": "https://raskell.io/radar/#pingora",
+   "meta": "Build with · fits enterprise",
+   "description": "A framework, not a finished proxy: policy and defaults are yours.",
+   "degree": 4
+  },
+  {
+   "id": "r:temporal",
+   "kind": "radar",
+   "label": "Temporal",
+   "url": "https://raskell.io/radar/#temporal",
+   "meta": "Build with · fits small, enterprise",
+   "description": "Event histories carry business data; plan payload encryption first.",
+   "degree": 3
+  },
+  {
+   "id": "r:microvm-sandboxes",
+   "kind": "radar",
+   "label": "Firecracker and gVisor for agents",
+   "url": "https://raskell.io/radar/#microvm-sandboxes",
+   "meta": "Build with · fits solo, small, enterprise",
+   "description": "A real boundary under the tool; the network and the credentials you mount still leak.",
+   "degree": 4
+  },
+  {
+   "id": "r:git-worktrees",
+   "kind": "radar",
+   "label": "Git worktrees, one per agent",
+   "url": "https://raskell.io/radar/#git-worktrees",
+   "meta": "Build with · fits solo, small, enterprise",
+   "description": "Keeps work apart, isolates nothing: same user, same secrets.",
+   "degree": 4
+  },
+  {
+   "id": "r:wasmtime",
+   "kind": "radar",
+   "label": "Wasmtime with WASI 0.3",
+   "url": "https://raskell.io/radar/#wasmtime",
+   "meta": "Watch · fits solo, small, enterprise",
+   "description": "Capabilities passed in, nothing ambient; the runtime and the host functions are the attack surface.",
+   "degree": 5
+  },
+  {
+   "id": "r:plain-docker-sandbox",
+   "kind": "radar",
+   "label": "Plain Docker as an agent sandbox",
+   "url": "https://raskell.io/radar/#plain-docker-sandbox",
+   "meta": "Let go · fits solo, small, enterprise",
+   "description": "Shares the host kernel; hardened, enough only for single-tenant, low-stakes work.",
+   "degree": 4
+  },
+  {
+   "id": "r:kubernetes-solo",
+   "kind": "radar",
+   "label": "Kubernetes for a solo product",
+   "url": "https://raskell.io/radar/#kubernetes-solo",
+   "meta": "Let go · fits solo",
+   "description": "Large configuration surface for one person; leaving it makes patching the box your job.",
+   "degree": 3
+  },
+  {
+   "id": "r:mac-studio",
+   "kind": "radar",
+   "label": "Mac Studio M5 Ultra for local models",
+   "url": "https://raskell.io/radar/#mac-studio",
+   "meta": "Rely on · fits solo, small",
+   "description": "Documents stay home; patching and physical access become yours.",
+   "degree": 4
+  },
+  {
+   "id": "r:personalised-gene-editing",
+   "kind": "radar",
+   "label": "Personalised gene editing",
+   "url": "https://raskell.io/radar/#personalised-gene-editing",
+   "meta": "Watch · fits solo, small, enterprise",
+   "description": "The body yes, heritable edits no: descendants cannot consent.",
+   "degree": 6
+  },
+  {
+   "id": "r:evo-2",
+   "kind": "radar",
+   "label": "Evo 2",
+   "url": "https://raskell.io/radar/#evo-2",
+   "meta": "Watch · fits solo, small, enterprise",
+   "description": "Open models that design genomes raise a biosecurity question.",
+   "degree": 3
+  },
+  {
+   "id": "r:nvidia-cosmos",
+   "kind": "radar",
+   "label": "NVIDIA Cosmos",
+   "url": "https://raskell.io/radar/#nvidia-cosmos",
+   "meta": "Watch · fits solo, small, enterprise",
+   "description": "A policy that is safe in simulation is not thereby safe around people.",
+   "degree": 2
+  },
+  {
+   "id": "r:quantinuum-helios",
+   "kind": "radar",
+   "label": "Quantinuum Helios",
+   "url": "https://raskell.io/radar/#quantinuum-helios",
+   "meta": "Watch · fits enterprise",
+   "description": "Progress here is the reason to plan post-quantum key exchange.",
+   "degree": 2
+  },
+  {
+   "id": "r:laycos",
+   "kind": "radar",
+   "label": "LAYCOS (mynatix)",
+   "url": "https://raskell.io/radar/#laycos",
+   "meta": "Watch · fits enterprise",
+   "description": "A wrong dependency analysis gives silent races.",
    "degree": 4
   },
   {
@@ -11537,6 +11892,16 @@
   {
    "source": "t:technology-races",
    "target": "t:existential-risk",
+   "rel": "broader"
+  },
+  {
+   "source": "t:technology-radar",
+   "target": "t:developer-tooling",
+   "rel": "broader"
+  },
+  {
+   "source": "t:technology-radar",
+   "target": "t:knowledge-management",
    "rel": "broader"
   },
   {
@@ -20643,6 +21008,701 @@
    "source": "g:the-spec-the-agent-does-not-write-lunch",
    "target": "a:/articles/the-spec-the-agent-does-not-write/",
    "rel": "illustrates"
+  },
+  {
+   "source": "r:claude-code",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
+   "source": "r:claude-code",
+   "target": "t:agent-harness",
+   "rel": "about"
+  },
+  {
+   "source": "r:claude-code",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:claude-code",
+   "target": "a:/articles/how-i-work-these-days/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:claude-code",
+   "target": "a:/articles/context-is-king/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:claude-code",
+   "target": "a:/notes/the-zookeeper/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:claude-code",
+   "target": "a:/notes/opus-5-5-is-the-best-opus-since-4-5/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:codex-cli",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
+   "source": "r:codex-cli",
+   "target": "t:agent-harness",
+   "rel": "about"
+  },
+  {
+   "source": "r:codex-cli",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:codex-cli",
+   "target": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:codex-cli",
+   "target": "a:/notes/the-zookeeper/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:mcp",
+   "target": "t:agent-protocols",
+   "rel": "about"
+  },
+  {
+   "source": "r:mcp",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
+   "source": "r:mcp",
+   "target": "t:open-standards",
+   "rel": "about"
+  },
+  {
+   "source": "r:mcp",
+   "target": "a:/articles/a-blueprint-for-the-static-web/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:mcp",
+   "target": "a:/articles/agent-experience/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:mcp",
+   "target": "a:/notes/the-simplest-protocol-wins/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:agent-skills",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
+   "source": "r:agent-skills",
+   "target": "t:agent-experience",
+   "rel": "about"
+  },
+  {
+   "source": "r:agent-skills",
+   "target": "t:context-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:agent-skills",
+   "target": "a:/articles/agent-experience/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:context-layer",
+   "target": "t:context-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:context-layer",
+   "target": "t:knowledge-management",
+   "rel": "about"
+  },
+  {
+   "source": "r:context-layer",
+   "target": "t:external-memory",
+   "rel": "about"
+  },
+  {
+   "source": "r:context-layer",
+   "target": "a:/articles/context-is-king/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:context-layer",
+   "target": "a:/articles/context-is-the-product/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:context-layer",
+   "target": "a:/notes/memory-that-dreams/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:openspec",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:openspec",
+   "target": "t:context-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:opencode",
+   "target": "t:agent-harness",
+   "rel": "about"
+  },
+  {
+   "source": "r:opencode",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:opencode",
+   "target": "t:oss",
+   "rel": "about"
+  },
+  {
+   "source": "r:deepseek",
+   "target": "t:inference",
+   "rel": "about"
+  },
+  {
+   "source": "r:deepseek",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:deepseek",
+   "target": "t:self-hosting",
+   "rel": "about"
+  },
+  {
+   "source": "r:kimi",
+   "target": "t:inference",
+   "rel": "about"
+  },
+  {
+   "source": "r:kimi",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:kimi",
+   "target": "t:self-hosting",
+   "rel": "about"
+  },
+  {
+   "source": "r:golden-set-evaluation",
+   "target": "t:evaluation",
+   "rel": "about"
+  },
+  {
+   "source": "r:golden-set-evaluation",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
+   "source": "r:golden-set-evaluation",
+   "target": "a:/articles/evaluation-closes-the-loop/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:pi",
+   "target": "t:agent-harness",
+   "rel": "about"
+  },
+  {
+   "source": "r:pi",
+   "target": "t:oss",
+   "rel": "about"
+  },
+  {
+   "source": "r:spec-kit",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:spec-kit",
+   "target": "t:context-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:kiro",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:kiro",
+   "target": "t:developer-tooling",
+   "rel": "about"
+  },
+  {
+   "source": "r:tessl",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:tessl",
+   "target": "t:context-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:a2a",
+   "target": "t:agent-protocols",
+   "rel": "about"
+  },
+  {
+   "source": "r:a2a",
+   "target": "t:agent-identity",
+   "rel": "about"
+  },
+  {
+   "source": "r:a2a",
+   "target": "t:open-standards",
+   "rel": "about"
+  },
+  {
+   "source": "r:a2a",
+   "target": "a:/notes/the-simplest-protocol-wins/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:rust",
+   "target": "t:rust",
+   "rel": "about"
+  },
+  {
+   "source": "r:rust",
+   "target": "t:programming-languages",
+   "rel": "about"
+  },
+  {
+   "source": "r:rust",
+   "target": "a:/articles/almost-irrelevant/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:rust",
+   "target": "a:/articles/what-zentinel-is-really-optimizing-for/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:rust",
+   "target": "a:/articles/why-we-built-a-haskell-package-manager-in-rust/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:elixir-and-phoenix",
+   "target": "t:elixir",
+   "rel": "about"
+  },
+  {
+   "source": "r:elixir-and-phoenix",
+   "target": "t:programming-languages",
+   "rel": "about"
+  },
+  {
+   "source": "r:elixir-and-phoenix",
+   "target": "a:/articles/the-solo-stack-elixir-and-phoenix/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:elixir-and-phoenix",
+   "target": "a:/articles/how-ai-makes-bare-metal-viable-again/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:elixir-and-phoenix",
+   "target": "a:/articles/almost-irrelevant/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:haskell-for-agents",
+   "target": "t:haskell",
+   "rel": "about"
+  },
+  {
+   "source": "r:haskell-for-agents",
+   "target": "t:type-systems",
+   "rel": "about"
+  },
+  {
+   "source": "r:haskell-for-agents",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:haskell-for-agents",
+   "target": "a:/articles/the-proof-you-only-have-to-write-once/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:haskell-for-agents",
+   "target": "a:/articles/the-field-exists-now/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:haskell-for-agents",
+   "target": "a:/articles/what-programming-languages-become-when-ai-writes-the-code/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:gleam",
+   "target": "t:programming-languages",
+   "rel": "about"
+  },
+  {
+   "source": "r:gleam",
+   "target": "t:type-systems",
+   "rel": "about"
+  },
+  {
+   "source": "r:gleam",
+   "target": "a:/articles/almost-irrelevant/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:lean",
+   "target": "t:lean",
+   "rel": "about"
+  },
+  {
+   "source": "r:lean",
+   "target": "t:formal-methods",
+   "rel": "about"
+  },
+  {
+   "source": "r:lean",
+   "target": "a:/articles/the-spec-the-agent-does-not-write/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:vera",
+   "target": "t:programming-languages",
+   "rel": "about"
+  },
+  {
+   "source": "r:vera",
+   "target": "t:formal-methods",
+   "rel": "about"
+  },
+  {
+   "source": "r:vera",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
+   "source": "r:vera",
+   "target": "a:/articles/the-field-exists-now/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:vera",
+   "target": "a:/articles/what-comes-after-the-last-programming-language/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:vera",
+   "target": "a:/articles/semantic-artifacts-and-meaning-engines/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:zig",
+   "target": "t:programming-languages",
+   "rel": "about"
+  },
+  {
+   "source": "r:mise",
+   "target": "t:developer-tooling",
+   "rel": "about"
+  },
+  {
+   "source": "r:mise",
+   "target": "a:/articles/mise-ate-my-makefile/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:zola",
+   "target": "t:zola",
+   "rel": "about"
+  },
+  {
+   "source": "r:zola",
+   "target": "t:open-web",
+   "rel": "about"
+  },
+  {
+   "source": "r:zola",
+   "target": "a:/articles/a-blueprint-for-the-static-web/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:workers-durable-objects",
+   "target": "t:edge-systems",
+   "rel": "about"
+  },
+  {
+   "source": "r:workers-durable-objects",
+   "target": "t:distributed-systems",
+   "rel": "about"
+  },
+  {
+   "source": "r:workers-durable-objects",
+   "target": "a:/articles/edge-systems-are-the-new-backend/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:pingora",
+   "target": "t:pingora",
+   "rel": "about"
+  },
+  {
+   "source": "r:pingora",
+   "target": "t:edge-systems",
+   "rel": "about"
+  },
+  {
+   "source": "r:pingora",
+   "target": "t:networking",
+   "rel": "about"
+  },
+  {
+   "source": "r:pingora",
+   "target": "a:/articles/what-zentinel-is-really-optimizing-for/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:temporal",
+   "target": "t:durable-execution",
+   "rel": "about"
+  },
+  {
+   "source": "r:temporal",
+   "target": "t:distributed-systems",
+   "rel": "about"
+  },
+  {
+   "source": "r:temporal",
+   "target": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:microvm-sandboxes",
+   "target": "t:isolation",
+   "rel": "about"
+  },
+  {
+   "source": "r:microvm-sandboxes",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
+   "source": "r:microvm-sandboxes",
+   "target": "t:applied-security",
+   "rel": "about"
+  },
+  {
+   "source": "r:microvm-sandboxes",
+   "target": "a:/articles/your-agent-wants-root/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:git-worktrees",
+   "target": "t:isolation",
+   "rel": "about"
+  },
+  {
+   "source": "r:git-worktrees",
+   "target": "t:developer-tooling",
+   "rel": "about"
+  },
+  {
+   "source": "r:git-worktrees",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
+   "source": "r:git-worktrees",
+   "target": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:wasmtime",
+   "target": "t:webassembly",
+   "rel": "about"
+  },
+  {
+   "source": "r:wasmtime",
+   "target": "t:isolation",
+   "rel": "about"
+  },
+  {
+   "source": "r:wasmtime",
+   "target": "t:edge-systems",
+   "rel": "about"
+  },
+  {
+   "source": "r:wasmtime",
+   "target": "a:/articles/your-agent-wants-root/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:wasmtime",
+   "target": "a:/articles/edge-systems-are-the-new-backend/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:plain-docker-sandbox",
+   "target": "t:isolation",
+   "rel": "about"
+  },
+  {
+   "source": "r:plain-docker-sandbox",
+   "target": "t:applied-security",
+   "rel": "about"
+  },
+  {
+   "source": "r:plain-docker-sandbox",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
+   "source": "r:plain-docker-sandbox",
+   "target": "a:/articles/your-agent-wants-root/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:kubernetes-solo",
+   "target": "t:kubernetes",
+   "rel": "about"
+  },
+  {
+   "source": "r:kubernetes-solo",
+   "target": "t:self-hosting",
+   "rel": "about"
+  },
+  {
+   "source": "r:kubernetes-solo",
+   "target": "a:/articles/how-ai-makes-bare-metal-viable-again/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:mac-studio",
+   "target": "t:self-hosting",
+   "rel": "about"
+  },
+  {
+   "source": "r:mac-studio",
+   "target": "t:inference",
+   "rel": "about"
+  },
+  {
+   "source": "r:mac-studio",
+   "target": "t:gpus",
+   "rel": "about"
+  },
+  {
+   "source": "r:mac-studio",
+   "target": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:personalised-gene-editing",
+   "target": "t:genetics",
+   "rel": "about"
+  },
+  {
+   "source": "r:personalised-gene-editing",
+   "target": "t:life-sciences",
+   "rel": "about"
+  },
+  {
+   "source": "r:personalised-gene-editing",
+   "target": "t:ethics",
+   "rel": "about"
+  },
+  {
+   "source": "r:personalised-gene-editing",
+   "target": "a:/articles/review-the-code-breaker/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:personalised-gene-editing",
+   "target": "a:/notes/whose-consent/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:personalised-gene-editing",
+   "target": "a:/notes/how-crispr-works/",
+   "rel": "evidence"
+  },
+  {
+   "source": "r:evo-2",
+   "target": "t:synthetic-biology",
+   "rel": "about"
+  },
+  {
+   "source": "r:evo-2",
+   "target": "t:genetics",
+   "rel": "about"
+  },
+  {
+   "source": "r:evo-2",
+   "target": "t:machine-learning",
+   "rel": "about"
+  },
+  {
+   "source": "r:nvidia-cosmos",
+   "target": "t:simulation",
+   "rel": "about"
+  },
+  {
+   "source": "r:nvidia-cosmos",
+   "target": "t:machine-learning",
+   "rel": "about"
+  },
+  {
+   "source": "r:quantinuum-helios",
+   "target": "t:physics",
+   "rel": "about"
+  },
+  {
+   "source": "r:quantinuum-helios",
+   "target": "t:cryptography",
+   "rel": "about"
+  },
+  {
+   "source": "r:laycos",
+   "target": "t:compilers",
+   "rel": "about"
+  },
+  {
+   "source": "r:laycos",
+   "target": "t:distributed-systems",
+   "rel": "about"
+  },
+  {
+   "source": "r:laycos",
+   "target": "t:basel",
+   "rel": "about"
+  },
+  {
+   "source": "r:laycos",
+   "target": "a:/articles/the-spec-the-agent-does-not-write/",
+   "rel": "evidence"
   }
  ]
 }
