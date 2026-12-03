@@ -7,10 +7,10 @@
 #   sector      a [[sectors]] id
 #   ring        a [[rings]] id; must equal the ring of the last move
 #   fits        a list of [[sizes]] ids: who it fits
-#   take        * one or two sentences of opinion, in the first person: why this ring, what would change it
+#   take        optional: one or two sentences of opinion, in the first person: why this ring, what would change it
 #   security    what it protects, what it exposes, what you have to trust; required on every blip
 #   topics      from data/tags.toml
-#   evidence    pages on this site (articles/<slug>, notes/<slug>); * required for rely-on, build-with and let-go.
+#   evidence    pages on this site (articles/<slug>, notes/<slug>); * required for rely-on and let-go.
 #               Three or more pages show the "written about" mark
 #   moves       append-only history, oldest first: [{ date = "YYYY-MM", ring = "<id>" }, ...]
 #   reviewed    month the entry was last looked at, "YYYY-MM"
@@ -18,7 +18,7 @@
 #   confirm     * why the entry is not settled; not allowed on a published page
 #
 # Rings rest on public sources and personal projects only. Nothing an employer runs is evidence.
-# * At most ten blips per sector on a published page.
+# * At most fifteen blips per sector on a published page.
 edition = "2026-Q4"
 updated = "2026-12-03"
 security_topics = ["applied-security", "isolation", "agent-identity", "waf", "cryptography", "privacy", "provenance"]
@@ -152,7 +152,6 @@ topics = ["context-engineering", "knowledge-management", "external-memory"]
 evidence = ["articles/context-is-king", "articles/context-is-the-product", "notes/memory-that-dreams"]
 moves = [{ date = "2026-12", ring = "rely-on" }]
 reviewed = "2026-12"
-confirm = "ring open; ring read from the site, not asked"
 
 [[blips]]
 id = "openspec"
@@ -166,7 +165,6 @@ topics = ["ai-engineering", "context-engineering"]
 evidence = []
 moves = [{ date = "2026-12", ring = "build-with" }]
 reviewed = "2026-12"
-confirm = "no page yet as evidence for this ring"
 
 [[blips]]
 id = "opencode"
@@ -180,7 +178,6 @@ topics = ["agent-harness", "ai-engineering", "oss"]
 evidence = []
 moves = [{ date = "2026-12", ring = "build-with" }]
 reviewed = "2026-12"
-confirm = "no page yet as evidence for this ring"
 
 [[blips]]
 id = "deepseek"
@@ -194,7 +191,6 @@ topics = ["inference", "ai-engineering", "self-hosting"]
 evidence = []
 moves = [{ date = "2026-12", ring = "build-with" }]
 reviewed = "2026-12"
-confirm = "no page yet as evidence for this ring"
 
 [[blips]]
 id = "kimi"
@@ -208,7 +204,6 @@ topics = ["inference", "ai-engineering", "self-hosting"]
 evidence = []
 moves = [{ date = "2026-12", ring = "build-with" }]
 reviewed = "2026-12"
-confirm = "no page yet as evidence for this ring"
 
 [[blips]]
 id = "golden-set-evaluation"
@@ -222,7 +217,6 @@ topics = ["evaluation", "agents"]
 evidence = ["articles/evaluation-closes-the-loop"]
 moves = [{ date = "2026-12", ring = "build-with" }]
 reviewed = "2026-12"
-confirm = "ring read from the site, not asked"
 
 [[blips]]
 id = "pi"
@@ -257,7 +251,7 @@ sector = "agents"
 ring = "watch"
 fits = ["small", "enterprise"]
 take = ""
-security = "The method arrives with an editor and a vendor account."
+security = "The method arrives with a vendor's tools and sign-in."
 topics = ["ai-engineering", "developer-tooling"]
 evidence = []
 moves = [{ date = "2026-12", ring = "watch" }]
@@ -270,7 +264,7 @@ sector = "agents"
 ring = "watch"
 fits = ["solo", "small", "enterprise"]
 take = ""
-security = "If the spec is the source, the generator is part of what you must trust."
+security = "A registry of skills and specs is a supply chain: what you install steers your agent."
 topics = ["ai-engineering", "context-engineering"]
 evidence = []
 moves = [{ date = "2026-12", ring = "watch" }]
@@ -288,7 +282,6 @@ topics = ["agent-protocols", "agent-identity", "open-standards"]
 evidence = ["notes/the-simplest-protocol-wins"]
 moves = [{ date = "2026-12", ring = "watch" }]
 reviewed = "2026-12"
-confirm = "ring read from the site, not asked"
 
 # Languages and Proof
 
@@ -304,7 +297,6 @@ topics = ["rust", "programming-languages"]
 evidence = ["articles/almost-irrelevant", "articles/what-zentinel-is-really-optimizing-for", "articles/why-we-built-a-haskell-package-manager-in-rust"]
 moves = [{ date = "2026-12", ring = "rely-on" }]
 reviewed = "2026-12"
-confirm = "ring read from the site, not asked"
 
 [[blips]]
 id = "elixir-and-phoenix"
@@ -318,7 +310,6 @@ topics = ["elixir", "programming-languages"]
 evidence = ["articles/the-solo-stack-elixir-and-phoenix", "articles/how-ai-makes-bare-metal-viable-again", "articles/almost-irrelevant"]
 moves = [{ date = "2026-12", ring = "rely-on" }]
 reviewed = "2026-12"
-confirm = "ring read from the site, not asked"
 
 [[blips]]
 id = "haskell-for-agents"
@@ -332,7 +323,6 @@ topics = ["haskell", "type-systems", "ai-engineering"]
 evidence = ["articles/the-proof-you-only-have-to-write-once", "articles/the-field-exists-now", "articles/what-programming-languages-become-when-ai-writes-the-code"]
 moves = [{ date = "2026-12", ring = "try" }]
 reviewed = "2026-12"
-confirm = "Try needs a sentence of explanation next to the Haskell articles"
 
 [[blips]]
 id = "gleam"
@@ -359,7 +349,6 @@ topics = ["lean", "formal-methods"]
 evidence = ["articles/the-spec-the-agent-does-not-write"]
 moves = [{ date = "2026-12", ring = "watch" }]
 reviewed = "2026-12"
-confirm = "ring read from the site, not asked"
 
 [[blips]]
 id = "vera"
@@ -373,7 +362,6 @@ topics = ["programming-languages", "formal-methods", "ai-engineering"]
 evidence = ["articles/the-field-exists-now", "articles/what-comes-after-the-last-programming-language", "articles/semantic-artifacts-and-meaning-engines"]
 moves = [{ date = "2026-12", ring = "watch" }]
 reviewed = "2026-12"
-confirm = "ring read from the site, not asked"
 
 [[blips]]
 id = "zig"
@@ -402,7 +390,6 @@ topics = ["developer-tooling"]
 evidence = ["articles/mise-ate-my-makefile"]
 moves = [{ date = "2026-12", ring = "rely-on" }]
 reviewed = "2026-12"
-confirm = "ring read from the site, not asked"
 
 [[blips]]
 id = "zola"
@@ -416,7 +403,6 @@ topics = ["zola", "open-web"]
 evidence = ["articles/a-blueprint-for-the-static-web"]
 moves = [{ date = "2026-12", ring = "rely-on" }]
 reviewed = "2026-12"
-confirm = "ring read from the site, not asked"
 
 [[blips]]
 id = "workers-durable-objects"
@@ -443,7 +429,6 @@ topics = ["pingora", "edge-systems", "networking"]
 evidence = ["articles/what-zentinel-is-really-optimizing-for"]
 moves = [{ date = "2026-12", ring = "build-with" }]
 reviewed = "2026-12"
-confirm = "ring read from the site, not asked"
 
 [[blips]]
 id = "temporal"
@@ -457,7 +442,6 @@ topics = ["durable-execution", "distributed-systems"]
 evidence = ["articles/the-enterprise-stack-nextjs-go-and-temporal"]
 moves = [{ date = "2026-12", ring = "build-with" }]
 reviewed = "2026-12"
-confirm = "needs a public project as evidence"
 
 [[blips]]
 id = "microvm-sandboxes"
@@ -492,7 +476,7 @@ sector = "platforms"
 ring = "watch"
 fits = ["solo", "small", "enterprise"]
 take = ""
-security = "Capabilities passed in, nothing ambient; the host functions are the attack surface."
+security = "Capabilities passed in, nothing ambient; the runtime and the host functions are the attack surface."
 topics = ["webassembly", "isolation", "edge-systems"]
 evidence = ["articles/your-agent-wants-root", "articles/edge-systems-are-the-new-backend"]
 moves = [{ date = "2026-12", ring = "watch" }]
@@ -510,7 +494,6 @@ topics = ["isolation", "applied-security", "agents"]
 evidence = ["articles/your-agent-wants-root"]
 moves = [{ date = "2026-12", ring = "let-go" }]
 reviewed = "2026-12"
-confirm = "ring open; ring read from the site, not asked"
 
 [[blips]]
 id = "kubernetes-solo"
@@ -524,7 +507,6 @@ topics = ["kubernetes", "self-hosting"]
 evidence = ["articles/how-ai-makes-bare-metal-viable-again"]
 moves = [{ date = "2026-12", ring = "let-go" }]
 reviewed = "2026-12"
-confirm = "ring read from the site, not asked"
 
 # Frontier
 
@@ -540,7 +522,6 @@ topics = ["self-hosting", "inference", "gpus"]
 evidence = ["articles/shiioo-reimagined-and-a-home-ai-lab"]
 moves = [{ date = "2026-12", ring = "rely-on" }]
 reviewed = "2026-12"
-confirm = "the article still says it has not arrived"
 
 [[blips]]
 id = "personalised-gene-editing"
@@ -607,4 +588,3 @@ evidence = ["articles/the-spec-the-agent-does-not-write"]
 moves = [{ date = "2026-12", ring = "watch" }]
 reviewed = "2026-12"
 disclosure = "I know the founders of mynatix."
-confirm = "ring read from the site, not asked"

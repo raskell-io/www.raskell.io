@@ -3,7 +3,7 @@
   "name": "raskell.io",
   "title": "raskell.io: Raffael Schneider's writing, topics, projects, and reading",
   "description": "Read-only access to raskell.io: articles, reviews, notes, talks, datasets, projects, the reading log, and the topic graph that connects them.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "endpoint": "https://mcp.raskell.io/mcp",
   "transport": "streamable-http",
   "authentication": "none",
@@ -49,6 +49,18 @@
     {
       "name": "list_reading",
       "description": "The reading log"
+    },
+    {
+      "name": "list_radar",
+      "description": "The technology radar, filtered by sector, ring, topic, size, or security"
+    },
+    {
+      "name": "get_blip",
+      "description": "One entry of the technology radar, with its moves"
+    },
+    {
+      "name": "radar_changes",
+      "description": "What was added or moved on the technology radar since a month"
     },
     {
       "name": "list_datasets",

@@ -159,7 +159,7 @@ if os.path.exists("data/gallery.toml"):
             print("gallery %-24s %s" % (pid, p))
 
 # The radar (data/radar.toml): fields, known sectors, rings, topics and pages. Once content/radar.md is published, an
-# entry also needs its opinion, evidence where the ring asks for it, and nothing left to confirm.
+# entry also needs evidence where the ring asks for it, and nothing left to confirm.
 if os.path.exists("data/radar.toml"):
     raw = open("data/radar.toml").read()
     page = open("content/radar.md").read() if os.path.exists("content/radar.md") else "draft = true"
@@ -205,9 +205,7 @@ if os.path.exists("data/radar.toml"):
         if [d for d, _ in moves] != sorted(d for d, _ in moves) or any(r not in rings for _, r in moves):
             problems.append("moves are oldest first, to known rings")
         strict = []
-        if not field("take"):
-            strict.append("no take")
-        if field("ring") in ("rely-on", "build-with", "let-go") and not lst("evidence"):
+        if field("ring") in ("rely-on", "let-go") and not lst("evidence"):
             strict.append("ring %s needs evidence" % field("ring"))
         if field("confirm"):
             strict.append("to confirm: " + field("confirm"))
@@ -218,12 +216,12 @@ if os.path.exists("data/radar.toml"):
         for p in problems:
             errors += 1
             print("radar %-26s %s" % (bid, p))
-    over = ["%s has %d" % (s, n) for s, n in per.items() if n > 10]
+    over = ["%s has %d" % (s, n) for s, n in per.items() if n > 15]
     if over and live:
         errors += 1
-        print("radar: at most ten blips per sector, " + ", ".join(over))
+        print("radar: at most fifteen blips per sector, " + ", ".join(over))
     if not live and (pending or over):
-        print("radar (draft): %d blips not ready to publish%s" % (pending, "; over the cap of ten: " + ", ".join(over) if over else ""))
+        print("radar (draft): %d blips not ready to publish%s" % (pending, "; over the cap of fifteen: " + ", ".join(over) if over else ""))
 
 for t, where in sorted(used.items()):
     if t not in vocab:

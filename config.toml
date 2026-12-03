@@ -49,7 +49,7 @@ keywords = "platform automation, edge systems, applied security, open standards,
 # The read-only MCP server (workers/mcp, Cloudflare Worker raskell-mcp on mcp.raskell.io): linked from /map/ and llms.txt
 mcp_url = "https://mcp.raskell.io/mcp"
 # Files for agents listed at the end of sitemap.xml (paths under the site root)
-sitemap_files = ["llms.txt", "llms-full.txt", "zh/llms.txt", "ko/llms.txt", "zh/llms-full.txt", "ko/llms-full.txt", "map.json", "map.schema.json", "tags.json", "tags.skos.jsonld", "garden.json", "links.json", "reading.json", "gallery.json", "data/ai-people.json", "data/web-people.json", ".well-known/api-catalog", ".well-known/mcp/server-card.json"]
+sitemap_files = ["llms.txt", "llms-full.txt", "zh/llms.txt", "ko/llms.txt", "zh/llms-full.txt", "ko/llms-full.txt", "map.json", "map.schema.json", "tags.json", "tags.skos.jsonld", "garden.json", "links.json", "reading.json", "gallery.json", "radar.json", "data/ai-people.json", "data/web-people.json", ".well-known/api-catalog", ".well-known/mcp/server-card.json"]
 copyright = false   # the licence line below carries the notice
 privacy = "@/privacy.md"
 license = { name = "CC BY 4.0", url = "https://creativecommons.org/licenses/by/4.0/", page = "@/license.md", code_name = "MIT", code_url = "https://opensource.org/license/mit" }
@@ -124,6 +124,7 @@ explore = [
   { name = "Notes", url = "@/notes/_index.md" },
   { name = "Reading", url = "@/reading.md" },
   { name = "Gallery", url = "@/gallery.md" },
+  { name = "Radar", url = "@/radar.md" },
   { name = "Reviews", url = "/categories/reviews/" },
   { name = "Talks", url = "@/talks/_index.md" },
   { name = "Data", url = "@/data/_index.md" },
@@ -167,6 +168,7 @@ footer_columns = [
       { name = "Series", url = "/series" },
       { name = "Reading", url = "@/reading.md" },
       { name = "Gallery", url = "@/gallery.md" },
+      { name = "Radar", url = "@/radar.md" },
       { name = "Data", url = "@/data/_index.md" },
       { name = "Search", url = "@/search.md" },
     ] },
@@ -237,6 +239,46 @@ Raskell 是我在网络上的一角，也是通往我所构建的一切的入口
 """
 
 [extra.seijaku.i18n.zh.labels]
+"A startup still finding its product, or a company without a platform team." = "仍在寻找产品方向的初创企业，或没有平台团队的公司。"
+"Agents and Models" = "智能体与模型"
+"All sectors" = "全部领域"
+"Build with" = "用来构建"
+"Colour: sector. Small dot: I have written about it at length." = "颜色表示领域。小圆点表示我就此写过较多内容。"
+"Disclosure" = "利益披露"
+"Evidence" = "依据"
+"Filter" = "筛选"
+"Fits" = "适合"
+"Fits a small company" = "适合小公司"
+"Fits enterprise" = "适合大企业"
+"Fits solo" = "适合个人"
+"Frontier" = "前沿"
+"Genes, chips, robots, and other things beyond software." = "基因、芯片、机器人，以及软件之外的其他事物。"
+"How machines reason, remember, and act." = "机器如何推理、记忆和行动。"
+"I have had my hands on it, or am about to." = "我已经上手试过，或即将上手。"
+"I only read about it." = "我只是读过相关内容。"
+"I stopped, or advise against it." = "我已停用，或不建议使用。"
+"I would be stuck without it." = "没有它我会寸步难行。"
+"I wrote about it" = "我写过"
+"In something real, not yet trusted." = "已用在真实的东西里，但尚未完全信任。"
+"Languages and Proof" = "语言与证明"
+"Let go" = "放下"
+"Many teams, with a platform team, procurement, and audits." = "多个团队，设有平台团队、采购和审计。"
+"One person, who builds it and runs it." = "一个人，既构建又运维。"
+"Platforms and Edge" = "平台与边缘"
+"Radar" = "雷达"
+"Rely on" = "依赖"
+"Reviewed" = "最近审阅"
+"Sector" = "领域"
+"Security" = "安全"
+"Tap a quarter to open its sector." = "点按一个扇区即可打开该领域。"
+"Try" = "尝试"
+"Watch" = "关注"
+"What code is written in, and how it is checked." = "代码用什么写成，又如何被检验。"
+"What software runs on, from the data centre to the server closest to the user." = "软件在哪里运行，从数据中心到离用户最近的服务器。"
+"enterprise" = "大企业"
+"small company" = "小公司"
+"solo" = "个人"
+"written about" = "写过"
 "%-d %B %Y" = "%Y年%-m月%-d日"
 "Part {n}" = "第 {n} 篇"
 "Book review" = "书评"
@@ -592,6 +634,46 @@ Raskell은 웹 위의 제 작은 공간이자, 제가 만드는 모든 것으로
 """
 
 [extra.seijaku.i18n.ko.labels]
+"A startup still finding its product, or a company without a platform team." = "아직 제품을 찾아가는 스타트업, 또는 플랫폼 팀이 없는 회사입니다."
+"Agents and Models" = "에이전트와 모델"
+"All sectors" = "전체 분야"
+"Build with" = "만드는 데 사용"
+"Colour: sector. Small dot: I have written about it at length." = "색은 분야를 나타냅니다. 작은 점은 제가 자세히 쓴 주제입니다."
+"Disclosure" = "이해관계"
+"Evidence" = "근거"
+"Filter" = "필터"
+"Fits" = "적합 대상"
+"Fits a small company" = "작은 회사에 적합"
+"Fits enterprise" = "대기업에 적합"
+"Fits solo" = "개인에 적합"
+"Frontier" = "프런티어"
+"Genes, chips, robots, and other things beyond software." = "유전자, 칩, 로봇, 그 밖에 소프트웨어 너머의 것들입니다."
+"How machines reason, remember, and act." = "기계가 추론하고 기억하고 행동하는 방식입니다."
+"I have had my hands on it, or am about to." = "직접 다뤄 보았거나 곧 다뤄 볼 것입니다."
+"I only read about it." = "읽어 보기만 했습니다."
+"I stopped, or advise against it." = "사용을 그만두었거나 권하지 않습니다."
+"I would be stuck without it." = "없으면 일을 할 수 없습니다."
+"I wrote about it" = "제가 쓴 주제"
+"In something real, not yet trusted." = "실제로 쓰고 있지만 아직 완전히 신뢰하지는 않습니다."
+"Languages and Proof" = "언어와 증명"
+"Let go" = "내려놓음"
+"Many teams, with a platform team, procurement, and audits." = "플랫폼 팀, 구매 절차, 감사를 갖춘 여러 팀의 조직입니다."
+"One person, who builds it and runs it." = "한 사람이 만들고 운영합니다."
+"Platforms and Edge" = "플랫폼과 엣지"
+"Radar" = "레이더"
+"Rely on" = "의지"
+"Reviewed" = "마지막 검토"
+"Sector" = "분야"
+"Security" = "보안"
+"Tap a quarter to open its sector." = "사분면을 누르면 해당 분야가 열립니다."
+"Try" = "시험"
+"Watch" = "관찰"
+"What code is written in, and how it is checked." = "코드를 무엇으로 쓰고 어떻게 검증하는지를 다룹니다."
+"What software runs on, from the data centre to the server closest to the user." = "데이터 센터부터 사용자와 가장 가까운 서버까지, 소프트웨어가 실행되는 곳입니다."
+"enterprise" = "대기업"
+"small company" = "작은 회사"
+"solo" = "개인"
+"written about" = "글 있음"
 "%-d %B %Y" = "%Y년 %-m월 %-d일"
 "Part {n}" = "{n}편"
 "Book review" = "서평"
