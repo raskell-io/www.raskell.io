@@ -1,10 +1,10 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-02T08:20:29+00:00",
+ "generated": "2026-12-03T05:55:51+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "article": 55,
+  "article": 56,
   "review": 7,
   "note": 82,
   "talk": 1,
@@ -13,7 +13,7 @@
   "project": 32,
   "photo": 11,
   "topic": 177,
-  "link": 900
+  "link": 906
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -24,6 +24,21 @@
   "data": "https://raskell.io/data/"
  },
  "items": [
+  {
+   "kind": "article",
+   "title": "The Run Outlives the Process",
+   "url": "https://raskell.io/articles/the-run-outlives-the-process/",
+   "description": "Processes die mid-run. This part journals every model response and tool result, so a run resumes after a crash, and waits a week for an approval, without repeating anything.",
+   "date": "2026-12-03",
+   "topics": [
+    "agents",
+    "durable-execution",
+    "reliability",
+    "ai-platforms",
+    "typescript"
+   ],
+   "meta": "17 min"
+  },
   {
    "kind": "article",
    "title": "The Spec the Agent Does Not Write",
@@ -6662,6 +6677,39 @@
   },
   {
    "kind": "link",
+   "title": "the-agent-platform-handbook",
+   "url": "https://github.com/raskell-io/the-agent-platform-handbook",
+   "domain": "github.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    },
+    {
+     "title": "Evaluation Closes the Loop",
+     "url": "https://raskell.io/articles/evaluation-closes-the-loop/"
+    },
+    {
+     "title": "Observability Is Not Logging",
+     "url": "https://raskell.io/articles/observability-is-not-logging/"
+    },
+    {
+     "title": "Tools: How Agents Actually Do Things",
+     "url": "https://raskell.io/articles/tools-how-agents-actually-do-things/"
+    },
+    {
+     "title": "Your Agent Wants Root",
+     "url": "https://raskell.io/articles/your-agent-wants-root/"
+    },
+    {
+     "title": "What an Agent Actually Is",
+     "url": "https://raskell.io/articles/what-an-agent-actually-is/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "kishi.raskell.io",
    "url": "https://kishi.raskell.io",
    "domain": "kishi.raskell.io",
@@ -6690,35 +6738,6 @@
     {
      "title": "Learning to Play",
      "url": "https://raskell.io/articles/learning-to-play/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "the-agent-platform-handbook",
-   "url": "https://github.com/raskell-io/the-agent-platform-handbook",
-   "domain": "github.com",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "Evaluation Closes the Loop",
-     "url": "https://raskell.io/articles/evaluation-closes-the-loop/"
-    },
-    {
-     "title": "Observability Is Not Logging",
-     "url": "https://raskell.io/articles/observability-is-not-logging/"
-    },
-    {
-     "title": "Tools: How Agents Actually Do Things",
-     "url": "https://raskell.io/articles/tools-how-agents-actually-do-things/"
-    },
-    {
-     "title": "Your Agent Wants Root",
-     "url": "https://raskell.io/articles/your-agent-wants-root/"
-    },
-    {
-     "title": "What an Agent Actually Is",
-     "url": "https://raskell.io/articles/what-an-agent-actually-is/"
     }
    ]
   },
@@ -7028,6 +7047,27 @@
     {
      "title": "Edge Systems Are the New Backend",
      "url": "https://raskell.io/articles/edge-systems-are-the-new-backend/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Aqueduct",
+   "url": "https://github.com/raskell-io/aqueduct",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    },
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
+     "url": "https://raskell.io/articles/building-it-intelligence/"
     }
    ]
   },
@@ -7548,6 +7588,23 @@
   },
   {
    "kind": "link",
+   "title": "“must be deterministic”",
+   "url": "https://docs.temporal.io/workflow-definition",
+   "domain": "docs.temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    },
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Void Linux Handbook: XBPS",
    "url": "https://docs.voidlinux.org/xbps/index.html",
    "domain": "docs.voidlinux.org",
@@ -7764,23 +7821,6 @@
     {
      "title": "What Sixteen AI Agents Taught Me About Management",
      "url": "https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Aqueduct",
-   "url": "https://github.com/raskell-io/aqueduct",
-   "domain": "github.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Agent Experience: The Third Reader of Everything You Build",
-     "url": "https://raskell.io/articles/agent-experience/"
-    },
-    {
-     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
-     "url": "https://raskell.io/articles/building-it-intelligence/"
     }
    ]
   },
@@ -8262,6 +8302,23 @@
   },
   {
    "kind": "link",
+   "title": "“In 2015, they reunited at Uber to co-create Cadence”",
+   "url": "https://temporal.io/about",
+   "domain": "temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    },
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "a terrarium",
    "url": "https://terrarium.raskell.io",
    "domain": "terrarium.raskell.io",
@@ -8461,6 +8518,23 @@
     {
      "title": "Shannon's wedge",
      "url": "https://raskell.io/notes/shannons-wedge/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "sagas",
+   "url": "https://www.cs.princeton.edu/research/techreps/598",
+   "domain": "cs.princeton.edu",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    },
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -11016,6 +11090,19 @@
   },
   {
    "kind": "link",
+   "title": "LangGraph persistence",
+   "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+   "domain": "docs.langchain.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "DGX Spark hardware overview",
    "url": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
    "domain": "docs.nvidia.com",
@@ -11076,6 +11163,19 @@
     {
      "title": "The enterprise context warehouse",
      "url": "https://raskell.io/notes/the-enterprise-context-warehouse/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Idempotent requests",
+   "url": "https://docs.stripe.com/api/idempotent_requests",
+   "domain": "docs.stripe.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
     }
    ]
   },
@@ -11185,14 +11285,14 @@
   },
   {
    "kind": "link",
-   "title": "“must be deterministic”",
-   "url": "https://docs.temporal.io/workflow-definition",
+   "title": "Workflow Execution",
+   "url": "https://docs.temporal.io/workflow-execution",
    "domain": "docs.temporal.io",
    "reference": true,
    "cited_in": [
     {
-     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
-     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
     }
    ]
   },
@@ -14123,6 +14223,19 @@
   },
   {
    "kind": "link",
+   "title": "post-11",
+   "url": "https://github.com/raskell-io/the-agent-platform-handbook/tree/post-11",
+   "domain": "github.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "raskell.io source",
    "url": "https://github.com/raskell-io/www.raskell.io",
    "domain": "github.com",
@@ -14833,6 +14946,19 @@
     {
      "title": "The Spec the Agent Does Not Write",
      "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Durable orchestrations",
+   "url": "https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-orchestrations",
+   "domain": "learn.microsoft.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
     }
    ]
   },
@@ -16216,6 +16342,19 @@
   },
   {
    "kind": "link",
+   "title": "Why we built Restate",
+   "url": "https://restate.dev/blog/why-we-built-restate/",
+   "domain": "restate.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Pattern: Backends For Frontends",
    "url": "https://samnewman.io/patterns/architectural/bff/",
    "domain": "samnewman.io",
@@ -16510,19 +16649,6 @@
     {
      "title": "The River and the Canal",
      "url": "https://raskell.io/articles/the-river-and-the-canal/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "“In 2015, they reunited at Uber to co-create Cadence”",
-   "url": "https://temporal.io/about",
-   "domain": "temporal.io",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
-     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },
@@ -17498,19 +17624,6 @@
     {
      "title": "Source Code Is the New Assembly",
      "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "SAGAS",
-   "url": "https://www.cs.princeton.edu/research/techreps/598",
-   "domain": "cs.princeton.edu",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
-     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
     }
    ]
   },

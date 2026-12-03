@@ -2,14 +2,14 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-02T08:20:29+00:00",
+ "generated": "2026-12-03T05:55:51+00:00",
  "description": "Articles, notes, talks, datasets, photos, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 574,
-  "links": 2747,
+  "nodes": 575,
+  "links": 2758,
   "kinds": {
-   "article": 62,
+   "article": 63,
    "note": 82,
    "talk": 1,
    "dataset": 2,
@@ -23,12 +23,12 @@
    "hub": 6
   },
   "relations": {
-   "about": 1709,
+   "about": 1714,
    "broader": 231,
-   "part_of": 14,
+   "part_of": 15,
    "in_category": 7,
-   "links_to": 431,
-   "mentions": 142,
+   "links_to": 435,
+   "mentions": 143,
    "in_group": 35,
    "related": 8,
    "by": 72,
@@ -56,6 +56,18 @@
   "depicts": "a photo from the gallery shows a work from the reading log"
  },
  "nodes": [
+  {
+   "id": "a:/articles/the-run-outlives-the-process/",
+   "kind": "article",
+   "label": "The Run Outlives the Process",
+   "url": "https://raskell.io/articles/the-run-outlives-the-process/",
+   "meta": "2026-12-03 · 17 min",
+   "description": "Processes die mid-run. This part journals every model response and tool result, so a run resumes after a crash, and waits a week for an approval, without repeating anything.",
+   "date": "2026-12-03",
+   "minutes": 17,
+   "markdown": "https://raskell.io/articles/the-run-outlives-the-process.md",
+   "degree": 10
+  },
   {
    "id": "a:/articles/the-spec-the-agent-does-not-write/",
    "kind": "article",
@@ -181,7 +193,7 @@
    "updated": "2026-12-01",
    "minutes": 24,
    "markdown": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal.md",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "a:/articles/the-solo-stack-elixir-and-phoenix/",
@@ -245,7 +257,7 @@
    "date": "2026-11-12",
    "minutes": 14,
    "markdown": "https://raskell.io/articles/evaluation-closes-the-loop.md",
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "a:/articles/the-behavioural-turn/",
@@ -305,7 +317,7 @@
    "date": "2026-10-31",
    "minutes": 51,
    "markdown": "https://raskell.io/articles/the-river-and-the-canal.md",
-   "degree": 39
+   "degree": 40
   },
   {
    "id": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
@@ -1846,11 +1858,11 @@
    "kind": "tag",
    "label": "Agents",
    "url": "https://raskell.io/tags/agents/",
-   "meta": "Concept · 50 pages",
+   "meta": "Concept · 51 pages",
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
-   "pages": 50,
-   "degree": 64
+   "pages": 51,
+   "degree": 65
   },
   {
    "id": "t:ai-alignment",
@@ -1890,11 +1902,11 @@
    "kind": "tag",
    "label": "AI platforms",
    "url": "https://raskell.io/tags/ai-platforms/",
-   "meta": "Domain · 11 pages",
+   "meta": "Domain · 12 pages",
    "description": "The shared foundation an organisation builds AI on: model gateways, agent runtimes, governance, observability, and the operating model around them.",
    "topic_kind": "domain",
-   "pages": 11,
-   "degree": 15
+   "pages": 12,
+   "degree": 16
   },
   {
    "id": "t:applied-security",
@@ -2176,11 +2188,11 @@
    "kind": "tag",
    "label": "Durable execution",
    "url": "https://raskell.io/tags/durable-execution/",
-   "meta": "Technology · 5 pages",
+   "meta": "Technology · 6 pages",
    "description": "Workflow engines that keep long-running processes alive through crashes and deployments, with a journal of every step: Temporal, Restate and their kin.",
    "topic_kind": "technology",
-   "pages": 5,
-   "degree": 8
+   "pages": 6,
+   "degree": 9
   },
   {
    "id": "t:economics",
@@ -3133,11 +3145,11 @@
    "kind": "tag",
    "label": "Reliability",
    "url": "https://raskell.io/tags/reliability/",
-   "meta": "Domain · 3 pages",
+   "meta": "Domain · 4 pages",
    "description": "Failure modes, operability, and keeping systems up when the inputs and the dependencies misbehave.",
    "topic_kind": "domain",
-   "pages": 3,
-   "degree": 13
+   "pages": 4,
+   "degree": 14
   },
   {
    "id": "t:religion",
@@ -3419,11 +3431,11 @@
    "kind": "tag",
    "label": "TypeScript",
    "url": "https://raskell.io/tags/typescript/",
-   "meta": "Technology · 10 pages",
+   "meta": "Technology · 11 pages",
    "description": "TypeScript on Bun, the language of the Agent Platform Handbook code.",
    "topic_kind": "technology",
-   "pages": 10,
-   "degree": 14
+   "pages": 11,
+   "degree": 15
   },
   {
    "id": "t:united-states",
@@ -3724,8 +3736,8 @@
    "kind": "series",
    "label": "The Agent Platform Handbook",
    "url": "https://raskell.io/series/the-agent-platform-handbook/",
-   "meta": "10 parts",
-   "degree": 10
+   "meta": "11 parts",
+   "degree": 11
   },
   {
    "id": "c:reviews",
@@ -3833,7 +3845,7 @@
    "description": "A durable execution engine in Rust, built for the procedures agents write and people approve. Every step is journaled before it counts, so a run survives crashes, restarts and week…",
    "slug": "aqueduct",
    "status": "early",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "p:refrakt",
@@ -7037,6 +7049,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/the-run-outlives-the-process/",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/context-is-king/",
    "target": "t:agents",
    "rel": "about"
@@ -7409,6 +7426,11 @@
   {
    "source": "a:/articles/notes-from-rsac-2026/",
    "target": "t:ai-for-ops",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/the-run-outlives-the-process/",
+   "target": "t:ai-platforms",
    "rel": "about"
   },
   {
@@ -8254,6 +8276,11 @@
   {
    "source": "a:/articles/edge-systems-are-the-new-backend/",
    "target": "t:distributed-systems",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/the-run-outlives-the-process/",
+   "target": "t:durable-execution",
    "rel": "about"
   },
   {
@@ -10857,6 +10884,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/the-run-outlives-the-process/",
+   "target": "t:reliability",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/the-model-is-a-dependency/",
    "target": "t:reliability",
    "rel": "about"
@@ -11677,6 +11709,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/the-run-outlives-the-process/",
+   "target": "t:typescript",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
    "target": "t:typescript",
    "rel": "about"
@@ -12012,6 +12049,11 @@
    "rel": "part_of"
   },
   {
+   "source": "a:/articles/the-run-outlives-the-process/",
+   "target": "s:the-agent-platform-handbook",
+   "rel": "part_of"
+  },
+  {
    "source": "a:/articles/evaluation-closes-the-loop/",
    "target": "s:the-agent-platform-handbook",
    "rel": "part_of"
@@ -12095,6 +12137,16 @@
    "source": "a:/articles/the-web-was-the-training-set/",
    "target": "c:reviews",
    "rel": "in_category"
+  },
+  {
+   "source": "a:/articles/the-run-outlives-the-process/",
+   "target": "a:/articles/evaluation-closes-the-loop/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/the-run-outlives-the-process/",
+   "target": "a:/articles/the-river-and-the-canal/",
+   "rel": "links_to"
   },
   {
    "source": "a:/articles/the-spec-the-agent-does-not-write/",
@@ -12523,6 +12575,11 @@
   },
   {
    "source": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
+   "target": "a:/articles/the-run-outlives-the-process/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
    "target": "a:/articles/agent-experience/",
    "rel": "links_to"
   },
@@ -12679,6 +12736,11 @@
   {
    "source": "a:/articles/review-how-life-works/",
    "target": "a:/notes/intelligence-is-compression/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/evaluation-closes-the-loop/",
+   "target": "a:/articles/the-run-outlives-the-process/",
    "rel": "links_to"
   },
   {
@@ -14619,6 +14681,11 @@
   {
    "source": "a:/talks/iat-13-basel/",
    "target": "p:shiioo",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/articles/the-run-outlives-the-process/",
+   "target": "p:aqueduct",
    "rel": "mentions"
   },
   {
