@@ -76,6 +76,9 @@ under `[extra]`.
   writing, and the source goes into the references.
 - A quotation is exact, in italics with quotation marks, with its source. Keep apart what the source says, what
   evidence it offers, and what you infer.
+- A longer quotation set apart from the text goes in the `quote` shortcode, with its source as a parameter:
+  `{% quote(source="Steve Brusatte, *The Rise and Fall of the Dinosaurs*, chapter 3") %} ... {% end %}`. It is set
+  in italics with the source under it after a dash; `url` makes the source a link.
 - Notes to yourself can sit in an HTML comment at the top of the draft. Remove them before publishing.
 
 ### 5. The picture

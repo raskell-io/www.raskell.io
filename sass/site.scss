@@ -45,6 +45,17 @@
 }
 .prose q { quotes: "\201C" "\201D" "\2018" "\2019"; }
 
+// A quotation set apart (shortcode quote) takes the same Computer Modern italic as a quote in the text, at the
+// size of a block quote; its source stays in the sans.
+.prose figure.quote blockquote {
+  font-family: "CMU Serif", "Latin Modern Roman", var(--font-prose);
+  letter-spacing: 0;
+  word-spacing: -0.09em;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.02em currentColor;
+}
+.prose figure.quote blockquote :is(em, i, cite, q) { font-size: 1em; }
+
 // Display equations set like LaTeX math: Computer Modern italic for the identifiers, upright operators
 // with TeX's spacing (thick around relations, medium around binary operators), and a right-hand number.
 .equation {

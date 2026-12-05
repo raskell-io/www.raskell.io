@@ -113,6 +113,19 @@ def plain_shortcodes(body):
     return "\n".join(out)
 
 
+def quote_shortcodes(body):
+    # {% quote(source="chapter 3", url="") %} text {% end %}  ->  a block quote, the source on its last line.
+    def one(m):
+        source = re.search(r'source\s*=\s*"([^"]*)"', m.group(1))
+        url = re.search(r'url\s*=\s*"([^"]+)"', m.group(1))
+        lines = ["> " + l if l.strip() else ">" for l in m.group(2).strip().split("\n")]
+        if source:
+            src = "[%s](%s)" % (source.group(1), url.group(1)) if url else source.group(1)
+            lines += [">", "> \u2014 " + src]
+        return "\n".join(lines)
+    return re.sub(r"^[ \t]*\{%\s*quote\((.*?)\)\s*%\}[ \t]*\n(.*?)\n[ \t]*\{%\s*end\s*%\}[ \t]*$", one, body, flags=re.M | re.S)
+
+
 def figure_shortcodes(body):
     # {{ people_timeline(data="static/data/x.json") }} on a line of its own: the figure needs the HTML page, so
     # the copy says so and points to the data file it is drawn from.
@@ -207,7 +220,7 @@ def entry(section, slug, fm, body):
         "section": section,
         "url": "%s/%s/%s/" % (BASE, section, slug),
         "md": "%s/%s/%s.md" % (BASE, section, slug),
-        "body": slides_to_markdown(body) if section == "talks" else figure_shortcodes(plain_shortcodes(absolute_links(body.strip()))),
+        "body": slides_to_markdown(body) if section == "talks" else figure_shortcodes(quote_shortcodes(plain_shortcodes(absolute_links(body.strip())))),
     }
 
 

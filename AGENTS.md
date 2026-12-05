@@ -336,6 +336,9 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - Quote sources exactly; say what is sourced and what is opinion.
 - Italics are set in Computer Modern (`sass/site.scss`): use them for foreign words (`*Autorenspiele*`), titles of
   works, and in-text quotes from a source, written `*"..."*`. Not for scare quotes or words mentioned as words.
+- A longer quotation set apart goes in `{% quote(source="Author, *Work*, chapter 3") %} ... {% end %}`, not in a
+  Markdown `>` block (those are for notes and series lines): it is set in the same italic, with its source after a dash
+  that the theme draws, so the prose itself still holds none.
 
 ## Committing
 
