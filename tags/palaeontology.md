@@ -24,6 +24,6 @@ Life in deep time read from fossils: the dinosaurs, their rise and extinction, a
 
 ## Reading
 
-- [The Rise and Fall of the Dinosaurs](https://raskell.io/reading/#the-rise-and-fall-of-the-dinosaurs) (Steve Brusatte, reading): The dinosaurs from their origins to the asteroid, as recent fossil discoveries have rewritten the story.
 - [The Story of Birds](https://raskell.io/reading/#the-story-of-birds) (Steve Brusatte, backlog): Birds as the dinosaurs that survived, from their feathered ancestors to the species alive now.
 - [Jurassic Park](https://raskell.io/reading/#jurassic-park) (Michael Crichton, read): A park of cloned dinosaurs, and a mathematician who uses chaos theory to explain why it cannot stay under control.
+- [The Rise and Fall of the Dinosaurs](https://raskell.io/reading/#the-rise-and-fall-of-the-dinosaurs) (Steve Brusatte, read, rated 6.5/10): The dinosaurs from their origins to the asteroid, as recent fossil discoveries have rewritten the story.

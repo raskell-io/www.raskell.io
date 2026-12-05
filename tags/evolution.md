@@ -33,7 +33,6 @@ Change by variation and selection, in genes, brains, and populations, and the ar
 
 ## Reading
 
-- [The Rise and Fall of the Dinosaurs](https://raskell.io/reading/#the-rise-and-fall-of-the-dinosaurs) (Steve Brusatte, reading): The dinosaurs from their origins to the asteroid, as recent fossil discoveries have rewritten the story.
 - [The Story of Birds](https://raskell.io/reading/#the-story-of-birds) (Steve Brusatte, backlog): Birds as the dinosaurs that survived, from their feathered ancestors to the species alive now.
 - [Liebe](https://raskell.io/reading/#liebe) (Richard David Precht, read): Love examined through biology, brain research and philosophy, and why none of them alone explains it.
 - [Vererbung](https://raskell.io/reading/#vererbung) (Hans-Jörg Rheinberger and Staffan Müller-Wille, read): How heredity became a biological concept, from theories of generation to the genome.
@@ -43,3 +42,4 @@ Change by variation and selection, in genes, brains, and populations, and the ar
 - [Science After Babel](https://raskell.io/reading/#science-after-babel) (David Berlinski, read): Essays that question how much modern science can actually explain, from physics and cosmology to Darwinian biology.
 - [Who We Are and How We Got Here](https://raskell.io/reading/#who-we-are-and-how-we-got-here) (David Reich, read): What ancient DNA reveals about human prehistory: migrations, mixtures, and populations that no longer exist.
 - [A Brief History of Intelligence](https://raskell.io/articles/review-a-brief-history-of-intelligence.md) (Max Bennett, read, rated 7.5/10): Five breakthroughs in the evolution of the brain, each paired with the AI technique that echoes it: a strong premise and real depth, slow going on a first read.
+- [The Rise and Fall of the Dinosaurs](https://raskell.io/reading/#the-rise-and-fall-of-the-dinosaurs) (Steve Brusatte, read, rated 6.5/10): The dinosaurs from their origins to the asteroid, as recent fossil discoveries have rewritten the story.
