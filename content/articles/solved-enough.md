@@ -1,6 +1,6 @@
 +++
 title = "Solved Enough"
-date = 2026-12-19
+date = 2026-12-16
 draft = true
 description = "In 2026 I came to think that software engineering is largely solved. What I mean by that, where the interesting work goes next, and how I could be wrong."
 

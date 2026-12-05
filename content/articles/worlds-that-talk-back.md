@@ -1,6 +1,6 @@
 +++
 title = "Worlds That Talk Back"
-date = 2027-01-12
+date = 2026-12-19
 draft = true
 description = "The worlds, games and simulations I have not built yet: what they are, how I think they could be built, and where each of them is likely to fail."
 

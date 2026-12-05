@@ -1,6 +1,6 @@
 +++
 title = "Your Agents Are a Cluster"
-date = 2026-12-15
+date = 2026-12-09
 draft = true
 description = "Multi-agent systems fail the way distributed systems fail: stale context, split decisions, false reports. The fixes are decades old."
 

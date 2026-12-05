@@ -1,6 +1,6 @@
 +++
 title = "The Dye on the Edge of Town"   # working title
-date = 2026-11-29
+date = 2026-12-23
 draft = true
 description = "Carlo Leone Spiller's Geschichte vom Rande der Stadt: a dye that sharpens the mind, in the Basel where the chemical industry began with dyes."
 

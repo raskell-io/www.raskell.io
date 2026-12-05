@@ -1,6 +1,6 @@
 +++
 title = "Lucky Every Time"
-date = 2026-12-05
+date = 2026-12-06
 draft = true
 description = "Steve Brusatte's The Rise and Fall of the Dinosaurs is full of good science and good company, not always easy to follow, and leans on luck too often."
 
@@ -12,6 +12,7 @@ categories = ["reviews"]
 reads = ["jurassic-park", "the-story-of-birds", "how-life-works"]
 author = "Raffael"
 review = "the-rise-and-fall-of-the-dinosaurs"
+og_image = "review-the-rise-and-fall-of-the-dinosaurs.png"   # hand-made social card, 1200x630
 in_short = [
   "Steve Brusatte's *The Rise and Fall of the Dinosaurs* tells the story of the dinosaurs from the Permian to the asteroid, through fossils and his own fieldwork; I give it 6.5 out of 10.",
   "The science is plentiful and well explained: what makes a dinosaur a dinosaur, how rocks are dated, Pangea breaking apart, how sauropods could grow so big, and why T. rex was king.",
@@ -60,7 +61,7 @@ Some of the mess is the book's own, though. The order of deep time breaks twice.
 
 ## Lucky, every time {#lucky-every-time}
 
-The part of the book I keep coming back to is its account of why things happened as they did, and here I need to keep apart what Brusatte argues and what I make of it.
+The part of the book I keep coming back to is its account of why things happened as they did.
 
 Early in the book, Brusatte takes aim at the older story in which dinosaurs won because they were better. He describes classic works that treated dinosaurs as *"the chosen ones,"* with a *"manifest destiny"* to defeat weaker species, and notes, a little dismissively: *"There was almost a religious feel to some of these writings"* (chapter 2). His own research, a statistical comparison of skeletons published in 2008, showed that the crocodile-line animals of the Triassic were more varied than the dinosaurs, not less. So when the end-Triassic eruptions wiped out those rivals and left the dinosaurs standing, his best guess is this:
 
@@ -70,9 +71,9 @@ Maybe dinosaurs were just lucky. Perhaps the normal rules of evolution are rippe
 
 The same note comes back at the end. After the asteroid, survival was *"a maelstrom of chance as the Earth devolved into a fickle casino,"* and the birds made it through on *"a whole lot of good luck."* His closing line on the subject is that so much about evolution, and about life, *"comes down to fate"* (chapter 9). Flight, he writes in chapter 8, *"happened totally by accident,"* and *"There was no force guiding evolution."*
 
-But the same book is full of something that does not look like accident at all. In chapter 2, just before the plane crash, Brusatte explains why the old palaeontologists kept mistaking crocodile relatives for dinosaurs: in the Late Triassic, many of them *"really, really looked and behaved like dinosaurs."* Biologists call this convergence, *"different types of creatures resembling each other because of similarities in lifestyle and environment,"* and the examples pile up: the aetosaurs that resembled armoured ankylosaurs millions of years before there were any, the rauisuchians built like a four-legged T. rex, *Effigia* with its beak and long legs. In chapter 8 flight itself *"probably evolved many times in parallel,"* in gliders with feathered wings on all four limbs and in *Yi qi*, which had wings of skin like a bat. Brusatte even allows that flight *"may have even gotten to the point where it was inevitable."*
+Yet the same book keeps describing patterns that do not look like accidents. In chapter 2, just before the plane crash, Brusatte explains why the old palaeontologists kept mistaking crocodile relatives for dinosaurs: in the Late Triassic, many of them *"really, really looked and behaved like dinosaurs."* Biologists call this convergence, *"different types of creatures resembling each other because of similarities in lifestyle and environment,"* and the examples pile up: the aetosaurs that resembled armoured ankylosaurs millions of years before there were any, the rauisuchians built like a four-legged T. rex, *Effigia* with its beak and long legs. In chapter 8 flight itself *"probably evolved many times in parallel,"* in gliders with feathered wings on all four limbs and in *Yi qi*, which had wings of skin like a bat. Brusatte even allows that flight *"may have even gotten to the point where it was inevitable."*
 
-I find it hard to hold both at once. If the dinosaur body plan appears twice in unrelated lines, if wings arise several times over, if a long list of features has to come together *"in the right order"* for a sauropod to be possible at all, then calling the outcome luck explains very little. Luck is what you say when you have no account. A pattern that repeats across lineages is evidence of something that is not chance: constraints, rules, a design space with a few good answers that life keeps finding. Brusatte describes the bird lung as *"an astounding feature of biological engineering"* and writes that *"evolution assembled all of the pieces, put them together in the right order."* That is the language of a builder, used for a process the same book insists has no aim.
+I find it hard to hold both at once. If the dinosaur body plan appears twice in unrelated lines, if wings arise several times over, if a long list of features has to come together *"in the right order"* for a sauropod to be possible at all, then calling the outcome luck explains very little. A pattern that repeats across lineages is evidence of something that is not chance: constraints, rules, a design space with a few good answers that life keeps finding. Brusatte describes the bird lung as *"an astounding feature of biological engineering"* and writes that *"evolution assembled all of the pieces, put them together in the right order."* That is the language of a builder, used for a process the same book insists has no aim.
 
 To be fair to him, convergence is a standard part of evolutionary theory, and he would say that selection explains both the repetition and the luck: similar problems produce similar solutions, and catastrophes decide who is around to solve them. That is a consistent position. What surprised me is how little the book notices the tension, and how confidently it treats a narrow idea as the rational default. As with [How Life Works](@/articles/review-how-life-works.md), I read the same evidence the other way. The book made me realise how much of this account is inference on top of inference, built on a fossil record that Brusatte himself describes as patchy, poorly dated in places, and mostly *"a few jumbled pieces of bone."* I am grateful to it for that, even if it is not the lesson the author meant.
 
@@ -84,7 +85,7 @@ What I wanted, and only realised while reading this one, was a history of the di
 
 I have not found that one book yet, but I found leads, several of them in Brusatte's own notes on sources at the back, which are better than the book's structure suggests and worth reading on their own. For the dating of rocks he recommends Cherry Lewis's biography of Arthur Holmes, *The Dating Game*; for the Bone Wars, John Foster's *Jurassic West*; for how the link between dinosaurs and birds was argued and won, Pat Shipman's *Taking Wing*; for the asteroid, Walter Alvarez's own account, *T. rex and the Crater of Doom*. For the first dinosaur hunters in England, Mantell, Buckland, and Owen, there is Deborah Cadbury's *The Dinosaur Hunters*, written from their diaries and letters.
 
-The dragons have a book too, almost. Adrienne Mayor argues in *The First Fossil Hunters* that the griffin, the gold-guarding beast of Greek and Scythian stories, grew out of travellers' tales of *Protoceratops* skulls in the deserts of Central Asia. In 2024 the palaeontologists Mark Witton and Richard Hing went through the case and found it unconvincing: the fossils lie hundreds of kilometres from the ancient gold fields, and no ancient text clearly describes one. I like that the question is still open, and that people on both sides are taking it seriously. All of these are in the references below. Brusatte's next book, [*The Story of Birds*](@/reading.md), is already on my list too.
+The dragons have a book too, almost. Adrienne Mayor argues in *The First Fossil Hunters* that the griffin, the gold-guarding beast of Greek and Scythian stories, grew out of travellers' tales of *Protoceratops* skulls in the deserts of Central Asia. In 2024 the palaeontologists Mark Witton and Richard Hing went through the case and found it unconvincing: the fossils lie hundreds of kilometres from the ancient gold fields, and no ancient text clearly describes one. So the question is still open. All of these books and papers are in the references below. Brusatte's next book, [*The Story of Birds*](@/reading.md), is already on my list too.
 
 ## Who should read it {#who-should-read-it}
 

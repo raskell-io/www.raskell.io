@@ -1,6 +1,6 @@
 +++
 title = "Hire the Harness, Write the Job"
-date = 2026-12-22
+date = 2026-12-12
 draft = true
 description = "Coding agents have become general runtimes for work. A platform should rent the loop from one and build what the harness cannot: the record, the rules, the capacity."
 

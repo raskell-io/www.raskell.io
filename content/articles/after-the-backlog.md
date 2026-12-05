@@ -1,6 +1,6 @@
 +++
 title = "After the Backlog"
-date = 2026-12-29
+date = 2026-12-27
 draft = true
 description = "In 2026 I became a manager of AI agents, at work and at home, and the list of things I always wanted to build ran out. On what that makes room for."
 
