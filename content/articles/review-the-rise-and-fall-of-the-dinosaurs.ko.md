@@ -1,7 +1,6 @@
 +++
 title = "매번 운이 좋았다"
 date = 2026-12-06
-draft = true
 description = "Steve Brusatte의 The Rise and Fall of the Dinosaurs는 좋은 과학과 좋은 사람들로 가득하지만, 따라가기가 늘 쉽지는 않고 운에 너무 자주 기댑니다."
 
 [extra]

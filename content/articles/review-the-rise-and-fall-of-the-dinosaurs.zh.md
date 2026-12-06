@@ -1,7 +1,6 @@
 +++
 title = "每一次都是运气"
 date = 2026-12-06
-draft = true
 description = "Steve Brusatte 的 The Rise and Fall of the Dinosaurs 满是好的科学和好的同伴，却不总是容易跟上，而且太常把一切归于运气。"
 
 [extra]

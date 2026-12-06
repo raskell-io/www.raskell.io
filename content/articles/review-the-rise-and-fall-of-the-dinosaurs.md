@@ -1,7 +1,6 @@
 +++
 title = "Lucky Every Time"
 date = 2026-12-06
-draft = true
 description = "Steve Brusatte's The Rise and Fall of the Dinosaurs is full of good science and good company, not always easy to follow, and leans on luck too often."
 
 [taxonomies]
