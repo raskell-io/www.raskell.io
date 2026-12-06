@@ -8,6 +8,12 @@
 {%- if page is defined %}{% if ldsrc %}{% set ptags = ldsrc.taxonomies.tags | default(value=[]) %}{% set pseries = ldsrc.taxonomies.series | default(value=[]) %}{% set ppath = ldsrc.path %}{% else %}{% set ptags = page.taxonomies.tags | default(value=[]) %}{% set pseries = page.taxonomies.series | default(value=[]) %}{% set ppath = page.path %}{% endif %}{% endif %}
 {%- set tagdata = load_data(path=config.extra.seijaku.tag_data | default(value="data/tags.toml"), required=false) %}
 {%- set tagnames = false %}{% if lang != config.default_language %}{% set tagnames = load_data(path="data/tags." ~ lang ~ ".toml", required=false) %}{% endif %}
+{#- Copies of the site: a proxy mirror serves raskell.io's pages under its own host (and www.raskell.io serves them
+    too until the edge redirects it). Readers and crawlers that run scripts are sent to the same page here. The
+    home host is assembled at run time so a proxy that rewrites "raskell.io" in the HTML cannot rewrite it; local
+    preview, the Pages preview host, Google Translate, and web archives are left alone. A first path segment
+    naming the site (a mirror's "/ssh-https-raskell.io/about") is dropped. -#}
+<script>(function(){var h=location.hostname,o=["raskell","io"].join(".");if(!h||h===o||h==="localhost"||h==="127.0.0.1"||h==="[::1]"||/(^|\.)raskell-io\.pages\.dev$/.test(h)||/\.translate\.goog$/.test(h)||/(^|\.)archive\.(org|ph|today|is)$/.test(h)){return}var p=location.pathname,s=p.split("/");if(s.length>2&&/raskell/i.test(s[1])){p="/"+s.slice(2).join("/")}location.replace("https://"+o+p+location.search+location.hash)})();</script>
 <meta name="author" content="{{ config.extra.author }}">
 {%- if page is defined and ptags %}
 <meta name="keywords" content="{% for t in ptags %}{% if tagnames and t in tagnames and tagnames[t].name %}{{ tagnames[t].name }}{% elif tagdata and t in tagdata %}{{ tagdata[t].name }}{% else %}{{ t }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}">
@@ -31,7 +37,6 @@
 {#- Agent-readable alternates (written by `mise run llms` and `mise run map-json`). #}
 <link rel="alternate" type="text/markdown" title="llms.txt" href="{{ get_url(path='llms.txt') | safe }}">
 <link rel="alternate" type="text/markdown" title="llms-full.txt (all writing as Markdown)" href="{{ get_url(path='llms-full.txt') | safe }}">
-<link rel="alternate" type="application/atom+xml" title="{{ config.title }} (Atom)" href="{{ get_url(path='atom.xml') | safe }}">
 <link rel="alternate" type="application/rss+xml" title="{{ config.title }}: articles" href="{{ get_url(path='articles/rss.xml') | safe }}">
 <link rel="alternate" type="application/rss+xml" title="{{ config.title }}: notes" href="{{ get_url(path='notes/rss.xml') | safe }}">
 <link rel="alternate" type="application/rss+xml" title="{{ config.title }}: reviews" href="{{ get_url(path='categories/reviews/rss.xml') | safe }}">
@@ -399,7 +404,9 @@
       "description": {{ cdescs[term.slug] | json_encode | safe }},
       {%- endif %}
       "isPartOf": { "@id": {{ id_site | json_encode | safe }} },
-      "hasPart": [{% for a in term.pages %}{ "@type": {% if a.extra.review %}["BlogPosting", "Review"]{% else %}"BlogPosting"{% endif %}, "@id": {{ a.permalink ~ "#article" | json_encode | safe }}, "headline": {{ a.title | json_encode | safe }}, "url": {{ a.permalink | json_encode | safe }}, "datePublished": {{ a.date | date(format="%Y-%m-%dT00:00:00+00:00") | json_encode | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}]
+      {#- Entries are plain BlogPostings that point (by @id) to the full node on their own page. Typing a review as
+          Review here, without itemReviewed and author, made Google report invalid review snippets on the list. #}
+      "hasPart": [{% for a in term.pages %}{ "@type": "BlogPosting", "@id": {{ a.permalink ~ "#article" | json_encode | safe }}, "headline": {{ a.title | json_encode | safe }}, "url": {{ a.permalink | json_encode | safe }}, "datePublished": {{ a.date | date(format="%Y-%m-%dT00:00:00+00:00") | json_encode | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}]
     }
     {%- elif section is defined and section.extra.tiers is defined %},
     {#- The projects and apps pages: every project as an entity (data/projects/<slug>.toml) with a stable id on

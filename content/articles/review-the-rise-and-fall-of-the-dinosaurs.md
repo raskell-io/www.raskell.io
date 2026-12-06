@@ -13,6 +13,7 @@ reads = ["jurassic-park", "the-story-of-birds", "how-life-works"]
 author = "Raffael"
 review = "the-rise-and-fall-of-the-dinosaurs"
 og_image = "review-the-rise-and-fall-of-the-dinosaurs.png"   # hand-made social card, 1200x630
+og_image_alt = "Book review card for The Rise and Fall of the Dinosaurs by Steve Brusatte: the title in large serif type beside the green paperback, a red T. rex among ferns on its cover."
 in_short = [
   "Steve Brusatte's *The Rise and Fall of the Dinosaurs* tells the story of the dinosaurs from the Permian to the asteroid, through fossils and his own fieldwork; I give it 6.5 out of 10.",
   "The science is plentiful and well explained: what makes a dinosaur a dinosaur, how rocks are dated, Pangea breaking apart, how sauropods could grow so big, and why T. rex was king.",
