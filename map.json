@@ -2,14 +2,14 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-06T07:29:54+00:00",
+ "generated": "2026-12-06T07:41:01+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 614,
-  "links": 2899,
+  "nodes": 615,
+  "links": 2912,
   "kinds": {
-   "article": 63,
+   "article": 64,
    "note": 82,
    "talk": 1,
    "dataset": 2,
@@ -24,17 +24,17 @@
    "hub": 6
   },
   "relations": {
-   "about": 1808,
+   "about": 1814,
    "broader": 233,
    "part_of": 15,
-   "in_category": 7,
-   "links_to": 435,
+   "in_category": 8,
+   "links_to": 437,
    "mentions": 143,
    "in_group": 35,
    "related": 8,
    "by": 72,
-   "discusses": 73,
-   "reviews": 7,
+   "reviews": 8,
+   "discusses": 76,
    "cites": 5,
    "illustrates": 11,
    "depicts": 2,
@@ -59,6 +59,20 @@
   "depicts": "a photo from the gallery shows a work from the reading log"
  },
  "nodes": [
+  {
+   "id": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "kind": "article",
+   "label": "Lucky Every Time",
+   "url": "https://raskell.io/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "meta": "2026-12-06 · 16 min",
+   "description": "Steve Brusatte's The Rise and Fall of the Dinosaurs is full of good science and good company, not always easy to follow, and leans on luck too often.",
+   "review": true,
+   "date": "2026-12-06",
+   "minutes": 16,
+   "review_of": "the-rise-and-fall-of-the-dinosaurs",
+   "markdown": "https://raskell.io/articles/review-the-rise-and-fall-of-the-dinosaurs.md",
+   "degree": 13
+  },
   {
    "id": "a:/articles/the-run-outlives-the-process/",
    "kind": "article",
@@ -145,7 +159,7 @@
    "minutes": 20,
    "review_of": "a-brief-history-of-intelligence",
    "markdown": "https://raskell.io/articles/review-a-brief-history-of-intelligence.md",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "a:/articles/review-skin-in-the-game/",
@@ -248,7 +262,7 @@
    "minutes": 10,
    "review_of": "how-life-works",
    "markdown": "https://raskell.io/articles/review-how-life-works.md",
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "a:/articles/evaluation-closes-the-loop/",
@@ -2312,11 +2326,11 @@
    "kind": "tag",
    "label": "Evolution",
    "url": "https://raskell.io/tags/evolution/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 3 pages",
    "description": "Change by variation and selection, in genes, brains, and populations, and the arguments over how much it explains.",
    "topic_kind": "concept",
-   "pages": 2,
-   "degree": 15
+   "pages": 3,
+   "degree": 16
   },
   {
    "id": "t:external-memory",
@@ -2345,11 +2359,11 @@
    "kind": "tag",
    "label": "Films",
    "url": "https://raskell.io/tags/films/",
-   "meta": "Domain · 1 page",
+   "meta": "Domain · 2 pages",
    "description": "Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what they do that other forms cannot.",
    "topic_kind": "domain",
-   "pages": 1,
-   "degree": 2
+   "pages": 2,
+   "degree": 3
   },
   {
    "id": "t:finance",
@@ -2543,11 +2557,11 @@
    "kind": "tag",
    "label": "History of science",
    "url": "https://raskell.io/tags/history-of-science/",
-   "meta": "Concept · 3 pages",
+   "meta": "Concept · 4 pages",
    "description": "How discoveries were actually made: the people, instruments, dead ends, and institutions behind them.",
    "topic_kind": "concept",
-   "pages": 3,
-   "degree": 21
+   "pages": 4,
+   "degree": 22
   },
   {
    "id": "t:history-of-technology",
@@ -2979,6 +2993,17 @@
    "degree": 6
   },
   {
+   "id": "t:origins-of-life",
+   "kind": "tag",
+   "label": "Origins of life",
+   "url": "https://raskell.io/tags/origins-of-life/",
+   "meta": "Concept · 1 page",
+   "description": "How life began and how its first complexity arose: the chemistry, the information in the cell, and the argument over chance, selection and design.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 6
+  },
+  {
    "id": "t:oss",
    "kind": "tag",
    "label": "Open source",
@@ -2994,11 +3019,11 @@
    "kind": "tag",
    "label": "Palaeontology",
    "url": "https://raskell.io/tags/palaeontology/",
-   "meta": "Domain · 1 page",
+   "meta": "Domain · 2 pages",
    "description": "Life in deep time read from fossils: the dinosaurs, their rise and extinction, and the birds that descend from them.",
    "topic_kind": "domain",
-   "pages": 1,
-   "degree": 6
+   "pages": 2,
+   "degree": 7
   },
   {
    "id": "t:philosophy",
@@ -3093,11 +3118,11 @@
    "kind": "tag",
    "label": "Probability",
    "url": "https://raskell.io/tags/probability/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 5 pages",
    "description": "Chance made countable: the law of large numbers behind insurance, error margins on a measurement, and tails that are fatter than they look.",
    "topic_kind": "concept",
-   "pages": 4,
-   "degree": 9
+   "pages": 5,
+   "degree": 10
   },
   {
    "id": "t:programming-languages",
@@ -3672,17 +3697,6 @@
    "degree": 5
   },
   {
-   "id": "t:origins-of-life",
-   "kind": "tag",
-   "label": "Origins of life",
-   "url": "https://raskell.io/tags#origins-of-life",
-   "meta": "Concept · no pages yet",
-   "description": "How life began and how its first complexity arose: the chemistry, the information in the cell, and the argument over chance, selection and design.",
-   "topic_kind": "concept",
-   "pages": 0,
-   "degree": 5
-  },
-  {
    "id": "t:pandemics",
    "kind": "tag",
    "label": "Pandemics",
@@ -3758,9 +3772,9 @@
    "kind": "category",
    "label": "Reviews",
    "url": "https://raskell.io/categories/reviews/",
-   "meta": "7 entries",
+   "meta": "8 entries",
    "description": "Reviews of books, papers, and long articles from the reading log: what the work argues, where I was persuaded, and what I made of it.",
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "p:archipelag-io",
@@ -4118,7 +4132,7 @@
    "id": "w:the-rise-and-fall-of-the-dinosaurs",
    "kind": "work",
    "label": "The Rise and Fall of the Dinosaurs",
-   "url": "https://raskell.io/reading/#the-rise-and-fall-of-the-dinosaurs",
+   "url": "https://raskell.io/articles/review-the-rise-and-fall-of-the-dinosaurs/",
    "meta": "Book · Steve Brusatte · read December 2026",
    "description": "The dinosaurs from their origins to the asteroid, as recent fossil discoveries have rewritten the story.",
    "status": "read",
@@ -4127,7 +4141,8 @@
    "year": 2018,
    "finished": "2026-12",
    "rating": 6.5,
-   "degree": 5
+   "markdown": "https://raskell.io/articles/review-the-rise-and-fall-of-the-dinosaurs.md",
+   "degree": 6
   },
   {
    "id": "w:geschichte-vom-rande-der-stadt",
@@ -4244,7 +4259,7 @@
    "work_kind": "novel",
    "year": 1990,
    "finished": "2025-07",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "w:the-books-of-jacob",
@@ -4756,7 +4771,7 @@
    "finished": "2025-04",
    "rating": 9,
    "markdown": "https://raskell.io/articles/review-how-life-works.md",
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "w:the-island-at-the-center-of-the-world",
@@ -6071,7 +6086,7 @@
    "author": "Steve Brusatte",
    "work_kind": "book",
    "year": 2026,
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "w:godel-escher-bach",
@@ -9122,6 +9137,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "t:evolution",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/review-a-brief-history-of-intelligence/",
    "target": "t:evolution",
    "rel": "about"
@@ -9220,6 +9240,11 @@
    "source": "t:factories",
    "target": "t:complex-systems",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "t:films",
+   "rel": "about"
   },
   {
    "source": "a:/notes/goat-films/",
@@ -9749,6 +9774,11 @@
   {
    "source": "a:/notes/a-different-spin/",
    "target": "t:history",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "t:history-of-science",
    "rel": "about"
   },
   {
@@ -10862,6 +10892,21 @@
    "rel": "about"
   },
   {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "t:origins-of-life",
+   "rel": "about"
+  },
+  {
+   "source": "t:origins-of-life",
+   "target": "t:life-sciences",
+   "rel": "broader"
+  },
+  {
+   "source": "t:origins-of-life",
+   "target": "t:evolution",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/lindy-for-software/",
    "target": "t:oss",
    "rel": "about"
@@ -10895,6 +10940,11 @@
    "source": "t:oss",
    "target": "t:open-web",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "t:palaeontology",
+   "rel": "about"
   },
   {
    "source": "a:/notes/the-first-transistor/",
@@ -11085,6 +11135,11 @@
    "source": "t:privacy",
    "target": "t:sovereignty",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "t:probability",
+   "rel": "about"
   },
   {
    "source": "a:/notes/rationality-is-avoidance-of-ruin/",
@@ -12342,16 +12397,6 @@
    "rel": "broader"
   },
   {
-   "source": "t:origins-of-life",
-   "target": "t:life-sciences",
-   "rel": "broader"
-  },
-  {
-   "source": "t:origins-of-life",
-   "target": "t:evolution",
-   "rel": "broader"
-  },
-  {
    "source": "t:pandemics",
    "target": "t:medicine",
    "rel": "broader"
@@ -12472,6 +12517,11 @@
    "rel": "part_of"
   },
   {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "c:reviews",
+   "rel": "in_category"
+  },
+  {
    "source": "a:/articles/review-the-code-breaker/",
    "target": "c:reviews",
    "rel": "in_category"
@@ -12505,6 +12555,16 @@
    "source": "a:/articles/the-web-was-the-training-set/",
    "target": "c:reviews",
    "rel": "in_category"
+  },
+  {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "a:/articles/review-a-brief-history-of-intelligence/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "a:/articles/review-how-life-works/",
+   "rel": "links_to"
   },
   {
    "source": "a:/articles/the-run-outlives-the-process/",
@@ -16417,6 +16477,11 @@
    "rel": "by"
   },
   {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "w:the-rise-and-fall-of-the-dinosaurs",
+   "rel": "reviews"
+  },
+  {
    "source": "w:geschichte-vom-rande-der-stadt",
    "target": "t:literature",
    "rel": "about"
@@ -16780,6 +16845,11 @@
    "source": "w:jurassic-park",
    "target": "u:michael-crichton",
    "rel": "by"
+  },
+  {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "w:jurassic-park",
+   "rel": "discusses"
   },
   {
    "source": "a:/articles/review-the-code-breaker/",
@@ -17760,6 +17830,11 @@
    "source": "w:how-life-works",
    "target": "t:philosophy-of-science",
    "rel": "about"
+  },
+  {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "w:how-life-works",
+   "rel": "discusses"
   },
   {
    "source": "a:/articles/review-a-brief-history-of-intelligence/",
@@ -20175,6 +20250,11 @@
    "source": "w:the-story-of-birds",
    "target": "u:steve-brusatte",
    "rel": "by"
+  },
+  {
+   "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
+   "target": "w:the-story-of-birds",
+   "rel": "discusses"
   },
   {
    "source": "w:godel-escher-bach",

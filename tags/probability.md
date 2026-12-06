@@ -19,6 +19,7 @@ Chance made countable: the law of large numbers behind insurance, error margins 
 
 ## Articles
 
+- [Lucky Every Time](https://raskell.io/articles/review-the-rise-and-fall-of-the-dinosaurs.md) (2026-12-06): Steve Brusatte's The Rise and Fall of the Dinosaurs is full of good science and good company, not always easy to follow, and leans on luck too often.
 - [Three Parts and No Brain](https://raskell.io/articles/three-parts-and-no-brain.md) (2026-11-05): What a chess program is made of, and how far a hand-written one gets against the computer opponent on lichess, before any learning starts.
 - [The Original Data Company](https://raskell.io/articles/the-original-data-company.md) (2026-11-01): Insurers say they are not tech companies. Yet an insurer sells a prediction wrapped in a promise, and has since a 1693 life table: the original data company.
 - [The Engine Plays Itself](https://raskell.io/articles/the-engine-plays-itself.md) (2026-10-28): Self-play as reinforcement learning: the engine makes its own training data, a network learns to predict the outcome, and one unfitted constant cost 176 Elo.

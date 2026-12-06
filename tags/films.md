@@ -17,6 +17,10 @@ Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what the
 
 - [GOAT](https://raskell.io/tags/goat.md): The greatest of all time: my personal charts of the games and films I rate above all others.
 
+## Articles
+
+- [Lucky Every Time](https://raskell.io/articles/review-the-rise-and-fall-of-the-dinosaurs.md) (2026-12-06): Steve Brusatte's The Rise and Fall of the Dinosaurs is full of good science and good company, not always easy to follow, and leans on luck too often.
+
 ## Notes
 
 - [My GOAT films](https://raskell.io/notes/goat-films.md) (2026-11-23): My twenty-five greatest films of all time as one chart, from Eyes Wide Shut to Lost in Translation.

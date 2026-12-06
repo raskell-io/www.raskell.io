@@ -26,6 +26,7 @@ How discoveries were actually made: the people, instruments, dead ends, and inst
 
 ## Articles
 
+- [Lucky Every Time](https://raskell.io/articles/review-the-rise-and-fall-of-the-dinosaurs.md) (2026-12-06): Steve Brusatte's The Rise and Fall of the Dinosaurs is full of good science and good company, not always easy to follow, and leans on luck too often.
 - [The Fire and the Apple](https://raskell.io/articles/review-the-code-breaker.md) (2026-11-29): Walter Isaacson's The Code Breaker tells how CRISPR became a tool, one insight at a time. A page-turner that admires too much and explains too little.
 
 ## Notes
@@ -48,4 +49,4 @@ How discoveries were actually made: the people, instruments, dead ends, and inst
 - [The Invention of Science](https://raskell.io/reading/#the-invention-of-science) (David Wootton, read): How science was invented between 1572 and 1704, traced through new words such as fact, experiment, and hypothesis.
 - [Who We Are and How We Got Here](https://raskell.io/reading/#who-we-are-and-how-we-got-here) (David Reich, read): What ancient DNA reveals about human prehistory: migrations, mixtures, and populations that no longer exist.
 - [The Code Breaker](https://raskell.io/articles/review-the-code-breaker.md) (Walter Isaacson, read, rated 7.5/10): How CRISPR became a gene editing tool, told through Jennifer Doudna and the scientists racing alongside her.
-- [The Rise and Fall of the Dinosaurs](https://raskell.io/reading/#the-rise-and-fall-of-the-dinosaurs) (Steve Brusatte, read, rated 6.5/10): The dinosaurs from their origins to the asteroid, as recent fossil discoveries have rewritten the story.
+- [The Rise and Fall of the Dinosaurs](https://raskell.io/articles/review-the-rise-and-fall-of-the-dinosaurs.md) (Steve Brusatte, read, rated 6.5/10): The dinosaurs from their origins to the asteroid, as recent fossil discoveries have rewritten the story.
