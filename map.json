@@ -2,12 +2,12 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-07T06:21:06+00:00",
+ "generated": "2026-12-07T06:33:53+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
   "nodes": 617,
-  "links": 2927,
+  "links": 2928,
   "kinds": {
    "article": 64,
    "note": 84,
@@ -28,7 +28,7 @@
    "broader": 233,
    "part_of": 15,
    "in_category": 8,
-   "links_to": 440,
+   "links_to": 441,
    "mentions": 146,
    "in_group": 35,
    "related": 8,
@@ -873,7 +873,7 @@
    "description": "Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.",
    "date": "2026-12-07",
    "markdown": "https://raskell.io/notes/the-traveller-mode.md",
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "a:/notes/the-first-transistor/",
@@ -1368,7 +1368,7 @@
    "description": "My twenty-five greatest games of all time as one chart, from Phantasy Star Online to Anno 1602.",
    "date": "2026-11-03",
    "markdown": "https://raskell.io/notes/goat-games.md",
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "a:/notes/who-built-the-web/",
@@ -13901,6 +13901,11 @@
   {
    "source": "a:/notes/the-traveller-mode/",
    "target": "a:/articles/i-stopped-consuming/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-traveller-mode/",
+   "target": "a:/notes/goat-games/",
    "rel": "links_to"
   },
   {
