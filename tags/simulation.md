@@ -24,6 +24,7 @@ Interactive worlds that mimic real ones: societies, economies, neuron cultures, 
 
 ## Notes
 
+- [The traveller mode](https://raskell.io/notes/the-traveller-mode.md) (2026-12-07): Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.
 - [Plan, then let go](https://raskell.io/notes/plan-then-execute.md) (2026-11-20): Wargames call it WEGO, agent builders call it plan-then-execute: commit to the whole plan, lock it in, then watch it run without touching it.
 - [Gangsters: Organized Crime, orders for the week](https://raskell.io/notes/orders-for-the-week.md) (2026-11-01): Gangsters: Organized Crime had you plan a week of orders and then watch the city carry them out. I have not played anything like it since.
 

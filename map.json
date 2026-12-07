@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-07T06:09:43+00:00",
+ "generated": "2026-12-07T06:21:06+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 616,
-  "links": 2922,
+  "nodes": 617,
+  "links": 2927,
   "kinds": {
    "article": 64,
-   "note": 83,
+   "note": 84,
    "talk": 1,
    "dataset": 2,
    "tag": 178,
@@ -24,11 +24,11 @@
    "hub": 6
   },
   "relations": {
-   "about": 1819,
+   "about": 1823,
    "broader": 233,
    "part_of": 15,
    "in_category": 8,
-   "links_to": 439,
+   "links_to": 440,
    "mentions": 146,
    "in_group": 35,
    "related": 8,
@@ -145,7 +145,7 @@
    "date": "2026-11-24",
    "minutes": 20,
    "markdown": "https://raskell.io/articles/i-stopped-consuming.md",
-   "degree": 31
+   "degree": 32
   },
   {
    "id": "a:/articles/review-a-brief-history-of-intelligence/",
@@ -863,6 +863,17 @@
    "date": "2026-12-07",
    "markdown": "https://raskell.io/notes/the-h-in-raskell.md",
    "degree": 10
+  },
+  {
+   "id": "a:/notes/the-traveller-mode/",
+   "kind": "note",
+   "label": "The traveller mode",
+   "url": "https://raskell.io/notes/the-traveller-mode/",
+   "meta": "2026-12-07",
+   "description": "Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.",
+   "date": "2026-12-07",
+   "markdown": "https://raskell.io/notes/the-traveller-mode.md",
+   "degree": 5
   },
   {
    "id": "a:/notes/the-first-transistor/",
@@ -2447,11 +2458,11 @@
    "kind": "tag",
    "label": "Game design",
    "url": "https://raskell.io/tags/game-design/",
-   "meta": "Concept · 5 pages",
+   "meta": "Concept · 6 pages",
    "description": "Making games: rules that are fun to play, worlds that reward attention, and games that model something larger than themselves.",
    "topic_kind": "concept",
-   "pages": 5,
-   "degree": 12
+   "pages": 6,
+   "degree": 13
   },
   {
    "id": "t:game-theory",
@@ -2469,11 +2480,11 @@
    "kind": "tag",
    "label": "Games",
    "url": "https://raskell.io/tags/games/",
-   "meta": "Domain · 6 pages",
+   "meta": "Domain · 7 pages",
    "description": "Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.",
    "topic_kind": "domain",
-   "pages": 6,
-   "degree": 22
+   "pages": 7,
+   "degree": 23
   },
   {
    "id": "t:genetics",
@@ -2557,11 +2568,11 @@
    "kind": "tag",
    "label": "History",
    "url": "https://raskell.io/tags/history/",
-   "meta": "Domain · 1 page",
+   "meta": "Domain · 2 pages",
    "description": "Events, institutions, and societies through time, with attention to sources, competing accounts, and uncertainty.",
    "topic_kind": "domain",
-   "pages": 1,
-   "degree": 28
+   "pages": 2,
+   "degree": 29
   },
   {
    "id": "t:history-of-science",
@@ -3316,11 +3327,11 @@
    "kind": "tag",
    "label": "Simulation",
    "url": "https://raskell.io/tags/simulation/",
-   "meta": "Domain · 4 pages",
+   "meta": "Domain · 5 pages",
    "description": "Interactive worlds that mimic real ones: societies, economies, neuron cultures, and agents left to evolve on their own.",
    "topic_kind": "domain",
-   "pages": 4,
-   "degree": 12
+   "pages": 5,
+   "degree": 13
   },
   {
    "id": "t:social-reform",
@@ -9518,6 +9529,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/the-traveller-mode/",
+   "target": "t:game-design",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/i-stopped-consuming/",
    "target": "t:game-design",
    "rel": "about"
@@ -9566,6 +9582,11 @@
    "source": "t:game-theory",
    "target": "t:strategy",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-traveller-mode/",
+   "target": "t:games",
+   "rel": "about"
   },
   {
    "source": "a:/articles/i-stopped-consuming/",
@@ -9791,6 +9812,11 @@
    "source": "t:high-modernism",
    "target": "t:social-reform",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-traveller-mode/",
+   "target": "t:history",
+   "rel": "about"
   },
   {
    "source": "a:/notes/a-different-spin/",
@@ -11746,6 +11772,11 @@
    "source": "t:shogi",
    "target": "t:games",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-traveller-mode/",
+   "target": "t:simulation",
+   "rel": "about"
   },
   {
    "source": "a:/articles/i-stopped-consuming/",
@@ -13865,6 +13896,11 @@
   {
    "source": "a:/notes/the-h-in-raskell/",
    "target": "a:/articles/all-beginning-is-haskell/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-traveller-mode/",
+   "target": "a:/articles/i-stopped-consuming/",
    "rel": "links_to"
   },
   {

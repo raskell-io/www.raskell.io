@@ -32,6 +32,7 @@ Games made with care: tactics, fishing, and the engines and fantasy consoles the
 
 ## Notes
 
+- [The traveller mode](https://raskell.io/notes/the-traveller-mode.md) (2026-12-07): Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.
 - [My GOAT games](https://raskell.io/notes/goat-games.md) (2026-11-03): My twenty-five greatest games of all time as one chart, from Phantasy Star Online to Anno 1602.
 - [Shannon's wedge](https://raskell.io/notes/shannons-wedge.md) (2026-10-26): In 1950 Shannon called chess programs useless and worth building anyway, as a wedge into harder problems. The wedge reached proteins.
 

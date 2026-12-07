@@ -25,6 +25,7 @@ Events, institutions, and societies through time, with attention to sources, com
 
 ## Notes
 
+- [The traveller mode](https://raskell.io/notes/the-traveller-mode.md) (2026-12-07): Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.
 - [A different spin](https://raskell.io/notes/a-different-spin.md) (2026-10-26): I share the transhumanist instinct that minds built outside biology will carry us past our limits. Mine comes from the oldest texts, not the newest valley.
 
 ## Projects
