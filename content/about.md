@@ -30,7 +30,7 @@ Most of my ideas start with reading: books, papers, and long articles, many of t
 
 ## What I do
 
-{% tiles() %}
+{% tiles(cols=2) %}
 - **AI and agent platforms** Model gateways, orchestration, context, memory, tool use, governance, and observability.
 - **Platform automation** Workflows, guardrails, self-service, operability.
 - **Edge systems** Reverse proxies, policy, observability, safe change.
@@ -39,6 +39,7 @@ Most of my ideas start with reading: books, papers, and long articles, many of t
 - **Languages and tooling** Compilers, package managers, frameworks, and specs.
 - **Local-first apps** Software that keeps your data on your device.
 - **Simulations and games** Interactive worlds, some that mimic real ones and some made for play.
+- **Stories and culture** The games, books, and films I keep returning to, and what stories do to people.
 - **Open standards** Sustainable solutions over vendor lock-in.
 {% end %}
 
