@@ -20,7 +20,7 @@ By day I am Group AI Solutions Architect for AI Platforms and Agentic AI at Helv
 
 Outside of work, I build automation-first platforms and edge systems at the intersection of security and AI, and a lot more besides: programming-language tooling, local-first apps, simulations, and games. For years my ideas lived in a notebook because there was never enough time to try them. AI moved the bottleneck from writing the code to deciding what is worth building, so now I ship ideas small and real and see which ones stick. What I write here is my own view, not my employer's.
 
-<p class="equation" role="math" aria-label="raskell equals rascal times Haskell times Raffael, tanuki mascot included"><span class="math"><var>raskell</var><span class="mrel">=</span><var>rascal</var><span class="mbin">×</span><var>Haskell</var><span class="mbin">×</span><var>Raffael</var></span><span class="math-text">(tanuki mascot included)</span></p>
+<p class="equation" role="math" aria-label="raskell equals rascal times Haskell times Raffael, tanuki mascot included"><span class="math"><var>raskell</var><span class="mrel">=</span><var><a href="/mascot/">rascal</a></var><span class="mbin">×</span><var><a href="/notes/the-h-in-raskell/">Haskell</a></var><span class="mbin">×</span><var>Raffael</var></span><span class="math-text">(tanuki mascot included)</span></p>
 
 Tech that serves humans. Boring by default, precise when required.
 

@@ -20,7 +20,7 @@ portrait_alt = "Raffael"
 
 工作之外，我在安全与 AI 的交汇处构建自动化优先的平台和边缘系统，此外还做很多别的东西：编程语言工具、本地优先应用、模拟和游戏。多年来，我的想法一直躺在笔记本里，因为总是没有足够的时间去尝试。AI 把瓶颈从写代码转移到了决定什么值得做，所以现在我把想法做得小而真实，看看哪些能留下来。我在这里写的是我个人的观点，不代表我的雇主。
 
-<p class="equation" role="math" aria-label="raskell 等于 rascal 乘 Haskell 乘 Raffael，附带狸猫吉祥物"><span class="math"><var>raskell</var><span class="mrel">=</span><var>rascal</var><span class="mbin">×</span><var>Haskell</var><span class="mbin">×</span><var>Raffael</var></span><span class="math-text">（附带狸猫吉祥物）</span></p>
+<p class="equation" role="math" aria-label="raskell 等于 rascal 乘 Haskell 乘 Raffael，附带狸猫吉祥物"><span class="math"><var>raskell</var><span class="mrel">=</span><var><a href="/zh/mascot/">rascal</a></var><span class="mbin">×</span><var><a href="/notes/the-h-in-raskell/">Haskell</a></var><span class="mbin">×</span><var>Raffael</var></span><span class="math-text">（附带狸猫吉祥物）</span></p>
 
 为人服务的技术。默认朴素，必要时精确。
 

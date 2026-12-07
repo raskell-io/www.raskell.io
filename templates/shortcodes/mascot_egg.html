@@ -1,0 +1,292 @@
+{#- The animated mascot, for the mascot page: {{ mascot_egg(alt="...", count="Disguise {n} of 8", last="...") }}.
+    A pixel tanuki drawn in code on a 48x48 grid: it breathes, swishes its tail, blinks, follows the pointer with its
+    eyes, waves when the pointer arrives, and falls asleep when left alone. A click (or Enter) drops a leaf on its head
+    and it changes, in a puff, into one of eight disguises, after the saying that the fox has seven and the tanuki
+    eight: a teakettle (the Bunbuku Chagama), a lantern, a sake bottle, a rock, a straw hat, a book, a daruma, and last
+    a fox. The tail and the feet always give it away. `count` and `last` are the lines shown under it, in the page's
+    language; {n} is the number of the disguise. Without motion (prefers-reduced-motion) it stands still, and the
+    disguises still change. -#}
+<div class="tanuki-egg">
+  <button type="button" class="tanuki-egg__btn" aria-label="{{ alt }}">
+    <canvas width="48" height="48" aria-hidden="true"></canvas>
+  </button>
+  <p class="tanuki-egg__say" aria-live="polite"></p>
+</div>
+<style>
+.tanuki-egg { margin: 0 auto 1.5em; width: 18rem; max-width: 80vw; }
+.tanuki-egg__btn { all: unset; display: block; width: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 1rem; }
+.tanuki-egg__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.tanuki-egg canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; image-rendering: crisp-edges; margin: 0; }
+.tanuki-egg__say { min-height: 1.6em; margin: .2em 0 0; text-align: center; font-size: .9em; color: var(--muted); }
+</style>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling.previousElementSibling;
+  var btn = root.querySelector("button"), cv = root.querySelector("canvas"), say = root.querySelector(".tanuki-egg__say");
+  var ctx = cv.getContext("2d"), W = 48, H = 48, img = ctx.createImageData(W, H), g = new Uint8Array(W * H);
+  var count = {{ count | json_encode | safe }}, last = {{ last | json_encode | safe }};
+  var rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Palette: index 0 is transparent; 9, the ground shadow, takes the text colour at low alpha.
+  var HEX = [null, "#2b2230", "#eea65a", "#f9d9a0", "#9b4b3a", "#3f7f7c", "#2c5c5a", "#5b4652", "#fff8ec", null,
+    "#f08a7a", "#8b8f99", "#c3c7cf", "#d8473a", "#f6c453", "#5f9e4a", "#e57a2e", "#efe3c6", "#5d616b", "#a8322a",
+    "#d9b15c", "#a9853a"];
+  var P = HEX.map(function (h) { return h ? [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16), 255] : null; });
+  function shade() {
+    var m = getComputedStyle(root).color.match(/\d+/g) || [0, 0, 0];
+    P[9] = [+m[0], +m[1], +m[2], 40];
+  }
+
+  // Raster helpers: shapes are tests on pixel centres; part() fills one and draws a 1px outline around it.
+  function ell(cx, cy, rx, ry, a) {
+    var c = Math.cos(a || 0), s = Math.sin(a || 0);
+    return function (x, y) { var dx = x - cx, dy = y - cy, u = dx * c + dy * s, v = -dx * s + dy * c; return u * u / (rx * rx) + v * v / (ry * ry) <= 1; };
+  }
+  function tri(ax, ay, bx, by, cx, cy) {
+    return function (x, y) {
+      var d1 = (x - bx) * (ay - by) - (ax - bx) * (y - by), d2 = (x - cx) * (by - cy) - (bx - cx) * (y - cy), d3 = (x - ax) * (cy - ay) - (cx - ax) * (y - ay);
+      return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
+    };
+  }
+  function box(x0, y0, x1, y1) { return function (x, y) { return x >= x0 && x < x1 && y >= y0 && y < y1; }; }
+  function cap(x0, y0, x1, y1, r) {
+    return function (x, y) {
+      var dx = x1 - x0, dy = y1 - y0, t = Math.max(0, Math.min(1, ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy)));
+      var ex = x - x0 - t * dx, ey = y - y0 - t * dy; return ex * ex + ey * ey <= r * r;
+    };
+  }
+  function mask(f) { var m = new Uint8Array(W * H); for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) if (f(x + .5, y + .5)) m[y * W + x] = 1; return m; }
+  function part(f, col, noLine) {
+    var m = mask(f), i, x, y;
+    for (i = 0; i < m.length; i++) if (m[i]) g[i] = col;
+    if (!noLine) for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      i = y * W + x;
+      if (!m[i] && ((x > 0 && m[i - 1]) || (x < W - 1 && m[i + 1]) || (y > 0 && m[i - W]) || (y < H - 1 && m[i + W]))) g[i] = 1;
+    }
+    return m;
+  }
+  function fill(f, col, clip) { for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) { var i = y * W + x; if ((!clip || clip[i]) && f(x + .5, y + .5)) g[i] = col; } }
+  function px(x, y, col) { if (x >= 0 && y >= 0 && x < W && y < H) g[y * W + x] = col; }
+  function pix(rows, x0, y0, col) { rows.forEach(function (r, j) { for (var i = 0; i < r.length; i++) if (r[i] === "x") px(x0 + i, y0 + j, col); }); }
+
+  // Parts shared by the tanuki and its disguises.
+  function shadow(rx) { part(ell(24, 45.6, rx, 1.7), 9, true); }
+  function tail(bx, by, a, fox) {
+    var cx = bx + Math.sin(a) * 6, cy = by - Math.cos(a) * 6, c = Math.cos(a), s = Math.sin(a);
+    var m = part(ell(cx, cy, fox ? 5 : 4.2, 7.2, a), fox ? 16 : 2);
+    fill(function (x, y) {
+      var v = -(x - cx) * s + (y - cy) * c;
+      return fox ? v < -4.2 : (v < -4.6 || (v > -2.6 && v < -1) || (v > 1 && v < 2.6));
+    }, fox ? 8 : 7, m);
+  }
+  function feet(y, fur) { part(ell(19.5, y, 3, 2.2), fur || 2); part(ell(28.5, y, 3, 2.2), fur || 2); }
+
+  // The tanuki itself. o: bob, hb (head bob), tail, eyes, lx/ly (look), arm, leaf, fox.
+  function tanuki(o) {
+    var fox = o.fox, fur = fox ? 16 : 2, light = fox ? 8 : 3, b = o.bob, h = o.hb;
+    shadow(11);
+    tail(31, 40 + b, o.tail, fox);
+    part(ell(24, 35 + b, 12, 7), 5);                        // the backpack, behind
+    feet(43.5);
+    var body = part(ell(24, 36 + b, 9, 8), fur);
+    fill(ell(24, 38.5 + b, 5.5, 4.8), light, body);         // belly
+    fill(box(17, 28 + b, 19, 36 + b), 5, body);             // straps
+    fill(box(29, 28 + b, 31, 36 + b), 5, body);
+    part(ell(15.6, 36 + b, 2.2, 3.2, .25), fur);            // left arm
+    var ear = fox ? 1 : 4;
+    var e1 = part(tri(10, 15 + h, fox ? 12 : 13, (fox ? 1 : 4) + h, 21, 10 + h), fur);
+    fill(tri(12.5, 13.5 + h, fox ? 13 : 14, (fox ? 4.5 : 7.5) + h, 18.5, 11 + h), ear, e1);
+    var e2 = part(tri(38, 15 + h, fox ? 36 : 35, (fox ? 1 : 4) + h, 27, 10 + h), fur);
+    fill(tri(35.5, 13.5 + h, fox ? 35 : 34, (fox ? 4.5 : 7.5) + h, 29.5, 11 + h), ear, e2);
+    var head = part(ell(24, 19 + h, 14.5, 11), fur);
+    if (fox) {
+      fill(ell(24, 25 + h, 9, 5), 8, head);
+      fill(ell(13.5, 24 + h, 4, 3), 8, head);
+      fill(ell(34.5, 24 + h, 4, 3), 8, head);
+    } else {
+      fill(ell(17.5, 20.5 + h, 6.2, 4.8, -.15), light, head);
+      fill(ell(30.5, 20.5 + h, 6.2, 4.8, .15), light, head);
+      fill(ell(17.5, 21 + h, 4.7, 3.3, -.2), 4, head);
+      fill(ell(30.5, 21 + h, 4.7, 3.3, .2), 4, head);
+      fill(ell(24, 25.4 + h, 5, 3.4), light, head);
+      px(13, 24 + h, 10); px(14, 24 + h, 10); px(33, 24 + h, 10); px(34, 24 + h, 10);
+    }
+    eyes(o.eyes, o.lx, o.ly, h);
+    pix(["xxxx", ".xx."], 22, 23 + h, 1);                    // nose
+    pix(["x..xx..x", ".xx..xx."], 20, 25 + h, 1);           // mouth
+    if (o.arm === 1) part(cap(31.5, 32 + b, 37, 22 + b, 2.1), fur);
+    else if (o.arm === 2) part(cap(31.5, 32 + b, 39.5, 25 + b, 2.1), fur);
+    else part(ell(32.4, 36 + b, 2.2, 3.2, -.25), fur);
+    if (o.leaf != null) leaf(o.leaf);
+  }
+  function eyes(kind, lx, ly, h) {
+    [16, 30].forEach(function (x0) {
+      var x = x0 + (lx || 0), y = 19 + (ly || 0) + h;
+      if (kind === "shut") pix(["xx"], x0, 21 + h, 1);
+      else if (kind === "happy") pix([".xx.", "x..x"], x0 - 1, 20 + h, 1);
+      else if (kind === "wide") { pix(["xx", "xx", "xx", "xx"], x0, 18 + h, 1); px(x0, 18 + h, 8); }
+      else { pix(["xx", "xx", "xx"], x, y, 1); px(x, y, 8); }
+    });
+  }
+  function leaf(y) {
+    var m = part(ell(25, y, 3.4, 1.7, -.45), 15);
+    fill(cap(22.5, y + 1.4, 27.5, y - 1.2, .4), 6, m);
+    px(21, y + 2, 1);
+  }
+
+  // The eight disguises; each keeps the tail and the feet, and the last is a fox.
+  var GUISES = [
+    function kettle(o) {
+      shadow(13); tail(34, 41, 1.15 + o.sw, false); feet(44);
+      part(cap(13, 35, 6.5, 29.5, 1.7), 11);
+      fill(function (x, y) { var a = ell(24, 28, 10.5, 9.5)(x, y), b = ell(24, 28, 8.7, 7.8)(x, y); return a && !b && y < 28; }, 1);
+      var k = part(ell(24, 36, 12, 8.5), 11);
+      fill(ell(19.5, 33, 4, 2.4, -.3), 12, k);
+      part(ell(24, 28.5, 7, 2.2), 18);
+      part(ell(24, 26, 1.6, 1.4), 18);
+    },
+    function lantern(o) {
+      shadow(11); tail(32, 40, 1.05 + o.sw, false); feet(44.5);
+      part(box(23, 16, 25, 20), 1, true);
+      var l = part(ell(24, 31, 10, 11), 13);
+      fill(function (x, y) { return Math.floor(y) % 3 === 0; }, 19, l);
+      fill(function (x, y) { return ell(24, 31, 4.5, 6)(x, y) && (Math.floor(x) + Math.floor(y)) % 2 === 0; }, 14, l);
+      part(box(17, 19, 31, 22), 1, true);
+      part(box(18, 41, 30, 43), 1, true);
+    },
+    function tokkuri(o) {
+      shadow(10); tail(32, 41, 1.05 + o.sw, false); feet(44.5);
+      part(cap(24, 28, 24, 21, 3), 17);
+      part(ell(24, 19.5, 4.2, 1.5), 17);
+      var bt = part(ell(24, 36, 9, 8.3), 17);
+      fill(box(10, 31, 40, 33), 6, bt);
+      fill(box(10, 34, 40, 35), 6, bt);
+      fill(ell(20, 38, 2, 1.5), 12, bt);
+    },
+    function rock(o) {
+      shadow(14); tail(35, 41, 1.2 + o.sw, false); feet(44.5);
+      var r = part(function (x, y) { return ell(24, 37, 13, 8)(x, y) || ell(19, 32, 7, 5)(x, y); }, 11);
+      fill(ell(18, 31, 3, 1.6), 12, r);
+      fill(function (x, y) { return (Math.floor(x) * 7 + Math.floor(y) * 11) % 17 === 0; }, 18, r);
+      fill(ell(29, 31.5, 4, 2), 15, r);
+      fill(ell(14, 36, 2, 1.2), 15, r);
+    },
+    function kasa(o) {
+      tail(36, 42, 1.3 + o.sw, false); shadow(16); feet(45);
+      var c = part(tri(24, 21, 9, 41, 39, 41), 20);
+      fill(function (x, y) { return Math.floor(y) % 4 === 0; }, 21, c);
+      var br = part(ell(24, 40.5, 17, 2.6), 20);
+      fill(box(0, 41, 48, 43), 21, br);
+      part(ell(24, 20.5, 1.5, 1.2), 21);
+    },
+    function book(o) {
+      shadow(11); tail(33, 41, 1.1 + o.sw, false); feet(45);
+      part(box(14, 21, 34, 43), 5);
+      part(box(31, 22, 33, 42), 8, true);
+      part(box(14, 21, 17, 43), 6, true);
+      pix(["x......", ".x.....", ".x.....", "..x....", "..x....", ".x.x...", ".x.x...", "x...x..", "x....xx"], 21, 27, 8);
+    },
+    function daruma(o) {
+      shadow(12); tail(34, 41, 1.1 + o.sw, false); feet(44.5);
+      var d = part(ell(24, 33, 11, 11.5), 13);
+      fill(ell(24, 30, 6.8, 5.6), 8, d);
+      fill(ell(20.5, 37.5, 2, 1), 14, d);
+      fill(ell(27.5, 37.5, 2, 1), 14, d);
+      pix(["xxx", "", "", "", ".x."], 19, 26, 1);
+      pix(["xxx"], 26, 26, 1);
+      pix(["x.x", ".x."], 19, 28, 1);
+      pix(["xxx", "x.x", ".x."], 26, 28, 1);
+      pix(["xx"], 23, 33, 13);
+    },
+    function fox(o) { tanuki({ fox: true, bob: o.bob, hb: o.bob, tail: .7 + o.sw, eyes: "open", lx: 0, ly: 0 }); }
+  ];
+
+  function puff(p) {
+    var R = p < .5 ? 2 + p * 2 * 11 : 13, fade = p < .5 ? 0 : (p - .5) * 2;
+    var spots = [[24, 31, 1], [16, 34, .7], [32, 34, .7], [19, 24, .65], [29, 24, .65], [24, 40, .6]];
+    var f = function (x, y) { return spots.some(function (s) { return ell(s[0], s[1], R * s[2], R * s[2])(x, y); }); };
+    var m = mask(f), x, y, i, keep = function (x, y) { return ([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5][(y % 4) * 4 + (x % 4)] + .5) / 16 >= fade; };
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      i = y * W + x; if (!keep(x, y)) continue;
+      if (m[i]) g[i] = 8;
+      else if ((x > 0 && m[i - 1]) || (x < W - 1 && m[i + 1]) || (y > 0 && m[i - W]) || (y < H - 1 && m[i + W])) g[i] = 1;
+    }
+  }
+  function zzz(now) {
+    for (var k = 0; k < 2; k++) {
+      var p = ((now / 1600) + k / 2) % 1, y = Math.round(10 - p * 9), x = 37 + k * 3 + Math.round(p * 3);
+      if (p < .9) pix(["xxxx", "..x.", ".x..", "xxxx"], x, y, 1);
+    }
+  }
+
+  // State: idle, wave, sleep, wake, leaf, out, guise, in.
+  var mode = "idle", t0 = performance.now(), lastAct = t0, blinkAt = t0 + 2500, waveAt = -1e9, n = 0, look = [0, 0], lookAt = 0;
+  function go(m) { mode = m; t0 = performance.now(); }
+  function draw(now) {
+    var e = now - t0, sw = rm ? 0 : Math.sin(now / 650) * .16;
+    var bob = rm ? 0 : Math.floor(now / 600) % 2, hb = rm ? 0 : Math.floor((now - 150) / 600) % 2;
+    if (mode === "wave" && e > 1500) go("idle");
+    else if (mode === "wake" && e > 700) go("idle");
+    else if (mode === "leaf" && e > (rm ? 0 : 550)) go(rm ? "guise" : "out");
+    else if (mode === "out" && e > 500) go("guise");
+    else if (mode === "guise" && e > 2800) go(rm ? "idle" : "in");
+    else if (mode === "in" && e > 500) { go("idle"); lastAct = now; }
+    else if (mode === "idle" && now - lastAct > 20000) go("sleep");
+    e = now - t0;
+    if (now - lookAt > 3000) look = [0, 0];
+    var o = { bob: bob, hb: hb, tail: .75 + sw, eyes: "open", lx: look[0], ly: look[1], arm: 0, leaf: null, sw: sw };
+    if (!rm && now > blinkAt) { o.eyes = "shut"; if (now > blinkAt + 130) blinkAt = now + 2200 + Math.random() * 3500; }
+    g.fill(0);
+    if (mode === "sleep") {
+      o.bob = o.hb = rm ? 0 : Math.floor(now / 1500) % 2; o.eyes = "shut"; o.lx = o.ly = 0; o.tail = .85;
+      tanuki(o); if (!rm) zzz(now);
+    } else if (mode === "wake") { o.eyes = "wide"; o.bob = o.hb = e < 250 ? -1 : 0; tanuki(o); }
+    else if (mode === "wave") { o.eyes = "happy"; o.arm = Math.floor(e / 220) % 2 + 1; tanuki(o); }
+    else if (mode === "leaf") { o.ly = -1; o.lx = 0; o.eyes = "open"; o.leaf = Math.round(-4 + Math.min(1, e / 400) * (10 + hb)); tanuki(o); }
+    else if (mode === "out" || mode === "in") {
+      var p = e / 500, show = mode === "out" ? p > .5 : p < .5;
+      if (show) GUISES[(n - 1) % 8]({ bob: 0, sw: sw }); else { o.leaf = mode === "out" ? 6 + hb : null; tanuki(o); }
+      puff(p);
+    } else if (mode === "guise") {
+      GUISES[(n - 1) % 8]({ bob: rm ? 0 : (e < 600 ? Math.floor(e / 150) % 2 : 0), sw: sw });
+    } else tanuki(o);
+    var d = img.data;
+    for (var i = 0; i < g.length; i++) {
+      var c = P[g[i]], j = i * 4;
+      if (!c) { d[j + 3] = 0; continue; }
+      d[j] = c[0]; d[j + 1] = c[1]; d[j + 2] = c[2]; d[j + 3] = c[3];
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  var raf = 0, lastDraw = 0, seen = true;
+  function frame(now) { raf = 0; if (now - lastDraw >= 90) { lastDraw = now; draw(now); } tick(); }
+  function tick() { if (!raf && seen && !document.hidden) raf = requestAnimationFrame(frame); }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; tick(); }).observe(cv);
+  document.addEventListener("visibilitychange", tick);
+  new MutationObserver(shade).observe(document.documentElement, { attributes: true });
+  shade();
+
+  btn.addEventListener("click", function () {
+    var now = performance.now(); lastAct = now;
+    if (mode === "sleep") { go("wake"); return; }
+    if (mode !== "idle" && mode !== "wave") return;
+    n = n % 8 + 1;
+    say.textContent = n === 8 ? last : count.replace("{n}", n);
+    go("leaf");
+  });
+  btn.addEventListener("pointerenter", function () {
+    var now = performance.now(); lastAct = now;
+    if (mode === "sleep") go("wake");
+    else if (mode === "idle" && !rm && now - waveAt > 8000) { waveAt = now; go("wave"); }
+  });
+  document.addEventListener("pointermove", function (ev) {
+    var r = cv.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height * .4);
+    look = [dx > r.width * .25 ? 1 : dx < -r.width * .25 ? -1 : 0, dy < -r.height * .3 ? -1 : dy > r.height * .45 ? 1 : 0];
+    lookAt = performance.now();
+    if (Math.abs(dx) < r.width && Math.abs(dy) < r.height) lastAct = lookAt;
+  }, { passive: true });
+  draw(performance.now());
+  tick();
+})();
+</script>
