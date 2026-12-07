@@ -4,7 +4,7 @@ date = 2026-12-07
 description = "Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me."
 
 [taxonomies]
-tags = ["games", "game-design", "history", "simulation"]
+tags = ["games", "game-design", "history", "simulation", "world-building", "immersion", "storytelling"]
 +++
 
 On Friday I started *Assassin's Creed Shadows* on the Switch 2. It begins in 1579, at the end of the Sengoku period, on a map based on the Kansai region, where I lived for a while.

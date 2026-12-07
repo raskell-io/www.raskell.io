@@ -115,10 +115,16 @@ name = "Philosophy"
 kind = "domain"
 description = "Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God."
 
+[culture]
+name = "Culture"
+kind = "domain"
+description = "The stories, games, films, books, and images people live with, what they make of them, and what those make of people."
+
 [literature]
 name = "Literature"
 kind = "domain"
 description = "Fiction and writing about fiction: novels read for their own sake, and the forms they take."
+broader = ["culture"]
 
 [mathematics]
 name = "Mathematics"
@@ -409,11 +415,13 @@ broader = ["complex-systems"]
 name = "Games"
 kind = "domain"
 description = "Games made with care: tactics, fishing, and the engines and fantasy consoles they run on."
+broader = ["culture"]
 
 [films]
 name = "Films"
 kind = "domain"
 description = "Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what they do that other forms cannot."
+broader = ["culture"]
 
 [oss]
 name = "Open source"
@@ -827,7 +835,7 @@ broader = ["linguistics", "philosophy"]
 name = "Internet culture"
 kind = "concept"
 description = "What people make of the internet among themselves: forums and imageboards, memes, anonymous storytelling, and the subcultures that grow in them."
-broader = ["open-web"]
+broader = ["open-web", "culture"]
 
 [personality-types]
 name = "Personality types"
@@ -906,6 +914,42 @@ name = "Pandemics"
 kind = "concept"
 description = "Diseases that spread across the world and the responses to them: preparedness exercises, outbreaks real and fictional, and the politics that follow."
 broader = ["medicine", "risk"]
+
+[storytelling]
+name = "Storytelling"
+kind = "concept"
+description = "How stories are built and what moves them forward: conflict, the turn, accumulation, and the frames they leave in the people who hear them."
+broader = ["culture", "literature"]
+
+[world-building]
+name = "World-building"
+kind = "concept"
+description = "Invented and rebuilt worlds in novels, films, and games: their rules, their history, and what it takes to make one feel inhabited."
+broader = ["storytelling", "simulation"]
+
+[immersion]
+name = "Immersion"
+kind = "concept"
+description = "Being inside a world rather than looking at it: atmosphere, presence, and the details that make a place feel real."
+broader = ["interfaces", "psychology"]
+
+[escapism]
+name = "Escapism"
+kind = "concept"
+description = "Stepping out of your own days into another world, as rest that sends you back renewed or as a way never to come back."
+broader = ["psychology", "attention-economy"]
+
+[creativity]
+name = "Imagination and creativity"
+kind = "concept"
+description = "Making things instead of only consuming them: the imagination behind a work, and what changes when making becomes cheap."
+broader = ["culture", "psychology"]
+
+[media]
+name = "Media"
+kind = "concept"
+description = "How a medium shapes the people who live with it: books, films, games, feeds, and what each trains its audience to want."
+broader = ["culture", "semiotics", "attention-economy"]
 
 # Technologies -------------------------------------------------------------
 
@@ -998,6 +1042,12 @@ name = "Durable execution"
 kind = "technology"
 description = "Workflow engines that keep long-running processes alive through crashes and deployments, with a journal of every step: Temporal, Restate and their kin."
 broader = ["distributed-systems", "platform-automation"]
+
+[world-engines]
+name = "World engines"
+kind = "technology"
+description = "The software that runs a world: game and graphics engines, simulation loops, and the rules that decide what is true inside it."
+broader = ["simulation", "games"]
 
 # This site ----------------------------------------------------------------
 

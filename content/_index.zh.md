@@ -25,4 +25,4 @@ url = "https://archipelag.io"
 
 # 笔记，来自<span class="hero-term" data-flap="数据平面。|智能体循环。|兔子洞。|潜在空间。|夜班。|训练现场。|实地研究。|前沿。|控制平面。|模拟世界。|试验厨房。|事件视界。|抓包现场。|奇点。|冷存储。|未来。">机房。</span>
 
-<a class="hero-who" href="/zh/about/"><img class="hero-who__face" src="/images/raffael-face.webp" alt="" width="64" height="64"><strong>Raffael</strong></a> 白天做 AI 与智能体平台的架构，夜里构建去中心化算力、语言工具、本地优先应用、模拟和游戏。这里写的是智能体和承载它们的平台、软件中的信任与确定性，以及技术的历史与经济学。编程语言和模型都只是工具。它们为人服务，而不是反过来。
+<a class="hero-who" href="/zh/about/"><img class="hero-who__face" src="/images/raffael-face.webp" alt="" width="64" height="64"><strong>Raffael</strong></a> 白天做 AI 与智能体平台的架构，夜里构建去中心化算力、语言工具、本地优先应用、模拟和游戏。这里写的是智能体和承载它们的平台、软件中的信任与确定性，技术的历史与经济学，以及人们身处其中的故事、游戏和世界。编程语言和模型都只是工具。它们为人服务，而不是反过来。

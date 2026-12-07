@@ -5,7 +5,7 @@ draft = true
 description = "Conflict belongs in every story. Bloodshed as its only engine does not. The other kind already exists in pieces: Le Guin, Hertzka, Wallace, Anno."
 
 [taxonomies]
-tags = ["literature", "game-design", "games", "films", "utopias", "board-games", "maximalist-novels"]
+tags = ["literature", "storytelling", "game-design", "films", "utopias", "board-games", "maximalist-novels"]
 
 [extra]
 author = "Raffael"

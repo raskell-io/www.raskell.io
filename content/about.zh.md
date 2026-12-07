@@ -62,6 +62,8 @@ portrait_alt = "Raffael"
 
 还有另一条线索，比我的大多数项目都更久远，也离机器更远。十多年来，我主持着 [Personality Café Basel](https://www.meetup.com/personality-cafe-basel/)，一个关于人格类型学的聚会：九型人格、MBTI、通过认知功能来理解的荣格类型，以及我不太信服的占星。我还创办并至今主持着 [The Great Awakening Basel](https://www.meetup.com/the-great-awakening-basel)，一个讨论边缘思想的聚会：宗教与灵性、另类历史，以及主流讨论往往略过的问题。在这两个聚会里，吸引我的与其说是某一个答案，不如说是答案背后的问题：一个模型，无论是关于一个人还是关于世界的模型，能捕捉到多少，又遗漏了什么。这和我今天对自己所用的那些模型提出的问题并没有多大不同。
 
+此外还有最朴素意义上的文化。我是个媒体迷，一直都是：从 *Anno 1602* 到 *Phantasy Star Online*，那些陪我长大的游戏；我[阅读记录](@/reading.zh.md)里的小说；我一再重看的电影。我[最爱的游戏](@/notes/goat-games.md)和[最爱的电影](@/notes/goat-films.md)以图表的形式放在这个网站上。吸引我的是故事对与之共同生活的人做了什么：它们教我们想要什么，它们如何在任何人争论之前就为一个问题定下框架，以及游戏里的一个世界能展示出一篇文章展示不了的东西。近来，我开始[自己动手做](@/articles/i-stopped-consuming.md)。
+
 ## 联系 {#contact}
 
 {{ contact() }}

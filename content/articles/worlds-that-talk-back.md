@@ -5,7 +5,7 @@ draft = true
 description = "The worlds, games and simulations I have not built yet: what they are, how I think they could be built, and where each of them is likely to fail."
 
 [taxonomies]
-tags = ["simulation", "game-design", "games", "emergence", "agents"]
+tags = ["simulation", "game-design", "games", "emergence", "agents", "world-building", "world-engines"]
 
 [extra]
 author = "Raffael"

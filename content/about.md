@@ -62,6 +62,8 @@ I also founded and organised [Cloud Native Basel](https://www.meetup.com/cloudna
 
 There is another thread, older than most of my projects and further from machines. For more than ten years I ran [Personality Café Basel](https://www.meetup.com/personality-cafe-basel/), a meetup about personality typology: the Enneagram, MBTI, Jung's types read through their cognitive functions, and, with less conviction on my part, astrology. I also founded and still lead [The Great Awakening Basel](https://www.meetup.com/the-great-awakening-basel), a meetup for ideas from the fringe: religion and spirituality, alternative history, and the questions mainstream debate tends to leave out. In both, what holds my interest is less any single answer than the question underneath: how much a model, of a person or of the world, can capture, and what it leaves out. It is not so different from the question I ask about the models I work with today.
 
+And there is culture in the plainest sense. I am a media nerd, and always have been: the games I grew up with, from *Anno 1602* to *Phantasy Star Online*, the novels on my [reading log](@/reading.md), the films I keep going back to. My [greatest games](@/notes/goat-games.md) and [greatest films](@/notes/goat-films.md) are on this site as charts. What holds me is what stories do to the people who live with them: what they teach us to want, how they frame a problem before anyone has argued about it, and what a world in a game can show that an essay cannot. For a while now I have been [building my own](@/articles/i-stopped-consuming.md).
+
 ## Contact
 
 {{ contact() }}

@@ -40,5 +40,5 @@ url = "https://archipelag.io"
 <a class="hero-who" href="/about/"><img class="hero-who__face" src="/images/raffael-face.webp" alt="" width="64" height="64"><strong>Raffael</strong></a> architects AI and agent platforms by day,
 and builds decentralised compute, language tooling, local-first apps, simulations, and games by night.
 Writing about agents and the platforms they run on, trust and determinism in software,
-and the history and economics of technology. Languages and models are tools.
+the history and economics of technology, and the stories, games, and worlds people live in. Languages and models are tools.
 They serve humans, not the other way around.

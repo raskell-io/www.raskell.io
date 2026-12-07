@@ -1,6 +1,6 @@
 +++
 title = "Start Here"
-description = "New here? Start with three pieces, then go deeper along seven reading tracks. Each track reads well in order, and each piece stands on its own."
+description = "New here? Start with three pieces, then go deeper along eight reading tracks. Each track reads well in order, and each piece stands on its own."
 template = "tracks.html"
 
 [extra.quick]
@@ -53,6 +53,16 @@ items = [
 ]
 
 [[extra.tracks]]
+title = "Stories, games, and worlds"
+deck = "What stories and games do to the people who live with them, the worlds I keep returning to, and the ones I want to build."
+items = [
+  { path = "articles/i-stopped-consuming.md", note = "Why the apps I open in my free time became apps I built, and why making a game feels like playing one." },
+  { path = "notes/the-traveller-mode.md", note = "Assassin's Creed Shadows, a night by the Katsura river, and the game I would rather play: one I visit as a scholar." },
+  { path = "notes/goat-games.md", note = "My twenty-five greatest games as one chart, from Phantasy Star Online to Anno 1602." },
+  { work = "infinite-jest", note = "Wallace's novel about a film so entertaining it kills: escapism followed to its end." },
+]
+
+[[extra.tracks]]
 title = "Brains, emulation, and simulated minds"
 deck = "What it would take to copy a brain into a computer, and what a few thousand simulated neurons already do."
 items = [
@@ -91,4 +101,4 @@ items = [
 ]
 +++
 
-The seven tracks below go deeper, one subject at a time. A track can mix kinds: an article, the project it describes, and the book worth reading alongside.
+The eight tracks below go deeper, one subject at a time. A track can mix kinds: an article, the project it describes, and the book worth reading alongside.
