@@ -2,18 +2,18 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-07T06:33:53+00:00",
+ "generated": "2026-12-07T09:05:35+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 617,
-  "links": 2928,
+  "nodes": 625,
+  "links": 2958,
   "kinds": {
    "article": 64,
    "note": 84,
    "talk": 1,
    "dataset": 2,
-   "tag": 178,
+   "tag": 186,
    "series": 2,
    "category": 1,
    "project": 32,
@@ -24,8 +24,8 @@
    "hub": 6
   },
   "relations": {
-   "about": 1823,
-   "broader": 233,
+   "about": 1834,
+   "broader": 252,
    "part_of": 15,
    "in_category": 8,
    "links_to": 441,
@@ -145,7 +145,7 @@
    "date": "2026-11-24",
    "minutes": 20,
    "markdown": "https://raskell.io/articles/i-stopped-consuming.md",
-   "degree": 32
+   "degree": 33
   },
   {
    "id": "a:/articles/review-a-brief-history-of-intelligence/",
@@ -873,7 +873,7 @@
    "description": "Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.",
    "date": "2026-12-07",
    "markdown": "https://raskell.io/notes/the-traveller-mode.md",
-   "degree": 6
+   "degree": 9
   },
   {
    "id": "a:/notes/the-first-transistor/",
@@ -917,7 +917,7 @@
    "description": "My twenty-five greatest films of all time as one chart, from Eyes Wide Shut to Lost in Translation.",
    "date": "2026-11-23",
    "markdown": "https://raskell.io/notes/goat-films.md",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "a:/notes/board-games-already-solved-agent-coordination/",
@@ -1368,7 +1368,7 @@
    "description": "My twenty-five greatest games of all time as one chart, from Phantasy Star Online to Anno 1602.",
    "date": "2026-11-03",
    "markdown": "https://raskell.io/notes/goat-games.md",
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "a:/notes/who-built-the-web/",
@@ -1978,7 +1978,7 @@
    "description": "Platforms that sell attention and optimise for engagement, what that does to the web and to discourse, and the intention economy proposed in its place.",
    "topic_kind": "concept",
    "pages": 2,
-   "degree": 7
+   "degree": 9
   },
   {
    "id": "t:augmentation",
@@ -2135,6 +2135,17 @@
    "degree": 26
   },
   {
+   "id": "t:creativity",
+   "kind": "tag",
+   "label": "Imagination and creativity",
+   "url": "https://raskell.io/tags/creativity/",
+   "meta": "Concept · 1 page",
+   "description": "Making things instead of only consuming them: the imagination behind a work, and what changes when making becomes cheap.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 3
+  },
+  {
    "id": "t:cryptocurrency",
    "kind": "tag",
    "label": "Cryptocurrency",
@@ -2144,6 +2155,17 @@
    "topic_kind": "domain",
    "pages": 2,
    "degree": 5
+  },
+  {
+   "id": "t:culture",
+   "kind": "tag",
+   "label": "Culture",
+   "url": "https://raskell.io/tags/culture/",
+   "meta": "Domain · 3 pages",
+   "description": "The stories, games, films, books, and images people live with, what they make of them, and what those make of people.",
+   "topic_kind": "domain",
+   "pages": 3,
+   "degree": 10
   },
   {
    "id": "t:data-fusion",
@@ -2385,7 +2407,7 @@
    "description": "Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what they do that other forms cannot.",
    "topic_kind": "domain",
    "pages": 2,
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "t:finance",
@@ -2480,11 +2502,11 @@
    "kind": "tag",
    "label": "Games",
    "url": "https://raskell.io/tags/games/",
-   "meta": "Domain · 7 pages",
+   "meta": "Domain · 6 pages",
    "description": "Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.",
    "topic_kind": "domain",
-   "pages": 7,
-   "degree": 23
+   "pages": 6,
+   "degree": 24
   },
   {
    "id": "t:genetics",
@@ -2619,6 +2641,17 @@
    "degree": 6
   },
   {
+   "id": "t:immersion",
+   "kind": "tag",
+   "label": "Immersion",
+   "url": "https://raskell.io/tags/immersion/",
+   "meta": "Concept · 1 page",
+   "description": "Being inside a world rather than looking at it: atmosphere, presence, and the details that make a place feel real.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 3
+  },
+  {
    "id": "t:inference",
    "kind": "tag",
    "label": "Inference",
@@ -2671,7 +2704,7 @@
    "description": "Where people meet machines, from command lines to chat and voice, and the goal of an interface so natural that it disappears.",
    "topic_kind": "concept",
    "pages": 4,
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "t:internet-culture",
@@ -2682,7 +2715,7 @@
    "description": "What people make of the internet among themselves: forums and imageboards, memes, anonymous storytelling, and the subcultures that grow in them.",
    "topic_kind": "concept",
    "pages": 1,
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "t:isolation",
@@ -3177,7 +3210,7 @@
    "description": "How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.",
    "topic_kind": "domain",
    "pages": 2,
-   "degree": 15
+   "degree": 18
   },
   {
    "id": "t:reinforcement-learning",
@@ -3309,7 +3342,7 @@
    "description": "Signs and how they carry meaning: symbols, codes and interpretation, and the gap between a sign and what it stands for, in texts, myths and machines.",
    "topic_kind": "concept",
    "pages": 2,
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "t:shogi",
@@ -3331,7 +3364,7 @@
    "description": "Interactive worlds that mimic real ones: societies, economies, neuron cultures, and agents left to evolve on their own.",
    "topic_kind": "domain",
    "pages": 5,
-   "degree": 13
+   "degree": 15
   },
   {
    "id": "t:social-reform",
@@ -3376,6 +3409,17 @@
    "topic_kind": "domain",
    "pages": 2,
    "degree": 5
+  },
+  {
+   "id": "t:storytelling",
+   "kind": "tag",
+   "label": "Storytelling",
+   "url": "https://raskell.io/tags/storytelling/",
+   "meta": "Concept · 1 page",
+   "description": "How stories are built and what moves them forward: conflict, the turn, accumulation, and the frames they leave in the people who hear them.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 7
   },
   {
    "id": "t:strategy",
@@ -3532,6 +3576,17 @@
    "degree": 11
   },
   {
+   "id": "t:world-building",
+   "kind": "tag",
+   "label": "World-building",
+   "url": "https://raskell.io/tags/world-building/",
+   "meta": "Concept · 1 page",
+   "description": "Invented and rebuilt worlds in novels, films, and games: their rules, their history, and what it takes to make one feel inhabited.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 3
+  },
+  {
    "id": "t:world-history",
    "kind": "tag",
    "label": "World history",
@@ -3631,6 +3686,17 @@
    "degree": 7
   },
   {
+   "id": "t:escapism",
+   "kind": "tag",
+   "label": "Escapism",
+   "url": "https://raskell.io/tags#escapism",
+   "meta": "Concept · no pages yet",
+   "description": "Stepping out of your own days into another world, as rest that sends you back renewed or as a way never to come back.",
+   "topic_kind": "concept",
+   "pages": 0,
+   "degree": 3
+  },
+  {
    "id": "t:existential-risk",
    "kind": "tag",
    "label": "Existential risk",
@@ -3672,7 +3738,7 @@
    "description": "Fiction and writing about fiction: novels read for their own sake, and the forms they take.",
    "topic_kind": "domain",
    "pages": 0,
-   "degree": 26
+   "degree": 28
   },
   {
    "id": "t:lost-civilisations",
@@ -3695,6 +3761,17 @@
    "topic_kind": "concept",
    "pages": 0,
    "degree": 10
+  },
+  {
+   "id": "t:media",
+   "kind": "tag",
+   "label": "Media",
+   "url": "https://raskell.io/tags#media",
+   "meta": "Concept · no pages yet",
+   "description": "How a medium shapes the people who live with it: books, films, games, feeds, and what each trains its audience to want.",
+   "topic_kind": "concept",
+   "pages": 0,
+   "degree": 4
   },
   {
    "id": "t:medicine",
@@ -3772,6 +3849,17 @@
    "topic_kind": "concept",
    "pages": 0,
    "degree": 13
+  },
+  {
+   "id": "t:world-engines",
+   "kind": "tag",
+   "label": "World engines",
+   "url": "https://raskell.io/tags#world-engines",
+   "meta": "Technology · no pages yet",
+   "description": "The software that runs a world: game and graphics engines, simulation loops, and the rules that decide what is true inside it.",
+   "topic_kind": "technology",
+   "pages": 0,
+   "degree": 2
   },
   {
    "id": "s:learning-to-play",
@@ -4661,7 +4749,7 @@
    "work_kind": "novel",
    "year": 1996,
    "finished": "2025-10",
-   "degree": 2
+   "degree": 4
   },
   {
    "id": "w:the-maximalist-novel",
@@ -4905,7 +4993,7 @@
    "work_kind": "novel",
    "year": 1988,
    "finished": "2021-01",
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "w:der-kampf-um-die-deutung-der-neuzeit",
@@ -4988,7 +5076,7 @@
    "work_kind": "novel",
    "year": 2004,
    "finished": "2015-11",
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "w:the-silk-roads",
@@ -5268,7 +5356,7 @@
    "work_kind": "book",
    "year": 1999,
    "finished": "2022",
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "w:nietzsche-safranski",
@@ -8399,6 +8487,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/i-stopped-consuming/",
+   "target": "t:creativity",
+   "rel": "about"
+  },
+  {
+   "source": "t:creativity",
+   "target": "t:culture",
+   "rel": "broader"
+  },
+  {
+   "source": "t:creativity",
+   "target": "t:psychology",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/the-original-data-company/",
    "target": "t:cryptocurrency",
    "rel": "about"
@@ -8422,6 +8525,21 @@
    "source": "t:cryptocurrency",
    "target": "t:money",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/i-stopped-consuming/",
+   "target": "t:culture",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/goat-films/",
+   "target": "t:culture",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/goat-games/",
+   "target": "t:culture",
+   "rel": "about"
   },
   {
    "source": "a:/articles/agentic-engineering-days-zurich-2026/",
@@ -9279,6 +9397,11 @@
    "rel": "about"
   },
   {
+   "source": "t:films",
+   "target": "t:culture",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/allocation-is-the-same-act-at-every-scale/",
    "target": "t:finance",
    "rel": "about"
@@ -9589,11 +9712,6 @@
    "rel": "about"
   },
   {
-   "source": "a:/articles/i-stopped-consuming/",
-   "target": "t:games",
-   "rel": "about"
-  },
-  {
    "source": "a:/articles/three-parts-and-no-brain/",
    "target": "t:games",
    "rel": "about"
@@ -9617,6 +9735,11 @@
    "source": "a:/articles/learning-to-play/",
    "target": "t:games",
    "rel": "about"
+  },
+  {
+   "source": "t:games",
+   "target": "t:culture",
+   "rel": "broader"
   },
   {
    "source": "a:/notes/the-first-transistor/",
@@ -9999,6 +10122,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/the-traveller-mode/",
+   "target": "t:immersion",
+   "rel": "about"
+  },
+  {
+   "source": "t:immersion",
+   "target": "t:interfaces",
+   "rel": "broader"
+  },
+  {
+   "source": "t:immersion",
+   "target": "t:psychology",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/context-is-cheaper-than-exploration/",
    "target": "t:inference",
    "rel": "about"
@@ -10216,6 +10354,11 @@
   {
    "source": "t:internet-culture",
    "target": "t:open-web",
+   "rel": "broader"
+  },
+  {
+   "source": "t:internet-culture",
+   "target": "t:culture",
    "rel": "broader"
   },
   {
@@ -11879,6 +12022,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/the-traveller-mode/",
+   "target": "t:storytelling",
+   "rel": "about"
+  },
+  {
+   "source": "t:storytelling",
+   "target": "t:culture",
+   "rel": "broader"
+  },
+  {
+   "source": "t:storytelling",
+   "target": "t:literature",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/the-art-of-peace/",
    "target": "t:strategy",
    "rel": "about"
@@ -12329,6 +12487,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/the-traveller-mode/",
+   "target": "t:world-building",
+   "rel": "about"
+  },
+  {
+   "source": "t:world-building",
+   "target": "t:storytelling",
+   "rel": "broader"
+  },
+  {
+   "source": "t:world-building",
+   "target": "t:simulation",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/credit-came-first/",
    "target": "t:world-history",
    "rel": "about"
@@ -12414,6 +12587,16 @@
    "rel": "broader"
   },
   {
+   "source": "t:escapism",
+   "target": "t:psychology",
+   "rel": "broader"
+  },
+  {
+   "source": "t:escapism",
+   "target": "t:attention-economy",
+   "rel": "broader"
+  },
+  {
    "source": "t:existential-risk",
    "target": "t:risk",
    "rel": "broader"
@@ -12434,6 +12617,11 @@
    "rel": "broader"
   },
   {
+   "source": "t:literature",
+   "target": "t:culture",
+   "rel": "broader"
+  },
+  {
    "source": "t:lost-civilisations",
    "target": "t:antiquity",
    "rel": "broader"
@@ -12446,6 +12634,21 @@
   {
    "source": "t:maximalist-novels",
    "target": "t:literature",
+   "rel": "broader"
+  },
+  {
+   "source": "t:media",
+   "target": "t:culture",
+   "rel": "broader"
+  },
+  {
+   "source": "t:media",
+   "target": "t:semiotics",
+   "rel": "broader"
+  },
+  {
+   "source": "t:media",
+   "target": "t:attention-economy",
    "rel": "broader"
   },
   {
@@ -12506,6 +12709,16 @@
   {
    "source": "t:utopias",
    "target": "t:philosophy",
+   "rel": "broader"
+  },
+  {
+   "source": "t:world-engines",
+   "target": "t:simulation",
+   "rel": "broader"
+  },
+  {
+   "source": "t:world-engines",
+   "target": "t:games",
    "rel": "broader"
   },
   {
@@ -17574,6 +17787,16 @@
    "rel": "about"
   },
   {
+   "source": "w:infinite-jest",
+   "target": "t:escapism",
+   "rel": "about"
+  },
+  {
+   "source": "w:infinite-jest",
+   "target": "t:media",
+   "rel": "about"
+  },
+  {
    "source": "w:the-maximalist-novel",
    "target": "t:maximalist-novels",
    "rel": "about"
@@ -18115,6 +18338,11 @@
   },
   {
    "source": "w:foucaults-pendulum",
+   "target": "t:storytelling",
+   "rel": "about"
+  },
+  {
+   "source": "w:foucaults-pendulum",
    "target": "u:umberto-eco",
    "rel": "by"
   },
@@ -18231,6 +18459,11 @@
   {
    "source": "w:cloud-atlas",
    "target": "t:maximalist-novels",
+   "rel": "about"
+  },
+  {
+   "source": "w:cloud-atlas",
+   "target": "t:storytelling",
    "rel": "about"
   },
   {
@@ -18801,6 +19034,11 @@
   {
    "source": "w:maps-of-meaning",
    "target": "t:mythology",
+   "rel": "about"
+  },
+  {
+   "source": "w:maps-of-meaning",
+   "target": "t:storytelling",
    "rel": "about"
   },
   {

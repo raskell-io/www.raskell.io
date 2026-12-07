@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/semiotics/
 graph_id: t:semiotics
 broader: [linguistics, philosophy]
+narrower: [media]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,10 @@ Signs and how they carry meaning: symbols, codes and interpretation, and the gap
 
 - [Linguistics](https://raskell.io/tags/linguistics.md): How human language works: grammar, meaning and culture, how languages differ and change, and what the languages we write for machines borrow from them.
 - [Philosophy](https://raskell.io/tags/philosophy.md): Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God.
+
+## Narrower topics
+
+- [Media](https://raskell.io/tags/media.md): How a medium shapes the people who live with it: books, films, games, feeds, and what each trains its audience to want.
 
 ## Articles
 

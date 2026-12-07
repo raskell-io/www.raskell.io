@@ -4,7 +4,7 @@ url: https://raskell.io/articles/i-stopped-consuming/
 author: Raffael Schneider
 date: 2026-11-24
 description: "I stopped renting my entertainment and started building it: games, a language app, a chess app, ambient music. What it costs, and why it feels like play."
-tags: [attention-economy, games, game-design, local-first, augmentation, simulation, future-of-work]
+tags: [attention-economy, culture, creativity, game-design, local-first, augmentation, simulation, future-of-work]
 ---
 
 # I Stopped Consuming

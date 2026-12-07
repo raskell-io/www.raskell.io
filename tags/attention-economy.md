@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/attention-economy/
 graph_id: t:attention-economy
 broader: [economics, open-web]
+narrower: [escapism, media]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,11 @@ Platforms that sell attention and optimise for engagement, what that does to the
 
 - [Economics](https://raskell.io/tags/economics.md): Cost, pricing, budgets, and the money side of infrastructure, inference, and innovation.
 - [The open web](https://raskell.io/tags/open-web.md): The web as a commons: open protocols, small independent sites, and publishing outside the platforms.
+
+## Narrower topics
+
+- [Escapism](https://raskell.io/tags/escapism.md): Stepping out of your own days into another world, as rest that sends you back renewed or as a way never to come back.
+- [Media](https://raskell.io/tags/media.md): How a medium shapes the people who live with it: books, films, games, feeds, and what each trains its audience to want.
 
 ## Articles
 

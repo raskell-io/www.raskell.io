@@ -4,7 +4,7 @@ url: https://raskell.io/zh/articles/i-stopped-consuming/
 author: Raffael Schneider
 date: 2026-11-24
 description: "我不再租用娱乐，开始自己动手做：游戏、一个语言应用、一个棋类应用、氛围音乐。它的代价是什么，又为什么感觉像在玩。"
-tags: [attention-economy, games, game-design, local-first, augmentation, simulation, future-of-work]
+tags: [attention-economy, culture, creativity, game-design, local-first, augmentation, simulation, future-of-work]
 lang: zh-Hans
 translation_of: https://raskell.io/articles/i-stopped-consuming/
 ---

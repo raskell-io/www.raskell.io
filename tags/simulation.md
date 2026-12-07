@@ -5,6 +5,7 @@ topic_kind: domain
 url: https://raskell.io/tags/simulation/
 graph_id: t:simulation
 broader: [complex-systems]
+narrower: [world-building, world-engines]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -16,6 +17,11 @@ Interactive worlds that mimic real ones: societies, economies, neuron cultures, 
 ## Broader topics
 
 - [Complex systems](https://raskell.io/tags/complex-systems.md): Emergence and collective dynamics: how simple agents, roles, and rules add up to markets, institutions, and societies.
+
+## Narrower topics
+
+- [World-building](https://raskell.io/tags/world-building.md): Invented and rebuilt worlds in novels, films, and games: their rules, their history, and what it takes to make one feel inhabited.
+- [World engines](https://raskell.io/tags/world-engines.md): The software that runs a world: game and graphics engines, simulation loops, and the rules that decide what is true inside it.
 
 ## Articles
 

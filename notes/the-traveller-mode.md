@@ -4,7 +4,7 @@ url: https://raskell.io/notes/the-traveller-mode/
 author: Raffael Schneider
 date: 2026-12-07
 description: "Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me."
-tags: [games, game-design, history, simulation]
+tags: [games, game-design, history, simulation, world-building, immersion, storytelling]
 ---
 
 # The traveller mode

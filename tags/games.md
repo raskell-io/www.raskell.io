@@ -4,7 +4,8 @@ kind: topic
 topic_kind: domain
 url: https://raskell.io/tags/games/
 graph_id: t:games
-narrower: [chess, game-ai, game-design, go-game, goat, shogi, starcraft]
+broader: [culture]
+narrower: [chess, game-ai, game-design, go-game, goat, shogi, starcraft, world-engines]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -12,6 +13,10 @@ license: https://creativecommons.org/licenses/by/4.0/
 # Games
 
 Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.
+
+## Broader topics
+
+- [Culture](https://raskell.io/tags/culture.md): The stories, games, films, books, and images people live with, what they make of them, and what those make of people.
 
 ## Narrower topics
 
@@ -22,10 +27,10 @@ Games made with care: tactics, fishing, and the engines and fantasy consoles the
 - [GOAT](https://raskell.io/tags/goat.md): The greatest of all time: my personal charts of the games and films I rate above all others.
 - [Shogi](https://raskell.io/tags/shogi.md): Japanese chess, where captured pieces return to the board, and where the NNUE networks now inside every strong chess engine were invented.
 - [StarCraft](https://raskell.io/tags/starcraft.md): The real-time strategy game, Brood War above all: hidden information, thousands of decisions a minute, and the next benchmark after board games.
+- [World engines](https://raskell.io/tags/world-engines.md): The software that runs a world: game and graphics engines, simulation loops, and the rules that decide what is true inside it.
 
 ## Articles
 
-- [I Stopped Consuming](https://raskell.io/articles/i-stopped-consuming.md) (2026-11-24): I stopped renting my entertainment and started building it: games, a language app, a chess app, ambient music. What it costs, and why it feels like play.
 - [Three Parts and No Brain](https://raskell.io/articles/three-parts-and-no-brain.md) (2026-11-05): What a chess program is made of, and how far a hand-written one gets against the computer opponent on lichess, before any learning starts.
 - [Win Everything, Control No One](https://raskell.io/articles/win-everything-control-no-one.md) (2026-10-29): Sebastian Mallaby's biography of Demis Hassabis is the best history of modern AI I know, and an honest study of a man who hates control and exercises it.
 - [Learning to Play](https://raskell.io/articles/learning-to-play.md) (2026-10-25): A chess prodigy's handbook, three old games and one laptop: rebuilding the ideas behind game-playing AI in Rust for a browser on my phone, and measuring them.

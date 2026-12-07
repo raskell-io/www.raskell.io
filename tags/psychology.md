@@ -4,7 +4,7 @@ kind: topic
 topic_kind: domain
 url: https://raskell.io/tags/psychology/
 graph_id: t:psychology
-narrower: [personality-types]
+narrower: [creativity, escapism, immersion, personality-types]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -15,6 +15,9 @@ How minds work and what people make of their lives: personality and types, the u
 
 ## Narrower topics
 
+- [Imagination and creativity](https://raskell.io/tags/creativity.md): Making things instead of only consuming them: the imagination behind a work, and what changes when making becomes cheap.
+- [Escapism](https://raskell.io/tags/escapism.md): Stepping out of your own days into another world, as rest that sends you back renewed or as a way never to come back.
+- [Immersion](https://raskell.io/tags/immersion.md): Being inside a world rather than looking at it: atmosphere, presence, and the details that make a place feel real.
 - [Personality types](https://raskell.io/tags/personality-types.md): Typologies of character: Jung's types and cognitive functions, MBTI, the Enneagram, astrology, and what such maps capture and miss.
 
 ## Articles

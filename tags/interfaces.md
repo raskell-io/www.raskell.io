@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/interfaces/
 graph_id: t:interfaces
 broader: [augmentation, language]
-narrower: [agent-experience, multiplayer-work]
+narrower: [agent-experience, immersion, multiplayer-work]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -22,6 +22,7 @@ Where people meet machines, from command lines to chat and voice, and the goal o
 ## Narrower topics
 
 - [Agent experience](https://raskell.io/tags/agent-experience.md): How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.
+- [Immersion](https://raskell.io/tags/immersion.md): Being inside a world rather than looking at it: atmosphere, presence, and the details that make a place feel real.
 - [Multiplayer work](https://raskell.io/tags/multiplayer-work.md): People and agents working in one shared, live space, where the conversation and the decisions and artifacts it produces live together.
 
 ## Articles

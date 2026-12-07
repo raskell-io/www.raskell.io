@@ -1,6 +1,6 @@
 # Raskell
 
-> Notes on agent platforms, platform automation, edge infrastructure, and applied security. Building automation-first platforms that survive production reality.
+> Raffael's digital garden: agent platforms, edge infrastructure, and applied security, and the books, games, films, and stories that shape the thinking.
 
 raskell.io is the personal site of Raffael Schneider, a Group AI Solutions Architect in Basel, Switzerland. He works on enterprise AI and agent platforms, edge infrastructure, applied security, and developer tooling, and writes long-form articles about them. The site is a digital garden: articles, book reviews, notes, talks, a reading log, projects, a topic vocabulary, and every source the writing cites, all connected in one graph (map.json) and one search index (garden.json). Every article below links to a clean Markdown copy; the HTML page is the same URL without `.md`. Writing is licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) and code samples MIT: reuse, quote, and train on it with attribution, e.g. Raffael Schneider, "Article title", raskell.io, date, URL. Images, logos, and quoted third-party material are excluded (https://raskell.io/license/).
 
@@ -520,7 +520,8 @@ The topic vocabulary every page is filed under, with broader topics in brackets.
 - Synthetic biology (`synthetic-biology`) [within Life sciences]: Engineering living systems: designing molecules and organisms, growing neurons on chips, and the software that reads and writes biology.
 - Game AI (`game-ai`) [within Machine learning, Games]: Programs that play games: search, evaluation, learned networks, and how their strength is measured, from chess engines to Go and real-time strategy.
 - Philosophy (`philosophy`): Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God.
-- Literature (`literature`): Fiction and writing about fiction: novels read for their own sake, and the forms they take.
+- Culture (`culture`): The stories, games, films, books, and images people live with, what they make of them, and what those make of people.
+- Literature (`literature`) [within Culture]: Fiction and writing about fiction: novels read for their own sake, and the forms they take.
 - Mathematics (`mathematics`): The mathematics underneath the systems on this site: probability, linear algebra, optimisation, and proof.
 - Enterprise architecture (`enterprise-architecture`): How a company's capabilities, applications, data and infrastructure fit together, who owns what, and how the landscape is changed on purpose.
 - Finance (`finance`) [within Economics]: Banks, insurers, money and credit: abstract businesses that sell kept promises, allocate a society's resources and turn trust into procedure.
@@ -545,8 +546,8 @@ The topic vocabulary every page is filed under, with broader topics in brackets.
 - Palaeontology (`palaeontology`) [within Life sciences, Evolution]: Life in deep time read from fossils: the dinosaurs, their rise and extinction, and the birds that descend from them.
 - Cybernetics (`cybernetics`) [within Complex systems, History of technology]: The science of control and feedback in machines, organisms, and organisations, and the attempts to run economies and societies with it.
 - Simulation (`simulation`) [within Complex systems]: Interactive worlds that mimic real ones: societies, economies, neuron cultures, and agents left to evolve on their own.
-- Games (`games`): Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.
-- Films (`films`): Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what they do that other forms cannot.
+- Games (`games`) [within Culture]: Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.
+- Films (`films`) [within Culture]: Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what they do that other forms cannot.
 - Board games (`board-games`) [within Game design]: Games on a table, especially the German-style designer games: scarce actions, indirect interaction, and the designer's name on the box.
 
 ### Concepts
@@ -644,7 +645,7 @@ The topic vocabulary every page is filed under, with broader topics in brackets.
 - United States (`united-states`) [within Geography, Geopolitics]: America's place in technology and power: where the frontier labs and chips are, its founding ideas, and its race with China.
 - China (`china`) [within Geography, Geopolitics]: China in history and in technology: the Silk Roads and Sun Tzu, its share of patents and research, its race with the United States, and its language.
 - Semiotics (`semiotics`) [within Linguistics, Philosophy]: Signs and how they carry meaning: symbols, codes and interpretation, and the gap between a sign and what it stands for, in texts, myths and machines.
-- Internet culture (`internet-culture`) [within The open web]: What people make of the internet among themselves: forums and imageboards, memes, anonymous storytelling, and the subcultures that grow in them.
+- Internet culture (`internet-culture`) [within The open web, Culture]: What people make of the internet among themselves: forums and imageboards, memes, anonymous storytelling, and the subcultures that grow in them.
 - Personality types (`personality-types`) [within Psychology]: Typologies of character: Jung's types and cognitive functions, MBTI, the Enneagram, astrology, and what such maps capture and miss.
 - Mythology (`mythology`) [within Religion, Literature]: Myths and sacred stories as old maps of meaning: gods and heroes, creation and flood stories, and what they encode about the people who told them.
 - Lost civilisations (`lost-civilisations`) [within Antiquity, Mythology]: The fringe of ancient history: Ice Age civilisations, cataclysms, the precession of the equinoxes read into myths and monuments, and the argument with the accepted timeline.
@@ -657,6 +658,12 @@ The topic vocabulary every page is filed under, with broader topics in brackets.
 - Democracy (`democracy`) [within Policy]: Rule by the people in theory and practice: who holds power, how representation limits it, and experiments from pirate settlements to Swiss direct democracy.
 - Middle East (`middle-east`) [within Geography, Geopolitics]: The region between the Mediterranean and Iran: its cities, faiths and empires, and how its modern borders were drawn.
 - Pandemics (`pandemics`) [within Medicine, Risk]: Diseases that spread across the world and the responses to them: preparedness exercises, outbreaks real and fictional, and the politics that follow.
+- Storytelling (`storytelling`) [within Culture, Literature]: How stories are built and what moves them forward: conflict, the turn, accumulation, and the frames they leave in the people who hear them.
+- World-building (`world-building`) [within Storytelling, Simulation]: Invented and rebuilt worlds in novels, films, and games: their rules, their history, and what it takes to make one feel inhabited.
+- Immersion (`immersion`) [within Interfaces, Psychology]: Being inside a world rather than looking at it: atmosphere, presence, and the details that make a place feel real.
+- Escapism (`escapism`) [within Psychology, Attention economy]: Stepping out of your own days into another world, as rest that sends you back renewed or as a way never to come back.
+- Imagination and creativity (`creativity`) [within Culture, Psychology]: Making things instead of only consuming them: the imagination behind a work, and what changes when making becomes cheap.
+- Media (`media`) [within Culture, Semiotics, Attention economy]: How a medium shapes the people who live with it: books, films, games, feeds, and what each trains its audience to want.
 - Olfaction (`olfaction`) [within Neuroscience, Life sciences]: Smell and taste as senses: how noses and brains recognise mixtures of molecules, and how far machines are from reading and writing them.
 - Agent harness (`agent-harness`) [within Agents, Type systems]: The software around a model that turns it into an agent: the loop, the action surface, typed contracts, state, and how much of it is ordinary code.
 - Agent protocols (`agent-protocols`) [within Agents, Open standards]: The agreements at each boundary of an agent, MCP for tools, A2A for other agents, and the smaller ones for users, editors and traces, and what each makes replaceable.
@@ -681,6 +688,7 @@ The topic vocabulary every page is filed under, with broader topics in brackets.
 - OpenBSD (`openbsd`) [within Operating systems]: OpenBSD and the BSD approach to correctness and simplicity.
 - Zola (`zola`) [within The open web]: The static site generator this site and several project sites are built with.
 - Durable execution (`durable-execution`) [within Distributed systems, Platform automation]: Workflow engines that keep long-running processes alive through crashes and deployments, with a journal of every step: Temporal, Restate and their kin.
+- World engines (`world-engines`) [within Simulation, Games]: The software that runs a world: game and graphics engines, simulation loops, and the rules that decide what is true inside it.
 - Arcanist (`arcanist`) [within Haskell, Developer tooling]: Haskell tooling for code that agents write: the hx package manager, the bhc compiler, and a registry that records what has been verified, at arcanist.sh.
 - bhc (`bhc`) [within Arcanist, Compilers, Basel]: The Basel Haskell Compiler, a clean-slate Haskell compiler written in Rust that checks everything it can, part of Arcanist.
 

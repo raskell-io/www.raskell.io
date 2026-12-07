@@ -32,6 +32,9 @@
      "@id": "https://raskell.io/tags/complex-systems/"
     },
     {
+     "@id": "https://raskell.io/tags/culture/"
+    },
+    {
      "@id": "https://raskell.io/tags/distributed-systems/"
     },
     {
@@ -42,12 +45,6 @@
     },
     {
      "@id": "https://raskell.io/tags/enterprise-architecture/"
-    },
-    {
-     "@id": "https://raskell.io/tags/films/"
-    },
-    {
-     "@id": "https://raskell.io/tags/games/"
     },
     {
      "@id": "https://raskell.io/tags#geography"
@@ -63,9 +60,6 @@
     },
     {
      "@id": "https://raskell.io/tags/linguistics/"
-    },
-    {
-     "@id": "https://raskell.io/tags#literature"
     },
     {
      "@id": "https://raskell.io/tags/machine-learning/"
@@ -987,6 +981,14 @@
     {
      "@id": "https://raskell.io/tags/open-web/"
     }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/escapism/"
+    },
+    {
+     "@id": "https://raskell.io/tags/media/"
+    }
    ]
   },
   {
@@ -1691,6 +1693,68 @@
    "skos:broader": [
     {
      "@id": "https://raskell.io/tags/applied-security/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/culture/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Culture",
+     "@language": "en"
+    },
+    {
+     "@value": "文化",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "문화",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "culture",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The stories, games, films, books, and images people live with, what they make of them, and what those make of people.",
+     "@language": "en"
+    },
+    {
+     "@value": "人们与之共同生活的故事、游戏、电影、书籍和图像，人们从中得到了什么，以及它们又把人塑造成了什么。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사람들이 곁에 두고 살아가는 이야기, 게임, 영화, 책, 이미지이며, 사람들이 그것으로 무엇을 만드는지, 그리고 그것이 사람을 어떻게 만드는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/creativity/"
+    },
+    {
+     "@id": "https://raskell.io/tags/films/"
+    },
+    {
+     "@id": "https://raskell.io/tags/games/"
+    },
+    {
+     "@id": "https://raskell.io/tags/internet-culture/"
+    },
+    {
+     "@id": "https://raskell.io/tags/literature/"
+    },
+    {
+     "@id": "https://raskell.io/tags/media/"
+    },
+    {
+     "@id": "https://raskell.io/tags/storytelling/"
     }
    ]
   },
@@ -2494,6 +2558,50 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags#escapism",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Escapism",
+     "@language": "en"
+    },
+    {
+     "@value": "逃避现实",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "현실 도피",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "escapism",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Stepping out of your own days into another world, as rest that sends you back renewed or as a way never to come back.",
+     "@language": "en"
+    },
+    {
+     "@value": "从自己的日子里走进另一个世界，可以是让人恢复精神再回来的休息，也可以是一去不返的出口。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "자기의 일상에서 벗어나 다른 세계로 들어가는 일이며, 새 힘을 얻어 돌아오게 하는 휴식일 수도, 돌아오지 않는 출구일 수도 있습니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/psychology/"
+    },
+    {
+     "@id": "https://raskell.io/tags/attention-economy/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/ethics/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -2856,9 +2964,11 @@
      "@language": "ko"
     }
    ],
-   "skos:topConceptOf": {
-    "@id": "https://raskell.io/tags/"
-   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/culture/"
+    }
+   ],
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/goat/"
@@ -3286,9 +3396,11 @@
      "@language": "ko"
     }
    ],
-   "skos:topConceptOf": {
-    "@id": "https://raskell.io/tags/"
-   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/culture/"
+    }
+   ],
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/chess/"
@@ -3310,6 +3422,9 @@
     },
     {
      "@id": "https://raskell.io/tags/starcraft/"
+    },
+    {
+     "@id": "https://raskell.io/tags/world-engines/"
     }
    ]
   },
@@ -3989,6 +4104,94 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/creativity/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Imagination and creativity",
+     "@language": "en"
+    },
+    {
+     "@value": "想象力与创造力",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "상상력과 창의성",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "creativity",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Making things instead of only consuming them: the imagination behind a work, and what changes when making becomes cheap.",
+     "@language": "en"
+    },
+    {
+     "@value": "动手创造，而不只是消费：一件作品背后的想象力，以及当创造变得廉价时会发生什么变化。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "소비만 하는 대신 직접 만드는 일입니다: 작품 뒤에 있는 상상력, 그리고 만드는 일이 싸질 때 무엇이 달라지는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/culture/"
+    },
+    {
+     "@id": "https://raskell.io/tags/psychology/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/immersion/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Immersion",
+     "@language": "en"
+    },
+    {
+     "@value": "沉浸感",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "몰입",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "immersion",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Being inside a world rather than looking at it: atmosphere, presence, and the details that make a place feel real.",
+     "@language": "en"
+    },
+    {
+     "@value": "身处一个世界之中，而不是从外面观看它：氛围、临场感，以及让一个地方显得真实的细节。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "세계를 밖에서 바라보는 대신 그 안에 들어가 있는 상태입니다: 분위기, 현장감, 그리고 한 장소를 실재처럼 느끼게 하는 세부를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/interfaces/"
+    },
+    {
+     "@id": "https://raskell.io/tags/psychology/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/inference/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -4222,6 +4425,9 @@
      "@id": "https://raskell.io/tags/agent-experience/"
     },
     {
+     "@id": "https://raskell.io/tags/immersion/"
+    },
+    {
      "@id": "https://raskell.io/tags/multiplayer-work/"
     }
    ]
@@ -4264,6 +4470,9 @@
    "skos:broader": [
     {
      "@id": "https://raskell.io/tags/open-web/"
+    },
+    {
+     "@id": "https://raskell.io/tags/culture/"
     }
    ]
   },
@@ -4773,9 +4982,11 @@
      "@language": "ko"
     }
    ],
-   "skos:topConceptOf": {
-    "@id": "https://raskell.io/tags/"
-   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/culture/"
+    }
+   ],
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/languages/"
@@ -4788,6 +4999,9 @@
     },
     {
      "@id": "https://raskell.io/tags/science-fiction/"
+    },
+    {
+     "@id": "https://raskell.io/tags/storytelling/"
     }
    ]
   },
@@ -5026,6 +5240,53 @@
    "skos:broader": [
     {
      "@id": "https://raskell.io/tags/literature/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#media",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Media",
+     "@language": "en"
+    },
+    {
+     "@value": "媒介",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "미디어",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "media",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How a medium shapes the people who live with it: books, films, games, feeds, and what each trains its audience to want.",
+     "@language": "en"
+    },
+    {
+     "@value": "一种媒介如何塑造与之共同生活的人：书籍、电影、游戏、信息流，以及每一种在训练它的受众想要什么。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "매체가 그것과 함께 사는 사람들을 어떻게 빚어내는지를 다룹니다: 책, 영화, 게임, 피드, 그리고 각각이 관객에게 무엇을 원하도록 길들이는지.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/culture/"
+    },
+    {
+     "@id": "https://raskell.io/tags/semiotics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/attention-economy/"
     }
    ]
   },
@@ -6623,6 +6884,15 @@
    },
    "skos:narrower": [
     {
+     "@id": "https://raskell.io/tags/creativity/"
+    },
+    {
+     "@id": "https://raskell.io/tags/escapism/"
+    },
+    {
+     "@id": "https://raskell.io/tags/immersion/"
+    },
+    {
      "@id": "https://raskell.io/tags/personality-types/"
     }
    ]
@@ -7191,6 +7461,11 @@
     {
      "@id": "https://raskell.io/tags/philosophy/"
     }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/media/"
+    }
    ]
   },
   {
@@ -7272,6 +7547,14 @@
    "skos:broader": [
     {
      "@id": "https://raskell.io/tags/complex-systems/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/world-building/"
+    },
+    {
+     "@id": "https://raskell.io/tags/world-engines/"
     }
    ]
   },
@@ -7468,6 +7751,55 @@
     },
     {
      "@id": "https://raskell.io/tags/strategy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/storytelling/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Storytelling",
+     "@language": "en"
+    },
+    {
+     "@value": "叙事",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "스토리텔링",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "storytelling",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How stories are built and what moves them forward: conflict, the turn, accumulation, and the frames they leave in the people who hear them.",
+     "@language": "en"
+    },
+    {
+     "@value": "故事如何构成、又由什么推动向前：冲突、转折、累积，以及它们在听者心中留下的框架。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "이야기가 어떻게 짜이고 무엇이 그것을 앞으로 이끄는지를 다룹니다: 갈등, 전환, 축적, 그리고 듣는 사람에게 남기는 틀.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/culture/"
+    },
+    {
+     "@id": "https://raskell.io/tags/literature/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/world-building/"
     }
    ]
   },
@@ -8381,6 +8713,50 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags#world-engines",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "World engines",
+     "@language": "en"
+    },
+    {
+     "@value": "世界引擎",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "월드 엔진",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "world-engines",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The software that runs a world: game and graphics engines, simulation loops, and the rules that decide what is true inside it.",
+     "@language": "en"
+    },
+    {
+     "@value": "运行一个世界的软件：游戏引擎和图形引擎、模拟循环，以及决定世界内部什么为真的规则。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "하나의 세계를 돌리는 소프트웨어입니다: 게임 엔진과 그래픽 엔진, 시뮬레이션 루프, 그리고 그 세계 안에서 무엇이 참인지를 정하는 규칙.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/simulation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/games/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/world-history/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -8421,6 +8797,50 @@
     },
     {
      "@id": "https://raskell.io/tags/geography/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/world-building/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "World-building",
+     "@language": "en"
+    },
+    {
+     "@value": "世界构建",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "세계관 구축",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "world-building",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Invented and rebuilt worlds in novels, films, and games: their rules, their history, and what it takes to make one feel inhabited.",
+     "@language": "en"
+    },
+    {
+     "@value": "小说、电影和游戏中虚构或重建的世界：它们的规则、它们的历史，以及让一个世界显得有人居住需要什么。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "소설, 영화, 게임 속에서 지어내거나 다시 세운 세계입니다: 그 규칙과 역사, 그리고 한 세계가 사람이 사는 곳처럼 느껴지게 하려면 무엇이 필요한지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/storytelling/"
+    },
+    {
+     "@id": "https://raskell.io/tags/simulation/"
     }
    ]
   },

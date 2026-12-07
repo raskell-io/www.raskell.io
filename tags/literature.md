@@ -4,7 +4,8 @@ kind: topic
 topic_kind: domain
 url: https://raskell.io/tags#literature
 graph_id: t:literature
-narrower: [languages, maximalist-novels, mythology, science-fiction]
+broader: [culture]
+narrower: [languages, maximalist-novels, mythology, science-fiction, storytelling]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -13,12 +14,17 @@ license: https://creativecommons.org/licenses/by/4.0/
 
 Fiction and writing about fiction: novels read for their own sake, and the forms they take.
 
+## Broader topics
+
+- [Culture](https://raskell.io/tags/culture.md): The stories, games, films, books, and images people live with, what they make of them, and what those make of people.
+
 ## Narrower topics
 
 - [Languages and translation](https://raskell.io/tags/languages.md): Human languages and moving meaning between them: translated novels, learning to read Chinese, Japanese, and Hebrew, and Europe's multilingual text.
 - [Maximalist novels](https://raskell.io/tags/maximalist-novels.md): Very long, encyclopedic novels that try to hold a whole world: Infinite Jest, The Books of Jacob, and the studies of the form.
 - [Mythology](https://raskell.io/tags/mythology.md): Myths and sacred stories as old maps of meaning: gods and heroes, creation and flood stories, and what they encode about the people who told them.
 - [Science fiction](https://raskell.io/tags/science-fiction.md): Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcity civilisations, singularities, and stories from the internet read in the same spirit.
+- [Storytelling](https://raskell.io/tags/storytelling.md): How stories are built and what moves them forward: conflict, the turn, accumulation, and the frames they leave in the people who hear them.
 
 ## Reading
 
