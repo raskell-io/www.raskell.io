@@ -1,7 +1,6 @@
 +++
 title = "The traveller mode"
 date = 2026-12-07
-draft = true
 description = "Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me."
 
 [taxonomies]
@@ -10,7 +9,7 @@ tags = ["games", "game-design", "history", "simulation"]
 
 On Friday I started *Assassin's Creed Shadows* on the Switch 2. It begins in 1579, at the end of the Sengoku period, on a map based on the Kansai region, where I lived for a while.
 
-> **TODO (Raffael):** one thing in the game that took you back to Kansai. A place name, a dialect, a roof line, a season. One sentence is enough.
+What took me back were the creeks, the fireflies, and the stone lanterns standing everywhere. One of them reminded me of a night by the Katsura river, between Kyoto and Kameoka, when I sat on a sandy pool with forest and mountains around me: moonlight, fireflies, small creatures chirping in the dark, and the current splashing over the stones. It was very peaceful, and the game has some of that.
 
 The opening is long, and most of it is fighting. Then Naoe, the shinobi you play and a character I already feel some kinship with, gets her hideout, the map opens, and I could go anywhere. I had been waiting for that moment. When it came, I noticed that I did not want what the game wanted next. It gave me a list of people to kill. I wanted to walk into a town and listen to the market.
 
