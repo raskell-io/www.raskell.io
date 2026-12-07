@@ -31,16 +31,16 @@ Most of my ideas start with reading: books, papers, and long articles, many of t
 ## What I do
 
 {% tiles(cols=2) %}
-- **AI and agent platforms** Model gateways, orchestration, context, memory, tool use, governance, and observability.
-- **Platform automation** Workflows, guardrails, self-service, operability.
-- **Edge systems** Reverse proxies, policy, observability, safe change.
-- **Applied security** Reduce noise, keep humans effective, ship pragmatic controls.
-- **AI-assisted engineering** Agentic workflows, model-driven tooling, ops automation.
-- **Languages and tooling** Compilers, package managers, frameworks, and specs.
-- **Local-first apps** Software that keeps your data on your device.
-- **Simulations and games** Interactive worlds, some that mimic real ones and some made for play.
-- **Stories and culture** The games, books, and films I keep returning to, and what stories do to people.
-- **Open standards** Sustainable solutions over vendor lock-in.
+- <img class="tile-art" src="/images/what-i-do/agents.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**AI and agent platforms** Model gateways, orchestration, context, memory, tool use, governance, and observability.
+- <img class="tile-art" src="/images/what-i-do/automation.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**Platform automation** Workflows, guardrails, self-service, operability.
+- <img class="tile-art" src="/images/what-i-do/edge.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**Edge systems** Reverse proxies, policy, observability, safe change.
+- <img class="tile-art" src="/images/what-i-do/security.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**Applied security** Reduce noise, keep humans effective, ship pragmatic controls.
+- <img class="tile-art" src="/images/what-i-do/ai-eng.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**AI-assisted engineering** Agentic workflows, model-driven tooling, ops automation.
+- <img class="tile-art" src="/images/what-i-do/languages.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**Languages and tooling** Compilers, package managers, frameworks, and specs.
+- <img class="tile-art" src="/images/what-i-do/local-first.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**Local-first apps** Software that keeps your data on your device.
+- <img class="tile-art" src="/images/what-i-do/simulations.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**Simulations and games** Interactive worlds, some that mimic real ones and some made for play.
+- <img class="tile-art" src="/images/what-i-do/stories.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**Stories and culture** The games, books, and films I keep returning to, and what stories do to people.
+- <img class="tile-art" src="/images/what-i-do/open-standards.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**Open standards** Sustainable solutions over vendor lock-in.
 {% end %}
 
 ## Projects

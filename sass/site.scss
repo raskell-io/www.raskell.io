@@ -601,3 +601,11 @@ svg.chart {
 .cg .cg-faded { opacity: 0.38; }
 .cg .cg-lock { fill: var(--cg-accent); }
 .cg .cg-lock-shackle { fill: none; stroke: var(--cg-accent); stroke-width: 1.6; }
+
+// About, "What I do": a round picture on the right of each tile (static/images/what-i-do/, each cut to the same
+// circle, so they line up); dimmed a little in dark mode.
+.tiles li:has(> .tile-art) { display: block; position: relative; padding-right: 9rem; min-height: 8.5rem; }
+.tiles .tile-art { position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%); width: 6.75rem; height: 6.75rem; }
+.tiles li .tile-art + strong { display: block; margin-bottom: 0.35rem; color: var(--ink); font-size: 1.08rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.25; }
+:root[data-theme="dark"] .tiles .tile-art { filter: brightness(0.78) saturate(0.85); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tiles .tile-art { filter: brightness(0.78) saturate(0.85); } }
