@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-06T07:51:18+00:00",
+ "generated": "2026-12-07T06:09:43+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 615,
-  "links": 2912,
+  "nodes": 616,
+  "links": 2922,
   "kinds": {
    "article": 64,
-   "note": 82,
+   "note": 83,
    "talk": 1,
    "dataset": 2,
    "tag": 178,
@@ -24,12 +24,12 @@
    "hub": 6
   },
   "relations": {
-   "about": 1814,
+   "about": 1819,
    "broader": 233,
    "part_of": 15,
    "in_category": 8,
-   "links_to": 437,
-   "mentions": 143,
+   "links_to": 439,
+   "mentions": 146,
    "in_group": 35,
    "related": 8,
    "by": 72,
@@ -197,7 +197,7 @@
    "date": "2026-11-19",
    "minutes": 28,
    "markdown": "https://raskell.io/articles/almost-irrelevant.md",
-   "degree": 33
+   "degree": 34
   },
   {
    "id": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
@@ -825,7 +825,7 @@
    "updated": "2026-03-09",
    "minutes": 10,
    "markdown": "https://raskell.io/articles/all-beginning-is-haskell.md",
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "a:/articles/my-openbsd-journey-getting-it-virtualized-with-libvirt-1/",
@@ -852,6 +852,17 @@
    "minutes": 1,
    "markdown": "https://raskell.io/articles/hello-and-outlook.md",
    "degree": 4
+  },
+  {
+   "id": "a:/notes/the-h-in-raskell/",
+   "kind": "note",
+   "label": "The H in raskell",
+   "url": "https://raskell.io/notes/the-h-in-raskell/",
+   "meta": "2026-12-07",
+   "description": "Why Haskell is in the name of this site: the ideas I took from it, why they matter more now that agents write code, and the tools I am building for it.",
+   "date": "2026-12-07",
+   "markdown": "https://raskell.io/notes/the-h-in-raskell.md",
+   "degree": 10
   },
   {
    "id": "a:/notes/the-first-transistor/",
@@ -1985,11 +1996,11 @@
    "kind": "tag",
    "label": "bhc",
    "url": "https://raskell.io/tags/bhc/",
-   "meta": "Technology · 2 pages",
+   "meta": "Technology · 3 pages",
    "description": "The Basel Haskell Compiler, a clean-slate Haskell compiler written in Rust that checks everything it can, part of Arcanist.",
    "topic_kind": "technology",
-   "pages": 2,
-   "degree": 6
+   "pages": 3,
+   "degree": 7
   },
   {
    "id": "t:board-games",
@@ -2524,11 +2535,11 @@
    "kind": "tag",
    "label": "Haskell",
    "url": "https://raskell.io/tags/haskell/",
-   "meta": "Technology · 8 pages",
+   "meta": "Technology · 9 pages",
    "description": "The language that shaped how I think about types, effects, and correctness.",
    "topic_kind": "technology",
-   "pages": 8,
-   "degree": 14
+   "pages": 9,
+   "degree": 15
   },
   {
    "id": "t:high-modernism",
@@ -2810,11 +2821,11 @@
    "kind": "tag",
    "label": "This site",
    "url": "https://raskell.io/tags/meta/",
-   "meta": "Site · 4 pages",
+   "meta": "Site · 5 pages",
    "description": "Posts about raskell.io itself: why it exists, how it is built, and where it is going.",
    "topic_kind": "site",
-   "pages": 4,
-   "degree": 4
+   "pages": 5,
+   "degree": 5
   },
   {
    "id": "t:metrics",
@@ -3129,11 +3140,11 @@
    "kind": "tag",
    "label": "Programming languages",
    "url": "https://raskell.io/tags/programming-languages/",
-   "meta": "Domain · 7 pages",
+   "meta": "Domain · 8 pages",
    "description": "Languages, type systems, compilers, and how executable intent gets written down.",
    "topic_kind": "domain",
-   "pages": 7,
-   "degree": 28
+   "pages": 8,
+   "degree": 29
   },
   {
    "id": "t:provenance",
@@ -3459,11 +3470,11 @@
    "kind": "tag",
    "label": "Type systems",
    "url": "https://raskell.io/tags/type-systems/",
-   "meta": "Concept · 8 pages",
+   "meta": "Concept · 9 pages",
    "description": "Types as a cheap, mechanical proof that code does what it says, and why they matter more once machines write the code.",
    "topic_kind": "concept",
-   "pages": 8,
-   "degree": 14
+   "pages": 9,
+   "degree": 15
   },
   {
    "id": "t:typescript",
@@ -3818,7 +3829,7 @@
    "description": "Haskell tooling for the age of AI-authored code. hx is a fast package and project manager written in Rust, and bhc is a compiler built to check everything it can. With a registry t…",
    "slug": "arcanist",
    "status": "shipping",
-   "degree": 22
+   "degree": 23
   },
   {
    "id": "p:zentinel",
@@ -3840,7 +3851,7 @@
    "description": "The Haskell toolchain in one fast binary. hx installs GHC and Cabal, builds, tests, formats and lints your code, pins every dependency by hash, and publishes your packages. Written…",
    "slug": "hx",
    "status": "live",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "p:bhc",
@@ -3851,7 +3862,7 @@
    "description": "The Basel Haskell Compiler, a clean-slate compiler for the Haskell you already write. Written in Rust, it compiles to native code through LLVM and to WebAssembly, with a runtime pr…",
    "slug": "bhc",
    "status": "dev",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "p:shiioo",
@@ -8032,6 +8043,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/the-h-in-raskell/",
+   "target": "t:bhc",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/the-spec-the-agent-does-not-write/",
    "target": "t:bhc",
    "rel": "about"
@@ -9707,6 +9723,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/the-h-in-raskell/",
+   "target": "t:haskell",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/harness-types-in-the-compiler/",
    "target": "t:haskell",
    "rel": "about"
@@ -10522,6 +10543,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/the-h-in-raskell/",
+   "target": "t:meta",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/notes-are-the-smallest-unit/",
    "target": "t:meta",
    "rel": "about"
@@ -11165,6 +11191,11 @@
    "source": "t:probability",
    "target": "t:mathematics",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-h-in-raskell/",
+   "target": "t:programming-languages",
+   "rel": "about"
   },
   {
    "source": "a:/articles/almost-irrelevant/",
@@ -12080,6 +12111,11 @@
    "source": "t:trust",
    "target": "t:economics",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-h-in-raskell/",
+   "target": "t:type-systems",
+   "rel": "about"
   },
   {
    "source": "a:/notes/harness-types-in-the-compiler/",
@@ -13822,6 +13858,16 @@
    "rel": "links_to"
   },
   {
+   "source": "a:/notes/the-h-in-raskell/",
+   "target": "a:/articles/almost-irrelevant/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-h-in-raskell/",
+   "target": "a:/articles/all-beginning-is-haskell/",
+   "rel": "links_to"
+  },
+  {
    "source": "a:/notes/the-first-transistor/",
    "target": "a:/articles/review-the-code-breaker/",
    "rel": "links_to"
@@ -14922,6 +14968,11 @@
    "rel": "mentions"
   },
   {
+   "source": "a:/notes/the-h-in-raskell/",
+   "target": "p:arcanist",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/notes/harness-types-in-the-compiler/",
    "target": "p:arcanist",
    "rel": "mentions"
@@ -15042,6 +15093,11 @@
    "rel": "mentions"
   },
   {
+   "source": "a:/notes/the-h-in-raskell/",
+   "target": "p:hx",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/articles/the-spec-the-agent-does-not-write/",
    "target": "p:bhc",
    "rel": "mentions"
@@ -15068,6 +15124,11 @@
   },
   {
    "source": "a:/articles/what-programming-languages-become-when-ai-writes-the-code/",
+   "target": "p:bhc",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/notes/the-h-in-raskell/",
    "target": "p:bhc",
    "rel": "mentions"
   },

@@ -5,8 +5,37 @@
     <link rel="self" type="application/atom+xml" href="https://raskell.io/tags/bhc/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://raskell.io"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-12-02T00:00:00+00:00</updated>
+    <updated>2026-12-07T00:00:00+00:00</updated>
     <id>https://raskell.io/tags/bhc/atom.xml</id>
+    <entry xml:lang="en">
+        <title>The H in raskell</title>
+        <published>2026-12-07T00:00:00+00:00</published>
+        <updated>2026-12-07T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/the-h-in-raskell/"/>
+        <id>https://raskell.io/notes/the-h-in-raskell/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/the-h-in-raskell/">&lt;p&gt;The name of this site is rascal × Haskell × Raffael. The rascal is &lt;a href=&quot;&#x2F;mascot&#x2F;&quot;&gt;the tanuki&lt;&#x2F;a&gt;, and Raffael is me. This note is about the middle word.&lt;&#x2F;p&gt;
+&lt;p&gt;I came to Haskell through mathematics. Someone told me there was a programming language built on lambda calculus and type theory, where the mathematics is the structure and not the decoration, and I wanted to see it. Haskell was not the first language I learned. It was the first one that changed how I think about all the others, and I write far more Rust than Haskell today. The long version is &lt;a href=&quot;https:&#x2F;&#x2F;raskell.io&#x2F;articles&#x2F;all-beginning-is-haskell&#x2F;&quot;&gt;All beginning is Haskell&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;Three ideas from it go into everything I build:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Make illegal states unrepresentable.&lt;&#x2F;strong&gt; If a closed account cannot receive interest, the type of the account should make the mistake impossible to write, so nobody has to remember the rule.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Put effects in the signature.&lt;&#x2F;strong&gt; A function that can fail, or that talks to the outside world, says so in its type. Rust’s &lt;code&gt;Result&lt;&#x2F;code&gt; is the same lesson.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Think in transformations.&lt;&#x2F;strong&gt; A program is a composition of steps from one shape of data to another, and a lot of state is a fold over a stream of events.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;These ideas have become more useful since agents started writing most of the code. A model writes plausible code in seconds, and plausible code is often wrong, so the scarce work has moved from writing code to knowing that it is correct. A compiler that checks the types is a reviewer that never tires. &lt;a href=&quot;https:&#x2F;&#x2F;raskell.io&#x2F;articles&#x2F;almost-irrelevant&#x2F;&quot;&gt;Almost Irrelevant&lt;&#x2F;a&gt; makes that argument in full.&lt;&#x2F;p&gt;
+&lt;p&gt;So I build for it. &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;arcanist.sh&#x2F;hx&#x2F;&quot;&gt;hx&lt;&#x2F;a&gt; is a toolchain for Haskell, written in Rust, so that starting a Haskell project is as quick as starting a Rust one. &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;arcanist.sh&#x2F;bhc&#x2F;&quot;&gt;bhc&lt;&#x2F;a&gt;, the Basel Haskell Compiler, is a new compiler for the same language, also in Rust, with a runtime you choose per build. It is at version 0.2 and compiles all 221 modules of Pandoc. Both live at &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;arcanist.sh&#x2F;&quot;&gt;arcanist.sh&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>The Spec the Agent Does Not Write</title>
         <published>2026-12-02T00:00:00+00:00</published>

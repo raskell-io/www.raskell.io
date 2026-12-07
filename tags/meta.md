@@ -20,4 +20,5 @@ Posts about raskell.io itself: why it exists, how it is built, and where it is g
 
 ## Notes
 
+- [The H in raskell](https://raskell.io/notes/the-h-in-raskell.md) (2026-12-07): Why Haskell is in the name of this site: the ideas I took from it, why they matter more now that agents write code, and the tools I am building for it.
 - [Notes are the smallest unit](https://raskell.io/notes/notes-are-the-smallest-unit.md) (2026-10-17): Why this site now has notes next to articles, and what a note is for.
