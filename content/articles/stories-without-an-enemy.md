@@ -108,7 +108,7 @@ It was not alone. Edward Bellamy's *Looking Backward* came out in 1888 and inspi
 
 ## Infinite Jest, read the other way
 
-The book that changed how I look at all this is *Infinite Jest*, which I finished last year. At its centre is a film so entertaining that whoever watches it loses interest in everything else and dies. David Foster Wallace's working title for the novel was *A Failed Entertainment*. It is usually read as a warning about entertainment, and it is one.
+The book that changed how I look at all this is *Infinite Jest*, which I finished last year and [reviewed here](@/articles/review-infinite-jest.md). At its centre is a film so entertaining that whoever watches it loses interest in everything else and dies. David Foster Wallace's working title for the novel was *A Failed Entertainment*. It is usually read as a warning about entertainment, and it is one.
 
 What I took from it is the difference between two kinds. The film in the novel takes everything and asks nothing. The novel around it does the opposite. It is long, footnoted, and stuffed with tennis, pharmacology, film theory, and the bylaws of institutions that do not exist. It gave me detail and lore, it taught me things, it made me laugh, and it demanded that I hold it all together myself. That is entertainment too, and it is the kind I want: a bag, in Le Guin's sense, and a very full one.
 
