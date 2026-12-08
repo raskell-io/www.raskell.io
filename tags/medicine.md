@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags#medicine
 graph_id: t:medicine
 broader: [life-sciences]
-narrower: [pandemics]
+narrower: [addiction, pandemics]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -20,6 +20,7 @@ How treatments are discovered, tested, and brought to patients, from antisepsis 
 
 ## Narrower topics
 
+- [Addiction](https://raskell.io/tags/addiction.md): Wanting something more than it gives back: substances, screens and feeds, and how people recover, one day at a time.
 - [Pandemics](https://raskell.io/tags/pandemics.md): Diseases that spread across the world and the responses to them: preparedness exercises, outbreaks real and fictional, and the politics that follow.
 
 ## Reading

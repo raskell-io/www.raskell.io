@@ -21,4 +21,4 @@ How a medium shapes the people who live with it: books, films, games, feeds, and
 
 ## Reading
 
-- [Infinite Jest](https://raskell.io/reading/#infinite-jest) (David Foster Wallace, read): A tennis academy, a halfway house, and a film so entertaining it kills, in a near-future North America.
+- [Infinite Jest](https://raskell.io/articles/review-infinite-jest.md) (David Foster Wallace, read, rated 9.5/10): A tennis academy, a halfway house, and a film so entertaining it kills, in a near-future North America.

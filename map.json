@@ -2,18 +2,18 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-08T08:35:40+00:00",
+ "generated": "2026-12-08T18:56:11+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 626,
-  "links": 2984,
+  "nodes": 628,
+  "links": 3008,
   "kinds": {
-   "article": 65,
+   "article": 66,
    "note": 84,
    "talk": 1,
    "dataset": 2,
-   "tag": 186,
+   "tag": 187,
    "series": 2,
    "category": 1,
    "project": 32,
@@ -24,17 +24,17 @@
    "hub": 6
   },
   "relations": {
-   "about": 1841,
-   "broader": 252,
+   "about": 1851,
+   "broader": 255,
    "part_of": 15,
-   "in_category": 8,
-   "links_to": 457,
+   "in_category": 9,
+   "links_to": 459,
    "mentions": 149,
    "in_group": 35,
    "related": 8,
    "by": 72,
-   "reviews": 8,
-   "discusses": 76,
+   "reviews": 9,
+   "discusses": 83,
    "cites": 5,
    "illustrates": 11,
    "depicts": 2,
@@ -59,6 +59,20 @@
   "depicts": "a photo from the gallery shows a work from the reading log"
  },
  "nodes": [
+  {
+   "id": "a:/articles/review-infinite-jest/",
+   "kind": "article",
+   "label": "Choose With Care",
+   "url": "https://raskell.io/articles/review-infinite-jest/",
+   "meta": "2026-12-08 · 20 min",
+   "description": "Infinite Jest warns about entertainment and is the best entertainment I have read. Why I think stories are for widening the mind, escapism included.",
+   "review": true,
+   "date": "2026-12-08",
+   "minutes": 20,
+   "review_of": "infinite-jest",
+   "markdown": "https://raskell.io/articles/review-infinite-jest.md",
+   "degree": 18
+  },
   {
    "id": "a:/articles/your-agents-are-a-cluster/",
    "kind": "article",
@@ -157,7 +171,7 @@
    "date": "2026-11-24",
    "minutes": 20,
    "markdown": "https://raskell.io/articles/i-stopped-consuming.md",
-   "degree": 33
+   "degree": 34
   },
   {
    "id": "a:/articles/review-a-brief-history-of-intelligence/",
@@ -885,7 +899,7 @@
    "description": "Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.",
    "date": "2026-12-07",
    "markdown": "https://raskell.io/notes/the-traveller-mode.md",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "a:/notes/the-first-transistor/",
@@ -1850,6 +1864,17 @@
    "degree": 11
   },
   {
+   "id": "t:addiction",
+   "kind": "tag",
+   "label": "Addiction",
+   "url": "https://raskell.io/tags/addiction/",
+   "meta": "Concept · 1 page",
+   "description": "Wanting something more than it gives back: substances, screens and feeds, and how people recover, one day at a time.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 5
+  },
+  {
    "id": "t:aerospace",
    "kind": "tag",
    "label": "Aerospace",
@@ -1986,11 +2011,11 @@
    "kind": "tag",
    "label": "Attention economy",
    "url": "https://raskell.io/tags/attention-economy/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 3 pages",
    "description": "Platforms that sell attention and optimise for engagement, what that does to the web and to discourse, and the intention economy proposed in its place.",
    "topic_kind": "concept",
-   "pages": 2,
-   "degree": 9
+   "pages": 3,
+   "degree": 11
   },
   {
    "id": "t:augmentation",
@@ -2151,11 +2176,11 @@
    "kind": "tag",
    "label": "Imagination and creativity",
    "url": "https://raskell.io/tags/creativity/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 2 pages",
    "description": "Making things instead of only consuming them: the imagination behind a work, and what changes when making becomes cheap.",
    "topic_kind": "concept",
-   "pages": 1,
-   "degree": 3
+   "pages": 2,
+   "degree": 4
   },
   {
    "id": "t:cryptocurrency",
@@ -2343,6 +2368,17 @@
    "topic_kind": "concept",
    "pages": 11,
    "degree": 16
+  },
+  {
+   "id": "t:escapism",
+   "kind": "tag",
+   "label": "Escapism",
+   "url": "https://raskell.io/tags/escapism/",
+   "meta": "Concept · 1 page",
+   "description": "Stepping out of your own days into another world, as rest that sends you back renewed or as a way never to come back.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 4
   },
   {
    "id": "t:ethics",
@@ -2657,11 +2693,11 @@
    "kind": "tag",
    "label": "Immersion",
    "url": "https://raskell.io/tags/immersion/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 2 pages",
    "description": "Being inside a world rather than looking at it: atmosphere, presence, and the details that make a place feel real.",
    "topic_kind": "concept",
-   "pages": 1,
-   "degree": 3
+   "pages": 2,
+   "degree": 5
   },
   {
    "id": "t:inference",
@@ -2871,6 +2907,17 @@
    "topic_kind": "domain",
    "pages": 1,
    "degree": 18
+  },
+  {
+   "id": "t:maximalist-novels",
+   "kind": "tag",
+   "label": "Maximalist novels",
+   "url": "https://raskell.io/tags/maximalist-novels/",
+   "meta": "Concept · 1 page",
+   "description": "Very long, encyclopedic novels that try to hold a whole world: Infinite Jest, The Books of Jacob, and the studies of the form.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 11
   },
   {
    "id": "t:meta",
@@ -3222,7 +3269,7 @@
    "description": "How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.",
    "topic_kind": "domain",
    "pages": 2,
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "t:reinforcement-learning",
@@ -3427,11 +3474,11 @@
    "kind": "tag",
    "label": "Storytelling",
    "url": "https://raskell.io/tags/storytelling/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 2 pages",
    "description": "How stories are built and what moves them forward: conflict, the turn, accumulation, and the frames they leave in the people who hear them.",
    "topic_kind": "concept",
-   "pages": 1,
-   "degree": 7
+   "pages": 2,
+   "degree": 8
   },
   {
    "id": "t:strategy",
@@ -3596,7 +3643,7 @@
    "description": "Invented and rebuilt worlds in novels, films, and games: their rules, their history, and what it takes to make one feel inhabited.",
    "topic_kind": "concept",
    "pages": 1,
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "t:world-history",
@@ -3698,17 +3745,6 @@
    "degree": 7
   },
   {
-   "id": "t:escapism",
-   "kind": "tag",
-   "label": "Escapism",
-   "url": "https://raskell.io/tags#escapism",
-   "meta": "Concept · no pages yet",
-   "description": "Stepping out of your own days into another world, as rest that sends you back renewed or as a way never to come back.",
-   "topic_kind": "concept",
-   "pages": 0,
-   "degree": 3
-  },
-  {
    "id": "t:existential-risk",
    "kind": "tag",
    "label": "Existential risk",
@@ -3764,17 +3800,6 @@
    "degree": 4
   },
   {
-   "id": "t:maximalist-novels",
-   "kind": "tag",
-   "label": "Maximalist novels",
-   "url": "https://raskell.io/tags#maximalist-novels",
-   "meta": "Concept · no pages yet",
-   "description": "Very long, encyclopedic novels that try to hold a whole world: Infinite Jest, The Books of Jacob, and the studies of the form.",
-   "topic_kind": "concept",
-   "pages": 0,
-   "degree": 10
-  },
-  {
    "id": "t:media",
    "kind": "tag",
    "label": "Media",
@@ -3794,7 +3819,7 @@
    "description": "How treatments are discovered, tested, and brought to patients, from antisepsis and sulfa drugs to modern drug design.",
    "topic_kind": "concept",
    "pages": 0,
-   "degree": 8
+   "degree": 9
   },
   {
    "id": "t:middle-east",
@@ -3894,9 +3919,9 @@
    "kind": "category",
    "label": "Reviews",
    "url": "https://raskell.io/categories/reviews/",
-   "meta": "8 entries",
+   "meta": "9 entries",
    "description": "Reviews of books, papers, and long articles from the reading log: what the work argues, where I was persuaded, and what I made of it.",
-   "degree": 8
+   "degree": 9
   },
   {
    "id": "p:archipelag-io",
@@ -4381,7 +4406,7 @@
    "work_kind": "novel",
    "year": 1990,
    "finished": "2025-07",
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "w:the-books-of-jacob",
@@ -4719,7 +4744,7 @@
    "work_kind": "novel",
    "year": 1880,
    "finished": "2011",
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "w:a-little-history-of-the-world",
@@ -4753,7 +4778,7 @@
    "id": "w:infinite-jest",
    "kind": "work",
    "label": "Infinite Jest",
-   "url": "https://raskell.io/reading/#infinite-jest",
+   "url": "https://raskell.io/articles/review-infinite-jest/",
    "meta": "Novel · David Foster Wallace · read October 2025",
    "description": "A tennis academy, a halfway house, and a film so entertaining it kills, in a near-future North America.",
    "status": "read",
@@ -4761,7 +4786,9 @@
    "work_kind": "novel",
    "year": 1996,
    "finished": "2025-10",
-   "degree": 4
+   "rating": 9.5,
+   "markdown": "https://raskell.io/articles/review-infinite-jest.md",
+   "degree": 8
   },
   {
    "id": "w:the-maximalist-novel",
@@ -4775,7 +4802,7 @@
    "work_kind": "book",
    "year": 2014,
    "finished": "2025-10",
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "w:this-is-for-everyone",
@@ -5046,7 +5073,7 @@
    "author": "Sun Tzu",
    "work_kind": "book",
    "finished": "2018-06",
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "w:language-the-cultural-tool",
@@ -6065,7 +6092,7 @@
    "author": "Thomas Pynchon",
    "work_kind": "novel",
    "year": 1973,
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "w:against-the-day",
@@ -6182,7 +6209,7 @@
    "author": "Michael Crichton",
    "work_kind": "novel",
    "year": 1969,
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "w:airframe",
@@ -6544,7 +6571,7 @@
    "work_kind": "novel",
    "year": 1927,
    "finished": "2010",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "w:demian",
@@ -7424,6 +7451,26 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "t:addiction",
+   "rel": "about"
+  },
+  {
+   "source": "t:addiction",
+   "target": "t:psychology",
+   "rel": "broader"
+  },
+  {
+   "source": "t:addiction",
+   "target": "t:medicine",
+   "rel": "broader"
+  },
+  {
+   "source": "t:addiction",
+   "target": "t:attention-economy",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/what-programming-languages-become-when-ai-writes-the-code/",
    "target": "t:aerospace",
    "rel": "about"
@@ -8064,6 +8111,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "t:attention-economy",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/i-stopped-consuming/",
    "target": "t:attention-economy",
    "rel": "about"
@@ -8512,6 +8564,11 @@
    "source": "t:context-engineering",
    "target": "t:agents",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "t:creativity",
+   "rel": "about"
   },
   {
    "source": "a:/articles/i-stopped-consuming/",
@@ -9211,6 +9268,21 @@
   {
    "source": "t:entrepreneurship",
    "target": "t:economics",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "t:escapism",
+   "rel": "about"
+  },
+  {
+   "source": "t:escapism",
+   "target": "t:psychology",
+   "rel": "broader"
+  },
+  {
+   "source": "t:escapism",
+   "target": "t:attention-economy",
    "rel": "broader"
   },
   {
@@ -10164,6 +10236,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "t:immersion",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-traveller-mode/",
    "target": "t:immersion",
    "rel": "about"
@@ -10752,6 +10829,16 @@
    "source": "a:/notes/intelligence-is-compression/",
    "target": "t:mathematics",
    "rel": "about"
+  },
+  {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "t:maximalist-novels",
+   "rel": "about"
+  },
+  {
+   "source": "t:maximalist-novels",
+   "target": "t:literature",
+   "rel": "broader"
   },
   {
    "source": "a:/notes/the-h-in-raskell/",
@@ -12069,6 +12156,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "t:storytelling",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-traveller-mode/",
    "target": "t:storytelling",
    "rel": "about"
@@ -12634,16 +12726,6 @@
    "rel": "broader"
   },
   {
-   "source": "t:escapism",
-   "target": "t:psychology",
-   "rel": "broader"
-  },
-  {
-   "source": "t:escapism",
-   "target": "t:attention-economy",
-   "rel": "broader"
-  },
-  {
    "source": "t:existential-risk",
    "target": "t:risk",
    "rel": "broader"
@@ -12676,11 +12758,6 @@
   {
    "source": "t:lost-civilisations",
    "target": "t:mythology",
-   "rel": "broader"
-  },
-  {
-   "source": "t:maximalist-novels",
-   "target": "t:literature",
    "rel": "broader"
   },
   {
@@ -12844,6 +12921,11 @@
    "rel": "part_of"
   },
   {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "c:reviews",
+   "rel": "in_category"
+  },
+  {
    "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
    "target": "c:reviews",
    "rel": "in_category"
@@ -12882,6 +12964,16 @@
    "source": "a:/articles/the-web-was-the-training-set/",
    "target": "c:reviews",
    "rel": "in_category"
+  },
+  {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "a:/articles/i-stopped-consuming/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "a:/notes/the-traveller-mode/",
+   "rel": "links_to"
   },
   {
    "source": "a:/articles/your-agents-are-a-cluster/",
@@ -17304,6 +17396,11 @@
    "rel": "by"
   },
   {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "w:jurassic-park",
+   "rel": "discusses"
+  },
+  {
    "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
    "target": "w:jurassic-park",
    "rel": "discusses"
@@ -17894,6 +17991,11 @@
    "rel": "by"
   },
   {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "w:the-brothers-karamazov",
+   "rel": "discusses"
+  },
+  {
    "source": "w:a-little-history-of-the-world",
    "target": "t:world-history",
    "rel": "about"
@@ -17925,6 +18027,11 @@
   },
   {
    "source": "w:infinite-jest",
+   "target": "t:addiction",
+   "rel": "about"
+  },
+  {
+   "source": "w:infinite-jest",
    "target": "t:attention-economy",
    "rel": "about"
   },
@@ -17935,8 +18042,23 @@
   },
   {
    "source": "w:infinite-jest",
+   "target": "t:immersion",
+   "rel": "about"
+  },
+  {
+   "source": "w:infinite-jest",
+   "target": "t:world-building",
+   "rel": "about"
+  },
+  {
+   "source": "w:infinite-jest",
    "target": "t:media",
    "rel": "about"
+  },
+  {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "w:infinite-jest",
+   "rel": "reviews"
   },
   {
    "source": "w:the-maximalist-novel",
@@ -17947,6 +18069,11 @@
    "source": "w:the-maximalist-novel",
    "target": "t:languages",
    "rel": "about"
+  },
+  {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "w:the-maximalist-novel",
+   "rel": "discusses"
   },
   {
    "source": "w:this-is-for-everyone",
@@ -18552,6 +18679,11 @@
    "source": "w:the-art-of-war",
    "target": "t:antiquity",
    "rel": "about"
+  },
+  {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "w:the-art-of-war",
+   "rel": "discusses"
   },
   {
    "source": "a:/notes/the-art-of-peace/",
@@ -20469,6 +20601,11 @@
    "rel": "by"
   },
   {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "w:gravitys-rainbow",
+   "rel": "discusses"
+  },
+  {
    "source": "w:against-the-day",
    "target": "t:maximalist-novels",
    "rel": "about"
@@ -20682,6 +20819,11 @@
    "source": "w:the-andromeda-strain",
    "target": "u:michael-crichton",
    "rel": "by"
+  },
+  {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "w:the-andromeda-strain",
+   "rel": "discusses"
   },
   {
    "source": "a:/articles/review-the-code-breaker/",
@@ -21342,6 +21484,11 @@
    "source": "w:der-steppenwolf",
    "target": "u:hermann-hesse",
    "rel": "by"
+  },
+  {
+   "source": "a:/articles/review-infinite-jest/",
+   "target": "w:der-steppenwolf",
+   "rel": "discusses"
   },
   {
    "source": "w:demian",

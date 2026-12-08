@@ -199,6 +199,53 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/addiction/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Addiction",
+     "@language": "en"
+    },
+    {
+     "@value": "成瘾",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "중독",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "addiction",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Wanting something more than it gives back: substances, screens and feeds, and how people recover, one day at a time.",
+     "@language": "en"
+    },
+    {
+     "@value": "对某样东西的渴求超过了它所给予的：物质、屏幕与信息流，以及人们如何一天一天地康复。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "주는 것보다 더 많이 원하게 되는 것입니다. 약물, 화면과 피드, 그리고 사람들이 하루하루 회복해 가는 방법을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/psychology/"
+    },
+    {
+     "@id": "https://raskell.io/tags/medicine/"
+    },
+    {
+     "@id": "https://raskell.io/tags/attention-economy/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/aerospace/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -983,6 +1030,9 @@
     }
    ],
    "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/addiction/"
+    },
     {
      "@id": "https://raskell.io/tags/escapism/"
     },
@@ -2558,7 +2608,7 @@
    ]
   },
   {
-   "@id": "https://raskell.io/tags#escapism",
+   "@id": "https://raskell.io/tags/escapism/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
     {
@@ -5203,7 +5253,7 @@
    ]
   },
   {
-   "@id": "https://raskell.io/tags#maximalist-novels",
+   "@id": "https://raskell.io/tags/maximalist-novels/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
     {
@@ -5331,6 +5381,9 @@
     }
    ],
    "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/addiction/"
+    },
     {
      "@id": "https://raskell.io/tags/pandemics/"
     }
@@ -6883,6 +6936,9 @@
     "@id": "https://raskell.io/tags/"
    },
    "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/addiction/"
+    },
     {
      "@id": "https://raskell.io/tags/creativity/"
     },

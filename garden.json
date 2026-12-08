@@ -1,11 +1,11 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-08T08:35:40+00:00",
+ "generated": "2026-12-08T18:56:11+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
+  "review": 9,
   "article": 57,
-  "review": 8,
   "note": 84,
   "talk": 1,
   "dataset": 2,
@@ -13,8 +13,8 @@
   "project": 32,
   "photo": 11,
   "radar": 38,
-  "topic": 186,
-  "link": 942
+  "topic": 187,
+  "link": 957
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -25,6 +25,26 @@
   "data": "https://raskell.io/data/"
  },
  "items": [
+  {
+   "kind": "review",
+   "title": "Choose With Care",
+   "url": "https://raskell.io/articles/review-infinite-jest/",
+   "description": "Infinite Jest warns about entertainment and is the best entertainment I have read. Why I think stories are for widening the mind, escapism included.",
+   "date": "2026-12-08",
+   "topics": [
+    "maximalist-novels",
+    "addiction",
+    "attention-economy",
+    "escapism",
+    "immersion",
+    "storytelling",
+    "creativity"
+   ],
+   "categories": [
+    "reviews"
+   ],
+   "meta": "20 min"
+  },
   {
    "kind": "article",
    "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
@@ -2807,13 +2827,16 @@
   {
    "kind": "work",
    "title": "Infinite Jest",
-   "url": "https://raskell.io/reading/#infinite-jest",
+   "url": "https://raskell.io/articles/review-infinite-jest/",
    "description": "A tennis academy, a halfway house, and a film so entertaining it kills, in a near-future North America.",
    "date": "2025-10",
    "topics": [
     "maximalist-novels",
+    "addiction",
     "attention-economy",
     "escapism",
+    "immersion",
+    "world-building",
     "media"
    ],
    "meta": "Novel · David Foster Wallace · Read"
@@ -5768,6 +5791,13 @@
   },
   {
    "kind": "topic",
+   "title": "Addiction",
+   "url": "https://raskell.io/tags/addiction/",
+   "description": "Wanting something more than it gives back: substances, screens and feeds, and how people recover, one day at a time.",
+   "meta": "Concept"
+  },
+  {
+   "kind": "topic",
    "title": "Aerospace",
    "url": "https://raskell.io/tags/aerospace/",
    "description": "Machines that fly: aircraft and the engineering that keeps them in the air, fly-by-wire control, rockets, and the craft that leave the atmosphere.",
@@ -6133,7 +6163,7 @@
   {
    "kind": "topic",
    "title": "Escapism",
-   "url": "https://raskell.io/tags#escapism",
+   "url": "https://raskell.io/tags/escapism/",
    "description": "Stepping out of your own days into another world, as rest that sends you back renewed or as a way never to come back.",
    "meta": "Concept"
   },
@@ -6511,7 +6541,7 @@
   {
    "kind": "topic",
    "title": "Maximalist novels",
-   "url": "https://raskell.io/tags#maximalist-novels",
+   "url": "https://raskell.io/tags/maximalist-novels/",
    "description": "Very long, encyclopedic novels that try to hold a whole world: Infinite Jest, The Books of Jacob, and the studies of the form.",
    "meta": "Concept"
   },
@@ -8168,6 +8198,23 @@
   },
   {
    "kind": "link",
+   "title": "“Attention Is All You Need”",
+   "url": "https://arxiv.org/abs/1706.03762",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
+    },
+    {
+     "title": "The River and the Canal",
+     "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
    "url": "https://arxiv.org/abs/2210.03629",
    "domain": "arxiv.org",
@@ -8503,6 +8550,23 @@
     {
      "title": "The River and the Canal",
      "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Shenmue",
+   "url": "https://en.wikipedia.org/wiki/Shenmue_(video_game)",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
+    },
+    {
+     "title": "The traveller mode",
+     "url": "https://raskell.io/notes/the-traveller-mode/"
     }
    ]
   },
@@ -10032,6 +10096,19 @@
   },
   {
    "kind": "link",
+   "title": "Aesthetics Wiki",
+   "url": "https://aesthetics.fandom.com/wiki/Aesthetics_Wiki",
+   "domain": "aesthetics.fandom.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Apache AGE",
    "url": "https://age.apache.org/",
    "domain": "age.apache.org",
@@ -10339,19 +10416,6 @@
     {
      "title": "CRDTs in Practice: What the Papers Do Not Tell You",
      "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "“Attention Is All You Need”",
-   "url": "https://arxiv.org/abs/1706.03762",
-   "domain": "arxiv.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The River and the Canal",
-     "url": "https://raskell.io/articles/the-river-and-the-canal/"
     }
    ]
   },
@@ -12983,6 +13047,19 @@
   },
   {
    "kind": "link",
+   "title": "David Foster Wallace",
+   "url": "https://en.wikipedia.org/wiki/David_Foster_Wallace",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Debt: The First 5,000 Years",
    "url": "https://en.wikipedia.org/wiki/Debt:_The_First_5000_Years",
    "domain": "en.wikipedia.org",
@@ -12991,6 +13068,19 @@
     {
      "title": "The Original Data Company",
      "url": "https://raskell.io/articles/the-original-data-company/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Deus Ex",
+   "url": "https://en.wikipedia.org/wiki/Deus_Ex",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
     }
    ]
   },
@@ -13633,6 +13723,19 @@
   },
   {
    "kind": "link",
+   "title": "Michael Schur",
+   "url": "https://en.wikipedia.org/wiki/Michael_Schur",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Modern Art",
    "url": "https://en.wikipedia.org/wiki/Modern_Art_(game)",
    "domain": "en.wikipedia.org",
@@ -13680,6 +13783,19 @@
     {
      "title": "My GOAT films",
      "url": "https://raskell.io/notes/goat-films/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "New sincerity",
+   "url": "https://en.wikipedia.org/wiki/New_sincerity",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
     }
    ]
   },
@@ -13927,19 +14043,6 @@
     {
      "title": "The River and the Canal",
      "url": "https://raskell.io/articles/the-river-and-the-canal/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Shenmue",
-   "url": "https://en.wikipedia.org/wiki/Shenmue_(video_game)",
-   "domain": "en.wikipedia.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The traveller mode",
-     "url": "https://raskell.io/notes/the-traveller-mode/"
     }
    ]
   },
@@ -15375,6 +15478,19 @@
   },
   {
    "kind": "link",
+   "title": "The Decemberists’ new music video is a scene from David Foster Wallace",
+   "url": "https://gizmodo.com/the-decemberists-new-music-video-a-scene-from-david-fo-5833278",
+   "domain": "gizmodo.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Gleam",
    "url": "https://gleam.run/",
    "domain": "gleam.run",
@@ -15856,6 +15972,19 @@
   },
   {
    "kind": "link",
+   "title": "Shenmue’s world is full of wonderful junk",
+   "url": "https://kotaku.com/shenmues-world-is-full-of-wonderful-junk-1828492531",
+   "domain": "kotaku.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "The Byzantine Generals Problem",
    "url": "https://lamport.azurewebsites.net/pubs/byz.pdf",
    "domain": "lamport.azurewebsites.net",
@@ -15877,6 +16006,19 @@
     {
      "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
      "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Messing with Maps: Walking David Foster Wallace’s Boston",
+   "url": "https://lareviewofbooks.org/article/messing-maps-walking-david-foster-wallaces-boston/",
+   "domain": "lareviewofbooks.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
     }
    ]
   },
@@ -18495,6 +18637,19 @@
   },
   {
    "kind": "link",
+   "title": "Patients are bringing AI to therapy",
+   "url": "https://www.apa.org/pubs/reports/chatbots-mental-health-2026",
+   "domain": "apa.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Mac Studio tech specs",
    "url": "https://www.apple.com/mac-studio/specs/",
    "domain": "apple.com",
@@ -18529,6 +18684,19 @@
     {
      "title": "The River and the Canal",
      "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Meta and OpenAI lean into social AI video",
+   "url": "https://www.axios.com/2025/10/01/meta-openai-ai-video-sora-vibes",
+   "domain": "axios.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
     }
    ]
   },
@@ -18607,6 +18775,19 @@
     {
      "title": "Shiioo, Re-imagined, and the Home AI Lab It Runs On",
      "url": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“E Unibus Pluram: Television and U.S. Fiction”",
+   "url": "https://www.cambridge.org/core/product/5030C99E6D12FF6867FA67284D6EDDD7/core-reader",
+   "domain": "cambridge.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
     }
    ]
   },
@@ -18802,6 +18983,19 @@
     {
      "title": "The Bottleneck Is Data, and Europe Is Sitting on It",
      "url": "https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Already Great",
+   "url": "https://www.dissentmagazine.org/article/already-great",
+   "domain": "dissentmagazine.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
     }
    ]
   },
@@ -19010,6 +19204,19 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Grand Theft Auto VI is officially the biggest video game launch ever",
+   "url": "https://www.gamedeveloper.com/business/grand-theft-auto-vi-is-officially-the-biggest-video-game-launch-ever",
+   "domain": "gamedeveloper.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
     }
    ]
   },
@@ -19301,6 +19508,19 @@
   },
   {
    "kind": "link",
+   "title": "Meta working on new IRL social app",
+   "url": "https://www.macrumors.com/2026/12/01/meta-working-on-new-irl-social-app/",
+   "domain": "macrumors.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Elixir in Action",
    "url": "https://www.manning.com/books/elixir-in-action-second-edition",
    "domain": "manning.com",
@@ -19439,6 +19659,19 @@
     {
      "title": "The Bottleneck Is Data, and Europe Is Sitting on It",
      "url": "https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "A New Brilliant Start",
+   "url": "https://www.nybooks.com/articles/2012/12/06/new-brilliant-start/",
+   "domain": "nybooks.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
     }
    ]
   },

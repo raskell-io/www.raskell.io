@@ -23,6 +23,10 @@ How stories are built and what moves them forward: conflict, the turn, accumulat
 
 - [World-building](https://raskell.io/tags/world-building.md): Invented and rebuilt worlds in novels, films, and games: their rules, their history, and what it takes to make one feel inhabited.
 
+## Articles
+
+- [Choose With Care](https://raskell.io/articles/review-infinite-jest.md) (2026-12-08): Infinite Jest warns about entertainment and is the best entertainment I have read. Why I think stories are for widening the mind, escapism included.
+
 ## Notes
 
 - [The traveller mode](https://raskell.io/notes/the-traveller-mode.md) (2026-12-07): Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.

@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-08T08:35:40+00:00",
+ "generated": "2026-12-08T18:56:11+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -41,6 +41,25 @@
     "note": 1,
     "project": 1,
     "work": 6
+   }
+  },
+  {
+   "slug": "addiction",
+   "id": "t:addiction",
+   "name": "Addiction",
+   "kind": "concept",
+   "description": "Wanting something more than it gives back: substances, screens and feeds, and how people recover, one day at a time.",
+   "url": "https://raskell.io/tags/addiction/",
+   "markdown": "https://raskell.io/tags/addiction.md",
+   "broader": [
+    "psychology",
+    "medicine",
+    "attention-economy"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1,
+    "work": 1
    }
   },
   {
@@ -365,11 +384,12 @@
     "open-web"
    ],
    "narrower": [
+    "addiction",
     "escapism",
     "media"
    ],
    "filed": {
-    "article": 2,
+    "article": 3,
     "work": 3
    }
   },
@@ -1045,7 +1065,7 @@
    "name": "Escapism",
    "kind": "concept",
    "description": "Stepping out of your own days into another world, as rest that sends you back renewed or as a way never to come back.",
-   "url": "https://raskell.io/tags#escapism",
+   "url": "https://raskell.io/tags/escapism/",
    "markdown": "https://raskell.io/tags/escapism.md",
    "broader": [
     "psychology",
@@ -1053,6 +1073,7 @@
    ],
    "narrower": [],
    "filed": {
+    "article": 1,
     "work": 1
    }
   },
@@ -1709,7 +1730,7 @@
    ],
    "narrower": [],
    "filed": {
-    "article": 1
+    "article": 2
    }
   },
   {
@@ -1726,7 +1747,9 @@
    ],
    "narrower": [],
    "filed": {
-    "note": 1
+    "article": 1,
+    "note": 1,
+    "work": 1
    }
   },
   {
@@ -2159,13 +2182,14 @@
    "name": "Maximalist novels",
    "kind": "concept",
    "description": "Very long, encyclopedic novels that try to hold a whole world: Infinite Jest, The Books of Jacob, and the studies of the form.",
-   "url": "https://raskell.io/tags#maximalist-novels",
+   "url": "https://raskell.io/tags/maximalist-novels/",
    "markdown": "https://raskell.io/tags/maximalist-novels.md",
    "broader": [
     "literature"
    ],
    "narrower": [],
    "filed": {
+    "article": 1,
     "work": 9
    }
   },
@@ -2199,6 +2223,7 @@
     "life-sciences"
    ],
    "narrower": [
+    "addiction",
     "pandemics"
    ],
    "filed": {
@@ -2849,6 +2874,7 @@
    "markdown": "https://raskell.io/tags/psychology.md",
    "broader": [],
    "narrower": [
+    "addiction",
     "creativity",
     "escapism",
     "immersion",
@@ -3237,6 +3263,7 @@
     "world-building"
    ],
    "filed": {
+    "article": 1,
     "note": 1,
     "work": 3
    }
@@ -3672,7 +3699,8 @@
    ],
    "narrower": [],
    "filed": {
-    "note": 1
+    "note": 1,
+    "work": 1
    }
   },
   {
