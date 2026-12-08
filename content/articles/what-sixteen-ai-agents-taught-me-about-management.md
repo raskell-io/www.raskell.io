@@ -340,6 +340,8 @@ I suspect we are closer to that moment than most people think. And when it arriv
 
 The agents are ready to work. We just need to learn how to manage them.
 
+Management is half of it. The other half, what each agent can know at the moment it decides, is a distributed systems problem, and I wrote it up in [Always Has Been](/articles/your-agents-are-a-cluster/).
+
 ## References
 
 - [kage: Local-first agentic work orchestrator](https://github.com/raskell-io/kage)
