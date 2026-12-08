@@ -20,6 +20,7 @@ The software around a model that turns it into an agent: the loop, the action su
 
 ## Articles
 
+- [Always Has Been: Multi-Agent Systems Run on Patterns We Already Had](https://raskell.io/articles/your-agents-are-a-cluster.md) (2026-12-08): Talks and books now sell multi-agent design as a new discipline. Its failures, its patterns, and its orchestration layers are decades old.
 - [The Constraint Moves: A Day at Agentic Engineering Days Zurich](https://raskell.io/articles/agentic-engineering-days-zurich-2026.md) (2026-11-20): Seven talks at Agentic Engineering Days Zurich 2026, and the thread through them: agents do not remove a constraint, they move it somewhere else.
 
 ## Notes

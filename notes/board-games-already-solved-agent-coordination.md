@@ -32,7 +32,7 @@ The Automa is my favourite. An *automa* is a small deck of cards that plays the 
 The general lessons come from what Eurogames value:
 
 - **Few actions, each one costly.** A Euro gives you two or three meaningful moves a round, not twenty. An agent with a small, typed action surface does better than one with fifty loose tools, which is also what [Piet and others](https://arxiv.org/abs/2605.14290) argue for web agents: typed site interfaces instead of clicks.
-- **Indirect interaction.** You rarely attack anyone in a Euro; you take the space they needed. Agents that coordinate through shared state are easier to reason about than agents that message each other.
+- **Indirect interaction.** You rarely attack anyone in a Euro; you take the space they needed. Agents that coordinate through shared state are easier to reason about than agents that message each other. [Always Has Been](https://raskell.io/articles/your-agents-are-a-cluster/) makes the same case from distributed systems: one writer per piece of state, and few messages.
 - **Open information, little luck.** The outcome follows from the decisions, so you can replay a game and see why you lost. That is what you want from a trace.
 - **A known end.** Every Euro has a visible end trigger, and good players plan backwards from it. Agents are bad at knowing when to stop; a budget or an end condition does that job.
 - **Playtesting.** A Euro is played hundreds of times before its numbers are fixed. Evals are the same work.

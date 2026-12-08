@@ -1,11 +1,11 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-07T12:43:46+00:00",
+ "generated": "2026-12-08T06:27:05+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
+  "article": 57,
   "review": 8,
-  "article": 56,
   "note": 84,
   "talk": 1,
   "dataset": 2,
@@ -14,7 +14,7 @@
   "photo": 11,
   "radar": 38,
   "topic": 186,
-  "link": 925
+  "link": 942
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -25,6 +25,23 @@
   "data": "https://raskell.io/data/"
  },
  "items": [
+  {
+   "kind": "article",
+   "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+   "url": "https://raskell.io/articles/your-agents-are-a-cluster/",
+   "description": "Talks and books now sell multi-agent design as a new discipline. Its failures, its patterns, and its orchestration layers are decades old.",
+   "date": "2026-12-08",
+   "topics": [
+    "agents",
+    "distributed-systems",
+    "agent-harness",
+    "reliability",
+    "durable-execution",
+    "determinism",
+    "ai-platforms"
+   ],
+   "meta": "40 min"
+  },
   {
    "kind": "review",
    "title": "Lucky Every Time",
@@ -7346,6 +7363,35 @@
   },
   {
    "kind": "link",
+   "title": "github.com/raskell-io/shiioo",
+   "url": "https://github.com/raskell-io/shiioo",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "Shiioo, Re-imagined, and the Home AI Lab It Runs On",
+     "url": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
+    },
+    {
+     "title": "What Sixteen AI Agents Taught Me About Management",
+     "url": "https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management/"
+    },
+    {
+     "title": "Mise ate my Makefile",
+     "url": "https://raskell.io/articles/mise-ate-my-makefile/"
+    },
+    {
+     "title": "All beginning is Haskell",
+     "url": "https://raskell.io/articles/all-beginning-is-haskell/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "neuron culture",
    "url": "https://hotaru.raskell.io",
    "domain": "hotaru.raskell.io",
@@ -7400,6 +7446,31 @@
   },
   {
    "kind": "link",
+   "title": "Aqueduct",
+   "url": "https://github.com/raskell-io/aqueduct",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    },
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
+     "url": "https://raskell.io/articles/building-it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Conflux",
    "url": "https://github.com/raskell-io/conflux",
    "domain": "github.com",
@@ -7445,31 +7516,6 @@
     {
      "title": "Learning to Play",
      "url": "https://raskell.io/articles/learning-to-play/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "github.com/raskell-io/shiioo",
-   "url": "https://github.com/raskell-io/shiioo",
-   "domain": "github.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Shiioo, Re-imagined, and the Home AI Lab It Runs On",
-     "url": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
-    },
-    {
-     "title": "What Sixteen AI Agents Taught Me About Management",
-     "url": "https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management/"
-    },
-    {
-     "title": "Mise ate my Makefile",
-     "url": "https://raskell.io/articles/mise-ate-my-makefile/"
-    },
-    {
-     "title": "All beginning is Haskell",
-     "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
   },
@@ -7634,6 +7680,27 @@
   },
   {
    "kind": "link",
+   "title": "“must be deterministic”",
+   "url": "https://docs.temporal.io/workflow-definition",
+   "domain": "docs.temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+    },
+    {
+     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
+     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Gangsters: Organized Crime",
    "url": "https://en.wikipedia.org/wiki/Gangsters:_Organized_Crime",
    "domain": "en.wikipedia.org",
@@ -7655,6 +7722,27 @@
   },
   {
    "kind": "link",
+   "title": "Making reliable distributed systems in the presence of software errors",
+   "url": "https://erlang.org/download/armstrong_thesis_2003.pdf",
+   "domain": "erlang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
+     "url": "https://raskell.io/articles/almost-irrelevant/"
+    },
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Pingora",
    "url": "https://github.com/cloudflare/pingora",
    "domain": "github.com",
@@ -7671,27 +7759,6 @@
     {
      "title": "Edge Systems Are the New Backend",
      "url": "https://raskell.io/articles/edge-systems-are-the-new-backend/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Aqueduct",
-   "url": "https://github.com/raskell-io/aqueduct",
-   "domain": "github.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The Run Outlives the Process",
-     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
-    },
-    {
-     "title": "Agent Experience: The Third Reader of Everything You Build",
-     "url": "https://raskell.io/articles/agent-experience/"
-    },
-    {
-     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
-     "url": "https://raskell.io/articles/building-it-intelligence/"
     }
    ]
   },
@@ -7844,6 +7911,27 @@
   },
   {
    "kind": "link",
+   "title": "Temporal",
+   "url": "https://temporal.io/",
+   "domain": "temporal.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
+     "url": "https://raskell.io/articles/building-it-intelligence/"
+    },
+    {
+     "title": "The River and the Canal",
+     "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Vera",
    "url": "https://veralang.dev/",
    "domain": "veralang.dev",
@@ -7902,6 +7990,27 @@
     {
      "title": "The job is choosing when to be deterministic",
      "url": "https://raskell.io/notes/the-job-is-choosing-when-to-be-deterministic/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "HashiCorp Nomad",
+   "url": "https://www.nomadproject.io/",
+   "domain": "nomadproject.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "The River and the Canal",
+     "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    },
+    {
+     "title": "How AI Makes Bare Metal Viable Again",
+     "url": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/"
     }
    ]
   },
@@ -8076,6 +8185,23 @@
   },
   {
    "kind": "link",
+   "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+   "url": "https://arxiv.org/abs/2506.08837",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "Plan, then let go",
+     "url": "https://raskell.io/notes/plan-then-execute/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Web Agents Should Adopt the Plan-Then-Execute Paradigm",
    "url": "https://arxiv.org/abs/2605.14290",
    "domain": "arxiv.org",
@@ -8195,18 +8321,18 @@
   },
   {
    "kind": "link",
-   "title": "“must be deterministic”",
-   "url": "https://docs.temporal.io/workflow-definition",
+   "title": "Workflow Execution",
+   "url": "https://docs.temporal.io/workflow-execution",
    "domain": "docs.temporal.io",
    "reference": true,
    "cited_in": [
     {
-     "title": "The Run Outlives the Process",
-     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     },
     {
-     "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
-     "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+     "title": "The Run Outlives the Process",
+     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
     }
    ]
   },
@@ -8348,6 +8474,23 @@
   },
   {
    "kind": "link",
+   "title": "Microservices",
+   "url": "https://en.wikipedia.org/wiki/Microservices",
+   "domain": "en.wikipedia.org",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "The River and the Canal",
+     "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "SECI model",
    "url": "https://en.wikipedia.org/wiki/SECI_model_of_knowledge_dimensions",
    "domain": "en.wikipedia.org",
@@ -8377,23 +8520,6 @@
     {
      "title": "The Original Data Company",
      "url": "https://raskell.io/articles/the-original-data-company/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Making reliable distributed systems in the presence of software errors",
-   "url": "https://erlang.org/download/armstrong_thesis_2003.pdf",
-   "domain": "erlang.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
-     "url": "https://raskell.io/articles/almost-irrelevant/"
-    },
-    {
-     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
-     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
     }
    ]
   },
@@ -8445,6 +8571,23 @@
     {
      "title": "Harness types in the compiler",
      "url": "https://raskell.io/notes/harness-types-in-the-compiler/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Starlark",
+   "url": "https://github.com/bazelbuild/starlark",
+   "domain": "github.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "The River and the Canal",
+     "url": "https://raskell.io/articles/the-river-and-the-canal/"
     }
    ]
   },
@@ -8666,6 +8809,40 @@
     {
      "title": "What Zentinel Is Really Optimizing For",
      "url": "https://raskell.io/articles/what-zentinel-is-really-optimizing-for/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Kubernetes",
+   "url": "https://kubernetes.io/",
+   "domain": "kubernetes.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "The River and the Canal",
+     "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
+   "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+   "domain": "lamport.azurewebsites.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
+     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
     }
    ]
   },
@@ -8926,23 +9103,6 @@
   },
   {
    "kind": "link",
-   "title": "Temporal",
-   "url": "https://temporal.io/",
-   "domain": "temporal.io",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Building IT Intelligence: A Reference Implementation in One Repository",
-     "url": "https://raskell.io/articles/building-it-intelligence/"
-    },
-    {
-     "title": "The River and the Canal",
-     "url": "https://raskell.io/articles/the-river-and-the-canal/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "“In 2015, they reunited at Uber to co-create Cadence”",
    "url": "https://temporal.io/about",
    "domain": "temporal.io",
@@ -9006,6 +9166,23 @@
     {
      "title": "Learning to Play",
      "url": "https://raskell.io/articles/learning-to-play/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "wasmCloud",
+   "url": "https://wasmcloud.com/",
+   "domain": "wasmcloud.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "The River and the Canal",
+     "url": "https://raskell.io/articles/the-river-and-the-canal/"
     }
    ]
   },
@@ -9278,23 +9455,6 @@
     {
      "title": "Memory that dreams",
      "url": "https://raskell.io/notes/memory-that-dreams/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "HashiCorp Nomad",
-   "url": "https://www.nomadproject.io/",
-   "domain": "nomadproject.io",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The River and the Canal",
-     "url": "https://raskell.io/articles/the-river-and-the-canal/"
-    },
-    {
-     "title": "How AI Makes Bare Metal Viable Again",
-     "url": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/"
     }
    ]
   },
@@ -9976,6 +10136,19 @@
   },
   {
    "kind": "link",
+   "title": "Simulation and Testing",
+   "url": "https://apple.github.io/foundationdb/testing.html",
+   "domain": "apple.github.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "concurrent, not parallel",
    "url": "https://arcanist.sh/bhc/blog/threads-honestly/",
    "domain": "arcanist.sh",
@@ -10418,6 +10591,19 @@
   },
   {
    "kind": "link",
+   "title": "Why Do Multi-Agent LLM Systems Fail?",
+   "url": "https://arxiv.org/abs/2503.13657",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Testora",
    "url": "https://arxiv.org/abs/2503.18597v3",
    "domain": "arxiv.org",
@@ -10452,19 +10638,6 @@
     {
      "title": "The Bottleneck Is Data, and Europe Is Sitting on It",
      "url": "https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
-   "url": "https://arxiv.org/abs/2506.08837",
-   "domain": "arxiv.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Plan, then let go",
-     "url": "https://raskell.io/notes/plan-then-execute/"
     }
    ]
   },
@@ -10582,6 +10755,19 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Passes Alone, Fails Together: Benchmarking Semantic Coordination in Parallel LLM-Agent Development",
+   "url": "https://arxiv.org/abs/2609.25396",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },
@@ -11094,6 +11280,19 @@
   },
   {
    "kind": "link",
+   "title": "Orchestrate teams of Claude Code sessions",
+   "url": "https://code.claude.com/docs/en/agent-teams",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Claude in Chrome",
    "url": "https://code.claude.com/docs/en/chrome",
    "domain": "code.claude.com",
@@ -11128,6 +11327,32 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Don’t Build Multi-Agents",
+   "url": "https://cognition.com/blog/dont-build-multi-agents",
+   "domain": "cognition.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Multi-Agents: What’s Actually Working",
+   "url": "https://cognition.com/blog/multi-agents-working",
+   "domain": "cognition.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },
@@ -11310,6 +11535,19 @@
     {
      "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
      "url": "https://raskell.io/articles/it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Designing Data-Intensive Applications",
+   "url": "https://dataintensive.net/",
+   "domain": "dataintensive.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },
@@ -11921,19 +12159,6 @@
     {
      "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
      "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Workflow Execution",
-   "url": "https://docs.temporal.io/workflow-execution",
-   "domain": "docs.temporal.io",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The Run Outlives the Process",
-     "url": "https://raskell.io/articles/the-run-outlives-the-process/"
     }
    ]
   },
@@ -12914,6 +13139,19 @@
   },
   {
    "kind": "link",
+   "title": "fallacies of distributed computing",
+   "url": "https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Final Fantasy VIII",
    "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VIII",
    "domain": "en.wikipedia.org",
@@ -13384,19 +13622,6 @@
    "kind": "link",
    "title": "Max Weber",
    "url": "https://en.wikipedia.org/wiki/Max_Weber",
-   "domain": "en.wikipedia.org",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "The River and the Canal",
-     "url": "https://raskell.io/articles/the-river-and-the-canal/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Microservices",
-   "url": "https://en.wikipedia.org/wiki/Microservices",
    "domain": "en.wikipedia.org",
    "reference": false,
    "cited_in": [
@@ -14435,19 +14660,6 @@
   },
   {
    "kind": "link",
-   "title": "Starlark",
-   "url": "https://github.com/bazelbuild/starlark",
-   "domain": "github.com",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "The River and the Canal",
-     "url": "https://raskell.io/articles/the-river-and-the-canal/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "The Starlark language specification",
    "url": "https://github.com/bazelbuild/starlark/blob/master/spec.md",
    "domain": "github.com",
@@ -14898,6 +15110,32 @@
     {
      "title": "Shiioo, Re-imagined, and the Home AI Lab It Runs On",
      "url": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "0001, the event log is the only state",
+   "url": "https://github.com/raskell-io/shiioo/blob/main/docs/adr/0001-event-log-is-the-only-state.md",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "0002, leases with fencing",
+   "url": "https://github.com/raskell-io/shiioo/blob/main/docs/adr/0002-leases-with-fencing.md",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },
@@ -15618,27 +15856,27 @@
   },
   {
    "kind": "link",
-   "title": "Kubernetes",
-   "url": "https://kubernetes.io/",
-   "domain": "kubernetes.io",
+   "title": "The Byzantine Generals Problem",
+   "url": "https://lamport.azurewebsites.net/pubs/byz.pdf",
+   "domain": "lamport.azurewebsites.net",
    "reference": true,
    "cited_in": [
     {
-     "title": "The River and the Canal",
-     "url": "https://raskell.io/articles/the-river-and-the-canal/"
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },
   {
    "kind": "link",
-   "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
-   "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+   "title": "an email in May 1987",
+   "url": "https://lamport.azurewebsites.net/pubs/distributed-system.txt",
    "domain": "lamport.azurewebsites.net",
    "reference": true,
    "cited_in": [
     {
-     "title": "CRDTs in Practice: What the Papers Do Not Tell You",
-     "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },
@@ -15977,6 +16215,19 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Microservices and the First Law of Distributed Objects",
+   "url": "https://martinfowler.com/articles/distributed-objects-microservices.html",
+   "domain": "martinfowler.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },
@@ -17048,6 +17299,19 @@
   },
   {
    "kind": "link",
+   "title": "In Search of an Understandable Consensus Algorithm",
+   "url": "https://raft.github.io/raft.pdf",
+   "domain": "raft.github.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Rainbow River",
    "url": "https://rainbowriver.raskell.io",
    "domain": "rainbowriver.raskell.io",
@@ -17789,19 +18053,6 @@
   },
   {
    "kind": "link",
-   "title": "wasmCloud",
-   "url": "https://wasmcloud.com/",
-   "domain": "wasmcloud.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The River and the Canal",
-     "url": "https://raskell.io/articles/the-river-and-the-canal/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "“How One Man Tried to Write Women Out of CRISPR, the Biggest Biotech Innovation in Decades”",
    "url": "https://web.archive.org/web/20261103080053/https://www.jezebel.com/how-one-man-tried-to-write-women-out-of-crispr-the-big-1753996281/",
    "domain": "web.archive.org",
@@ -18179,6 +18430,19 @@
   },
   {
    "kind": "link",
+   "title": "How we built our multi-agent research system",
+   "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Writing effective tools for agents, with agents",
    "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
    "domain": "anthropic.com",
@@ -18434,6 +18698,32 @@
     {
      "title": "Source Code Is the New Assembly",
      "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Sagas",
+   "url": "https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf",
+   "domain": "cs.cornell.edu",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Implementing Fault-Tolerant Services Using the State Machine Approach: A Tutorial",
+   "url": "https://www.cs.cornell.edu/fbs/publications/SMSurvey.pdf",
+   "domain": "cs.cornell.edu",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },

@@ -2,14 +2,14 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-07T12:43:46+00:00",
+ "generated": "2026-12-08T06:27:05+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 625,
-  "links": 2958,
+  "nodes": 626,
+  "links": 2984,
   "kinds": {
-   "article": 64,
+   "article": 65,
    "note": 84,
    "talk": 1,
    "dataset": 2,
@@ -24,12 +24,12 @@
    "hub": 6
   },
   "relations": {
-   "about": 1834,
+   "about": 1841,
    "broader": 252,
    "part_of": 15,
    "in_category": 8,
-   "links_to": 441,
-   "mentions": 146,
+   "links_to": 457,
+   "mentions": 149,
    "in_group": 35,
    "related": 8,
    "by": 72,
@@ -60,6 +60,18 @@
  },
  "nodes": [
   {
+   "id": "a:/articles/your-agents-are-a-cluster/",
+   "kind": "article",
+   "label": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+   "url": "https://raskell.io/articles/your-agents-are-a-cluster/",
+   "meta": "2026-12-08 · 40 min",
+   "description": "Talks and books now sell multi-agent design as a new discipline. Its failures, its patterns, and its orchestration layers are decades old.",
+   "date": "2026-12-08",
+   "minutes": 40,
+   "markdown": "https://raskell.io/articles/your-agents-are-a-cluster.md",
+   "degree": 24
+  },
+  {
    "id": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
    "kind": "article",
    "label": "Lucky Every Time",
@@ -83,7 +95,7 @@
    "date": "2026-12-03",
    "minutes": 17,
    "markdown": "https://raskell.io/articles/the-run-outlives-the-process.md",
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "a:/articles/the-spec-the-agent-does-not-write/",
@@ -197,7 +209,7 @@
    "date": "2026-11-19",
    "minutes": 28,
    "markdown": "https://raskell.io/articles/almost-irrelevant.md",
-   "degree": 34
+   "degree": 35
   },
   {
    "id": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
@@ -210,7 +222,7 @@
    "updated": "2026-12-01",
    "minutes": 24,
    "markdown": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal.md",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "a:/articles/the-solo-stack-elixir-and-phoenix/",
@@ -222,7 +234,7 @@
    "date": "2026-11-19",
    "minutes": 18,
    "markdown": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix.md",
-   "degree": 19
+   "degree": 20
   },
   {
    "id": "a:/articles/building-it-intelligence/",
@@ -274,7 +286,7 @@
    "date": "2026-11-12",
    "minutes": 14,
    "markdown": "https://raskell.io/articles/evaluation-closes-the-loop.md",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "a:/articles/the-behavioural-turn/",
@@ -334,7 +346,7 @@
    "date": "2026-10-31",
    "minutes": 51,
    "markdown": "https://raskell.io/articles/the-river-and-the-canal.md",
-   "degree": 40
+   "degree": 41
   },
   {
    "id": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
@@ -434,7 +446,7 @@
    "date": "2026-10-20",
    "minutes": 15,
    "markdown": "https://raskell.io/articles/observability-is-not-logging.md",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "a:/articles/this-site-is-becoming-a-map/",
@@ -578,7 +590,7 @@
    "date": "2026-06-02",
    "minutes": 19,
    "markdown": "https://raskell.io/articles/what-an-agent-actually-is.md",
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "a:/articles/the-field-exists-now/",
@@ -674,7 +686,7 @@
    "date": "2026-04-16",
    "minutes": 19,
    "markdown": "https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management.md",
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "a:/articles/why-we-built-a-haskell-package-manager-in-rust/",
@@ -747,7 +759,7 @@
    "date": "2026-03-13",
    "minutes": 23,
    "markdown": "https://raskell.io/articles/archipelag-io-distributed-compute-from-mining-rigs-to-open-beta.md",
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "a:/articles/how-ai-makes-bare-metal-viable-again/",
@@ -760,7 +772,7 @@
    "updated": "2026-03-08",
    "minutes": 29,
    "markdown": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again.md",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "a:/articles/edge-systems-are-the-new-backend/",
@@ -773,7 +785,7 @@
    "updated": "2026-03-08",
    "minutes": 30,
    "markdown": "https://raskell.io/articles/edge-systems-are-the-new-backend.md",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "a:/articles/looking-back-on-2025/",
@@ -928,7 +940,7 @@
    "description": "Turn structures from German-style board games, read as agent architectures: role selection, worker placement, auctions, deck-building, automa.",
    "date": "2026-11-21",
    "markdown": "https://raskell.io/notes/board-games-already-solved-agent-coordination.md",
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "a:/notes/bureaucracy-separates-people-from-consequences/",
@@ -1258,7 +1270,7 @@
    "description": "Each new layer in computing makes one thing predictable and pushes the uncertainty somewhere else. The useful question about a new layer is where it went.",
    "date": "2026-11-11",
    "markdown": "https://raskell.io/notes/every-layer-moves-the-uncertainty.md",
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "a:/notes/determinism-is-what-intelligence-leaves-behind/",
@@ -1864,11 +1876,11 @@
    "kind": "tag",
    "label": "Agent harness",
    "url": "https://raskell.io/tags/agent-harness/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 7 pages",
    "description": "The software around a model that turns it into an agent: the loop, the action surface, typed contracts, state, and how much of it is ordinary code.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 13
+   "pages": 7,
+   "degree": 14
   },
   {
    "id": "t:agent-identity",
@@ -1897,11 +1909,11 @@
    "kind": "tag",
    "label": "Agents",
    "url": "https://raskell.io/tags/agents/",
-   "meta": "Concept · 51 pages",
+   "meta": "Concept · 52 pages",
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
-   "pages": 51,
-   "degree": 73
+   "pages": 52,
+   "degree": 74
   },
   {
    "id": "t:ai-alignment",
@@ -1941,11 +1953,11 @@
    "kind": "tag",
    "label": "AI platforms",
    "url": "https://raskell.io/tags/ai-platforms/",
-   "meta": "Domain · 12 pages",
+   "meta": "Domain · 13 pages",
    "description": "The shared foundation an organisation builds AI on: model gateways, agent runtimes, governance, observability, and the operating model around them.",
    "topic_kind": "domain",
-   "pages": 12,
-   "degree": 16
+   "pages": 13,
+   "degree": 17
   },
   {
    "id": "t:applied-security",
@@ -2216,11 +2228,11 @@
    "kind": "tag",
    "label": "Determinism",
    "url": "https://raskell.io/tags/determinism/",
-   "meta": "Concept · 11 pages",
+   "meta": "Concept · 12 pages",
    "description": "Machines and institutions that do the same thing every time, what that sameness is worth, and where it breaks against an open world.",
    "topic_kind": "concept",
-   "pages": 11,
-   "degree": 14
+   "pages": 12,
+   "degree": 15
   },
   {
    "id": "t:developer-tooling",
@@ -2238,22 +2250,22 @@
    "kind": "tag",
    "label": "Distributed systems",
    "url": "https://raskell.io/tags/distributed-systems/",
-   "meta": "Domain · 5 pages",
+   "meta": "Domain · 6 pages",
    "description": "Replication, coordination, and consistency across machines that fail independently.",
    "topic_kind": "domain",
-   "pages": 5,
-   "degree": 19
+   "pages": 6,
+   "degree": 20
   },
   {
    "id": "t:durable-execution",
    "kind": "tag",
    "label": "Durable execution",
    "url": "https://raskell.io/tags/durable-execution/",
-   "meta": "Technology · 6 pages",
+   "meta": "Technology · 7 pages",
    "description": "Workflow engines that keep long-running processes alive through crashes and deployments, with a journal of every step: Temporal, Restate and their kin.",
    "topic_kind": "technology",
-   "pages": 6,
-   "degree": 10
+   "pages": 7,
+   "degree": 11
   },
   {
    "id": "t:economics",
@@ -3228,11 +3240,11 @@
    "kind": "tag",
    "label": "Reliability",
    "url": "https://raskell.io/tags/reliability/",
-   "meta": "Domain · 4 pages",
+   "meta": "Domain · 5 pages",
    "description": "Failure modes, operability, and keeping systems up when the inputs and the dependencies misbehave.",
    "topic_kind": "domain",
-   "pages": 4,
-   "degree": 14
+   "pages": 5,
+   "degree": 15
   },
   {
    "id": "t:religion",
@@ -3895,7 +3907,7 @@
    "description": "Decentralized AI compute: AI jobs run on a network of community-operated GPU hosts. Jobs prefer nearby hosts and a preferred region, and every job records where it ran; strict regi…",
    "slug": "archipelag-io",
    "status": "live",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "p:cyanea",
@@ -3972,7 +3984,7 @@
    "description": "A virtual company of AI agents on your Mac, run from your phone. Claude Code, Codex and local models work in their own branches; a rules file decides what they may do alone, the re…",
    "slug": "shiioo",
    "status": "dev",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "p:aqueduct",
@@ -3983,7 +3995,7 @@
    "description": "A durable execution engine in Rust, built for the procedures agents write and people approve. Every step is journaled before it counts, so a run survives crashes, restarts and week…",
    "slug": "aqueduct",
    "status": "early",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "p:refrakt",
@@ -7442,6 +7454,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "t:agent-harness",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-zookeeper/",
    "target": "t:agent-harness",
    "rel": "about"
@@ -7530,6 +7547,11 @@
    "source": "t:agent-protocols",
    "target": "t:open-standards",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "t:agents",
+   "rel": "about"
   },
   {
    "source": "a:/articles/the-run-outlives-the-process/",
@@ -7909,6 +7931,11 @@
   {
    "source": "a:/articles/notes-from-rsac-2026/",
    "target": "t:ai-for-ops",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "t:ai-platforms",
    "rel": "about"
   },
   {
@@ -8657,6 +8684,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "t:determinism",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/trust-is-earned-by-sameness/",
    "target": "t:determinism",
    "rel": "about"
@@ -8772,6 +8804,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "t:distributed-systems",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/the-solo-stack-elixir-and-phoenix/",
    "target": "t:distributed-systems",
    "rel": "about"
@@ -8794,6 +8831,11 @@
   {
    "source": "a:/articles/edge-systems-are-the-new-backend/",
    "target": "t:distributed-systems",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "t:durable-execution",
    "rel": "about"
   },
   {
@@ -11497,6 +11539,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "t:reliability",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/the-run-outlives-the-process/",
    "target": "t:reliability",
    "rel": "about"
@@ -12837,6 +12884,76 @@
    "rel": "in_category"
   },
   {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/the-run-outlives-the-process/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/almost-irrelevant/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/the-solo-stack-elixir-and-phoenix/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/evaluation-closes-the-loop/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/the-river-and-the-canal/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/observability-is-not-logging/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/what-an-agent-actually-is/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/what-sixteen-ai-agents-taught-me-about-management/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/archipelag-io-distributed-compute-from-mining-rigs-to-open-beta/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/how-ai-makes-bare-metal-viable-again/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/edge-systems-are-the-new-backend/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/notes/board-games-already-solved-agent-coordination/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/notes/every-layer-moves-the-uncertainty/",
+   "rel": "links_to"
+  },
+  {
    "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
    "target": "a:/articles/review-a-brief-history-of-intelligence/",
    "rel": "links_to"
@@ -14023,6 +14140,11 @@
   },
   {
    "source": "a:/articles/what-sixteen-ai-agents-taught-me-about-management/",
+   "target": "a:/articles/your-agents-are-a-cluster/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/what-sixteen-ai-agents-taught-me-about-management/",
    "target": "a:/articles/how-i-work-these-days/",
    "rel": "links_to"
   },
@@ -14159,6 +14281,11 @@
   {
    "source": "a:/notes/goat-films/",
    "target": "a:/notes/goat-games/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/board-games-already-solved-agent-coordination/",
+   "target": "a:/articles/your-agents-are-a-cluster/",
    "rel": "links_to"
   },
   {
@@ -15042,6 +15169,11 @@
    "rel": "links_to"
   },
   {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "p:archipelag-io",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/articles/the-solo-stack-elixir-and-phoenix/",
    "target": "p:archipelag-io",
    "rel": "mentions"
@@ -15392,6 +15524,11 @@
    "rel": "mentions"
   },
   {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "p:shiioo",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/articles/almost-irrelevant/",
    "target": "p:shiioo",
    "rel": "mentions"
@@ -15424,6 +15561,11 @@
   {
    "source": "a:/talks/iat-13-basel/",
    "target": "p:shiioo",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "p:aqueduct",
    "rel": "mentions"
   },
   {
