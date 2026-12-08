@@ -3,7 +3,7 @@ title = "The mascot"
 description = "The rascal in raskell is a tanuki: the Japanese raccoon dog, a shapeshifter and trickster in folklore, and the face in this site's mark."
 +++
 
-{{ mascot_egg(alt="The raskell mascot: an orange tanuki with a teal backpack", count="Disguise {n} of 8", last="Eight. The fox only has seven.") }}
+{{ mascot_egg(alt="The raskell mascot: an orange tanuki with a teal backpack", count="Disguise {n} of 8", last="Eight. The fox only has seven.", secret="Nine. Nobody counts the new one.") }}
 
 The name of this site is three words folded into one: rascal, Haskell, and Raffael. This page is about the first. The rascal is a tanuki.
 
@@ -15,12 +15,13 @@ In Japanese folklore the tanuki is a shapeshifter and a trickster, the *bake-dan
 
 ## On this site {#here}
 
-The tanuki shows up in two forms.
+The tanuki shows up in three forms.
 
 - **The mark** is its face in one colour, in the header of every page. It blinks and looks around.
 - **The mascot** is the whole animal, orange, with a teal backpack, for places that have room for a character.
+- **The companion** is the tanuki in its newest disguise, a small white robot, in the corner of every page. It is the robot from the pictures at the top of some articles, and its disguise is as poor as the others: the ears poke through the helmet, the fur shows at the neck, and the striped tail hangs out behind. Click it, or press /, to search the site. On this page it is the ninth disguise, the one the saying does not count.
 
-Files of both, and the terms for using them, are on the [brand page](@/brand.md#mascot).
+Files of the mark and the mascot, and the terms for using them, are on the [brand page](@/brand.md#mascot).
 
 ## The other two words {#name}
 

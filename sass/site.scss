@@ -609,3 +609,27 @@ svg.chart {
 .tiles li .tile-art + strong { display: block; margin-bottom: 0.35rem; color: var(--ink); font-size: 1.08rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.25; }
 :root[data-theme="dark"] .tiles .tile-art { filter: brightness(0.78) saturate(0.85); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tiles .tile-art { filter: brightness(0.78) saturate(0.85); } }
+
+// The companion: the tanuki in its robot disguise, bottom right (templates/partials/body_end.html, static/js/companion.js).
+.companion { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; pointer-events: none; }
+.companion[hidden] { display: none; }
+.companion.is-arriving .companion__bot { animation: companion-arrive .6s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes companion-arrive { from { transform: translateY(120%); } to { transform: none; } }
+.companion__bot { pointer-events: auto; display: block; width: 72px; height: 72px; color: var(--ink); border-radius: 50%; -webkit-tap-highlight-color: transparent; transition: transform .2s ease; }
+.companion__bot canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+.companion__bot:hover { transform: translateY(-2px); }
+.companion__bot:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.companion__say { position: relative; margin: 0 .4rem 0 0; max-width: 15rem; padding: .55rem .8rem; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: .9rem .9rem .25rem .9rem; background: var(--paper); color: var(--ink); font-size: .85rem; line-height: 1.35;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 12%, transparent); opacity: 0; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; }
+.companion__say.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.companion__say a { color: inherit; }
+.companion-switch { margin-inline-start: 0.5rem; }
+@media (max-width: 640px) {
+  .companion { right: .6rem; bottom: .6rem; }
+  .companion__bot { width: 48px; height: 48px; }
+  .companion__say { max-width: 60vw; font-size: .8rem; }
+}
+@media (max-width: 48rem) { .companion-switch { margin-inline-start: 0; } }
+@media (prefers-reduced-motion: reduce) { .companion__bot, .companion__say { transition: none; } .companion__bot:hover { transform: none; } .companion.is-arriving .companion__bot { animation: none; } }
+@media print { .companion { display: none; } }

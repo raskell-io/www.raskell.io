@@ -1,9 +1,10 @@
-{#- The animated mascot, for the mascot page: {{ mascot_egg(alt="...", count="Disguise {n} of 8", last="...") }}.
+{#- The animated mascot, for the mascot page: {{ mascot_egg(alt="...", count="Disguise {n} of 8", last="...", secret="...") }}.
     A pixel tanuki drawn in code on a 48x48 grid: it breathes, swishes its tail, blinks, follows the pointer with its
     eyes, waves when the pointer arrives, and falls asleep when left alone. A click (or Enter) drops a leaf on its head
     and it changes, in a puff, into one of eight disguises, after the saying that the fox has seven and the tanuki
     eight: a teakettle (the Bunbuku Chagama), a lantern, a sake bottle, a rock, a straw hat, a book, a daruma, and last
-    a fox. The tail and the feet always give it away. `count` and `last` are the lines shown under it, in the page's
+    a fox. One more click gives a ninth that the saying does not count: a robot, the same one that keeps the corner of
+    every page. The tail and the feet always give it away. `count`, `last`, and `secret` (the ninth) are the lines shown under it, in the page's
     language; {n} is the number of the disguise. Without motion (prefers-reduced-motion) it stands still, and the
     disguises still change. -#}
 <div class="tanuki-egg">
@@ -24,7 +25,7 @@
   var root = document.currentScript.previousElementSibling.previousElementSibling;
   var btn = root.querySelector("button"), cv = root.querySelector("canvas"), say = root.querySelector(".tanuki-egg__say");
   var ctx = cv.getContext("2d"), W = 48, H = 48, img = ctx.createImageData(W, H), g = new Uint8Array(W * H);
-  var count = {{ count | json_encode | safe }}, last = {{ last | json_encode | safe }};
+  var count = {{ count | json_encode | safe }}, last = {{ last | json_encode | safe }}, secret = {{ secret | default(value=last) | json_encode | safe }};
   var rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Palette: index 0 is transparent; 9, the ground shadow, takes the text colour at low alpha.
@@ -198,7 +199,32 @@
       pix(["xxx", "x.x", ".x."], 26, 28, 1);
       pix(["xx"], 23, 33, 13);
     },
-    function fox(o) { tanuki({ fox: true, bob: o.bob, hb: o.bob, tail: .7 + o.sw, eyes: "open", lx: 0, ly: 0 }); }
+    function fox(o) { tanuki({ fox: true, bob: o.bob, hb: o.bob, tail: .7 + o.sw, eyes: "open", lx: 0, ly: 0 }); },
+    function robot(o) {
+      // The ninth, which the saying does not count: a robot, as sloppy as the rest. The ears poke through the
+      // helmet, the fur shows at the neck, and the tail and the feet give it away. The same robot keeps the corner
+      // of every page (static/js/companion.js).
+      var b = o.bob;
+      shadow(11); tail(32, 41, 1.05 + o.sw, false); feet(44);
+      var e1 = part(tri(12, 15 + b, 14, 4 + b, 21, 11 + b), 2);
+      fill(tri(14.3, 13 + b, 15, 7.5 + b, 18.8, 11.5 + b), 4, e1);
+      var e2 = part(tri(36, 15 + b, 34, 4 + b, 27, 11 + b), 2);
+      fill(tri(33.7, 13 + b, 33, 7.5 + b, 29.2, 11.5 + b), 4, e2);
+      var bd = part(ell(24, 36, 8.5, 7.5), 17);
+      fill(ell(20.5, 33, 2.6, 1.6, -.4), 8, bd);
+      part(ell(24, 37, 2, 2), 16);
+      part(box(20, 28 + b, 28, 30 + b), 2, true);
+      part(ell(15.4, 36, 2.2, 3.2, .25), 17);
+      part(ell(32.6, 36, 2.2, 3.2, -.25), 17);
+      part(cap(24, 12 + b, 26.5, 7 + b, .5), 1, true);
+      part(ell(27, 6 + b, 1.7, 1.7), 16);
+      var hd = part(ell(24, 20 + b, 11, 9), 17);
+      fill(ell(18.5, 15.5 + b, 3.6, 1.6, -.35), 8, hd);
+      part(ell(24, 21 + b, 7.5, 5), 1, true);
+      part(ell(12.8, 21 + b, 1.8, 3), 16); part(ell(35.2, 21 + b, 1.8, 3), 16);
+      pix([".xx.", "x..x"], 19, 20 + b, 8); pix([".xx.", "x..x"], 25, 20 + b, 8);
+      pix(["x.x", ".x."], 23, 24 + b, 4);
+    }
   ];
 
   function puff(p) {
@@ -245,10 +271,10 @@
     else if (mode === "leaf") { o.ly = -1; o.lx = 0; o.eyes = "open"; o.leaf = Math.round(-4 + Math.min(1, e / 400) * (10 + hb)); tanuki(o); }
     else if (mode === "out" || mode === "in") {
       var p = e / 500, show = mode === "out" ? p > .5 : p < .5;
-      if (show) GUISES[(n - 1) % 8]({ bob: 0, sw: sw }); else { o.leaf = mode === "out" ? 6 + hb : null; tanuki(o); }
+      if (show) GUISES[(n - 1) % 9]({ bob: 0, sw: sw }); else { o.leaf = mode === "out" ? 6 + hb : null; tanuki(o); }
       puff(p);
     } else if (mode === "guise") {
-      GUISES[(n - 1) % 8]({ bob: rm ? 0 : (e < 600 ? Math.floor(e / 150) % 2 : 0), sw: sw });
+      GUISES[(n - 1) % 9]({ bob: rm ? 0 : (e < 600 ? Math.floor(e / 150) % 2 : 0), sw: sw });
     } else tanuki(o);
     var d = img.data;
     for (var i = 0; i < g.length; i++) {
@@ -271,8 +297,8 @@
     var now = performance.now(); lastAct = now;
     if (mode === "sleep") { go("wake"); return; }
     if (mode !== "idle" && mode !== "wave") return;
-    n = n % 8 + 1;
-    say.textContent = n === 8 ? last : count.replace("{n}", n);
+    n = n % 9 + 1;
+    say.textContent = n === 9 ? secret : n === 8 ? last : count.replace("{n}", n);
     go("leaf");
   });
   btn.addEventListener("pointerenter", function () {

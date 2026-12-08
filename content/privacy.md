@@ -29,6 +29,10 @@ Cloudflare is based in the United States, so this processing can happen outside 
 If you pick light or dark mode in the footer, your browser remembers the choice in its local storage. It
 stays on your device and is never sent to the site. Clearing your browser data removes it.
 
+The [mascot](@/mascot.md) in the corner keeps two notes there in the same way: how many pages you have looked
+at, counting only to three, so that it does not jump out on the first one, and whether you switched it off in the
+footer. Neither leaves your device.
+
 ## If you contact me
 
 If you write to me, I use your name, address, and message only to reply, and I do not pass them on.

@@ -1,3 +1,4 @@
+{%- import "macros/i18n.html" as i18n -%}
 {#- Site hook, included at the end of <body> by the seijaku base layout. -#}
 {#- The homepage in every language: / and /<lang>/. -#}
 {%- if section is defined %}{% set lang_home = "/" ~ section.lang ~ "/" %}{% endif %}
@@ -6,3 +7,70 @@
 {%- endif %}
 {#- WebMCP tools for in-browser agents; the bundle loads only when a model context exists. -#}
 <script>(function(){if(!(document.modelContext||navigator.modelContext)){return}var s=document.createElement("script");s.src={{ get_url(path='js/webmcp.js', cachebust=true) | json_encode | safe }};s.async=true;document.head.appendChild(s)})();</script>
+{#- The companion: the tanuki in its robot disguise, bottom right on every page (static/js/companion.js). It comes out
+    after a visitor has looked at a few pages, talks now and then, opens search on a click, and can be switched off
+    with a button the script adds to the footer. Its lines are interface labels, translated in config.toml. -#}
+{%- set c_lang = here_lang | default(value=config.default_language) %}
+{%- set c_label = i18n::t(text="Search the site", lang=c_lang, config=config) | trim %}
+{%- set c_href = i18n::url(path="/search/", lang=c_lang, base=config.default_language) | trim %}
+{%- set c_map = i18n::url(path="/map/", lang=c_lang, base=config.default_language) | trim %}
+{%- set c_mins = 0 %}{% if page is defined and page.reading_time %}{% set c_mins = page.reading_time %}{% endif %}
+{%- if page is defined and page.lang == "zh" %}{% set c_chars = page.content | striptags | length %}{% set c_mins = c_chars / 450 %}{% set c_mins = c_mins | round(method="ceil") | int %}{% endif %}{#- as the meta table counts it -#}
+{%- set c_read = i18n::t(text="{n} minutes. I will wait.", lang=c_lang, config=config) | trim | replace(from="{n}", to=c_mins ~ "") %}
+{#- Tips: what the companion can point to from here, worked out at build time from the page itself (its first topic,
+    the pages before and after it, the book it draws on, its place on the map). No model is involved; the script only
+    picks among these. A translated page takes topics and books from its original. -#}
+{%- set_global c_tips = [] %}
+{%- set c_base = config.default_language %}
+{%- if page is defined %}
+  {%- set c_src = page %}
+  {%- set c_rel = page.relative_path %}
+  {%- if page.lang != c_base and (c_rel is starting_with("articles/") or c_rel is starting_with("notes/") or c_rel is starting_with("talks/") or c_rel is starting_with("data/")) %}{% set c_src = get_page(path=c_rel | replace(from="." ~ page.lang ~ ".md", to=".md")) %}{% endif %}
+  {%- set c_tags = c_src.taxonomies.tags | default(value=[]) %}
+  {%- if c_tags | length > 0 %}
+    {%- set c_slug = c_tags | first %}
+    {%- set c_term = get_taxonomy_term(kind="tags", term=c_slug, lang=c_base, required=false) %}
+    {%- if c_term and c_term.pages | length > 2 %}
+      {%- set c_vocab = load_data(path="data/tags.toml") %}
+      {%- set c_fallback = c_slug %}{% if c_slug in c_vocab %}{% set c_fallback = c_vocab[c_slug].name %}{% endif %}
+      {%- set c_tname = i18n::topic(slug=c_slug, field="name", fallback=c_fallback, lang=c_lang, base=c_base) | trim %}
+      {%- set c_n = c_term.pages | length - 1 %}
+      {%- set c_t = i18n::t(text="More on {topic}: {n} pages.", lang=c_lang, config=config) | trim | replace(from="{topic}", to=c_tname) | replace(from="{n}", to=c_n ~ "") %}
+      {%- set j_k = "topic" | json_encode %}{% set j_t = c_t %}{% set j_t = j_t | json_encode %}{% set j_h = i18n::topic_url(slug=c_slug, lang=c_lang, base=c_base) | trim %}{% set j_h = j_h | json_encode %}{% set_global c_tips = c_tips | concat(with='{"k":' ~ j_k ~ ',"t":' ~ j_t ~ ',"href":' ~ j_h ~ '}') %}
+    {%- endif %}
+  {%- endif %}
+  {%- set c_work = "" %}
+  {%- if c_src.extra.review %}{% set c_work = c_src.extra.review %}{% elif c_src.extra.reads %}{% set c_work = c_src.extra.reads | first %}{% endif %}
+  {%- if c_work %}
+    {%- set c_log = load_data(path="data/reading.toml") %}
+    {%- for w in c_log.works %}{% if w.id == c_work %}
+      {%- set c_t = i18n::t(text="This one draws on {title}, from my reading log.", lang=c_lang, config=config) | trim | replace(from="{title}", to=w.title) %}
+      {%- set c_rh = i18n::url(path="/reading/", lang=c_lang, base=c_base) | trim %}
+      {%- set j_k = "book" | json_encode %}{% set j_t = c_t %}{% set j_t = j_t | json_encode %}{% set j_h = c_rh ~ "#" ~ w.id %}{% set j_h = j_h | json_encode %}{% set_global c_tips = c_tips | concat(with='{"k":' ~ j_k ~ ',"t":' ~ j_t ~ ',"href":' ~ j_h ~ '}') %}
+    {%- endif %}{% endfor %}
+  {%- endif %}
+  {%- for c_near in [page.lower, page.higher] %}{% if c_near and c_near.title and not c_near.draft %}
+    {%- set c_d1 = 0 %}{% set c_d0 = 0 %}{% if c_near.date and page.date %}{% set c_d1 = c_near.date | date(format="%Y%m%d") | int %}{% set c_d0 = page.date | date(format="%Y%m%d") | int %}{% endif %}
+    {%- if c_d1 < c_d0 %}{% set c_k = "Before this one: {title}" %}{% set c_kind = "before" %}{% elif c_d1 > c_d0 %}{% set c_k = "After this one: {title}" %}{% set c_kind = "after" %}{% else %}{% set c_k = "From the same day: {title}" %}{% set c_kind = "near" %}{% endif %}
+    {%- set c_t = i18n::t(text=c_k, lang=c_lang, config=config) | trim | replace(from="{title}", to=c_near.title) %}
+    {%- set j_k = c_kind | json_encode %}{% set j_t = c_t %}{% set j_t = j_t | json_encode %}{% set j_h = c_near.permalink %}{% set j_h = j_h | json_encode %}{% set_global c_tips = c_tips | concat(with='{"k":' ~ j_k ~ ',"t":' ~ j_t ~ ',"href":' ~ j_h ~ '}') %}
+  {%- endif %}{% endfor %}
+  {%- if c_src.relative_path is starting_with("articles/") or c_src.relative_path is starting_with("notes/") or c_src.relative_path is starting_with("talks/") or c_src.relative_path is starting_with("data/") %}
+  {%- set j_k = "map" | json_encode %}{% set j_t = i18n::t(text="Here is this page on the map.", lang=c_lang, config=config) | trim %}{% set j_t = j_t | json_encode %}{% set j_h = c_map ~ "#a:" ~ c_src.path %}{% set j_h = j_h | json_encode %}{% set_global c_tips = c_tips | concat(with='{"k":' ~ j_k ~ ',"t":' ~ j_t ~ ',"href":' ~ j_h ~ '}') %}
+  {%- endif %}
+{%- elif section is defined %}
+  {%- set c_pages = section.pages | default(value=[]) %}
+  {%- set c_listing = false %}{% if section.relative_path is starting_with("articles/") or section.relative_path is starting_with("notes/") or section.relative_path is starting_with("talks/") or section.relative_path is starting_with("data/") %}{% set c_listing = true %}{% endif %}
+  {%- if not c_listing %}{% set c_arts = get_section(path="articles/_index.md") %}{% set c_pages = c_arts.pages %}{% endif %}
+  {%- if c_pages | length > 0 %}{% set c_first = c_pages | first %}{% set c_ft = c_first.title %}{% set c_fl = c_first.permalink %}{% for tr in c_first.translations %}{% if tr.lang == c_lang %}{% set c_ft = tr.title %}{% set c_fl = tr.permalink %}{% endif %}{% endfor %}
+    {%- set c_t = i18n::t(text="The newest piece: {title}", lang=c_lang, config=config) | trim | replace(from="{title}", to=c_ft) %}
+    {%- set j_k = "newest" | json_encode %}{% set j_t = c_t %}{% set j_t = j_t | json_encode %}{% set j_h = c_fl %}{% set j_h = j_h | json_encode %}{% set_global c_tips = c_tips | concat(with='{"k":' ~ j_k ~ ',"t":' ~ j_t ~ ',"href":' ~ j_h ~ '}') %}
+  {%- endif %}
+  {%- set j_k = "start" | json_encode %}{% set j_t = i18n::t(text="New here? Start with these.", lang=c_lang, config=config) | trim %}{% set j_t = j_t | json_encode %}{% set j_h = i18n::url(path="@/start-here.md", lang=c_lang, base=c_base) | trim %}{% set j_h = j_h | json_encode %}{% set_global c_tips = c_tips | concat(with='{"k":' ~ j_k ~ ',"t":' ~ j_t ~ ',"href":' ~ j_h ~ '}') %}
+{%- endif %}
+<script type="application/json" id="companion-data">{"mins":{{ c_mins }},"tips":[{{ c_tips | join(sep=",") | safe }}],"map":{{ c_map | json_encode | safe }},"switch":{{ i18n::t(text="Mascot", lang=c_lang, config=config) | trim | json_encode | safe }},"switchTitle":{{ i18n::t(text="Show the mascot in the corner", lang=c_lang, config=config) | trim | json_encode | safe }},"greet":{{ i18n::t(text="Hello. You have been reading a while, so I came out.", lang=c_lang, config=config) | trim | json_encode | safe }},"read":{{ c_read | json_encode | safe }},"end":{{ i18n::t(text="That was all of it. The map has more.", lang=c_lang, config=config) | trim | json_encode | safe }},"wake":{{ i18n::t(text="I was not asleep.", lang=c_lang, config=config) | trim | json_encode | safe }},"lines":[{{ i18n::t(text="Press / and I will look it up.", lang=c_lang, config=config) | trim | json_encode | safe }},{{ i18n::t(text="Everything on this site is on one map.", lang=c_lang, config=config) | trim | json_encode | safe }},{{ i18n::t(text="Nobody can tell I am a tanuki.", lang=c_lang, config=config) | trim | json_encode | safe }},{{ i18n::t(text="This is not a tail. It is a cable.", lang=c_lang, config=config) | trim | json_encode | safe }},{{ i18n::t(text="The fox only has seven disguises.", lang=c_lang, config=config) | trim | json_encode | safe }},{{ i18n::t(text="I have read every page here. Ask me.", lang=c_lang, config=config) | trim | json_encode | safe }}]}</script>
+<div class="companion" hidden>
+  <p class="companion__say" aria-hidden="true"></p>
+  <a class="companion__bot" href="{{ c_href | safe }}" aria-label="{{ c_label | safe }}" title="{{ c_label | safe }} (/)"><canvas width="48" height="48" aria-hidden="true"></canvas></a>
+</div>
+<script src="{{ get_url(path='js/companion.js', cachebust=true) | safe }}" defer></script>
