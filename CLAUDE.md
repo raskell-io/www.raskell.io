@@ -10,6 +10,8 @@
   register, validate, generate, look at every sink, commit in the right order.
 - The `images` skill (`.claude/skills/images/`) covers every picture that goes on the site: article heroes
   (`mise run hero`), review cards, photos in articles and in the gallery, covers, and the media kit.
+- The `chatgpt-image` skill (`.claude/skills/chatgpt-image/`) generates a hero, review card, or post picture in ChatGPT
+  through the Chrome extension, with an existing hero uploaded as the style reference; it lists the site's aesthetics.
 - The `social` skill (`.claude/skills/social/`) drafts, checks, and posts what the site says on X and LinkedIn:
   `x-<slug>.md` and `linkedin-<slug>.md` in the repo root, `mise run social-check`, `mise run x-post`. Nothing is
   posted before the author has read the draft and said so.
