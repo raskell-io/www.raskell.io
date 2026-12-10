@@ -27,7 +27,7 @@ Every kind of content has exactly one source of truth.
 | Kind | Register | Required | Notes |
 |---|---|---|---|
 | Article | `content/articles/<slug>.md` | title, date, description (under 160 chars), `tags` | `extra.image` (hero), `extra.cover`, and `extra.hero`, all three written by `mise run hero <slug> <picture>`, optional |
-| Review | an article (or note) with `extra.review = "<work-id>"` and `categories = ["reviews"]` | the work in `data/reading.toml` with `status = "read"`, `finished`, `rating` | `mise run review <work-id>` scaffolds it |
+| Review | an article (or note) with `extra.review = "<work-id>"` and `categories = ["reviews"]` | the work in `data/reading.toml` with `status = "read"`, `finished`, `rating` | `mise run review <work-id>` scaffolds it; a hand-made review card goes in `extra.og_image` (`static/review-<id>.png`, 1200x630) with an AVIF copy beside it, which the post lists and the home page cards show |
 | Note | `content/notes/<slug>.md` | title, date, description, `tags` | no image, cover, or series; a paragraph or a page |
 | Talk | `content/talks/<slug>.md` with `template = "slide-deck.html"` | title, date, description, `extra.event`, `extra.venue`, `extra.event_url` | slides are HTML sections; assets in `static/talks/<slug>/`; add a card to `content/speaking.md` |
 | Dataset | `content/data/<slug>.md` beside its file `static/data/<slug>.json` | title, date, description (under 160 chars), `tags`, `extra.file` (`"data/<slug>.json"`, a path under `static/`), `extra.licence` | `extra.licence_url`, `extra.sources = [{ title, author, publisher, year, isbn, url }]`, `extra.reads`, `extra.counts` (top-level arrays to count), `updated` when the data changes; served at `/data/<slug>/` and `/data/<slug>.json`; listed on `/data/` |
@@ -101,7 +101,7 @@ external memory, legibility). Ideas are what make the map interesting.
    references in links.json and search.
 4. If the article discusses a work from the reading log without reviewing it, add `reads = ["<id>"]`
    under `[extra]`.
-5. Hero image: `mise run hero <slug> <picture>` takes one picture (3:1, at least 1440 px wide; anything else is
+5. Hero image (also the article's thumbnail in post lists and on the home page cards): `mise run hero <slug> <picture>` takes one picture (3:1, at least 1440 px wide; anything else is
    cropped to 3:1 around `--focus`) and writes `static/<slug>.png` and `.avif` at 1440x480 with the raskell badge
    in a corner, the on-page cover `static/covers/<slug>.avif` without the badge, and `image`, `cover`, and
    `hero = "bleed"` in the front matter of the article and its translations. The badge goes where it suits the

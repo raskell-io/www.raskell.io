@@ -26,7 +26,7 @@ recipes; this skill is the order of work and the judgement the commands cannot m
 | Kind | Made with | Lands in |
 |---|---|---|
 | Article hero | `mise run hero <slug> <picture>` | `static/<slug>.png`, `.avif`, `static/covers/<slug>.avif`; `image`, `cover`, `hero` in the front matter |
-| Review card (book reviews) | a 1200x630 PNG the user makes | `static/review-<id>.png`, `og_image` in the review; it shows on the Start here cards |
+| Review card (book reviews) | a 1200x630 PNG the user makes, then `magick static/review-<id>.png -strip -quality 55 static/review-<id>.avif` | `static/review-<id>.png` and `.avif`, `og_image` in the review; the PNG is the social card and shows on the Start here cards, the AVIF is the review's thumbnail in post lists and its home page card (without it they fall back to the book cover) |
 | Photo in an article | `mise run photo <picture> <slug>-<what>`: 2:1, 1600 px, in the tritone, stripped | `static/<slug>-<what>.avif`, a `<figure>` in the body, and a block in `data/gallery.toml` with `graded = true` |
 | Gallery photo | recipe "A new photo" in `AGENTS.md` | `static/gallery/<id>.avif`, a block in `data/gallery.toml` |
 | Cover of a work | `mise run reading-covers <id>` | `static/covers/reading/` |
