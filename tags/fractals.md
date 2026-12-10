@@ -26,6 +26,7 @@ Self-similar patterns that repeat at every scale, from rivers and coastlines to 
 
 ## Notes
 
+- [A map of maps of people](https://raskell.io/notes/a-map-of-maps-of-people.md) (2026-12-10): INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them.
 - [Allocation is the same act at every scale](https://raskell.io/notes/allocation-is-the-same-act-at-every-scale.md) (2026-11-16): A person spending their time, a family choosing a school, a bank choosing a borrower: the same act of betting on the future with limited resources.
 - [The factory is the only permanent thing](https://raskell.io/notes/the-factory-is-the-only-permanent-thing.md) (2026-11-13): When making things gets cheap, you stop maintaining general-purpose machines and start producing purpose-built ones that are retired after the mission.
 - [Everything is a fractal](https://raskell.io/notes/everything-is-a-fractal.md) (2026-10-31): The idea I have carried longest: the same patterns recur at every scale. When something holds at three scales, it is usually something real about the world.

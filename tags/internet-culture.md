@@ -22,6 +22,11 @@ What people make of the internet among themselves: forums and imageboards, memes
 
 - [The River and the Canal](https://raskell.io/articles/the-river-and-the-canal.md) (2026-10-31): Agents explore the rugged world; workflows are what exploration leaves behind. Chess, StarCraft, a factory under the sea, and why I build an engine.
 
+## Notes
+
+- [Eight functions and a car](https://raskell.io/notes/eight-functions-and-a-car.md) (2026-12-10): Jung's eight cognitive functions, the plain names Personality Hacker gave them, and their car model: an INFJ with Perspectives at the wheel.
+- [A map of maps of people](https://raskell.io/notes/a-map-of-maps-of-people.md) (2026-12-10): INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them.
+
 ## Reading
 
 - [From Counterculture to Cyberculture](https://raskell.io/reading/#from-counterculture-to-cyberculture) (Fred Turner, backlog): How Stewart Brand and the Whole Earth network turned the counterculture into Silicon Valley's belief in networks.

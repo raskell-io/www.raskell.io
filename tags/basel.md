@@ -30,6 +30,7 @@ The city this site is written from, on the Rhine where Switzerland meets France 
 ## Notes
 
 - [Where I feel at home](https://raskell.io/notes/where-i-feel-at-home.md) (2026-12-10): Three cities I feel at home in, four places close to my soul, the Rhine I come from, and a globe to turn them on.
+- [A map of maps of people](https://raskell.io/notes/a-map-of-maps-of-people.md) (2026-12-10): INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them.
 
 ## Talks
 

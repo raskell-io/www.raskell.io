@@ -2,7 +2,7 @@
 title: "Personality types"
 kind: topic
 topic_kind: concept
-url: https://raskell.io/tags#personality-types
+url: https://raskell.io/tags/personality-types/
 graph_id: t:personality-types
 broader: [psychology]
 source: https://raskell.io/map.json
@@ -16,6 +16,11 @@ Typologies of character: Jung's types and cognitive functions, MBTI, the Enneagr
 ## Broader topics
 
 - [Psychology](https://raskell.io/tags/psychology.md): How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.
+
+## Notes
+
+- [Eight functions and a car](https://raskell.io/notes/eight-functions-and-a-car.md) (2026-12-10): Jung's eight cognitive functions, the plain names Personality Hacker gave them, and their car model: an INFJ with Perspectives at the wheel.
+- [A map of maps of people](https://raskell.io/notes/a-map-of-maps-of-people.md) (2026-12-10): INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them.
 
 ## Reading
 
