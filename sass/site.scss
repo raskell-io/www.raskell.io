@@ -534,7 +534,7 @@ svg.chart {
 // and over the land a heat map of the three cultures (blue for Europe, champagne for the Americas, rose for East
 // Asia). The main places are ink badges with their own icon (partials/globe_icons.html), so they read over any
 // heat. Without JavaScript only the lists and the caption show.
-.globe {
+figure.globe {
   margin-block: 2rem;
   --g-europe: #5b74d6; --g-americas: #e0a63f; --g-east-asia: #c9607e;
   --g-sea-hi: #eef8f7; --g-sea-lo: #bfdedd; --g-land: var(--paper); --g-ink: #13201f;
@@ -543,8 +543,8 @@ svg.chart {
   --g-europe: #8c9ff0; --g-americas: #e9bd70; --g-east-asia: #e07f9c;
   --g-sea-hi: #1b2a2b; --g-sea-lo: #0a1213; --g-land: #2a2f2e; --g-ink: #f4f0df;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .globe { @include globe-dark; } }
-:root[data-theme="dark"] .globe { @include globe-dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) figure.globe { @include globe-dark; } }
+:root[data-theme="dark"] figure.globe { @include globe-dark; }
 .globe__stage { display: none; }
 .globe.is-live .globe__stage { display: block; }
 .globe__stage { width: min(100%, 34rem); margin-inline: auto; touch-action: none; cursor: grab; user-select: none; }
