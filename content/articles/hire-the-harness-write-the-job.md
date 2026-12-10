@@ -1,13 +1,15 @@
 +++
 title = "Hire the Harness, Write the Job"
-date = 2026-12-12
-draft = true
+date = 2026-12-10
 description = "Coding agents have become general runtimes for work. A platform should rent the loop from one and build what the harness cannot: the record, the rules, the capacity."
 
 [taxonomies]
 tags = ["agent-harness", "agents", "ai-platforms", "ai-engineering", "developer-tooling", "agent-protocols", "abstraction"]
 
 [extra]
+hero = "bleed"
+cover = "covers/hire-the-harness-write-the-job.avif"
+image = "hire-the-harness-write-the-job.avif"
 author = "Raffael"
 in_short = [
   "A coding-agent harness such as Claude Code or Codex is a general runtime for work on a computer: it reads, searches, edits, runs and checks, and nothing in that list is specific to code.",
@@ -19,39 +21,9 @@ in_short = [
 ]
 +++
 
-<!--
-DRAFT NOTES (remove before publish)
-1. Date is a placeholder: the Tuesdays up to 2026-12-15 are taken (The Run Outlives the Process, Context Is King,
-   Your Agents Are a Cluster). Decide the slot; it sits naturally right after Your Agents Are a Cluster.
-2. Sources were read by research agents on 2026-11-28, not by hand. Before publishing, open each page and check
-   every quotation character by character. Lower confidence (reached through a fetch summary, not the raw page):
-   the Thoughtworks Radar ring and date, the Docker Agent sentence, Google's "harness-agnostic" line (not used),
-   the end of the /status changelog entry (not used).
-3. Shiioo facts come from the repository on 2026-11-28: docs/adr/0009-harness-first-runtimes.md,
-   docs/positioning.md, docs/design/deployment.md, crates/shiioo-runtime/src/harness/claude_code.rs.
-   The line counts for the two Shiioos are the ones published in "Shiioo, Re-imagined" (2026-10-30); recount.
-4. The occasion (a LinkedIn infographic by a page called "Claude Code Community") is described, not linked.
-   Its closing line is not Anthropic's wording; the article says so.
-4a. Second-hand or weak sources in "How the people who build them run them": Boris Cherny's January 2026 thread was
-   read through a Thread Reader mirror (quotes "surprisingly vanilla", "give Claude a way to verify its work"); find
-   the original posts and their date. The Every podcast transcript carried no date. The Anthropic Institute report
-   shows no date on the page (press dates it 4 June 2026). The Ramp post shows no date. Not used because unverified:
-   the YC interview (auto-captions), Lenny's Podcast, Steve Yegge's Gas Town (primary post could not be read).
-4b. Governance section sources (2026-11-28, research agent): Strands and Pydantic AI docs and Claude Code docs read
-   raw; Codex, LangGraph and most published statements through fetch summaries. EU AI Act Articles 12 and 14
-   came from artificialintelligenceact.eu through a summary: check the wording against EUR-Lex. The postponed
-   dates are from the adopted text PE-CONS 30/1/26 REV 1 (8 July 2026), Article 113; the Official Journal citation
-   (reportedly Regulation (EU) 2026/1744) could not be opened. Willison's auto-mode quote was stitched from two
-   summaries: verify it on the page.
-5. When "Your Agents Are a Cluster" and "The Run Outlives the Process" are published, link them from the
-   sections on agents talking to each other and on the record.
-6. Not done: hero prompt, Chinese and Korean translations, X and LinkedIn drafts.
-7. The repo figures for raskell.io (336 lines of AGENTS.md, three skills, 21 tasks) are from 2026-11-28.
--->
-
 In January I wrote 44,000 lines of Rust to give AI agents a place to work. It had a workflow engine, a skills registry, personas with roles and reporting lines, an approval board, and a policy engine. In October I replaced it with something half the size, and the sentence that made most of the old code unnecessary sits in a decision record: *"Harnesses are the primary employees."*
 
-This week a graphic went around LinkedIn that summarised a month of Claude Code releases and ended on the line that Claude Code is turning *"from a coding assistant into a programmable engineering runtime"*. The phrase is the author's, not Anthropic's; I could not find it in anything Anthropic has published. But the thought behind it is one I have been building on for a year, and by now it is close to consensus among the people who build these tools. This article is my attempt to state it as a design principle, with the alternatives beside it and the case against it taken seriously.
+At the end of November a graphic went around LinkedIn that summarised a month of Claude Code releases and ended on the line that Claude Code is turning *"from a coding assistant into a programmable engineering runtime"*. The phrase is the author's, not Anthropic's; I could not find it in anything Anthropic has published. But the thought behind it is one I have been building on for a year, and by now it is close to consensus among the people who build these tools. This article is my attempt to state it as a design principle, with the alternatives beside it and the case against it taken seriously.
 
 The principle: **an agent platform should bring its own harness, and build only what a harness cannot give itself.**
 
@@ -96,18 +68,18 @@ If the loop is general, the specialisation has to live somewhere else. It lives 
 
 Every part of that has a counterpart in a human job. The instruction file is the job description and the house rules. A skill is a procedure someone wrote down after doing it three times. A subagent is a colleague you hand a narrow question to, who comes back with an answer and not with their whole desk. A hook is a control that does not depend on anyone remembering it. The tool servers are the systems the role has access to.
 
-The formats matter more than they look. Claude Code's documentation says it *"can also read a repository's AGENTS.md files in place of CLAUDE.md"*; Codex's says it *"reads `AGENTS.md` files before doing any work"*. Skills in both follow the same open standard. So the job description is not written for one vendor's program. Most of it moves with you when you change the harness.
+The formats matter more than they look. Claude Code's documentation says it *"can also read a repository's `AGENTS.md` files in place of CLAUDE.md"*; Codex's says it *"reads `AGENTS.md` files before doing any work"*. Skills in both follow the same open standard. So the job description is not written for one vendor's program. Most of it moves with you when you change the harness.
 
-I run this site that way, and I did not plan it as an experiment. raskell.io has an `AGENTS.md` of 336 lines that says where every kind of content is registered and every place it has to reach, three skills of 70 to 100 lines each (for curating content, for images, for social posts), and 21 small tasks. Last week's article was checked, published, verified on the live site and announced by handing those files to a coding agent. There is no agent code in the repository at all: no loop, no tool definitions, no prompt templates in a programming language. What I maintain is the description of the work.
+I run this site that way, and I did not plan it as an experiment. raskell.io has an `AGENTS.md` of 352 lines that says where every kind of content is registered and every place it has to reach, four skills of 80 to 120 lines each (for curating content, for images, for generating pictures, for social posts), and 22 small tasks. [Always Has Been](/articles/your-agents-are-a-cluster/) was checked, published, verified on the live site and announced by handing those files to a coding agent. There is no agent code in the repository at all: no loop, no tool definitions, no prompt templates in a programming language. What I maintain is the description of the work.
 
 Running it without a person at the keyboard is one flag. This is how a platform starts the same harness as a subprocess:
 
 ```sh
 claude -p "Triage the claims in work/inbox and write a summary per claim." \
-  --output-format stream-json
+  --output-format stream-json --verbose
 ```
 
-Every line that comes back is one event as JSON: a model response, a tool call, a tool result, and at the end the outcome with its cost. Codex has the equivalent, in its own words: *"Non-interactive mode lets you run Codex from scripts (for example, continuous integration (CI) jobs) without opening the interactive TUI."* So do opencode, Gemini CLI, Amp, goose and Cursor's command-line agent. A harness without a scriptable mode is now the exception.
+Every line that comes back is one event as JSON: a model response, a tool call, a tool result, and a result message with the final answer and the running cost. Codex has the equivalent, in its own words: *"Non-interactive mode lets you run Codex from scripts (for example, continuous integration (CI) jobs) without opening the interactive TUI."* So do opencode, Gemini CLI, Amp, goose and Cursor's command-line agent. A harness without a scriptable mode is now the exception.
 
 ## Five designs, and who owns what
 
@@ -123,7 +95,7 @@ Every line that comes back is one event as JSON: a model response, a tool call, 
 
 Design 1 is where everyone starts, and where the handbook series on this site lives on purpose. Thorsten Ball's sentence about it still holds: *"It's an LLM, a loop, and enough tokens."*
 
-Design 4 is the one this article argues for when the question is a platform. Its clearest statement I have found in a product's documentation is Docker's, about its agent tool: *"The external CLI drives the coding loop while Docker Agent provides orchestration, hooks, permissions, and distribution."* Conductor says of itself that it *"runs the first-party Claude Code, Codex, Cursor, and OpenCode agents under the hood."* Herdr, a terminal workspace for agents, describes itself as running what you already run. Google's Agent Executor is a *"declarative orchestrator to run millions of autonomous agent workloads in a cluster"*, with the agent delivered as a container image. Different scales, the same split.
+Design 4 is the one this article argues for when the question is a platform. Its clearest statement I have found in a product's documentation is Docker's, about its agent tool: *"The external CLI drives the coding loop while Docker Agent provides orchestration, hooks, permissions, and distribution."* Conductor says of itself that it *"runs the first-party Claude Code, Codex, Cursor, OpenCode, Muse Code, and Antigravity agents under the hood."* Herdr, which calls itself *"the runtime your coding agents live on"*, promises that it *"runs what you already run"* and owns only their terminals. Google's Agent Executor is a *"declarative orchestrator to run millions of autonomous agent workloads in a cluster"*, with the agent delivered as a container image. Different scales, the same split.
 
 Design 5 is where the harness vendors themselves are heading, and it is what the graphic was really about.
 
@@ -133,19 +105,19 @@ Read as a direction and not as a feature list, the last months of Claude Code's 
 
 | Date | Version | What the changelog says |
 |---|---|---|
-| 12 November 2026 | 2.1.323 | *"Added Code Mode, an experimental opt-in in which Claude writes JavaScript to call its tools."* |
-| 16 November 2026 | 2.1.326 | *"Added support for turning on Code Mode while agent teams are enabled."* |
-| 19 November 2026 | 2.1.329 | *"Added this session's scheduled tasks, `/loop` wakeups, the goal and this conversation's forks to `/tasks`."* |
-| 23 November 2026 | 2.1.331 | *"Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS."* |
-| 25 November 2026 | 2.1.332 | *"Added skills from MCP servers (beta). They show as `server:skill` in the `/` menu."* |
+| 12 November 2026 | 2.1.323 | *"Added Code Mode, an experimental opt-in in which Claude writes JavaScript to call its tools"* |
+| 16 November 2026 | 2.1.326 | *"Added support for turning on Code Mode while agent teams are enabled"* |
+| 19 November 2026 | 2.1.329 | *"Added this session's scheduled tasks, `/loop` wakeups, the goal and this conversation's forks to `/tasks`"* |
+| 23 November 2026 | 2.1.331 | *"Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS"* |
+| 25 November 2026 | 2.1.332 | *"Added skills from MCP servers (beta). They show as `server:skill` in the `/` menu"* |
 
 Three things in there are worth more than their one line.
 
 Skills served by a tool server mean a procedure can now be distributed the way a tool is: a team publishes how its system should be used, and every agent that connects receives the method along with the access. That is the job description travelling over the network.
 
-Code Mode, and the dynamic workflows that came in June, mean the harness writes a program to coordinate its own work. Anthropic's documentation describes a workflow as *"a JavaScript script that orchestrates many subagents at once. Claude writes the script for the task you describe, and a runtime executes it in the background."* The post that introduced them was titled "A harness for every task", and its framing is the one I would adopt: *"While the default Claude Code harness is built for coding, it is also useful for many other types of tasks"*.
+Code Mode, and the dynamic workflows that came in June, mean the harness writes a program to coordinate its own work. Anthropic's documentation describes a workflow as *"a JavaScript script that orchestrates many subagents at once. Claude writes the script for the task you describe, and a runtime executes it in the background"*. The post that introduced them was titled "A harness for every task", and its framing is the one I would adopt: *"While the default Claude Code harness is built for coding, it is also useful for many other types of tasks"*.
 
-The same release that added skills from tool servers added a hook that can refuse a skill's shell commands as it loads. More capability and more control arrive together, which is how you can tell a tool is being built for use without supervision.
+The same release that added skills from tool servers added a hook that can refuse the inline shell commands of a skill or a command as it loads. More capability and more control arrive together, which is how you can tell a tool is being built for use without supervision.
 
 A caution belongs here, because the graphic left it out. Code Mode is, in the documentation's words, *"experimental and off by default. It may change or be removed in any release."* Agent teams carry the same label. A direction is not a foundation yet.
 
@@ -153,11 +125,11 @@ A caution belongs here, because the graphic left it out. Code Mode is, in the do
 
 If the harness is the runtime, the best evidence for how to run it at scale comes from the teams that build harnesses and the companies that have put thousands of changes through them. I went through what they have published, and it is more sober than the graphics.
 
-**The setups are plain.** Boris Cherny, who created Claude Code, said of it on the Latent Space podcast in May 2025: *"We think of it as like a Unix utility."* He gave the principle behind that as *"do the simple thing first"*. When he described his own setup in a much-shared thread in January 2026, the summary was that it is *"surprisingly vanilla"*: a handful of sessions in terminal tabs and a few more in the browser, a plan before the work, one instruction file checked into the repository that the team amends every time the agent gets something wrong, a few subagents, and a hook that formats the code. The advice he ranks above the rest is to *"give Claude a way to verify its work"*. And on why subagents help at all: *"the value is actually the uncorrelated context windows"*. None of that is a framework. It is a tool with good defaults and a team that writes things down.
+**The setups are plain.** Boris Cherny, who created Claude Code, said of it on the Latent Space podcast in May 2025: *"We think of it as like a Unix utility."* The principle he cited behind that is Anthropic's: *"do the simple thing first"*. When he described his own setup in a much-shared thread on 2 January 2026, he called it *"surprisingly vanilla"*: five sessions in numbered terminal tabs and five to ten more on the web, a plan before the work, one instruction file checked into the repository that the team amends every time the agent gets something wrong, a few subagents, and a hook that formats the code. The advice he ranks above the rest is to *"give Claude a way to verify its work"*. And on why subagents help at all: *"the value is actually the uncorrelated context windows"*. None of that is a framework. It is a tool with good defaults and a team that writes things down.
 
-**The repository is the control surface.** OpenAI's account of building a product of about a million lines with three engineers and Codex, with no code written by hand, opens with *"Humans steer. Agents execute."* The work the people did, in their words: *"We prioritize work, translate user feedback into acceptance criteria, and validate outcomes."* Their instruction file is deliberately short: *"instead of treating AGENTS.md as the encyclopedia, we treat it as the table of contents."* Thariq Shihipar reports the same from inside Anthropic, where skills number in the hundreds, and names the kind that pays most: *"Verification skills have had the most measurable impact on Claude's output quality internally."*
+**The repository is the control surface.** OpenAI's account of building a product of about a million lines with Codex and a team of three engineers (seven by the time they wrote it up), with no code written by hand, opens with *"Humans steer. Agents execute."* The work the people did, in their words: *"We prioritize work, translate user feedback into acceptance criteria, and validate outcomes."* Their instruction file is deliberately short: *"instead of treating AGENTS.md as the encyclopedia, we treat it as the table of contents."* Thariq Shihipar reports the same from inside Anthropic, where skills number in the hundreds, and names the kind that pays most: *"Verification skills have had the most measurable impact on Claude's output quality internally."*
 
-**The companies with the largest numbers rented the loop.** Stripe's unattended agents, started from a chat message and run on isolated development machines, produce more than 1,300 merged pull requests a week, each reviewed by a person. About the engine, Stripe writes: *"The core agent loop runs on a fork of Block's coding agent goose"*. Ramp built its background agent on OpenCode in cloud sandboxes and reported that *"~30% of all pull requests merged to our frontend and backend repos are written by Inspect."* Neither wrote the loop. Both wrote everything around it: where a task comes from, where it runs, what it may reach, how its result is checked. OpenAI's own orchestrator for Codex, Symphony, makes the same split inside the vendor: *"we made our issue tracker the control plane"*, and *"If an agent crashes or stalls, Symphony restarts it."* The reason they built it is a number every platform should start from: *"most people could comfortably manage three to five sessions at a time"*.
+**The companies with the largest numbers rented the loop.** Stripe's unattended agents, started from a chat message and run on isolated development machines, produce more than 1,300 merged pull requests a week, each reviewed by a person. About the engine, Stripe writes: *"The core agent loop runs on a fork of Block's coding agent goose"*. Ramp built its background agent around OpenCode, running each session in a sandboxed virtual machine, and reported that *"~30% of all pull requests merged to our frontend and backend repos are written by Inspect."* Neither wrote the loop. Both wrote everything around it: where a task comes from, where it runs, what it may reach, how its result is checked. OpenAI's own orchestrator for Codex, Symphony, makes the same split inside the vendor: *"we made our issue tracker the control plane"*, and *"If an agent crashes or stalls, Symphony restarts it."* The reason they built it is a number every platform should start from: *"most people could comfortably manage three to five sessions at a time"*.
 
 The ways these teams put many agents on one job differ more than their tools do:
 
@@ -223,7 +195,7 @@ A harness built for one job with an agent framework, Strands Agents or Pydantic 
 
 A coding harness starts from an open world, on purpose. Its most important tools are a shell and a file editor, and a shell is not one tool but every program on the machine. Its specialisation lives in text, as the earlier sections showed, and text is the weakest kind of control there is: an instruction file can ask the agent not to touch the billing directory, but nothing in the instruction makes it impossible. The harness was designed as an empty vessel for any kind of work, and an empty vessel is exactly what an auditor does not want to see.
 
-The frameworks have grown the tools for that closed world. Strands Agents, the open-source toolkit from AWS, has hooks that *"let you add logging, validation, guardrails, and custom logic to the agent loop"*, authorization policies in Cedar that are default deny (*"a tool with no matching `permit` is blocked"*), a step that lets *"a person approve, edit, or reject a tool call"*, and results *"validated against the schema"*. Pydantic AI, which calls itself *"a typed, extensible agent loop"*, validates structured output with Pydantic, lets a tool call wait for a person's approval, puts limits on tokens, requests, tool calls and cost, and emits *"OpenTelemetry traces of every run, model request and tool call"*.
+The frameworks have grown the tools for that closed world. Strands Agents, the open-source toolkit from AWS, has hooks for *"logging, validation, guardrails, or custom logic at any point in the agent loop"*, authorization policies in Cedar that are default deny (*"Tools without a matching permit statement are automatically blocked."*), a step that lets *"a person approve, edit, or reject a tool call"*, and results *"validated against the schema"*. Pydantic AI, which calls itself *"a typed, extensible agent loop"*, validates structured output with Pydantic, lets a tool call wait for a person's approval, puts limits on tokens, requests, tool calls and cost, and emits *"OpenTelemetry traces of every run, model request and tool call"*.
 
 One detail complicates the picture, and it supports the rest of this article. Both projects now also ship a ready-made general harness next to the framework. Strands' harness documentation says: *"Agents get shell, file tools, and web access out of the box."* Pydantic's ships a coding agent. So the line does not run between vendors or between frameworks and products. It runs between two shapes, the closed world and the open one, and the same toolkit now offers both.
 
@@ -239,7 +211,7 @@ The general harnesses have grown controls too, and Anthropic's documentation for
 | What changing the job costs | a code change and a release | a change to a text file |
 | How it fails | it cannot do the unforeseen task | it does the unforeseen thing |
 
-The fourth row is the heart of it. In the purpose-built harness the agent cannot send an email because no email tool exists. In the general harness the agent cannot send an email because a rule recognised the attempt. The first is an allow list by construction. The second is, in practice, a deny list over a shell, and a deny list over a shell is a list of the ways someone thought of. Shiioo's rules judge each segment of a chained command separately for exactly this reason, so that `git status && git push` still asks. What no rule on a command string can know is what an allowed command does once it runs: a test suite the agent has just edited is still `npm test`. Rules on command strings are a seatbelt, not a wall, and the vendor's own documentation, quoted above, says the same.
+The third row is the heart of it. In the purpose-built harness the agent cannot send an email because no email tool exists. In the general harness the agent cannot send an email because a rule recognised the attempt. The first is an allow list by construction. The second is, in practice, a deny list over a shell, and a deny list over a shell is a list of the ways someone thought of. Shiioo's rules judge each segment of a chained command separately for exactly this reason, so that `git status && git push` still asks. What no rule on a command string can know is what an allowed command does once it runs: a test suite the agent has just edited is still `npm test`. Rules on command strings are a seatbelt, not a wall, and the vendor's own documentation, quoted above, says the same.
 
 ### Governing an open vessel
 
@@ -257,13 +229,13 @@ This does not mean a general harness cannot be governed. It means its governance
    the evidence: the configuration of 1 to 3, the log of 4, the results of 5
 {% end %}
 
-**Contain** decides what is possible at all, independent of what the agent intends: a sandbox for the file system, an allow list for the network, credentials that reach only what this job needs. This layer is the only one that holds against an agent that has been talked into something by a document it read, because it does not depend on recognising the attempt. Simon Willison, who coined the lethal trifecta of private data, untrusted content and a way to send data out, put the lesson of a year of attacks on agents plainly: *"the only safe way to run agents if there's any risk of attracting the attention of an adversarial attack is with a sandbox"*. Meta's "Agents Rule of Two" turns the same idea into a design rule: an agent should hold *"no more than two of the following three properties within a session"*.
+**Contain** decides what is possible at all, independent of what the agent intends: a sandbox for the file system, an allow list for the network, credentials that reach only what this job needs. This layer is the only one that holds against an agent that has been talked into something by a document it read, because it does not depend on recognising the attempt. Simon Willison, who named the lethal trifecta of private data, untrusted content and a way to send data out, agreed with the security researcher Johann Rehberger on the lesson: *"the only safe way to run agents if there's any risk of attracting the attention of an adversarial attack is with a sandbox"*. Meta's "Agents Rule of Two" turns the same idea into a design rule: an agent should hold *"no more than two of the following three properties within a session"*.
 
 **Narrow** turns the general harness into a narrower one for the job at hand. A job that reads contracts and writes summaries does not need a shell. Switching tools off is the cheapest governance there is, and it moves a general harness some way towards the closed world of a purpose-built one.
 
 **Decide** is where the operator's clauses become checks. Before every tool call the harness asks a decision point outside itself, and the answer is allow, ask or deny. In Shiioo this is a rules file the agent cannot edit, the default for anything unmatched is to ask, and an unreachable server means deny. Every verdict is written to the log with the rule that produced it, so the question "why was this allowed?" has an answer that names a line in a file. AWS built the same idea into its agent platform as a policy layer at the gateway, enforced *"at the boundary outside of agent's code"*, so that it *"remains reliable regardless of how the agent is implemented"*. That sentence is the whole argument for this layer: if the decision sits outside the agent, it stops mattering which harness the agent runs in.
 
-**Record** is what turns a run into evidence. The harness's own transcript is the agent's account of its work; the platform's log is the witness. In Shiioo each run is an append-only, hash-chained log of model messages, tool calls, results, verdicts and approvals, written before anything acts on it, so a gap or an edit shows.
+**Record** is what turns a run into evidence. The harness's own transcript is the agent's account of its work; the platform's log is the witness. In Shiioo each run is an append-only, hash-chained log of model messages, tool calls, results, verdicts and approvals, written before anything acts on it, so a gap or an edit shows. A journal written before the run moves on is also what lets it survive a crash; the handbook builds one in [The Run Outlives the Process](/articles/the-run-outlives-the-process/).
 
 **Verify** is the layer people forget, and it is the only one that covers the third kind of clause. Rules and regulations often concern actions: do not send personal data outside the region, do not deploy on a Friday. Design constraints concern results: no new dependency without review, every public function documented, the payment module never imports the logging library directly. No permission system can enforce those at the tool call, because the violation is not in any single action, it is in the shape of what was produced. They are checked on the output, by tests, linters, architecture checks and policy run against the diff, before the result is accepted. This layer is the same whichever harness wrote the code, and it is where the teams in the earlier section put their effort: verification was the lever every one of them named.
 
@@ -271,7 +243,7 @@ This does not mean a general harness cannot be governed. It means its governance
 
 For work that falls under regulation, the layers are not only good practice. The EU AI Act asks two things of high-risk AI systems that map directly onto them. Article 12: *"High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system."* Article 14: they *"shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use"*, down to a *"'stop' button"*.
 
-A coding agent writing software is not a high-risk system in the Act's sense. An agent that works inside a process the Act lists, such as credit scoring, recruitment or access to essential services, may be part of one. The dates moved this year: the amendment adopted in July 2026 postponed the obligations for the high-risk systems listed in Annex III from 2 August 2026 to 2 December 2027, and for those covered by Annex I to 2 August 2028. That is time to build the record and the oversight, not a reason to wait.
+A coding agent writing software is not a high-risk system in the Act's sense. An agent that works inside a process the Act lists, such as credit scoring, recruitment or access to essential services, may be part of one. The dates moved this year: the amendment adopted in July 2026 postponed the obligations for the high-risk systems listed in Annex III from 2 August 2026 to 2 December 2027, and for those covered by Annex I from 2 August 2027 to 2 August 2028. That is time to build the record and the oversight, not a reason to wait.
 
 Read against the two shapes, the articles favour neither. A purpose-built agent makes the record easier to interpret, because the possible events are known in advance. A general harness can meet both articles as well, but only through the layers around it: the log is the platform's, not the harness's, and the stop button is a decision point the harness has to ask.
 
@@ -294,11 +266,11 @@ The picture that makes this idea attractive is a company of specialists: one har
 
 In the first Shiioo, coordination between agents consumed most of the token budget. Squad leads held long exchanges with their teams about requirements; agents asked each other questions that a better task description would have made unnecessary. When the generous holiday limits ended, I could no longer pay for the meetings. The second Shiioo removed them on purpose: the agents do not talk to each other. A task goes in, and a branch or a file comes out.
 
-The harnesses are now growing the capability I removed. Claude Code's agent teams let teammates, in the documentation's words, *"communicate directly with each other"*, and sessions on one machine can pass messages. But two details matter for anyone designing a platform today. Agent teams are *"experimental and disabled by default"*. And: *"In non-interactive mode with the `-p` flag, including Agent SDK sessions, Claude doesn't spawn teammates."* The mode a platform drives is exactly the mode in which the specialists cannot yet form a team by themselves.
+The harnesses are now growing the capability I removed. Claude Code's agent teams let teammates, in the documentation's words, *"communicate directly with each other"*, and sessions on one machine can pass messages. But two details matter for anyone designing a platform today. Agent teams are *"experimental and disabled by default"*. And: *"In non-interactive mode with the `-p` flag, including Agent SDK sessions, Claude doesn't spawn teammates"*. The mode a platform drives is exactly the mode in which the specialists cannot yet form a team by themselves.
 
 The teams in the previous section point the same way: the patterns that carry real volume pass tasks and results, and the one measured figure for agents working as a group is fifteen times the tokens of a single conversation.
 
-My position, for now: let specialists exchange artifacts, not conversation. A branch, a file, a typed result, a review comment on a pull request. Conversation between agents is worth its price where two of them hold context the other cannot be given cheaply, and that is rarer than the org-chart picture suggests. Inside one task, a subagent that returns an answer is usually enough.
+My position, for now: let specialists exchange artifacts, not conversation. A branch, a file, a typed result, a review comment on a pull request. Conversation between agents is worth its price where two of them hold context the other cannot be given cheaply, and that is rarer than the org-chart picture suggests. Inside one task, a subagent that returns an answer is usually enough. When agents do have to coordinate, the patterns are older than the agents: I went through them in [Always Has Been](/articles/your-agents-are-a-cluster/).
 
 ## The case for owning the loop
 
@@ -318,7 +290,7 @@ The terms are the vendor's. Anthropic's documentation for the Agent SDK says it 
 
 And the Thoughtworks entry that describes the technique names its price in the same breath: *"the trade-off is less control in exchange for a runtime that's already been tested extensively."*
 
-So the principle needs a boundary. I would still own the loop in three cases.
+So the principle needs a boundary. I would still own the loop in four cases.
 
 | Own the loop when | Because |
 |---|---|
@@ -329,7 +301,7 @@ So the principle needs a boundary. I would still own the loop in three cases.
 
 For everything that looks like work a capable colleague would do at a computer, with files and tools and a result someone checks, I would rent.
 
-There is a hedge against the dependence, and it is the reason the word "own" is in the title. If the platform treats the harness as replaceable, the dependence is on a category and not on a company. That takes two harnesses in real use, not one and a plan. It takes job descriptions in the shared formats: `AGENTS.md`, the open skills standard, tool servers over MCP. And it helps that the wire between editor and agent is being standardised too: the Agent Client Protocol *"standardizes communication between code editors/IDEs and coding agents"*, with around fifty agents listed. It was designed for editors and not for orchestration, so it does not solve the platform's problem, but it shows which way the boundary is hardening.
+There is a hedge against the dependence, and it is what the "own" in "bring your own harness" is for. If the platform treats the harness as replaceable, the dependence is on a category and not on a company. That takes two harnesses in real use, not one and a plan. It takes job descriptions in the shared formats: `AGENTS.md`, the open skills standard, tool servers over MCP. And it helps that the wire between editor and agent is being standardised too: the Agent Client Protocol *"standardizes communication between code editors/IDEs and coding agents"*, with more than fifty agents listed. It was designed for editors and not for orchestration, so it does not solve the platform's problem, but it shows which way the boundary is hardening.
 
 ## Where this leaves the canal
 
@@ -356,34 +328,34 @@ The first Shiioo failed at being a harness and succeeded at teaching me what a p
 
 ## References
 
-- Vivek Trivedy, [The Anatomy of an Agent Harness](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness), LangChain, 11 March 2026.
+- Vivek Trivedy, [The Anatomy of an Agent Harness](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness), LangChain, 10 March 2026.
 - Simon Willison, [Claude Skills are awesome, maybe a bigger deal than MCP](https://simonwillison.net/2025/Oct/16/claude-skills/), 16 October 2025.
-- Anthropic, [Building agents with the Claude Agent SDK](https://claude.com/blog/building-agents-with-the-claude-agent-sdk), 29 September 2025; the [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) and [migration guide](https://code.claude.com/docs/en/agent-sdk/migration-guide).
+- Anthropic, [Building agents with the Claude Agent SDK](https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk), 29 September 2025; the [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) and [migration guide](https://code.claude.com/docs/en/agent-sdk/migration-guide).
 - Thariq Shihipar and Sid Bidasaria, [A harness for every task: dynamic workflows in Claude Code](https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code), Anthropic, 2 June 2026.
 - Anthropic, Claude Code documentation: [changelog](https://code.claude.com/docs/en/changelog), [headless mode](https://code.claude.com/docs/en/headless), [memory files](https://code.claude.com/docs/en/memory), [skills](https://code.claude.com/docs/en/skills), [subagents](https://code.claude.com/docs/en/sub-agents), [hooks](https://code.claude.com/docs/en/hooks-guide), [Code Mode](https://code.claude.com/docs/en/code-mode), [workflows](https://code.claude.com/docs/en/workflows), [agent teams](https://code.claude.com/docs/en/agent-teams).
 - OpenAI, [Unlocking the Codex harness](https://openai.com/index/unlocking-the-codex-harness/), 4 February 2026; Codex documentation on [non-interactive mode](https://developers.openai.com/codex/noninteractive) and [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 - Thoughtworks Technology Radar, [Coding harness for general-purpose agents](https://www.thoughtworks.com/radar/techniques/coding-harness-for-general-purpose-agents), November 2026.
 - Docker, [Docker Agent: harnesses](https://docs.docker.com/ai/docker-agent/features/harnesses/); [Conductor](https://www.conductor.build/); [Herdr](https://github.com/herdrdev/herdr); Google, [Agent Executor](https://github.com/google/ax).
 - [Agent Client Protocol](https://agentclientprotocol.com/get-started/introduction), and Nathan Sobo, [Bring Your Own Agent to Zed](https://zed.dev/blog/bring-your-own-agent-to-zed), 27 August 2025.
-- Boris Cherny on [Latent Space](https://www.latent.space/p/claude-code), 7 May 2025; with Cat Wu on Every's [AI & I](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it); his thread on his own setup, January 2026, read through a [mirror](https://threadreaderapp.com/thread/2007179832300581177.html).
+- Boris Cherny on [Latent Space](https://www.latent.space/p/claude-code), 7 May 2025; with Cat Wu on Every's [AI & I](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it), 29 October 2025; [his thread on his own setup](https://x.com/bcherny/status/2007179832300581177), 2 January 2026.
 - Ryan Lopopolo, [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/), OpenAI, 11 February 2026; OpenAI, [Symphony](https://openai.com/index/open-source-codex-orchestration-symphony/), 27 April 2026.
 - Thariq Shihipar, [Lessons from building Claude Code: How we use skills](https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/), Anthropic, 3 June 2026.
 - Alistair Gray, [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) and [part 2](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2), Stripe, February 2026.
-- Ramp, [Why we built our background agent](https://builders.ramp.com/post/why-we-built-our-background-agent).
+- Zach Bruggeman, Jason Quense and Rahul Sengottuvelu, [Why We Built Our Own Background Agent](https://builders.ramp.com/post/why-we-built-our-background-agent), Ramp, 12 January 2026.
 - Nicholas Carlini, [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/engineering/building-c-compiler), Anthropic, 5 February 2026.
 - Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), 13 June 2025.
 - Wilson Lin, [Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents), Cursor, 14 January 2026.
 - Geoffrey Huntley, [Ralph Wiggum as a "software engineer"](https://ghuntley.com/ralph/), 14 July 2025.
 - Walden Yan, [Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working), Cognition, 22 April 2026.
 - Anthropic Institute, [When AI builds itself](https://www.anthropic.com/institute/recursive-self-improvement), 2026.
-- Strands Agents, [documentation](https://strandsagents.com/docs/user-guide/sdk/agents/hooks/): hooks, [interventions](https://strandsagents.com/docs/user-guide/sdk/agents/interventions/), [human in the loop](https://strandsagents.com/docs/user-guide/sdk/agents/interventions/human-in-the-loop/), [harness](https://strandsagents.com/docs/user-guide/harness/).
+- Strands Agents, [documentation](https://strandsagents.com/docs/user-guide/sdk/agents/hooks/): hooks, [interventions](https://strandsagents.com/docs/user-guide/sdk/agents/interventions/), [Cedar authorization](https://strandsagents.com/docs/user-guide/sdk/agents/interventions/cedar-authorization/), [human in the loop](https://strandsagents.com/docs/user-guide/sdk/agents/interventions/human-in-the-loop/), [structured output](https://strandsagents.com/docs/user-guide/sdk/agents/structured-output/), [harness](https://strandsagents.com/docs/user-guide/harness/).
 - Pydantic AI, [overview](https://pydantic.dev/docs/ai/overview/), [deferred tools](https://pydantic.dev/docs/ai/tools-toolsets/deferred-tools/), [Logfire](https://pydantic.dev/docs/ai/integrations/logfire/).
-- Anthropic, Claude Code documentation on [permissions](https://code.claude.com/docs/en/permissions), [managed settings](https://code.claude.com/docs/en/managed-settings), [hooks](https://code.claude.com/docs/en/hooks), [sandboxing](https://code.claude.com/docs/en/sandboxing) and [monitoring](https://code.claude.com/docs/en/monitoring-usage); OpenAI, [Codex approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security) and [managed configuration](https://learn.chatgpt.com/docs/enterprise/managed-configuration).
+- Anthropic, Claude Code documentation on [permissions](https://code.claude.com/docs/en/permissions), [settings](https://code.claude.com/docs/en/settings), [managed settings](https://code.claude.com/docs/en/managed-settings), [hooks](https://code.claude.com/docs/en/hooks), [sandboxing](https://code.claude.com/docs/en/sandboxing) and [monitoring](https://code.claude.com/docs/en/monitoring-usage); OpenAI, [Codex approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security) and [managed configuration](https://learn.chatgpt.com/docs/enterprise/managed-configuration).
 - Simon Willison, [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/), 16 June 2025, and [Breaking Claude Code Opus 5 Auto Mode](https://simonwillison.net/2026/Aug/27/breaking-claude-code-opus-5-auto-mode/), 27 August 2026.
 - Meta, [Agents Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/), 31 October 2025.
 - AWS, [Policy in Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html).
-- Regulation (EU) 2024/1689, the AI Act, [Article 12](https://artificialintelligenceact.eu/article/12/) and [Article 14](https://artificialintelligenceact.eu/article/14/); the amending regulation as adopted, [PE-CONS 30/1/26 REV 1](https://data.consilium.europa.eu/doc/document/PE-30-2026-REV-1/en/pdf), 8 July 2026.
-- Thorsten Ball, [How to Build an Agent](https://ampcode.com/how-to-build-an-agent), 15 April 2025.
+- Regulation (EU) 2024/1689, the AI Act, [Articles 12 and 14](https://eur-lex.europa.eu/eli/reg/2024/1689/oj); the amending [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj) of 8 July 2026, Article 1(40), and its text as adopted, [PE-CONS 30/1/26 REV 1](https://data.consilium.europa.eu/doc/document/PE-30-2026-REV-1/en/pdf).
+- Thorsten Ball, [How to Build an Agent](https://ampcode.com/notes/how-to-build-an-agent), 15 April 2025.
 - Dex Horthy, [12-factor agents](https://github.com/humanlayer/12-factor-agents), 2025.
 - Armin Ronacher, [Agent Design Is Still Hard](https://lucumr.pocoo.org/2025/11/21/agents-are-hard/), 21 November 2025.
 - Mario Zechner, [What I learned building an opinionated and minimal coding agent](https://mariozechner.at/posts/2025-11-30-pi-coding-agent/), 30 November 2025.
