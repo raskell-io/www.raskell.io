@@ -669,6 +669,17 @@ svg.chart {
 .tiles .tile-art { position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%); width: 6.75rem; height: 6.75rem; border-radius: 50%;
   filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; }
 .tiles li .tile-art + strong { display: block; margin-bottom: 0.35rem; color: var(--ink); font-size: 1.08rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.25; }
+// Each tile title links to its topic page; the link is stretched over the whole tile, so the tile is one target
+// (one link per tile for screen readers). A slight lift and an underlined title on hover show that it leads somewhere.
+.tiles li:has(> .tile-art) { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.tiles li .tile-art + strong a { color: inherit; text-decoration: none; }
+.tiles li .tile-art + strong a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+.tiles li .tile-art + strong a:focus-visible { outline: none; }
+.tiles li:has(> .tile-art):focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) {
+  .tiles li:has(> strong > a):hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.35); }
+  .tiles li:has(> strong > a):hover strong a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
+}
 @mixin tile-art-dark { filter: grayscale(1) invert(1) contrast(1.2); mix-blend-mode: screen; }
 :root[data-theme="dark"] .tiles .tile-art { @include tile-art-dark; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tiles .tile-art { @include tile-art-dark; } }

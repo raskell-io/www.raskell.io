@@ -31,16 +31,16 @@ portrait_alt = "Raffael"
 ## 我做什么 {#what-i-do}
 
 {% tiles(cols=2) %}
-- <img class="tile-art" src="/images/what-i-do/agents.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**AI 与智能体平台** 模型网关、编排、上下文、记忆、工具调用、治理和可观测性。
-- <img class="tile-art" src="/images/what-i-do/automation.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**平台自动化** 工作流、护栏、自助服务、可运维性。
-- <img class="tile-art" src="/images/what-i-do/edge.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**边缘系统** 反向代理、策略、可观测性、安全的变更。
-- <img class="tile-art" src="/images/what-i-do/security.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**应用安全** 降低噪音，让人保持高效，交付务实的控制措施。
-- <img class="tile-art" src="/images/what-i-do/ai-eng.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**AI 辅助工程** 智能体工作流、模型驱动的工具、运维自动化。
-- <img class="tile-art" src="/images/what-i-do/languages.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**语言与工具** 编译器、包管理器、框架和规范。
-- <img class="tile-art" src="/images/what-i-do/local-first.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**本地优先应用** 把你的数据留在你自己设备上的软件。
-- <img class="tile-art" src="/images/what-i-do/simulations.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**模拟与游戏** 互动的世界，有的模仿真实世界，有的只为游戏而生。
-- <img class="tile-art" src="/images/what-i-do/stories.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**故事与文化** 我反复回到的游戏、书和电影，以及故事对人的影响。
-- <img class="tile-art" src="/images/what-i-do/open-standards.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**开放标准** 可持续的方案，而不是厂商锁定。
+- <img class="tile-art" src="/images/what-i-do/agents.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[AI 与智能体平台](/zh/tags/ai-platforms/)** 模型网关、编排、上下文、记忆、工具调用、治理和可观测性。
+- <img class="tile-art" src="/images/what-i-do/automation.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[平台自动化](/zh/tags/platform-automation/)** 工作流、护栏、自助服务、可运维性。
+- <img class="tile-art" src="/images/what-i-do/edge.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[边缘系统](/zh/tags/edge-systems/)** 反向代理、策略、可观测性、安全的变更。
+- <img class="tile-art" src="/images/what-i-do/security.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[应用安全](/zh/tags/applied-security/)** 降低噪音，让人保持高效，交付务实的控制措施。
+- <img class="tile-art" src="/images/what-i-do/ai-eng.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[AI 辅助工程](/zh/tags/ai-engineering/)** 智能体工作流、模型驱动的工具、运维自动化。
+- <img class="tile-art" src="/images/what-i-do/languages.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[语言与工具](/zh/tags/programming-languages/)** 编译器、包管理器、框架和规范。
+- <img class="tile-art" src="/images/what-i-do/local-first.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[本地优先应用](/zh/tags/local-first/)** 把你的数据留在你自己设备上的软件。
+- <img class="tile-art" src="/images/what-i-do/simulations.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[模拟与游戏](/zh/tags/games/)** 互动的世界，有的模仿真实世界，有的只为游戏而生。
+- <img class="tile-art" src="/images/what-i-do/stories.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[故事与文化](/zh/tags/storytelling/)** 我反复回到的游戏、书和电影，以及故事对人的影响。
+- <img class="tile-art" src="/images/what-i-do/open-standards.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[开放标准](/zh/tags/open-standards/)** 可持续的方案，而不是厂商锁定。
 {% end %}
 
 ## 项目 {#projects}

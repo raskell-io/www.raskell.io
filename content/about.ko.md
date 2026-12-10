@@ -31,16 +31,16 @@ portrait_alt = "Raffael"
 ## 하는 일 {#what-i-do}
 
 {% tiles(cols=2) %}
-- <img class="tile-art" src="/images/what-i-do/agents.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**AI 및 에이전트 플랫폼** 모델 게이트웨이, 오케스트레이션, 컨텍스트, 메모리, 도구 사용, 거버넌스, 관측 가능성.
-- <img class="tile-art" src="/images/what-i-do/automation.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**플랫폼 자동화** 워크플로, 가드레일, 셀프서비스, 운영 용이성.
-- <img class="tile-art" src="/images/what-i-do/edge.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**엣지 시스템** 리버스 프록시, 정책, 관측 가능성, 안전한 변경.
-- <img class="tile-art" src="/images/what-i-do/security.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**응용 보안** 잡음을 줄이고, 사람이 효과적으로 일하게 하고, 실용적인 통제를 내놓습니다.
-- <img class="tile-art" src="/images/what-i-do/ai-eng.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**AI 지원 엔지니어링** 에이전트 워크플로, 모델 기반 도구, 운영 자동화.
-- <img class="tile-art" src="/images/what-i-do/languages.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**언어와 도구** 컴파일러, 패키지 관리자, 프레임워크, 명세.
-- <img class="tile-art" src="/images/what-i-do/local-first.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**로컬 우선 앱** 데이터를 여러분의 기기에 두는 소프트웨어.
-- <img class="tile-art" src="/images/what-i-do/simulations.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**시뮬레이션과 게임** 실제 세계를 닮은 것도, 놀이를 위해 만든 것도 있는 상호작용 세계.
-- <img class="tile-art" src="/images/what-i-do/stories.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**이야기와 문화** 제가 거듭 돌아가는 게임, 책, 영화, 그리고 이야기가 사람에게 하는 일.
-- <img class="tile-art" src="/images/what-i-do/open-standards.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**개방형 표준** 벤더 종속보다 지속 가능한 해법.
+- <img class="tile-art" src="/images/what-i-do/agents.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[AI 및 에이전트 플랫폼](/ko/tags/ai-platforms/)** 모델 게이트웨이, 오케스트레이션, 컨텍스트, 메모리, 도구 사용, 거버넌스, 관측 가능성.
+- <img class="tile-art" src="/images/what-i-do/automation.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[플랫폼 자동화](/ko/tags/platform-automation/)** 워크플로, 가드레일, 셀프서비스, 운영 용이성.
+- <img class="tile-art" src="/images/what-i-do/edge.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[엣지 시스템](/ko/tags/edge-systems/)** 리버스 프록시, 정책, 관측 가능성, 안전한 변경.
+- <img class="tile-art" src="/images/what-i-do/security.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[응용 보안](/ko/tags/applied-security/)** 잡음을 줄이고, 사람이 효과적으로 일하게 하고, 실용적인 통제를 내놓습니다.
+- <img class="tile-art" src="/images/what-i-do/ai-eng.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[AI 지원 엔지니어링](/ko/tags/ai-engineering/)** 에이전트 워크플로, 모델 기반 도구, 운영 자동화.
+- <img class="tile-art" src="/images/what-i-do/languages.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[언어와 도구](/ko/tags/programming-languages/)** 컴파일러, 패키지 관리자, 프레임워크, 명세.
+- <img class="tile-art" src="/images/what-i-do/local-first.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[로컬 우선 앱](/ko/tags/local-first/)** 데이터를 여러분의 기기에 두는 소프트웨어.
+- <img class="tile-art" src="/images/what-i-do/simulations.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[시뮬레이션과 게임](/ko/tags/games/)** 실제 세계를 닮은 것도, 놀이를 위해 만든 것도 있는 상호작용 세계.
+- <img class="tile-art" src="/images/what-i-do/stories.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[이야기와 문화](/ko/tags/storytelling/)** 제가 거듭 돌아가는 게임, 책, 영화, 그리고 이야기가 사람에게 하는 일.
+- <img class="tile-art" src="/images/what-i-do/open-standards.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[개방형 표준](/ko/tags/open-standards/)** 벤더 종속보다 지속 가능한 해법.
 {% end %}
 
 ## 프로젝트 {#projects}
