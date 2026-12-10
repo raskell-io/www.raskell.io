@@ -69,4 +69,6 @@ portrait_alt = "Raffael"
 
 {{ contact() }}
 
+如需私下联系，请发邮件至 {{ copy(text="raffael.schneider [at] protonmail.com") }}，并用上面的 PGP 公钥加密，指纹为 {{ copy(text="5D02 29F9 A2F5 6DAE 792A C458 EB53 0F5C FBC2 1A8B", value="5D0229F9A2F56DAE792AC458EB530F5CFBC21A8B", code=true) }}。我的提交都经过签名，GitHub 会将其标为已验证。
+
 我在这里写的一切都可以按 [CC BY 4.0](/zh/license/) 自由转载，代码示例采用 MIT 许可。请注明作者并附上页面链接。

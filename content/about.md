@@ -69,4 +69,6 @@ And there is culture in the plainest sense. I am a media nerd, and always have b
 
 {{ contact() }}
 
+To write to me privately, send mail to {{ copy(text="raffael.schneider [at] protonmail.com") }} and encrypt it to the PGP key above, fingerprint {{ copy(text="5D02 29F9 A2F5 6DAE 792A C458 EB53 0F5C FBC2 1A8B", value="5D0229F9A2F56DAE792AC458EB530F5CFBC21A8B", code=true) }}. My commits are signed, and GitHub marks them as verified.
+
 Everything I write here is free to reuse under [CC BY 4.0](/license/), and the code samples under MIT. Credit me and link the page.

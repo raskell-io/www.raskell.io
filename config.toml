@@ -207,6 +207,8 @@ social = [
   { name = "GitHub", url = "https://github.com/raffaelschneider" },
   { name = "X", url = "https://x.com/raskelll", handle = "@raskelll" },
   { name = "LinkedIn", url = "https://ch.linkedin.com/in/raffael-e-schneider" },
+  # The OpenPGP key of the Proton address (security.txt names it too). Not in the panels on pitch pages.
+  { name = "PGP key", url = "/pgp.asc", icon = "key", handle = "5D02 29F9 A2F5 6DAE 792A C458 EB53 0F5C FBC2 1A8B", rel = "pgpkey", wide = true, panel = false },
 ]
 
 # Translations -------------------------------------------------------------------------------------------
@@ -240,6 +242,8 @@ Raskell 是我在网络上的一角，也是通往我所构建的一切的入口
 """
 
 [extra.seijaku.i18n.zh.labels]
+"Copy" = "复制"
+"PGP key" = "PGP 公钥"
 "A startup still finding its product, or a company without a platform team." = "仍在寻找产品方向的初创企业，或没有平台团队的公司。"
 "Agents and Models" = "智能体与模型"
 "All sectors" = "全部领域"
@@ -656,6 +660,8 @@ Raskell은 웹 위의 제 작은 공간이자, 제가 만드는 모든 것으로
 """
 
 [extra.seijaku.i18n.ko.labels]
+"Copy" = "복사"
+"PGP key" = "PGP 공개 키"
 "A startup still finding its product, or a company without a platform team." = "아직 제품을 찾아가는 스타트업, 또는 플랫폼 팀이 없는 회사입니다."
 "Agents and Models" = "에이전트와 모델"
 "All sectors" = "전체 분야"

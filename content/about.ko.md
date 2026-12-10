@@ -69,4 +69,6 @@ portrait_alt = "Raffael"
 
 {{ contact() }}
 
+비공개로 연락하시려면 {{ copy(text="raffael.schneider [at] protonmail.com") }}로 메일을 보내시고 위의 PGP 공개 키로 암호화해 주십시오. 지문은 {{ copy(text="5D02 29F9 A2F5 6DAE 792A C458 EB53 0F5C FBC2 1A8B", value="5D0229F9A2F56DAE792AC458EB530F5CFBC21A8B", code=true) }}입니다. 제 커밋은 서명되어 있으며 GitHub에서 검증됨으로 표시됩니다.
+
 이곳에 쓴 모든 글은 [CC BY 4.0](/ko/license/)에 따라 자유롭게 재사용할 수 있으며, 코드 예제는 MIT 라이선스입니다. 저를 출처로 밝히고 페이지를 링크해 주십시오.
