@@ -142,6 +142,7 @@
     var input = root.querySelector("input"), chipsEl = root.querySelector(".garden__chips");
     var list = root.querySelector(".garden__results"), status = root.querySelector(".garden__status");
     var more = root.querySelector(".garden__more"), full = root.querySelector(".garden__full");
+    var quick = root.querySelector(".garden__quick");
     var isPage = root.classList.contains("garden--page");
     var step = parseInt(root.dataset.limit || "20", 10), limit = step;
     var items = null, kind = "all", ftIndex = null, ftLoading = null;
@@ -199,12 +200,16 @@
         var chip = CHIPS.filter(function (c) { return c.key === kind; })[0] || CHIPS[0];
         var shown = matched.filter(chip.test);
         if (!words.length) { shown.sort(kind === "all" ? byDate : browseOrder); }
-        // With no query, the dialog stays quiet until a kind is picked; the page lists everything.
-        if (!words.length && !isPage && kind === "all") {
-          list.innerHTML = ""; status.textContent = T("Search everything here: articles, books, projects, topics, and every link cited.");
-          more.hidden = true; return;
+        // With no query, the dialog offers its doors into the site (.garden__quick) and the latest writing; the
+        // first letter typed, or a kind picked, replaces them with results. The page lists everything.
+        var resting = !words.length && !isPage && kind === "all";
+        if (quick) { quick.hidden = !resting; }
+        status.classList.toggle("garden__label", resting);
+        if (resting) {
+          shown = shown.filter(function (i) { return i.k === "article" || i.k === "note" || i.k === "talk"; }).slice(0, 4);
+          status.textContent = shown.length ? T("Latest writing") : T("Search everything here: articles, books, projects, topics, and every link cited.");
         }
-        status.textContent = words.length ? (shown.length ? fill(shown.length === 1 ? "{n} result" : "{n} results", { n: shown.length }) : (kind !== "all" ? fill("Nothing found for “{q}” in {kind}.", { q: input.value.trim(), kind: chip.label.toLowerCase() }) : fill("Nothing found for “{q}”.", { q: input.value.trim() })))
+        if (!resting) status.textContent = words.length ? (shown.length ? fill(shown.length === 1 ? "{n} result" : "{n} results", { n: shown.length }) : (kind !== "all" ? fill("Nothing found for “{q}” in {kind}.", { q: input.value.trim(), kind: chip.label.toLowerCase() }) : fill("Nothing found for “{q}”.", { q: input.value.trim() })))
           : shown.length + " " + (kind === "all" ? T("entries") : chip.label.toLowerCase());
         list.innerHTML = shown.slice(0, limit).map(function (i) {
           var ext = i.k === "link" || (i.k === "project" && host(i.u) !== location.hostname.replace(/^www\./, ""));
@@ -215,7 +220,7 @@
             (i.k !== "work" && i.m || i.k === "work" ? '<span class="garden__meta">' + esc(i.k === "work" ? (i.m || "").split(" · ").slice(1).join(" · ") : i.m) + (i.y && i.k !== "link" && i.k !== "work" ? " · " + esc(i.y.slice(0, 4)) : "") + "</span>" : "") +
             "</a></li>";
         }).join("");
-        more.hidden = shown.length <= limit;
+        more.hidden = resting || shown.length <= limit;
         if (full) { full.href = full.href.split("?")[0] + (words.length || kind !== "all" ? "?" + new URLSearchParams(Object.assign(words.length ? { q: input.value.trim() } : {}, kind !== "all" ? { type: kind } : {})).toString() : ""); }
         if (isPage) {
           var p = new URLSearchParams();
@@ -246,7 +251,7 @@
     // Arrow keys move from the field through the results and back.
     root.addEventListener("keydown", function (e) {
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp") { return; }
-      var links = [].slice.call(list.querySelectorAll("a")), at = links.indexOf(document.activeElement);
+      var links = [].slice.call(root.querySelectorAll(".garden__quick:not([hidden]) a, .garden__results a")), at = links.indexOf(document.activeElement);
       if (!links.length) { return; }
       e.preventDefault();
       if (e.key === "ArrowDown") { (links[at + 1] || links[0]).focus(); }
