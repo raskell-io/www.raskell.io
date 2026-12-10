@@ -2,7 +2,7 @@
 title: "East Asia"
 kind: topic
 topic_kind: concept
-url: https://raskell.io/tags#east-asia
+url: https://raskell.io/tags/east-asia/
 graph_id: t:east-asia
 broader: [geography]
 source: https://raskell.io/map.json
@@ -16,3 +16,7 @@ Japan, Korea, Taiwan, Hong Kong, and the wider region: how its cities live, buil
 ## Broader topics
 
 - [Geography](https://raskell.io/tags/geography.md): Places, terrain, borders, and spatial data, and how their relationships change over time.
+
+## Notes
+
+- [Where I feel at home](https://raskell.io/notes/where-i-feel-at-home.md) (2026-12-10): Three cities I feel at home in, three places close to my soul, the Rhine I come from, and a globe to turn them on.

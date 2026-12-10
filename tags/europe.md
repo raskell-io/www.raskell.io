@@ -28,6 +28,10 @@ Europe's place in technology and history: where the web was invented, what it bu
 - [The Web Was the Training Set](https://raskell.io/articles/the-web-was-the-training-set.md) (2026-10-24): Tim Berners-Lee's memoir is the story of a British engineer at a Franco-Swiss lab giving a protocol away. Read in 2026, it is also the origin story of AI's data supply.
 - [The Bottleneck Is Data, and Europe Is Sitting on It](https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it.md) (2026-06-30): Frontier AI is running short on public text, not compute. Europe's edge is the high-quality data it never put online. Capturing it needs coordination.
 
+## Notes
+
+- [Where I feel at home](https://raskell.io/notes/where-i-feel-at-home.md) (2026-12-10): Three cities I feel at home in, three places close to my soul, the Rhine I come from, and a globe to turn them on.
+
 ## Reading
 
 - [Der Kampf um die Deutung der Neuzeit](https://raskell.io/reading/#der-kampf-um-die-deutung-der-neuzeit) (Hauke Ritz, read): The German debate in the philosophy of history from the First World War to 1989 about how to understand the modern age.

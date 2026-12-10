@@ -25,6 +25,7 @@ America's place in technology and power: where the frontier labs and chips are, 
 
 ## Notes
 
+- [Where I feel at home](https://raskell.io/notes/where-i-feel-at-home.md) (2026-12-10): Three cities I feel at home in, three places close to my soul, the Rhine I come from, and a globe to turn them on.
 - [A billion without a plan](https://raskell.io/notes/a-billion-without-a-plan.md) (2026-11-07): Large language models were funded before anyone could say what they were for. That took a dense pool of capital and a few people deciding where it went.
 
 ## Reading
