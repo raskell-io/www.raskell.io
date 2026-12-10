@@ -1,0 +1,425 @@
+{
+  "about": {
+    "title": "Where I feel at home",
+    "description": "The places on the globe in the note Where I feel at home: kindred cities, places I feel close to in spirit, and where I come from, with the Rhine from Basel to the sea.",
+    "page": "https://raskell.io/notes/where-i-feel-at-home/",
+    "author": "Raffael Schneider",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "fields": "kinds: the three groups, in order (id, label, icon: a Phosphor icon drawn in templates/partials/globe_icons.html). places: id, name, kind, lat and lon in degrees, major (a main place, drawn as a badge and labelled), icon (a main place's own Phosphor icon), line (one sentence), anchor (\"end\" puts the label on the left). lines: named paths as [lat, lon] points. Coordinates are city centres, rounded; the Rhine is traced through the cities on its banks, not surveyed. cultures: the three I count myself a third of (id, label, trait, and heat: [lat, lon, weight, spread in degrees] points the heat map on the globe is drawn from; the weights are a feeling, not a measurement). arcs: great circles drawn between two places, by id."
+  },
+  "kinds": [
+    {
+      "id": "home",
+      "label": "Kindred cities",
+      "icon": "city"
+    },
+    {
+      "id": "spirit",
+      "label": "Close to the soul",
+      "icon": "flower-lotus"
+    },
+    {
+      "id": "roots",
+      "label": "Where I come from",
+      "icon": "tree"
+    }
+  ],
+  "places": [
+    {
+      "id": "hong-kong",
+      "name": "Hong Kong",
+      "kind": "home",
+      "lat": 22.32,
+      "lon": 114.17,
+      "major": true,
+      "anchor": "end",
+      "line": "The harbour, and the Pearl River Delta around it: Shenzhen, Guangzhou, Macau.",
+      "icon": "hk-junk"
+    },
+    {
+      "id": "shenzhen",
+      "name": "Shenzhen",
+      "kind": "home",
+      "lat": 22.54,
+      "lon": 114.06
+    },
+    {
+      "id": "guangzhou",
+      "name": "Guangzhou",
+      "kind": "home",
+      "lat": 23.13,
+      "lon": 113.26
+    },
+    {
+      "id": "macau",
+      "name": "Macau",
+      "kind": "home",
+      "lat": 22.2,
+      "lon": 113.54
+    },
+    {
+      "id": "san-francisco",
+      "name": "San Francisco",
+      "kind": "home",
+      "lat": 37.77,
+      "lon": -122.42,
+      "major": true,
+      "line": "The other Bay Area, where things get built because someone decided to build them.",
+      "icon": "bridge"
+    },
+    {
+      "id": "san-jose",
+      "name": "San Jose",
+      "kind": "home",
+      "lat": 37.34,
+      "lon": -121.89
+    },
+    {
+      "id": "oakland",
+      "name": "Oakland",
+      "kind": "home",
+      "lat": 37.8,
+      "lon": -122.27
+    },
+    {
+      "id": "tel-aviv",
+      "name": "Tel Aviv",
+      "kind": "home",
+      "lat": 32.08,
+      "lon": 34.78,
+      "major": true,
+      "anchor": "end",
+      "line": "A city on the beach, with Jerusalem an hour away.",
+      "icon": "tlv-bauhaus"
+    },
+    {
+      "id": "kyoto",
+      "name": "Kyoto",
+      "kind": "spirit",
+      "lat": 35.01,
+      "lon": 135.77,
+      "major": true,
+      "line": "Kansai, where I lived: Kyoto, Osaka, and the Katsura river at night.",
+      "icon": "kyoto-torii"
+    },
+    {
+      "id": "osaka",
+      "name": "Osaka",
+      "kind": "spirit",
+      "lat": 34.69,
+      "lon": 135.5
+    },
+    {
+      "id": "okinawa",
+      "name": "Okinawa",
+      "kind": "spirit",
+      "lat": 26.21,
+      "lon": 127.68,
+      "major": true,
+      "icon": "okinawa-shureimon",
+      "line": "The Ryukyu islands, at the southern end of Japan."
+    },
+    {
+      "id": "santiago",
+      "name": "Santiago de Chile",
+      "kind": "spirit",
+      "lat": -33.45,
+      "lon": -70.67,
+      "major": true,
+      "line": "The Andes, and the Bahá'í temple.",
+      "icon": "santiago-temple"
+    },
+    {
+      "id": "jerusalem",
+      "name": "Jerusalem",
+      "kind": "spirit",
+      "lat": 31.78,
+      "lon": 35.22,
+      "major": true,
+      "line": "Three thousand years of history in one city.",
+      "icon": "jerusalem-gate"
+    },
+    {
+      "id": "basel",
+      "name": "Basel",
+      "kind": "roots",
+      "lat": 47.56,
+      "lon": 7.59,
+      "major": true,
+      "line": "The city of the dragon, the Basilisk, at the knee of the Rhine.",
+      "icon": "basel-muenster"
+    },
+    {
+      "id": "strasbourg",
+      "name": "Strasbourg",
+      "kind": "roots",
+      "lat": 48.57,
+      "lon": 7.75
+    },
+    {
+      "id": "zurich",
+      "name": "Zurich",
+      "kind": "roots",
+      "lat": 47.37,
+      "lon": 8.54
+    },
+    {
+      "id": "bern",
+      "name": "Bern",
+      "kind": "roots",
+      "lat": 46.95,
+      "lon": 7.45
+    },
+    {
+      "id": "geneva",
+      "name": "Geneva",
+      "kind": "roots",
+      "lat": 46.2,
+      "lon": 6.15
+    },
+    {
+      "id": "rotterdam",
+      "name": "Rotterdam",
+      "kind": "roots",
+      "lat": 51.92,
+      "lon": 4.48
+    },
+    {
+      "id": "corfu",
+      "name": "Corfu",
+      "kind": "roots",
+      "lat": 39.62,
+      "lon": 19.92,
+      "major": true,
+      "line": "Greece, where part of my family comes from and part of it went.",
+      "icon": "corfu-pontikonisi"
+    }
+  ],
+  "lines": [
+    {
+      "id": "rhine",
+      "name": "The Rhine, from Basel to the sea",
+      "kind": "roots",
+      "points": [
+        [
+          47.56,
+          7.59
+        ],
+        [
+          48.0,
+          7.57
+        ],
+        [
+          48.57,
+          7.8
+        ],
+        [
+          49.01,
+          8.31
+        ],
+        [
+          49.49,
+          8.46
+        ],
+        [
+          50.0,
+          8.27
+        ],
+        [
+          49.97,
+          7.9
+        ],
+        [
+          50.36,
+          7.6
+        ],
+        [
+          50.73,
+          7.1
+        ],
+        [
+          50.94,
+          6.96
+        ],
+        [
+          51.23,
+          6.77
+        ],
+        [
+          51.43,
+          6.76
+        ],
+        [
+          51.83,
+          6.25
+        ],
+        [
+          51.9,
+          5.9
+        ],
+        [
+          51.92,
+          4.48
+        ],
+        [
+          51.98,
+          4.12
+        ]
+      ]
+    }
+  ],
+  "cultures": [
+    {
+      "id": "europe",
+      "label": "Europe",
+      "trait": "Gravity: old roots, science, things built to last.",
+      "heat": [
+        [
+          47.56,
+          7.59,
+          1.0,
+          7
+        ],
+        [
+          50.5,
+          6.5,
+          0.7,
+          6
+        ],
+        [
+          52.1,
+          5.0,
+          0.6,
+          4
+        ],
+        [
+          46.9,
+          8.0,
+          0.7,
+          4
+        ],
+        [
+          39.6,
+          20.5,
+          0.7,
+          4
+        ],
+        [
+          38.5,
+          23.0,
+          0.4,
+          5
+        ],
+        [
+          50.0,
+          10.0,
+          0.35,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "americas",
+      "label": "The Americas",
+      "trait": "Doing: the frontier, pragmatism, freedom.",
+      "heat": [
+        [
+          37.6,
+          -122.2,
+          1.0,
+          6
+        ],
+        [
+          36.0,
+          -119.0,
+          0.5,
+          8
+        ],
+        [
+          39.0,
+          -98.0,
+          0.3,
+          16
+        ],
+        [
+          8.0,
+          -66.0,
+          0.7,
+          6
+        ],
+        [
+          6.0,
+          -70.0,
+          0.35,
+          10
+        ],
+        [
+          -33.4,
+          -70.6,
+          0.35,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "east-asia",
+      "label": "East Asia",
+      "trait": "Together: harmony, and solutions everyone shares.",
+      "heat": [
+        [
+          34.8,
+          135.6,
+          1.0,
+          5
+        ],
+        [
+          36.0,
+          138.5,
+          0.5,
+          7
+        ],
+        [
+          37.5,
+          127.0,
+          0.8,
+          4
+        ],
+        [
+          25.0,
+          121.5,
+          0.7,
+          3
+        ],
+        [
+          22.4,
+          114.1,
+          0.9,
+          3.5
+        ],
+        [
+          24.0,
+          116.0,
+          0.3,
+          8
+        ],
+        [
+          26.3,
+          127.8,
+          0.6,
+          2.5
+        ]
+      ]
+    }
+  ],
+  "arcs": [
+    {
+      "from": "basel",
+      "to": "san-francisco"
+    },
+    {
+      "from": "basel",
+      "to": "kyoto"
+    }
+  ]
+}

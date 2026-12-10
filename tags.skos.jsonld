@@ -1143,6 +1143,50 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags#belonging",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Belonging",
+     "@language": "en"
+    },
+    {
+     "@value": "归属",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "소속감",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "belonging",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Feeling at home in a place: the cities, landscapes, and cultures a person takes in as their own, and the whole Earth as home.",
+     "@language": "en"
+    },
+    {
+     "@value": "在一个地方感到如家：一个人视为己有的城市、风景与文化，以及把整个地球当作家。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "어떤 곳에서 집처럼 느끼는 것: 한 사람이 자기 것으로 받아들인 도시와 풍경과 문화, 그리고 지구 전체를 집으로 여기는 것.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/cities/"
+    },
+    {
+     "@id": "https://raskell.io/tags/culture/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/bhc/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -1495,6 +1539,9 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/architecture/"
+    },
+    {
+     "@id": "https://raskell.io/tags/belonging/"
     }
    ]
   },
@@ -1785,6 +1832,9 @@
     "@id": "https://raskell.io/tags/"
    },
    "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/belonging/"
+    },
     {
      "@id": "https://raskell.io/tags/creativity/"
     },
@@ -2264,6 +2314,47 @@
     },
     {
      "@id": "https://raskell.io/tags/platform-automation/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#east-asia",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "East Asia",
+     "@language": "en"
+    },
+    {
+     "@value": "东亚",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "동아시아",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "east-asia",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Japan, Korea, Taiwan, Hong Kong, and the wider region: how its cities live, build, and solve problems so that everyone benefits.",
+     "@language": "en"
+    },
+    {
+     "@value": "日本、韩国、台湾、香港及更广的地区：这里的城市如何生活、建设，并以让每个人都受益的方式解决问题。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "일본, 한국, 대만, 홍콩과 그 주변 지역: 이곳의 도시들이 어떻게 살고 짓고, 모두가 혜택을 받도록 문제를 해결하는가.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/geography/"
     }
    ]
   },
@@ -3563,6 +3654,9 @@
     },
     {
      "@id": "https://raskell.io/tags/cities/"
+    },
+    {
+     "@id": "https://raskell.io/tags/east-asia/"
     },
     {
      "@id": "https://raskell.io/tags/europe/"

@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-10T09:20:47+00:00",
+ "generated": "2026-12-10T12:39:52+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -441,6 +441,21 @@
    }
   },
   {
+   "slug": "belonging",
+   "id": "t:belonging",
+   "name": "Belonging",
+   "kind": "concept",
+   "description": "Feeling at home in a place: the cities, landscapes, and cultures a person takes in as their own, and the whole Earth as home.",
+   "url": "https://raskell.io/tags#belonging",
+   "markdown": "https://raskell.io/tags/belonging.md",
+   "broader": [
+    "cities",
+    "culture"
+   ],
+   "narrower": [],
+   "filed": {}
+  },
+  {
    "slug": "bhc",
    "id": "t:bhc",
    "name": "bhc",
@@ -582,7 +597,8 @@
     "geography"
    ],
    "narrower": [
-    "architecture"
+    "architecture",
+    "belonging"
    ],
    "filed": {
     "note": 1,
@@ -704,6 +720,7 @@
    "markdown": "https://raskell.io/tags/culture.md",
    "broader": [],
    "narrower": [
+    "belonging",
     "creativity",
     "films",
     "games",
@@ -914,6 +931,20 @@
     "project": 1,
     "radar": 1
    }
+  },
+  {
+   "slug": "east-asia",
+   "id": "t:east-asia",
+   "name": "East Asia",
+   "kind": "concept",
+   "description": "Japan, Korea, Taiwan, Hong Kong, and the wider region: how its cities live, build, and solve problems so that everyone benefits.",
+   "url": "https://raskell.io/tags#east-asia",
+   "markdown": "https://raskell.io/tags/east-asia.md",
+   "broader": [
+    "geography"
+   ],
+   "narrower": [],
+   "filed": {}
   },
   {
    "slug": "economics",
@@ -1464,6 +1495,7 @@
    "narrower": [
     "china",
     "cities",
+    "east-asia",
     "europe",
     "geopolitics",
     "middle-east",

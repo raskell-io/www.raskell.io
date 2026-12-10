@@ -2,18 +2,18 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-10T09:20:47+00:00",
+ "generated": "2026-12-10T12:39:52+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 629,
-  "links": 3024,
+  "nodes": 631,
+  "links": 3027,
   "kinds": {
    "article": 67,
    "note": 84,
    "talk": 1,
    "dataset": 2,
-   "tag": 187,
+   "tag": 189,
    "series": 2,
    "category": 1,
    "project": 32,
@@ -25,7 +25,7 @@
   },
   "relations": {
    "about": 1858,
-   "broader": 255,
+   "broader": 258,
    "part_of": 15,
    "in_category": 9,
    "links_to": 467,
@@ -2137,7 +2137,7 @@
    "description": "How cities are planned and how they actually grow: Jerusalem over three thousand years, Brasilia drawn on paper, and the rational city the web was designed against.",
    "topic_kind": "concept",
    "pages": 1,
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "t:commons",
@@ -2214,7 +2214,7 @@
    "description": "The stories, games, films, books, and images people live with, what they make of them, and what those make of people.",
    "topic_kind": "domain",
    "pages": 3,
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "t:data-fusion",
@@ -3724,6 +3724,17 @@
    "degree": 5
   },
   {
+   "id": "t:belonging",
+   "kind": "tag",
+   "label": "Belonging",
+   "url": "https://raskell.io/tags#belonging",
+   "meta": "Concept · no pages yet",
+   "description": "Feeling at home in a place: the cities, landscapes, and cultures a person takes in as their own, and the whole Earth as home.",
+   "topic_kind": "concept",
+   "pages": 0,
+   "degree": 2
+  },
+  {
    "id": "t:cryptography",
    "kind": "tag",
    "label": "Cryptography",
@@ -3757,6 +3768,17 @@
    "degree": 7
   },
   {
+   "id": "t:east-asia",
+   "kind": "tag",
+   "label": "East Asia",
+   "url": "https://raskell.io/tags#east-asia",
+   "meta": "Concept · no pages yet",
+   "description": "Japan, Korea, Taiwan, Hong Kong, and the wider region: how its cities live, build, and solve problems so that everyone benefits.",
+   "topic_kind": "concept",
+   "pages": 0,
+   "degree": 1
+  },
+  {
    "id": "t:existential-risk",
    "kind": "tag",
    "label": "Existential risk",
@@ -3776,7 +3798,7 @@
    "description": "Places, terrain, borders, and spatial data, and how their relationships change over time.",
    "topic_kind": "domain",
    "pages": 0,
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "t:geopolitics",
@@ -12753,6 +12775,16 @@
    "rel": "broader"
   },
   {
+   "source": "t:belonging",
+   "target": "t:cities",
+   "rel": "broader"
+  },
+  {
+   "source": "t:belonging",
+   "target": "t:culture",
+   "rel": "broader"
+  },
+  {
    "source": "t:cryptography",
    "target": "t:applied-security",
    "rel": "broader"
@@ -12770,6 +12802,11 @@
   {
    "source": "t:democracy",
    "target": "t:policy",
+   "rel": "broader"
+  },
+  {
+   "source": "t:east-asia",
+   "target": "t:geography",
    "rel": "broader"
   },
   {

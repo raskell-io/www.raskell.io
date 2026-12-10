@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/cities/
 graph_id: t:cities
 broader: [geography]
-narrower: [architecture]
+narrower: [architecture, belonging]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -21,6 +21,7 @@ How cities are planned and how they actually grow: Jerusalem over three thousand
 ## Narrower topics
 
 - [Architecture](https://raskell.io/tags/architecture.md): Buildings and the cities they make: monuments of the ancient world, planned capitals, and what built form says about the people behind it.
+- [Belonging](https://raskell.io/tags/belonging.md): Feeling at home in a place: the cities, landscapes, and cultures a person takes in as their own, and the whole Earth as home.
 
 ## Notes
 

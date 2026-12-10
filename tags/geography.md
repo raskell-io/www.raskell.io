@@ -4,7 +4,7 @@ kind: topic
 topic_kind: domain
 url: https://raskell.io/tags#geography
 graph_id: t:geography
-narrower: [china, cities, europe, geopolitics, middle-east, united-states, world-history]
+narrower: [china, cities, east-asia, europe, geopolitics, middle-east, united-states, world-history]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +17,7 @@ Places, terrain, borders, and spatial data, and how their relationships change o
 
 - [China](https://raskell.io/tags/china.md): China in history and in technology: the Silk Roads and Sun Tzu, its share of patents and research, its race with the United States, and its language.
 - [Cities](https://raskell.io/tags/cities.md): How cities are planned and how they actually grow: Jerusalem over three thousand years, Brasilia drawn on paper, and the rational city the web was designed against.
+- [East Asia](https://raskell.io/tags/east-asia.md): Japan, Korea, Taiwan, Hong Kong, and the wider region: how its cities live, build, and solve problems so that everyone benefits.
 - [Europe](https://raskell.io/tags/europe.md): Europe's place in technology and history: where the web was invented, what it builds and gives away, and the data and capabilities it still holds.
 - [Geopolitics](https://raskell.io/tags/geopolitics.md): How geography, empires, and arms shape the balance of power between states and regions, as history.
 - [Middle East](https://raskell.io/tags/middle-east.md): The region between the Mediterranean and Iran: its cities, faiths and empires, and how its modern borders were drawn.
