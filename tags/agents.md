@@ -29,6 +29,7 @@ LLM agents as software: the loop, tools, context, memory, sandboxes, and the pla
 
 ## Articles
 
+- [Hire the Harness, Write the Job](https://raskell.io/articles/hire-the-harness-write-the-job.md) (2026-12-10): Coding agents have become general runtimes for work. A platform should rent the loop from one and build what the harness cannot: the record, the rules, the capacity.
 - [Always Has Been: Multi-Agent Systems Run on Patterns We Already Had](https://raskell.io/articles/your-agents-are-a-cluster.md) (2026-12-08): Talks and books now sell multi-agent design as a new discipline. Its failures, its patterns, and its orchestration layers are decades old.
 - [The Run Outlives the Process](https://raskell.io/articles/the-run-outlives-the-process.md) (2026-12-03): Processes die mid-run. This part journals every model response and tool result, so a run resumes after a crash, and waits a week for an approval, without repeating anything.
 - [Context Is King: The Layer That Makes a Model Yours](https://raskell.io/articles/context-is-king.md) (2026-12-01): Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents.

@@ -2,14 +2,14 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-10T06:15:49+00:00",
+ "generated": "2026-12-10T06:47:15+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 628,
-  "links": 3008,
+  "nodes": 629,
+  "links": 3024,
   "kinds": {
-   "article": 66,
+   "article": 67,
    "note": 84,
    "talk": 1,
    "dataset": 2,
@@ -24,12 +24,12 @@
    "hub": 6
   },
   "relations": {
-   "about": 1851,
+   "about": 1858,
    "broader": 255,
    "part_of": 15,
    "in_category": 9,
-   "links_to": 459,
-   "mentions": 149,
+   "links_to": 467,
+   "mentions": 150,
    "in_group": 35,
    "related": 8,
    "by": 72,
@@ -60,6 +60,18 @@
  },
  "nodes": [
   {
+   "id": "a:/articles/hire-the-harness-write-the-job/",
+   "kind": "article",
+   "label": "Hire the Harness, Write the Job",
+   "url": "https://raskell.io/articles/hire-the-harness-write-the-job/",
+   "meta": "2026-12-10 · 40 min",
+   "description": "Coding agents have become general runtimes for work. A platform should rent the loop from one and build what the harness cannot: the record, the rules, the capacity.",
+   "date": "2026-12-10",
+   "minutes": 40,
+   "markdown": "https://raskell.io/articles/hire-the-harness-write-the-job.md",
+   "degree": 15
+  },
+  {
    "id": "a:/articles/review-infinite-jest/",
    "kind": "article",
    "label": "Choose With Care",
@@ -83,7 +95,7 @@
    "date": "2026-12-08",
    "minutes": 40,
    "markdown": "https://raskell.io/articles/your-agents-are-a-cluster.md",
-   "degree": 24
+   "degree": 25
   },
   {
    "id": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
@@ -109,7 +121,7 @@
    "date": "2026-12-03",
    "minutes": 17,
    "markdown": "https://raskell.io/articles/the-run-outlives-the-process.md",
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "a:/articles/the-spec-the-agent-does-not-write/",
@@ -159,7 +171,7 @@
    "date": "2026-11-26",
    "minutes": 26,
    "markdown": "https://raskell.io/articles/agent-experience.md",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "a:/articles/i-stopped-consuming/",
@@ -360,7 +372,7 @@
    "date": "2026-10-31",
    "minutes": 51,
    "markdown": "https://raskell.io/articles/the-river-and-the-canal.md",
-   "degree": 41
+   "degree": 42
   },
   {
    "id": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
@@ -372,7 +384,7 @@
    "date": "2026-10-30",
    "minutes": 25,
    "markdown": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab.md",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "a:/articles/win-everything-control-no-one/",
@@ -604,7 +616,7 @@
    "date": "2026-06-02",
    "minutes": 19,
    "markdown": "https://raskell.io/articles/what-an-agent-actually-is.md",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "a:/articles/the-field-exists-now/",
@@ -700,7 +712,7 @@
    "date": "2026-04-16",
    "minutes": 19,
    "markdown": "https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management.md",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "a:/articles/why-we-built-a-haskell-package-manager-in-rust/",
@@ -1846,11 +1858,11 @@
    "kind": "tag",
    "label": "Abstraction",
    "url": "https://raskell.io/tags/abstraction/",
-   "meta": "Concept · 10 pages",
+   "meta": "Concept · 11 pages",
    "description": "Layers that let people stop thinking about the layer below, from assembly and programming languages to orchestrators and agents, and how each new layer becomes the ground for the next.",
    "topic_kind": "concept",
-   "pages": 10,
-   "degree": 12
+   "pages": 11,
+   "degree": 13
   },
   {
    "id": "t:abundance",
@@ -1901,11 +1913,11 @@
    "kind": "tag",
    "label": "Agent harness",
    "url": "https://raskell.io/tags/agent-harness/",
-   "meta": "Concept · 7 pages",
+   "meta": "Concept · 8 pages",
    "description": "The software around a model that turns it into an agent: the loop, the action surface, typed contracts, state, and how much of it is ordinary code.",
    "topic_kind": "concept",
-   "pages": 7,
-   "degree": 14
+   "pages": 8,
+   "degree": 15
   },
   {
    "id": "t:agent-identity",
@@ -1923,22 +1935,22 @@
    "kind": "tag",
    "label": "Agent protocols",
    "url": "https://raskell.io/tags/agent-protocols/",
-   "meta": "Concept · 3 pages",
+   "meta": "Concept · 4 pages",
    "description": "The agreements at each boundary of an agent, MCP for tools, A2A for other agents, and the smaller ones for users, editors and traces, and what each makes replaceable.",
    "topic_kind": "concept",
-   "pages": 3,
-   "degree": 8
+   "pages": 4,
+   "degree": 9
   },
   {
    "id": "t:agents",
    "kind": "tag",
    "label": "Agents",
    "url": "https://raskell.io/tags/agents/",
-   "meta": "Concept · 52 pages",
+   "meta": "Concept · 53 pages",
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
-   "pages": 52,
-   "degree": 74
+   "pages": 53,
+   "degree": 75
   },
   {
    "id": "t:ai-alignment",
@@ -1956,11 +1968,11 @@
    "kind": "tag",
    "label": "AI-assisted engineering",
    "url": "https://raskell.io/tags/ai-engineering/",
-   "meta": "Domain · 19 pages",
+   "meta": "Domain · 20 pages",
    "description": "AI as an engineering tool: coding agents, AI-authored code, and what programming becomes when models write most of it.",
    "topic_kind": "domain",
-   "pages": 19,
-   "degree": 32
+   "pages": 20,
+   "degree": 33
   },
   {
    "id": "t:ai-for-ops",
@@ -1978,11 +1990,11 @@
    "kind": "tag",
    "label": "AI platforms",
    "url": "https://raskell.io/tags/ai-platforms/",
-   "meta": "Domain · 13 pages",
+   "meta": "Domain · 14 pages",
    "description": "The shared foundation an organisation builds AI on: model gateways, agent runtimes, governance, observability, and the operating model around them.",
    "topic_kind": "domain",
-   "pages": 13,
-   "degree": 17
+   "pages": 14,
+   "degree": 18
   },
   {
    "id": "t:applied-security",
@@ -2264,11 +2276,11 @@
    "kind": "tag",
    "label": "Developer tooling",
    "url": "https://raskell.io/tags/developer-tooling/",
-   "meta": "Concept · 9 pages",
+   "meta": "Concept · 10 pages",
    "description": "Package managers, build tools, CLIs, and the daily toolchain an engineer actually touches.",
    "topic_kind": "concept",
-   "pages": 9,
-   "degree": 23
+   "pages": 10,
+   "degree": 24
   },
   {
    "id": "t:distributed-systems",
@@ -4009,7 +4021,7 @@
    "description": "A virtual company of AI agents on your Mac, run from your phone. Claude Code, Codex and local models work in their own branches; a rules file decides what they may do alone, the re…",
    "slug": "shiioo",
    "status": "dev",
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "p:aqueduct",
@@ -7376,6 +7388,11 @@
  ],
  "links": [
   {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "t:abstraction",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-simplest-protocol-wins/",
    "target": "t:abstraction",
    "rel": "about"
@@ -7501,6 +7518,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "t:agent-harness",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/your-agents-are-a-cluster/",
    "target": "t:agent-harness",
    "rel": "about"
@@ -7571,6 +7593,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "t:agent-protocols",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/agentic-engineering-days-zurich-2026/",
    "target": "t:agent-protocols",
    "rel": "about"
@@ -7594,6 +7621,11 @@
    "source": "t:agent-protocols",
    "target": "t:open-standards",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "t:agents",
+   "rel": "about"
   },
   {
    "source": "a:/articles/your-agents-are-a-cluster/",
@@ -7876,6 +7908,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/the-spec-the-agent-does-not-write/",
    "target": "t:ai-engineering",
    "rel": "about"
@@ -7978,6 +8015,11 @@
   {
    "source": "a:/articles/notes-from-rsac-2026/",
    "target": "t:ai-for-ops",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "t:ai-platforms",
    "rel": "about"
   },
   {
@@ -8809,6 +8851,11 @@
    "source": "t:determinism",
    "target": "t:philosophy",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "t:developer-tooling",
+   "rel": "about"
   },
   {
    "source": "a:/articles/agent-experience/",
@@ -12966,6 +13013,41 @@
    "rel": "in_category"
   },
   {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "a:/articles/your-agents-are-a-cluster/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "a:/articles/the-run-outlives-the-process/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "a:/articles/agent-experience/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "a:/articles/the-river-and-the-canal/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "a:/articles/what-an-agent-actually-is/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "a:/articles/what-sixteen-ai-agents-taught-me-about-management/",
+   "rel": "links_to"
+  },
+  {
    "source": "a:/articles/review-infinite-jest/",
    "target": "a:/articles/i-stopped-consuming/",
    "rel": "links_to"
@@ -12973,6 +13055,11 @@
   {
    "source": "a:/articles/review-infinite-jest/",
    "target": "a:/notes/the-traveller-mode/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/your-agents-are-a-cluster/",
+   "target": "a:/articles/hire-the-harness-write-the-job/",
    "rel": "links_to"
   },
   {
@@ -15613,6 +15700,11 @@
   {
    "source": "a:/notes/harness-types-in-the-compiler/",
    "target": "p:bhc",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/articles/hire-the-harness-write-the-job/",
+   "target": "p:shiioo",
    "rel": "mentions"
   },
   {

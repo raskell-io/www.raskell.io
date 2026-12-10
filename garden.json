@@ -1,11 +1,11 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-10T06:15:49+00:00",
+ "generated": "2026-12-10T06:47:15+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
+  "article": 58,
   "review": 9,
-  "article": 57,
   "note": 84,
   "talk": 1,
   "dataset": 2,
@@ -14,7 +14,7 @@
   "photo": 11,
   "radar": 38,
   "topic": 187,
-  "link": 957
+  "link": 1019
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -25,6 +25,23 @@
   "data": "https://raskell.io/data/"
  },
  "items": [
+  {
+   "kind": "article",
+   "title": "Hire the Harness, Write the Job",
+   "url": "https://raskell.io/articles/hire-the-harness-write-the-job/",
+   "description": "Coding agents have become general runtimes for work. A platform should rent the loop from one and build what the harness cannot: the record, the rules, the capacity.",
+   "date": "2026-12-10",
+   "topics": [
+    "agent-harness",
+    "agents",
+    "ai-platforms",
+    "ai-engineering",
+    "developer-tooling",
+    "agent-protocols",
+    "abstraction"
+   ],
+   "meta": "40 min"
+  },
   {
    "kind": "review",
    "title": "Choose With Care",
@@ -7327,6 +7344,39 @@
   },
   {
    "kind": "link",
+   "title": "github.com/raskell-io/shiioo",
+   "url": "https://github.com/raskell-io/shiioo",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    },
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    },
+    {
+     "title": "Shiioo, Re-imagined, and the Home AI Lab It Runs On",
+     "url": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
+    },
+    {
+     "title": "What Sixteen AI Agents Taught Me About Management",
+     "url": "https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management/"
+    },
+    {
+     "title": "Mise ate my Makefile",
+     "url": "https://raskell.io/articles/mise-ate-my-makefile/"
+    },
+    {
+     "title": "All beginning is Haskell",
+     "url": "https://raskell.io/articles/all-beginning-is-haskell/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "the-agent-platform-handbook",
    "url": "https://github.com/raskell-io/the-agent-platform-handbook",
    "domain": "github.com",
@@ -7388,35 +7438,6 @@
     {
      "title": "Learning to Play",
      "url": "https://raskell.io/articles/learning-to-play/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "github.com/raskell-io/shiioo",
-   "url": "https://github.com/raskell-io/shiioo",
-   "domain": "github.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
-     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
-    },
-    {
-     "title": "Shiioo, Re-imagined, and the Home AI Lab It Runs On",
-     "url": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
-    },
-    {
-     "title": "What Sixteen AI Agents Taught Me About Management",
-     "url": "https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management/"
-    },
-    {
-     "title": "Mise ate my Makefile",
-     "url": "https://raskell.io/articles/mise-ate-my-makefile/"
-    },
-    {
-     "title": "All beginning is Haskell",
-     "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
   },
@@ -8004,6 +8025,27 @@
   },
   {
    "kind": "link",
+   "title": "Building a C compiler with a team of parallel Claudes",
+   "url": "https://www.anthropic.com/engineering/building-c-compiler",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    },
+    {
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "url": "https://raskell.io/articles/agent-experience/"
+    },
+    {
+     "title": "The Behavioural Turn in Software Engineering",
+     "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "The State of Context Engineering",
    "url": "https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html",
    "domain": "dbreunig.com",
@@ -8334,6 +8376,23 @@
   },
   {
    "kind": "link",
+   "title": "Orchestrate teams of Claude Code sessions",
+   "url": "https://code.claude.com/docs/en/agent-teams",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    },
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Documenting Architecture Decisions",
    "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
    "domain": "cognitect.com",
@@ -8346,6 +8405,23 @@
     {
      "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
      "url": "https://raskell.io/articles/it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Multi-Agents: What’s Actually Working",
+   "url": "https://cognition.com/blog/multi-agents-working",
+   "domain": "cognition.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    },
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },
@@ -8589,6 +8665,23 @@
   },
   {
    "kind": "link",
+   "title": "Articles 12 and 14",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "domain": "eur-lex.europa.eu",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    },
+    {
+     "title": "The Bottleneck Is Data, and Europe Is Sitting on It",
+     "url": "https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "fly.io",
    "url": "https://fly.io",
    "domain": "fly.io",
@@ -8652,6 +8745,23 @@
     {
      "title": "The River and the Canal",
      "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "github.com/google/ax",
+   "url": "https://github.com/google/ax",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    },
+    {
+     "title": "Shiioo, Re-imagined, and the Home AI Lab It Runs On",
+     "url": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
     }
    ]
   },
@@ -9048,6 +9158,23 @@
   },
   {
    "kind": "link",
+   "title": "Harness engineering: leveraging Codex in an agent-first world",
+   "url": "https://openai.com/index/harness-engineering/",
+   "domain": "openai.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    },
+    {
+     "title": "The Behavioural Turn in Software Engineering",
+     "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Paw &amp; Claw",
    "url": "https://pawandclaw.raskell.io",
    "domain": "pawandclaw.raskell.io",
@@ -9286,23 +9413,6 @@
   },
   {
    "kind": "link",
-   "title": "Building a C compiler with parallel Claudes",
-   "url": "https://www.anthropic.com/engineering/building-c-compiler",
-   "domain": "anthropic.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Agent Experience: The Third Reader of Everything You Build",
-     "url": "https://raskell.io/articles/agent-experience/"
-    },
-    {
-     "title": "The Behavioural Turn in Software Engineering",
-     "url": "https://raskell.io/articles/the-behavioural-turn/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "“Building effective agents”",
    "url": "https://www.anthropic.com/engineering/building-effective-agents",
    "domain": "anthropic.com",
@@ -9332,6 +9442,23 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "How we built our multi-agent research system",
+   "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    },
+    {
+     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
+     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
     }
    ]
   },
@@ -10122,6 +10249,19 @@
   },
   {
    "kind": "link",
+   "title": "Agent Client Protocol",
+   "url": "https://agentclientprotocol.com/get-started/introduction",
+   "domain": "agentclientprotocol.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "AGENTS.md",
    "url": "https://agents.md/",
    "domain": "agents.md",
@@ -10130,6 +10270,19 @@
     {
      "title": "Agent Experience: The Third Reader of Everything You Build",
      "url": "https://raskell.io/articles/agent-experience/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Agents Rule of Two",
+   "url": "https://ai.meta.com/blog/practical-ai-agent-security/",
+   "domain": "ai.meta.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -10169,6 +10322,19 @@
     {
      "title": "Brain Emulation, Read as an Infrastructure Problem",
      "url": "https://raskell.io/articles/brain-emulation-as-an-infrastructure-problem/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "How to Build an Agent",
+   "url": "https://ampcode.com/notes/how-to-build-an-agent",
+   "domain": "ampcode.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -10338,6 +10504,19 @@
     {
      "title": "My GOAT games",
      "url": "https://raskell.io/notes/goat-games/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Own the Loop",
+   "url": "https://arize.com/blog/own-the-loop-field-guide-agent-harnesses/",
+   "domain": "arize.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -11201,6 +11380,19 @@
   },
   {
    "kind": "link",
+   "title": "Why We Built Our Own Background Agent",
+   "url": "https://builders.ramp.com/post/why-we-built-our-background-agent",
+   "domain": "builders.ramp.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Rewriting Bun in Rust",
    "url": "https://bun.com/blog/bun-in-rust",
    "domain": "bun.com",
@@ -11318,6 +11510,19 @@
   },
   {
    "kind": "link",
+   "title": "A harness for every task: dynamic workflows in Claude Code",
+   "url": "https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code",
+   "domain": "claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "New in Claude Managed Agents: dreaming, outcomes, and multiagent orchestration",
    "url": "https://claude.com/blog/new-in-claude-managed-agents",
    "domain": "claude.com",
@@ -11326,6 +11531,32 @@
     {
      "title": "Context Is King: The Layer That Makes a Model Yours",
      "url": "https://raskell.io/articles/context-is-king/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Building agents with the Claude Agent SDK",
+   "url": "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk",
+   "domain": "claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Lessons from building Claude Code: How we use skills",
+   "url": "https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/",
+   "domain": "claude.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -11344,14 +11575,40 @@
   },
   {
    "kind": "link",
-   "title": "Orchestrate teams of Claude Code sessions",
-   "url": "https://code.claude.com/docs/en/agent-teams",
+   "title": "migration guide",
+   "url": "https://code.claude.com/docs/en/agent-sdk/migration-guide",
    "domain": "code.claude.com",
    "reference": true,
    "cited_in": [
     {
-     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
-     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Agent SDK overview",
+   "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "changelog",
+   "url": "https://code.claude.com/docs/en/changelog",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -11370,6 +11627,97 @@
   },
   {
    "kind": "link",
+   "title": "Code Mode",
+   "url": "https://code.claude.com/docs/en/code-mode",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "headless mode",
+   "url": "https://code.claude.com/docs/en/headless",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "hooks",
+   "url": "https://code.claude.com/docs/en/hooks",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "hooks",
+   "url": "https://code.claude.com/docs/en/hooks-guide",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "managed settings",
+   "url": "https://code.claude.com/docs/en/managed-settings",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "memory files",
+   "url": "https://code.claude.com/docs/en/memory",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "monitoring",
+   "url": "https://code.claude.com/docs/en/monitoring-usage",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Claude Code",
    "url": "https://code.claude.com/docs/en/overview",
    "domain": "code.claude.com",
@@ -11378,6 +11726,84 @@
     {
      "title": "The agent factory",
      "url": "https://raskell.io/notes/the-agent-factory/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "permissions",
+   "url": "https://code.claude.com/docs/en/permissions",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "sandboxing",
+   "url": "https://code.claude.com/docs/en/sandboxing",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "settings",
+   "url": "https://code.claude.com/docs/en/settings",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "skills",
+   "url": "https://code.claude.com/docs/en/skills",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "subagents",
+   "url": "https://code.claude.com/docs/en/sub-agents",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "workflows",
+   "url": "https://code.claude.com/docs/en/workflows",
+   "domain": "code.claude.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -11398,19 +11824,6 @@
    "kind": "link",
    "title": "Don’t Build Multi-Agents",
    "url": "https://cognition.com/blog/dont-build-multi-agents",
-   "domain": "cognition.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
-     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Multi-Agents: What’s Actually Working",
-   "url": "https://cognition.com/blog/multi-agents-working",
    "domain": "cognition.com",
    "reference": true,
    "cited_in": [
@@ -11552,6 +11965,19 @@
   },
   {
    "kind": "link",
+   "title": "Scaling long-running autonomous coding",
+   "url": "https://cursor.com/blog/scaling-agents",
+   "domain": "cursor.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Dafny",
    "url": "https://dafny.org/",
    "domain": "dafny.org",
@@ -11560,6 +11986,19 @@
     {
      "title": "Source Code Is the New Assembly",
      "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "PE-CONS 30/1/26 REV 1",
+   "url": "https://data.consilium.europa.eu/doc/document/PE-30-2026-REV-1/en/pdf",
+   "domain": "data.consilium.europa.eu",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -11825,6 +12264,19 @@
   },
   {
    "kind": "link",
+   "title": "non-interactive mode",
+   "url": "https://developers.openai.com/codex/noninteractive",
+   "domain": "developers.openai.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Code of Practice and template",
    "url": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
    "domain": "digital-strategy.ec.europa.eu",
@@ -11955,6 +12407,19 @@
   },
   {
    "kind": "link",
+   "title": "Policy in Amazon Bedrock AgentCore",
+   "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+   "domain": "docs.aws.amazon.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Choosing workflow type in Step Functions",
    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
    "domain": "docs.aws.amazon.com",
@@ -11989,6 +12454,19 @@
     {
      "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
      "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Docker Agent: harnesses",
+   "url": "https://docs.docker.com/ai/docker-agent/features/harnesses/",
+   "domain": "docs.docker.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -14542,14 +15020,14 @@
   },
   {
    "kind": "link",
-   "title": "EUR-Lex 2024/1689",
-   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "title": "Regulation (EU) 2026/1744",
+   "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
    "domain": "eur-lex.europa.eu",
-   "reference": false,
+   "reference": true,
    "cited_in": [
     {
-     "title": "The Bottleneck Is Data, and Europe Is Sitting on It",
-     "url": "https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/"
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -14563,6 +15041,19 @@
     {
      "title": "The Bottleneck Is Data, and Europe Is Sitting on It",
      "url": "https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "AI &amp; I",
+   "url": "https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it",
+   "domain": "every.to",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -14641,6 +15132,19 @@
     {
      "title": "The Fire and the Apple",
      "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Ralph Wiggum as a “software engineer”",
+   "url": "https://ghuntley.com/ralph/",
+   "domain": "ghuntley.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -14867,14 +15371,27 @@
   },
   {
    "kind": "link",
-   "title": "github.com/google/ax",
-   "url": "https://github.com/google/ax",
+   "title": "Herdr",
+   "url": "https://github.com/herdrdev/herdr",
    "domain": "github.com",
    "reference": true,
    "cited_in": [
     {
-     "title": "Shiioo, Re-imagined, and the Home AI Lab It Runs On",
-     "url": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "12-factor agents",
+   "url": "https://github.com/humanlayer/12-factor-agents",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -16102,6 +16619,45 @@
   },
   {
    "kind": "link",
+   "title": "Codex approvals and security",
+   "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+   "domain": "learn.chatgpt.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "AGENTS.md",
+   "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+   "domain": "learn.chatgpt.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "managed configuration",
+   "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
+   "domain": "learn.chatgpt.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Durable orchestrations",
    "url": "https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-orchestrations",
    "domain": "learn.microsoft.com",
@@ -16232,6 +16788,19 @@
   },
   {
    "kind": "link",
+   "title": "Agent Design Is Still Hard",
+   "url": "https://lucumr.pocoo.org/2025/11/21/agents-are-hard/",
+   "domain": "lucumr.pocoo.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "sources",
    "url": "https://maeste.it/agents-speak-protocol-aed/sources.html",
    "domain": "maeste.it",
@@ -16344,6 +16913,19 @@
     {
      "title": "Shiioo, Re-imagined, and the Home AI Lab It Runs On",
      "url": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "What I learned building an opinionated and minimal coding agent",
+   "url": "https://mariozechner.at/posts/2025-11-30-pi-coding-agent/",
+   "domain": "mariozechner.at",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -16882,14 +17464,27 @@
   },
   {
    "kind": "link",
-   "title": "the report",
-   "url": "https://openai.com/index/harness-engineering/",
+   "title": "Symphony",
+   "url": "https://openai.com/index/open-source-codex-orchestration-symphony/",
    "domain": "openai.com",
-   "reference": false,
+   "reference": true,
    "cited_in": [
     {
-     "title": "The Behavioural Turn in Software Engineering",
-     "url": "https://raskell.io/articles/the-behavioural-turn/"
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Unlocking the Codex harness",
+   "url": "https://openai.com/index/unlocking-the-codex-harness/",
+   "domain": "openai.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -17415,6 +18010,45 @@
   },
   {
    "kind": "link",
+   "title": "Logfire",
+   "url": "https://pydantic.dev/docs/ai/integrations/logfire/",
+   "domain": "pydantic.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "overview",
+   "url": "https://pydantic.dev/docs/ai/overview/",
+   "domain": "pydantic.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "deferred tools",
+   "url": "https://pydantic.dev/docs/ai/tools-toolsets/deferred-tools/",
+   "domain": "pydantic.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "A2A Java SDK",
    "url": "https://quarkus.io/blog/a2a-project-launches-java-sdk",
    "domain": "quarkus.io",
@@ -17636,6 +18270,19 @@
   },
   {
    "kind": "link",
+   "title": "The lethal trifecta for AI agents",
+   "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "domain": "simonwillison.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "quoted by Simon Willison",
    "url": "https://simonwillison.net/2025/Jun/27/context-engineering/",
    "domain": "simonwillison.net",
@@ -17644,6 +18291,32 @@
     {
      "title": "Context Is King: The Layer That Makes a Model Yours",
      "url": "https://raskell.io/articles/context-is-king/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Claude Skills are awesome, maybe a bigger deal than MCP",
+   "url": "https://simonwillison.net/2025/Oct/16/claude-skills/",
+   "domain": "simonwillison.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Breaking Claude Code Opus 5 Auto Mode",
+   "url": "https://simonwillison.net/2026/Aug/27/breaking-claude-code-opus-5-auto-mode/",
+   "domain": "simonwillison.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -17735,6 +18408,110 @@
     {
      "title": "Edge Systems Are the New Backend",
      "url": "https://raskell.io/articles/edge-systems-are-the-new-backend/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "harness",
+   "url": "https://strandsagents.com/docs/user-guide/harness/",
+   "domain": "strandsagents.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "documentation",
+   "url": "https://strandsagents.com/docs/user-guide/sdk/agents/hooks/",
+   "domain": "strandsagents.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "interventions",
+   "url": "https://strandsagents.com/docs/user-guide/sdk/agents/interventions/",
+   "domain": "strandsagents.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Cedar authorization",
+   "url": "https://strandsagents.com/docs/user-guide/sdk/agents/interventions/cedar-authorization/",
+   "domain": "strandsagents.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "human in the loop",
+   "url": "https://strandsagents.com/docs/user-guide/sdk/agents/interventions/human-in-the-loop/",
+   "domain": "strandsagents.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "structured output",
+   "url": "https://strandsagents.com/docs/user-guide/sdk/agents/structured-output/",
+   "domain": "strandsagents.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Minions: Stripe’s one-shot, end-to-end coding agents",
+   "url": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents",
+   "domain": "stripe.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "part 2",
+   "url": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
+   "domain": "stripe.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -18572,19 +19349,6 @@
   },
   {
    "kind": "link",
-   "title": "How we built our multi-agent research system",
-   "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
-   "domain": "anthropic.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Always Has Been: Multi-Agent Systems Run on Patterns We Already Had",
-     "url": "https://raskell.io/articles/your-agents-are-a-cluster/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "Writing effective tools for agents, with agents",
    "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
    "domain": "anthropic.com",
@@ -18606,6 +19370,19 @@
     {
      "title": "The Last Programming Language Might Not Be for Humans",
      "url": "https://raskell.io/articles/what-programming-languages-become-when-ai-writes-the-code/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "When AI builds itself",
+   "url": "https://www.anthropic.com/institute/recursive-self-improvement",
+   "domain": "anthropic.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -18879,6 +19656,19 @@
     {
      "title": "Source Code Is the New Assembly",
      "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Conductor",
+   "url": "https://www.conductor.build/",
+   "domain": "conductor.build",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -19451,6 +20241,32 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "The Anatomy of an Agent Harness",
+   "url": "https://www.langchain.com/blog/the-anatomy-of-an-agent-harness",
+   "domain": "langchain.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Latent Space",
+   "url": "https://www.latent.space/p/claude-code",
+   "domain": "latent.space",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
@@ -20236,6 +21052,19 @@
   },
   {
    "kind": "link",
+   "title": "Coding harness for general-purpose agents",
+   "url": "https://www.thoughtworks.com/radar/techniques/coding-harness-for-general-purpose-agents",
+   "domain": "thoughtworks.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Tim Berners-Lee",
    "url": "https://www.w3.org/People/Berners-Lee/",
    "domain": "w3.org",
@@ -20379,6 +21208,19 @@
   },
   {
    "kind": "link",
+   "title": "his thread on his own setup",
+   "url": "https://x.com/bcherny/status/2007179832300581177",
+   "domain": "x.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Seeing Like a State",
    "url": "https://yalebooks.yale.edu/book/9780300078152/seeing-like-a-state/",
    "domain": "yalebooks.yale.edu",
@@ -20400,6 +21242,19 @@
     {
      "title": "Edge Systems Are the New Backend",
      "url": "https://raskell.io/articles/edge-systems-are-the-new-backend/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Bring Your Own Agent to Zed",
+   "url": "https://zed.dev/blog/bring-your-own-agent-to-zed",
+   "domain": "zed.dev",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Hire the Harness, Write the Job",
+     "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
     }
    ]
   },
