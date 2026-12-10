@@ -331,7 +331,10 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - No em dashes or en dashes. No contractions ("do not", "it is"). No AI filler ("delve", "leverage",
   "unlock", "robust", "synergy", "transformative", "paradigm").
 - First person, concrete, calm, slightly opinionated; not corporate, not "thought leadership".
-- No politics, except load-bearing civic-engineering references.
+- raskell.io is not a partisan, political, or activist site: no campaigning, no endorsing parties or candidates, no
+  calls to vote, sign, or join. Ideas about institutions, governance, and society are welcome when they are argued as
+  ideas, with the opinion marked as mine. Die Zukunft may be named where it belongs to the story or the argument;
+  its programme lives on die-zukunft.ch.
 - "Archipelag.io" in full.
 - Quote sources exactly; say what is sourced and what is opinion.
 - Italics are set in Computer Modern (`sass/site.scss`): use them for foreign words (`*Autorenspiele*`), titles of

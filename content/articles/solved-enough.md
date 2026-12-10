@@ -5,7 +5,7 @@ draft = true
 description = "In 2026 I came to think that software engineering is largely solved. What I mean by that, where the interesting work goes next, and how I could be wrong."
 
 [taxonomies]
-tags = ["ai-engineering", "machine-learning", "forecasting", "interfaces", "life-sciences", "fractals"]
+tags = ["ai-engineering", "machine-learning", "forecasting", "interfaces", "life-sciences", "fractals", "robotics"]
 
 [extra]
 author = "Raffael"

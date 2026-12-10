@@ -115,6 +115,12 @@ name = "Philosophy"
 kind = "domain"
 description = "Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God."
 
+[political-philosophy]
+name = "Political philosophy"
+kind = "domain"
+description = "How people should govern themselves and share the world: legitimacy, representation, the separation of powers, and who may own what nobody made."
+broader = ["philosophy"]
+
 [culture]
 name = "Culture"
 kind = "domain"
@@ -609,6 +615,12 @@ kind = "concept"
 description = "Resources held in common and the rules that keep them so: common land, open protocols, open data, and the web before the platforms."
 broader = ["open-web", "economics"]
 
+[land]
+name = "Land"
+kind = "concept"
+description = "Land and natural resources, which nobody made: who may own them, the rent they earn, and the proposals to share it, from Henry George's tax to leasing instead of selling."
+broader = ["commons", "geography"]
+
 [intellectual-property]
 name = "Intellectual property"
 kind = "concept"
@@ -770,6 +782,12 @@ name = "Factories"
 kind = "concept"
 description = "Machines that make machines: the factory pattern in code, real plants, universal constructors, and purpose-built things made on demand."
 broader = ["platform-automation", "complex-systems"]
+
+[robotics]
+name = "Robotics"
+kind = "concept"
+description = "Machines that sense and act in the physical world, from industrial arms to physical AI, and the human labour they take over."
+broader = ["machine-learning", "factories"]
 
 [type-systems]
 name = "Type systems"

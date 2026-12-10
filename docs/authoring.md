@@ -106,7 +106,7 @@ In the browser, in light and dark, and at phone width. Then the checks:
 - `mise run tags-check` passes.
 
 The writing rules are in `AGENTS.md`: no em or en dashes, no contractions, no filler words, first person,
-"Archipelag.io" in full, no politics.
+"Archipelag.io" in full, nothing partisan or activist (ideas about institutions and governance are fine, argued as ideas).
 
 ### 7. Publish
 

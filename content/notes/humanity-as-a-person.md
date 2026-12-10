@@ -4,7 +4,7 @@ date = 2026-12-10
 description = "If a person has a personality and grows up, perhaps humanity does too. The questions that follow from taking that idea seriously."
 
 [taxonomies]
-tags = ["fractals", "personality-types", "emergence", "complex-systems", "world-history", "philosophy"]
+tags = ["fractals", "personality-types", "emergence", "complex-systems", "world-history", "political-philosophy"]
 +++
 
 The idea came from putting two of my oldest interests side by side. One is that [everything is a fractal](@/notes/everything-is-a-fractal.md): a cell is made of molecules, a body of cells, a family and a town and a people of bodies, and a planetary system of planets. The other is personality, which I wrote about in [A map of maps of people](@/notes/a-map-of-maps-of-people.md): every person has a character of their own, and every person goes through a long process of growing up. Put the two together, and the question asks itself. If the pattern repeats at every scale, does the largest human whole, humanity, also have a personality? And does it mature?

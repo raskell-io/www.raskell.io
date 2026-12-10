@@ -36,7 +36,7 @@ The site is written; the posts are spoken. They are Raffael talking to people he
 - Say something the reader can use without clicking. The link is for those who want the rest.
 - Where it comes naturally, add what the page left out: a feeling, a doubt, what happened afterwards.
 - No em or en dashes, no filler ("delve", "leverage", "unlock", "robust", "synergy", "transformative",
-  "paradigm"), "Archipelag.io" in full, no engagement bait ("Thoughts?", "Agree?"), no politics.
+  "paradigm"), "Archipelag.io" in full, no engagement bait ("Thoughts?", "Agree?"), nothing partisan or activist.
 - Never the same text on both channels. Write each for its place.
 
 ## 3. An X draft
