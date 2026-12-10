@@ -1,0 +1,35 @@
+{#- A globe of places: {{ places_globe(data="static/data/where-i-feel-at-home.json") }}
+    An orthographic globe in SVG, drawn by static/js/places-globe.js over Natural Earth's 1:110m land outlines
+    (static/data/geo/land-110m.json, public domain). The data file holds `kinds` (id, label, icon: the groups, each
+    with a Phosphor icon from partials/globe_icons.html, drawn in a badge on the globe and beside its label), `cultures` (id, label, trait, heat: the heat map over the land, coloured by --g-<id> in
+    sass/site.scss), `arcs` (from, to: place ids joined by a great circle), `places` (id, name, kind, lat, lon, major, line) and `lines` (a named path of [lat, lon] points).
+    The list under the globe is the legend and the fallback: without JavaScript it is all there is; with it, a
+    click on a place turns the globe to it. Drag to turn the globe; it turns by itself until touched, unless the
+    reader asked for reduced motion. -#}
+{%- set d = load_data(path=data) -%}
+{% include "partials/globe_icons.html" %}
+<figure class="globe" data-globe data-land="{{ get_url(path='data/geo/land-110m.json', cachebust=true) | safe }}">
+  <div class="globe__stage" data-stage role="img" aria-label="A globe with the places listed below marked on it. Drag to turn it."></div>
+  {%- if d.cultures %}
+  <ul class="globe__cultures" aria-label="The heat on the land">
+    {%- for c in d.cultures %}
+    <li><span class="globe__heatswatch globe__heatswatch--{{ c.id }}" aria-hidden="true"></span><strong>{{ c.label }}</strong> {{ c.trait }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  <div class="globe__groups">
+    {%- for k in d.kinds %}
+    <div class="globe__group globe--{{ k.id }}">
+      <p class="globe__kind"><svg class="globe__icon" width="18" height="18" aria-hidden="true"><use href="#gicon-{{ k.icon }}"/></svg>{{ k.label }}</p>
+      <ul>
+        {%- for p in d.places %}{% if p.kind == k.id and p.major %}
+        <li><button type="button" data-place="{{ p.id }}">{% if p.icon %}<svg class="globe__picon" width="16" height="16" aria-hidden="true"><use href="#gicon-{{ p.icon }}"/></svg>{% endif %}<strong>{{ p.name }}</strong></button>{% if p.line %} <span>{{ p.line }}</span>{% endif %}</li>
+        {%- endif %}{% endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+  <figcaption class="globe__caption">Drag to turn the globe; a name in the list turns it to that place. The heat on the land is the three cultures I count myself a third of; it is a feeling, not a measurement. Small dots are the places around each one, the solid line is the Rhine from Basel to the North Sea, and the dotted arcs run from Basel to the frontier and to the Far East. Land from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</figcaption>
+  <script type="application/json" data-globe-data>{{ d | json_encode | safe }}</script>
+</figure>
+<script src="{{ get_url(path='js/places-globe.js', cachebust=true) | safe }}" defer></script>

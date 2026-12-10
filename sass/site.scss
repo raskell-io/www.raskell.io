@@ -530,6 +530,65 @@ svg.chart {
 .c3d__controls button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
 .c3d__caption { margin-block-start: 0.8rem; color: var(--muted); font-size: 0.85rem; }
 
+// Globe of places (places_globe shortcode, static/js/places-globe.js), in the site's tritone: an ice sea, paper land,
+// and over the land a heat map of the three cultures (blue for Europe, champagne for the Americas, rose for East
+// Asia). The main places are ink badges with their own icon (partials/globe_icons.html), so they read over any
+// heat. Without JavaScript only the lists and the caption show.
+.globe {
+  margin-block: 2rem;
+  --g-europe: #5b74d6; --g-americas: #e0a63f; --g-east-asia: #c9607e;
+  --g-sea-hi: #eef8f7; --g-sea-lo: #bfdedd; --g-land: var(--paper); --g-ink: #13201f;
+}
+@mixin globe-dark {
+  --g-europe: #8c9ff0; --g-americas: #e9bd70; --g-east-asia: #e07f9c;
+  --g-sea-hi: #1b2a2b; --g-sea-lo: #0a1213; --g-land: #2a2f2e; --g-ink: #f4f0df;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .globe { @include globe-dark; } }
+:root[data-theme="dark"] .globe { @include globe-dark; }
+.globe__stage { display: none; }
+.globe.is-live .globe__stage { display: block; }
+.globe__stage { width: min(100%, 34rem); margin-inline: auto; touch-action: none; cursor: grab; user-select: none; }
+.globe__stage:active { cursor: grabbing; }
+.globe__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.globe__sea-hi { stop-color: var(--g-sea-hi); }
+.globe__sea-lo { stop-color: var(--g-sea-lo); }
+.globe__rim { fill: none; stroke: var(--g-ink); stroke-opacity: 0.35; stroke-width: 1; }
+.globe__grat { fill: none; stroke: var(--g-ink); stroke-opacity: 0.08; stroke-width: 0.7; }
+.globe__land { fill: var(--g-land); }
+.globe__heat { opacity: 0.82; image-rendering: auto; }
+.globe__coast { fill: none; stroke: var(--g-ink); stroke-opacity: 0.4; stroke-width: 0.6; stroke-linejoin: round; }
+.globe__arc { fill: none; stroke: var(--g-ink); stroke-opacity: 0.55; stroke-width: 1.2; stroke-dasharray: 2 5; stroke-linecap: round; }
+.globe__line { fill: none; stroke: var(--g-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.globe__badge { fill: var(--g-ink); stroke: var(--g-land); stroke-width: 1.5; }
+.globe__glyph { color: var(--g-land); fill: var(--g-land); }
+.globe__dot { fill: var(--g-ink); stroke: var(--g-land); stroke-width: 1.2; }
+.globe__mark.is-selected .globe__badge { stroke: var(--g-ink); stroke-width: 2; r: 12.5; }
+.globe__mark text {
+  font-family: var(--font-mono); font-size: 13px; fill: var(--g-ink);
+  paint-order: stroke; stroke: var(--g-land); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none;
+}
+.globe__cultures { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem; margin: 0.9rem 0 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted); }
+.prose .globe__cultures li, .prose .globe__cultures li + li { margin: 0; padding: 0; }
+.globe__cultures li::before, .globe__cultures li::marker { content: none; }
+.globe__cultures strong { color: var(--ink); font-weight: 500; }
+.globe__heatswatch { display: inline-block; width: 1.6rem; height: 0.55rem; margin-inline-end: 0.45rem; border-radius: 999px; vertical-align: 0.05em; }
+.globe__heatswatch--europe { background: linear-gradient(90deg, transparent, var(--g-europe)); }
+.globe__heatswatch--americas { background: linear-gradient(90deg, transparent, var(--g-americas)); }
+.globe__heatswatch--east-asia { background: linear-gradient(90deg, transparent, var(--g-east-asia)); }
+.globe__groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem; margin-block-start: 1.5rem; }
+.globe__kind { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.4rem; font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.globe__icon { flex: none; fill: var(--ink); }
+.globe__picon, .prose .globe__picon { display: inline-block; fill: var(--ink); margin: 0 0.35rem 0 0; vertical-align: -0.15em; }
+.globe__group ul, .prose .globe__group ul { list-style: none; margin: 0; padding: 0; }
+.globe__group li, .prose .globe__group li, .prose .globe__group li + li { margin: 0 0 0.55rem; padding: 0; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
+.globe__group li::before, .globe__group li::marker { content: none; }
+.globe__group button { all: unset; cursor: default; color: var(--ink); }
+.globe.is-live .globe__group button { cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
+.globe.is-live .globe__group button:hover, .globe__group button[aria-pressed="true"] { text-decoration-color: currentColor; }
+.globe__group button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.globe__group li span { display: block; }
+.globe__caption { margin-block-start: 0.6rem; color: var(--muted); font-size: 0.85rem; }
+
 // Media kit (content/brand.md): tiles for the logo files, the mascot and portrait, palette swatches, and type
 // specimens, drawn by the brand_* shortcodes. The grounds are fixed colours on purpose, so a light logo stays on
 // its dark ground whatever the reader's theme.
