@@ -603,12 +603,23 @@ svg.chart {
 .cg .cg-lock-shackle { fill: none; stroke: var(--cg-accent); stroke-width: 1.6; }
 
 // About, "What I do": a round picture on the right of each tile (static/images/what-i-do/, each cut to the same
-// circle, so they line up); dimmed a little in dark mode.
-.tiles li:has(> .tile-art) { display: block; position: relative; padding-right: 9rem; min-height: 8.5rem; }
-.tiles .tile-art { position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%); width: 6.75rem; height: 6.75rem; }
+// circle, so they line up). The picture is drawn as ink on the tile: grayscale, multiplied into the tile's tint in
+// light mode, inverted and screened in dark mode, so only the line art shows. Hovering the tile shows the picture in
+// the site's tritone (#seijaku-grade, partials/grade_filter.html in the theme).
+.tiles li:has(> .tile-art) { display: block; position: relative; isolation: isolate; padding-right: 9rem; min-height: 8.5rem; }
+.tiles .tile-art { position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%); width: 6.75rem; height: 6.75rem; border-radius: 50%;
+  filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; }
 .tiles li .tile-art + strong { display: block; margin-bottom: 0.35rem; color: var(--ink); font-size: 1.08rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.25; }
-:root[data-theme="dark"] .tiles .tile-art { filter: brightness(0.78) saturate(0.85); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tiles .tile-art { filter: brightness(0.78) saturate(0.85); } }
+@mixin tile-art-dark { filter: grayscale(1) invert(1) contrast(1.2); mix-blend-mode: screen; }
+:root[data-theme="dark"] .tiles .tile-art { @include tile-art-dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tiles .tile-art { @include tile-art-dark; } }
+@media (hover: hover) {
+  .tiles li:hover .tile-art { filter: url(#seijaku-grade); mix-blend-mode: normal; }
+  :root[data-theme="dark"] .tiles li:hover .tile-art { filter: url(#seijaku-grade) brightness(0.8); }
+}
+@media (hover: hover) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tiles li:hover .tile-art { filter: url(#seijaku-grade) brightness(0.8); }
+}
 
 // The companion: the tanuki in its robot disguise, bottom right (templates/partials/body_end.html, static/js/companion.js).
 .companion { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; pointer-events: none; }
