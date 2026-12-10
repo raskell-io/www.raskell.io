@@ -113,6 +113,12 @@ def plain_shortcodes(body):
     return "\n".join(out)
 
 
+def wrapper_shortcodes(body):
+    # {% type_cards(...) %} and {% tiles(...) %} only set a Markdown list apart: drop the tags, keep the list.
+    return re.sub(r"^[ \t]*\{%\s*(?:type_cards|tiles)\(.*?\)\s*%\}[ \t]*\n(.*?)\n[ \t]*\{%\s*end\s*%\}[ \t]*$",
+                  lambda m: re.sub(r"[ \t]{2,}", " ", re.sub(r"<[^>]+>", " ", m.group(1))), body, flags=re.M | re.S)
+
+
 def quote_shortcodes(body):
     # {% quote(source="chapter 3", url="") %} text {% end %}  ->  a block quote, the source on its last line.
     def one(m):
@@ -220,7 +226,7 @@ def entry(section, slug, fm, body):
         "section": section,
         "url": "%s/%s/%s/" % (BASE, section, slug),
         "md": "%s/%s/%s.md" % (BASE, section, slug),
-        "body": slides_to_markdown(body) if section == "talks" else figure_shortcodes(quote_shortcodes(plain_shortcodes(absolute_links(body.strip())))),
+        "body": slides_to_markdown(body) if section == "talks" else figure_shortcodes(quote_shortcodes(wrapper_shortcodes(plain_shortcodes(absolute_links(body.strip()))))),
     }
 
 

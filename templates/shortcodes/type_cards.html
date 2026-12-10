@@ -1,0 +1,25 @@
+{#- A person's types as cards, one per model:
+    {% type_cards(icons=["jung", "enneagram", "zodiac"]) %}
+    - *MBTI and Jung's functions* **INFJ** Introverted intuition (Ni) first, extraverted feeling (Fe) second.
+    {% end %}
+    Each list item: the model in italics (set as a small label), the type in bold (set large), then a line of
+    detail. `icons` names a line icon per item, in order: mbti (four sliders, one per preference), jung (the cross of the four
+    functions), keirsey (four temperaments), enneagram (the nine points with the triangle and the hexad), zodiac (the
+    wheel of twelve), disc (four colour quadrants, the yellow one lit), house (a green shield with a silver serpent). `cols = 2` sets the cards two by two. The Markdown copy keeps the list. -#}
+{%- set icons = icons | default(value=[]) -%}{%- set cols = cols | default(value="") -%}
+{%- set html = body | markdown -%}
+{%- set parts = html | split(pat="<li>") -%}
+<div class="typecards not-prose{% if cols %} typecards--{{ cols }}{% endif %}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ticon-mbti" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="4" fill="currentColor" fill-opacity=".12" stroke="none"/><path d="M9 9.6h14M9 14h14M9 18.4h14M9 22.8h14" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="19.5" cy="9.6" r="1.9" fill="currentColor" stroke="none"/><circle cx="21" cy="14" r="1.9" fill="currentColor" stroke="none"/><circle cx="18.5" cy="18.4" r="1.9" fill="currentColor" stroke="none"/><circle cx="12" cy="22.8" r="1.9" fill="currentColor" stroke="none"/><rect x="4" y="4" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="ticon-keirsey" viewBox="0 0 32 32"><path d="M16 5l11 11-11 11L5 16z" class="typecards__fill"/><path d="M16 5l11 11-11 11L5 16z"/><circle cx="16" cy="5" r="2.6"/><circle cx="27" cy="16" r="2.6" class="typecards__dot"/><circle cx="16" cy="27" r="2.6"/><circle cx="5" cy="16" r="2.6"/></symbol>
+  <symbol id="ticon-disc" viewBox="0 0 32 32"><path d="M16 16V4a12 12 0 0 1 12 12z" class="typecards__yellow"/><circle cx="16" cy="16" r="12"/><path d="M16 4v24M4 16h24"/></symbol>
+  <symbol id="ticon-house" viewBox="0 0 32 32"><path d="M5.5 4h21v9.5c0 8-4.8 12.6-10.5 15C10.3 26.1 5.5 21.5 5.5 13.5z" fill="#1a472a" stroke="none"/><path d="M7.6 6.1h16.8v7.4c0 6.6-3.8 10.3-8.4 12.4-4.6-2.1-8.4-5.8-8.4-12.4z" fill="none" stroke="#c9ced1" stroke-width=".8"/><path d="M11.8 23.2c2.6-1.1 6.6-1.1 6.6-3.9 0-2.9-6.3-2.1-6.3-5.2 0-2.6 3.6-3.1 5.9-2.6" fill="none" stroke="#c9ced1" stroke-width="2.3" stroke-linecap="round"/><path d="M17 10.3c1.1-1.4 3.3-1.6 4.4-.6.6.6.4 1.5-.4 1.9-1 .5-2.6.4-3.9-.1z" fill="#c9ced1" stroke="none"/><path d="M21.7 11.4l1.6.5m-1.6-.5l1.2 1.1" stroke="#c9ced1" stroke-width=".7" stroke-linecap="round"/><circle cx="19.6" cy="10.3" r=".45" fill="#1a472a" stroke="none"/><path d="M5.5 4h21v9.5c0 8-4.8 12.6-10.5 15C10.3 26.1 5.5 21.5 5.5 13.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="ticon-jung" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" class="typecards__fill"/><circle cx="16" cy="16" r="12"/><path d="M16 4v24M4 16h24"/><circle cx="16" cy="16" r="2.2" class="typecards__dot"/></symbol>
+  <symbol id="ticon-enneagram" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" class="typecards__fill"/><circle cx="16" cy="16" r="12"/><polygon points="16,4 26.39,22 5.61,22"/><polygon points="23.71,6.81 20.1,27.28 27.82,13.92 8.29,6.81 11.9,27.28 4.18,13.92"/><circle cx="16" cy="4" r="2.2" class="typecards__dot"/></symbol>
+  <symbol id="ticon-zodiac" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" class="typecards__fill"/><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="8"/><path d="M23.73 18.07L27.59 19.11M21.66 21.66L24.49 24.49M18.07 23.73L19.11 27.59M13.93 23.73L12.89 27.59M10.34 21.66L7.51 24.49M8.27 18.07L4.41 19.11M8.27 13.93L4.41 12.89M10.34 10.34L7.51 7.51M13.93 8.27L12.89 4.41M18.07 8.27L19.11 4.41M21.66 10.34L24.49 7.51M23.73 13.93L27.59 12.89"/><circle cx="16" cy="16" r="2.6" class="typecards__dot"/></symbol>
+</svg>
+{%- for part in parts -%}
+{%- if loop.first %}{{ part | safe }}{% else %}<li>{% set i = loop.index - 2 %}{% if i < icons | length %}<svg class="typecards__icon" width="36" height="36" aria-hidden="true"><use href="#ticon-{{ icons | nth(n=i) }}"/></svg>{% endif %}{{ part | safe }}{% endif -%}
+{%- endfor %}
+</div>

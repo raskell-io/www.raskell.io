@@ -738,3 +738,74 @@ svg.chart {
 @media (max-width: 48rem) { .companion-switch { margin-inline-start: 0; } }
 @media (prefers-reduced-motion: reduce) { .companion__bot, .companion__say { transition: none; } .companion__bot:hover { transform: none; } .companion.is-arriving .companion__bot { animation: none; } }
 @media print { .companion { display: none; } }
+
+// Type cards ({% type_cards() %}): one card per model of personality, an icon, the model as a small label,
+// the type set large, and a line of detail. Tints and radii as the theme's tiles.
+.typecards { margin-block: 2rem 2.5rem; }
+.typecards > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr));
+  gap: 0.75rem;
+}
+.typecards--2 > ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.typecards li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.25rem 1.3rem 1.4rem;
+  border-radius: 1rem;
+  background: var(--tint-3);
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.typecards li:nth-child(2) { background: var(--tint-1); }
+.typecards li:nth-child(3) { background: var(--tint-5); }
+.typecards li:nth-child(4) { background: var(--tint-6); }
+.typecards li:nth-child(5) { background: var(--tint-4); }
+.typecards li:nth-child(6) { background: var(--tint-2); }
+.typecards li:nth-child(7) { background: var(--tint-1); }
+.typecards__icon {
+  margin-block-end: 0.6rem;
+  color: var(--ink);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.typecards__fill { fill: currentColor; fill-opacity: 0.12; stroke: none; }
+.typecards__dot { fill: currentColor; stroke: none; }
+.typecards__yellow { fill: #f2c230; stroke: none; }
+.typecards__green { fill: #1a472a; stroke: none; }
+.typecards__silver { stroke: #c9ced1; stroke-width: 2.4; }
+.typecards__hair { stroke-width: 0.8; }
+.typecards__silverdot { fill: #c9ced1; stroke: none; }
+.typecards li em {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.typecards li strong {
+  margin-block-end: 0.15rem;
+  color: var(--ink);
+  font-size: clamp(1.9rem, 3.4vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.typecards li .typecards__split { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; font-size: 1.75rem; white-space: nowrap; }
+.typecards__glyph { font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols", sans-serif; }
+.typecards__stack {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.5em;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
