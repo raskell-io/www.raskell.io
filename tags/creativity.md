@@ -22,3 +22,7 @@ Making things instead of only consuming them: the imagination behind a work, and
 
 - [Choose With Care](https://raskell.io/articles/review-infinite-jest.md) (2026-12-08): Infinite Jest warns about entertainment and is the best entertainment I have read. Why I think stories are for widening the mind, escapism included.
 - [I Stopped Consuming](https://raskell.io/articles/i-stopped-consuming.md) (2026-11-24): I stopped renting my entertainment and started building it: games, a language app, a chess app, ambient music. What it costs, and why it feels like play.
+
+## Notes
+
+- [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.

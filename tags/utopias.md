@@ -2,7 +2,7 @@
 title: "Utopias"
 kind: topic
 topic_kind: concept
-url: https://raskell.io/tags#utopias
+url: https://raskell.io/tags/utopias/
 graph_id: t:utopias
 broader: [social-reform, philosophy]
 source: https://raskell.io/map.json
@@ -17,6 +17,10 @@ Designs for a better society, imagined or attempted: colonies, planned economies
 
 - [Social reform](https://raskell.io/tags/social-reform.md): Plans to redesign society or the economy, from nineteenth-century utopias to high-modernist states and basic income, and what happened when they met people.
 - [Philosophy](https://raskell.io/tags/philosophy.md): Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God.
+
+## Notes
+
+- [Tenants of the Earth](https://raskell.io/notes/tenants-of-the-earth.md) (2026-12-10): Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.
 
 ## Reading
 

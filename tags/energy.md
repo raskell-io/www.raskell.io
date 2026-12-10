@@ -24,6 +24,7 @@ Electricity as the input to everything else: the power behind compute, the grids
 
 ## Notes
 
+- [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.
 - [The window before the utility](https://raskell.io/notes/the-window-before-the-utility.md) (2026-10-25): Tokens will be a metered utility and AI as ordinary as electricity. Until then, learning to use it well is an advantage that will not come around again.
 
 ## Reading

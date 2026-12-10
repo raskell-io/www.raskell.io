@@ -28,6 +28,8 @@ Plans to redesign society or the economy, from nineteenth-century utopias to hig
 
 ## Notes
 
+- [Tenants of the Earth](https://raskell.io/notes/tenants-of-the-earth.md) (2026-12-10): Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.
+- [A party, and no vote](https://raskell.io/notes/a-party-and-no-vote.md) (2026-12-10): I started a political movement and I do not vote. Why both are true, and what I would put in place of the left-right axis.
 - [The tumult in between](https://raskell.io/notes/the-tumult-in-between.md) (2026-10-25): If AI ends in post-scarcity, the dangerous part is the interval: jobs going before goods become nearly free, with no agreed idea of where the ship steers.
 - [The move to the city](https://raskell.io/notes/the-move-to-the-city.md) (2026-10-25): Urbanisation was miserable for the people who lived through it and better for everyone who came after. The argument about AI and work has the same shape.
 

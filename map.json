@@ -2,18 +2,18 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-10T17:31:27+00:00",
+ "generated": "2026-12-10T18:27:20+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 636,
-  "links": 3067,
+  "nodes": 642,
+  "links": 3107,
   "kinds": {
    "article": 67,
-   "note": 88,
+   "note": 91,
    "talk": 1,
    "dataset": 2,
-   "tag": 190,
+   "tag": 193,
    "series": 2,
    "category": 1,
    "project": 32,
@@ -24,17 +24,17 @@
    "hub": 6
   },
   "relations": {
-   "about": 1884,
-   "broader": 259,
+   "about": 1907,
+   "broader": 264,
    "part_of": 15,
    "in_category": 9,
-   "links_to": 474,
-   "mentions": 152,
+   "links_to": 484,
+   "mentions": 153,
    "in_group": 35,
    "related": 8,
    "by": 72,
    "reviews": 9,
-   "discusses": 87,
+   "discusses": 88,
    "cites": 5,
    "illustrates": 11,
    "depicts": 2,
@@ -183,7 +183,7 @@
    "date": "2026-11-24",
    "minutes": 20,
    "markdown": "https://raskell.io/articles/i-stopped-consuming.md",
-   "degree": 34
+   "degree": 35
   },
   {
    "id": "a:/articles/review-a-brief-history-of-intelligence/",
@@ -903,6 +903,17 @@
    "degree": 13
   },
   {
+   "id": "a:/notes/a-party-and-no-vote/",
+   "kind": "note",
+   "label": "A party, and no vote",
+   "url": "https://raskell.io/notes/a-party-and-no-vote/",
+   "meta": "2026-12-10",
+   "description": "I started a political movement and I do not vote. Why both are true, and what I would put in place of the left-right axis.",
+   "date": "2026-12-10",
+   "markdown": "https://raskell.io/notes/a-party-and-no-vote.md",
+   "degree": 12
+  },
+  {
    "id": "a:/notes/eight-functions-and-a-car/",
    "kind": "note",
    "label": "Eight functions and a car",
@@ -922,7 +933,29 @@
    "description": "If a person has a personality and grows up, perhaps humanity does too. The questions that follow from taking that idea seriously.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/humanity-as-a-person.md",
+   "degree": 11
+  },
+  {
+   "id": "a:/notes/tenants-of-the-earth/",
+   "kind": "note",
+   "label": "Tenants of the Earth",
+   "url": "https://raskell.io/notes/tenants-of-the-earth/",
+   "meta": "2026-12-10",
+   "description": "Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.",
+   "date": "2026-12-10",
+   "markdown": "https://raskell.io/notes/tenants-of-the-earth.md",
    "degree": 9
+  },
+  {
+   "id": "a:/notes/when-work-is-no-longer-forced/",
+   "kind": "note",
+   "label": "When work is no longer forced",
+   "url": "https://raskell.io/notes/when-work-is-no-longer-forced/",
+   "meta": "2026-12-10",
+   "description": "Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.",
+   "date": "2026-12-10",
+   "markdown": "https://raskell.io/notes/when-work-is-no-longer-forced.md",
+   "degree": 13
   },
   {
    "id": "a:/notes/where-i-feel-at-home/",
@@ -1021,7 +1054,7 @@
    "description": "Taleb's definition of bureaucracy, and why large organisations spread blame as much as work. Agents could shrink them, or hide the blame better.",
    "date": "2026-11-21",
    "markdown": "https://raskell.io/notes/bureaucracy-separates-people-from-consequences.md",
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "a:/notes/courage-is-the-only-virtue-you-cannot-fake/",
@@ -1076,7 +1109,7 @@
    "description": "Taleb's minority rule: a strict few win when the flexible many do not mind. It is how formats, standards, and this site's files for agents spread.",
    "date": "2026-11-21",
    "markdown": "https://raskell.io/notes/the-most-intolerant-wins.md",
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "a:/notes/the-perfect-employee-has-nothing-to-lose/",
@@ -1748,7 +1781,7 @@
    "description": "Coding agents on short-lived microVMs, orchestrated like a remote team and working in the same tickets and pull requests as employees. The new work style.",
    "date": "2026-10-25",
    "markdown": "https://raskell.io/notes/the-agent-factory.md",
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "a:/notes/the-bottleneck-is-read-access/",
@@ -1792,7 +1825,7 @@
    "description": "If AI ends in post-scarcity, the dangerous part is the interval: jobs going before goods become nearly free, with no agreed idea of where the ship steers.",
    "date": "2026-10-25",
    "markdown": "https://raskell.io/notes/the-tumult-in-between.md",
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "a:/notes/the-warehouse-knows-the-network/",
@@ -1913,11 +1946,11 @@
    "kind": "tag",
    "label": "Abundance",
    "url": "https://raskell.io/tags/abundance/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 4 pages",
    "description": "Making what is scarce plentiful on purpose: building homes, energy, and compute until they are cheap, and the politics of supply that gets there.",
    "topic_kind": "concept",
-   "pages": 1,
-   "degree": 11
+   "pages": 4,
+   "degree": 14
   },
   {
    "id": "t:addiction",
@@ -2133,11 +2166,11 @@
    "kind": "tag",
    "label": "Bureaucracy",
    "url": "https://raskell.io/tags/bureaucracy/",
-   "meta": "Concept · 3 pages",
+   "meta": "Concept · 4 pages",
    "description": "The work a group spends on holding itself together, which grows faster than the group: in public administration, corporations, and labs.",
    "topic_kind": "concept",
-   "pages": 3,
-   "degree": 5
+   "pages": 4,
+   "degree": 6
   },
   {
    "id": "t:capital-allocation",
@@ -2199,11 +2232,11 @@
    "kind": "tag",
    "label": "The commons",
    "url": "https://raskell.io/tags/commons/",
-   "meta": "Concept · 3 pages",
+   "meta": "Concept · 4 pages",
    "description": "Resources held in common and the rules that keep them so: common land, open protocols, open data, and the web before the platforms.",
    "topic_kind": "concept",
-   "pages": 3,
-   "degree": 14
+   "pages": 4,
+   "degree": 16
   },
   {
    "id": "t:compilers",
@@ -2243,11 +2276,11 @@
    "kind": "tag",
    "label": "Imagination and creativity",
    "url": "https://raskell.io/tags/creativity/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 3 pages",
    "description": "Making things instead of only consuming them: the imagination behind a work, and what changes when making becomes cheap.",
    "topic_kind": "concept",
-   "pages": 2,
-   "degree": 4
+   "pages": 3,
+   "degree": 5
   },
   {
    "id": "t:cryptocurrency",
@@ -2302,6 +2335,17 @@
    "description": "Many small nodes and no central operator: the web's original shape, and the alternative to platforms that own the users and the data.",
    "topic_kind": "concept",
    "pages": 3,
+   "degree": 8
+  },
+  {
+   "id": "t:democracy",
+   "kind": "tag",
+   "label": "Democracy",
+   "url": "https://raskell.io/tags/democracy/",
+   "meta": "Concept · 1 page",
+   "description": "Rule by the people in theory and practice: who holds power, how representation limits it, and experiments from pirate settlements to Swiss direct democracy.",
+   "topic_kind": "concept",
+   "pages": 1,
    "degree": 8
   },
   {
@@ -2419,11 +2463,11 @@
    "kind": "tag",
    "label": "Energy",
    "url": "https://raskell.io/tags/energy/",
-   "meta": "Domain · 3 pages",
+   "meta": "Domain · 4 pages",
    "description": "Electricity as the input to everything else: the power behind compute, the grids and plants that supply it, and what it costs.",
    "topic_kind": "domain",
-   "pages": 3,
-   "degree": 5
+   "pages": 4,
+   "degree": 6
   },
   {
    "id": "t:enterprise-architecture",
@@ -2503,6 +2547,17 @@
    "degree": 16
   },
   {
+   "id": "t:existential-risk",
+   "kind": "tag",
+   "label": "Existential risk",
+   "url": "https://raskell.io/tags/existential-risk/",
+   "meta": "Concept · 1 page",
+   "description": "Technologies that could end or permanently cripple civilisation, from nuclear weapons to misaligned AI, and how people have tried to contain them.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 12
+  },
+  {
    "id": "t:external-memory",
    "kind": "tag",
    "label": "External memory",
@@ -2522,7 +2577,7 @@
    "description": "Machines that make machines: the factory pattern in code, real plants, universal constructors, and purpose-built things made on demand.",
    "topic_kind": "concept",
    "pages": 4,
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "t:films",
@@ -2584,11 +2639,11 @@
    "kind": "tag",
    "label": "Future of work",
    "url": "https://raskell.io/tags/future-of-work/",
-   "meta": "Concept · 13 pages",
+   "meta": "Concept · 14 pages",
    "description": "What AI does to jobs and livelihoods: the interval before any post-scarcity economy, basic income against basic access, and who gets through the middle.",
    "topic_kind": "concept",
-   "pages": 13,
-   "degree": 22
+   "pages": 14,
+   "degree": 23
   },
   {
    "id": "t:game-ai",
@@ -2877,6 +2932,17 @@
    "degree": 3
   },
   {
+   "id": "t:land",
+   "kind": "tag",
+   "label": "Land",
+   "url": "https://raskell.io/tags/land/",
+   "meta": "Concept · 1 page",
+   "description": "Land and natural resources, which nobody made: who may own them, the rent they earn, and the proposals to share it, from Henry George's tax to leasing instead of selling.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 3
+  },
+  {
    "id": "t:language",
    "kind": "tag",
    "label": "Language",
@@ -2973,7 +3039,7 @@
    "description": "How models learn from data: the mathematics, the training methods, and what the results can and cannot do.",
    "topic_kind": "domain",
    "pages": 8,
-   "degree": 24
+   "degree": 25
   },
   {
    "id": "t:mathematics",
@@ -3244,10 +3310,10 @@
    "kind": "tag",
    "label": "Philosophy",
    "url": "https://raskell.io/tags/philosophy/",
-   "meta": "Domain · 5 pages",
+   "meta": "Domain · 4 pages",
    "description": "Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God.",
    "topic_kind": "domain",
-   "pages": 5,
+   "pages": 4,
    "degree": 43
   },
   {
@@ -3306,15 +3372,26 @@
    "degree": 22
   },
   {
+   "id": "t:political-philosophy",
+   "kind": "tag",
+   "label": "Political philosophy",
+   "url": "https://raskell.io/tags/political-philosophy/",
+   "meta": "Domain · 3 pages",
+   "description": "How people should govern themselves and share the world: legitimacy, representation, the separation of powers, and who may own what nobody made.",
+   "topic_kind": "domain",
+   "pages": 3,
+   "degree": 5
+  },
+  {
    "id": "t:post-scarcity",
    "kind": "tag",
    "label": "Post-scarcity",
    "url": "https://raskell.io/tags/post-scarcity/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 7 pages",
    "description": "What changes when making things costs next to nothing: copied software, AI labour, mission-built machines, and the economies and societies that might follow.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 14
+   "pages": 7,
+   "degree": 15
   },
   {
    "id": "t:privacy",
@@ -3427,6 +3504,17 @@
    "degree": 28
   },
   {
+   "id": "t:robotics",
+   "kind": "tag",
+   "label": "Robotics",
+   "url": "https://raskell.io/tags/robotics/",
+   "meta": "Concept · 1 page",
+   "description": "Machines that sense and act in the physical world, from industrial arms to physical AI, and the human labour they take over.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 4
+  },
+  {
    "id": "t:rust",
    "kind": "tag",
    "label": "Rust",
@@ -3486,11 +3574,11 @@
    "kind": "tag",
    "label": "Self-portrait",
    "url": "https://raskell.io/tags/self-portrait/",
-   "meta": "Site · 5 pages",
+   "meta": "Site · 7 pages",
    "description": "Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others.",
    "topic_kind": "site",
-   "pages": 5,
-   "degree": 6
+   "pages": 7,
+   "degree": 8
   },
   {
    "id": "t:semiconductors",
@@ -3541,11 +3629,11 @@
    "kind": "tag",
    "label": "Social reform",
    "url": "https://raskell.io/tags/social-reform/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 4 pages",
    "description": "Plans to redesign society or the economy, from nineteenth-century utopias to high-modernist states and basic income, and what happened when they met people.",
    "topic_kind": "concept",
-   "pages": 2,
-   "degree": 17
+   "pages": 4,
+   "degree": 19
   },
   {
    "id": "t:sovereignty",
@@ -3618,11 +3706,11 @@
    "kind": "tag",
    "label": "Switzerland",
    "url": "https://raskell.io/tags/switzerland/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 3 pages",
    "description": "The country this site is written from: CERN in Geneva, Basel, Swiss innovation as measured and as lived, and Die Zukunft, the Swiss political party I founded.",
    "topic_kind": "concept",
-   "pages": 2,
-   "degree": 11
+   "pages": 3,
+   "degree": 12
   },
   {
    "id": "t:synthetic-biology",
@@ -3722,6 +3810,17 @@
    "topic_kind": "concept",
    "pages": 4,
    "degree": 16
+  },
+  {
+   "id": "t:utopias",
+   "kind": "tag",
+   "label": "Utopias",
+   "url": "https://raskell.io/tags/utopias/",
+   "meta": "Concept · 1 page",
+   "description": "Designs for a better society, imagined or attempted: colonies, planned economies, post-scarcity civilisations, and what became of them.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 14
   },
   {
    "id": "t:waf",
@@ -3845,28 +3944,6 @@
    "degree": 5
   },
   {
-   "id": "t:democracy",
-   "kind": "tag",
-   "label": "Democracy",
-   "url": "https://raskell.io/tags#democracy",
-   "meta": "Concept · no pages yet",
-   "description": "Rule by the people in theory and practice: who holds power, how representation limits it, and experiments from pirate settlements to Swiss direct democracy.",
-   "topic_kind": "concept",
-   "pages": 0,
-   "degree": 7
-  },
-  {
-   "id": "t:existential-risk",
-   "kind": "tag",
-   "label": "Existential risk",
-   "url": "https://raskell.io/tags#existential-risk",
-   "meta": "Concept · no pages yet",
-   "description": "Technologies that could end or permanently cripple civilisation, from nuclear weapons to misaligned AI, and how people have tried to contain them.",
-   "topic_kind": "concept",
-   "pages": 0,
-   "degree": 11
-  },
-  {
    "id": "t:geography",
    "kind": "tag",
    "label": "Geography",
@@ -3875,7 +3952,7 @@
    "description": "Places, terrain, borders, and spatial data, and how their relationships change over time.",
    "topic_kind": "domain",
    "pages": 0,
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "t:geopolitics",
@@ -3964,17 +4041,6 @@
    "topic_kind": "concept",
    "pages": 0,
    "degree": 7
-  },
-  {
-   "id": "t:utopias",
-   "kind": "tag",
-   "label": "Utopias",
-   "url": "https://raskell.io/tags#utopias",
-   "meta": "Concept · no pages yet",
-   "description": "Designs for a better society, imagined or attempted: colonies, planned economies, post-scarcity civilisations, and what became of them.",
-   "topic_kind": "concept",
-   "pages": 0,
-   "degree": 13
   },
   {
    "id": "t:world-engines",
@@ -4153,7 +4219,7 @@
    "description": "A new Swiss party for the age of AI and robotics: its own compute and open Swiss models, top talent, production at home, and a dividend for everyone.",
    "slug": "die-zukunft",
    "status": "live",
-   "degree": 12
+   "degree": 15
   },
   {
    "id": "p:human-macroscope",
@@ -4481,7 +4547,7 @@
    "work_kind": "book",
    "year": 2024,
    "finished": "2025-10",
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "w:jurassic-park",
@@ -7530,6 +7596,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "t:abundance",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/tenants-of-the-earth/",
+   "target": "t:abundance",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "t:abundance",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-tumult-in-between/",
    "target": "t:abundance",
    "rel": "about"
@@ -8405,6 +8486,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "t:bureaucracy",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/bureaucracy-separates-people-from-consequences/",
    "target": "t:bureaucracy",
    "rel": "about"
@@ -8543,6 +8629,11 @@
    "source": "t:cities",
    "target": "t:geography",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/tenants-of-the-earth/",
+   "target": "t:commons",
+   "rel": "about"
   },
   {
    "source": "a:/notes/the-art-of-peace/",
@@ -8720,6 +8811,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "t:creativity",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/review-infinite-jest/",
    "target": "t:creativity",
    "rel": "about"
@@ -8847,6 +8943,16 @@
   {
    "source": "t:decentralisation",
    "target": "t:distributed-systems",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "t:democracy",
+   "rel": "about"
+  },
+  {
+   "source": "t:democracy",
+   "target": "t:policy",
    "rel": "broader"
   },
   {
@@ -9300,6 +9406,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "t:energy",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
    "target": "t:energy",
    "rel": "about"
@@ -9595,6 +9706,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "t:existential-risk",
+   "rel": "about"
+  },
+  {
+   "source": "t:existential-risk",
+   "target": "t:risk",
+   "rel": "broader"
+  },
+  {
+   "source": "t:existential-risk",
+   "target": "t:policy",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/context-is-king/",
    "target": "t:external-memory",
    "rel": "about"
@@ -9833,6 +9959,11 @@
    "source": "t:fractals",
    "target": "t:chaos-theory",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "t:future-of-work",
+   "rel": "about"
   },
   {
    "source": "a:/notes/the-zookeeper/",
@@ -10795,6 +10926,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/tenants-of-the-earth/",
+   "target": "t:land",
+   "rel": "about"
+  },
+  {
+   "source": "t:land",
+   "target": "t:commons",
+   "rel": "broader"
+  },
+  {
+   "source": "t:land",
+   "target": "t:geography",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/intelligence-is-compression/",
    "target": "t:language",
    "rel": "about"
@@ -11520,11 +11666,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/notes/humanity-as-a-person/",
-   "target": "t:philosophy",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/an-emergent-property-of-matter/",
    "target": "t:philosophy",
    "rel": "about"
@@ -11642,6 +11783,31 @@
   {
    "source": "a:/articles/notes-from-rsac-2026/",
    "target": "t:policy",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "t:political-philosophy",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/humanity-as-a-person/",
+   "target": "t:political-philosophy",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/tenants-of-the-earth/",
+   "target": "t:political-philosophy",
+   "rel": "about"
+  },
+  {
+   "source": "t:political-philosophy",
+   "target": "t:philosophy",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "t:post-scarcity",
    "rel": "about"
   },
   {
@@ -12070,6 +12236,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "t:robotics",
+   "rel": "about"
+  },
+  {
+   "source": "t:robotics",
+   "target": "t:machine-learning",
+   "rel": "broader"
+  },
+  {
+   "source": "t:robotics",
+   "target": "t:factories",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/almost-irrelevant/",
    "target": "t:rust",
    "rel": "about"
@@ -12235,7 +12416,17 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "t:self-portrait",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/eight-functions-and-a-car/",
+   "target": "t:self-portrait",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/tenants-of-the-earth/",
    "target": "t:self-portrait",
    "rel": "about"
   },
@@ -12358,6 +12549,16 @@
    "source": "t:simulation",
    "target": "t:complex-systems",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "t:social-reform",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/tenants-of-the-earth/",
+   "target": "t:social-reform",
+   "rel": "about"
   },
   {
    "source": "a:/notes/the-move-to-the-city/",
@@ -12493,6 +12694,11 @@
    "source": "t:surveillance",
    "target": "t:privacy",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "t:switzerland",
+   "rel": "about"
   },
   {
    "source": "a:/articles/agentic-engineering-days-zurich-2026/",
@@ -12865,6 +13071,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/tenants-of-the-earth/",
+   "target": "t:utopias",
+   "rel": "about"
+  },
+  {
+   "source": "t:utopias",
+   "target": "t:social-reform",
+   "rel": "broader"
+  },
+  {
+   "source": "t:utopias",
+   "target": "t:philosophy",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/alert-triage-is-a-context-problem/",
    "target": "t:waf",
    "rel": "about"
@@ -13010,21 +13231,6 @@
    "rel": "broader"
   },
   {
-   "source": "t:democracy",
-   "target": "t:policy",
-   "rel": "broader"
-  },
-  {
-   "source": "t:existential-risk",
-   "target": "t:risk",
-   "rel": "broader"
-  },
-  {
-   "source": "t:existential-risk",
-   "target": "t:policy",
-   "rel": "broader"
-  },
-  {
    "source": "t:geopolitics",
    "target": "t:history",
    "rel": "broader"
@@ -13096,16 +13302,6 @@
   },
   {
    "source": "t:transhumanism",
-   "target": "t:philosophy",
-   "rel": "broader"
-  },
-  {
-   "source": "t:utopias",
-   "target": "t:social-reform",
-   "rel": "broader"
-  },
-  {
-   "source": "t:utopias",
    "target": "t:philosophy",
    "rel": "broader"
   },
@@ -14645,6 +14841,26 @@
    "rel": "links_to"
   },
   {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "a:/notes/humanity-as-a-person/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "a:/notes/tenants-of-the-earth/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "a:/notes/bureaucracy-separates-people-from-consequences/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "a:/notes/the-most-intolerant-wins/",
+   "rel": "links_to"
+  },
+  {
    "source": "a:/notes/eight-functions-and-a-car/",
    "target": "a:/notes/a-map-of-maps-of-people/",
    "rel": "links_to"
@@ -14657,6 +14873,36 @@
   {
    "source": "a:/notes/humanity-as-a-person/",
    "target": "a:/notes/everything-is-a-fractal/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/tenants-of-the-earth/",
+   "target": "a:/notes/a-party-and-no-vote/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "a:/articles/i-stopped-consuming/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "a:/notes/humanity-as-a-person/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "a:/notes/tenants-of-the-earth/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "a:/notes/the-agent-factory/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "a:/notes/the-tumult-in-between/",
    "rel": "links_to"
   },
   {
@@ -16105,6 +16351,11 @@
    "rel": "mentions"
   },
   {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "p:die-zukunft",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/talks/iat-13-basel/",
    "target": "p:die-zukunft",
    "rel": "mentions"
@@ -16777,6 +17028,16 @@
   {
    "source": "p:die-zukunft",
    "target": "t:abundance",
+   "rel": "about"
+  },
+  {
+   "source": "p:die-zukunft",
+   "target": "t:robotics",
+   "rel": "about"
+  },
+  {
+   "source": "p:die-zukunft",
+   "target": "t:political-philosophy",
    "rel": "about"
   },
   {
@@ -17698,6 +17959,11 @@
    "source": "w:nuclear-war-a-scenario",
    "target": "t:game-theory",
    "rel": "about"
+  },
+  {
+   "source": "a:/notes/when-work-is-no-longer-forced/",
+   "target": "w:nuclear-war-a-scenario",
+   "rel": "discusses"
   },
   {
    "source": "w:jurassic-park",

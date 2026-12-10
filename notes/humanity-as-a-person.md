@@ -4,7 +4,7 @@ url: https://raskell.io/notes/humanity-as-a-person/
 author: Raffael Schneider
 date: 2026-12-10
 description: "If a person has a personality and grows up, perhaps humanity does too. The questions that follow from taking that idea seriously."
-tags: [fractals, personality-types, emergence, complex-systems, world-history, philosophy]
+tags: [fractals, personality-types, emergence, complex-systems, world-history, political-philosophy]
 ---
 
 # Humanity as a person

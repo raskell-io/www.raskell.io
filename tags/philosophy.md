@@ -4,7 +4,7 @@ kind: topic
 topic_kind: domain
 url: https://raskell.io/tags/philosophy/
 graph_id: t:philosophy
-narrower: [anarchism, determinism, ethics, mortality, philosophy-of-science, religion, semiotics, theology, transhumanism, utopias]
+narrower: [anarchism, determinism, ethics, mortality, philosophy-of-science, political-philosophy, religion, semiotics, theology, transhumanism, utopias]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -20,6 +20,7 @@ Questions about knowledge, mind, morality, and belief, from how science knows th
 - [Ethics](https://raskell.io/tags/ethics.md): Right and wrong under pressure: guilt and freedom in novels, the responsibility of scientists, and what we owe the systems we build and the people they affect.
 - [Mortality](https://raskell.io/tags/mortality.md): That everyone dies: priced in life insurance, resisted by those who want to end death, and answered by keeping a person's voice and stories.
 - [Philosophy of science](https://raskell.io/tags/philosophy-of-science.md): How science produces knowledge, what counts as evidence, and where its methods and claims reach their limits.
+- [Political philosophy](https://raskell.io/tags/political-philosophy.md): How people should govern themselves and share the world: legitimacy, representation, the separation of powers, and who may own what nobody made.
 - [Religion](https://raskell.io/tags/religion.md): Faith, doubt, and the institutions and cities built around belief, as history and as argument.
 - [Semiotics](https://raskell.io/tags/semiotics.md): Signs and how they carry meaning: symbols, codes and interpretation, and the gap between a sign and what it stands for, in texts, myths and machines.
 - [Theology](https://raskell.io/tags/theology.md): Arguments about God: design and chance, faith and doubt, the death of God and its return, and how scripture was read.
@@ -28,7 +29,6 @@ Questions about knowledge, mind, morality, and belief, from how science knows th
 
 ## Notes
 
-- [Humanity as a person](https://raskell.io/notes/humanity-as-a-person.md) (2026-12-10): If a person has a personality and grows up, perhaps humanity does too. The questions that follow from taking that idea seriously.
 - [An emergent property of matter](https://raskell.io/notes/an-emergent-property-of-matter.md) (2026-11-14): Sam Altman said intelligence may be an emergent property of matter, like a rule of physics. Karen Hao calls it hype. I share the conviction.
 - [I wrote a short book about peace](https://raskell.io/notes/the-art-of-peace.md) (2026-11-13): The Art of Peace is a short web book on living together without thinking alike: thirteen chapters, 104 passages, free to read.
 - [Information is the fundamental unit](https://raskell.io/notes/information-is-the-fundamental-unit.md) (2026-10-26): Hassabis's Cambridge epiphany: information at the bottom, computation on top, and machines that design their own computation above that.

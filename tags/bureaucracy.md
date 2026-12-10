@@ -24,5 +24,6 @@ The work a group spends on holding itself together, which grows faster than the 
 
 ## Notes
 
+- [A party, and no vote](https://raskell.io/notes/a-party-and-no-vote.md) (2026-12-10): I started a political movement and I do not vote. Why both are true, and what I would put in place of the left-right axis.
 - [Bureaucracy separates people from consequences](https://raskell.io/notes/bureaucracy-separates-people-from-consequences.md) (2026-11-21): Taleb's definition of bureaucracy, and why large organisations spread blame as much as work. Agents could shrink them, or hide the blame better.
 - [Small, focused, high-trust](https://raskell.io/notes/small-focused-high-trust.md) (2026-11-14): Altman wanted OpenAI to stay small. Every large group spends more of its work holding itself together, and AI may change that arithmetic.

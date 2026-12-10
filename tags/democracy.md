@@ -2,7 +2,7 @@
 title: "Democracy"
 kind: topic
 topic_kind: concept
-url: https://raskell.io/tags#democracy
+url: https://raskell.io/tags/democracy/
 graph_id: t:democracy
 broader: [policy]
 source: https://raskell.io/map.json
@@ -16,6 +16,10 @@ Rule by the people in theory and practice: who holds power, how representation l
 ## Broader topics
 
 - [Policy](https://raskell.io/tags/policy.md): Where engineering meets regulation, public institutions, procurement, and national strategy.
+
+## Notes
+
+- [A party, and no vote](https://raskell.io/notes/a-party-and-no-vote.md) (2026-12-10): I started a political movement and I do not vote. Why both are true, and what I would put in place of the left-right axis.
 
 ## Reading
 

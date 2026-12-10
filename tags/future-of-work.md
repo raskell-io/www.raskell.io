@@ -32,6 +32,7 @@ What AI does to jobs and livelihoods: the interval before any post-scarcity econ
 
 ## Notes
 
+- [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.
 - [The zookeeper](https://raskell.io/notes/the-zookeeper.md) (2026-12-01): In 2026 my job became keeping a zoo of Claude Code and Codex sessions, at work and at home. I like it more than I expected.
 - [The perfect employee has nothing to lose](https://raskell.io/notes/the-perfect-employee-has-nothing-to-lose.md) (2026-11-21): Taleb says firms hire employees because employees have a reputation to protect. An AI agent has none, so its owner carries all of it.
 - [The conversation is the workspace](https://raskell.io/notes/the-conversation-is-the-workspace.md) (2026-11-20): Work is moving into shared conversations between several people and several agents, with the decisions and artifacts living inside the conversation.

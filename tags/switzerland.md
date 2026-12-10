@@ -27,6 +27,10 @@ The country this site is written from: CERN in Geneva, Basel, Swiss innovation a
 - [The Constraint Moves: A Day at Agentic Engineering Days Zurich](https://raskell.io/articles/agentic-engineering-days-zurich-2026.md) (2026-11-20): Seven talks at Agentic Engineering Days Zurich 2026, and the thread through them: agents do not remove a constraint, they move it somewhere else.
 - [Patents Per Capita Is a Vanity Metric](https://raskell.io/articles/patents-per-capita-is-a-vanity-metric.md) (2026-05-01): Switzerland tops the Global Innovation Index for the fifteenth year running. As an engineer, that should make you suspicious of the metric, not proud of the country.
 
+## Notes
+
+- [A party, and no vote](https://raskell.io/notes/a-party-and-no-vote.md) (2026-12-10): I started a political movement and I do not vote. Why both are true, and what I would put in place of the left-right axis.
+
 ## Projects
 
 - [Die Zukunft](https://die-zukunft.ch): A new Swiss party for the age of AI and robotics: its own compute and open Swiss models, top talent, production at home, and a dividend for everyone.

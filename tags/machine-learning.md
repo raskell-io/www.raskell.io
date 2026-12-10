@@ -4,7 +4,7 @@ kind: topic
 topic_kind: domain
 url: https://raskell.io/tags/machine-learning/
 graph_id: t:machine-learning
-narrower: [ai-alignment, game-ai, intelligence, neural-networks, reinforcement-learning, training-data]
+narrower: [ai-alignment, game-ai, intelligence, neural-networks, reinforcement-learning, robotics, training-data]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -20,6 +20,7 @@ How models learn from data: the mathematics, the training methods, and what the 
 - [Intelligence](https://raskell.io/tags/intelligence.md): What intelligence is and how it arises, in brains, in neuron cultures, and in machines that learn.
 - [Neural networks](https://raskell.io/tags/neural-networks.md): Layers of weights that learn a function from examples: architectures, activations, quantisation, and running them where the data is.
 - [Reinforcement learning](https://raskell.io/tags/reinforcement-learning.md): Learning from the outcomes of one's own actions: self-play, rewards, and feedback loops that turn experience into skill.
+- [Robotics](https://raskell.io/tags/robotics.md): Machines that sense and act in the physical world, from industrial arms to physical AI, and the human labour they take over.
 - [Training data](https://raskell.io/tags/training-data.md): What models learn from: web crawls, books, and licensed or unlicensed corpora; who holds what has not been scraped yet, and on what terms.
 
 ## Articles

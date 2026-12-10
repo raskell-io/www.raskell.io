@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-10T17:31:27+00:00",
+ "generated": "2026-12-10T18:27:20+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -38,7 +38,7 @@
     "post-scarcity"
    ],
    "filed": {
-    "note": 1,
+    "note": 4,
     "project": 1,
     "work": 6
    }
@@ -508,7 +508,7 @@
    ],
    "narrower": [],
    "filed": {
-    "note": 2,
+    "note": 3,
     "article": 1
    }
   },
@@ -821,13 +821,14 @@
    "name": "Democracy",
    "kind": "concept",
    "description": "Rule by the people in theory and practice: who holds power, how representation limits it, and experiments from pirate settlements to Swiss direct democracy.",
-   "url": "https://raskell.io/tags#democracy",
+   "url": "https://raskell.io/tags/democracy/",
    "markdown": "https://raskell.io/tags/democracy.md",
    "broader": [
     "policy"
    ],
    "narrower": [],
    "filed": {
+    "note": 1,
     "work": 6
    }
   },
@@ -1053,8 +1054,8 @@
    ],
    "narrower": [],
    "filed": {
+    "note": 2,
     "article": 2,
-    "note": 1,
     "work": 1
    }
   },
@@ -1204,7 +1205,7 @@
    "name": "Existential risk",
    "kind": "concept",
    "description": "Technologies that could end or permanently cripple civilisation, from nuclear weapons to misaligned AI, and how people have tried to contain them.",
-   "url": "https://raskell.io/tags#existential-risk",
+   "url": "https://raskell.io/tags/existential-risk/",
    "markdown": "https://raskell.io/tags/existential-risk.md",
    "broader": [
     "risk",
@@ -1215,6 +1216,7 @@
     "technology-races"
    ],
    "filed": {
+    "note": 1,
     "work": 7
    }
   },
@@ -1251,7 +1253,9 @@
     "platform-automation",
     "complex-systems"
    ],
-   "narrower": [],
+   "narrower": [
+    "robotics"
+   ],
    "filed": {
     "note": 3,
     "article": 1
@@ -1377,7 +1381,7 @@
     "post-scarcity"
    ],
    "filed": {
-    "note": 10,
+    "note": 11,
     "article": 3,
     "work": 5
    }
@@ -1505,6 +1509,7 @@
     "east-asia",
     "europe",
     "geopolitics",
+    "land",
     "middle-east",
     "united-states",
     "world-history"
@@ -1769,6 +1774,7 @@
    ],
    "narrower": [],
    "filed": {
+    "note": 1,
     "article": 2
    }
   },
@@ -1971,6 +1977,23 @@
    "filed": {
     "article": 1,
     "radar": 1
+   }
+  },
+  {
+   "slug": "land",
+   "id": "t:land",
+   "name": "Land",
+   "kind": "concept",
+   "description": "Land and natural resources, which nobody made: who may own them, the rent they earn, and the proposals to share it, from Henry George's tax to leasing instead of selling.",
+   "url": "https://raskell.io/tags/land/",
+   "markdown": "https://raskell.io/tags/land.md",
+   "broader": [
+    "commons",
+    "geography"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1
    }
   },
   {
@@ -2186,6 +2209,7 @@
     "intelligence",
     "neural-networks",
     "reinforcement-learning",
+    "robotics",
     "training-data"
    ],
    "filed": {
@@ -2681,6 +2705,7 @@
     "ethics",
     "mortality",
     "philosophy-of-science",
+    "political-philosophy",
     "religion",
     "semiotics",
     "theology",
@@ -2688,7 +2713,7 @@
     "utopias"
    ],
    "filed": {
-    "note": 5,
+    "note": 4,
     "project": 1,
     "work": 27
    }
@@ -2799,6 +2824,23 @@
    }
   },
   {
+   "slug": "political-philosophy",
+   "id": "t:political-philosophy",
+   "name": "Political philosophy",
+   "kind": "domain",
+   "description": "How people should govern themselves and share the world: legitimacy, representation, the separation of powers, and who may own what nobody made.",
+   "url": "https://raskell.io/tags/political-philosophy/",
+   "markdown": "https://raskell.io/tags/political-philosophy.md",
+   "broader": [
+    "philosophy"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 3,
+    "project": 1
+   }
+  },
+  {
    "slug": "post-scarcity",
    "id": "t:post-scarcity",
    "name": "Post-scarcity",
@@ -2812,8 +2854,8 @@
    ],
    "narrower": [],
    "filed": {
+    "note": 4,
     "article": 3,
-    "note": 3,
     "work": 6
    }
   },
@@ -3037,6 +3079,24 @@
    }
   },
   {
+   "slug": "robotics",
+   "id": "t:robotics",
+   "name": "Robotics",
+   "kind": "concept",
+   "description": "Machines that sense and act in the physical world, from industrial arms to physical AI, and the human labour they take over.",
+   "url": "https://raskell.io/tags/robotics/",
+   "markdown": "https://raskell.io/tags/robotics.md",
+   "broader": [
+    "machine-learning",
+    "factories"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "project": 1
+   }
+  },
+  {
    "slug": "rust",
    "id": "t:rust",
    "name": "Rust",
@@ -3142,7 +3202,7 @@
    ],
    "narrower": [],
    "filed": {
-    "note": 5
+    "note": 7
    }
   },
   {
@@ -3243,7 +3303,7 @@
     "utopias"
    ],
    "filed": {
-    "note": 2,
+    "note": 4,
     "project": 1,
     "work": 8
    }
@@ -3379,6 +3439,7 @@
     "basel"
    ],
    "filed": {
+    "note": 1,
     "article": 2,
     "project": 1,
     "work": 3,
@@ -3453,10 +3514,11 @@
     "economics"
    ],
    "narrower": [
-    "democratisation"
+    "democratisation",
+    "land"
    ],
    "filed": {
-    "note": 2,
+    "note": 3,
     "article": 1,
     "project": 1,
     "work": 7
@@ -3663,7 +3725,7 @@
    "name": "Utopias",
    "kind": "concept",
    "description": "Designs for a better society, imagined or attempted: colonies, planned economies, post-scarcity civilisations, and what became of them.",
-   "url": "https://raskell.io/tags#utopias",
+   "url": "https://raskell.io/tags/utopias/",
    "markdown": "https://raskell.io/tags/utopias.md",
    "broader": [
     "social-reform",
@@ -3671,6 +3733,7 @@
    ],
    "narrower": [],
    "filed": {
+    "note": 1,
     "work": 11
    }
   },

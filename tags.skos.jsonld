@@ -2040,7 +2040,7 @@
    ]
   },
   {
-   "@id": "https://raskell.io/tags#democracy",
+   "@id": "https://raskell.io/tags/democracy/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
     {
@@ -2931,7 +2931,7 @@
    ]
   },
   {
-   "@id": "https://raskell.io/tags#existential-risk",
+   "@id": "https://raskell.io/tags/existential-risk/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
     {
@@ -3067,6 +3067,11 @@
     },
     {
      "@id": "https://raskell.io/tags/complex-systems/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/robotics/"
     }
    ]
   },
@@ -3663,6 +3668,9 @@
     },
     {
      "@id": "https://raskell.io/tags/geopolitics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/land/"
     },
     {
      "@id": "https://raskell.io/tags/middle-east/"
@@ -4753,6 +4761,50 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/land/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Land",
+     "@language": "en"
+    },
+    {
+     "@value": "土地",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "토지",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "land",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Land and natural resources, which nobody made: who may own them, the rent they earn, and the proposals to share it, from Henry George's tax to leasing instead of selling.",
+     "@language": "en"
+    },
+    {
+     "@value": "土地与自然资源并非任何人所造：谁可以拥有它们、它们带来的地租，以及分享地租的种种方案，从亨利·乔治的土地税到只租不卖。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "아무도 만들지 않은 토지와 천연자원입니다: 누가 그것을 소유할 수 있는지, 그것이 낳는 지대, 그리고 헨리 조지의 토지세에서 매각 대신 임대에 이르기까지 그 지대를 나누려는 제안들입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/commons/"
+    },
+    {
+     "@id": "https://raskell.io/tags/geography/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/language/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -5287,6 +5339,9 @@
     },
     {
      "@id": "https://raskell.io/tags/reinforcement-learning/"
+    },
+    {
+     "@id": "https://raskell.io/tags/robotics/"
     },
     {
      "@id": "https://raskell.io/tags/training-data/"
@@ -6472,6 +6527,9 @@
      "@id": "https://raskell.io/tags/philosophy-of-science/"
     },
     {
+     "@id": "https://raskell.io/tags/political-philosophy/"
+    },
+    {
      "@id": "https://raskell.io/tags/religion/"
     },
     {
@@ -6737,6 +6795,47 @@
     },
     {
      "@id": "https://raskell.io/tags/social-reform/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/political-philosophy/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Political philosophy",
+     "@language": "en"
+    },
+    {
+     "@value": "政治哲学",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "정치철학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "political-philosophy",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How people should govern themselves and share the world: legitimacy, representation, the separation of powers, and who may own what nobody made.",
+     "@language": "en"
+    },
+    {
+     "@value": "人们应当如何治理自己、如何分享世界：正当性、代表制、权力分立，以及谁可以拥有无人创造之物。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사람들이 스스로를 어떻게 다스리고 세상을 어떻게 나누어야 하는가에 관한 분야입니다: 정당성, 대표, 권력 분립, 그리고 아무도 만들지 않은 것을 누가 소유할 수 있는가입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
     }
    ]
   },
@@ -7303,6 +7402,50 @@
     },
     {
      "@id": "https://raskell.io/tags/trust/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/robotics/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Robotics",
+     "@language": "en"
+    },
+    {
+     "@value": "机器人",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "로봇공학",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "robotics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Machines that sense and act in the physical world, from industrial arms to physical AI, and the human labour they take over.",
+     "@language": "en"
+    },
+    {
+     "@value": "在物理世界中感知与行动的机器，从工业机械臂到物理人工智能，以及它们所接手的人类劳动。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "물리적 세계에서 감지하고 행동하는 기계입니다: 산업용 로봇 팔에서 피지컬 AI까지, 그리고 그 기계들이 넘겨받는 인간의 노동입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/machine-learning/"
+    },
+    {
+     "@id": "https://raskell.io/tags/factories/"
     }
    ]
   },
@@ -8305,6 +8448,9 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/democratisation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/land/"
     }
    ]
   },
@@ -8780,7 +8926,7 @@
    ]
   },
   {
-   "@id": "https://raskell.io/tags#utopias",
+   "@id": "https://raskell.io/tags/utopias/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
     {

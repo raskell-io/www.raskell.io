@@ -2,7 +2,7 @@
 title: "Existential risk"
 kind: topic
 topic_kind: concept
-url: https://raskell.io/tags#existential-risk
+url: https://raskell.io/tags/existential-risk/
 graph_id: t:existential-risk
 broader: [risk, policy]
 narrower: [ai-alignment, technology-races]
@@ -23,6 +23,10 @@ Technologies that could end or permanently cripple civilisation, from nuclear we
 
 - [AI alignment](https://raskell.io/tags/ai-alignment.md): Making AI systems pursue what their builders and users actually intend, and what happens when they do not.
 - [Technology races](https://raskell.io/tags/technology-races.md): Powers racing to build a technology first, from the bomb and its deterrence to frontier AI and the data it needs.
+
+## Notes
+
+- [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.
 
 ## Reading
 

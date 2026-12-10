@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/commons/
 graph_id: t:commons
 broader: [open-web, economics]
-narrower: [democratisation]
+narrower: [democratisation, land]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -22,6 +22,7 @@ Resources held in common and the rules that keep them so: common land, open prot
 ## Narrower topics
 
 - [Democratisation](https://raskell.io/tags/democratisation.md): A capability that needed money, a team, or years of training becoming available to anyone: printing, the web, and now building software by describing it.
+- [Land](https://raskell.io/tags/land.md): Land and natural resources, which nobody made: who may own them, the rent they earn, and the proposals to share it, from Henry George's tax to leasing instead of selling.
 
 ## Articles
 
@@ -29,6 +30,7 @@ Resources held in common and the rules that keep them so: common land, open prot
 
 ## Notes
 
+- [Tenants of the Earth](https://raskell.io/notes/tenants-of-the-earth.md) (2026-12-10): Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.
 - [I wrote a short book about peace](https://raskell.io/notes/the-art-of-peace.md) (2026-11-13): The Art of Peace is a short web book on living together without thinking alike: thirteen chapters, 104 passages, free to read.
 - [A capability, democratised](https://raskell.io/notes/a-capability-democratised.md) (2026-10-25): Building software took money, a team, or years of training. Now anyone with an idea and a subscription can do it, and nobody predicted what would follow.
 

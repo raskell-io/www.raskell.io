@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/factories/
 graph_id: t:factories
 broader: [platform-automation, complex-systems]
+narrower: [robotics]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,10 @@ Machines that make machines: the factory pattern in code, real plants, universal
 
 - [Platform automation](https://raskell.io/tags/platform-automation.md): Self-service, guardrails, deployment, and the tooling that keeps operating software sustainable.
 - [Complex systems](https://raskell.io/tags/complex-systems.md): Emergence and collective dynamics: how simple agents, roles, and rules add up to markets, institutions, and societies.
+
+## Narrower topics
+
+- [Robotics](https://raskell.io/tags/robotics.md): Machines that sense and act in the physical world, from industrial arms to physical AI, and the human labour they take over.
 
 ## Articles
 
