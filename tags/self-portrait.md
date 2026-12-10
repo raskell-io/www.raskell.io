@@ -1,0 +1,26 @@
+---
+title: "Self-portrait"
+kind: topic
+topic_kind: site
+url: https://raskell.io/tags/self-portrait/
+graph_id: t:self-portrait
+broader: [meta]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Self-portrait
+
+Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others.
+
+## Broader topics
+
+- [This site](https://raskell.io/tags/meta.md): Posts about raskell.io itself: why it exists, how it is built, and where it is going.
+
+## Notes
+
+- [Where I feel at home](https://raskell.io/notes/where-i-feel-at-home.md) (2026-12-10): Three cities I feel at home in, four places close to my soul, the Rhine I come from, and a globe to turn them on.
+- [Eight functions and a car](https://raskell.io/notes/eight-functions-and-a-car.md) (2026-12-10): Jung's eight cognitive functions, the plain names Personality Hacker gave them, and their car model: an INFJ with Perspectives at the wheel.
+- [A map of maps of people](https://raskell.io/notes/a-map-of-maps-of-people.md) (2026-12-10): INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them.
+- [My GOAT films](https://raskell.io/notes/goat-films.md) (2026-11-23): My twenty-five greatest films of all time as one chart, from Eyes Wide Shut to Lost in Translation.
+- [My GOAT games](https://raskell.io/notes/goat-games.md) (2026-11-03): My twenty-five greatest games of all time as one chart, from Phantasy Star Online to Anno 1602.

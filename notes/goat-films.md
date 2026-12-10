@@ -4,7 +4,7 @@ url: https://raskell.io/notes/goat-films/
 author: Raffael Schneider
 date: 2026-11-23
 description: "My twenty-five greatest films of all time as one chart, from Eyes Wide Shut to Lost in Translation."
-tags: [goat, films, science-fiction, culture]
+tags: [goat, films, science-fiction, culture, self-portrait]
 ---
 
 # My GOAT films

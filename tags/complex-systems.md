@@ -30,6 +30,7 @@ Emergence and collective dynamics: how simple agents, roles, and rules add up to
 
 ## Notes
 
+- [Humanity as a person](https://raskell.io/notes/humanity-as-a-person.md) (2026-12-10): If a person has a personality and grows up, perhaps humanity does too. The questions that follow from taking that idea seriously.
 - [A map of maps of people](https://raskell.io/notes/a-map-of-maps-of-people.md) (2026-12-10): INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them.
 
 ## Projects

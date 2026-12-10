@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-10T17:13:58+00:00",
+ "generated": "2026-12-10T17:31:27+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -604,7 +604,7 @@
     "belonging"
    ],
    "filed": {
-    "note": 2,
+    "note": 1,
     "work": 6,
     "photo": 1
    }
@@ -652,7 +652,7 @@
     "simulation"
    ],
    "filed": {
-    "note": 1,
+    "note": 2,
     "article": 1,
     "project": 3,
     "work": 10
@@ -1355,7 +1355,7 @@
    ],
    "narrower": [],
    "filed": {
-    "note": 4,
+    "note": 5,
     "article": 2,
     "work": 2
    }
@@ -2662,7 +2662,7 @@
    ],
    "narrower": [],
    "filed": {
-    "note": 2,
+    "note": 3,
     "work": 2
    }
   },
@@ -2688,7 +2688,7 @@
     "utopias"
    ],
    "filed": {
-    "note": 4,
+    "note": 5,
     "project": 1,
     "work": 27
    }
@@ -3130,6 +3130,22 @@
    }
   },
   {
+   "slug": "self-portrait",
+   "id": "t:self-portrait",
+   "name": "Self-portrait",
+   "kind": "site",
+   "description": "Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others.",
+   "url": "https://raskell.io/tags/self-portrait/",
+   "markdown": "https://raskell.io/tags/self-portrait.md",
+   "broader": [
+    "meta"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 5
+   }
+  },
+  {
    "slug": "semiconductors",
    "id": "t:semiconductors",
    "name": "Semiconductors",
@@ -3500,7 +3516,9 @@
    "url": "https://raskell.io/tags/meta/",
    "markdown": "https://raskell.io/tags/meta.md",
    "broader": [],
-   "narrower": [],
+   "narrower": [
+    "self-portrait"
+   ],
    "filed": {
     "note": 2,
     "article": 3
@@ -3723,7 +3741,7 @@
    ],
    "narrower": [],
    "filed": {
-    "note": 2,
+    "note": 3,
     "work": 14
    }
   },

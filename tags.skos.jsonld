@@ -7526,6 +7526,47 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/self-portrait/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Self-portrait",
+     "@language": "en"
+    },
+    {
+     "@value": "自画像",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "자화상",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "self-portrait",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others.",
+     "@language": "en"
+    },
+    {
+     "@value": "描写我自己而非我的工作的笔记：我在哪里感到如家，我在各种人格模型中是什么类型，以及我评价最高的游戏和电影。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "제 일보다 저 자신을 묘사하는 노트입니다: 제가 집처럼 느끼는 곳, 여러 성격 모델에서 제가 어떤 유형인지, 그리고 제가 무엇보다 높이 평가하는 게임과 영화입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/meta/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/semiconductors/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -8422,7 +8463,12 @@
    ],
    "skos:topConceptOf": {
     "@id": "https://raskell.io/tags/"
-   }
+   },
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/self-portrait/"
+    }
+   ]
   },
   {
    "@id": "https://raskell.io/tags/training-data/",

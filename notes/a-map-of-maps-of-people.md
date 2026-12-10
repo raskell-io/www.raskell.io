@@ -4,7 +4,7 @@ url: https://raskell.io/notes/a-map-of-maps-of-people/
 author: Raffael Schneider
 date: 2026-12-10
 description: "INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them."
-tags: [personality-types, psychology, internet-culture, basel, fractals, emergence, complex-systems]
+tags: [personality-types, psychology, internet-culture, basel, fractals, complex-systems, self-portrait]
 ---
 
 # A map of maps of people
@@ -60,7 +60,7 @@ The two interests met in a project of mine, the [Human Macroscope](https://human
 
 Seen that way, the long story of human behaviour becomes something you can assess: where humanity stands in its own maturation, what it has outgrown, and what it has not yet learned. And there is the question I like most. If humanity had started over on another planet, with the same initial conditions, would it have grown into the same personality? Or does the place shape the character, as it does for each of us?
 
-The project's website is at an early stage and leads with practical tools for looking at people at different distances, from one person to a culture and its history. The question of humanity as a person is the one underneath it.
+The project's website is at an early stage and leads with practical tools for looking at people at different distances, from one person to a culture and its history. The question of [humanity as a person](https://raskell.io/notes/humanity-as-a-person/) is the one underneath it, and it has a note of its own.
 
 ## References
 

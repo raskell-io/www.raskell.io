@@ -28,6 +28,7 @@ Questions about knowledge, mind, morality, and belief, from how science knows th
 
 ## Notes
 
+- [Humanity as a person](https://raskell.io/notes/humanity-as-a-person.md) (2026-12-10): If a person has a personality and grows up, perhaps humanity does too. The questions that follow from taking that idea seriously.
 - [An emergent property of matter](https://raskell.io/notes/an-emergent-property-of-matter.md) (2026-11-14): Sam Altman said intelligence may be an emergent property of matter, like a rule of physics. Karen Hao calls it hype. I share the conviction.
 - [I wrote a short book about peace](https://raskell.io/notes/the-art-of-peace.md) (2026-11-13): The Art of Peace is a short web book on living together without thinking alike: thirteen chapters, 104 passages, free to read.
 - [Information is the fundamental unit](https://raskell.io/notes/information-is-the-fundamental-unit.md) (2026-10-26): Hassabis's Cambridge epiphany: information at the bottom, computation on top, and machines that design their own computation above that.

@@ -19,6 +19,7 @@ Typologies of character: Jung's types and cognitive functions, MBTI, the Enneagr
 
 ## Notes
 
+- [Humanity as a person](https://raskell.io/notes/humanity-as-a-person.md) (2026-12-10): If a person has a personality and grows up, perhaps humanity does too. The questions that follow from taking that idea seriously.
 - [Eight functions and a car](https://raskell.io/notes/eight-functions-and-a-car.md) (2026-12-10): Jung's eight cognitive functions, the plain names Personality Hacker gave them, and their car model: an INFJ with Perspectives at the wheel.
 - [A map of maps of people](https://raskell.io/notes/a-map-of-maps-of-people.md) (2026-12-10): INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them.
 

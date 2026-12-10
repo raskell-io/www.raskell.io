@@ -4,7 +4,7 @@ url: https://raskell.io/notes/eight-functions-and-a-car/
 author: Raffael Schneider
 date: 2026-12-10
 description: "Jung's eight cognitive functions, the plain names Personality Hacker gave them, and their car model: an INFJ with Perspectives at the wheel."
-tags: [personality-types, psychology, internet-culture]
+tags: [personality-types, psychology, internet-culture, self-portrait]
 ---
 
 # Eight functions and a car
