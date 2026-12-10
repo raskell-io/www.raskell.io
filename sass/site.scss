@@ -635,6 +635,30 @@ svg.chart {
   box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 12%, transparent); opacity: 0; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; }
 .companion__say.is-on { opacity: 1; transform: none; pointer-events: auto; }
 .companion__say a { color: inherit; }
+// The companion's menu: the tips for this page and search, above the robot.
+.companion__menu { pointer-events: auto; display: flex; flex-direction: column; min-width: 15rem; max-width: min(20rem, calc(100vw - 2rem)); margin: 0 .3rem .1rem 0; padding: .35rem;
+  border: 1px solid var(--line); border-radius: .9rem .9rem .25rem .9rem; background: var(--paper); color: var(--ink);
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--ink) 18%, transparent); animation: sheet-in 160ms cubic-bezier(.2, .7, .2, 1); }
+.companion__menu[hidden] { display: none; }
+.companion__menu-head { padding: .45rem .6rem .35rem; color: var(--muted); font: .7rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.companion__menu a { display: flex; align-items: flex-start; gap: .55rem; padding: .5rem .6rem; border-radius: .55rem; color: var(--ink); font-size: .88rem; line-height: 1.35; text-decoration: none; }
+.companion__menu a:visited { color: var(--ink); }
+.companion__menu a:hover, .companion__menu a:focus-visible { background: var(--tint-bar); outline: none; }
+.companion__menu .kicon { flex: none; width: 1.05rem; height: 1.05rem; margin-top: .1rem; color: var(--muted); }
+.companion__menu-search { margin-top: .25rem; border-top: 1px solid var(--line); border-radius: 0 0 .55rem .55rem !important; }
+@media (hover: none) { .companion__menu kbd { display: none; } }
+.companion__menu kbd { margin-inline-start: auto; padding: 0 .4rem; border: 1px solid var(--line); border-radius: .3rem; color: var(--muted); font: .72rem/1.5 var(--font-mono); }
+
+// The mascot under the header mark after its eighth poke (body_end.html, seijaku:mark-egg).
+.mark-egg { position: fixed; z-index: 60; display: flex; align-items: center; gap: .75rem; max-width: min(24rem, calc(100vw - 1rem)); padding: .6rem .9rem .6rem .6rem;
+  border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); color: var(--ink); box-shadow: 0 14px 40px color-mix(in srgb, var(--ink) 18%, transparent);
+  opacity: 0; transform: translateY(-6px) scale(.97); transform-origin: 1.5rem 0; transition: opacity .25s ease, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.mark-egg.is-on { opacity: 1; transform: none; }
+.mark-egg img { width: 4rem; height: auto; flex: none; }
+.mark-egg p { margin: 0; font-size: .92rem; line-height: 1.4; }
+.mark-egg a { color: inherit; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .mark-egg { transition: none; } }
+
 .companion-switch { margin-inline-start: 0.5rem; }
 @media (max-width: 640px) {
   .companion { right: .6rem; bottom: .6rem; }

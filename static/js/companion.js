@@ -4,7 +4,7 @@
 // It breathes, blinks, swishes its tail, looks towards the pointer, waves when the pointer comes near, and falls
 // asleep when left alone. It talks now and then in a speech bubble: a greeting the first time, the reading time on
 // a long page, a line when the reader reaches the end, and a few small jokes. A click opens the search dialog (the
-// same as pressing /); without the dialog it goes to the search page. Without motion (prefers-reduced-motion) it
+// tips for the page as a small menu, with search last (pressing / still opens search). Without motion (prefers-reduced-motion) it
 // stands still and still talks.
 //
 // It does not come out on the first page a visitor sees: it appears on the third, with a greeting, and from then
@@ -175,22 +175,57 @@
   shade();
 
   function wake() { go("wake"); say(D.wake); }
+  // A click (or a tap) opens a small menu: the tips for this page, worked out at build time, and search last. It is
+  // the same on a phone, where there is no pointer to wave at: the menu is the greeting. "/" still opens search
+  // directly. Without JavaScript the robot is a link to the search page.
+  var ICON = { topic: "topic", book: "book", before: "article", after: "article", near: "article", map: "link", newest: "article", start: "series" };
+  var menu = document.createElement("div");
+  menu.className = "companion__menu"; menu.id = "companion-menu"; menu.hidden = true;
+  function item(k, text, href) {
+    var a = document.createElement("a"); a.href = href;
+    if (ICON[k] && document.getElementById("kicon-" + ICON[k])) { a.innerHTML = '<svg class="kicon" aria-hidden="true" focusable="false"><use href="#kicon-' + ICON[k] + '"/></svg>'; }
+    a.appendChild(document.createTextNode(text));
+    return a;
+  }
+  (function build() {
+    if (D.menu) { var h = document.createElement("p"); h.className = "companion__menu-head"; h.textContent = D.menu; menu.appendChild(h); }
+    (D.tips || []).forEach(function (t) { menu.appendChild(item(t.k, t.t, t.href)); });
+    var s = item("search", D.search || "Search", btn.getAttribute("href"));
+    s.className = "companion__menu-search";
+    s.insertAdjacentHTML("afterbegin", '<svg class="kicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
+    s.insertAdjacentHTML("beforeend", ' <kbd>/</kbd>');
+    s.addEventListener("click", function (ev) {
+      var dialog = document.getElementById("search");
+      if (dialog && typeof dialog.showModal === "function") { ev.preventDefault(); close(); document.dispatchEvent(new KeyboardEvent("keydown", { key: "/", bubbles: true })); }
+    });
+    menu.appendChild(s);
+  })();
+  root.insertBefore(menu, btn);
+  btn.setAttribute("aria-controls", menu.id); btn.setAttribute("aria-expanded", "false");
+  function open(keyboard) {
+    hush(); menu.hidden = false; btn.setAttribute("aria-expanded", "true");
+    lastAct = performance.now(); if (!rm) { waveAt = lastAct; go("wave"); }
+    if (keyboard) { var f = menu.querySelector("a"); if (f) { f.focus(); } }
+  }
+  function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
   btn.addEventListener("click", function (ev) {
-    lastAct = performance.now();
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) { return; }
+    ev.preventDefault();
     if (mode === "sleep") { go("wake"); }
-    var dialog = document.getElementById("search");
-    if (dialog && typeof dialog.showModal === "function") {
-      ev.preventDefault(); hush();
-      document.dispatchEvent(new KeyboardEvent("keydown", { key: "/", bubbles: true }));
-      if (dialog.open) { return; }
-    }
-    // No dialog on this page: the link goes to the search page.
+    if (menu.hidden) { open(ev.detail === 0); } else { close(); }
+  });
+  document.addEventListener("click", function (ev) { if (!menu.hidden && !root.contains(ev.target)) { close(); } });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !menu.hidden) { close(); btn.focus(); } });
+  menu.addEventListener("keydown", function (ev) {
+    if (ev.key !== "ArrowDown" && ev.key !== "ArrowUp") { return; }
+    var links = [].slice.call(menu.querySelectorAll("a")), at = links.indexOf(document.activeElement);
+    ev.preventDefault(); (links[(at + (ev.key === "ArrowDown" ? 1 : links.length - 1)) % links.length] || links[0]).focus();
   });
   btn.addEventListener("pointerenter", function () {
     var now = performance.now(); lastAct = now;
     if (mode === "sleep") { wake(); return; }
     if (mode === "idle" && !rm && now - waveAt > 8000) { waveAt = now; go("wave"); }
-    if (now - lastSay > 12000) { chatter(); }
+    if (now - lastSay > 12000 && menu.hidden) { chatter(); }
   });
   document.addEventListener("pointermove", function (ev) {
     var r = cv.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2);

@@ -17,9 +17,9 @@ In Japanese folklore the tanuki is a shapeshifter and a trickster, the *bake-dan
 
 The tanuki shows up in three forms.
 
-- **The mark** is its face in one colour, in the header of every page. It blinks and looks around.
+- **The mark** is its face in one colour, in the header of every page. It blinks, follows your pointer with its eyes, and does not like being poked too often.
 - **The mascot** is the whole animal, orange, with a teal backpack, for places that have room for a character.
-- **The companion** is the tanuki in its newest disguise, a small white robot, in the corner of every page. It is the robot from the pictures at the top of some articles, and its disguise is as poor as the others: the ears poke through the helmet, the fur shows at the neck, and the striped tail hangs out behind. Click it, or press /, to search the site. On this page it is the ninth disguise, the one the saying does not count.
+- **The companion** is the tanuki in its newest disguise, a small white robot, in the corner of every page. It is the robot from the pictures at the top of some articles, and its disguise is as poor as the others: the ears poke through the helmet, the fur shows at the neck, and the striped tail hangs out behind. Click it and it suggests where to go from the page you are on, with search at the end; press / to search straight away. On this page it is the ninth disguise, the one the saying does not count.
 
 Files of the mark and the mascot, and the terms for using them, are on the [brand page](@/brand.md#mascot).
 
