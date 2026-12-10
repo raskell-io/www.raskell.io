@@ -4,7 +4,7 @@ date = 2026-11-03
 description = "My twenty-five greatest games of all time as one chart, from Phantasy Star Online to Anno 1602."
 
 [taxonomies]
-tags = ["goat", "games", "strategy", "culture"]
+tags = ["goat", "games", "strategy", "culture", "self-portrait"]
 +++
 
 These are my twenty-five GOAT games, as one chart. Pick a cover to see the game.
