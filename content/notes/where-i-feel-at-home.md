@@ -1,7 +1,7 @@
 +++
 title = "Where I feel at home"
 date = 2026-12-10
-description = "Three cities I feel at home in, three places close to my soul, the Rhine I come from, and a globe to turn them on."
+description = "Three cities I feel at home in, four places close to my soul, the Rhine I come from, and a globe to turn them on."
 
 [taxonomies]
 tags = ["belonging", "cities", "basel", "europe", "united-states", "east-asia", "middle-east"]
