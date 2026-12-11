@@ -2,7 +2,7 @@
 title: "Literature"
 kind: topic
 topic_kind: domain
-url: https://raskell.io/tags#literature
+url: https://raskell.io/tags/literature/
 graph_id: t:literature
 broader: [culture]
 narrower: [languages, maximalist-novels, mythology, science-fiction, storytelling]
@@ -25,6 +25,10 @@ Fiction and writing about fiction: novels read for their own sake, and the forms
 - [Mythology](https://raskell.io/tags/mythology.md): Myths and sacred stories as old maps of meaning: gods and heroes, creation and flood stories, and what they encode about the people who told them.
 - [Science fiction](https://raskell.io/tags/science-fiction.md): Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcity civilisations, singularities, and stories from the internet read in the same spirit.
 - [Storytelling](https://raskell.io/tags/storytelling.md): How stories are built and what moves them forward: conflict, the turn, accumulation, and the frames they leave in the people who hear them.
+
+## Notes
+
+- [People who shaped how I think](https://raskell.io/notes/people-who-shaped-how-i-think.md) (2026-12-11): With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others.
 
 ## Reading
 

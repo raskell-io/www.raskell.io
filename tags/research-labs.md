@@ -26,6 +26,7 @@ The institutions where discovery happens and how they are funded and run: CERN, 
 
 ## Notes
 
+- [People who shaped how I think](https://raskell.io/notes/people-who-shaped-how-i-think.md) (2026-12-11): With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others.
 - [Something closer to a religion](https://raskell.io/notes/something-closer-to-a-religion.md) (2026-11-14): In 2013 Sam Altman wrote that great founders create something closer to a religion. Karen Hao reads it as a warning; I read it as a forecast.
 - [Small, focused, high-trust](https://raskell.io/notes/small-focused-high-trust.md) (2026-11-14): Altman wanted OpenAI to stay small. Every large group spends more of its work holding itself together, and AI may change that arithmetic.
 - [Beautiful, and useful](https://raskell.io/notes/beautiful-and-useful.md) (2026-11-14): Isaacson sets curiosity-driven science against applied work. I am on the side that builds, and I think the two need each other more than the split suggests.

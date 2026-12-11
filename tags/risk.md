@@ -34,6 +34,7 @@ Uncertainty, fragility, and systems that fail in ways nobody planned for, from m
 
 ## Notes
 
+- [People who shaped how I think](https://raskell.io/notes/people-who-shaped-how-i-think.md) (2026-12-11): With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others.
 - [The perfect employee has nothing to lose](https://raskell.io/notes/the-perfect-employee-has-nothing-to-lose.md) (2026-11-21): Taleb says firms hire employees because employees have a reputation to protect. An AI agent has none, so its owner carries all of it.
 - [Rationality is avoidance of ruin](https://raskell.io/notes/rationality-is-avoidance-of-ruin.md) (2026-11-21): One hundred people at a casino are not one person a hundred times. For agents, it means reversible actions can run free and irreversible ones need a gate.
 - [Lindy for software](https://raskell.io/notes/lindy-for-software.md) (2026-11-21): For things that do not age, time is the only judge that cannot be fooled. A rule for choosing software: bet on what has already lasted.
