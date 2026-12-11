@@ -51,12 +51,14 @@ Questions about knowledge, mind, morality, and belief, from how science knows th
 - [Siddhartha](https://raskell.io/reading/#siddhartha) (Hermann Hesse, read): Wisdom that cannot be taught, only lived, found at last by a river.
 - [Jenseits von Gut und Böse](https://raskell.io/reading/#jenseits-von-gut-und-bose) (Friedrich Nietzsche, read): A suspicion of every morality that presents itself as truth.
 - [Man and His Symbols](https://raskell.io/reading/#man-and-his-symbols) (C. G. Jung, Marie-Louise von Franz, Joseph L. Henderson, Jolande Jacobi and Aniela Jaffé, read): Jung's own introduction to the unconscious, dreams and symbols, written with his closest collaborators for readers without training.
+- [Notes from Underground](https://raskell.io/reading/#notes-from-underground) (Fyodor Dostoevsky, read): A spiteful man in a corner of St Petersburg argues that people will choose against their own interest just to prove they are free.
 - [Psychological Types](https://raskell.io/reading/#psychological-types) (C. G. Jung, read): Jung's theory of introversion, extraversion and the four functions, the basis of later typologies such as the Myers-Briggs Type Indicator.
 - [Der Zauberberg](https://raskell.io/reading/#der-zauberberg) (Thomas Mann, read): Seven years on a mountain in Davos, where time, illness and Europe's arguments stand still.
 - [Philosophy and Social Hope](https://raskell.io/reading/#philosophy-and-social-hope) (Richard Rorty, read): Pragmatism as a public philosophy: drop the quest for certainty and put hope for a better society in its place.
 - [Narziß und Goldmund](https://raskell.io/reading/#narziss-und-goldmund) (Hermann Hesse, read): The thinker and the artist, two ways of living, and the friendship between them.
 - [Die Psychologie von C. G. Jung](https://raskell.io/reading/#die-psychologie-von-c-g-jung) (Jolande Jacobi, read): An introduction to Jung's analytical psychology by one of his closest collaborators, with a foreword by Jung.
 - [Nietzsche](https://raskell.io/reading/#nietzsche-safranski) (Rüdiger Safranski, read): A biography of Nietzsche told through his ideas rather than his days.
+- [The Prophet](https://raskell.io/reading/#the-prophet) (Kahlil Gibran, read): A prophet about to sail home answers the city's questions on love, children, work, freedom, and death.
 - [Du sollst nicht funktionieren](https://raskell.io/reading/#du-sollst-nicht-funktionieren) (Ariadne von Schirach, read): Against self-optimisation: a case for living rather than functioning.
 - [Erkenne die Welt](https://raskell.io/reading/#erkenne-die-welt) (Richard David Precht, read): The first volume of Precht's history of philosophy, from the pre-Socratics to the end of the Middle Ages.
 - [God](https://raskell.io/reading/#god-a-human-history) (Reza Aslan, read): How humans made God in their own image, from cave paintings to monotheism.

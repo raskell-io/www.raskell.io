@@ -48,6 +48,7 @@ Faith, doubt, and the institutions and cities built around belief, as history an
 - [Demons](https://raskell.io/reading/#demons) (Fyodor Dostoevsky, read): A small revolutionary cell in a provincial Russian town and the ideas that lead it to murder.
 - [Narziß und Goldmund](https://raskell.io/reading/#narziss-und-goldmund) (Hermann Hesse, read): The thinker and the artist, two ways of living, and the friendship between them.
 - [Nietzsche](https://raskell.io/reading/#nietzsche-safranski) (Rüdiger Safranski, read): A biography of Nietzsche told through his ideas rather than his days.
+- [The Prophet](https://raskell.io/reading/#the-prophet) (Kahlil Gibran, read): A prophet about to sail home answers the city's questions on love, children, work, freedom, and death.
 - [The Devil's Delusion](https://raskell.io/reading/#the-devils-delusion) (David Berlinski, read): A mathematician's case that the new atheism claims far more scientific authority than science gives it.
 - [God](https://raskell.io/reading/#god-a-human-history) (Reza Aslan, read): How humans made God in their own image, from cave paintings to monotheism.
 - [Jerusalem: The Biography](https://raskell.io/reading/#jerusalem-the-biography) (Simon Sebag Montefiore, read): Three thousand years of Jerusalem through the empires, faiths, and families that fought over it.

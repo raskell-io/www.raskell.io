@@ -45,11 +45,13 @@ Fiction and writing about fiction: novels read for their own sake, and the forms
 - [Crime and Punishment](https://raskell.io/reading/#crime-and-punishment) (Fyodor Dostoevsky, read): A poor former student commits a murder to prove a theory about himself and cannot live with it.
 - [Der Steppenwolf](https://raskell.io/reading/#der-steppenwolf) (Hermann Hesse, read): A man who thinks he is two selves learns that he is many.
 - [Die Leiden des jungen Werther](https://raskell.io/reading/#die-leiden-des-jungen-werther) (Johann Wolfgang von Goethe, read): A young man undone by a love he cannot have, and the book that made feeling a literary event.
+- [Notes from Underground](https://raskell.io/reading/#notes-from-underground) (Fyodor Dostoevsky, read): A spiteful man in a corner of St Petersburg argues that people will choose against their own interest just to prove they are free.
 - [Demian](https://raskell.io/reading/#demian) (Hermann Hesse, read): Growing up as leaving the bright world of the parents and finding your own.
 - [Der Zauberberg](https://raskell.io/reading/#der-zauberberg) (Thomas Mann, read): Seven years on a mountain in Davos, where time, illness and Europe's arguments stand still.
 - [The Brothers Karamazov](https://raskell.io/reading/#the-brothers-karamazov) (Fyodor Dostoevsky, read): Three brothers, their father's murder, and a long argument about faith, doubt, and freedom.
 - [Demons](https://raskell.io/reading/#demons) (Fyodor Dostoevsky, read): A small revolutionary cell in a provincial Russian town and the ideas that lead it to murder.
 - [Narziß und Goldmund](https://raskell.io/reading/#narziss-und-goldmund) (Hermann Hesse, read): The thinker and the artist, two ways of living, and the friendship between them.
+- [The Prophet](https://raskell.io/reading/#the-prophet) (Kahlil Gibran, read): A prophet about to sail home answers the city's questions on love, children, work, freedom, and death.
 - [Cloud Atlas](https://raskell.io/reading/#cloud-atlas) (David Mitchell, read): Six stories nested inside each other, from a nineteenth-century Pacific voyage to a far future after the fall.
 - [Freeland](https://raskell.io/reading/#freeland) (Theodor Hertzka, read): A utopian novel about a colony in East Africa built on free land and free access to capital.
 - [Foucault's Pendulum](https://raskell.io/reading/#foucaults-pendulum) (Umberto Eco, read): Three Milan editors invent a secret history of the world as a game, and others begin to take it seriously.
