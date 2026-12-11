@@ -1,0 +1,250 @@
+{
+  "about": {
+    "title": "Typefaces in use",
+    "description": "The typefaces raskell.io and its projects are set in: who drew each, where it is used, and its licence.",
+    "page": "https://raskell.io/notes/typefaces-i-build-with/",
+    "author": "Raffael Schneider",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "updated": "2026-12-11",
+    "fields": "faces: name, designer, kind (sans, serif, mono, display), uses (where it is set, with a link), licence, url (the typeface's own page), and for the specimen on the page: family (a CSS font-family list), file (a font under /fonts/), weight, style, size (em), and sample (the line it is shown with). A face without a file is listed but not set."
+  },
+  "faces": [
+    {
+      "name": "Geist",
+      "designer": "Vercel (Andrés Briganti, Mateo Zaragoza, Guillermo Rauch, Evil Rabbit, José Rago, Facundo Santana)",
+      "kind": "sans",
+      "uses": [
+        [
+          "raskell.io, body text",
+          "https://raskell.io/"
+        ],
+        [
+          "Kurumi",
+          "https://kurumi.raskell.io"
+        ],
+        [
+          "Sango",
+          "https://sango.raskell.io"
+        ]
+      ],
+      "licence": "OFL 1.1",
+      "url": "https://vercel.com/font",
+      "family": "'Seijaku Sans', sans-serif",
+      "size": 1.9,
+      "sample": "Tech that serves humans."
+    },
+    {
+      "name": "Computer Modern Italic",
+      "designer": "Donald Knuth, with Metafont; set here as CMU Serif",
+      "kind": "serif",
+      "uses": [
+        [
+          "raskell.io, italics and quotations",
+          "https://raskell.io/"
+        ]
+      ],
+      "licence": "OFL 1.1 (CMU Serif)",
+      "url": "https://en.wikipedia.org/wiki/Computer_Modern",
+      "family": "'CMU Serif', serif",
+      "style": "italic",
+      "size": 2.1,
+      "sample": "The limits of my language mean the limits of my world."
+    },
+    {
+      "name": "IBM Plex Mono",
+      "designer": "Mike Abbink with Bold Monday, for IBM",
+      "kind": "mono",
+      "uses": [
+        [
+          "raskell.io, code and dates",
+          "https://raskell.io/"
+        ],
+        [
+          "Refrakt",
+          "https://refrakt.raskell.io"
+        ]
+      ],
+      "licence": "OFL 1.1",
+      "url": "https://github.com/IBM/plex",
+      "family": "'Seijaku Mono', monospace",
+      "size": 1.5,
+      "sample": "wordCount = length . words"
+    },
+    {
+      "name": "Unbounded",
+      "designer": "NaN",
+      "kind": "display",
+      "uses": [
+        [
+          "raskell.io, the wordmark",
+          "https://raskell.io/brand/"
+        ]
+      ],
+      "licence": "OFL 1.1",
+      "url": "https://fonts.google.com/specimen/Unbounded",
+      "family": "'Raskell Wordmark', sans-serif",
+      "size": 2.6,
+      "sample": "raskell"
+    },
+    {
+      "name": "iA Writer Quattro S",
+      "designer": "Information Architects, based on IBM Plex",
+      "kind": "sans",
+      "uses": [
+        [
+          "Kurumi, the editor",
+          "https://kurumi.raskell.io"
+        ]
+      ],
+      "licence": "OFL 1.1",
+      "url": "https://github.com/iaolo/iA-Fonts",
+      "file": "fonts/specimens/iAWriterQuattroS-Regular.woff2",
+      "family": "'Specimen iA Writer Quattro', sans-serif",
+      "size": 1.7,
+      "sample": "A note is a thought that stayed."
+    },
+    {
+      "name": "Newsreader",
+      "designer": "Production Type",
+      "kind": "serif",
+      "uses": [
+        [
+          "Terrarium",
+          "https://terrarium.raskell.io"
+        ],
+        [
+          "Kurumi, an editor option",
+          "https://kurumi.raskell.io"
+        ]
+      ],
+      "licence": "OFL 1.1",
+      "url": "https://github.com/productiontype/Newsreader",
+      "file": "fonts/specimens/newsreader.woff2",
+      "family": "'Specimen Newsreader', serif",
+      "size": 2.1,
+      "sample": "A small world, left to evolve on its own."
+    },
+    {
+      "name": "Inter",
+      "designer": "Rasmus Andersson",
+      "kind": "sans",
+      "uses": [
+        [
+          "Refrakt",
+          "https://refrakt.raskell.io"
+        ],
+        [
+          "Shiioo",
+          "https://shiioo.raskell.io"
+        ],
+        [
+          "Hotaru",
+          "https://hotaru.raskell.io"
+        ]
+      ],
+      "licence": "OFL 1.1",
+      "url": "https://rsms.me/inter/",
+      "file": "fonts/specimens/inter.woff2",
+      "family": "'Specimen Inter', sans-serif",
+      "size": 1.9,
+      "sample": "Readable at every size, on every screen."
+    },
+    {
+      "name": "JetBrains Mono",
+      "designer": "JetBrains (Philipp Nurullin, Konstantin Bulenkov)",
+      "kind": "mono",
+      "uses": [
+        [
+          "Shiioo",
+          "https://shiioo.raskell.io"
+        ],
+        [
+          "Terrarium",
+          "https://terrarium.raskell.io"
+        ],
+        [
+          "Vela",
+          "https://vela.raskell.io"
+        ],
+        [
+          "Hotaru",
+          "https://hotaru.raskell.io"
+        ]
+      ],
+      "licence": "OFL 1.1",
+      "url": "https://www.jetbrains.com/lp/mono/",
+      "file": "fonts/specimens/jetbrainsmono.woff2",
+      "family": "'Specimen JetBrains Mono', monospace",
+      "size": 1.5,
+      "sample": "|> String.split() |> Enum.count()"
+    },
+    {
+      "name": "Space Grotesk",
+      "designer": "Florian Karsten, from Colophon's Space Mono",
+      "kind": "display",
+      "uses": [
+        [
+          "Hotaru",
+          "https://hotaru.raskell.io"
+        ]
+      ],
+      "licence": "OFL 1.1",
+      "url": "https://floriankarsten.github.io/space-grotesk/",
+      "file": "fonts/specimens/spacegrotesk.woff2",
+      "family": "'Specimen Space Grotesk', sans-serif",
+      "weight": 500,
+      "size": 2.2,
+      "sample": "Fireflies, one rule at a time."
+    },
+    {
+      "name": "Archivo",
+      "designer": "Omnibus-Type",
+      "kind": "display",
+      "uses": [
+        [
+          "Vela",
+          "https://vela.raskell.io"
+        ]
+      ],
+      "licence": "OFL 1.1",
+      "url": "https://github.com/Omnibus-Type/Archivo",
+      "file": "fonts/specimens/archivo.woff2",
+      "family": "'Specimen Archivo', sans-serif",
+      "weight": 500,
+      "size": 2.2,
+      "sample": "Headlines from the nineteenth century."
+    },
+    {
+      "name": "Bricolage Grotesque",
+      "designer": "Mathieu Triay",
+      "kind": "display",
+      "uses": [
+        [
+          "Shiioo",
+          "https://shiioo.raskell.io"
+        ]
+      ],
+      "licence": "OFL 1.1",
+      "url": "https://github.com/ateliertriay/bricolage",
+      "file": "fonts/specimens/bricolage.woff2",
+      "family": "'Specimen Bricolage', sans-serif",
+      "weight": 600,
+      "size": 2.4,
+      "sample": "A collage of many things."
+    },
+    {
+      "name": "Clash Display",
+      "designer": "Indian Type Foundry, through Fontshare",
+      "kind": "display",
+      "uses": [
+        [
+          "Refrakt",
+          "https://refrakt.raskell.io"
+        ]
+      ],
+      "licence": "ITF Free Font License",
+      "url": "https://www.fontshare.com/fonts/clash-display"
+    }
+  ]
+}

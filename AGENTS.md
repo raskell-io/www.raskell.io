@@ -170,6 +170,14 @@ A chart of covers, such as the games on `/notes/goat-games/`, is one data file a
    and the table; a click on a cover opens the overlay, and `#<chart>-<title-slug>` links to an entry. The Markdown
    copy of the note carries the table. Say in the note where the facts come from.
 
+### Type specimens
+`{{ type_specimens(data="static/data/typefaces.json") }}` on a line of its own sets each typeface in itself, with its
+designer, where it is used, and its licence (on `/notes/typefaces-i-build-with/`). A face is one entry in `faces`; one the site does not
+load already gets a `file`, a small cut under `static/fonts/specimens/` (one weight, basic Latin, made with the fontTools
+instancer and subsetter, never of a font whose licence reserves its name) and a line in `LICENSES.md` there. Write
+`family` with single quotes, since it goes into a `style` attribute. A face without `family` is listed but not set. The
+Markdown copy turns the file into a table.
+
 ### A new work in the reading log
 Add a `[[works]]` block to `data/reading.toml` (fields documented at the top of the file), run
 `mise run reading-covers <id>`, look at the cover, and commit the image in `static/covers/reading/`.

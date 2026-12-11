@@ -27,6 +27,24 @@ name = "AI for operations"
 kind = "domain"
 description = "AI applied to running systems: security triage, alert noise, incident work, and keeping a human in the loop."
 
+[calligraphy]
+name = "Calligraphy"
+kind = "concept"
+description = "Writing as an art of the hand: the brush, the pen and the stroke, from Chinese and Japanese brush writing to Arabic and Latin scripts, and what type inherited from it."
+broader = ["typography", "writing-systems"]
+
+[constructed-languages]
+name = "Constructed languages"
+kind = "concept"
+description = "Languages designed on purpose rather than grown, from Esperanto and Toki Pona to the formal languages of logic and code, and what their design says about language itself."
+broader = ["languages", "programming-languages"]
+
+[design]
+name = "Design"
+kind = "domain"
+description = "How things are shaped for people: visual and interface design, layout, colour and form, and the decisions behind a page, a product, or a mark."
+broader = ["culture"]
+
 [platform-automation]
 name = "Platform automation"
 kind = "domain"
@@ -300,6 +318,12 @@ name = "Isolation"
 kind = "concept"
 description = "Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely."
 broader = ["applied-security", "reliability"]
+
+[typography]
+name = "Typography"
+kind = "domain"
+description = "Letters set for reading: typefaces and their history, type design, and how a page, a terminal, or an interface is set."
+broader = ["design", "writing-systems"]
 
 [waf]
 name = "WAF and traffic inspection"
@@ -1072,6 +1096,12 @@ name = "OpenBSD"
 kind = "technology"
 description = "OpenBSD and the BSD approach to correctness and simplicity."
 broader = ["operating-systems"]
+
+[writing-systems]
+name = "Writing systems"
+kind = "concept"
+description = "Scripts and how they record language: from cuneiform, hieroglyphs, and oracle bones to Chinese characters, alphabets, Hangul's designed syllables, and scripts nobody has read."
+broader = ["linguistics", "semiotics"]
 
 [zola]
 name = "Zola"
