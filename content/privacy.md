@@ -31,7 +31,7 @@ stays on your device and is never sent to the site. Clearing your browser data r
 
 The [mascot](@/mascot.md) in the corner keeps two notes there in the same way: how many pages you have looked
 at, counting only to three, so that it does not jump out on the first one, and whether you switched it off in the
-footer. Neither leaves your device.
+footer. Neither leaves your device. The full-screen disguise album also remembers which forms you have found in this browser.
 
 ## If you contact me
 
