@@ -39,6 +39,28 @@ window.RaskellLandscape = function (room) {
     return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
   }
 
+  const stars = Array.from({ length: 32 }, (_, i) => ({
+    x: Math.floor(((i + noise(i + 1)) / 32) * 200),
+    y: Math.floor(2 + noise(i + 120) * 22),
+    phase: noise(i + 140) * Math.PI * 2,
+    speed: 0.46 + noise(i + 210) * 0.54,
+    bright: i % 5 === 0,
+  }));
+  const lamps = { Evening: 0.36, Dusk: 0.84, Night: 1, "Moonlit night": 0.94, Dawn: 0.42 };
+  const starlight = { Dusk: 0.30, Night: 1, "Moonlit night": 0.76, Dawn: 0.18 };
+  // Each group shares a paper screen. The gaps between the panes are timber.
+  const windows = [
+    { y: 48, panes: [120, 123, 125] },
+    { y: 49, panes: [131, 132, 134] },
+    { y: 48, panes: [141, 143, 145] },
+  ];
+  // One-pixel strips of grass tips in the atlas, with their roots on the row below.
+  const grass = [
+    [57, 81, 9], [68, 82, 8], [136, 85, 14], [112, 86, 24], [49, 88, 13],
+    [133, 93, 29], [13, 94, 6], [29, 95, 9], [72, 95, 10], [62, 96, 9],
+    [140, 101, 18], [38, 103, 12], [104, 103, 13], [64, 105, 16], [97, 109, 16],
+  ];
+
   let active = false,
     timer = 0,
     stamp = "",
@@ -79,6 +101,8 @@ window.RaskellLandscape = function (room) {
     const actual = controls[1].value === "Automatic";
     const period = actual ? (blend < 0.5 ? a : b) : controls[1].value;
     const tones = actual ? mix(ramp(a), ramp(b), blend) : ramp(period);
+    const intensity = (levels) =>
+      actual ? (levels[a] || 0) * (1 - blend) + (levels[b] || 0) * blend : levels[period] || 0;
     const seed = day * 11 + Math.floor(hour / 4) * 71 + index * 227;
     const draw = noise(seed);
     const wet = [0.19, 0.25, 0.17, 0.25][index],
@@ -98,6 +122,9 @@ window.RaskellLandscape = function (room) {
       dark,
       seed,
       tones,
+      lamps: intensity(lamps),
+      stars: intensity(starlight) * (weather === "Clear" ? 1 : weather === "Mist" ? 0.28 : 0),
+      birds: season !== "Winter" && weather === "Clear" && ["Morning", "Noon", "Afternoon", "Late afternoon"].includes(period),
       phase: actual ? phase : period === "Moonlit night" ? 0.5 : 0.08,
       hour: actual ? hour : (stops.find((s) => s[1] === period)?.[0] ?? 12),
       dawn,
@@ -114,10 +141,6 @@ window.RaskellLandscape = function (room) {
       for (let c = 0; c < 3; c++) frame.data[p + c] = frame.data[p + c] * tones[6 + c] * shade + tones[9 + c];
     }
     land.putImageData(frame, 0, 0);
-    if (dark || period === "Dusk" || period === "Evening") {
-      land.fillStyle = period === "Evening" ? "#d5a672" : "#d4ab7a";
-      for (const x of [123, 124, 131, 140]) land.fillRect(x, 48, 1, 2);
-    }
   }
 
   function cloud(x, y, width) {
@@ -137,11 +160,20 @@ window.RaskellLandscape = function (room) {
       ctx.fillStyle = color(skyColor);
       ctx.fillRect(0, y, 200, 2);
     }
-    if (dark && weather !== "Light rain" && weather !== "Snow") {
-      for (let i = 1; i <= 32; i++) {
-        ctx.globalAlpha = 0.3 + 0.22 * (1 + Math.sin(t * 0.5 + i));
-        ctx.fillStyle = "#e5e8d7";
-        ctx.fillRect(Math.floor(noise(i) * 200), Math.floor(noise(i + 80) * 26), 1, 1);
+    if (scene.stars > 0) {
+      ctx.fillStyle = "#eee9d7";
+      for (const { x, y, phase, speed, bright } of stars) {
+        if (dark && (x - 68) ** 2 + (y - 12) ** 2 <= 25) continue;
+        const shimmer = (1 + Math.sin(t * speed + phase)) / 2;
+        ctx.globalAlpha = scene.stars * (bright ? 0.42 + 0.50 * shimmer : 0.18 + 0.42 * shimmer);
+        ctx.fillRect(x, y, 1, 1);
+        if (bright && shimmer > 0.82) {
+          ctx.globalAlpha = scene.stars * (shimmer - 0.82) * 1.8;
+          ctx.fillRect(x - 1, y, 1, 1);
+          ctx.fillRect(x + 1, y, 1, 1);
+          ctx.fillRect(x, y - 1, 1, 1);
+          ctx.fillRect(x, y + 1, 1, 1);
+        }
       }
     }
     ctx.globalAlpha = weather === "Clear" ? 0.92 : 0.53;
@@ -168,6 +200,61 @@ window.RaskellLandscape = function (room) {
     for (let c = 0; c < 5; c++)
       cloud(((c * 51 + t * 0.23) % 245) - 24, 6 + ((c * 7) % 14), 13 + ((c * 5) % 15));
     ctx.globalAlpha = 1;
+  }
+
+  function birds(t) {
+    if (motion.matches || !scene.birds) return;
+    // A small flock crosses once in a while, passing behind the wooded ridge.
+    const flight = (t + noise(scene.seed) * 64) % 64;
+    if (flight > 18) return;
+    ctx.fillStyle = "#40555d";
+    ctx.globalAlpha = 0.68;
+    for (let i = 0; i < 3; i++) {
+      const x = Math.floor(flight * 13 - 9 * i);
+      const y = Math.round(16 + Math.sin(flight * 0.38 + i) * 2 + (i % 2) * 2);
+      const wing = Math.sin(t * 3.6 + i * 2) > 0 ? -1 : 0;
+      ctx.fillRect(x, y, 1, 1);
+      ctx.fillRect(x - 1, y + wing, 1, 1);
+      ctx.fillRect(x + 1, y + wing, 1, 1);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function farmhouse(t) {
+    if (scene.season === "Winter" || scene.period === "Dawn" || (scene.season === "Autumn" && scene.lamps > 0)) {
+      ctx.fillStyle = scene.dark ? "#a5b0be" : "#e0d9c8";
+      for (let i = 0; i < 4; i++) {
+        const rise = (t * 0.13 + i / 4) % 1;
+        const x = Math.round(127 + rise * (5 + Math.sin(t * 0.6 + rise * 4) * 2));
+        const y = 36 - Math.floor(rise * 11);
+        ctx.globalAlpha = (scene.dark ? 0.20 : 0.38) * Math.sin(rise * Math.PI);
+        ctx.fillRect(x, y, 1 + Math.floor(rise * 3), 1);
+      }
+    }
+    if (scene.lamps > 0) {
+      for (const { y, panes } of windows) {
+        const x = panes[0];
+        const glow = scene.lamps * (0.82 + 0.11 * Math.sin(t * 0.83 + x) + 0.07 * Math.sin(t * 1.67 + x));
+        ctx.fillStyle = "#eeb165";
+        ctx.globalAlpha = glow * 0.15;
+        ctx.fillRect(x - 1, y - 1, panes[2] - x + 3, 5);
+        ctx.globalAlpha = glow * 0.29;
+        ctx.fillRect(x, 51, panes[2] - x + 1, 1);
+        ctx.fillStyle = "#ffe4a1";
+        ctx.globalAlpha = glow;
+        for (const pane of panes) ctx.fillRect(pane, y, 1, 2);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function meadow(t) {
+    if (motion.matches) return;
+    const speed = scene.weather === "Light rain" ? 1.4 : 0.85;
+    for (const [x, y, width] of grass) {
+      const gust = Math.sin(t * speed - x * 0.055) + 0.35 * Math.sin(t * 0.42 + y);
+      if (gust > 0.46) ctx.drawImage(terrain, x - 1, y, width, 1, x, y, width, 1);
+    }
   }
   function atmosphere(t) {
     const { weather, period, season, dark } = scene;
@@ -230,7 +317,10 @@ window.RaskellLandscape = function (room) {
     if (ctx && atlas.naturalWidth && land) {
       const t = motion.matches ? 17 : performance.now() / 1000;
       sky(t);
+      birds(t);
       ctx.drawImage(terrain, 0, 0);
+      farmhouse(t);
+      meadow(t);
       atmosphere(t);
     }
     timer = setTimeout(refresh, motion.matches ? 60000 - (now.getTime() % 60000) : 140);
