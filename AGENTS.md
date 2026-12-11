@@ -355,6 +355,9 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - A passage in another language goes in `{% excerpt(language="ja", translation="...", source="...") %} ... {% end %}`:
   the original upright in its own script (Hebrew right to left), the translation and the source under it. The parameter
   is `language`, not `lang`, which Zola reserves for the page's own language.
+- A post on X goes in `{% x_post(name="...", handle="...", url="...", date="YYYY-MM-DDTHH:MM:00", views="...") %} ... {% end %}`,
+  its text copied exactly: drawn as X shows it, nothing loaded from X. `more = true` for a post quoted in part. Say in the
+  prose what the post is (a rumour, a claim, an announcement); quoting it is not vouching for it.
 - A small round portrait in front of a person's name: `{{ portrait(name="C. G. Jung") }}**C. G. Jung.**`. The picture is
   `static/images/people/<slug of the name>.avif` (80x80, cropped to the face, no metadata; the folder is `portraits`
   under `[extra.seijaku]`); without one the circle carries the initials. It sits in the tritone and shows its colours

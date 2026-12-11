@@ -154,6 +154,20 @@ def quote_shortcodes(body):
     return re.sub(r"^[ \t]*\{%\s*quote\((.*?)\)\s*%\}[ \t]*\n(.*?)\n[ \t]*\{%\s*end\s*%\}[ \t]*$", one, body, flags=re.M | re.S)
 
 
+def x_post_shortcodes(body):
+    # {% x_post(name="...", handle="...", url="...", date="2026-12-11T02:51:00", views="1.5M") %} text {% end %}
+    #   ->  a block quote: the text, then the author, the date, and the link on its last line.
+    def one(m):
+        get = lambda k: (re.search(k + r'\s*=\s*"([^"]*)"', m.group(1)) or [None, ""])[1]
+        lines = ["> " + l if l.strip() else ">" for l in m.group(2).strip().split("\n")]
+        if re.search(r"more\s*=\s*true", m.group(1)):
+            lines += [">", "> [\u2026](%s)" % get("url")]
+        who = "%s (@%s) on X, %s" % (get("name"), get("handle"), get("date")[:10])
+        lines += [">", "> \u2014 [%s](%s)" % (who, get("url"))]
+        return "\n".join(lines)
+    return re.sub(r"^[ \t]*\{%\s*x_post\((.*?)\)\s*%\}[ \t]*\n(.*?)\n[ \t]*\{%\s*end\s*%\}[ \t]*$", one, body, flags=re.M | re.S)
+
+
 def figure_shortcodes(body):
     # {{ people_timeline(data="static/data/x.json") }} on a line of its own: the figure needs the HTML page, so
     # the copy says so and points to the data file it is drawn from.
@@ -255,7 +269,7 @@ def entry(section, slug, fm, body):
         "section": section,
         "url": "%s/%s/%s/" % (BASE, section, slug),
         "md": "%s/%s/%s.md" % (BASE, section, slug),
-        "body": slides_to_markdown(body) if section == "talks" else figure_shortcodes(quote_shortcodes(excerpt_shortcodes(wrapper_shortcodes(plain_shortcodes(drop_inline_shortcodes(absolute_links(body.strip()))))))),
+        "body": slides_to_markdown(body) if section == "talks" else figure_shortcodes(x_post_shortcodes(quote_shortcodes(excerpt_shortcodes(wrapper_shortcodes(plain_shortcodes(drop_inline_shortcodes(absolute_links(body.strip())))))))),
     }
 
 

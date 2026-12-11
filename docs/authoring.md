@@ -79,6 +79,10 @@ under `[extra]`.
 - A longer quotation set apart from the text goes in the `quote` shortcode, with its source as a parameter:
   `{% quote(source="Steve Brusatte, *The Rise and Fall of the Dinosaurs*, chapter 3") %} ... {% end %}`. It is set
   in italics with the source under it after a dash; `url` makes the source a link.
+- A post on X goes in the `x_post` shortcode, its text copied exactly as the body:
+  `{% x_post(name="...", handle="...", url="https://x.com/.../status/...", date="2026-12-11T02:51:00", views="1.5M") %} ... {% end %}`.
+  It is drawn as X shows a post (avatar, name, handle, text, time, views) without loading anything from X; `avatar`
+  takes a small picture under `static/`, and `more = true` ends a post quoted in part with "Show more".
 - A passage in another language goes in the `excerpt` shortcode:
   `{% excerpt(language="zh-Hans", translation="...", source="Confucius, *Analects* 1.1") %} ... {% end %}`. The original
   is set upright in its own script (Mincho for Japanese, Song for Chinese, right to left for Hebrew), with the
