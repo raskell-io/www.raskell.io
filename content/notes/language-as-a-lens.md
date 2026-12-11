@@ -54,6 +54,8 @@ It is not an abstract interest. It shapes my work, which is now building platfor
 
 The point I keep coming back to is simple: to understand something, find its signs, ask how they mean, and notice where its language runs out. That is where its world does too, for people, and now for machines.
 
+The thread goes on in four more notes: [Programming languages are languages](@/notes/programming-languages-are-languages.md), [Scripts](@/notes/scripts.md), [Typefaces I build with](@/notes/typefaces-i-build-with.md), and [Unison, a language from the future](@/notes/unison.md).
+
 ## References
 
 - Ludwig Wittgenstein, *Tractatus Logico-Philosophicus* (1921), 5.6, German original and the Ogden translation as given on Wikiquote, [Ludwig Wittgenstein](https://en.wikiquote.org/wiki/Ludwig_Wittgenstein); Wikipedia, [Tractatus Logico-Philosophicus](https://en.wikipedia.org/wiki/Tractatus_Logico-Philosophicus) on the picture theory.

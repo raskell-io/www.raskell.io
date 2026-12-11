@@ -5,7 +5,7 @@ description = "Generation is cheap, so verification is the bottleneck — and we
 draft = false
 
 [taxonomies]
-tags = ["formal-methods", "programming-languages", "ai-engineering", "oss", "trust", "haskell", "compilers", "type-systems"]
+tags = ["formal-methods", "programming-languages", "ai-engineering", "oss", "trust", "haskell", "compilers", "type-systems", "content-addressing"]
 
 [extra]
 author = "Raffael"
