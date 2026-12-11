@@ -2,12 +2,12 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-11T19:01:35+00:00",
+ "generated": "2026-12-11T19:03:48+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 687,
-  "links": 3391,
+  "nodes": 688,
+  "links": 3394,
   "kinds": {
    "article": 67,
    "note": 102,
@@ -19,12 +19,12 @@
    "project": 32,
    "work": 179,
    "author": 46,
-   "photo": 12,
+   "photo": 13,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 2009,
+   "about": 2011,
    "broader": 275,
    "part_of": 15,
    "in_category": 9,
@@ -37,7 +37,7 @@
    "reviews": 9,
    "discusses": 148,
    "cites": 5,
-   "illustrates": 12,
+   "illustrates": 13,
    "depicts": 2,
    "evidence": 45
   }
@@ -902,7 +902,7 @@
    "description": "The city I am from and still choose: the river, paper and print, silk and dye, the thinkers, the meetings that changed the world, and Termina.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/basel.md",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "a:/notes/goat-novels/",
@@ -2271,7 +2271,7 @@
    "description": "The city this site is written from, on the Rhine where Switzerland meets France and Germany: its pharmaceutical cluster, and the thinkers who lived there, Nietzsche as a professor, Hesse as a child and a bookseller, Jung as a medical student.",
    "topic_kind": "concept",
    "pages": 9,
-   "degree": 28
+   "degree": 29
   },
   {
    "id": "t:belonging",
@@ -2381,7 +2381,7 @@
    "description": "How cities are planned and how they actually grow: Jerusalem over three thousand years, Brasilia drawn on paper, and the rational city the web was designed against.",
    "topic_kind": "concept",
    "pages": 2,
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "t:commons",
@@ -7643,6 +7643,18 @@
    "image": "https://raskell.io/what-i-use-ha-giang.avif",
    "taken": "2024-01",
    "place": "Hà Giang",
+   "degree": 3
+  },
+  {
+   "id": "g:basel-rhine-morning",
+   "kind": "photo",
+   "label": "The Rhine at sunrise, wide and still, with the sun low on the left abo…",
+   "url": "https://raskell.io/gallery/#basel-rhine-morning",
+   "meta": "Basel · November 2026",
+   "description": "The Rhine on a November morning, looking upstream from the Mittlere Brücke: Kleinbasel on the left, the Münster above the old town on the right, and the Wettsteinbrücke in the distance.",
+   "image": "https://raskell.io/basel-rhine-morning.avif",
+   "taken": "2026-11",
+   "place": "Basel",
    "degree": 3
   },
   {
@@ -24295,6 +24307,21 @@
   {
    "source": "g:what-i-use-ha-giang",
    "target": "a:/notes/what-i-use/",
+   "rel": "illustrates"
+  },
+  {
+   "source": "g:basel-rhine-morning",
+   "target": "t:basel",
+   "rel": "about"
+  },
+  {
+   "source": "g:basel-rhine-morning",
+   "target": "t:cities",
+   "rel": "about"
+  },
+  {
+   "source": "g:basel-rhine-morning",
+   "target": "a:/notes/basel/",
    "rel": "illustrates"
   },
   {
