@@ -1,0 +1,106 @@
+// Shared by the page and the service worker. An IndexedDB transaction survives the worker going idle.
+(() => {
+  const key = "raskell-clearing-visit";
+  let opening,
+    clock = 0;
+  function database() {
+    if (!opening)
+      opening = new Promise((resolve, reject) => {
+        const request = indexedDB.open("raskell-clearing", 1);
+        request.onupgradeneeded = () => request.result.createObjectStore("game");
+        request.onsuccess = () => {
+          const db = request.result;
+          db.onversionchange = () => {
+            db.close();
+            opening = null;
+          };
+          resolve(db);
+        };
+        request.onerror = () => reject(request.error);
+        request.onblocked = () => reject(new Error("Clearing save is busy"));
+      }).catch((error) => {
+        opening = null;
+        throw error;
+      });
+    return opening;
+  }
+  function combine(a, b) {
+    if (!Number.isFinite(a?.updated) || !Array.isArray(a.found)) a = null;
+    if (!Number.isFinite(b?.updated) || !Array.isArray(b.found)) b = null;
+    if (!a) return b;
+    if (!b) return a;
+    const latest = a.updated > b.updated ? a : b;
+    return { ...latest, found: [...new Set([...(a.found || []), ...(b.found || [])])] };
+  }
+  function local() {
+    try {
+      return JSON.parse(localStorage.getItem(key));
+    } catch {
+      return null;
+    }
+  }
+  async function load() {
+    let stored;
+    try {
+      const db = await database();
+      stored = await new Promise((resolve, reject) => {
+        const request = db.transaction("game").objectStore("game").get("visit");
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    } catch {}
+    const state = combine(stored, local());
+    clock = Math.max(clock, state?.updated || 0);
+    return state;
+  }
+  async function write(state) {
+    const db = await database();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction("game", "readwrite");
+      const store = tx.objectStore("game"),
+        request = store.get("visit");
+      request.onsuccess = () => store.put(combine(request.result, state), "visit");
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error);
+    });
+  }
+  function save(snapshot) {
+    const prior = local();
+    clock = Math.max(Date.now(), clock + 1, (prior?.updated || 0) + 1);
+    const state = combine(prior, { ...snapshot, version: 1, updated: clock });
+    try {
+      localStorage.setItem(key, JSON.stringify(state));
+    } catch {}
+    const worker = navigator.serviceWorker?.controller;
+    if (worker && new URL(worker.scriptURL).pathname.endsWith("/clearing-sw.js")) {
+      try {
+        worker.postMessage({ type: "save", state });
+        return;
+      } catch {}
+    }
+    write(state).catch(() => {});
+  }
+  self.RaskellClearingSave = { load, save, write };
+
+  if (typeof document === "undefined" || !("serviceWorker" in navigator)) return;
+  const dialog = document.getElementById("tanuki-clearing");
+  if (!dialog) return;
+  // Use a separate narrow registration for /mascot/, /zh/mascot/ and /ko/mascot/.
+  navigator.serviceWorker
+    .register(dialog.dataset.worker, { scope: new URL("./", location.href).href, updateViaCache: "none" })
+    .then(() => navigator.serviceWorker.ready)
+    .then(async (registration) => {
+      await document.fonts?.ready;
+      const resources = [
+        ...Array.from(
+          document.querySelectorAll('script[src], link[rel="stylesheet"]'),
+          (el) => el.src || el.href,
+        ),
+        ...performance.getEntriesByType("resource").map((entry) => entry.name),
+        dialog.querySelector("[data-terrain]").dataset.terrain,
+      ];
+      const manifest = document.querySelector("script[data-sprites]").dataset.sprites;
+      registration.active?.postMessage({ type: "prepare", resources, manifest });
+    })
+    .catch(() => {});
+})();
