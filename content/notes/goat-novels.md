@@ -1,7 +1,6 @@
 +++
 title = "My GOAT novels"
 date = 2026-12-11
-draft = true
 description = "My twenty greatest novels of all time as one chart, from The Brothers Karamazov to The Odyssey."
 
 [taxonomies]
