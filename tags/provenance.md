@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/provenance/
 graph_id: t:provenance
 broader: [training-data, applied-security]
+narrower: [content-addressing]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,10 @@ Where something came from and who vouches for it: signed media, rights-clear tra
 
 - [Training data](https://raskell.io/tags/training-data.md): What models learn from: web crawls, books, and licensed or unlicensed corpora; who holds what has not been scraped yet, and on what terms.
 - [Applied security](https://raskell.io/tags/applied-security.md): Security under production pressure: adversarial input, signal versus noise, and controls that operators can live with.
+
+## Narrower topics
+
+- [Content addressing](https://raskell.io/tags/content-addressing.md): Naming a thing by a hash of what it is rather than by where it lives: Git objects, Unison definitions, and a commons of code that is verified once.
 
 ## Articles
 

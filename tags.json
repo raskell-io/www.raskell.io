@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-11T09:54:48+00:00",
+ "generated": "2026-12-11T10:11:38+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -694,6 +694,24 @@
    }
   },
   {
+   "slug": "content-addressing",
+   "id": "t:content-addressing",
+   "name": "Content addressing",
+   "kind": "concept",
+   "description": "Naming a thing by a hash of what it is rather than by where it lives: Git objects, Unison definitions, and a commons of code that is verified once.",
+   "url": "https://raskell.io/tags/content-addressing/",
+   "markdown": "https://raskell.io/tags/content-addressing.md",
+   "broader": [
+    "provenance",
+    "programming-languages"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "article": 2
+   }
+  },
+  {
    "slug": "context-engineering",
    "id": "t:context-engineering",
    "name": "Context engineering",
@@ -965,6 +983,7 @@
     "networking"
    ],
    "filed": {
+    "note": 1,
     "article": 6,
     "project": 4,
     "work": 3,
@@ -1685,7 +1704,7 @@
     "arcanist"
    ],
    "filed": {
-    "note": 3,
+    "note": 4,
     "article": 7,
     "project": 3,
     "radar": 1
@@ -2975,6 +2994,7 @@
     "abstraction",
     "compilers",
     "constructed-languages",
+    "content-addressing",
     "elixir",
     "formal-methods",
     "golang",
@@ -2984,7 +3004,7 @@
     "typescript"
    ],
    "filed": {
-    "note": 3,
+    "note": 4,
     "article": 7,
     "project": 4,
     "work": 2,
@@ -3003,7 +3023,9 @@
     "training-data",
     "applied-security"
    ],
-   "narrower": [],
+   "narrower": [
+    "content-addressing"
+   ],
    "filed": {
     "note": 5,
     "article": 5,
@@ -3265,7 +3287,7 @@
    ],
    "narrower": [],
    "filed": {
-    "note": 16,
+    "note": 17,
     "photo": 1
    }
   },

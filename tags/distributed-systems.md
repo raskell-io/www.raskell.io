@@ -29,6 +29,10 @@ Replication, coordination, and consistency across machines that fail independent
 - [Archipelag.io Is in Open Beta: Here's Why I Built It](https://raskell.io/articles/archipelag-io-distributed-compute-from-mining-rigs-to-open-beta.md) (2026-03-13): From watching Ethereum miners in 2016 to building a decentralized compute network in open beta. Architecture, conviction, and the long road.
 - [Edge Systems Are the New Backend](https://raskell.io/articles/edge-systems-are-the-new-backend.md) (2026-02-11): Auth, policy, and business logic are migrating to the edge. The traditional backend is becoming a persistence layer.
 
+## Notes
+
+- [Unison, a language from the future](https://raskell.io/notes/unison.md) (2026-12-11): Unison names every definition by the hash of its syntax tree. I liked the scale and ambition of that idea when I tried it, and I still do.
+
 ## Projects
 
 - [Aqueduct](https://github.com/raskell-io/aqueduct): A durable execution engine in Rust, built for the procedures agents write and people approve. Every step is journaled before it counts, so a run survives crashes, restarts and week…

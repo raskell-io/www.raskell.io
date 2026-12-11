@@ -1,20 +1,20 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-11T09:54:48+00:00",
+ "generated": "2026-12-11T10:11:38+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
   "article": 58,
   "review": 9,
-  "note": 100,
+  "note": 101,
   "talk": 1,
   "dataset": 2,
   "work": 179,
   "project": 32,
   "photo": 12,
   "radar": 38,
-  "topic": 198,
-  "link": 1248
+  "topic": 199,
+  "link": 1252
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -738,7 +738,8 @@
     "trust",
     "haskell",
     "compilers",
-    "type-systems"
+    "type-systems",
+    "content-addressing"
    ],
    "meta": "13 min"
   },
@@ -842,7 +843,8 @@
     "provenance",
     "type-systems",
     "linguistics",
-    "semiotics"
+    "semiotics",
+    "content-addressing"
    ],
    "meta": "27 min"
   },
@@ -1271,6 +1273,20 @@
     "design",
     "calligraphy",
     "basel",
+    "self-portrait"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Unison, a language from the future",
+   "url": "https://raskell.io/notes/unison/",
+   "description": "Unison names every definition by the hash of its syntax tree. I liked the scale and ambition of that idea when I tried it, and I still do.",
+   "date": "2026-12-11",
+   "topics": [
+    "content-addressing",
+    "programming-languages",
+    "haskell",
+    "distributed-systems",
     "self-portrait"
    ]
   },
@@ -6429,6 +6445,13 @@
   },
   {
    "kind": "topic",
+   "title": "Content addressing",
+   "url": "https://raskell.io/tags/content-addressing/",
+   "description": "Naming a thing by a hash of what it is rather than by where it lives: Git objects, Unison definitions, and a commons of code that is verified once.",
+   "meta": "Concept"
+  },
+  {
+   "kind": "topic",
    "title": "Context engineering",
    "url": "https://raskell.io/tags/context-engineering/",
    "description": "Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.",
@@ -8023,6 +8046,35 @@
   },
   {
    "kind": "link",
+   "title": "home page",
+   "url": "https://www.unison-lang.org/",
+   "domain": "unison-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
+     "url": "https://raskell.io/articles/almost-irrelevant/"
+    },
+    {
+     "title": "The Proof You Only Have to Write Once",
+     "url": "https://raskell.io/articles/the-proof-you-only-have-to-write-once/"
+    },
+    {
+     "title": "Source Code Is the New Assembly",
+     "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+    },
+    {
+     "title": "Unison, a language from the future",
+     "url": "https://raskell.io/notes/unison/"
+    },
+    {
+     "title": "What I use",
+     "url": "https://raskell.io/notes/what-i-use/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Aqueduct",
    "url": "https://github.com/raskell-io/aqueduct",
    "domain": "github.com",
@@ -8139,31 +8191,6 @@
     {
      "title": "Hello and outlook",
      "url": "https://raskell.io/articles/hello-and-outlook/"
-    },
-    {
-     "title": "What I use",
-     "url": "https://raskell.io/notes/what-i-use/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Unison",
-   "url": "https://www.unison-lang.org/",
-   "domain": "unison-lang.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
-     "url": "https://raskell.io/articles/almost-irrelevant/"
-    },
-    {
-     "title": "The Proof You Only Have to Write Once",
-     "url": "https://raskell.io/articles/the-proof-you-only-have-to-write-once/"
-    },
-    {
-     "title": "Source Code Is the New Assembly",
-     "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
     },
     {
      "title": "What I use",
@@ -24541,6 +24568,58 @@
     {
      "title": "Hire the Harness, Write the Job",
      "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "About us",
+   "url": "https://www.unison-lang.org/about-us/",
+   "domain": "unison-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Unison, a language from the future",
+     "url": "https://raskell.io/notes/unison/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Abilities",
+   "url": "https://www.unison-lang.org/docs/fundamentals/abilities/",
+   "domain": "unison-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Unison, a language from the future",
+     "url": "https://raskell.io/notes/unison/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "The big idea",
+   "url": "https://www.unison-lang.org/docs/the-big-idea/",
+   "domain": "unison-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Unison, a language from the future",
+     "url": "https://raskell.io/notes/unison/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Announcing Unison 1.0",
+   "url": "https://www.unison-lang.org/unison-1-0/",
+   "domain": "unison-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Unison, a language from the future",
+     "url": "https://raskell.io/notes/unison/"
     }
    ]
   },

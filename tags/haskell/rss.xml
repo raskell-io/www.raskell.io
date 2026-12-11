@@ -51,6 +51,38 @@
 </description>
       </item>
       <item>
+          <title>Unison, a language from the future</title>
+          <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/unison/</link>
+          <guid>https://raskell.io/notes/unison/</guid>
+          <description xml:base="https://raskell.io/notes/unison/">&lt;p&gt;Unison calls itself &lt;em&gt;“a friendly programming language from the future”&lt;&#x2F;em&gt;. In &lt;a href=&quot;https:&#x2F;&#x2F;raskell.io&#x2F;notes&#x2F;what-i-use&#x2F;#languages&quot;&gt;What I use&lt;&#x2F;a&gt; I wrote that Unison deserves a note of its own. Of all the languages I have tried, it is the one whose idea stayed with me longest.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-big-idea&quot;&gt;The big idea&lt;&#x2F;h2&gt;
+&lt;p&gt;In Unison, every definition is identified by a hash of its syntax tree. The code is content-addressed: the name you give a function is only a label, and the function itself is the hash. The Unison documentation puts it like this:&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote&gt;&lt;p&gt;Each Unison definition has a unique and deterministic address (its hash) in this vast immutable address space. Names are like pointers to addresses in this space. We can change what address a name points to, but the contents of each address are forever unchanging.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;Unison documentation, &lt;em&gt;The big idea&lt;&#x2F;em&gt;&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
+&lt;p&gt;Everything else follows from that one decision. Code is not kept in text files but in a database, and text is only how you read and edit it. A definition that never changes never has to be built again, so there are no builds. Renaming a function changes a pointer, not the code, so it breaks nothing. Two libraries that each need a different version of a dependency do not collide, because they refer to different hashes, not the same name. And code can be sent to another machine and run there, since the hash says exactly what it is, which is what Unison Cloud is built on.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;why&quot;&gt;Why it caught me&lt;&#x2F;h2&gt;
+&lt;p&gt;What caught me was the sheer scale and ambition of it. Most new languages improve on an old one. Unison asked what programming would look like if code were never stored as text at all, and then rebuilt the toolchain, the package manager, and the deployment model around the answer. It felt new, and it was hard to understand, which for me is part of the pleasure: an idea that challenges you is one that is still teaching you something.&lt;&#x2F;p&gt;
+&lt;p&gt;It also reads like home. The notation is close to Haskell’s, with type signatures on their own line and functions defined by equations. What is new is in the braces, where Unison writes the effects a function may have, its &lt;em&gt;abilities&lt;&#x2F;em&gt;:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;helloWorld : &amp;#39;{IO, Exception} ()&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;helloWorld _ = printLine &amp;quot;Hello World&amp;quot;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The type says that this program needs to do input and output and may throw an exception, and nothing else. It is the same discipline Haskell asks of you, written more plainly.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;still&quot;&gt;Still the idea I return to&lt;&#x2F;h2&gt;
+&lt;p&gt;The hype around Unison has faded; the idea has not, at least for me. It runs through two of my articles. &lt;a href=&quot;https:&#x2F;&#x2F;raskell.io&#x2F;articles&#x2F;semantic-artifacts-and-meaning-engines&#x2F;&quot;&gt;Semantic artifacts and meaning engines&lt;&#x2F;a&gt; takes from it the lesson that identity should come from the artifact itself and not from a file name, and &lt;a href=&quot;https:&#x2F;&#x2F;raskell.io&#x2F;articles&#x2F;the-proof-you-only-have-to-write-once&#x2F;&quot;&gt;The proof you only have to write once&lt;&#x2F;a&gt; starts where Unison stops: its hash knows the structure of a definition but not what has been proved about it.&lt;&#x2F;p&gt;
+&lt;p&gt;And the idea may matter more now than when it was new. An agent that writes code needs to know exactly which definition it is looking at, and a hash cannot drift the way a name or a file can. Unison has had an MCP server for coding agents since August 2025, and it reached version 1.0 in November 2025, seven years after Paul Chiusano, Rúnar Bjarnason, and Arya Irani founded Unison Computing, a public benefit corporation, to build it. I am glad they kept going.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Unison, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.unison-lang.org&#x2F;docs&#x2F;the-big-idea&#x2F;&quot;&gt;The big idea&lt;&#x2F;a&gt;, on content-addressed definitions and what follows from them; the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.unison-lang.org&#x2F;&quot;&gt;home page&lt;&#x2F;a&gt;, on storing code in a database, builds, renames, and the &lt;code&gt;helloWorld&lt;&#x2F;code&gt; example; &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.unison-lang.org&#x2F;docs&#x2F;fundamentals&#x2F;abilities&#x2F;&quot;&gt;Abilities&lt;&#x2F;a&gt;, Unison’s algebraic effects.&lt;&#x2F;li&gt;
+&lt;li&gt;Unison, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.unison-lang.org&#x2F;unison-1-0&#x2F;&quot;&gt;Announcing Unison 1.0&lt;&#x2F;a&gt;, with the timeline: the company founded in February 2018, the first alpha in August 2019, the MCP server in August 2025, and 1.0 in November 2025; &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.unison-lang.org&#x2F;about-us&#x2F;&quot;&gt;About us&lt;&#x2F;a&gt;, on the founders.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</description>
+      </item>
+      <item>
           <title>The H in raskell</title>
           <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
           <author>Unknown</author>

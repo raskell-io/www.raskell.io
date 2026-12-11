@@ -1745,6 +1745,50 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/content-addressing/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Content addressing",
+     "@language": "en"
+    },
+    {
+     "@value": "内容寻址",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "콘텐츠 주소 지정",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "content-addressing",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Naming a thing by a hash of what it is rather than by where it lives: Git objects, Unison definitions, and a commons of code that is verified once.",
+     "@language": "en"
+    },
+    {
+     "@value": "用内容的哈希而不是存放位置来命名一样东西：Git 对象、Unison 定义，以及只需验证一次的代码公共资源。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "무언가를 저장된 위치가 아니라 그 내용의 해시로 부르는 방식입니다: Git 객체, Unison 정의, 그리고 한 번만 검증하면 되는 코드 공유 자원.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/provenance/"
+    },
+    {
+     "@id": "https://raskell.io/tags/programming-languages/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/context-engineering/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -7172,6 +7216,9 @@
      "@id": "https://raskell.io/tags/constructed-languages/"
     },
     {
+     "@id": "https://raskell.io/tags/content-addressing/"
+    },
+    {
      "@id": "https://raskell.io/tags/elixir/"
     },
     {
@@ -7235,6 +7282,11 @@
     },
     {
      "@id": "https://raskell.io/tags/applied-security/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/content-addressing/"
     }
    ]
   },

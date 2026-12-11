@@ -19,6 +19,7 @@ Notes in which I describe myself rather than my work: where I feel at home, what
 
 ## Notes
 
+- [Unison, a language from the future](https://raskell.io/notes/unison.md) (2026-12-11): Unison names every definition by the hash of its syntax tree. I liked the scale and ambition of that idea when I tried it, and I still do.
 - [Typefaces I build with](https://raskell.io/notes/typefaces-i-build-with.md) (2026-12-11): The typefaces raskell.io and my projects are set in, each shown in itself: Geist, Computer Modern, IBM Plex Mono, and the rest, and why I chose them.
 - [Scripts](https://raskell.io/notes/scripts.md) (2026-12-11): Writing systems as some of the finest things people have made: cuneiform, hieroglyphs, oracle bones, Hangul, Mongolian, and the Voynich manuscript.
 - [Programming languages are languages](https://raskell.io/notes/programming-languages-are-languages.md) (2026-12-11): Python and Ruby wrote code for people, Haskell and Elixir said more with less, and a terminal full of monospaced symbols has always looked beautiful to me.

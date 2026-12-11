@@ -2,37 +2,37 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-11T09:54:48+00:00",
+ "generated": "2026-12-11T10:11:38+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 680,
-  "links": 3356,
+  "nodes": 685,
+  "links": 3375,
   "kinds": {
    "article": 67,
-   "note": 100,
+   "note": 101,
    "talk": 1,
    "dataset": 2,
-   "tag": 198,
+   "tag": 199,
    "series": 2,
    "category": 1,
    "project": 32,
    "work": 179,
-   "author": 42,
+   "author": 45,
    "photo": 12,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 1996,
-   "broader": 273,
+   "about": 2003,
+   "broader": 275,
    "part_of": 15,
    "in_category": 9,
-   "links_to": 526,
+   "links_to": 533,
    "mentions": 165,
    "in_group": 35,
    "related": 8,
-   "names": 26,
+   "names": 29,
    "by": 82,
    "reviews": 9,
    "discusses": 148,
@@ -558,7 +558,7 @@
    "date": "2026-06-19",
    "minutes": 13,
    "markdown": "https://raskell.io/articles/the-proof-you-only-have-to-write-once.md",
-   "degree": 18
+   "degree": 20
   },
   {
    "id": "a:/articles/retrieval-is-a-tool-not-a-layer/",
@@ -642,7 +642,7 @@
    "date": "2026-05-07",
    "minutes": 27,
    "markdown": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines.md",
-   "degree": 21
+   "degree": 23
   },
   {
    "id": "a:/articles/patents-per-capita-is-a-vanity-metric/",
@@ -913,7 +913,7 @@
    "description": "Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/language-as-a-lens.md",
-   "degree": 18
+   "degree": 20
   },
   {
    "id": "a:/notes/own-the-source-rent-the-sinks/",
@@ -968,7 +968,18 @@
    "description": "The typefaces raskell.io and my projects are set in, each shown in itself: Geist, Computer Modern, IBM Plex Mono, and the rest, and why I chose them.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/typefaces-i-build-with.md",
-   "degree": 15
+   "degree": 16
+  },
+  {
+   "id": "a:/notes/unison/",
+   "kind": "note",
+   "label": "Unison, a language from the future",
+   "url": "https://raskell.io/notes/unison/",
+   "meta": "2026-12-11",
+   "description": "Unison names every definition by the hash of its syntax tree. I liked the scale and ambition of that idea when I tried it, and I still do.",
+   "date": "2026-12-11",
+   "markdown": "https://raskell.io/notes/unison.md",
+   "degree": 12
   },
   {
    "id": "a:/notes/a-map-of-maps-of-people/",
@@ -1045,7 +1056,7 @@
    "description": "From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/what-i-use.md",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "a:/notes/when-work-is-no-longer-forced/",
@@ -2395,6 +2406,17 @@
    "degree": 3
   },
   {
+   "id": "t:content-addressing",
+   "kind": "tag",
+   "label": "Content addressing",
+   "url": "https://raskell.io/tags/content-addressing/",
+   "meta": "Concept · 3 pages",
+   "description": "Naming a thing by a hash of what it is rather than by where it lives: Git objects, Unison definitions, and a commons of code that is verified once.",
+   "topic_kind": "concept",
+   "pages": 3,
+   "degree": 5
+  },
+  {
    "id": "t:context-engineering",
    "kind": "tag",
    "label": "Context engineering",
@@ -2531,11 +2553,11 @@
    "kind": "tag",
    "label": "Distributed systems",
    "url": "https://raskell.io/tags/distributed-systems/",
-   "meta": "Domain · 6 pages",
+   "meta": "Domain · 7 pages",
    "description": "Replication, coordination, and consistency across machines that fail independently.",
    "topic_kind": "domain",
-   "pages": 6,
-   "degree": 20
+   "pages": 7,
+   "degree": 21
   },
   {
    "id": "t:durable-execution",
@@ -2894,11 +2916,11 @@
    "kind": "tag",
    "label": "Haskell",
    "url": "https://raskell.io/tags/haskell/",
-   "meta": "Technology · 10 pages",
+   "meta": "Technology · 11 pages",
    "description": "The language that shaped how I think about types, effects, and correctness.",
    "topic_kind": "technology",
-   "pages": 10,
-   "degree": 16
+   "pages": 11,
+   "degree": 17
   },
   {
    "id": "t:high-modernism",
@@ -3576,11 +3598,11 @@
    "kind": "tag",
    "label": "Programming languages",
    "url": "https://raskell.io/tags/programming-languages/",
-   "meta": "Domain · 10 pages",
+   "meta": "Domain · 11 pages",
    "description": "Languages, type systems, compilers, and how executable intent gets written down.",
    "topic_kind": "domain",
-   "pages": 10,
-   "degree": 32
+   "pages": 11,
+   "degree": 34
   },
   {
    "id": "t:provenance",
@@ -3591,7 +3613,7 @@
    "description": "Where something came from and who vouches for it: signed media, rights-clear training data, and artifacts that carry their own history.",
    "topic_kind": "concept",
    "pages": 10,
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "t:psychology",
@@ -3730,11 +3752,11 @@
    "kind": "tag",
    "label": "Self-portrait",
    "url": "https://raskell.io/tags/self-portrait/",
-   "meta": "Site · 16 pages",
+   "meta": "Site · 17 pages",
    "description": "Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others.",
    "topic_kind": "site",
-   "pages": 16,
-   "degree": 18
+   "pages": 17,
+   "degree": 19
   },
   {
    "id": "t:semiconductors",
@@ -7435,6 +7457,33 @@
    "degree": 1
   },
   {
+   "id": "u:paul-chiusano",
+   "kind": "author",
+   "label": "Paul Chiusano",
+   "url": "https://raskell.io/search/?q=Paul%20Chiusano",
+   "meta": "Person",
+   "works": 0,
+   "degree": 1
+  },
+  {
+   "id": "u:runar-bjarnason",
+   "kind": "author",
+   "label": "Rúnar Bjarnason",
+   "url": "https://raskell.io/search/?q=R%C3%BAnar%20Bjarnason",
+   "meta": "Person",
+   "works": 0,
+   "degree": 1
+  },
+  {
+   "id": "u:arya-irani",
+   "kind": "author",
+   "label": "Arya Irani",
+   "url": "https://raskell.io/search/?q=Arya%20Irani",
+   "meta": "Person",
+   "works": 0,
+   "degree": 1
+  },
+  {
    "id": "g:agentic-days-foyer",
    "kind": "photo",
    "label": "The foyer of the Marriott before the first talk, out of focus, with pe…",
@@ -9224,6 +9273,31 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/unison/",
+   "target": "t:content-addressing",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/the-proof-you-only-have-to-write-once/",
+   "target": "t:content-addressing",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/semantic-artifacts-and-meaning-engines/",
+   "target": "t:content-addressing",
+   "rel": "about"
+  },
+  {
+   "source": "t:content-addressing",
+   "target": "t:provenance",
+   "rel": "broader"
+  },
+  {
+   "source": "t:content-addressing",
+   "target": "t:programming-languages",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/the-spec-the-agent-does-not-write/",
    "target": "t:context-engineering",
    "rel": "about"
@@ -9652,6 +9726,11 @@
    "source": "t:developer-tooling",
    "target": "t:platform-automation",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/unison/",
+   "target": "t:distributed-systems",
+   "rel": "about"
   },
   {
    "source": "a:/articles/your-agents-are-a-cluster/",
@@ -10850,6 +10929,11 @@
   },
   {
    "source": "a:/notes/programming-languages-are-languages/",
+   "target": "t:haskell",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/unison/",
    "target": "t:haskell",
    "rel": "about"
   },
@@ -12539,6 +12623,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/unison/",
+   "target": "t:programming-languages",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/what-i-use/",
    "target": "t:programming-languages",
    "rel": "about"
@@ -13125,6 +13214,11 @@
   },
   {
    "source": "a:/notes/typefaces-i-build-with/",
+   "target": "t:self-portrait",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/unison/",
    "target": "t:self-portrait",
    "rel": "about"
   },
@@ -15625,6 +15719,26 @@
   },
   {
    "source": "a:/notes/language-as-a-lens/",
+   "target": "a:/notes/programming-languages-are-languages/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "a:/notes/scripts/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "a:/notes/typefaces-i-build-with/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "a:/notes/unison/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
    "target": "a:/notes/seven-languages-unevenly/",
    "rel": "links_to"
   },
@@ -15756,6 +15870,21 @@
   {
    "source": "a:/notes/typefaces-i-build-with/",
    "target": "a:/notes/scripts/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/unison/",
+   "target": "a:/articles/the-proof-you-only-have-to-write-once/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/unison/",
+   "target": "a:/articles/semantic-artifacts-and-meaning-engines/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/unison/",
+   "target": "a:/notes/what-i-use/",
    "rel": "links_to"
   },
   {
@@ -18791,6 +18920,21 @@
   {
    "source": "a:/notes/programming-languages-are-languages/",
    "target": "u:jose-valim",
+   "rel": "names"
+  },
+  {
+   "source": "a:/notes/unison/",
+   "target": "u:paul-chiusano",
+   "rel": "names"
+  },
+  {
+   "source": "a:/notes/unison/",
+   "target": "u:runar-bjarnason",
+   "rel": "names"
+  },
+  {
+   "source": "a:/notes/unison/",
+   "target": "u:arya-irani",
    "rel": "names"
   },
   {
