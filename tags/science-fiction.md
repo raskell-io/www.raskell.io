@@ -30,4 +30,7 @@ Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcit
 - [The Andromeda Strain](https://raskell.io/reading/#the-andromeda-strain) (Michael Crichton, backlog): A scientific investigation of an unknown organism, told almost as a case file.
 - [The Dispossessed](https://raskell.io/reading/#the-dispossessed) (Ursula K. Le Guin, backlog): Two societies built on opposite answers to property, seen through one physicist who belongs fully to neither.
 - [The Player of Games](https://raskell.io/reading/#the-player-of-games) (Iain M. Banks, backlog): A game player from the Culture, a post-scarcity civilisation, is sent to play for an empire's throne.
+- [Childhood's End](https://raskell.io/reading/#childhoods-end) (Arthur C. Clarke, read): Benevolent aliens end war and want on Earth, and the price turns out to be humanity as it was.
+- [Brave New World](https://raskell.io/reading/#brave-new-world) (Aldous Huxley, read): A World State that keeps everyone content by design, and the one outsider who asks for the right to be unhappy.
+- [Dune](https://raskell.io/reading/#dune) (Frank Herbert, read): A desert planet holds the one resource the empire cannot do without, and whoever rules it rules everything.
 - [Jurassic Park](https://raskell.io/reading/#jurassic-park) (Michael Crichton, read): A park of cloned dinosaurs, and a mathematician who uses chaos theory to explain why it cannot stay under control.

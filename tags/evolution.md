@@ -36,6 +36,7 @@ Change by variation and selection, in genes, brains, and populations, and the ar
 
 - [The Story of Birds](https://raskell.io/reading/#the-story-of-birds) (Steve Brusatte, backlog): Birds as the dinosaurs that survived, from their feathered ancestors to the species alive now.
 - [Liebe](https://raskell.io/reading/#liebe) (Richard David Precht, read): Love examined through biology, brain research and philosophy, and why none of them alone explains it.
+- [Childhood's End](https://raskell.io/reading/#childhoods-end) (Arthur C. Clarke, read): Benevolent aliens end war and want on Earth, and the price turns out to be humanity as it was.
 - [Vererbung](https://raskell.io/reading/#vererbung) (Hans-Jörg Rheinberger and Staffan Müller-Wille, read): How heredity became a biological concept, from theories of generation to the genome.
 - [God](https://raskell.io/reading/#god-a-human-history) (Reza Aslan, read): How humans made God in their own image, from cave paintings to monotheism.
 - [Das Tagebuch der Menschheit](https://raskell.io/reading/#das-tagebuch-der-menschheit) (Carel van Schaik and Kai Michel, read): The Bible read as a record of how people coped with settled life, property, and disease, seen through evolution.

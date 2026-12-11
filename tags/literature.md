@@ -51,8 +51,12 @@ Fiction and writing about fiction: novels read for their own sake, and the forms
 - [The Brothers Karamazov](https://raskell.io/reading/#the-brothers-karamazov) (Fyodor Dostoevsky, read): Three brothers, their father's murder, and a long argument about faith, doubt, and freedom.
 - [Demons](https://raskell.io/reading/#demons) (Fyodor Dostoevsky, read): A small revolutionary cell in a provincial Russian town and the ideas that lead it to murder.
 - [Narziß und Goldmund](https://raskell.io/reading/#narziss-und-goldmund) (Hermann Hesse, read): The thinker and the artist, two ways of living, and the friendship between them.
+- [The Odyssey](https://raskell.io/reading/#the-odyssey) (Homer, read): Odysseus takes ten years to get home from Troy, and home is not waiting for him unchanged.
 - [The Prophet](https://raskell.io/reading/#the-prophet) (Kahlil Gibran, read): A prophet about to sail home answers the city's questions on love, children, work, freedom, and death.
+- [Rising Sun](https://raskell.io/reading/#rising-sun) (Michael Crichton, read): A murder at a Japanese corporation's Los Angeles headquarters, and the business culture the detectives have to learn to solve it.
 - [Cloud Atlas](https://raskell.io/reading/#cloud-atlas) (David Mitchell, read): Six stories nested inside each other, from a nineteenth-century Pacific voyage to a far future after the fall.
+- [Dune](https://raskell.io/reading/#dune) (Frank Herbert, read): A desert planet holds the one resource the empire cannot do without, and whoever rules it rules everything.
+- [State of Fear](https://raskell.io/reading/#state-of-fear) (Michael Crichton, read): Eco-terrorists stage natural disasters, and a thriller asks how much of the public argument about science is science.
 - [Freeland](https://raskell.io/reading/#freeland) (Theodor Hertzka, read): A utopian novel about a colony in East Africa built on free land and free access to capital.
 - [Foucault's Pendulum](https://raskell.io/reading/#foucaults-pendulum) (Umberto Eco, read): Three Milan editors invent a secret history of the world as a game, and others begin to take it seriously.
 - [Ancient Egyptian Literature](https://raskell.io/reading/#ancient-egyptian-literature) (Miriam Lichtheim (ed.), read): Three thousand years of Egyptian writing in translation, from tomb inscriptions and wisdom teachings to tales and hymns.

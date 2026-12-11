@@ -42,6 +42,7 @@ How geography, empires, and arms shape the balance of power between states and r
 - [The Technological Republic](https://raskell.io/reading/#the-technological-republic) (Alexander C. Karp and Nicholas W. Zamiska, backlog): Palantir's case that Silicon Valley should build for the state again.
 - [Der überflüssige Mensch](https://raskell.io/reading/#der-ueberfluessige-mensch) (Ilija Trojanow, read): On an economy that no longer needs many of the people living in it, and how that is talked about.
 - [The Silk Roads](https://raskell.io/reading/#the-silk-roads) (Peter Frankopan, read): World history told from the trade routes between East and West rather than from Europe.
+- [Dune](https://raskell.io/reading/#dune) (Frank Herbert, read): A desert planet holds the one resource the empire cannot do without, and whoever rules it rules everything.
 - [Jerusalem: The Biography](https://raskell.io/reading/#jerusalem-the-biography) (Simon Sebag Montefiore, read): Three thousand years of Jerusalem through the empires, faiths, and families that fought over it.
 - [The Art of War](https://raskell.io/reading/#the-art-of-war) (Sun Tzu, read): An ancient Chinese treatise on strategy: deception, terrain, knowing yourself and the enemy, and winning without fighting.
 - [Chronik einer angekündigten Krise](https://raskell.io/reading/#chronik-einer-angekuendigten-krise) (Paul Schreyer, read): The pandemic response as a scenario rehearsed for twenty years before the virus arrived.

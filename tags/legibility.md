@@ -32,6 +32,7 @@ Making a complex system readable from above: what the measure captures, what it 
 
 ## Notes
 
+- [Own the source, rent the sinks](https://raskell.io/notes/own-the-source-rent-the-sinks.md) (2026-12-11): My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered.
 - [In vivo, not in vitro](https://raskell.io/notes/in-vivo-not-in-vitro.md) (2026-11-07): An open question: can intelligence be measured anywhere but in performance? My hunch is that it shows only when an agent acts.
 - [The annotations are the most valuable records](https://raskell.io/notes/the-annotations-are-the-most-valuable-records.md) (2026-10-26): Every ontology of a company is wrong where the company runs on informal knowledge. The records that say so are the best thing in it.
 - [Architecture becomes a loop](https://raskell.io/notes/architecture-becomes-a-loop.md) (2026-10-25): Enterprise architecture used to be a quarterly document. With agents it is a loop: context, proposal, risk gate, change, and context again.
@@ -41,3 +42,7 @@ Making a complex system readable from above: what the measure captures, what it 
 
 - [Chronicle of Earth](https://chronicle-of-earth.github.io/): An evidence-linked historical atlas, starting with 1900–2026: choose a place and a date, see what changed, and inspect the evidence behind every assertion. Control, territorial cla…
 - [Human Macroscope](https://human-macroscope.github.io/): A long-term interdisciplinary research project on humans and human collectives across scales: how individual traits, roles, relations, institutions, and cultural transmission combi…
+
+## Reading
+
+- [Brave New World](https://raskell.io/reading/#brave-new-world) (Aldous Huxley, read): A World State that keeps everyone content by design, and the one outsider who asks for the right to be unhappy.

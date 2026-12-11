@@ -33,6 +33,10 @@ The web as a commons: open protocols, small independent sites, and publishing ou
 - [This Site Is Becoming a Map](https://raskell.io/articles/this-site-is-becoming-a-map.md) (2026-10-15): A blog shows what I wrote last. The new map on raskell.io shows what I keep coming back to, and it is the start of a public second brain.
 - [Hello and outlook](https://raskell.io/articles/hello-and-outlook.md) (2022-09-20): The first post on raskell.io. What this site is for and what I planned to write about.
 
+## Notes
+
+- [Own the source, rent the sinks](https://raskell.io/notes/own-the-source-rent-the-sinks.md) (2026-12-11): My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered.
+
 ## Reading
 
 - [From Counterculture to Cyberculture](https://raskell.io/reading/#from-counterculture-to-cyberculture) (Fred Turner, backlog): How Stewart Brand and the Whole Earth network turned the counterculture into Silicon Valley's belief in networks.

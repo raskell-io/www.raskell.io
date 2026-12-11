@@ -34,5 +34,6 @@ Platforms that sell attention and optimise for engagement, what that does to the
 ## Reading
 
 - [Faster](https://raskell.io/reading/#faster) (James Gleick, backlog): How technology sped up daily life, from the elevator door-close button to the minute-by-minute schedule.
+- [Brave New World](https://raskell.io/reading/#brave-new-world) (Aldous Huxley, read): A World State that keeps everyone content by design, and the one outsider who asks for the right to be unhappy.
 - [Infinite Jest](https://raskell.io/articles/review-infinite-jest.md) (David Foster Wallace, read, rated 9.5/10): A tennis academy, a halfway house, and a film so entertaining it kills, in a near-future North America.
 - [This Is for Everyone](https://raskell.io/articles/the-web-was-the-training-set.md) (Tim Berners-Lee, read, rated 8/10): Read on the shores of Okinawa: the web as a commons, how far what we built drifted from it, and why the models exist at all.

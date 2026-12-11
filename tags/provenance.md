@@ -28,6 +28,7 @@ Where something came from and who vouches for it: signed media, rights-clear tra
 
 ## Notes
 
+- [Own the source, rent the sinks](https://raskell.io/notes/own-the-source-rent-the-sinks.md) (2026-12-11): My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered.
 - [Testing DeltaDB](https://raskell.io/notes/testing-deltadb.md) (2026-11-20): Where DeltaDB can be tried today, what to keep out of it, and the one question a first test should answer: is review faster with the conversation attached?
 - [Trust is earned by sameness](https://raskell.io/notes/trust-is-earned-by-sameness.md) (2026-11-12): Banks, procedures and compilers are trusted for sameness: consistency over time, integrity throughout. When machines write the procedures, it has to be shown.
 - [The warehouse knows the network](https://raskell.io/notes/the-warehouse-knows-the-network.md) (2026-10-25): The warehouse needs runtime truth as well: every service, domain and endpoint, the API registry, and the public documentation of the stack it runs.

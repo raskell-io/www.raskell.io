@@ -24,6 +24,7 @@ The ancient world and the deep past behind it: Egypt, Mesopotamia, the early emp
 
 ## Reading
 
+- [The Odyssey](https://raskell.io/reading/#the-odyssey) (Homer, read): Odysseus takes ten years to get home from Troy, and home is not waiting for him unchanged.
 - [The Silk Roads](https://raskell.io/reading/#the-silk-roads) (Peter Frankopan, read): World history told from the trade routes between East and West rather than from Europe.
 - [Jerusalem: The Biography](https://raskell.io/reading/#jerusalem-the-biography) (Simon Sebag Montefiore, read): Three thousand years of Jerusalem through the empires, faiths, and families that fought over it.
 - [Magicians of the Gods](https://raskell.io/reading/#magicians-of-the-gods) (Graham Hancock, read): Hancock's case for a lost Ice Age civilisation destroyed by a comet, revisited with Göbekli Tepe.

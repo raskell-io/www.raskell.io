@@ -21,4 +21,5 @@ How a medium shapes the people who live with it: books, films, games, feeds, and
 
 ## Reading
 
+- [State of Fear](https://raskell.io/reading/#state-of-fear) (Michael Crichton, read): Eco-terrorists stage natural disasters, and a thriller asks how much of the public argument about science is science.
 - [Infinite Jest](https://raskell.io/articles/review-infinite-jest.md) (David Foster Wallace, read, rated 9.5/10): A tennis academy, a halfway house, and a film so entertaining it kills, in a near-future North America.

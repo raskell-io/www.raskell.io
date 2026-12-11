@@ -32,6 +32,7 @@ Myths and sacred stories as old maps of meaning: gods and heroes, creation and f
 - [The Lost Art of Scripture](https://raskell.io/reading/#the-lost-art-of-scripture) (Karen Armstrong, backlog): How sacred texts were once read as practice and ritual rather than as literal truth, across the world's religions.
 - [Faust II](https://raskell.io/reading/#faust-ii) (Johann Wolfgang von Goethe, read): Ambition grown to the scale of money, empire and land, building a world it does not live to see.
 - [Man and His Symbols](https://raskell.io/reading/#man-and-his-symbols) (C. G. Jung, Marie-Louise von Franz, Joseph L. Henderson, Jolande Jacobi and Aniela Jaffé, read): Jung's own introduction to the unconscious, dreams and symbols, written with his closest collaborators for readers without training.
+- [The Odyssey](https://raskell.io/reading/#the-odyssey) (Homer, read): Odysseus takes ten years to get home from Troy, and home is not waiting for him unchanged.
 - [God](https://raskell.io/reading/#god-a-human-history) (Reza Aslan, read): How humans made God in their own image, from cave paintings to monotheism.
 - [Magicians of the Gods](https://raskell.io/reading/#magicians-of-the-gods) (Graham Hancock, read): Hancock's case for a lost Ice Age civilisation destroyed by a comet, revisited with Göbekli Tepe.
 - [Fingerprints of the Gods](https://raskell.io/reading/#fingerprints-of-the-gods) (Graham Hancock, read): Hancock's argument for a lost civilisation before recorded history, from the Andes to Giza.

@@ -37,6 +37,7 @@ How science produces knowledge, what counts as evidence, and where its methods a
 - [The Art of Doing Science and Engineering](https://raskell.io/reading/#the-art-of-doing-science-and-engineering) (Richard W. Hamming, backlog): Hamming's course on how to do great work in science and engineering, and how to keep learning.
 - [Time Travel](https://raskell.io/reading/#time-travel-a-history) (James Gleick, backlog): How time travel became an idea, from H. G. Wells onward, and what it says about how we think of time.
 - [Against Method](https://raskell.io/reading/#against-method) (Paul Feyerabend, read): No single method makes science work, and the only rule that survives its history is anything goes.
+- [State of Fear](https://raskell.io/reading/#state-of-fear) (Michael Crichton, read): Eco-terrorists stage natural disasters, and a thriller asks how much of the public argument about science is science.
 - [The Devil's Delusion](https://raskell.io/reading/#the-devils-delusion) (David Berlinski, read): A mathematician's case that the new atheism claims far more scientific authority than science gives it.
 - [The Invention of Science](https://raskell.io/reading/#the-invention-of-science) (David Wootton, read): How science was invented between 1572 and 1704, traced through new words such as fact, experiment, and hypothesis.
 - [The Black Swan](https://raskell.io/reading/#the-black-swan) (Nassim Nicholas Taleb, read): Rare, high-impact events that nobody predicted and everybody explains afterwards, and why models break exactly where it matters.

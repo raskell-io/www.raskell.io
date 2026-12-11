@@ -24,6 +24,7 @@ Control over one's own data: pods, portability, and the right to choose the soft
 
 ## Notes
 
+- [Own the source, rent the sinks](https://raskell.io/notes/own-the-source-rent-the-sinks.md) (2026-12-11): My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered.
 - [The model goes to whoever sees the road](https://raskell.io/notes/the-model-goes-to-whoever-sees-the-road.md) (2026-11-15): Whoever has the best model of a risk can offer the best price for it, and the best model goes to whoever has the sensors. Cars, phones and watches already do.
 - [An agent's own data pod](https://raskell.io/notes/an-agents-own-data-pod.md) (2026-10-26): If an agent is a principal of its own, it needs its own data as well as its own identity: what it learned, what it was told, what it may keep.
 

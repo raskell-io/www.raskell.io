@@ -25,3 +25,4 @@ The hope of outgrowing the human body and mind through technology: the singulari
 - [More Everything Forever](https://raskell.io/reading/#more-everything-forever) (Adam Becker, backlog): A critique of the futures tech billionaires want: superintelligence, space colonies, and living forever.
 - [The Age of Em](https://raskell.io/reading/#the-age-of-em) (Robin Hanson, backlog): An economist works out what a world run by emulated human brains would look like, in detail.
 - [To Be a Machine](https://raskell.io/reading/#to-be-a-machine) (Mark O'Connell, backlog): A journalist among transhumanists: cryonics, mind uploading, cyborgs, and the people who want to end death.
+- [Childhood's End](https://raskell.io/reading/#childhoods-end) (Arthur C. Clarke, read): Benevolent aliens end war and want on Earth, and the price turns out to be humanity as it was.

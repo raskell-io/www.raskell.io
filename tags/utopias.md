@@ -32,6 +32,8 @@ Designs for a better society, imagined or attempted: colonies, planned economies
 - [Slouching Towards Utopia](https://raskell.io/reading/#slouching-towards-utopia) (J. Bradford DeLong, backlog): The economic history of 1870 to 2010, when humanity first escaped scarcity and still did not reach utopia.
 - [The Dispossessed](https://raskell.io/reading/#the-dispossessed) (Ursula K. Le Guin, backlog): Two societies built on opposite answers to property, seen through one physicist who belongs fully to neither.
 - [The Player of Games](https://raskell.io/reading/#the-player-of-games) (Iain M. Banks, backlog): A game player from the Culture, a post-scarcity civilisation, is sent to play for an empire's throne.
+- [Childhood's End](https://raskell.io/reading/#childhoods-end) (Arthur C. Clarke, read): Benevolent aliens end war and want on Earth, and the price turns out to be humanity as it was.
+- [Brave New World](https://raskell.io/reading/#brave-new-world) (Aldous Huxley, read): A World State that keeps everyone content by design, and the one outsider who asks for the right to be unhappy.
 - [Das soziale Problem](https://raskell.io/reading/#das-soziale-problem) (Theodor Hertzka, read): Hertzka on the social question, the problem his novel Freeland set out to answer.
 - [Freeland](https://raskell.io/reading/#freeland) (Theodor Hertzka, read): A utopian novel about a colony in East Africa built on free land and free access to capital.
 - [Pirate Enlightenment, or the Real Libertalia](https://raskell.io/reading/#pirate-enlightenment) (David Graeber, read): Pirate settlements on Madagascar and the Malagasy experiments in self-government that may have fed the European Enlightenment.

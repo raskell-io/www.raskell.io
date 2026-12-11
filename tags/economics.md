@@ -58,4 +58,5 @@ Cost, pricing, budgets, and the money side of infrastructure, inference, and inn
 - [Slouching Towards Utopia](https://raskell.io/reading/#slouching-towards-utopia) (J. Bradford DeLong, backlog): The economic history of 1870 to 2010, when humanity first escaped scarcity and still did not reach utopia.
 - [The Age of Em](https://raskell.io/reading/#the-age-of-em) (Robin Hanson, backlog): An economist works out what a world run by emulated human brains would look like, in detail.
 - [For a New Liberty](https://raskell.io/reading/#for-a-new-liberty) (Murray N. Rothbard, read): The case for a society without a state, argued from property rights.
+- [Rising Sun](https://raskell.io/reading/#rising-sun) (Michael Crichton, read): A murder at a Japanese corporation's Los Angeles headquarters, and the business culture the detectives have to learn to solve it.
 - [The Ultimate Hidden Truth of the World](https://raskell.io/reading/#the-ultimate-hidden-truth-of-the-world) (David Graeber, read): Essays from across Graeber's career on debt, bureaucracy, play, value, and the freedom to make the world differently.

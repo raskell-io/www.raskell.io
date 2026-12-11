@@ -25,5 +25,6 @@ The agreements at each boundary of an agent, MCP for tools, A2A for other agents
 
 ## Notes
 
+- [Own the source, rent the sinks](https://raskell.io/notes/own-the-source-rent-the-sinks.md) (2026-12-11): My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered.
 - [The simplest protocol that reduces the most uncertainty wins](https://raskell.io/notes/the-simplest-protocol-wins.md) (2026-11-20): A lens from a talk on agent protocols: judge a standard by how many decisions it removes from your application, and ask what it makes replaceable.
 - [Data fusion belongs in the store](https://raskell.io/notes/data-fusion-belongs-in-the-store.md) (2026-11-20): An agent that joins five MCP servers by itself carries the integration burden on every call. The store could do that work once, for every agent.
