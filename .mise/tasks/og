@@ -77,6 +77,8 @@ def main():
     base = hashlib.sha256(template.encode() + mark.encode())
     fonts = os.path.join(PUBLIC, "fonts")
     for f in sorted(os.listdir(fonts)) if os.path.isdir(fonts) else []:
+        if not os.path.isfile(os.path.join(fonts, f)):
+            continue  # fonts/specimens/ holds type specimens for one note, not fonts the cards use
         base.update(f.encode() + open(os.path.join(fonts, f), "rb").read())
     jobs, cached, keep = [], 0, set()
     for name, card in pages(only):
