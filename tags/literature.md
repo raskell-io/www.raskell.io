@@ -29,6 +29,7 @@ Fiction and writing about fiction: novels read for their own sake, and the forms
 ## Notes
 
 - [People who shaped how I think](https://raskell.io/notes/people-who-shaped-how-i-think.md) (2026-12-11): With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others.
+- [My GOAT novels](https://raskell.io/notes/goat-novels.md) (2026-12-11): My twenty greatest novels of all time as one chart, from The Brothers Karamazov to The Odyssey.
 
 ## Reading
 
