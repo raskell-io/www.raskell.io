@@ -1,10 +1,14 @@
-// The four panels share a pixel grid. Draw the sky behind the transparent ridge, then the weather in front.
+// The atlas holds four 200 × 112 backdrops followed by four 200 × 44 foregrounds.
 window.RaskellLandscape = function (room) {
   const canvas = room.querySelector(".clearing__landscape canvas");
   const ctx = canvas.getContext("2d");
+  const stage = room.querySelector(".clearing__scene");
+  const animal = stage.querySelector(".clearing__animal");
+  const groundHeight = 44;
+  const pathRow = 23;
   const terrain = document.createElement("canvas");
   terrain.width = canvas.width;
-  terrain.height = canvas.height;
+  terrain.height = canvas.height + groundHeight;
   const land = terrain.getContext("2d", { willReadFrequently: true });
   const atlas = new Image();
   const panel = room.querySelector(".clearing__almanac");
@@ -60,11 +64,41 @@ window.RaskellLandscape = function (room) {
     [133, 93, 29], [13, 94, 6], [29, 95, 9], [72, 95, 10], [62, 96, 9],
     [140, 101, 18], [38, 103, 12], [104, 103, 13], [64, 105, 16], [97, 109, 16],
   ];
+  const vergeGrass = [[10, 8, 5], [44, 8, 5], [51, 10, 4], [106, 11, 9], [115, 13, 8], [166, 9, 4]];
 
   let active = false,
     timer = 0,
     stamp = "",
+    ground,
     scene;
+  function placeGround() {
+    const view = canvas.getBoundingClientRect();
+    if (!view.width || !view.height || !animal.offsetWidth) return;
+    const stageBox = stage.getBoundingClientRect();
+    // Invert the backdrop's CSS cover crop so the near ground follows the standing
+    // paws even when the phone rotates or the controls wrap onto another line.
+    const scale = Math.max(view.width / canvas.width, view.height / canvas.height);
+    const [px, py] = getComputedStyle(canvas).objectPosition.split(" ").map(parseFloat);
+    const cropX = (canvas.width * scale - view.width) * px / 100;
+    const cropY = (canvas.height * scale - view.height) * py / 100;
+    const center = stageBox.left - view.left + animal.offsetLeft + animal.offsetWidth / 2;
+    const feet = stageBox.top - view.top + animal.offsetTop + animal.offsetHeight * 44 / 48;
+    const width = Math.max(2 * Math.max(center, view.width - center), animal.offsetWidth * 3.2);
+    const pixel = Math.min(width / terrain.width, animal.offsetHeight / 48);
+    const pawY = Math.round((cropY + feet) / scale);
+    const groundPixel = pixel / scale;
+    // Leave the torii and the first terrace above the near grass in portrait.
+    const distance = Math.min(1, Math.max(view.width / (canvas.width * scale),
+      (feet - pathRow * pixel) / (67 * scale)));
+    ground = {
+      left: Math.floor((cropX + center - width / 2) / scale),
+      width: Math.ceil(width / scale) + 1,
+      top: Math.round(pawY - pathRow * groundPixel),
+      pixel: groundPixel,
+      distance,
+      ridgeX: (1 - distance) * canvas.width * px / 100,
+    };
+  }
   function prepare(now) {
     const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
     const hour = now.getHours() + now.getMinutes() / 60;
@@ -133,9 +167,10 @@ window.RaskellLandscape = function (room) {
     panel.querySelector(".clearing__conditions").textContent = [season, period, weather].map(T).join(" · ");
     room.style.setProperty("--daylight", Math.min(1, 0.69 + 0.34 * tones[7]).toFixed(2));
     if (!atlas.naturalWidth || !land) return;
-    land.clearRect(0, 0, 200, 112);
+    land.clearRect(0, 0, terrain.width, terrain.height);
     land.drawImage(atlas, 0, index * 112, 200, 112, 0, 0, 200, 112);
-    const frame = land.getImageData(0, 0, 200, 112);
+    land.drawImage(atlas, 0, seasons.length * 112 + index * groundHeight, 200, groundHeight, 0, 112, 200, groundHeight);
+    const frame = land.getImageData(0, 0, terrain.width, terrain.height);
     const shade = weather === "Light rain" ? 0.86 : weather === "Mist" ? 0.92 : 1;
     for (let p = 0; p < frame.data.length; p += 4) {
       for (let c = 0; c < 3; c++) frame.data[p + c] = frame.data[p + c] * tones[6 + c] * shade + tones[9 + c];
@@ -248,26 +283,58 @@ window.RaskellLandscape = function (room) {
     ctx.globalAlpha = 1;
   }
 
-  function meadow(t) {
+  function swayGrass(t, tips, sourceY) {
     if (motion.matches) return;
     const speed = scene.weather === "Light rain" ? 1.4 : 0.85;
-    for (const [x, y, width] of grass) {
+    for (const [x, y, width] of tips) {
       const gust = Math.sin(t * speed - x * 0.055) + 0.35 * Math.sin(t * 0.42 + y);
-      if (gust > 0.46) ctx.drawImage(terrain, x - 1, y, width, 1, x, y, width, 1);
+      if (gust > 0.46) ctx.drawImage(terrain, x - 1, sourceY + y, width, 1, x, y, width, 1);
+    }
+  }
+  function foreground(t) {
+    if (!ground) return;
+    const { left, width, top, pixel } = ground;
+    ctx.save();
+    ctx.translate(left, top);
+    ctx.scale(width / terrain.width, pixel);
+    ctx.drawImage(terrain, 0, 112, 200, groundHeight, 0, 0, 200, groundHeight);
+    swayGrass(t, vergeGrass, 112);
+    // Continue the near grass under the controls. Reflect each strip at its
+    // shared edge so stones and blades keep their size on tall screens.
+    const strip = 14;
+    const bottom = (canvas.height - top) / pixel;
+    for (let y = groundHeight, flip = true; y < bottom; y += strip, flip = !flip) {
+      ctx.save();
+      ctx.translate(0, flip ? y + strip : y);
+      ctx.scale(1, flip ? -1 : 1);
+      ctx.drawImage(terrain, 0, 112 + groundHeight - strip, 200, strip, 0, 0, 200, strip);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  function ridgePerspective() {
+    if (ground) {
+      ctx.translate(ground.ridgeX, 0);
+      ctx.scale(ground.distance, ground.distance);
     }
   }
   function atmosphere(t) {
     const { weather, period, season, dark } = scene;
     if (weather === "Mist" || (period === "Dawn" && weather === "Clear")) {
+      ctx.save();
+      ridgePerspective();
       ctx.fillStyle = dark ? "#9aadc1" : "#e4e0c9";
       for (let i = 0; i < 12; i++) {
         ctx.globalAlpha = weather === "Mist" ? 0.17 : 0.085;
         cloud(((i * 41 + t * (i % 2 ? 0.49 : 0.29)) % 285) - 77, 44 + ((i * 7) % 21), 35 + ((i * 21) % 46));
       }
+      ctx.restore();
     }
     const flies = season === "Summer" && (dark || period === "Dusk" || period === "Evening");
     const drifting = season === "Spring" || season === "Autumn";
     const count = weather === "Snow" ? 45 : weather === "Light rain" ? 44 : flies ? 9 : drifting ? 7 : 0;
+    ctx.save();
+    if (flies && weather !== "Light rain") ridgePerspective();
     for (let i = 0; i < count; i++) {
       const a = noise(i + scene.seed),
         b = noise(i * 7 + scene.seed + 73);
@@ -302,7 +369,7 @@ window.RaskellLandscape = function (room) {
         );
       }
     }
-    ctx.globalAlpha = 1;
+    ctx.restore();
   }
 
   function refresh() {
@@ -316,11 +383,18 @@ window.RaskellLandscape = function (room) {
     }
     if (ctx && atlas.naturalWidth && land) {
       const t = motion.matches ? 17 : performance.now() / 1000;
+      ctx.imageSmoothingEnabled = false;
+      ctx.fillStyle = color(scene.tones);
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ridgePerspective();
       sky(t);
       birds(t);
-      ctx.drawImage(terrain, 0, 0);
+      ctx.drawImage(terrain, 0, 0, 200, 112, 0, 0, 200, 112);
       farmhouse(t);
-      meadow(t);
+      swayGrass(t, grass, 0);
+      ctx.restore();
+      foreground(t);
       atmosphere(t);
     }
     timer = setTimeout(refresh, motion.matches ? 60000 - (now.getTime() % 60000) : 140);
@@ -339,13 +413,21 @@ window.RaskellLandscape = function (room) {
   });
   document.addEventListener("visibilitychange", refresh);
   motion.addEventListener("change", refresh);
+  const layout = new ResizeObserver(() => {
+    if (!active) return;
+    placeGround();
+    refresh();
+  });
   this.start = () => {
     active = true;
+    for (const element of [canvas, stage, animal]) layout.observe(element);
+    placeGround();
     if (!atlas.src) atlas.src = canvas.dataset.terrain;
     invalidate();
   };
   this.stop = () => {
     active = false;
+    layout.disconnect();
     panel.open = false;
     clearTimeout(timer);
   };
