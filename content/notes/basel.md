@@ -17,6 +17,8 @@ I am from Basel, and after years of travel, and a stretch of life in Japan, I st
 
 In summer the Rhine is the city's main street. People swim it, float down it, and climb out on the steps of the old town. I spend my days at the Rhybadhüsli St. Johann, the little bathhouse on the river, swimming against the current. France and Germany are a tram ride or a short cycle away, and crossing a border for dinner is ordinary here, which still pleases me.
 
+<figure><img src="/basel-rhine-morning.avif" alt="The Rhine at sunrise, wide and still, with the sun low on the left above the roofs of Kleinbasel, a bridge in the distance, and the old town and the two towers of the Münster on the right, mirrored in the water." width="1600" height="800" loading="lazy"><figcaption>The Rhine on a November morning, looking upstream from the Mittlere Brücke: Kleinbasel on the left, the Münster above the old town on the right, and the Wettsteinbrücke in the distance.</figcaption></figure>
+
 ## Paper, print, and the humanists {#humanists}
 
 Basel was a city of books long before it was a city of chemistry. Its university, founded in 1460, is the oldest in Switzerland. A canal in the St. Alban quarter was converted for making paper in 1453, and the mill on it is now the Basel Paper Mill, a museum of papermaking, printing, and writing: everything in my notes on [scripts](@/notes/scripts.md) and [typefaces](@/notes/typefaces-i-build-with.md), in one building, with a water wheel.
