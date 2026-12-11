@@ -385,9 +385,12 @@
 &lt;p&gt;Many people noticed the same thing at the same time. Over the turn of the year Clawdbot, Peter Steinberger’s personal agent that you talk to through your chat apps, spread fast; by the end of January it had been renamed twice and was called &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;openclaw&#x2F;openclaw&quot;&gt;OpenClaw&lt;&#x2F;a&gt;. If one agent could finish a task, the next problem was running ten. My first answer was &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kage&quot;&gt;Kage&lt;&#x2F;a&gt; (影, shadow), started on 3 January, a local-first orchestrator that pooled my subscriptions and spawned Claude Code sessions in the background. Two days later I started again, bigger.&lt;&#x2F;p&gt;
 &lt;p&gt;Shiioo (シーイーオー, &lt;em&gt;shī-ī-ō&lt;&#x2F;em&gt;, the Japanese reading of CEO, written in katakana like most loanwords) started on 5 January 2026. The repository, now called &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;shiioo-legacy&quot;&gt;shiioo-legacy&lt;&#x2F;a&gt;, has 44 commits up to April and about 44,000 lines of Rust. Its phases read like the table of contents of an enterprise product: a DAG workflow engine, a policy engine, organisation management, a capacity broker, approval boards with quorum, multi-tenancy and high availability, secret management, a GraphQL API, a web dashboard, a Rust SDK, Kubernetes health probes, Prometheus metrics, a skill registry. The first day alone carries nine of those phases.&lt;&#x2F;p&gt;
 &lt;p&gt;The model behind it was a company: agents as employees with roles and skills, grouped into squads with leads, reporting up a hierarchy to me. That helped sixteen agents stop contradicting each other, but it described my work badly. I do not run one company with departments; I run a dozen unrelated streams of work that share one person, and the unit that matters is a repository and a task. The new design’s decision record names the mismatch:&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;The first design docs leaned towards a managed agent cloud (organisations, tenants, Postgres clusters, SDKs), where Omnara and Claude Managed Agents already exist and compete on breadth.&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote&gt;&lt;p&gt;The first design docs leaned towards a managed agent cloud (organisations, tenants, Postgres clusters, SDKs), where Omnara and Claude Managed Agents already exist and compete on breadth.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;Shiioo’s decision record&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;That leaning was deliberate. In January the idea felt new: I knew of nobody else running coding agents as a company with roles, budgets and an approval board, and I saw a product in it. So the first Shiioo went out under the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;mariadb.com&#x2F;bsl11&#x2F;&quot;&gt;Business Source License&lt;&#x2F;a&gt;, a source-available licence MariaDB wrote for this kind of plan. Anyone could read, run and change the code, in production too, except to offer Shiioo as a managed service to third parties, which was the business I had in mind. Four years after each release, the code would have turned into Apache-2.0 on its own.&lt;&#x2F;p&gt;
 &lt;p&gt;In a way I was right. By spring it felt like everyone was building an agent orchestration platform, and running agents as a managed workforce is now a product category, with Omnara and Claude Managed Agents in it. But I never built the interest a product needs, and it was never my focus either: Shiioo was one of a dozen things I was doing at once, and what I wanted from it was help with the other eleven, not a company to run.&lt;&#x2F;p&gt;
 &lt;p&gt;The breadth also hid problems in the core, which the port notes for the new version list. Events were buffered in memory before they were written, so an event that an agent had already acted on could vanish in a crash. The “distributed lock” and “leader election” were &lt;code&gt;HashMap&lt;&#x2F;code&gt;s inside one process, shared with nobody. The audit hash chain lived in a &lt;code&gt;Vec&lt;&#x2F;code&gt; and was gone after a restart. That is a poor foundation for a system whose main promise was that every decision could be traced back to its origin.&lt;&#x2F;p&gt;
@@ -547,13 +550,13 @@ DRAFT NOTES (remove before publish)
 &lt;p&gt;Where do you get five million labelled chess positions when you have no games database and no budget? You make them. The engine plays itself, writes down what it saw and what it thought of it, and when the game ends eighty moves later, the result goes back onto every position in it. That is the whole idea, and it has a name, self-play. This part is the loop as Kishi runs it, what makes it reinforcement learning rather than curve fitting, and the one constant that turned a winning network into a losing one.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;the-loop&quot;&gt;The loop&lt;&#x2F;h2&gt;
 &lt;p&gt;Three programs, all in the Kishi repository under &lt;code&gt;tools&#x2F;&lt;&#x2F;code&gt;, and a shell script that runs them in order.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;One generation&quot;&gt;   +-------------+   positions, scores,   +-------------+   new network   +-------------+
-   |   datagen   | ------ results ------&amp;gt; |    train    | --------------&amp;gt; |    arena    |
-   |  self-play  |                        | predict the |                 | vs previous |
-   +-------------+                        |   outcome   |                 | generation  |
-          ^                               +-------------+                 +------+------+
-          |                                                                      |
-          +--------------- the stronger player plays the next games -------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;One generation&quot;&gt;   ┌─────────────┐   positions, scores,   ┌─────────────┐   new network   ┌─────────────┐
+   │   datagen   │ ────── results ──────▶ │    train    │ ──────────────▶ │    arena    │
+   │  self-play  │                        │ predict the │                 │ vs previous │
+   └─────────────┘                        │   outcome   │                 │ generation  │
+          ▲                               └─────────────┘                 └──────┬──────┘
+          │                                                                      │
+          └─────────────── the stronger player plays the next games ─────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Generation 0 is the hand-written evaluation from &lt;a href=&quot;&#x2F;articles&#x2F;three-parts-and-no-brain&#x2F;&quot;&gt;part 2&lt;&#x2F;a&gt;. It plays the first games. A network learns from them and becomes generation 1. Generation 1 plays generation 0, and if it wins, it plays the next games, and so on. Each generation’s data comes from a slightly better player than the last, and the network learns from the mistakes of the evaluation it replaces.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;scripts&#x2F;generation.sh&lt;&#x2F;span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; 2 8000000&lt;&#x2F;span&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;     # train gen2 on gens 0 and 1&amp;#39;s games, play gen1, then self-play 8M positions&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;&lt;h2 id=&quot;making-the-data&quot;&gt;Making the data&lt;&#x2F;h2&gt;
 &lt;p&gt;&lt;code&gt;datagen&lt;&#x2F;code&gt; runs one game loop per thread. Each game starts with eight or nine random legal moves, so that the engine does not play the same opening fifty thousand times, kept only if a quick search says the position is within two and a half pawns of equal, so that the data is not full of lost positions. Then the engine plays both sides, about 5,000 search nodes a move, and after every move it writes a record if the position is worth learning from: not in check, the best move quiet rather than a capture, the score not a mate. Those are the positions the evaluation is actually asked about during a search; the noisy ones are the search’s job to resolve, not the network’s.&lt;&#x2F;p&gt;
@@ -638,9 +641,9 @@ DRAFT NOTES (remove before publish)
    one per piece on a        the same weights for     chosen by how many
    square, from the side     both views               pieces are left
    to move&amp;#x27;s view
-   [ 0 1 0 0 ... 1 0 ]  ---&amp;gt;  [  512 ]  ---&amp;gt; clamp, square ---+
-                                                              +---&amp;gt; ( eval )
-   [ 0 0 1 0 ... 0 1 ]  ---&amp;gt;  [  512 ]  ---&amp;gt; clamp, square ---+
+   [ 0 1 0 0 ... 1 0 ]  ───▶  [  512 ]  ───▶ clamp, square ───┐
+                                                              ├───▶ ( eval )
+   [ 0 0 1 0 ... 0 1 ]  ───▶  [  512 ]  ───▶ clamp, square ───┘
    the same position
    from the other side&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Two things in the picture are not obvious, and they are the whole design.&lt;&#x2F;p&gt;
@@ -1473,17 +1476,17 @@ DRAFT NOTES (remove before publish)
 &lt;h2 id=&quot;the-architecture&quot;&gt;The architecture&lt;&#x2F;h2&gt;
 &lt;p&gt;hx is structured as a Rust workspace with 14 crates:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;hx workspace architecture&quot;&gt;                            hx-cli
-                            |
-              +-------------+-------------+
-              |             |             |
+                            │
+              ┌─────────────┼─────────────┐
+              │             │             │
           hx-core       hx-config      hx-ui
-              |             |
-    +---------+---------+   |
-    |         |         |   |
+              │             │
+    ┌─────────┼─────────┐   │
+    │         │         │   │
 hx-cabal  hx-solver  hx-lock
-    |         |
+    │         │
 hx-cache  hx-toolchain
-    |
+    │
 hx-doctor
 
 Separate concerns: hx-plugins, hx-lsp, hx-warnings, hx-telemetry&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;

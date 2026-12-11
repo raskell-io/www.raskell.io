@@ -705,30 +705,30 @@
 &lt;p&gt;That is the thesis of this post and it determines everything that follows.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;the-three-sources-of-context&quot;&gt;The three sources of context&lt;&#x2F;h2&gt;
 &lt;p&gt;An agent gets context from three places, and the engineering decisions you make at each layer are different.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Sources of context for an agent turn&quot;&gt;   +-----------------------+        what the operator pre-loads
-   |   Static context      |        before the first turn ever runs.
-   |  --------------       |        cheap to author, expensive to fix
-   |  system prompt        |        once a million calls have run on
-   |  project rules        |        it. ships with the harness, lives
-   |  glossary, conventions|        in git, reviewed by humans.
-   +-----------+-----------+
-               |
-               v
-   +-----------------------+        what arrives during the turn,
-   |   Dynamic context     |        per request, often per tool call.
-   |  --------------       |        the agent decides what to fetch.
-   |  retrieved docs       |        the model never sees the source
-   |  tool outputs         |        of truth, only the slice the
-   |  fetched URLs         |        retriever returned.
-   +-----------+-----------+
-               |
-               v
-   +-----------------------+        what survives across turns and
-   |   Persistent context  |        across sessions. notes the agent
-   |  --------------       |        writes for its future self. covered
-   |  session memory       |        in post six. mentioned here only
-   |  cross-session memory |        so the diagram is complete.
-   +-----------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Sources of context for an agent turn&quot;&gt;   ┌───────────────────────┐        what the operator pre-loads
+   │   Static context      │        before the first turn ever runs.
+   │  ──────────────       │        cheap to author, expensive to fix
+   │  system prompt        │        once a million calls have run on
+   │  project rules        │        it. ships with the harness, lives
+   │  glossary, conventions│        in git, reviewed by humans.
+   └───────────┬───────────┘
+               │
+               ▼
+   ┌───────────────────────┐        what arrives during the turn,
+   │   Dynamic context     │        per request, often per tool call.
+   │  ──────────────       │        the agent decides what to fetch.
+   │  retrieved docs       │        the model never sees the source
+   │  tool outputs         │        of truth, only the slice the
+   │  fetched URLs         │        retriever returned.
+   └───────────┬───────────┘
+               │
+               ▼
+   ┌───────────────────────┐        what survives across turns and
+   │   Persistent context  │        across sessions. notes the agent
+   │  ──────────────       │        writes for its future self. covered
+   │  session memory       │        in post six. mentioned here only
+   │  cross-session memory │        so the diagram is complete.
+   └───────────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Static context is the layer this post is about. It is the cheapest layer to get right and the one most teams skip because it feels like documentation rather than engineering. It is also the layer that compounds: every other layer of context loads on top of it, and a confused static layer makes every retrieval ambiguous and every tool output harder to interpret.&lt;&#x2F;p&gt;
 &lt;p&gt;Dynamic context is what post three started, with &lt;code&gt;fs_read&lt;&#x2F;code&gt; and &lt;code&gt;http_get&lt;&#x2F;code&gt;. It is also what RAG systems do at industrial scale. The model decides what it needs and a tool fetches it. We will come back to dynamic context as its own design problem in &lt;a href=&quot;&#x2F;articles&#x2F;retrieval-is-a-tool-not-a-layer&#x2F;&quot;&gt;post five&lt;&#x2F;a&gt; when we look at retrieval, embedding stores, and the per-task subsetting that lets a large repository fit into a small turn.&lt;&#x2F;p&gt;
 &lt;p&gt;Persistent context is memory. Notes the agent writes to itself. A session log. A long-running working set the next conversation gets to read. &lt;a href=&quot;&#x2F;articles&#x2F;memory-is-a-write-path&#x2F;&quot;&gt;Post six&lt;&#x2F;a&gt; is dedicated to it because the engineering story is genuinely different, and the design choices are larger than they look.&lt;&#x2F;p&gt;
@@ -754,26 +754,26 @@
 &lt;h2 id=&quot;the-mental-model&quot;&gt;The mental model&lt;&#x2F;h2&gt;
 &lt;p&gt;Before the code, the picture.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The context layer in the agent harness&quot;&gt;    repo on disk                       harness                       model
-    -----------                        -------                       -----
+    ───────────                        ───────                       ─────
 
-    .AGENTS&amp;#x2F;                       +----------------+
-    +-- overview.md      ----+     |                |
-    +-- conventions.md   ----+----&amp;gt;|  loadContext   |
-    +-- glossary.md      ----+     |                |
-    +-- security.md      ----+     +-------+--------+
-    +-- ...                                |
-                                           | LoadedContext
-                                           v
-                                  +-----------------+         system prompt
-                                  |  systemPrompt   |----------------------&amp;gt;
-                                  |  CORE + ctx     |
-                                  +-----------------+
+    .AGENTS&amp;#x2F;                       ┌────────────────┐
+    ┌── overview.md      ────┐     │                │
+    ├── conventions.md   ────┼────▶│  loadContext   │
+    ├── glossary.md      ────┤     │                │
+    ├── security.md      ────┘     └───────┬────────┘
+    └── ...                                │
+                                           │ LoadedContext
+                                           ▼
+                                  ┌─────────────────┐         system prompt
+                                  │  systemPrompt   │──────────────────────▶
+                                  │  CORE + ctx     │
+                                  └─────────────────┘
 
-                                           ^
-                                           |
-                                  +-----------------+
-                                  |  loop &amp;#x2F; step    |
-                                  +-----------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+                                           ▲
+                                           │
+                                  ┌─────────────────┐
+                                  │  loop &amp;#x2F; step    │
+                                  └─────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Read it left to right. The project owns a directory of markdown files. The harness owns a loader that reads them at startup, applies a byte budget, and produces a &lt;code&gt;LoadedContext&lt;&#x2F;code&gt; object. The harness’s system-prompt builder takes the core prompt (the agent’s role, the toolbox description) and concatenates the rendered context block underneath it. The loop and step functions never know any of this happened. Same &lt;code&gt;step(messages, system)&lt;&#x2F;code&gt; call as before, with a different &lt;code&gt;system&lt;&#x2F;code&gt; string.&lt;&#x2F;p&gt;
 &lt;p&gt;The loader has three responsibilities, and they are worth naming because each one is a place where teams get tempted to do something clever and pay for it.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;strong&gt;Read the files.&lt;&#x2F;strong&gt; Deterministically, in a defined order. The order matters because the model attends to the start of the prompt differently than the middle. Put the high-signal files first.&lt;&#x2F;p&gt;

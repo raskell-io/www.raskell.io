@@ -160,6 +160,8 @@ Code Mode，以及 6 月到来的动态工作流，意味着 harness 会编写�
 第一个 [Shiioo](https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management/) 模拟了一家公司：智能体是带着 skill 文件的员工，有小组和组长，通过消息协调，运行在我写的一个工作流引擎之上。它同时是一个 harness、一个框架和一个平台，而哪一个都没做好。[第二个](https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/)从一份决策记录开始，其中部分内容是：
 
 > Harness 是主要的员工。Claude Code 和 Codex 作为子进程在一个节点上运行，通过它们的 headless / JSON 接口或 Agent Client Protocol 驱动，由 Shiioo 把它们的步骤记录为事件，并把它们的权限请求交给 Shiioo 的规则处理。
+>
+> — Shiioo's decision record
 
 它给出的理由很实际。我的算力容量在订阅里，而订阅只能通过厂商自己的程序使用。而且这些程序 *「无需 Shiioo 这边做任何工作就会改进」*。在新的 Shiioo 里，一个员工就是五行：
 
@@ -3660,9 +3662,11 @@ translation_of: https://raskell.io/articles/the-original-data-company/
 
 这种记录在今天是如何产生的，并没有听起来那么神秘，也没有大多数人以为的那么公开。2014 年，英格兰银行在它的季刊上发表了一篇短文[「Money creation in the modern economy」](https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy)，解释说现代经济中的大部分货币以银行存款的形式存在，而这些存款被创造出来的主要途径，是商业银行发放贷款。瑞士经济学家 [Mathias Binswanger](https://www.fhnw.ch/de/personen/mathias-binswanger) 围绕这件事的后果写了一整本书：*Geld aus dem Nichts*（*Money Out of Nothing*，2015）。书的第一章讲商业银行如何创造货币，章首的标题已经说明了一切：「把银行视为金融中介的错误观念」（*"Die falsche Vorstellung von Banken als Finanzintermediäre"*）。记者 Paul Schreyer 在 *Wer regiert das Geld?*（*Who Governs Money?*，2016）中把这个论点推得更远：
 
-> 一个社会的全部决策权和主权，归结起来就是两个简单的问题：谁可以创造货币？谁来决定它的用途？
+> Alle Entscheidungsgewalt und Souveränität einer Gesellschaft läuft auf zwei simple Fragen hinaus: Wer darf das Geld erschaffen? Und wer entscheidet über seine Verwendung?
 >
-> *Alle Entscheidungsgewalt und Souveränität einer Gesellschaft läuft auf zwei simple Fragen hinaus: Wer darf das Geld erschaffen? Und wer entscheidet über seine Verwendung?*
+> *一个社会的全部决策权和主权，归结起来就是两个简单的问题：谁可以创造货币？谁来决定它的用途？*
+>
+> — Paul Schreyer, *Wer regiert das Geld?*, 2016
 
 关于这对国家和民主意味着什么，有一场规模很大、争论激烈的辩论，我觉得它很重要，但它不是这里的主题。我需要的论点更简单：即便是金融业最基本的产品，也是一种抽象，一份被小心维护的信任记录。
 
@@ -3884,6 +3888,8 @@ translation_of: https://raskell.io/articles/the-river-and-the-canal/
 我一直在读 Sebastian Mallaby 的《无限机器》（*The Infinity Machine*），这本书写的是 Demis Hassabis 和 DeepMind，我[在这里写过书评](https://raskell.io/articles/win-everything-control-no-one/)。在第十三章，围棋和国际象棋的胜利之后，DeepMind 转向《星际争霸 II》，Mallaby 描述了为什么这是一类不同的问题：
 
 > 星际争霸与其说像棋盘游戏，不如说更像人类的生活经验：一条连绵不断的选择与子选择之流，有些涉及长期规划，有些更为紧迫，而这一切又因不完全信息的迷雾而更加令人困惑。
+>
+> — Sebastian Mallaby, *The Infinity Machine*, chapter 13
 
 国际象棋是最纯粹的封闭游戏。棋盘完全可见，规则永不改变，双方轮流走子，终局有明确定义：将死，或者和棋。一切可能发生的事，原则上都事先可知。星际争霸恰恰相反。你只能看到你的单位看得到的东西，其余部分的名字就叫[战争迷雾](https://en.wikipedia.org/wiki/Fog_of_war)。没有什么会等你的回合，而什么算赢，取决于对手此刻正在做什么。DeepMind 最终确实造出了 [AlphaStar](https://en.wikipedia.org/wiki/AlphaStar_(software))，按 Mallaby 的记述，到 2019 年 10 月，它在对阵排位人类玩家的比赛中赢下了 99.8% 的对局；但这需要另一种机器：一台学会在不确定中行动的机器，而不是一台在已知的树中搜索的机器。
 
@@ -4555,42 +4561,42 @@ translation_of: https://raskell.io/articles/what-an-agent-actually-is/
 *The agent loop*
 
 ```text
-                          +--------------+
-                          |    Goal      |
-                          | (user task)  |
-                          +-------+------+
-                                  |
-                                  v
-   +------------+         +---------------+         +------------+
-   |  Context   +-------->|     Model     |<--------+   Memory   |
-   | docs, env, |         | next action?  |         | (optional) |
-   | prior turns|         +-------+-------+         +------------+
-   +------------+                 |
-                                  | tool call
-                                  v
-                          +---------------+
-                          |   Tool        |
-                          | shell, http,  |
-                          | file, custom  |
-                          +-------+-------+
-                                  |
-                                  | result
-                                  v
-                          +---------------+
-                          |    Runtime    |
-                          | (where the    |
-                          |  side effect  |
-                          |  happens)     |
-                          +-------+-------+
-                                  |
-                                  v
-                       +----------+----------+
-                       | done? --no--> loop  |
-                       |   |                 |
-                       |  yes                |
-                       |   v                 |
-                       | return              |
-                       +---------------------+
+                          ┌──────────────┐
+                          │    Goal      │
+                          │ (user task)  │
+                          └───────┬──────┘
+                                  │
+                                  ▼
+   ┌────────────┐         ┌───────────────┐         ┌────────────┐
+   │  Context   ├────────▶│     Model     │◀────────┤   Memory   │
+   │ docs, env, │         │ next action?  │         │ (optional) │
+   │ prior turns│         └───────┬───────┘         └────────────┘
+   └────────────┘                 │
+                                  │ tool call
+                                  ▼
+                          ┌───────────────┐
+                          │   Tool        │
+                          │ shell, http,  │
+                          │ file, custom  │
+                          └───────┬───────┘
+                                  │
+                                  │ result
+                                  ▼
+                          ┌───────────────┐
+                          │    Runtime    │
+                          │ (where the    │
+                          │  side effect  │
+                          │  happens)     │
+                          └───────┬───────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │ done? ──no──▶ loop  │
+                       │   │                 │
+                       │  yes                │
+                       │   ▼                 │
+                       │ return              │
+                       └─────────────────────┘
 ```
 
 这张图故意画得很小。这个系列几乎每一篇都会重画它，并展开其中一个组件。第二篇展开运行时。第三篇展开工具。第四篇展开上下文。第六篇展开记忆。第七篇展开模型。系列末尾的收官篇把它们全部组装成一套参考架构。
@@ -5106,18 +5112,18 @@ translation_of: https://raskell.io/articles/what-programming-languages-become-wh
 *Explicit language feedback loop*
 
 ```text
-+-------+     prompt      +-------+    explicit     +-----------+
-| Human | ------------->  |  LLM  | ------------->  | Verifying |
-+-------+                 +-------+    source       | Compiler  |
-                             ^                      +-----------+
-                             |                           |
-                             |   structured error        |
-                             |   + suggested fix         |
-                             +---------------------------+
-                                                         |
+┌───────┐     prompt      ┌───────┐    explicit     ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Verifying │
+└───────┘                 └───────┘    source       │ Compiler  │
+                             ▲                      └───────────┘
+                             │                           │
+                             │   structured error        │
+                             │   + suggested fix         │
+                             └───────────────────────────┤
+                                                         │
                                                     verified
-                                                         |
-                                                         v
+                                                         │
+                                                         ▼
                                                   [correct program]
 ```
 
@@ -5206,18 +5212,18 @@ Procedural (Vera, Python, Go)          Declarative (Haskell)
 *Type-driven proof pipeline*
 
 ```text
-+-------+     prompt      +-------+   type sigs      +-----------+
-| Human | ------------->  |  LLM  | ------------->    | Compiler  |
-+-------+                 +-------+   pure exprs      +-----------+
-                                                           |
-                                                      types align?
-                                                        /      \
-                                                      yes       no
-                                                      |          |
-                                                      v          v
-                                              [proven correct]  [precise type error:
-                                                                 "Expected LogEntry,
-                                                                  got String at ...]
+┌───────┐     prompt      ┌───────┐    type sigs    ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Compiler  │
+└───────┘                 └───────┘   pure exprs    └─────┬─────┘
+                                                          │
+                                                    types align?
+                                                          │
+                                                ┌─────────┴─────────┐
+                                                │ yes               │ no
+                                                ▼                   ▼
+                                         [proven correct]   [precise type error:
+                                                             "Expected LogEntry,
+                                                              got String at ...]
 ```
 
 在一切顺利的情况下，根本不需要反馈循环。如果类型对得上，那么就类型系统所跟踪的那些性质而言，程序在构造上就是正确的。编译器不是在和模型来回迭代，它是在检查一个证明。
@@ -5297,7 +5303,9 @@ human intent → prompt → LLM → x86/ARM directly → CPU
 
 如果这听起来像是空想，想想这周发生的事。Anthropic 宣布了 [Project Glasswing](https://www.anthropic.com/glasswing)，一个包括 AWS、Apple、Google、Microsoft、NVIDIA、CrowdStrike、Palo Alto Networks、Linux 基金会等在内的联盟，旨在用 AI 保护世界上最关键的软件。Anthropic 的 CEO Dario Amodei 说得很直白：
 
-> 「AI 模型的编程能力已经达到这样的水平：在发现和利用软件漏洞方面，除了最顶尖的人类之外，它们可以超越所有人。」
+> AI 模型的编程能力已经达到这样的水平：在发现和利用软件漏洞方面，除了最顶尖的人类之外，它们可以超越所有人。
+>
+> — [Dario Amodei, announcing Project Glasswing](https://www.anthropic.com/glasswing)
 
 他给出的证据是：「在 OpenBSD 中，我们发现了一个已经存在 27 年的 bug。」
 
@@ -5316,8 +5324,8 @@ human intent → prompt → LLM → x86/ARM directly → CPU
 ```text
 Phase two:
 human intent → prompt → AI → dense symbolic bytecode → AI-native VM
-                               (opaque to humans,         |
-                                optimized for machine     v
+                               (opaque to humans,         │
+                                optimized for machine     ▼
                                 generation + execution)  [result]
 ```
 
@@ -5347,7 +5355,7 @@ Explicit           Declarative           Post-language
 languages          languages             (AI-native targets)
 (Vera)             (Haskell + BHC)
 
-Reduce noise  -->  Change the signal --> Remove the layer
+Reduce noise  ──▶  Change the signal ──▶ Remove the layer
 in the loop        entirely              entirely
 
 HOW, but           WHAT, verified        Intent to

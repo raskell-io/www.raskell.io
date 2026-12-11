@@ -99,9 +99,12 @@
 &lt;h2 id=&quot;what-the-platform-keeps&quot;&gt;What the platform keeps&lt;&#x2F;h2&gt;
 &lt;p&gt;If the loop is rented, what is left to build? Everything a harness cannot give itself, because it would have to be trusted to police its own work. I arrived at this list by building the wrong thing first.&lt;&#x2F;p&gt;
 &lt;p&gt;The first &lt;a href=&quot;&#x2F;articles&#x2F;what-sixteen-ai-agents-taught-me-about-management&#x2F;&quot;&gt;Shiioo&lt;&#x2F;a&gt; modelled a company: agents as employees with skills files, squads and leads, coordinating through messages, on top of a workflow engine I wrote. It was a harness, a framework and a platform at once, and none of them well. The &lt;a href=&quot;&#x2F;articles&#x2F;shiioo-reimagined-and-a-home-ai-lab&#x2F;&quot;&gt;second&lt;&#x2F;a&gt; started from a decision record that reads, in part:&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Harnesses are the primary employees. Claude Code and Codex run as subprocesses on a node, driven through their headless &#x2F; JSON interfaces or the Agent Client Protocol, with Shiioo recording their steps as events and routing their permission requests through Shiioo’s rules.&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote&gt;&lt;p&gt;Harnesses are the primary employees. Claude Code and Codex run as subprocesses on a node, driven through their headless &#x2F; JSON interfaces or the Agent Client Protocol, with Shiioo recording their steps as events and routing their permission requests through Shiioo’s rules.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;Shiioo’s decision record&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;The reasons it gives are practical ones. My capacity is in subscriptions, which only work through the vendors’ own programs. And those programs &lt;em&gt;“improve without any work on Shiioo’s side”&lt;&#x2F;em&gt;. An employee in the new Shiioo is five lines:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;[[&lt;&#x2F;span&gt;&lt;span&gt;employees&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;]]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;name&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; = &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;sango&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
@@ -1644,42 +1647,42 @@ DRAFT NOTES (remove before publish)
 &lt;p&gt;There is usually a sixth property in production, &lt;strong&gt;memory&lt;&#x2F;strong&gt;, which is state that survives the loop. We will treat memory as a separate layer in &lt;a href=&quot;&#x2F;articles&#x2F;memory-is-a-write-path&#x2F;&quot;&gt;post six&lt;&#x2F;a&gt; and keep this first agent stateless.&lt;&#x2F;p&gt;
 &lt;p&gt;A system with all five properties is an agent. A system with four is something else worth a name. A chat window has goal, model, context, and a loop, but no tools, so it is a chatbot. A CI pipeline has a goal, context, tools, and a loop, but no model, so it is a workflow. A function call has a goal, a model, context, and a tool, but no loop, so it is a one-shot completion. The presence of the loop is what makes the behavior open-ended. The presence of tools is what makes the loop matter.&lt;&#x2F;p&gt;
 &lt;p&gt;The architecture diagram for every agent ever shipped looks like this.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The agent loop&quot;&gt;                          +--------------+
-                          |    Goal      |
-                          | (user task)  |
-                          +-------+------+
-                                  |
-                                  v
-   +------------+         +---------------+         +------------+
-   |  Context   +--------&amp;gt;|     Model     |&amp;lt;--------+   Memory   |
-   | docs, env, |         | next action?  |         | (optional) |
-   | prior turns|         +-------+-------+         +------------+
-   +------------+                 |
-                                  | tool call
-                                  v
-                          +---------------+
-                          |   Tool        |
-                          | shell, http,  |
-                          | file, custom  |
-                          +-------+-------+
-                                  |
-                                  | result
-                                  v
-                          +---------------+
-                          |    Runtime    |
-                          | (where the    |
-                          |  side effect  |
-                          |  happens)     |
-                          +-------+-------+
-                                  |
-                                  v
-                       +----------+----------+
-                       | done? --no--&amp;gt; loop  |
-                       |   |                 |
-                       |  yes                |
-                       |   v                 |
-                       | return              |
-                       +---------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The agent loop&quot;&gt;                          ┌──────────────┐
+                          │    Goal      │
+                          │ (user task)  │
+                          └───────┬──────┘
+                                  │
+                                  ▼
+   ┌────────────┐         ┌───────────────┐         ┌────────────┐
+   │  Context   ├────────▶│     Model     │◀────────┤   Memory   │
+   │ docs, env, │         │ next action?  │         │ (optional) │
+   │ prior turns│         └───────┬───────┘         └────────────┘
+   └────────────┘                 │
+                                  │ tool call
+                                  ▼
+                          ┌───────────────┐
+                          │   Tool        │
+                          │ shell, http,  │
+                          │ file, custom  │
+                          └───────┬───────┘
+                                  │
+                                  │ result
+                                  ▼
+                          ┌───────────────┐
+                          │    Runtime    │
+                          │ (where the    │
+                          │  side effect  │
+                          │  happens)     │
+                          └───────┬───────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │ done? ──no──▶ loop  │
+                       │   │                 │
+                       │  yes                │
+                       │   ▼                 │
+                       │ return              │
+                       └─────────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The diagram is small on purpose. Almost every post in this series will redraw it with one component opened up. Post two opens the runtime. Post three opens the tool. Post four opens the context. Post six opens the memory. Post seven opens the model. The capstone at the end of the series assembles all of them into a reference architecture.&lt;&#x2F;p&gt;
 &lt;p&gt;Hold the picture in your head. We will come back to it.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;how-we-got-here&quot;&gt;How we got here&lt;&#x2F;h2&gt;

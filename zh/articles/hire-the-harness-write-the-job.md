@@ -153,6 +153,8 @@ Code Mode，以及 6 月到来的动态工作流，意味着 harness 会编写�
 第一个 [Shiioo](https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management/) 模拟了一家公司：智能体是带着 skill 文件的员工，有小组和组长，通过消息协调，运行在我写的一个工作流引擎之上。它同时是一个 harness、一个框架和一个平台，而哪一个都没做好。[第二个](https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/)从一份决策记录开始，其中部分内容是：
 
 > Harness 是主要的员工。Claude Code 和 Codex 作为子进程在一个节点上运行，通过它们的 headless / JSON 接口或 Agent Client Protocol 驱动，由 Shiioo 把它们的步骤记录为事件，并把它们的权限请求交给 Shiioo 的规则处理。
+>
+> — Shiioo's decision record
 
 它给出的理由很实际。我的算力容量在订阅里，而订阅只能通过厂商自己的程序使用。而且这些程序 *「无需 Shiioo 这边做任何工作就会改进」*。在新的 Shiioo 里，一个员工就是五行：
 

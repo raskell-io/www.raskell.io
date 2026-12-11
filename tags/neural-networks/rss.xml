@@ -166,9 +166,9 @@ DRAFT NOTES (remove before publish)
    one per piece on a        the same weights for     chosen by how many
    square, from the side     both views               pieces are left
    to move&amp;#x27;s view
-   [ 0 1 0 0 ... 1 0 ]  ---&amp;gt;  [  512 ]  ---&amp;gt; clamp, square ---+
-                                                              +---&amp;gt; ( eval )
-   [ 0 0 1 0 ... 0 1 ]  ---&amp;gt;  [  512 ]  ---&amp;gt; clamp, square ---+
+   [ 0 1 0 0 ... 1 0 ]  ───▶  [  512 ]  ───▶ clamp, square ───┐
+                                                              ├───▶ ( eval )
+   [ 0 0 1 0 ... 0 1 ]  ───▶  [  512 ]  ───▶ clamp, square ───┘
    the same position
    from the other side&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Two things in the picture are not obvious, and they are the whole design.&lt;&#x2F;p&gt;

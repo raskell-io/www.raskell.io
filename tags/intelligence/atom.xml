@@ -483,9 +483,12 @@
 &lt;p&gt;This is the kind of mismatch that drives architectural transitions. It is also the kind of mismatch that takes years to resolve cleanly because the existing substrate is good enough for the first wave of the new workload.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;what-i-think-this-means-for-builders&quot;&gt;What I think this means for builders&lt;&#x2F;h2&gt;
 &lt;p&gt;The most interesting paragraph in Freeman’s preface is this one.&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;The goal throughout has been to make brain emulation legible as an engineering problem with identifiable bottlenecks, rather than a speculative aspiration defined mainly by what we do not know.&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote cite=&quot;https:&#x2F;&#x2F;pdf.isaak.net&#x2F;scaling-emulations&quot;&gt;&lt;p&gt;The goal throughout has been to make brain emulation legible as an engineering problem with identifiable bottlenecks, rather than a speculative aspiration defined mainly by what we do not know.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;&lt;a href=&quot;https:&#x2F;&#x2F;pdf.isaak.net&#x2F;scaling-emulations&quot;&gt;Isaak Freeman, &lt;em&gt;From Worm to Human: Scaling Brain Emulation&lt;&#x2F;em&gt;, preface&lt;&#x2F;a&gt;&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;That move is what the second post of my recent trilogy, on inference-native operating systems, was trying to do. The same move sits underneath my writing on edge systems and proxy infrastructure. It is, I think, the most important shift a technical field can go through, because it changes who works in it, what their day looks like, and what the next ten years of progress look like.&lt;&#x2F;p&gt;
 &lt;p&gt;If you are building infrastructure, this thesis is one more data point that the workloads coming over the horizon are not going to look like what your current scheduler, memory hierarchy, and interconnect were designed for. The gap between “the AI cluster I rent today” and “the substrate the next generation of workloads actually wants” is, I expect, going to widen rather than narrow. Brain emulation is the most extreme version of that argument I have seen so far. It is also the same argument.&lt;&#x2F;p&gt;
 &lt;p&gt;A few things I would carry forward concretely.&lt;&#x2F;p&gt;

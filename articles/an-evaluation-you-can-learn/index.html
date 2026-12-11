@@ -73,9 +73,9 @@
    one per piece on a        the same weights for     chosen by how many
    square, from the side     both views               pieces are left
    to move's view
-   [ 0 1 0 0 ... 1 0 ]  --->  [  512 ]  ---> clamp, square ---+
-                                                              +---> ( eval )
-   [ 0 0 1 0 ... 0 1 ]  --->  [  512 ]  ---> clamp, square ---+
+   [ 0 1 0 0 ... 1 0 ]  ───▶  [  512 ]  ───▶ clamp, square ───┐
+                                                              ├───▶ ( eval )
+   [ 0 0 1 0 ... 0 1 ]  ───▶  [  512 ]  ───▶ clamp, square ───┘
    the same position
    from the other side</code></pre><p>Two things in the picture are not obvious, and they are the whole design.<h2 id=two-views-of-one-board>Two views of one board</h2><p>The first is that the board goes in twice. Once as the side to move sees it, once as the opponent sees it, and the opponent’s view is the board flipped vertically with the colours swapped. Flipping a square is <code>square ^ 56</code>. The same 768 × 512 weights serve both views, so a white knight on g1 seen by white and a black knight on g8 seen by black are the same input and get the same treatment. The network does not have to learn chess twice, once per colour.<p>The feature index for a piece, from a viewer’s side, is three numbers packed together: whose piece it is relative to the viewer, what kind, and where.<pre class=giallo style=color:#d8dee9;background-color:#2e3440><code data-lang=rust><span class=giallo-l><span style=color:#616e88>// (colour relative to the viewer) × 384 + kind × 64 + square, with the</span></span>
 <span class=giallo-l><span style=color:#616e88>// board flipped for the viewer on the other side.</span></span>

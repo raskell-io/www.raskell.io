@@ -256,21 +256,23 @@
 &lt;h2 id=&quot;what-a-behaviour-diff-is&quot;&gt;What a behaviour diff is&lt;&#x2F;h2&gt;
 &lt;p&gt;A source diff tells you which text changed and leaves you to infer what the system will now do. A behaviour diff applies the same stimuli to both versions and shows you what it now does.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Two diffs&quot;&gt;Source diff                             Behaviour diff
-===========                             ==============
+═══════════                             ══════════════
 
-old text     new text                   same stimuli
-    \          &amp;#x2F;                          &amp;#x2F;      \
-     \        &amp;#x2F;                          v        v
-    changed lines                    old build   new build
-         |                               |        |
-         v                               v        v
-   a human reads and                  responses  responses
-   infers the behaviour                   \      &amp;#x2F;
-                                           v    v
-                                     changed behaviour
-                                             |
-                                             v
-                                  intended or not? (the oracle)&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+old text     new text                       same stimuli
+    │            │                                │
+    └─────┬──────┘                          ┌─────┴─────┐
+          ▼                                 ▼           ▼
+    changed lines                       old build   new build
+          │                                 │           │
+          ▼                                 ▼           ▼
+   a human reads and                    responses   responses
+   infers the behaviour                     │           │
+                                            └─────┬─────┘
+                                                  ▼
+                                          changed behaviour
+                                                  │
+                                                  ▼
+                                    intended or not? (the oracle)&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;An invented example, to show what it catches:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;stimulus: POST &#x2F;cart&#x2F;checkout   (captured session 8841)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;old:      200  order created   1 email    3 queries&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;

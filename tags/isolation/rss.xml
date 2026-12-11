@@ -87,33 +87,33 @@
 &lt;h2 id=&quot;the-mental-model&quot;&gt;The mental model&lt;&#x2F;h2&gt;
 &lt;p&gt;There are three boundaries you can put between an agent’s tool call and the host kernel. Stack them in your head before picking a vendor.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Three isolation boundaries for an agent tool call&quot;&gt;       host kernel
-       =================================================
-       |                                               |
-       |    +------------------+    +---------------+  |
-       |    |  Docker default  |    |  Hardened     |  |
-       |    |  ----------------|    |  Docker       |  |
-       |    |  shared kernel,  |    |  ----------   |  |
-       |    |  many caps,      |    |  no caps,     |  |
-       |    |  network on,     |    |  no net,      |  |
-       |    |  fs writable     |    |  ro fs        |  |
-       |    +------------------+    +---------------+  |
-       |             ^                       ^         |
-       |             |                       |         |
-       |    +--------+-----------------------+------+  |
-       |    |               gVisor (runsc)          |  |
-       |    |  user-space kernel intercepts the     |  |
-       |    |  syscall surface. host kernel sees    |  |
-       |    |  only a narrow subset.                |  |
-       |    +---------------------------------------+  |
-       |                       ^                       |
-       |                       |                       |
-       |    +------------------+--------------------+  |
-       |    |        Firecracker &amp;#x2F; Kata             |  |
-       |    |  separate Linux kernel per workload.  |  |
-       |    |  KVM is the boundary. host kernel is  |  |
-       |    |  one hypervisor call away.            |  |
-       |    +---------------------------------------+  |
-       =================================================
+       ═════════════════════════════════════════════════
+       │                                               │
+       │    ┌──────────────────┐    ┌───────────────┐  │
+       │    │  Docker default  │    │  Hardened     │  │
+       │    │  ────────────────│    │  Docker       │  │
+       │    │  shared kernel,  │    │  ──────────   │  │
+       │    │  many caps,      │    │  no caps,     │  │
+       │    │  network on,     │    │  no net,      │  │
+       │    │  fs writable     │    │  ro fs        │  │
+       │    └──────────────────┘    └───────────────┘  │
+       │             ▲                       ▲         │
+       │             │                       │         │
+       │    ┌────────┴───────────────────────┴──────┐  │
+       │    │               gVisor (runsc)          │  │
+       │    │  user-space kernel intercepts the     │  │
+       │    │  syscall surface. host kernel sees    │  │
+       │    │  only a narrow subset.                │  │
+       │    └───────────────────────────────────────┘  │
+       │                       ▲                       │
+       │                       │                       │
+       │    ┌──────────────────┴────────────────────┐  │
+       │    │        Firecracker &amp;#x2F; Kata             │  │
+       │    │  separate Linux kernel per workload.  │  │
+       │    │  KVM is the boundary. host kernel is  │  │
+       │    │  one hypervisor call away.            │  │
+       │    └───────────────────────────────────────┘  │
+       ═════════════════════════════════════════════════
                             host hardware&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Read it bottom-up. Firecracker and Kata give you the strongest isolation by giving the workload its own kernel and putting KVM between it and yours. gVisor gives you most of the same benefit with a lower operational cost by replacing the syscall surface with a user-space implementation. Hardened Docker is what you actually want at the laptop or small-team scale. Default Docker is fine for code you wrote and not for code the model wrote.&lt;&#x2F;p&gt;
 &lt;p&gt;Pick the layer that matches the workload. Stacking is allowed and often correct: hardened Docker plus gVisor is the usual production starting point for agent fleets.&lt;&#x2F;p&gt;
@@ -261,28 +261,29 @@
 &lt;p&gt;A CPU is designed for latency. It has a small number of powerful cores (8 to 128 on a modern server chip), each with deep pipelines, branch predictors, out-of-order execution engines, and large caches. Each core is optimized to execute a single thread of instructions as fast as possible. When your program says “if this, then that,” the CPU predicts which branch you will take and starts executing it before it knows the answer. When your program accesses memory, the CPU has three levels of cache to hide the latency of going to DRAM. The entire design optimizes for one thing: getting through a single sequence of instructions with minimal delay.&lt;&#x2F;p&gt;
 &lt;p&gt;A GPU is designed for throughput. It has thousands of small cores (16,384 CUDA cores on an H100), each simple, each capable of executing one instruction per clock, grouped into blocks that execute the same instruction on different data simultaneously. There is no branch predictor because all threads in a warp (a group of 32) execute the same instruction at the same time. If your program has a branch, both paths execute and the unwanted results are discarded. There is very little cache because the design assumes you are streaming through large data sets, not randomly accessing small ones. The entire design optimizes for one thing: doing the same operation on as many data points as possible simultaneously.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;CPU vs GPU architecture&quot;&gt;CPU (latency-optimized)                 GPU (throughput-optimized)
-========================                ============================
+═══════════════════════                 ══════════════════════════
 
-+---------+  +---------+               +--+--+--+--+--+--+--+--+--+
-| Core 0  |  | Core 1  |  ...  8-128   |  |  |  |  |  |  |  |  |  |
-| complex |  | complex |  cores        |  |  |  |  |  |  |  |  |  |
-| OoO exec|  | OoO exec|               |  |  |  |  |  |  |  |  |  |
-| branch  |  | branch  |               |  SM  |  |  SM  |  |  SM  |
-| predict |  | predict |               |  |  |  |  |  |  |  |  |  |
-+---------+  +---------+               |  |  |  |  |  |  |  |  |  |
-     |            |                     +--+--+--+--+--+--+--+--+--+
-+----+----+  +----+----+                      thousands of cores
-| L1  32K |  | L1  32K |                      simple, in-order
-+---------+  +---------+                      same instruction,
-+----+------------+----+                      different data
-|     L2  ~1 MB        |
-+-----------------------+               +---------------------------+
-|     L3  ~32 MB        |               |     HBM  ~80 GB          |
-+-----------------------+               |     ~3 TB&amp;#x2F;s bandwidth    |
-|     DRAM  ~512 GB     |               +---------------------------+
-|     ~100 GB&amp;#x2F;s         |
-+-----------------------+               One instruction, 16384 data
-                                        points at once
+┌─────────┐  ┌─────────┐                ┌────────┬────────┬────────┐
+│ Core 0  │  │ Core 1  │                │   SM   │   SM   │   SM   │
+│ complex │  │ complex │                │░░░░░░░░│░░░░░░░░│░░░░░░░░│
+│ OoO exec│  │ OoO exec│  ...           │░░░░░░░░│░░░░░░░░│░░░░░░░░│
+│ branch  │  │ branch  │  8 to 128      │░░░░░░░░│░░░░░░░░│░░░░░░░░│
+│ predict │  │ predict │  cores         └────────┴────────┴────────┘
+└────┬────┘  └────┬────┘                  thousands of cores,
+     │            │                       simple, in-order:
+┌────┴────┐  ┌────┴────┐                  same instruction,
+│ L1  32K │  │ L1  32K │                  different data
+└────┬────┘  └────┬────┘
+     │            │                     ┌──────────────────────────┐
+┌────┴────────────┴────┐                │ HBM  ~80 GB              │
+│ L2    ~1 MB          │                │ ~3 TB&amp;#x2F;s bandwidth        │
+├──────────────────────┤                └──────────────────────────┘
+│ L3    ~32 MB         │
+├──────────────────────┤                One instruction, 16384 data
+│ DRAM  ~512 GB        │                points at once
+│       ~100 GB&amp;#x2F;s      │
+└──────────────────────┘
+
 One instruction at a time,
 very fast&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;This difference is why matrix multiplication, the core operation in neural network inference, runs three orders of magnitude faster on a GPU. A matrix multiply is thousands of multiply-and-add operations on independent data points. The CPU executes them one at a time (or a few at a time with SIMD), fast but serial. The GPU executes thousands simultaneously, each on its own core. The CPU finishes one row while the GPU finishes the whole matrix.&lt;&#x2F;p&gt;
@@ -301,27 +302,27 @@ very fast&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;In a traditional OS, the primitive is a process: an isolated address space running a sequence of CPU instructions with access to file descriptors, network sockets, and memory. The scheduler gives each process time on the CPU. The kernel mediates access to shared resources.&lt;&#x2F;p&gt;
 &lt;p&gt;In an inference-native OS, the primitive would be a shard: an isolated execution context with dedicated GPU resources, its own VRAM partition, its own compute units, its own inference pipeline. The scheduler does not give shards time on the CPU. It gives them capacity on the GPU. The kernel does not mediate file descriptors. It mediates model weights, token streams, and attention contexts.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Traditional OS vs inference-native OS&quot;&gt;Traditional OS                          Inference-native OS
-=================                       ====================
+══════════════                          ═══════════════════
 
 Process A  Process B  Process C         Shard A    Shard B    Shard C
-   |          |          |                 |          |          |
-   v          v          v                 v          v          v
-+-------------------------------+    +-------------------------------+
-|     CPU scheduler             |    |     GPU scheduler             |
-|     (time-slicing)            |    |     (capacity-slicing)        |
-+-------------------------------+    +-------------------------------+
-   |          |          |                 |          |          |
-   v          v          v                 v          v          v
-+------+  +------+  +------+        +--------+  +--------+  +--------+
-| Core | | Core | | Core  |        | CU     | | CU      | | CU     |
-| 0    | | 1    | | 2     |        | slice  | | slice   | | slice  |
-+------+  +------+  +------+        +--------+  +--------+  +--------+
-                                          |          |          |
-   GPU is a peripheral                    v          v          v
-   called via ioctl&amp;#x2F;CUDA              +-------------------------------+
-                                      |     VRAM partitions           |
-                                      |     (isolated per shard)      |
-                                      +-------------------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+   │          │          │                 │          │          │
+   ▼          ▼          ▼                 ▼          ▼          ▼
+┌───────────────────────────────┐    ┌───────────────────────────────┐
+│     CPU scheduler             │    │     GPU scheduler             │
+│     (time-slicing)            │    │     (capacity-slicing)        │
+└──┬──────────┬──────────┬──────┘    └─────┬──────────┬──────────┬───┘
+   │          │          │                 │          │          │
+   ▼          ▼          ▼                 ▼          ▼          ▼
+┌─────┐    ┌─────┐    ┌─────┐          ┌───────┐  ┌───────┐  ┌───────┐
+│ Core│    │ Core│    │ Core│          │ CU    │  │ CU    │  │ CU    │
+│ 0   │    │ 1   │    │ 2   │          │ slice │  │ slice │  │ slice │
+└─────┘    └─────┘    └─────┘          └───┬───┘  └───┬───┘  └───┬───┘
+                                           │          │          │
+   GPU is a peripheral                     ▼          ▼          ▼
+   called via ioctl&amp;#x2F;CUDA              ┌───────────────────────────────┐
+                                      │     VRAM partitions           │
+                                      │     (isolated per shard)      │
+                                      └───────────────────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The analogy that keeps coming back to me is mainframes and timesharing. In the 1960s, computers were batch-processing machines. You submitted a job, waited, got results. Then Multics and later Unix introduced timesharing: multiple users, each with the illusion of having the whole machine, isolated from each other by the OS. The transition was not just a performance improvement. It was a conceptual shift in what the machine was for. It went from “a machine that runs one job at a time” to “a machine that runs many jobs concurrently, safely isolated.”&lt;&#x2F;p&gt;
 &lt;p&gt;We need the same transition for GPUs. Right now, GPU computing is in its batch-processing era. One workload gets the GPU (or a partition of it, managed by CUDA MPS or MIG), and isolation is an afterthought bolted on by the driver. The inference-native equivalent of timesharing would be an OS that treats GPU capacity the way Unix treats CPU time: a shared resource, securely partitioned, with each tenant unable to see or affect the others.&lt;&#x2F;p&gt;
 &lt;p&gt;The isolation model is the critical piece. In a traditional OS, processes are isolated by virtual memory on the CPU side. Two processes cannot read each other’s RAM because the page tables prevent it. The MMU (Memory Management Unit) enforces this in hardware. It is not a software convention. It is a physical guarantee.&lt;&#x2F;p&gt;
@@ -359,7 +360,7 @@ Explicit         Declarative       Post-language     Inference-native
 languages        languages         (AI-native        operating systems
 (Vera)           (Haskell + BHC)   targets)
 
-Reduce noise --&amp;gt; Change the   --&amp;gt;  Remove the   --&amp;gt;  Redesign the
+Reduce noise ──▶ Change the   ──▶  Remove the   ──▶  Redesign the
 in the loop      signal            layer             machine
 
 HOW, but         WHAT, verified    Intent to         Intent to

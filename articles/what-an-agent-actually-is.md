@@ -41,42 +41,42 @@ The architecture diagram for every agent ever shipped looks like this.
 *The agent loop*
 
 ```text
-                          +--------------+
-                          |    Goal      |
-                          | (user task)  |
-                          +-------+------+
-                                  |
-                                  v
-   +------------+         +---------------+         +------------+
-   |  Context   +-------->|     Model     |<--------+   Memory   |
-   | docs, env, |         | next action?  |         | (optional) |
-   | prior turns|         +-------+-------+         +------------+
-   +------------+                 |
-                                  | tool call
-                                  v
-                          +---------------+
-                          |   Tool        |
-                          | shell, http,  |
-                          | file, custom  |
-                          +-------+-------+
-                                  |
-                                  | result
-                                  v
-                          +---------------+
-                          |    Runtime    |
-                          | (where the    |
-                          |  side effect  |
-                          |  happens)     |
-                          +-------+-------+
-                                  |
-                                  v
-                       +----------+----------+
-                       | done? --no--> loop  |
-                       |   |                 |
-                       |  yes                |
-                       |   v                 |
-                       | return              |
-                       +---------------------+
+                          ┌──────────────┐
+                          │    Goal      │
+                          │ (user task)  │
+                          └───────┬──────┘
+                                  │
+                                  ▼
+   ┌────────────┐         ┌───────────────┐         ┌────────────┐
+   │  Context   ├────────▶│     Model     │◀────────┤   Memory   │
+   │ docs, env, │         │ next action?  │         │ (optional) │
+   │ prior turns│         └───────┬───────┘         └────────────┘
+   └────────────┘                 │
+                                  │ tool call
+                                  ▼
+                          ┌───────────────┐
+                          │   Tool        │
+                          │ shell, http,  │
+                          │ file, custom  │
+                          └───────┬───────┘
+                                  │
+                                  │ result
+                                  ▼
+                          ┌───────────────┐
+                          │    Runtime    │
+                          │ (where the    │
+                          │  side effect  │
+                          │  happens)     │
+                          └───────┬───────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │ done? ──no──▶ loop  │
+                       │   │                 │
+                       │  yes                │
+                       │   ▼                 │
+                       │ return              │
+                       └─────────────────────┘
 ```
 
 The diagram is small on purpose. Almost every post in this series will redraw it with one component opened up. Post two opens the runtime. Post three opens the tool. Post four opens the context. Post six opens the memory. Post seven opens the model. The capstone at the end of the series assembles all of them into a reference architecture.

@@ -224,35 +224,35 @@ The reframing I find most useful is to put the old pipeline next to the new one 
 
 ```text
 Old pipeline
-============
+════════════
 
-  source code  ->  compile  ->  binary  ->  run
+  source code  ─▶  compile  ─▶  binary  ─▶  run
 
 
 New pipeline
-============
+════════════
 
   intent
-    |
-    v
-  elaborate   --->  semantic artifact
-    |                (typed, content-addressed,
-    |                 effects explicit)
-    v
-  verify      --->  obligation graph
-    |                (proved | tested | runtime)
-    v
-  plan        --->  execution plan
-    |                (env pinned, target chosen,
-    |                 capabilities bounded)
-    v
-  lower       --->  Wasm | native | GPU | distributed
-    |
-    v
-  execute     --->  results
-    |
-    v
-  explain     --->  provenance graph
+    │
+    ▼
+  elaborate   ───▶  semantic artifact
+    │                (typed, content-addressed,
+    │                 effects explicit)
+    ▼
+  verify      ───▶  obligation graph
+    │                (proved │ tested │ runtime)
+    ▼
+  plan        ───▶  execution plan
+    │                (env pinned, target chosen,
+    │                 capabilities bounded)
+    ▼
+  lower       ───▶  Wasm │ native │ GPU │ distributed
+    │
+    ▼
+  execute     ───▶  results
+    │
+    ▼
+  explain     ───▶  provenance graph
 ```
 
 Every stage matters, and every stage has explicit outputs. Elaboration produces a fully grounded semantic artifact. Verification produces a graph of discharged and residual obligations. Planning produces a deterministic execution plan with a pinned environment and a capability set. Lowering produces target-specific code as one of several possible outputs. Execution produces results plus a provenance graph. Explanation reads the provenance graph and answers questions about why the system did what it did.

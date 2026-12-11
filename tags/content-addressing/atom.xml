@@ -296,35 +296,35 @@
 &lt;h2 id=&quot;from-compilers-to-meaning-engines&quot;&gt;From compilers to meaning engines&lt;&#x2F;h2&gt;
 &lt;p&gt;The reframing I find most useful is to put the old pipeline next to the new one and look at what changes.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;From compiler to meaning engine&quot;&gt;Old pipeline
-============
+════════════
 
-  source code  -&amp;gt;  compile  -&amp;gt;  binary  -&amp;gt;  run
+  source code  ─▶  compile  ─▶  binary  ─▶  run
 
 
 New pipeline
-============
+════════════
 
   intent
-    |
-    v
-  elaborate   ---&amp;gt;  semantic artifact
-    |                (typed, content-addressed,
-    |                 effects explicit)
-    v
-  verify      ---&amp;gt;  obligation graph
-    |                (proved | tested | runtime)
-    v
-  plan        ---&amp;gt;  execution plan
-    |                (env pinned, target chosen,
-    |                 capabilities bounded)
-    v
-  lower       ---&amp;gt;  Wasm | native | GPU | distributed
-    |
-    v
-  execute     ---&amp;gt;  results
-    |
-    v
-  explain     ---&amp;gt;  provenance graph&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+    │
+    ▼
+  elaborate   ───▶  semantic artifact
+    │                (typed, content-addressed,
+    │                 effects explicit)
+    ▼
+  verify      ───▶  obligation graph
+    │                (proved │ tested │ runtime)
+    ▼
+  plan        ───▶  execution plan
+    │                (env pinned, target chosen,
+    │                 capabilities bounded)
+    ▼
+  lower       ───▶  Wasm │ native │ GPU │ distributed
+    │
+    ▼
+  execute     ───▶  results
+    │
+    ▼
+  explain     ───▶  provenance graph&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Every stage matters, and every stage has explicit outputs. Elaboration produces a fully grounded semantic artifact. Verification produces a graph of discharged and residual obligations. Planning produces a deterministic execution plan with a pinned environment and a capability set. Lowering produces target-specific code as one of several possible outputs. Execution produces results plus a provenance graph. Explanation reads the provenance graph and answers questions about why the system did what it did.&lt;&#x2F;p&gt;
 &lt;p&gt;The execution trace becomes a first-class output, not a side effect. Today, a stack trace exists because something went wrong. In a meaning engine, an execution trace exists because something happened, and the system promises to be able to reconstruct it later.&lt;&#x2F;p&gt;
 &lt;p&gt;The compiler does not disappear. It moves. It becomes one stage of a larger pipeline, and the pipeline is what people interact with.&lt;&#x2F;p&gt;

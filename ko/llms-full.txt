@@ -160,6 +160,8 @@ Code Mode, 그리고 6월에 들어온 동적 워크플로는 하네스가 자�
 첫 번째 [Shiioo](https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management/)는 회사를 모델로 삼았습니다. 스킬 파일을 가진 직원으로서의 에이전트, 스쿼드와 리드, 메시지로 하는 조율, 그리고 그 아래에 제가 쓴 워크플로 엔진이었습니다. 그것은 하네스이자 프레임워크이자 플랫폼이었고, 어느 것도 잘하지 못했습니다. [두 번째](https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab/)는 한 결정 기록에서 출발했고, 그 일부는 이렇습니다.
 
 > 하네스가 주된 직원입니다. Claude Code와 Codex는 노드에서 하위 프로세스로 돌며, 헤드리스 / JSON 인터페이스나 Agent Client Protocol을 통해 구동되고, Shiioo는 그 단계를 이벤트로 기록하며 그들의 권한 요청을 Shiioo의 규칙으로 보냅니다.
+>
+> — Shiioo's decision record
 
 그것이 드는 이유는 실용적입니다. 제 역량은 구독에 있고, 구독은 벤더 자신의 프로그램을 통해서만 작동합니다. 그리고 그 프로그램들은 “Shiioo 쪽에서 아무 일도 하지 않아도 나아집니다”. 새 Shiioo의 직원 한 명은 다섯 줄입니다.
 
@@ -3660,9 +3662,11 @@ translation_of: https://raskell.io/articles/the-original-data-company/
 
 오늘날 그 기록이 어떻게 만들어지는지는 들리는 것만큼 신비롭지 않고, 대부분의 사람들이 생각하는 것만큼 공개적이지도 않습니다. 2014년 영란은행은 분기 회보(Quarterly Bulletin)에 짧은 글 [“Money creation in the modern economy”](https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy)(현대 경제에서의 화폐 창출)를 실었습니다. 현대 경제에서 돈의 대부분은 은행 예금의 형태를 띠며, 그 예금이 만들어지는 주된 방식은 시중 은행의 대출이라는 설명이었습니다. 스위스의 경제학자 [Mathias Binswanger](https://www.fhnw.ch/de/personen/mathias-binswanger)는 그 결과를 다룬 책 한 권을 썼습니다. *Geld aus dem Nichts*(무에서 나온 돈, 2015)입니다. 시중 은행이 어떻게 돈을 만드는지 다루는 첫 장은 모든 것을 말해 주는 제목 아래에서 시작합니다. “금융 중개자로서의 은행이라는 잘못된 관념”(*"Die falsche Vorstellung von Banken als Finanzintermediäre"*)입니다. 저널리스트 Paul Schreyer는 *Wer regiert das Geld?*(누가 돈을 다스리는가?, 2016)에서 이 주장을 더 밀고 나갑니다.
 
-> 한 사회의 모든 결정권과 주권은 두 가지 단순한 질문으로 귀결된다. 누가 돈을 만들어도 되는가? 그리고 누가 그 쓰임을 결정하는가?
+> Alle Entscheidungsgewalt und Souveränität einer Gesellschaft läuft auf zwei simple Fragen hinaus: Wer darf das Geld erschaffen? Und wer entscheidet über seine Verwendung?
 >
-> *Alle Entscheidungsgewalt und Souveränität einer Gesellschaft läuft auf zwei simple Fragen hinaus: Wer darf das Geld erschaffen? Und wer entscheidet über seine Verwendung?*
+> *한 사회의 모든 결정권과 주권은 두 가지 단순한 질문으로 귀결된다. 누가 돈을 만들어도 되는가? 그리고 누가 그 쓰임을 결정하는가?*
+>
+> — Paul Schreyer, *Wer regiert das Geld?*, 2016
 
 이것이 국가와 민주주의에 무엇을 뜻하는지를 두고 크고 뜨거운 논쟁이 있습니다. 저는 그 논쟁이 중요하다고 생각하지만, 여기서의 주제는 아닙니다. 제게 필요한 요점은 더 단순합니다. 금융 산업의 가장 기본적인 상품조차 추상화이며, 세심하게 유지되는 신뢰의 기록이라는 점입니다.
 
@@ -3884,6 +3888,8 @@ translation_of: https://raskell.io/articles/the-river-and-the-canal/
 저는 Sebastian Mallaby(서배스천 맬러비)의 『무한 기계』(*The Infinity Machine*)를 읽고 있습니다. Demis Hassabis(데미스 허사비스)와 DeepMind에 관한 책으로, [이곳에 서평을 썼습니다](https://raskell.io/articles/win-everything-control-no-one/). 13장에서 바둑과 체스의 승리 이후 DeepMind는 스타크래프트 II로 눈을 돌리고, 맬러비는 그것이 왜 다른 종류의 문제였는지 이렇게 설명합니다.
 
 > 스타크래프트는 보드게임이라기보다 인간이 삶을 경험하는 방식에 가깝다. 선택과 하위 선택이 끊임없이 이어지는 흐름이며, 어떤 것은 장기적인 계획을, 어떤 것은 더 즉각적인 대응을 필요로 하고, 그 모든 것이 불완전한 정보라는 안개 때문에 더욱 당혹스러워진다.
+>
+> — Sebastian Mallaby, *The Infinity Machine*, chapter 13
 
 체스는 존재하는 가장 순수한 닫힌 게임입니다. 판 전체가 보이고, 규칙은 결코 바뀌지 않으며, 수는 번갈아 두어지고, 끝은 정의되어 있습니다. 체크메이트이거나 무승부입니다. 일어날 수 있는 모든 일은 원리상 미리 알려져 있습니다. 스타크래프트는 그 반대입니다. 여러분은 자기 유닛이 보는 것만 볼 수 있고, 나머지는 말 그대로 [전장의 안개(fog of war)](https://en.wikipedia.org/wiki/Fog_of_war)라고 불립니다. 무엇도 여러분의 차례를 기다려 주지 않으며, 무엇이 승리인지는 상대가 지금 이 순간 무엇을 하고 있는지에 달려 있습니다. DeepMind는 결국 [AlphaStar](https://en.wikipedia.org/wiki/AlphaStar_(software))를 만들었고, 맬러비의 설명에 따르면 AlphaStar는 2019년 10월까지 순위에 오른 인간 플레이어를 상대로 99.8퍼센트의 게임에서 이겼습니다. 하지만 그러려면 다른 종류의 기계가 필요했습니다. 알려진 트리를 탐색하는 기계가 아니라, 불확실성 속에서 행동하는 법을 배운 기계였습니다.
 
@@ -4555,42 +4561,42 @@ translation_of: https://raskell.io/articles/what-an-agent-actually-is/
 *The agent loop*
 
 ```text
-                          +--------------+
-                          |    Goal      |
-                          | (user task)  |
-                          +-------+------+
-                                  |
-                                  v
-   +------------+         +---------------+         +------------+
-   |  Context   +-------->|     Model     |<--------+   Memory   |
-   | docs, env, |         | next action?  |         | (optional) |
-   | prior turns|         +-------+-------+         +------------+
-   +------------+                 |
-                                  | tool call
-                                  v
-                          +---------------+
-                          |   Tool        |
-                          | shell, http,  |
-                          | file, custom  |
-                          +-------+-------+
-                                  |
-                                  | result
-                                  v
-                          +---------------+
-                          |    Runtime    |
-                          | (where the    |
-                          |  side effect  |
-                          |  happens)     |
-                          +-------+-------+
-                                  |
-                                  v
-                       +----------+----------+
-                       | done? --no--> loop  |
-                       |   |                 |
-                       |  yes                |
-                       |   v                 |
-                       | return              |
-                       +---------------------+
+                          ┌──────────────┐
+                          │    Goal      │
+                          │ (user task)  │
+                          └───────┬──────┘
+                                  │
+                                  ▼
+   ┌────────────┐         ┌───────────────┐         ┌────────────┐
+   │  Context   ├────────▶│     Model     │◀────────┤   Memory   │
+   │ docs, env, │         │ next action?  │         │ (optional) │
+   │ prior turns│         └───────┬───────┘         └────────────┘
+   └────────────┘                 │
+                                  │ tool call
+                                  ▼
+                          ┌───────────────┐
+                          │   Tool        │
+                          │ shell, http,  │
+                          │ file, custom  │
+                          └───────┬───────┘
+                                  │
+                                  │ result
+                                  ▼
+                          ┌───────────────┐
+                          │    Runtime    │
+                          │ (where the    │
+                          │  side effect  │
+                          │  happens)     │
+                          └───────┬───────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │ done? ──no──▶ loop  │
+                       │   │                 │
+                       │  yes                │
+                       │   ▼                 │
+                       │ return              │
+                       └─────────────────────┘
 ```
 
 다이어그램은 일부러 작게 그렸습니다. 이 시리즈의 거의 모든 글은 이 그림을 다시 그리면서 구성 요소 하나를 열어 볼 것입니다. 두 번째 글은 런타임을 엽니다. 세 번째 글은 도구를 엽니다. 네 번째 글은 컨텍스트를 엽니다. 여섯 번째 글은 메모리를 엽니다. 일곱 번째 글은 모델을 엽니다. 시리즈 끝의 마무리 글은 이 모두를 하나의 레퍼런스 아키텍처로 조립합니다.
@@ -5106,18 +5112,18 @@ HackerNews는 지금도 베이 에어리어, 기술, 과학, 그리고 밤사이
 *Explicit language feedback loop*
 
 ```text
-+-------+     prompt      +-------+    explicit     +-----------+
-| Human | ------------->  |  LLM  | ------------->  | Verifying |
-+-------+                 +-------+    source       | Compiler  |
-                             ^                      +-----------+
-                             |                           |
-                             |   structured error        |
-                             |   + suggested fix         |
-                             +---------------------------+
-                                                         |
+┌───────┐     prompt      ┌───────┐    explicit     ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Verifying │
+└───────┘                 └───────┘    source       │ Compiler  │
+                             ▲                      └───────────┘
+                             │                           │
+                             │   structured error        │
+                             │   + suggested fix         │
+                             └───────────────────────────┤
+                                                         │
                                                     verified
-                                                         |
-                                                         v
+                                                         │
+                                                         ▼
                                                   [correct program]
 ```
 
@@ -5206,18 +5212,18 @@ Procedural (Vera, Python, Go)          Declarative (Haskell)
 *Type-driven proof pipeline*
 
 ```text
-+-------+     prompt      +-------+   type sigs      +-----------+
-| Human | ------------->  |  LLM  | ------------->    | Compiler  |
-+-------+                 +-------+   pure exprs      +-----------+
-                                                           |
-                                                      types align?
-                                                        /      \
-                                                      yes       no
-                                                      |          |
-                                                      v          v
-                                              [proven correct]  [precise type error:
-                                                                 "Expected LogEntry,
-                                                                  got String at ...]
+┌───────┐     prompt      ┌───────┐    type sigs    ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Compiler  │
+└───────┘                 └───────┘   pure exprs    └─────┬─────┘
+                                                          │
+                                                    types align?
+                                                          │
+                                                ┌─────────┴─────────┐
+                                                │ yes               │ no
+                                                ▼                   ▼
+                                         [proven correct]   [precise type error:
+                                                             "Expected LogEntry,
+                                                              got String at ...]
 ```
 
 순조로운 경로에서는 피드백 루프가 필요 없습니다. 타입이 맞으면, 타입 시스템이 추적하는 속성에 관한 한 그 프로그램은 구성상 올바릅니다(correct by construction). 컴파일러는 모델과 함께 반복하고 있는 것이 아닙니다. 증명을 검사하고 있는 것입니다.
@@ -5297,7 +5303,9 @@ human intent → prompt → LLM → x86/ARM directly → CPU
 
 이것이 추측처럼 들린다면, 이번 주에 일어난 일을 생각해 보십시오. Anthropic은 AWS, Apple, Google, Microsoft, NVIDIA, CrowdStrike, Palo Alto Networks, Linux Foundation 등이 참여하는 연합인 [Project Glasswing](https://www.anthropic.com/glasswing)을 발표했습니다. AI를 활용해 세계에서 가장 중요한 소프트웨어를 지키기 위해 결성된 연합입니다. Anthropic의 CEO Dario Amodei는 이렇게 분명히 말했습니다.
 
-> “AI 모델은 소프트웨어 취약점을 찾아내고 악용하는 데 있어 가장 숙련된 인간을 제외한 모두를 능가할 수 있는 수준의 코딩 능력에 도달했습니다.”
+> AI 모델은 소프트웨어 취약점을 찾아내고 악용하는 데 있어 가장 숙련된 인간을 제외한 모두를 능가할 수 있는 수준의 코딩 능력에 도달했습니다.
+>
+> — [Dario Amodei, announcing Project Glasswing](https://www.anthropic.com/glasswing)
 
 그가 제시한 증거는 이것이었습니다. “OpenBSD에서 27년 동안 존재해 온 버그를 찾았습니다.”
 
@@ -5316,8 +5324,8 @@ AI가 기계가 실행할 코드를 생성하고 인간은 아무도 그것을 �
 ```text
 Phase two:
 human intent → prompt → AI → dense symbolic bytecode → AI-native VM
-                               (opaque to humans,         |
-                                optimized for machine     v
+                               (opaque to humans,         │
+                                optimized for machine     ▼
                                 generation + execution)  [result]
 ```
 
@@ -5347,7 +5355,7 @@ Explicit           Declarative           Post-language
 languages          languages             (AI-native targets)
 (Vera)             (Haskell + BHC)
 
-Reduce noise  -->  Change the signal --> Remove the layer
+Reduce noise  ──▶  Change the signal ──▶ Remove the layer
 in the loop        entirely              entirely
 
 HOW, but           WHAT, verified        Intent to

@@ -612,33 +612,33 @@ on the leak, the name PHP2Shell and the attempts seen afterwards.&lt;&#x2F;li&gt
 &lt;h2 id=&quot;the-mental-model&quot;&gt;The mental model&lt;&#x2F;h2&gt;
 &lt;p&gt;There are three boundaries you can put between an agent’s tool call and the host kernel. Stack them in your head before picking a vendor.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Three isolation boundaries for an agent tool call&quot;&gt;       host kernel
-       =================================================
-       |                                               |
-       |    +------------------+    +---------------+  |
-       |    |  Docker default  |    |  Hardened     |  |
-       |    |  ----------------|    |  Docker       |  |
-       |    |  shared kernel,  |    |  ----------   |  |
-       |    |  many caps,      |    |  no caps,     |  |
-       |    |  network on,     |    |  no net,      |  |
-       |    |  fs writable     |    |  ro fs        |  |
-       |    +------------------+    +---------------+  |
-       |             ^                       ^         |
-       |             |                       |         |
-       |    +--------+-----------------------+------+  |
-       |    |               gVisor (runsc)          |  |
-       |    |  user-space kernel intercepts the     |  |
-       |    |  syscall surface. host kernel sees    |  |
-       |    |  only a narrow subset.                |  |
-       |    +---------------------------------------+  |
-       |                       ^                       |
-       |                       |                       |
-       |    +------------------+--------------------+  |
-       |    |        Firecracker &amp;#x2F; Kata             |  |
-       |    |  separate Linux kernel per workload.  |  |
-       |    |  KVM is the boundary. host kernel is  |  |
-       |    |  one hypervisor call away.            |  |
-       |    +---------------------------------------+  |
-       =================================================
+       ═════════════════════════════════════════════════
+       │                                               │
+       │    ┌──────────────────┐    ┌───────────────┐  │
+       │    │  Docker default  │    │  Hardened     │  │
+       │    │  ────────────────│    │  Docker       │  │
+       │    │  shared kernel,  │    │  ──────────   │  │
+       │    │  many caps,      │    │  no caps,     │  │
+       │    │  network on,     │    │  no net,      │  │
+       │    │  fs writable     │    │  ro fs        │  │
+       │    └──────────────────┘    └───────────────┘  │
+       │             ▲                       ▲         │
+       │             │                       │         │
+       │    ┌────────┴───────────────────────┴──────┐  │
+       │    │               gVisor (runsc)          │  │
+       │    │  user-space kernel intercepts the     │  │
+       │    │  syscall surface. host kernel sees    │  │
+       │    │  only a narrow subset.                │  │
+       │    └───────────────────────────────────────┘  │
+       │                       ▲                       │
+       │                       │                       │
+       │    ┌──────────────────┴────────────────────┐  │
+       │    │        Firecracker &amp;#x2F; Kata             │  │
+       │    │  separate Linux kernel per workload.  │  │
+       │    │  KVM is the boundary. host kernel is  │  │
+       │    │  one hypervisor call away.            │  │
+       │    └───────────────────────────────────────┘  │
+       ═════════════════════════════════════════════════
                             host hardware&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Read it bottom-up. Firecracker and Kata give you the strongest isolation by giving the workload its own kernel and putting KVM between it and yours. gVisor gives you most of the same benefit with a lower operational cost by replacing the syscall surface with a user-space implementation. Hardened Docker is what you actually want at the laptop or small-team scale. Default Docker is fine for code you wrote and not for code the model wrote.&lt;&#x2F;p&gt;
 &lt;p&gt;Pick the layer that matches the workload. Stacking is allowed and often correct: hardened Docker plus gVisor is the usual production starting point for agent fleets.&lt;&#x2F;p&gt;

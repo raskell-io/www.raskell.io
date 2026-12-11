@@ -43,42 +43,42 @@ translation_of: https://raskell.io/articles/what-an-agent-actually-is/
 *The agent loop*
 
 ```text
-                          +--------------+
-                          |    Goal      |
-                          | (user task)  |
-                          +-------+------+
-                                  |
-                                  v
-   +------------+         +---------------+         +------------+
-   |  Context   +-------->|     Model     |<--------+   Memory   |
-   | docs, env, |         | next action?  |         | (optional) |
-   | prior turns|         +-------+-------+         +------------+
-   +------------+                 |
-                                  | tool call
-                                  v
-                          +---------------+
-                          |   Tool        |
-                          | shell, http,  |
-                          | file, custom  |
-                          +-------+-------+
-                                  |
-                                  | result
-                                  v
-                          +---------------+
-                          |    Runtime    |
-                          | (where the    |
-                          |  side effect  |
-                          |  happens)     |
-                          +-------+-------+
-                                  |
-                                  v
-                       +----------+----------+
-                       | done? --no--> loop  |
-                       |   |                 |
-                       |  yes                |
-                       |   v                 |
-                       | return              |
-                       +---------------------+
+                          ┌──────────────┐
+                          │    Goal      │
+                          │ (user task)  │
+                          └───────┬──────┘
+                                  │
+                                  ▼
+   ┌────────────┐         ┌───────────────┐         ┌────────────┐
+   │  Context   ├────────▶│     Model     │◀────────┤   Memory   │
+   │ docs, env, │         │ next action?  │         │ (optional) │
+   │ prior turns│         └───────┬───────┘         └────────────┘
+   └────────────┘                 │
+                                  │ tool call
+                                  ▼
+                          ┌───────────────┐
+                          │   Tool        │
+                          │ shell, http,  │
+                          │ file, custom  │
+                          └───────┬───────┘
+                                  │
+                                  │ result
+                                  ▼
+                          ┌───────────────┐
+                          │    Runtime    │
+                          │ (where the    │
+                          │  side effect  │
+                          │  happens)     │
+                          └───────┬───────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │ done? ──no──▶ loop  │
+                       │   │                 │
+                       │  yes                │
+                       │   ▼                 │
+                       │ return              │
+                       └─────────────────────┘
 ```
 
 这张图故意画得很小。这个系列几乎每一篇都会重画它，并展开其中一个组件。第二篇展开运行时。第三篇展开工具。第四篇展开上下文。第六篇展开记忆。第七篇展开模型。系列末尾的收官篇把它们全部组装成一套参考架构。

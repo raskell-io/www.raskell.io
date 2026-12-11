@@ -41,33 +41,33 @@ A tool layer has three pieces. The model picks. The registry resolves. The handl
 *The tool layer of an agent*
 
 ```text
-                +-------------------+
-                |      Model        |
-                | "I want to call   |
-                |  fs_read with     |
-                |  path=/etc/hosts" |
-                +---------+---------+
-                          |
-                          | tool_use block
-                          v
-                +-------------------+         schema list
-                |  Tool registry    | <-----  the model sees
-                | name -> handler   |
-                +---------+---------+
-                          |
-                          | dispatch
-                          v
-                +-------------------+
-                |     Handler       |
-                | side effect runs  |
-                | (in the sandbox)  |
-                +---------+---------+
-                          |
-                          | { ok, value | error }
-                          v
-                +-------------------+
-                |  tool_result      | --->  back into context
-                +-------------------+
+                ┌───────────────────┐
+                │      Model        │
+                │ "I want to call   │
+                │  fs_read with     │
+                │  path=/etc/hosts" │
+                └─────────┬─────────┘
+                          │
+                          │ tool_use block
+                          ▼
+                ┌───────────────────┐         schema list
+                │  Tool registry    │ ◀─────  the model sees
+                │ name ─▶ handler   │
+                └─────────┬─────────┘
+                          │
+                          │ dispatch
+                          ▼
+                ┌───────────────────┐
+                │     Handler       │
+                │ side effect runs  │
+                │ (in the sandbox)  │
+                └─────────┬─────────┘
+                          │
+                          │ { ok, value | error }
+                          ▼
+                ┌───────────────────┐
+                │  tool_result      │ ───▶  back into context
+                └───────────────────┘
 ```
 
 What the model sees and what the handler runs are decoupled. The model sees a name, a description, and a JSON schema for inputs. The handler sees parsed arguments and returns a result string. The registry is the seam. Every tool engineering decision in this post is about that seam.

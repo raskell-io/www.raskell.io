@@ -99,9 +99,12 @@
 &lt;h2 id=&quot;what-the-platform-keeps&quot;&gt;What the platform keeps&lt;&#x2F;h2&gt;
 &lt;p&gt;If the loop is rented, what is left to build? Everything a harness cannot give itself, because it would have to be trusted to police its own work. I arrived at this list by building the wrong thing first.&lt;&#x2F;p&gt;
 &lt;p&gt;The first &lt;a href=&quot;&#x2F;articles&#x2F;what-sixteen-ai-agents-taught-me-about-management&#x2F;&quot;&gt;Shiioo&lt;&#x2F;a&gt; modelled a company: agents as employees with skills files, squads and leads, coordinating through messages, on top of a workflow engine I wrote. It was a harness, a framework and a platform at once, and none of them well. The &lt;a href=&quot;&#x2F;articles&#x2F;shiioo-reimagined-and-a-home-ai-lab&#x2F;&quot;&gt;second&lt;&#x2F;a&gt; started from a decision record that reads, in part:&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Harnesses are the primary employees. Claude Code and Codex run as subprocesses on a node, driven through their headless &#x2F; JSON interfaces or the Agent Client Protocol, with Shiioo recording their steps as events and routing their permission requests through Shiioo’s rules.&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote&gt;&lt;p&gt;Harnesses are the primary employees. Claude Code and Codex run as subprocesses on a node, driven through their headless &#x2F; JSON interfaces or the Agent Client Protocol, with Shiioo recording their steps as events and routing their permission requests through Shiioo’s rules.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;Shiioo’s decision record&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;The reasons it gives are practical ones. My capacity is in subscriptions, which only work through the vendors’ own programs. And those programs &lt;em&gt;“improve without any work on Shiioo’s side”&lt;&#x2F;em&gt;. An employee in the new Shiioo is five lines:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;[[&lt;&#x2F;span&gt;&lt;span&gt;employees&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;]]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;name&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; = &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;sango&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
@@ -882,21 +885,23 @@
 &lt;h2 id=&quot;what-a-behaviour-diff-is&quot;&gt;What a behaviour diff is&lt;&#x2F;h2&gt;
 &lt;p&gt;A source diff tells you which text changed and leaves you to infer what the system will now do. A behaviour diff applies the same stimuli to both versions and shows you what it now does.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Two diffs&quot;&gt;Source diff                             Behaviour diff
-===========                             ==============
+═══════════                             ══════════════
 
-old text     new text                   same stimuli
-    \          &amp;#x2F;                          &amp;#x2F;      \
-     \        &amp;#x2F;                          v        v
-    changed lines                    old build   new build
-         |                               |        |
-         v                               v        v
-   a human reads and                  responses  responses
-   infers the behaviour                   \      &amp;#x2F;
-                                           v    v
-                                     changed behaviour
-                                             |
-                                             v
-                                  intended or not? (the oracle)&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+old text     new text                       same stimuli
+    │            │                                │
+    └─────┬──────┘                          ┌─────┴─────┐
+          ▼                                 ▼           ▼
+    changed lines                       old build   new build
+          │                                 │           │
+          ▼                                 ▼           ▼
+   a human reads and                    responses   responses
+   infers the behaviour                     │           │
+                                            └─────┬─────┘
+                                                  ▼
+                                          changed behaviour
+                                                  │
+                                                  ▼
+                                    intended or not? (the oracle)&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;An invented example, to show what it catches:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;stimulus: POST &#x2F;cart&#x2F;checkout   (captured session 8841)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;old:      200  order created   1 email    3 queries&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
@@ -1669,35 +1674,35 @@ old text     new text                   same stimuli
 &lt;h2 id=&quot;from-compilers-to-meaning-engines&quot;&gt;From compilers to meaning engines&lt;&#x2F;h2&gt;
 &lt;p&gt;The reframing I find most useful is to put the old pipeline next to the new one and look at what changes.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;From compiler to meaning engine&quot;&gt;Old pipeline
-============
+════════════
 
-  source code  -&amp;gt;  compile  -&amp;gt;  binary  -&amp;gt;  run
+  source code  ─▶  compile  ─▶  binary  ─▶  run
 
 
 New pipeline
-============
+════════════
 
   intent
-    |
-    v
-  elaborate   ---&amp;gt;  semantic artifact
-    |                (typed, content-addressed,
-    |                 effects explicit)
-    v
-  verify      ---&amp;gt;  obligation graph
-    |                (proved | tested | runtime)
-    v
-  plan        ---&amp;gt;  execution plan
-    |                (env pinned, target chosen,
-    |                 capabilities bounded)
-    v
-  lower       ---&amp;gt;  Wasm | native | GPU | distributed
-    |
-    v
-  execute     ---&amp;gt;  results
-    |
-    v
-  explain     ---&amp;gt;  provenance graph&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+    │
+    ▼
+  elaborate   ───▶  semantic artifact
+    │                (typed, content-addressed,
+    │                 effects explicit)
+    ▼
+  verify      ───▶  obligation graph
+    │                (proved │ tested │ runtime)
+    ▼
+  plan        ───▶  execution plan
+    │                (env pinned, target chosen,
+    │                 capabilities bounded)
+    ▼
+  lower       ───▶  Wasm │ native │ GPU │ distributed
+    │
+    ▼
+  execute     ───▶  results
+    │
+    ▼
+  explain     ───▶  provenance graph&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Every stage matters, and every stage has explicit outputs. Elaboration produces a fully grounded semantic artifact. Verification produces a graph of discharged and residual obligations. Planning produces a deterministic execution plan with a pinned environment and a capability set. Lowering produces target-specific code as one of several possible outputs. Execution produces results plus a provenance graph. Explanation reads the provenance graph and answers questions about why the system did what it did.&lt;&#x2F;p&gt;
 &lt;p&gt;The execution trace becomes a first-class output, not a side effect. Today, a stack trace exists because something went wrong. In a meaning engine, an execution trace exists because something happened, and the system promises to be able to reconstruct it later.&lt;&#x2F;p&gt;
 &lt;p&gt;The compiler does not disappear. It moves. It becomes one stage of a larger pipeline, and the pipeline is what people interact with.&lt;&#x2F;p&gt;
@@ -1818,28 +1823,29 @@ the current stack&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;A CPU is designed for latency. It has a small number of powerful cores (8 to 128 on a modern server chip), each with deep pipelines, branch predictors, out-of-order execution engines, and large caches. Each core is optimized to execute a single thread of instructions as fast as possible. When your program says “if this, then that,” the CPU predicts which branch you will take and starts executing it before it knows the answer. When your program accesses memory, the CPU has three levels of cache to hide the latency of going to DRAM. The entire design optimizes for one thing: getting through a single sequence of instructions with minimal delay.&lt;&#x2F;p&gt;
 &lt;p&gt;A GPU is designed for throughput. It has thousands of small cores (16,384 CUDA cores on an H100), each simple, each capable of executing one instruction per clock, grouped into blocks that execute the same instruction on different data simultaneously. There is no branch predictor because all threads in a warp (a group of 32) execute the same instruction at the same time. If your program has a branch, both paths execute and the unwanted results are discarded. There is very little cache because the design assumes you are streaming through large data sets, not randomly accessing small ones. The entire design optimizes for one thing: doing the same operation on as many data points as possible simultaneously.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;CPU vs GPU architecture&quot;&gt;CPU (latency-optimized)                 GPU (throughput-optimized)
-========================                ============================
+═══════════════════════                 ══════════════════════════
 
-+---------+  +---------+               +--+--+--+--+--+--+--+--+--+
-| Core 0  |  | Core 1  |  ...  8-128   |  |  |  |  |  |  |  |  |  |
-| complex |  | complex |  cores        |  |  |  |  |  |  |  |  |  |
-| OoO exec|  | OoO exec|               |  |  |  |  |  |  |  |  |  |
-| branch  |  | branch  |               |  SM  |  |  SM  |  |  SM  |
-| predict |  | predict |               |  |  |  |  |  |  |  |  |  |
-+---------+  +---------+               |  |  |  |  |  |  |  |  |  |
-     |            |                     +--+--+--+--+--+--+--+--+--+
-+----+----+  +----+----+                      thousands of cores
-| L1  32K |  | L1  32K |                      simple, in-order
-+---------+  +---------+                      same instruction,
-+----+------------+----+                      different data
-|     L2  ~1 MB        |
-+-----------------------+               +---------------------------+
-|     L3  ~32 MB        |               |     HBM  ~80 GB          |
-+-----------------------+               |     ~3 TB&amp;#x2F;s bandwidth    |
-|     DRAM  ~512 GB     |               +---------------------------+
-|     ~100 GB&amp;#x2F;s         |
-+-----------------------+               One instruction, 16384 data
-                                        points at once
+┌─────────┐  ┌─────────┐                ┌────────┬────────┬────────┐
+│ Core 0  │  │ Core 1  │                │   SM   │   SM   │   SM   │
+│ complex │  │ complex │                │░░░░░░░░│░░░░░░░░│░░░░░░░░│
+│ OoO exec│  │ OoO exec│  ...           │░░░░░░░░│░░░░░░░░│░░░░░░░░│
+│ branch  │  │ branch  │  8 to 128      │░░░░░░░░│░░░░░░░░│░░░░░░░░│
+│ predict │  │ predict │  cores         └────────┴────────┴────────┘
+└────┬────┘  └────┬────┘                  thousands of cores,
+     │            │                       simple, in-order:
+┌────┴────┐  ┌────┴────┐                  same instruction,
+│ L1  32K │  │ L1  32K │                  different data
+└────┬────┘  └────┬────┘
+     │            │                     ┌──────────────────────────┐
+┌────┴────────────┴────┐                │ HBM  ~80 GB              │
+│ L2    ~1 MB          │                │ ~3 TB&amp;#x2F;s bandwidth        │
+├──────────────────────┤                └──────────────────────────┘
+│ L3    ~32 MB         │
+├──────────────────────┤                One instruction, 16384 data
+│ DRAM  ~512 GB        │                points at once
+│       ~100 GB&amp;#x2F;s      │
+└──────────────────────┘
+
 One instruction at a time,
 very fast&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;This difference is why matrix multiplication, the core operation in neural network inference, runs three orders of magnitude faster on a GPU. A matrix multiply is thousands of multiply-and-add operations on independent data points. The CPU executes them one at a time (or a few at a time with SIMD), fast but serial. The GPU executes thousands simultaneously, each on its own core. The CPU finishes one row while the GPU finishes the whole matrix.&lt;&#x2F;p&gt;
@@ -1858,27 +1864,27 @@ very fast&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;In a traditional OS, the primitive is a process: an isolated address space running a sequence of CPU instructions with access to file descriptors, network sockets, and memory. The scheduler gives each process time on the CPU. The kernel mediates access to shared resources.&lt;&#x2F;p&gt;
 &lt;p&gt;In an inference-native OS, the primitive would be a shard: an isolated execution context with dedicated GPU resources, its own VRAM partition, its own compute units, its own inference pipeline. The scheduler does not give shards time on the CPU. It gives them capacity on the GPU. The kernel does not mediate file descriptors. It mediates model weights, token streams, and attention contexts.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Traditional OS vs inference-native OS&quot;&gt;Traditional OS                          Inference-native OS
-=================                       ====================
+══════════════                          ═══════════════════
 
 Process A  Process B  Process C         Shard A    Shard B    Shard C
-   |          |          |                 |          |          |
-   v          v          v                 v          v          v
-+-------------------------------+    +-------------------------------+
-|     CPU scheduler             |    |     GPU scheduler             |
-|     (time-slicing)            |    |     (capacity-slicing)        |
-+-------------------------------+    +-------------------------------+
-   |          |          |                 |          |          |
-   v          v          v                 v          v          v
-+------+  +------+  +------+        +--------+  +--------+  +--------+
-| Core | | Core | | Core  |        | CU     | | CU      | | CU     |
-| 0    | | 1    | | 2     |        | slice  | | slice   | | slice  |
-+------+  +------+  +------+        +--------+  +--------+  +--------+
-                                          |          |          |
-   GPU is a peripheral                    v          v          v
-   called via ioctl&amp;#x2F;CUDA              +-------------------------------+
-                                      |     VRAM partitions           |
-                                      |     (isolated per shard)      |
-                                      +-------------------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+   │          │          │                 │          │          │
+   ▼          ▼          ▼                 ▼          ▼          ▼
+┌───────────────────────────────┐    ┌───────────────────────────────┐
+│     CPU scheduler             │    │     GPU scheduler             │
+│     (time-slicing)            │    │     (capacity-slicing)        │
+└──┬──────────┬──────────┬──────┘    └─────┬──────────┬──────────┬───┘
+   │          │          │                 │          │          │
+   ▼          ▼          ▼                 ▼          ▼          ▼
+┌─────┐    ┌─────┐    ┌─────┐          ┌───────┐  ┌───────┐  ┌───────┐
+│ Core│    │ Core│    │ Core│          │ CU    │  │ CU    │  │ CU    │
+│ 0   │    │ 1   │    │ 2   │          │ slice │  │ slice │  │ slice │
+└─────┘    └─────┘    └─────┘          └───┬───┘  └───┬───┘  └───┬───┘
+                                           │          │          │
+   GPU is a peripheral                     ▼          ▼          ▼
+   called via ioctl&amp;#x2F;CUDA              ┌───────────────────────────────┐
+                                      │     VRAM partitions           │
+                                      │     (isolated per shard)      │
+                                      └───────────────────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The analogy that keeps coming back to me is mainframes and timesharing. In the 1960s, computers were batch-processing machines. You submitted a job, waited, got results. Then Multics and later Unix introduced timesharing: multiple users, each with the illusion of having the whole machine, isolated from each other by the OS. The transition was not just a performance improvement. It was a conceptual shift in what the machine was for. It went from “a machine that runs one job at a time” to “a machine that runs many jobs concurrently, safely isolated.”&lt;&#x2F;p&gt;
 &lt;p&gt;We need the same transition for GPUs. Right now, GPU computing is in its batch-processing era. One workload gets the GPU (or a partition of it, managed by CUDA MPS or MIG), and isolation is an afterthought bolted on by the driver. The inference-native equivalent of timesharing would be an OS that treats GPU capacity the way Unix treats CPU time: a shared resource, securely partitioned, with each tenant unable to see or affect the others.&lt;&#x2F;p&gt;
 &lt;p&gt;The isolation model is the critical piece. In a traditional OS, processes are isolated by virtual memory on the CPU side. Two processes cannot read each other’s RAM because the page tables prevent it. The MMU (Memory Management Unit) enforces this in hardware. It is not a software convention. It is a physical guarantee.&lt;&#x2F;p&gt;
@@ -1916,7 +1922,7 @@ Explicit         Declarative       Post-language     Inference-native
 languages        languages         (AI-native        operating systems
 (Vera)           (Haskell + BHC)   targets)
 
-Reduce noise --&amp;gt; Change the   --&amp;gt;  Remove the   --&amp;gt;  Redesign the
+Reduce noise ──▶ Change the   ──▶  Remove the   ──▶  Redesign the
 in the loop      signal            layer             machine
 
 HOW, but         WHAT, verified    Intent to         Intent to
@@ -1945,13 +1951,13 @@ unambiguous      by types          execution         inference&lt;&#x2F;code&gt;
 &lt;h2 id=&quot;the-terminal-wall&quot;&gt;The terminal wall&lt;&#x2F;h2&gt;
 &lt;p&gt;The setup started simple. Mitchell Hashimoto’s Ghostty, which I consider one of the best terminal emulators released in years, supports split panes in both directions. Four panes per workspace. Four workspaces. Sixteen agents. Each one working on a real task: scaffolding a new crate, writing tests for a module I had sketched out, researching an API I needed to integrate, refactoring a component I had been putting off for months.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The terminal wall: 4 workspaces x 4 Ghostty panes&quot;&gt;Workspace 1              Workspace 2              Workspace 3              Workspace 4
-===================      ===================      ===================      ===================
-| Agent 1 | Agent 2|     | Agent 5 | Agent 6|     | Agent 9  | Agent 10|   | Agent 13 | Agent 14|
-|  scaffold|  tests |     |  refactor| research|   |  API     |  migrate|   |  docs    |  bench  |
-|---------|---------|     |---------|---------|     |---------|---------|   |---------|---------|
-| Agent 3 | Agent 4|     | Agent 7 | Agent 8|     | Agent 11 | Agent 12|   | Agent 15 | Agent 16|
-|  config |  lint  |     |  deploy |  review |     |  schema  |  ci     |   |  proto   |  fuzz   |
-===================      ===================      ===================      ===================
+┌──────────┬──────────┐  ┌──────────┬──────────┐  ┌──────────┬──────────┐  ┌──────────┬──────────┐
+│ Agent 1  │ Agent 2  │  │ Agent 5  │ Agent 6  │  │ Agent 9  │ Agent 10 │  │ Agent 13 │ Agent 14 │
+│ scaffold │ tests    │  │ refactor │ research │  │ API      │ migrate  │  │ docs     │ bench    │
+├──────────┼──────────┤  ├──────────┼──────────┤  ├──────────┼──────────┤  ├──────────┼──────────┤
+│ Agent 3  │ Agent 4  │  │ Agent 7  │ Agent 8  │  │ Agent 11 │ Agent 12 │  │ Agent 15 │ Agent 16 │
+│ config   │ lint     │  │ deploy   │ review   │  │ schema   │ ci       │  │ proto    │ fuzz     │
+└──────────┴──────────┘  └──────────┴──────────┘  └──────────┴──────────┘  └──────────┴──────────┘
 
                          Me: switching between workspaces,
                          scrolling back through conversations,
@@ -1963,40 +1969,42 @@ unambiguous      by types          execution         inference&lt;&#x2F;code&gt;
 &lt;h2 id=&quot;kage-the-first-attempt&quot;&gt;Kage, the first attempt&lt;&#x2F;h2&gt;
 &lt;p&gt;That frustration led to &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kage&quot;&gt;kage&lt;&#x2F;a&gt;. The name means shadow in Japanese. The idea was straightforward: build a Rust binary that could orchestrate multiple terminal sessions, let me switch between them, and show me at a glance what each one was doing.&lt;&#x2F;p&gt;
 &lt;p&gt;kage used &lt;code&gt;alacritty_terminal&lt;&#x2F;code&gt; (the terminal emulation library extracted from the Alacritty terminal emulator) to manage PTY sessions, &lt;code&gt;ratatui&lt;&#x2F;code&gt; for a terminal UI, and &lt;code&gt;redb&lt;&#x2F;code&gt; for local persistence. I could spawn agents with goals, set iteration limits, checkpoint and resume sessions, and pool across multiple LLM providers. The vision was that I could use Claude Code alongside OpenAI’s Codex and whatever else was available, routing tasks to whichever provider had capacity.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;kage: terminal session orchestrator&quot;&gt;+-----------------------------------------------------------+
-|                      kage TUI (ratatui)                   |
-|  +-------+  +-------+  +-------+  +-------+  +-------+   |
-|  | Sess 1|  | Sess 2|  | Sess 3|  | Sess 4|  |  ...  |   |
-|  | goal: |  | goal: |  | goal: |  | goal: |  |       |   |
-|  | scaf. |  | tests |  | refac.|  | API   |  |       |   |
-|  +---+---+  +---+---+  +---+---+  +---+---+  +-------+   |
-|      |          |           |          |                   |
-+------|----------|-----------|----------|-------------------+
-       |          |           |          |
-  +----v----+  +--v----+  +--v----+  +--v----+
-  | PTY     |  | PTY   |  | PTY   |  | PTY   |    alacritty_terminal
-  | (Claude)|  |(Codex)|  |(Claude|  |(Claude|    manages each session
-  +---------+  +-------+  +-------+  +-------+
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;kage: terminal session orchestrator&quot;&gt;┌──────────────────────────────────────────────────────────────┐
+│                      kage TUI (ratatui)                      │
+│                                                              │
+│  ┌───────┐   ┌───────┐   ┌───────┐   ┌───────┐   ┌───────┐   │
+│  │ Sess 1│   │ Sess 2│   │ Sess 3│   │ Sess 4│   │  ...  │   │
+│  │ goal: │   │ goal: │   │ goal: │   │ goal: │   │       │   │
+│  │ scaf. │   │ tests │   │ refac.│   │  API  │   │       │   │
+│  └───┬───┘   └───┬───┘   └───┬───┘   └───┬───┘   └───────┘   │
+│      │           │           │           │                   │
+│      │           │           │           │                   │
+└──────┼───────────┼───────────┼───────────┼───────────────────┘
+       ▼           ▼           ▼           ▼
+  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐
+  │   PTY   │ │   PTY   │ │   PTY   │ │   PTY   │   alacritty_terminal
+  │ (Claude)│ │ (Codex) │ │ (Claude)│ │ (Claude)│   manages each session
+  └─────────┘ └─────────┘ └─────────┘ └─────────┘
 
-  +---------------------+    +------------------+
-  | redb (persistence)  |    | LLM provider pool|
-  | checkpoints, goals, |    | Anthropic, OpenAI|
-  | session state       |    | route by capacity|
-  +---------------------+    +------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+  ┌─────────────────────┐    ┌────────────────────┐
+  │ redb (persistence)  │    │ LLM provider pool  │
+  │ checkpoints, goals, │    │ Anthropic, OpenAI  │
+  │ session state       │    │ route by capacity  │
+  └─────────────────────┘    └────────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;It worked. Technically. I could see all my sessions in one interface. I could switch between them. I could track what each agent was supposed to be doing.&lt;&#x2F;p&gt;
 &lt;p&gt;But it felt clunky. The terminal streaming had issues. The UI was functional but not fluid. And more importantly, I realized the tool was solving the wrong problem. The problem was not that I needed a better way to look at sixteen terminal panes. The problem was that sixteen independent agents with no coordination between them produced sixteen independent streams of work with no coherence between them. Agent A would refactor a module that agent B was simultaneously writing tests for, using the old API. Agent C would make a design decision that conflicted with what agent D was building. I was the only point of integration, and I could not context-switch fast enough to catch every conflict.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The coordination problem kage could not solve&quot;&gt;  Agent A: refactors auth module         Agent B: writes tests for auth module
-  |                                       |
-  +-- removes old_login()                 +-- tests old_login()
-  +-- renames to authenticate()           +-- expects old return type
-  +-- changes return type                 +-- passes locally (stale code)
-                                          +-- FAILS after A merges
+  │                                       │
+  ├── removes old_login()                 ├── tests old_login()
+  ├── renames to authenticate()           ├── expects old return type
+  └── changes return type                 ├── passes locally (stale code)
+                                          └── FAILS after A merges
 
 Agent C: picks REST for new API        Agent D: builds gRPC client for new API
-  |                                       |
-  +-- adds &amp;#x2F;api&amp;#x2F;v2&amp;#x2F;users                  +-- generates proto stubs
-  +-- writes OpenAPI spec                 +-- implements streaming calls
-                                          +-- INCOMPATIBLE with C&amp;#x27;s design
+  │                                       │
+  ├── adds &amp;#x2F;api&amp;#x2F;v2&amp;#x2F;users                  ├── generates proto stubs
+  └── writes OpenAPI spec                 ├── implements streaming calls
+                                          └── INCOMPATIBLE with C&amp;#x27;s design
 
               Me (the only integration point):
               &amp;quot;Wait, what is everyone doing?&amp;quot;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
@@ -2006,64 +2014,65 @@ Agent C: picks REST for new API        Agent D: builds gRPC client for new API
 &lt;p&gt;What if the agents were not just parallel workers? What if they were employees in a virtual enterprise, each with a specific role, a defined skillset, a limited set of tools, and a reporting structure?&lt;&#x2F;p&gt;
 &lt;p&gt;I had been reading about organizational design and it struck me how directly the problems I was having with agent orchestration mapped to problems that real companies solve with management hierarchies. When you have sixteen people working on a project, you do not give each one independent access to everything and hope for the best. You create teams. You assign leads. You define communication channels. You escalate decisions that exceed a team’s authority.&lt;&#x2F;p&gt;
 &lt;p&gt;So that is what I built. shiioo is a Rust-based client-server system with an event-sourced persistence layer. Each agent is modeled as an employee with a &lt;code&gt;SKILLS.md&lt;&#x2F;code&gt; file that defines its capabilities, a limited set of MCP interfaces it can access, and a position in an organizational hierarchy. Agents are grouped into squads. Each squad has a lead. Squad leads report to department leads. Department leads report up to me.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;shiioo: virtual company hierarchy&quot;&gt;                            +------------------+
-                            |   CEO (me)       |
-                            |   Strategic      |
-                            |   decisions only |
-                            +--------+---------+
-                                     |
-                   +-----------------+-----------------+
-                   |                                   |
-          +--------v---------+               +---------v--------+
-          |  Dept Lead:      |               |  Dept Lead:      |
-          |  Infrastructure  |               |  Product         |
-          +--------+---------+               +---------+--------+
-                   |                                   |
-          +--------+--------+                 +--------+--------+
-          |                 |                 |                 |
-   +------v------+  +------v------+   +------v------+  +------v------+
-   | Squad Lead: |  | Squad Lead: |   | Squad Lead: |  | Squad Lead: |
-   | Backend     |  | Platform    |   | Frontend    |  | Data        |
-   +------+------+  +------+------+   +------+------+  +------+------+
-          |                 |                 |                 |
-     +----+----+       +---+---+        +----+----+       +---+---+
-     |    |    |       |       |        |    |    |       |       |
-    Ag1  Ag2  Ag3    Ag4     Ag5      Ag6  Ag7  Ag8    Ag9    Ag10
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;shiioo: virtual company hierarchy&quot;&gt;                          ┌───────────────────┐
+                          │ CEO (me)          │
+                          │ Strategic         │
+                          │ decisions only    │
+                          └─────────┬─────────┘
+                                    │
+                  ┌─────────────────┴─────────────────┐
+                  ▼                                   ▼
+         ┌─────────────────┐                 ┌─────────────────┐
+         │ Dept Lead:      │                 │ Dept Lead:      │
+         │ Infrastructure  │                 │ Product         │
+         └────────┬────────┘                 └────────┬────────┘
+                  │                                   │
+         ┌────────┴────────┐                 ┌────────┴────────┐
+         ▼                 ▼                 ▼                 ▼
+  ┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌─────────────┐
+  │ Squad Lead: │   │ Squad Lead: │   │ Squad Lead: │   │ Squad Lead: │
+  │ Backend     │   │ Platform    │   │ Frontend    │   │ Data        │
+  └──────┬──────┘   └──────┬──────┘   └──────┬──────┘   └──────┬──────┘
+         │                 │                 │                 │
+    ┌────┼────┐         ┌──┴──┐         ┌────┼────┐         ┌──┴──┐
+    │    │    │         │     │         │    │    │         │     │
+   Ag1  Ag2  Ag3       Ag4   Ag5       Ag6  Ag7  Ag8       Ag9   Ag10
 
    Each agent has:
-   - SKILLS.md (capabilities)     - Limited MCP interfaces
-   - Defined scope of authority   - Escalation path upward&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+   · SKILLS.md (capabilities)     · Limited MCP interfaces
+   · Defined scope of authority   · Escalation path upward&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The architecture uses a DAG workflow engine built on &lt;code&gt;petgraph&lt;&#x2F;code&gt; for task dependencies, a policy engine for authorization and approval gates, and a capacity broker that routes LLM calls across multiple providers. Every action is event-sourced, which means I have a complete audit trail of every decision every agent made, and I can replay any sequence of events to understand how a particular outcome was reached.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;shiioo system architecture&quot;&gt;+-------------------------------------------------------------------+
-|                         shiioo server                             |
-|                                                                   |
-|  +------------------+  +------------------+  +-----------------+  |
-|  | Workflow Engine   |  | Policy Engine    |  | Capacity Broker |  |
-|  | (petgraph DAGs)  |  | (RBAC, approval  |  | (route LLM     |  |
-|  |                  |  |  gates, authz)   |  |  calls across   |  |
-|  | task deps,       |  |                  |  |  providers)     |  |
-|  | retries,         |  | who can do what, |  |                 |  |
-|  | timeouts         |  | who approves     |  | Anthropic,      |  |
-|  +--------+---------+  +--------+---------+  | OpenAI, ...     |  |
-|           |                     |             +---------+-------+  |
-|           +----------+----------+                       |         |
-|                      |                                  |         |
-|              +-------v--------+                         |         |
-|              | Event Store    |    +--------------------v------+  |
-|              | (redb + S3)   |    | MCP Tool Server            |  |
-|              |               |    | (expose enterprise tools   |  |
-|              | every action  |    |  to agents)                |  |
-|              | is persisted, |    +----------------------------+  |
-|              | replayable    |                                    |
-|              +---------------+                                    |
-+-------------------------------------------------------------------+
-        |                                        |
-   +----v----+                              +----v----+
-   | CLI REPL|                              | Web     |
-   | (Chief  |                              | Dashboard|
-   | of Staff|                              | (real-  |
-   | mode)   |                              |  time)  |
-   +---------+                              +---------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;shiioo system architecture&quot;&gt;┌────────────────────────────────────────────────────────────────────────┐
+│                             shiioo server                              │
+│                                                                        │
+│  ┌──────────────────┐   ┌──────────────────┐   ┌───────────────────┐   │
+│  │ Workflow Engine  │   │ Policy Engine    │   │ Capacity Broker   │   │
+│  │ (petgraph DAGs)  │   │ (RBAC, approval  │   │ (route LLM        │   │
+│  │                  │   │  gates, authz)   │   │  calls across     │   │
+│  │ task deps,       │   │                  │   │  providers)       │   │
+│  │ retries,         │   │ who can do what, │   │                   │   │
+│  │ timeouts         │   │ who approves     │   │ Anthropic,        │   │
+│  └────────┬─────────┘   └────────┬─────────┘   │ OpenAI, ...       │   │
+│           │                      │             │                   │   │
+│           └──────────┬───────────┘             └─────────┬─────────┘   │
+│                      ▼                                   │             │
+│              ┌───────────────┐                           │             │
+│              │ Event Store   │                           ▼             │
+│              │ (redb + S3)   │            ┌──────────────────────────┐ │
+│              │               │            │ MCP Tool Server          │ │
+│              │ every action  │            │ (expose enterprise tools │ │
+│              │ is persisted, │            │  to agents)              │ │
+│              │ replayable    │            └──────────────────────────┘ │
+│              └───────────────┘                                         │
+│                                                                        │
+└──────────────────────┬───────────────────────────────────┬─────────────┘
+                       │                                   │
+                       ▼                                   ▼
+                ┌─────────────┐                     ┌─────────────┐
+                │   CLI REPL  │                     │     Web     │
+                │  (Chief of  │                     │  Dashboard  │
+                │ Staff mode) │                     │ (real-time) │
+                └─────────────┘                     └─────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The key insight was the escalation model. Most tasks could be handled by individual agents within their defined scope. When an agent encountered a decision that exceeded its authority, such as a design choice that would affect other teams, a dependency conflict, or a resource allocation question, it escalated to its squad lead. The squad lead either resolved it or escalated further. Only the decisions that truly required strategic judgment, market positioning, resource allocation across projects, architectural direction, reached me.&lt;&#x2F;p&gt;
 &lt;p&gt;I was the CEO. Not in some metaphorical sense. In the literal operational sense that the only decisions that required my attention were the ones that should require a CEO’s attention.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;it-worked&quot;&gt;It worked&lt;&#x2F;h2&gt;
@@ -2077,14 +2086,13 @@ Agent C: picks REST for new API        Agent D: builds gRPC client for new API
 &lt;p&gt;The problem was not the agents doing useful work. The problem was the agents talking to each other. In any organization, a significant portion of communication is overhead. Status updates. Clarifying questions. Acknowledging instructions. Confirming understanding. In a human company, this overhead is accepted because humans need it to function. In an agent company, every word of that communication costs tokens.&lt;&#x2F;p&gt;
 &lt;p&gt;I watched my weekly token budget evaporate. Not because the agents were writing code, although they were. Because the squad leads were having lengthy exchanges with their teams about task requirements. Because agents were asking clarifying questions that a slightly better prompt would have made unnecessary. Because the escalation chain, every step of it, required a full context window of conversation.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Where the tokens actually went&quot;&gt;Token budget (weekly)
-=====================
+═════════════════════
 
   Useful work (code, tests, docs)       ████████░░░░░░░░░░░░  ~35%
   Agent-to-agent coordination           ██████████████░░░░░░  ~40%
   Escalation chain overhead             ████████░░░░░░░░░░░░  ~15%
   Clarifying questions &amp;#x2F; retries        ████░░░░░░░░░░░░░░░░  ~10%
-                                        ^^^^^^^^^^^^^^^^^^^^
-                                        |---- productive ---|--- overhead ---|
+                                        █ = share of the weekly budget
 
   The overhead was not a bug. It was the cost of coordination.
   The same cost human companies pay in salaries for meetings,
@@ -2102,23 +2110,23 @@ Agent C: picks REST for new API        Agent D: builds gRPC client for new API
 &lt;p&gt;For an individual developer on a consumer subscription, shiioo’s overhead is too expensive. The token cost of agent-to-agent communication eats into the budget for actual work. I need to be hands-on, directing each agent personally, because my token budget is small enough that every token should go toward output I directly value.&lt;&#x2F;p&gt;
 &lt;p&gt;For an enterprise with API access and a meaningful budget, the calculus is completely different. If you are paying for engineering time at market rates, the token cost of agent coordination is a rounding error compared to the cost of human coordination. The overhead that made shiioo impractical for me, agents discussing requirements, leads resolving conflicts, escalation chains processing decisions, would be a bargain for a company that currently pays humans to do the same thing at 100x the cost and 10x the latency.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The economics at different scales&quot;&gt;Individual developer (consumer sub)     Enterprise (API access)
-====================================    ====================================
+════════════════════════════════════    ════════════════════════════════════
 
 Token budget:  limited, weekly cap      Token budget:  pay per use, large
 Overhead cost: eats into real work      Overhead cost: rounding error
 Control need:  high (every token        Control need:  moderate (aggregate
                must count)                             ROI matters)
 
-  +----------+                            +----------+
-  |  Useful  |  &amp;lt;-- want to maximize      |  Useful  |  &amp;lt;-- still majority
-  |  work    |      this slice            |  work    |
-  +----------+                            +----------+
-  | Overhead |  &amp;lt;-- this hurts            | Overhead |  &amp;lt;-- acceptable cost
-  +----------+                            +----------+
-  | Budget   |                            |          |
-  +----------+                            | Room to  |
-  (no room)                               | grow     |
-                                          +----------+
+  ┌──────────┐                            ┌──────────┐
+  │  Useful  │  ◀── want to maximize      │  Useful  │  ◀── still majority
+  │  work    │      this slice            │  work    │
+  ├──────────┤                            ├──────────┤
+  │ Overhead │  ◀── this hurts            │ Overhead │  ◀── acceptable cost
+  ├──────────┤                            ├──────────┤
+  │ Budget   │                            │          │
+  └──────────┘                            │ Room to  │
+  (no room)                               │ grow     │
+                                          └──────────┘
 
   Same architecture. Different economics. Different answer.&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;h2 id=&quot;then-openclaw-happened&quot;&gt;Then OpenClaw happened&lt;&#x2F;h2&gt;
@@ -2132,17 +2140,17 @@ Control need:  high (every token        Control need:  moderate (aggregate
 &lt;p&gt;Second, the token budget needs to be a first-class resource managed by the system, not an afterthought. Every agent should have a token allowance. Every escalation should have a cost. The system should make tradeoff decisions about whether a clarifying question is worth the tokens, the same way a well-run company makes tradeoff decisions about whether a meeting is worth the calendar time.&lt;&#x2F;p&gt;
 &lt;p&gt;Third, I would separate the orchestration layer from the LLM provider entirely. shiioo was built around the Anthropic Messages API. It should have been built around an abstract capability interface where the provider is a pluggable backend. Not for vendor neutrality as a principle, but because the economics change when you can route low-stakes agent communication through a smaller, cheaper model and reserve the frontier model for decisions that actually require it.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Smarter token routing by decision weight&quot;&gt;Task type                Model tier          Cost per 1K tokens
-==========               ==========          ==================
+══════════               ══════════          ══════════════════
 
 Strategic decisions       Frontier            $$$$
 (architecture, design)    (Opus, GPT-5)
-        |
-        v
+        │
+        ▼
 Squad lead coordination   Mid-tier            $$
 (conflict resolution,     (Sonnet, GPT-4o)
  task assignment)
-        |
-        v
+        │
+        ▼
 Agent-to-agent comms      Small&amp;#x2F;fast          $
 (status, ack, handoff)    (Haiku, GPT-4o-mini)
 
@@ -2210,18 +2218,18 @@ Most value comes from the expensive tier.&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;This is the problem Vera is trying to solve, and the first approach I had been contemplating. Take the simplicity and explicitness of Go, push it further, and design a language where every instruction, every method, every design pattern is as unambiguous as possible. No implicit behaviors. No naming ambiguity. No style choices. One canonical way to write everything, so that an LLM does not have to waste inference tokens reasoning about which of seventeen valid approaches to take.&lt;&#x2F;p&gt;
 &lt;p&gt;The language would need excellent compiler diagnostics. Not just “type mismatch on line 47,” but structured feedback that a model can parse, understand, and act on immediately. Rust and Elixir already do this well for humans. Do it even better, and do it for machines.&lt;&#x2F;p&gt;
 &lt;p&gt;The pipeline looks like this:&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Explicit language feedback loop&quot;&gt;+-------+     prompt      +-------+    explicit     +-----------+
-| Human | -------------&amp;gt;  |  LLM  | -------------&amp;gt;  | Verifying |
-+-------+                 +-------+    source       | Compiler  |
-                             ^                      +-----------+
-                             |                           |
-                             |   structured error        |
-                             |   + suggested fix         |
-                             +---------------------------+
-                                                         |
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Explicit language feedback loop&quot;&gt;┌───────┐     prompt      ┌───────┐    explicit     ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Verifying │
+└───────┘                 └───────┘    source       │ Compiler  │
+                             ▲                      └───────────┘
+                             │                           │
+                             │   structured error        │
+                             │   + suggested fix         │
+                             └───────────────────────────┤
+                                                         │
                                                     verified
-                                                         |
-                                                         v
+                                                         │
+                                                         ▼
                                                   [correct program]&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The key insight is the feedback loop. The compiler does not just reject bad code. It explains what is wrong in terms the model can act on, with a concrete fix suggestion. The model re-generates. The compiler re-checks. You converge on correct code through iteration, and the tightness of that loop depends on how unambiguous the language is and how actionable the errors are.&lt;&#x2F;p&gt;
 &lt;p&gt;Vera is exactly this idea, executed with conviction. Here is what a function looks like:&lt;&#x2F;p&gt;
@@ -2273,18 +2281,18 @@ Most value comes from the expensive tier.&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 - names and what they refer to&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The procedural model asks the AI to simulate execution in its head. The declarative model asks the AI to describe a transformation and let the compiler verify it. One plays to an LLM’s weakness (tracking state across many steps). The other plays to its strength (recognizing and generating patterns that satisfy formal constraints).&lt;&#x2F;p&gt;
 &lt;p&gt;The pipeline changes fundamentally:&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Type-driven proof pipeline&quot;&gt;+-------+     prompt      +-------+   type sigs      +-----------+
-| Human | -------------&amp;gt;  |  LLM  | -------------&amp;gt;    | Compiler  |
-+-------+                 +-------+   pure exprs      +-----------+
-                                                           |
-                                                      types align?
-                                                        &amp;#x2F;      \
-                                                      yes       no
-                                                      |          |
-                                                      v          v
-                                              [proven correct]  [precise type error:
-                                                                 &amp;quot;Expected LogEntry,
-                                                                  got String at ...]&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Type-driven proof pipeline&quot;&gt;┌───────┐     prompt      ┌───────┐    type sigs    ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Compiler  │
+└───────┘                 └───────┘   pure exprs    └─────┬─────┘
+                                                          │
+                                                    types align?
+                                                          │
+                                                ┌─────────┴─────────┐
+                                                │ yes               │ no
+                                                ▼                   ▼
+                                         [proven correct]   [precise type error:
+                                                             &amp;quot;Expected LogEntry,
+                                                              got String at ...]&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;No feedback loop needed in the happy path. If the types align, the program is correct by construction for the properties the type system tracks. The compiler is not iterating with the model. It is checking a proof.&lt;&#x2F;p&gt;
 &lt;p&gt;This is the approach I bet on. It is the reason this blog exists.&lt;&#x2F;p&gt;
 &lt;p&gt;Raskell, the name behind this site, is a portmanteau of Rascal (as in raccoon, which is my mascot) and Haskell. The language I have loved for years because of how elegantly it describes things close to mathematical proofs. QEDs, not TODOs. When you write a well-typed Haskell function, you are not just writing code. You are writing a proof that a certain transformation is valid, and the compiler is the proof checker.&lt;&#x2F;p&gt;
@@ -2328,9 +2336,12 @@ human intent → prompt → LLM → x86&amp;#x2F;ARM directly → CPU
 &lt;p&gt;This sounds radical until you remember that we already trust compilers we do not read the output of. When was the last time you inspected the assembly output of &lt;code&gt;gcc -O3&lt;&#x2F;code&gt; to verify it correctly compiled your C program? You trust the compiler. You test the behavior of the resulting binary. You do not audit the intermediate representation. If an AI can produce binaries that pass the same behavioral tests, the practical difference between “AI-generated machine code” and “compiler-generated machine code” becomes a question of trust calibration, not fundamental possibility.&lt;&#x2F;p&gt;
 &lt;p&gt;The analogy I keep returning to is aviation. Early pilots flew by hand and understood every mechanical system in the aircraft. Fly-by-wire changed that. The pilot communicates intent (climb, turn, maintain altitude). The computer translates that into control surface movements. The pilot does not manually adjust ailerons and elevators for every gust of wind. They trust the system. They verify outcomes (altitude, heading, airspeed), not intermediate steps. Phase one of post-language programming is fly-by-wire for software.&lt;&#x2F;p&gt;
 &lt;p&gt;If this sounds speculative, consider what happened this week. Anthropic announced &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.anthropic.com&#x2F;glasswing&quot;&gt;Project Glasswing&lt;&#x2F;a&gt;, a coalition including AWS, Apple, Google, Microsoft, NVIDIA, CrowdStrike, Palo Alto Networks, the Linux Foundation, and others, formed to secure the world’s most critical software using AI. Dario Amodei, Anthropic’s CEO, put it plainly:&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“AI models have reached a level of coding capability where they can surpass all but the most skilled humans at finding and exploiting software vulnerabilities.”&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote cite=&quot;https:&#x2F;&#x2F;www.anthropic.com&#x2F;glasswing&quot;&gt;&lt;p&gt;AI models have reached a level of coding capability where they can surpass all but the most skilled humans at finding and exploiting software vulnerabilities.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;&lt;a href=&quot;https:&#x2F;&#x2F;www.anthropic.com&#x2F;glasswing&quot;&gt;Dario Amodei, announcing Project Glasswing&lt;&#x2F;a&gt;&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;The proof point he offered: “For OpenBSD, we found a bug that’s been present for 27 years.”&lt;&#x2F;p&gt;
 &lt;p&gt;Think about what that means. OpenBSD is one of the most carefully audited codebases in the world. Decades of security-focused human review by some of the most meticulous systems programmers alive. And an AI model found something that every human reviewer missed for twenty-seven years. If AI can understand existing code deeply enough to find vulnerabilities that humans cannot, it can understand code deeply enough to generate it without human-readable source as an intermediate step. The question is no longer whether AI comprehends code at a structural level. That question was answered this week. The question is what it does with that comprehension next.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;phase-two-a-new-kind-of-machine&quot;&gt;Phase two: a new kind of machine&lt;&#x2F;h3&gt;
@@ -2339,8 +2350,8 @@ human intent → prompt → LLM → x86&amp;#x2F;ARM directly → CPU
 &lt;p&gt;But what if the execution target was designed from scratch for AI-generated code? A virtual machine or runtime that consumes a new kind of bytecode. Not optimized for human readability. Not optimized for hand-authored assembly. Optimized purely for execution density and machine generation.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;AI-native execution target&quot;&gt;Phase two:
 human intent → prompt → AI → dense symbolic bytecode → AI-native VM
-                               (opaque to humans,         |
-                                optimized for machine     v
+                               (opaque to humans,         │
+                                optimized for machine     ▼
                                 generation + execution)  [result]&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;I keep thinking about information density. Chinese characters encode meaning in individual symbols that carry far more semantic weight than Latin alphabet words. A single character can represent a concept that takes an entire English phrase to express. When a system is designed for readers who can process dense symbols natively, the representation compresses. It becomes more efficient at the cost of being less accessible to readers who were not part of the design audience.&lt;&#x2F;p&gt;
 &lt;p&gt;AI-native bytecode could follow the same principle. Each instruction could encode complex composite operations that would take dozens of conventional instructions to express. The bytecode would be dense in ways that make current machine code look verbose. Entirely opaque when decompiled or analyzed. Not obfuscated on purpose. Just natively incomprehensible to human cognition, the same way a trained neural network’s weights are incomprehensible even though they encode real, functional knowledge.&lt;&#x2F;p&gt;
@@ -2357,7 +2368,7 @@ Explicit           Declarative           Post-language
 languages          languages             (AI-native targets)
 (Vera)             (Haskell + BHC)
 
-Reduce noise  --&amp;gt;  Change the signal --&amp;gt; Remove the layer
+Reduce noise  ──▶  Change the signal ──▶ Remove the layer
 in the loop        entirely              entirely
 
 HOW, but           WHAT, verified        Intent to

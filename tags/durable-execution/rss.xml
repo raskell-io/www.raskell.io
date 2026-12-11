@@ -1118,9 +1118,12 @@ DRAFT NOTES (remove before publish)
 &lt;p&gt;My thinking tends to work like this: syncretic and convergent, pulling ideas from very different places until they turn out to be the same idea at different scales. This essay is an example. The fractal will keep coming back: in the games, in the businesses, in the orchestrators, in the factory under the sea, and in the name of the engine.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;two-kinds-of-games&quot;&gt;Two kinds of games&lt;&#x2F;h2&gt;
 &lt;p&gt;I have been reading Sebastian Mallaby’s &lt;em&gt;The Infinity Machine&lt;&#x2F;em&gt;, his book about Demis Hassabis and DeepMind, which I &lt;a href=&quot;&#x2F;articles&#x2F;win-everything-control-no-one&#x2F;&quot;&gt;reviewed here&lt;&#x2F;a&gt;. In chapter 13, after the Go and chess triumphs, DeepMind turns to StarCraft II, and Mallaby describes why it was a different kind of problem:&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;StarCraft is less like a board game than like the human experience of life: an unbroken stream of choices and sub-choices, some involving long-term planning and some more immediate, all rendered more bewildering by the fog of imperfect information.&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote&gt;&lt;p&gt;StarCraft is less like a board game than like the human experience of life: an unbroken stream of choices and sub-choices, some involving long-term planning and some more immediate, all rendered more bewildering by the fog of imperfect information.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;Sebastian Mallaby, &lt;em&gt;The Infinity Machine&lt;&#x2F;em&gt;, chapter 13&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;Chess is the purest closed game there is. The board is fully visible, the rules never change, the moves alternate, and the end is defined: checkmate, or a draw. Everything that can happen is, in principle, known in advance. StarCraft is the opposite. You see only what your units see, and the rest is literally called the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Fog_of_war&quot;&gt;fog of war&lt;&#x2F;a&gt;. Nothing waits for your turn, and what counts as winning depends on what the other player is doing right now. DeepMind did eventually build &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;AlphaStar_(software)&quot;&gt;AlphaStar&lt;&#x2F;a&gt;, which by Mallaby’s account won 99.8 percent of its games against ranked human players by October 2019, but it took a different kind of machine: one that learned to act under uncertainty rather than one that searched a known tree.&lt;&#x2F;p&gt;
 &lt;p&gt;I played a lot of StarCraft. The difference between the two games is not academic to me. In chess you can be right. In StarCraft you can only be less wrong than the other player, a little faster. StarCraft is also fractal in a way chess is not. Mallaby’s “choices and sub-choices” is exact: the same problem, deciding under fog with too little time, repeats at every timescale, from the economy of the whole game down to the movement of a single unit in a single second.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;the-third-game&quot;&gt;The third game&lt;&#x2F;h3&gt;
@@ -1419,42 +1422,42 @@ DRAFT NOTES (remove before publish)
 &lt;p&gt;There is usually a sixth property in production, &lt;strong&gt;memory&lt;&#x2F;strong&gt;, which is state that survives the loop. We will treat memory as a separate layer in &lt;a href=&quot;&#x2F;articles&#x2F;memory-is-a-write-path&#x2F;&quot;&gt;post six&lt;&#x2F;a&gt; and keep this first agent stateless.&lt;&#x2F;p&gt;
 &lt;p&gt;A system with all five properties is an agent. A system with four is something else worth a name. A chat window has goal, model, context, and a loop, but no tools, so it is a chatbot. A CI pipeline has a goal, context, tools, and a loop, but no model, so it is a workflow. A function call has a goal, a model, context, and a tool, but no loop, so it is a one-shot completion. The presence of the loop is what makes the behavior open-ended. The presence of tools is what makes the loop matter.&lt;&#x2F;p&gt;
 &lt;p&gt;The architecture diagram for every agent ever shipped looks like this.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The agent loop&quot;&gt;                          +--------------+
-                          |    Goal      |
-                          | (user task)  |
-                          +-------+------+
-                                  |
-                                  v
-   +------------+         +---------------+         +------------+
-   |  Context   +--------&amp;gt;|     Model     |&amp;lt;--------+   Memory   |
-   | docs, env, |         | next action?  |         | (optional) |
-   | prior turns|         +-------+-------+         +------------+
-   +------------+                 |
-                                  | tool call
-                                  v
-                          +---------------+
-                          |   Tool        |
-                          | shell, http,  |
-                          | file, custom  |
-                          +-------+-------+
-                                  |
-                                  | result
-                                  v
-                          +---------------+
-                          |    Runtime    |
-                          | (where the    |
-                          |  side effect  |
-                          |  happens)     |
-                          +-------+-------+
-                                  |
-                                  v
-                       +----------+----------+
-                       | done? --no--&amp;gt; loop  |
-                       |   |                 |
-                       |  yes                |
-                       |   v                 |
-                       | return              |
-                       +---------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The agent loop&quot;&gt;                          ┌──────────────┐
+                          │    Goal      │
+                          │ (user task)  │
+                          └───────┬──────┘
+                                  │
+                                  ▼
+   ┌────────────┐         ┌───────────────┐         ┌────────────┐
+   │  Context   ├────────▶│     Model     │◀────────┤   Memory   │
+   │ docs, env, │         │ next action?  │         │ (optional) │
+   │ prior turns│         └───────┬───────┘         └────────────┘
+   └────────────┘                 │
+                                  │ tool call
+                                  ▼
+                          ┌───────────────┐
+                          │   Tool        │
+                          │ shell, http,  │
+                          │ file, custom  │
+                          └───────┬───────┘
+                                  │
+                                  │ result
+                                  ▼
+                          ┌───────────────┐
+                          │    Runtime    │
+                          │ (where the    │
+                          │  side effect  │
+                          │  happens)     │
+                          └───────┬───────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │ done? ──no──▶ loop  │
+                       │   │                 │
+                       │  yes                │
+                       │   ▼                 │
+                       │ return              │
+                       └─────────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The diagram is small on purpose. Almost every post in this series will redraw it with one component opened up. Post two opens the runtime. Post three opens the tool. Post four opens the context. Post six opens the memory. Post seven opens the model. The capstone at the end of the series assembles all of them into a reference architecture.&lt;&#x2F;p&gt;
 &lt;p&gt;Hold the picture in your head. We will come back to it.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;how-we-got-here&quot;&gt;How we got here&lt;&#x2F;h2&gt;

@@ -30,9 +30,12 @@
 &lt;p&gt;Many people noticed the same thing at the same time. Over the turn of the year Clawdbot, Peter Steinberger’s personal agent that you talk to through your chat apps, spread fast; by the end of January it had been renamed twice and was called &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;openclaw&#x2F;openclaw&quot;&gt;OpenClaw&lt;&#x2F;a&gt;. If one agent could finish a task, the next problem was running ten. My first answer was &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kage&quot;&gt;Kage&lt;&#x2F;a&gt; (影, shadow), started on 3 January, a local-first orchestrator that pooled my subscriptions and spawned Claude Code sessions in the background. Two days later I started again, bigger.&lt;&#x2F;p&gt;
 &lt;p&gt;Shiioo (シーイーオー, &lt;em&gt;shī-ī-ō&lt;&#x2F;em&gt;, the Japanese reading of CEO, written in katakana like most loanwords) started on 5 January 2026. The repository, now called &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;shiioo-legacy&quot;&gt;shiioo-legacy&lt;&#x2F;a&gt;, has 44 commits up to April and about 44,000 lines of Rust. Its phases read like the table of contents of an enterprise product: a DAG workflow engine, a policy engine, organisation management, a capacity broker, approval boards with quorum, multi-tenancy and high availability, secret management, a GraphQL API, a web dashboard, a Rust SDK, Kubernetes health probes, Prometheus metrics, a skill registry. The first day alone carries nine of those phases.&lt;&#x2F;p&gt;
 &lt;p&gt;The model behind it was a company: agents as employees with roles and skills, grouped into squads with leads, reporting up a hierarchy to me. That helped sixteen agents stop contradicting each other, but it described my work badly. I do not run one company with departments; I run a dozen unrelated streams of work that share one person, and the unit that matters is a repository and a task. The new design’s decision record names the mismatch:&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;The first design docs leaned towards a managed agent cloud (organisations, tenants, Postgres clusters, SDKs), where Omnara and Claude Managed Agents already exist and compete on breadth.&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote&gt;&lt;p&gt;The first design docs leaned towards a managed agent cloud (organisations, tenants, Postgres clusters, SDKs), where Omnara and Claude Managed Agents already exist and compete on breadth.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;Shiioo’s decision record&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;That leaning was deliberate. In January the idea felt new: I knew of nobody else running coding agents as a company with roles, budgets and an approval board, and I saw a product in it. So the first Shiioo went out under the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;mariadb.com&#x2F;bsl11&#x2F;&quot;&gt;Business Source License&lt;&#x2F;a&gt;, a source-available licence MariaDB wrote for this kind of plan. Anyone could read, run and change the code, in production too, except to offer Shiioo as a managed service to third parties, which was the business I had in mind. Four years after each release, the code would have turned into Apache-2.0 on its own.&lt;&#x2F;p&gt;
 &lt;p&gt;In a way I was right. By spring it felt like everyone was building an agent orchestration platform, and running agents as a managed workforce is now a product category, with Omnara and Claude Managed Agents in it. But I never built the interest a product needs, and it was never my focus either: Shiioo was one of a dozen things I was doing at once, and what I wanted from it was help with the other eleven, not a company to run.&lt;&#x2F;p&gt;
 &lt;p&gt;The breadth also hid problems in the core, which the port notes for the new version list. Events were buffered in memory before they were written, so an event that an agent had already acted on could vanish in a crash. The “distributed lock” and “leader election” were &lt;code&gt;HashMap&lt;&#x2F;code&gt;s inside one process, shared with nobody. The audit hash chain lived in a &lt;code&gt;Vec&lt;&#x2F;code&gt; and was gone after a restart. That is a poor foundation for a system whose main promise was that every decision could be traced back to its origin.&lt;&#x2F;p&gt;
@@ -213,9 +216,12 @@
 &lt;p&gt;This is the kind of mismatch that drives architectural transitions. It is also the kind of mismatch that takes years to resolve cleanly because the existing substrate is good enough for the first wave of the new workload.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;what-i-think-this-means-for-builders&quot;&gt;What I think this means for builders&lt;&#x2F;h2&gt;
 &lt;p&gt;The most interesting paragraph in Freeman’s preface is this one.&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;The goal throughout has been to make brain emulation legible as an engineering problem with identifiable bottlenecks, rather than a speculative aspiration defined mainly by what we do not know.&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote cite=&quot;https:&#x2F;&#x2F;pdf.isaak.net&#x2F;scaling-emulations&quot;&gt;&lt;p&gt;The goal throughout has been to make brain emulation legible as an engineering problem with identifiable bottlenecks, rather than a speculative aspiration defined mainly by what we do not know.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;&lt;a href=&quot;https:&#x2F;&#x2F;pdf.isaak.net&#x2F;scaling-emulations&quot;&gt;Isaak Freeman, &lt;em&gt;From Worm to Human: Scaling Brain Emulation&lt;&#x2F;em&gt;, preface&lt;&#x2F;a&gt;&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;That move is what the second post of my recent trilogy, on inference-native operating systems, was trying to do. The same move sits underneath my writing on edge systems and proxy infrastructure. It is, I think, the most important shift a technical field can go through, because it changes who works in it, what their day looks like, and what the next ten years of progress look like.&lt;&#x2F;p&gt;
 &lt;p&gt;If you are building infrastructure, this thesis is one more data point that the workloads coming over the horizon are not going to look like what your current scheduler, memory hierarchy, and interconnect were designed for. The gap between “the AI cluster I rent today” and “the substrate the next generation of workloads actually wants” is, I expect, going to widen rather than narrow. Brain emulation is the most extreme version of that argument I have seen so far. It is also the same argument.&lt;&#x2F;p&gt;
 &lt;p&gt;A few things I would carry forward concretely.&lt;&#x2F;p&gt;
@@ -364,28 +370,29 @@
 &lt;p&gt;A CPU is designed for latency. It has a small number of powerful cores (8 to 128 on a modern server chip), each with deep pipelines, branch predictors, out-of-order execution engines, and large caches. Each core is optimized to execute a single thread of instructions as fast as possible. When your program says “if this, then that,” the CPU predicts which branch you will take and starts executing it before it knows the answer. When your program accesses memory, the CPU has three levels of cache to hide the latency of going to DRAM. The entire design optimizes for one thing: getting through a single sequence of instructions with minimal delay.&lt;&#x2F;p&gt;
 &lt;p&gt;A GPU is designed for throughput. It has thousands of small cores (16,384 CUDA cores on an H100), each simple, each capable of executing one instruction per clock, grouped into blocks that execute the same instruction on different data simultaneously. There is no branch predictor because all threads in a warp (a group of 32) execute the same instruction at the same time. If your program has a branch, both paths execute and the unwanted results are discarded. There is very little cache because the design assumes you are streaming through large data sets, not randomly accessing small ones. The entire design optimizes for one thing: doing the same operation on as many data points as possible simultaneously.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;CPU vs GPU architecture&quot;&gt;CPU (latency-optimized)                 GPU (throughput-optimized)
-========================                ============================
+═══════════════════════                 ══════════════════════════
 
-+---------+  +---------+               +--+--+--+--+--+--+--+--+--+
-| Core 0  |  | Core 1  |  ...  8-128   |  |  |  |  |  |  |  |  |  |
-| complex |  | complex |  cores        |  |  |  |  |  |  |  |  |  |
-| OoO exec|  | OoO exec|               |  |  |  |  |  |  |  |  |  |
-| branch  |  | branch  |               |  SM  |  |  SM  |  |  SM  |
-| predict |  | predict |               |  |  |  |  |  |  |  |  |  |
-+---------+  +---------+               |  |  |  |  |  |  |  |  |  |
-     |            |                     +--+--+--+--+--+--+--+--+--+
-+----+----+  +----+----+                      thousands of cores
-| L1  32K |  | L1  32K |                      simple, in-order
-+---------+  +---------+                      same instruction,
-+----+------------+----+                      different data
-|     L2  ~1 MB        |
-+-----------------------+               +---------------------------+
-|     L3  ~32 MB        |               |     HBM  ~80 GB          |
-+-----------------------+               |     ~3 TB&amp;#x2F;s bandwidth    |
-|     DRAM  ~512 GB     |               +---------------------------+
-|     ~100 GB&amp;#x2F;s         |
-+-----------------------+               One instruction, 16384 data
-                                        points at once
+┌─────────┐  ┌─────────┐                ┌────────┬────────┬────────┐
+│ Core 0  │  │ Core 1  │                │   SM   │   SM   │   SM   │
+│ complex │  │ complex │                │░░░░░░░░│░░░░░░░░│░░░░░░░░│
+│ OoO exec│  │ OoO exec│  ...           │░░░░░░░░│░░░░░░░░│░░░░░░░░│
+│ branch  │  │ branch  │  8 to 128      │░░░░░░░░│░░░░░░░░│░░░░░░░░│
+│ predict │  │ predict │  cores         └────────┴────────┴────────┘
+└────┬────┘  └────┬────┘                  thousands of cores,
+     │            │                       simple, in-order:
+┌────┴────┐  ┌────┴────┐                  same instruction,
+│ L1  32K │  │ L1  32K │                  different data
+└────┬────┘  └────┬────┘
+     │            │                     ┌──────────────────────────┐
+┌────┴────────────┴────┐                │ HBM  ~80 GB              │
+│ L2    ~1 MB          │                │ ~3 TB&amp;#x2F;s bandwidth        │
+├──────────────────────┤                └──────────────────────────┘
+│ L3    ~32 MB         │
+├──────────────────────┤                One instruction, 16384 data
+│ DRAM  ~512 GB        │                points at once
+│       ~100 GB&amp;#x2F;s      │
+└──────────────────────┘
+
 One instruction at a time,
 very fast&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;This difference is why matrix multiplication, the core operation in neural network inference, runs three orders of magnitude faster on a GPU. A matrix multiply is thousands of multiply-and-add operations on independent data points. The CPU executes them one at a time (or a few at a time with SIMD), fast but serial. The GPU executes thousands simultaneously, each on its own core. The CPU finishes one row while the GPU finishes the whole matrix.&lt;&#x2F;p&gt;
@@ -404,27 +411,27 @@ very fast&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;In a traditional OS, the primitive is a process: an isolated address space running a sequence of CPU instructions with access to file descriptors, network sockets, and memory. The scheduler gives each process time on the CPU. The kernel mediates access to shared resources.&lt;&#x2F;p&gt;
 &lt;p&gt;In an inference-native OS, the primitive would be a shard: an isolated execution context with dedicated GPU resources, its own VRAM partition, its own compute units, its own inference pipeline. The scheduler does not give shards time on the CPU. It gives them capacity on the GPU. The kernel does not mediate file descriptors. It mediates model weights, token streams, and attention contexts.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Traditional OS vs inference-native OS&quot;&gt;Traditional OS                          Inference-native OS
-=================                       ====================
+══════════════                          ═══════════════════
 
 Process A  Process B  Process C         Shard A    Shard B    Shard C
-   |          |          |                 |          |          |
-   v          v          v                 v          v          v
-+-------------------------------+    +-------------------------------+
-|     CPU scheduler             |    |     GPU scheduler             |
-|     (time-slicing)            |    |     (capacity-slicing)        |
-+-------------------------------+    +-------------------------------+
-   |          |          |                 |          |          |
-   v          v          v                 v          v          v
-+------+  +------+  +------+        +--------+  +--------+  +--------+
-| Core | | Core | | Core  |        | CU     | | CU      | | CU     |
-| 0    | | 1    | | 2     |        | slice  | | slice   | | slice  |
-+------+  +------+  +------+        +--------+  +--------+  +--------+
-                                          |          |          |
-   GPU is a peripheral                    v          v          v
-   called via ioctl&amp;#x2F;CUDA              +-------------------------------+
-                                      |     VRAM partitions           |
-                                      |     (isolated per shard)      |
-                                      +-------------------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+   │          │          │                 │          │          │
+   ▼          ▼          ▼                 ▼          ▼          ▼
+┌───────────────────────────────┐    ┌───────────────────────────────┐
+│     CPU scheduler             │    │     GPU scheduler             │
+│     (time-slicing)            │    │     (capacity-slicing)        │
+└──┬──────────┬──────────┬──────┘    └─────┬──────────┬──────────┬───┘
+   │          │          │                 │          │          │
+   ▼          ▼          ▼                 ▼          ▼          ▼
+┌─────┐    ┌─────┐    ┌─────┐          ┌───────┐  ┌───────┐  ┌───────┐
+│ Core│    │ Core│    │ Core│          │ CU    │  │ CU    │  │ CU    │
+│ 0   │    │ 1   │    │ 2   │          │ slice │  │ slice │  │ slice │
+└─────┘    └─────┘    └─────┘          └───┬───┘  └───┬───┘  └───┬───┘
+                                           │          │          │
+   GPU is a peripheral                     ▼          ▼          ▼
+   called via ioctl&amp;#x2F;CUDA              ┌───────────────────────────────┐
+                                      │     VRAM partitions           │
+                                      │     (isolated per shard)      │
+                                      └───────────────────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The analogy that keeps coming back to me is mainframes and timesharing. In the 1960s, computers were batch-processing machines. You submitted a job, waited, got results. Then Multics and later Unix introduced timesharing: multiple users, each with the illusion of having the whole machine, isolated from each other by the OS. The transition was not just a performance improvement. It was a conceptual shift in what the machine was for. It went from “a machine that runs one job at a time” to “a machine that runs many jobs concurrently, safely isolated.”&lt;&#x2F;p&gt;
 &lt;p&gt;We need the same transition for GPUs. Right now, GPU computing is in its batch-processing era. One workload gets the GPU (or a partition of it, managed by CUDA MPS or MIG), and isolation is an afterthought bolted on by the driver. The inference-native equivalent of timesharing would be an OS that treats GPU capacity the way Unix treats CPU time: a shared resource, securely partitioned, with each tenant unable to see or affect the others.&lt;&#x2F;p&gt;
 &lt;p&gt;The isolation model is the critical piece. In a traditional OS, processes are isolated by virtual memory on the CPU side. Two processes cannot read each other’s RAM because the page tables prevent it. The MMU (Memory Management Unit) enforces this in hardware. It is not a software convention. It is a physical guarantee.&lt;&#x2F;p&gt;
@@ -462,7 +469,7 @@ Explicit         Declarative       Post-language     Inference-native
 languages        languages         (AI-native        operating systems
 (Vera)           (Haskell + BHC)   targets)
 
-Reduce noise --&amp;gt; Change the   --&amp;gt;  Remove the   --&amp;gt;  Redesign the
+Reduce noise ──▶ Change the   ──▶  Remove the   ──▶  Redesign the
 in the loop      signal            layer             machine
 
 HOW, but         WHAT, verified    Intent to         Intent to

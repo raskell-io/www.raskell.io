@@ -165,21 +165,23 @@
 &lt;h2 id=&quot;what-a-behaviour-diff-is&quot;&gt;What a behaviour diff is&lt;&#x2F;h2&gt;
 &lt;p&gt;A source diff tells you which text changed and leaves you to infer what the system will now do. A behaviour diff applies the same stimuli to both versions and shows you what it now does.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Two diffs&quot;&gt;Source diff                             Behaviour diff
-===========                             ==============
+═══════════                             ══════════════
 
-old text     new text                   same stimuli
-    \          &amp;#x2F;                          &amp;#x2F;      \
-     \        &amp;#x2F;                          v        v
-    changed lines                    old build   new build
-         |                               |        |
-         v                               v        v
-   a human reads and                  responses  responses
-   infers the behaviour                   \      &amp;#x2F;
-                                           v    v
-                                     changed behaviour
-                                             |
-                                             v
-                                  intended or not? (the oracle)&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+old text     new text                       same stimuli
+    │            │                                │
+    └─────┬──────┘                          ┌─────┴─────┐
+          ▼                                 ▼           ▼
+    changed lines                       old build   new build
+          │                                 │           │
+          ▼                                 ▼           ▼
+   a human reads and                    responses   responses
+   infers the behaviour                     │           │
+                                            └─────┬─────┘
+                                                  ▼
+                                          changed behaviour
+                                                  │
+                                                  ▼
+                                    intended or not? (the oracle)&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;An invented example, to show what it catches:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;stimulus: POST &#x2F;cart&#x2F;checkout   (captured session 8841)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;old:      200  order created   1 email    3 queries&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
@@ -280,10 +282,13 @@ old text     new text                   same stimuli
 &lt;p&gt;You cannot touch an insurance policy. You cannot touch a bank account either, or a pension, or a share in a fund. What these businesses sell is abstract: a promise that something will happen in a certain way when certain conditions are met. A large part of the economy, most of what economists call the service sector, works like this, even when it does not look alike from the outside. A bank, an insurer, a broker, a payment provider and a land registry have different products and the same substance. They sell kept promises.&lt;&#x2F;p&gt;
 &lt;p&gt;Money itself is the deepest example. The textbook story says that people bartered until someone invented coins, and that credit came later. David Graeber’s &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Debt:_The_First_5000_Years&quot;&gt;&lt;em&gt;Debt: The First 5,000 Years&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; takes that story apart: “In fact, our standard account of monetary history is precisely backwards. We did not begin with barter, discover money, and then eventually develop credit systems. It happened precisely the other way around. What we now call virtual money came first.” Credit systems, ways of keeping account of who owes what to whom, are documented in Mesopotamia thousands of years before coinage appeared, between roughly 600 and 500 BCE. Money, in that reading, started as a record of trust, and it still is one. A currency is worth what people believe it is worth, which is why the more accurate word for it is the old one, credit, from the Latin &lt;em&gt;credere&lt;&#x2F;em&gt;, to believe.&lt;&#x2F;p&gt;
 &lt;p&gt;How that record is created today is less mysterious than it sounds, and less public than most people assume. In 2014 the Bank of England published a short article in its Quarterly Bulletin, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.bankofengland.co.uk&#x2F;quarterly-bulletin&#x2F;2014&#x2F;q1&#x2F;money-creation-in-the-modern-economy&quot;&gt;“Money creation in the modern economy”&lt;&#x2F;a&gt;, explaining that most money in a modern economy takes the form of bank deposits, and that the principal way those deposits are created is commercial banks making loans. The Swiss economist &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.fhnw.ch&#x2F;de&#x2F;personen&#x2F;mathias-binswanger&quot;&gt;Mathias Binswanger&lt;&#x2F;a&gt; built a whole book on the consequences, &lt;em&gt;Geld aus dem Nichts&lt;&#x2F;em&gt; (&lt;em&gt;Money Out of Nothing&lt;&#x2F;em&gt;, 2015). Its first chapter, on how commercial banks create money, opens under a heading that says it all: “the false idea of banks as financial intermediaries” (&lt;em&gt;“Die falsche Vorstellung von Banken als Finanzintermediäre”&lt;&#x2F;em&gt;). The journalist Paul Schreyer takes the argument further in &lt;em&gt;Wer regiert das Geld?&lt;&#x2F;em&gt; (&lt;em&gt;Who Governs Money?&lt;&#x2F;em&gt;, 2016):&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;All the decision-making power and sovereignty of a society comes down to two simple questions: Who may create money? And who decides how it is used?&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;em&gt;Alle Entscheidungsgewalt und Souveränität einer Gesellschaft läuft auf zwei simple Fragen hinaus: Wer darf das Geld erschaffen? Und wer entscheidet über seine Verwendung?&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;excerpt&quot;&gt;
+  &lt;blockquote class=&quot;excerpt__original&quot; lang=&quot;de&quot;&gt;&lt;p&gt;Alle Entscheidungsgewalt und Souveränität einer Gesellschaft läuft auf zwei simple Fragen hinaus: Wer darf das Geld erschaffen? Und wer entscheidet über seine Verwendung?&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;p class=&quot;excerpt__translation&quot;&gt;All the decision-making power and sovereignty of a society comes down to two simple questions: Who may create money? And who decides how it is used?&lt;&#x2F;p&gt;
+  &lt;figcaption&gt;Paul Schreyer, &lt;em&gt;Wer regiert das Geld?&lt;&#x2F;em&gt;, 2016&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;There is a large and heated debate about what this means for states and democracies, and I find it important, but it is not the subject here. The point I need is simpler: even the most basic product of the financial industry is an abstraction, a carefully maintained record of trust.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;what-these-businesses-are-for&quot;&gt;What these businesses are for&lt;&#x2F;h2&gt;
 &lt;p&gt;Nobody wrote a mandate for banks and insurers, and yet they fulfil one. Every society has to answer two questions, again and again, and it has never managed to answer them without institutions. Where should its resources go? And who carries the cost when something goes wrong that nobody could have foreseen? Economists have names for the two functions. The first is &lt;strong&gt;capital allocation&lt;&#x2F;strong&gt;, or financial intermediation: deciding which of all the possible futures gets funded. The second is &lt;strong&gt;risk pooling&lt;&#x2F;strong&gt;, or mutualisation: spreading the cost of misfortunes that strike a few across the many who might have been struck. Banks do the first, insurers the second. Both look as if they had been designed by the collective body we call humanity, and in a sense they were, slowly, by trial and error, over centuries.&lt;&#x2F;p&gt;
@@ -422,9 +427,12 @@ old text     new text                   same stimuli
 &lt;p&gt;My thinking tends to work like this: syncretic and convergent, pulling ideas from very different places until they turn out to be the same idea at different scales. This essay is an example. The fractal will keep coming back: in the games, in the businesses, in the orchestrators, in the factory under the sea, and in the name of the engine.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;two-kinds-of-games&quot;&gt;Two kinds of games&lt;&#x2F;h2&gt;
 &lt;p&gt;I have been reading Sebastian Mallaby’s &lt;em&gt;The Infinity Machine&lt;&#x2F;em&gt;, his book about Demis Hassabis and DeepMind, which I &lt;a href=&quot;&#x2F;articles&#x2F;win-everything-control-no-one&#x2F;&quot;&gt;reviewed here&lt;&#x2F;a&gt;. In chapter 13, after the Go and chess triumphs, DeepMind turns to StarCraft II, and Mallaby describes why it was a different kind of problem:&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;StarCraft is less like a board game than like the human experience of life: an unbroken stream of choices and sub-choices, some involving long-term planning and some more immediate, all rendered more bewildering by the fog of imperfect information.&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote&gt;&lt;p&gt;StarCraft is less like a board game than like the human experience of life: an unbroken stream of choices and sub-choices, some involving long-term planning and some more immediate, all rendered more bewildering by the fog of imperfect information.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;Sebastian Mallaby, &lt;em&gt;The Infinity Machine&lt;&#x2F;em&gt;, chapter 13&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;Chess is the purest closed game there is. The board is fully visible, the rules never change, the moves alternate, and the end is defined: checkmate, or a draw. Everything that can happen is, in principle, known in advance. StarCraft is the opposite. You see only what your units see, and the rest is literally called the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Fog_of_war&quot;&gt;fog of war&lt;&#x2F;a&gt;. Nothing waits for your turn, and what counts as winning depends on what the other player is doing right now. DeepMind did eventually build &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;AlphaStar_(software)&quot;&gt;AlphaStar&lt;&#x2F;a&gt;, which by Mallaby’s account won 99.8 percent of its games against ranked human players by October 2019, but it took a different kind of machine: one that learned to act under uncertainty rather than one that searched a known tree.&lt;&#x2F;p&gt;
 &lt;p&gt;I played a lot of StarCraft. The difference between the two games is not academic to me. In chess you can be right. In StarCraft you can only be less wrong than the other player, a little faster. StarCraft is also fractal in a way chess is not. Mallaby’s “choices and sub-choices” is exact: the same problem, deciding under fog with too little time, repeats at every timescale, from the economy of the whole game down to the movement of a single unit in a single second.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;the-third-game&quot;&gt;The third game&lt;&#x2F;h3&gt;

@@ -47,14 +47,13 @@ Post four loaded both kinds the same way. Post five separates them.
 ```text
 
    .AGENTS/
-   +-- overview.md      ---+
-   +-- conventions.md   ---+----> PINNED  ----> system prompt, every turn
-   |                                            (cross-cutting, always true)
-   +-- glossary.md      ---+
-   +-- security.md      ---+----> SEARCHABLE -> context_search tool, on demand
-   +-- architecture.md  ---+                    (topical, pulled per task)
-   +-- ...              ---+
-
+   ┌── overview.md      ───┐
+   ├── conventions.md   ───┴────▶ PINNED  ────▶ system prompt, every turn
+   │                                            (cross-cutting, always true)
+   ├── glossary.md      ───┐
+   ├── security.md      ───┼────▶ SEARCHABLE ─▶ context_search tool, on demand
+   ├── architecture.md  ───┤                    (topical, pulled per task)
+   └── ...              ───┘
 ```
 
 Pinned files load into the system prompt on every turn, exactly as in post four, with the same budget and the same `<context>` wrapping. The pinned set is deliberately tiny: `overview.md`, so the agent knows what the project is, and `conventions.md`, so the agent knows the rules that apply to every action. These are the files you cannot afford to have the agent miss, so you pay for them every turn on purpose.

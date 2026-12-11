@@ -33,9 +33,9 @@ One hidden layer fixes that in principle. A hidden unit can read several inputs,
    one per piece on a        the same weights for     chosen by how many
    square, from the side     both views               pieces are left
    to move's view
-   [ 0 1 0 0 ... 1 0 ]  --->  [  512 ]  ---> clamp, square ---+
-                                                              +---> ( eval )
-   [ 0 0 1 0 ... 0 1 ]  --->  [  512 ]  ---> clamp, square ---+
+   [ 0 1 0 0 ... 1 0 ]  ───▶  [  512 ]  ───▶ clamp, square ───┐
+                                                              ├───▶ ( eval )
+   [ 0 0 1 0 ... 0 1 ]  ───▶  [  512 ]  ───▶ clamp, square ───┘
    the same position
    from the other side
 ```

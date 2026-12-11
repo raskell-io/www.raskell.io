@@ -236,13 +236,13 @@ DRAFT NOTES (remove before publish)
 &lt;p&gt;Where do you get five million labelled chess positions when you have no games database and no budget? You make them. The engine plays itself, writes down what it saw and what it thought of it, and when the game ends eighty moves later, the result goes back onto every position in it. That is the whole idea, and it has a name, self-play. This part is the loop as Kishi runs it, what makes it reinforcement learning rather than curve fitting, and the one constant that turned a winning network into a losing one.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;the-loop&quot;&gt;The loop&lt;&#x2F;h2&gt;
 &lt;p&gt;Three programs, all in the Kishi repository under &lt;code&gt;tools&#x2F;&lt;&#x2F;code&gt;, and a shell script that runs them in order.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;One generation&quot;&gt;   +-------------+   positions, scores,   +-------------+   new network   +-------------+
-   |   datagen   | ------ results ------&amp;gt; |    train    | --------------&amp;gt; |    arena    |
-   |  self-play  |                        | predict the |                 | vs previous |
-   +-------------+                        |   outcome   |                 | generation  |
-          ^                               +-------------+                 +------+------+
-          |                                                                      |
-          +--------------- the stronger player plays the next games -------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;One generation&quot;&gt;   ┌─────────────┐   positions, scores,   ┌─────────────┐   new network   ┌─────────────┐
+   │   datagen   │ ────── results ──────▶ │    train    │ ──────────────▶ │    arena    │
+   │  self-play  │                        │ predict the │                 │ vs previous │
+   └─────────────┘                        │   outcome   │                 │ generation  │
+          ▲                               └─────────────┘                 └──────┬──────┘
+          │                                                                      │
+          └─────────────── the stronger player plays the next games ─────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Generation 0 is the hand-written evaluation from &lt;a href=&quot;&#x2F;articles&#x2F;three-parts-and-no-brain&#x2F;&quot;&gt;part 2&lt;&#x2F;a&gt;. It plays the first games. A network learns from them and becomes generation 1. Generation 1 plays generation 0, and if it wins, it plays the next games, and so on. Each generation’s data comes from a slightly better player than the last, and the network learns from the mistakes of the evaluation it replaces.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;scripts&#x2F;generation.sh&lt;&#x2F;span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; 2 8000000&lt;&#x2F;span&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;     # train gen2 on gens 0 and 1&amp;#39;s games, play gen1, then self-play 8M positions&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;&lt;h2 id=&quot;making-the-data&quot;&gt;Making the data&lt;&#x2F;h2&gt;
 &lt;p&gt;&lt;code&gt;datagen&lt;&#x2F;code&gt; runs one game loop per thread. Each game starts with eight or nine random legal moves, so that the engine does not play the same opening fifty thousand times, kept only if a quick search says the position is within two and a half pawns of equal, so that the data is not full of lost positions. Then the engine plays both sides, about 5,000 search nodes a move, and after every move it writes a record if the position is worth learning from: not in check, the best move quiet rather than a capture, the score not a mate. Those are the positions the evaluation is actually asked about during a search; the noisy ones are the search’s job to resolve, not the network’s.&lt;&#x2F;p&gt;
@@ -338,9 +338,9 @@ DRAFT NOTES (remove before publish)
    one per piece on a        the same weights for     chosen by how many
    square, from the side     both views               pieces are left
    to move&amp;#x27;s view
-   [ 0 1 0 0 ... 1 0 ]  ---&amp;gt;  [  512 ]  ---&amp;gt; clamp, square ---+
-                                                              +---&amp;gt; ( eval )
-   [ 0 0 1 0 ... 0 1 ]  ---&amp;gt;  [  512 ]  ---&amp;gt; clamp, square ---+
+   [ 0 1 0 0 ... 1 0 ]  ───▶  [  512 ]  ───▶ clamp, square ───┐
+                                                              ├───▶ ( eval )
+   [ 0 0 1 0 ... 0 1 ]  ───▶  [  512 ]  ───▶ clamp, square ───┘
    the same position
    from the other side&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Two things in the picture are not obvious, and they are the whole design.&lt;&#x2F;p&gt;

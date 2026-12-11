@@ -41,9 +41,12 @@
 &lt;p&gt;Many people noticed the same thing at the same time. Over the turn of the year Clawdbot, Peter Steinberger’s personal agent that you talk to through your chat apps, spread fast; by the end of January it had been renamed twice and was called &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;openclaw&#x2F;openclaw&quot;&gt;OpenClaw&lt;&#x2F;a&gt;. If one agent could finish a task, the next problem was running ten. My first answer was &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kage&quot;&gt;Kage&lt;&#x2F;a&gt; (影, shadow), started on 3 January, a local-first orchestrator that pooled my subscriptions and spawned Claude Code sessions in the background. Two days later I started again, bigger.&lt;&#x2F;p&gt;
 &lt;p&gt;Shiioo (シーイーオー, &lt;em&gt;shī-ī-ō&lt;&#x2F;em&gt;, the Japanese reading of CEO, written in katakana like most loanwords) started on 5 January 2026. The repository, now called &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;shiioo-legacy&quot;&gt;shiioo-legacy&lt;&#x2F;a&gt;, has 44 commits up to April and about 44,000 lines of Rust. Its phases read like the table of contents of an enterprise product: a DAG workflow engine, a policy engine, organisation management, a capacity broker, approval boards with quorum, multi-tenancy and high availability, secret management, a GraphQL API, a web dashboard, a Rust SDK, Kubernetes health probes, Prometheus metrics, a skill registry. The first day alone carries nine of those phases.&lt;&#x2F;p&gt;
 &lt;p&gt;The model behind it was a company: agents as employees with roles and skills, grouped into squads with leads, reporting up a hierarchy to me. That helped sixteen agents stop contradicting each other, but it described my work badly. I do not run one company with departments; I run a dozen unrelated streams of work that share one person, and the unit that matters is a repository and a task. The new design’s decision record names the mismatch:&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;The first design docs leaned towards a managed agent cloud (organisations, tenants, Postgres clusters, SDKs), where Omnara and Claude Managed Agents already exist and compete on breadth.&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote&gt;&lt;p&gt;The first design docs leaned towards a managed agent cloud (organisations, tenants, Postgres clusters, SDKs), where Omnara and Claude Managed Agents already exist and compete on breadth.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;Shiioo’s decision record&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;That leaning was deliberate. In January the idea felt new: I knew of nobody else running coding agents as a company with roles, budgets and an approval board, and I saw a product in it. So the first Shiioo went out under the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;mariadb.com&#x2F;bsl11&#x2F;&quot;&gt;Business Source License&lt;&#x2F;a&gt;, a source-available licence MariaDB wrote for this kind of plan. Anyone could read, run and change the code, in production too, except to offer Shiioo as a managed service to third parties, which was the business I had in mind. Four years after each release, the code would have turned into Apache-2.0 on its own.&lt;&#x2F;p&gt;
 &lt;p&gt;In a way I was right. By spring it felt like everyone was building an agent orchestration platform, and running agents as a managed workforce is now a product category, with Omnara and Claude Managed Agents in it. But I never built the interest a product needs, and it was never my focus either: Shiioo was one of a dozen things I was doing at once, and what I wanted from it was help with the other eleven, not a company to run.&lt;&#x2F;p&gt;
 &lt;p&gt;The breadth also hid problems in the core, which the port notes for the new version list. Events were buffered in memory before they were written, so an event that an agent had already acted on could vanish in a crash. The “distributed lock” and “leader election” were &lt;code&gt;HashMap&lt;&#x2F;code&gt;s inside one process, shared with nobody. The audit hash chain lived in a &lt;code&gt;Vec&lt;&#x2F;code&gt; and was gone after a restart. That is a poor foundation for a system whose main promise was that every decision could be traced back to its origin.&lt;&#x2F;p&gt;
@@ -594,30 +597,30 @@
 &lt;p&gt;That is the thesis of this post and it determines everything that follows.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;the-three-sources-of-context&quot;&gt;The three sources of context&lt;&#x2F;h2&gt;
 &lt;p&gt;An agent gets context from three places, and the engineering decisions you make at each layer are different.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Sources of context for an agent turn&quot;&gt;   +-----------------------+        what the operator pre-loads
-   |   Static context      |        before the first turn ever runs.
-   |  --------------       |        cheap to author, expensive to fix
-   |  system prompt        |        once a million calls have run on
-   |  project rules        |        it. ships with the harness, lives
-   |  glossary, conventions|        in git, reviewed by humans.
-   +-----------+-----------+
-               |
-               v
-   +-----------------------+        what arrives during the turn,
-   |   Dynamic context     |        per request, often per tool call.
-   |  --------------       |        the agent decides what to fetch.
-   |  retrieved docs       |        the model never sees the source
-   |  tool outputs         |        of truth, only the slice the
-   |  fetched URLs         |        retriever returned.
-   +-----------+-----------+
-               |
-               v
-   +-----------------------+        what survives across turns and
-   |   Persistent context  |        across sessions. notes the agent
-   |  --------------       |        writes for its future self. covered
-   |  session memory       |        in post six. mentioned here only
-   |  cross-session memory |        so the diagram is complete.
-   +-----------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Sources of context for an agent turn&quot;&gt;   ┌───────────────────────┐        what the operator pre-loads
+   │   Static context      │        before the first turn ever runs.
+   │  ──────────────       │        cheap to author, expensive to fix
+   │  system prompt        │        once a million calls have run on
+   │  project rules        │        it. ships with the harness, lives
+   │  glossary, conventions│        in git, reviewed by humans.
+   └───────────┬───────────┘
+               │
+               ▼
+   ┌───────────────────────┐        what arrives during the turn,
+   │   Dynamic context     │        per request, often per tool call.
+   │  ──────────────       │        the agent decides what to fetch.
+   │  retrieved docs       │        the model never sees the source
+   │  tool outputs         │        of truth, only the slice the
+   │  fetched URLs         │        retriever returned.
+   └───────────┬───────────┘
+               │
+               ▼
+   ┌───────────────────────┐        what survives across turns and
+   │   Persistent context  │        across sessions. notes the agent
+   │  ──────────────       │        writes for its future self. covered
+   │  session memory       │        in post six. mentioned here only
+   │  cross-session memory │        so the diagram is complete.
+   └───────────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Static context is the layer this post is about. It is the cheapest layer to get right and the one most teams skip because it feels like documentation rather than engineering. It is also the layer that compounds: every other layer of context loads on top of it, and a confused static layer makes every retrieval ambiguous and every tool output harder to interpret.&lt;&#x2F;p&gt;
 &lt;p&gt;Dynamic context is what post three started, with &lt;code&gt;fs_read&lt;&#x2F;code&gt; and &lt;code&gt;http_get&lt;&#x2F;code&gt;. It is also what RAG systems do at industrial scale. The model decides what it needs and a tool fetches it. We will come back to dynamic context as its own design problem in &lt;a href=&quot;&#x2F;articles&#x2F;retrieval-is-a-tool-not-a-layer&#x2F;&quot;&gt;post five&lt;&#x2F;a&gt; when we look at retrieval, embedding stores, and the per-task subsetting that lets a large repository fit into a small turn.&lt;&#x2F;p&gt;
 &lt;p&gt;Persistent context is memory. Notes the agent writes to itself. A session log. A long-running working set the next conversation gets to read. &lt;a href=&quot;&#x2F;articles&#x2F;memory-is-a-write-path&#x2F;&quot;&gt;Post six&lt;&#x2F;a&gt; is dedicated to it because the engineering story is genuinely different, and the design choices are larger than they look.&lt;&#x2F;p&gt;
@@ -643,26 +646,26 @@
 &lt;h2 id=&quot;the-mental-model&quot;&gt;The mental model&lt;&#x2F;h2&gt;
 &lt;p&gt;Before the code, the picture.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The context layer in the agent harness&quot;&gt;    repo on disk                       harness                       model
-    -----------                        -------                       -----
+    ───────────                        ───────                       ─────
 
-    .AGENTS&amp;#x2F;                       +----------------+
-    +-- overview.md      ----+     |                |
-    +-- conventions.md   ----+----&amp;gt;|  loadContext   |
-    +-- glossary.md      ----+     |                |
-    +-- security.md      ----+     +-------+--------+
-    +-- ...                                |
-                                           | LoadedContext
-                                           v
-                                  +-----------------+         system prompt
-                                  |  systemPrompt   |----------------------&amp;gt;
-                                  |  CORE + ctx     |
-                                  +-----------------+
+    .AGENTS&amp;#x2F;                       ┌────────────────┐
+    ┌── overview.md      ────┐     │                │
+    ├── conventions.md   ────┼────▶│  loadContext   │
+    ├── glossary.md      ────┤     │                │
+    ├── security.md      ────┘     └───────┬────────┘
+    └── ...                                │
+                                           │ LoadedContext
+                                           ▼
+                                  ┌─────────────────┐         system prompt
+                                  │  systemPrompt   │──────────────────────▶
+                                  │  CORE + ctx     │
+                                  └─────────────────┘
 
-                                           ^
-                                           |
-                                  +-----------------+
-                                  |  loop &amp;#x2F; step    |
-                                  +-----------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+                                           ▲
+                                           │
+                                  ┌─────────────────┐
+                                  │  loop &amp;#x2F; step    │
+                                  └─────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Read it left to right. The project owns a directory of markdown files. The harness owns a loader that reads them at startup, applies a byte budget, and produces a &lt;code&gt;LoadedContext&lt;&#x2F;code&gt; object. The harness’s system-prompt builder takes the core prompt (the agent’s role, the toolbox description) and concatenates the rendered context block underneath it. The loop and step functions never know any of this happened. Same &lt;code&gt;step(messages, system)&lt;&#x2F;code&gt; call as before, with a different &lt;code&gt;system&lt;&#x2F;code&gt; string.&lt;&#x2F;p&gt;
 &lt;p&gt;The loader has three responsibilities, and they are worth naming because each one is a place where teams get tempted to do something clever and pay for it.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;strong&gt;Read the files.&lt;&#x2F;strong&gt; Deterministically, in a defined order. The order matters because the model attends to the start of the prompt differently than the middle. Put the high-signal files first.&lt;&#x2F;p&gt;
@@ -981,13 +984,13 @@
 &lt;h2 id=&quot;the-terminal-wall&quot;&gt;The terminal wall&lt;&#x2F;h2&gt;
 &lt;p&gt;The setup started simple. Mitchell Hashimoto’s Ghostty, which I consider one of the best terminal emulators released in years, supports split panes in both directions. Four panes per workspace. Four workspaces. Sixteen agents. Each one working on a real task: scaffolding a new crate, writing tests for a module I had sketched out, researching an API I needed to integrate, refactoring a component I had been putting off for months.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The terminal wall: 4 workspaces x 4 Ghostty panes&quot;&gt;Workspace 1              Workspace 2              Workspace 3              Workspace 4
-===================      ===================      ===================      ===================
-| Agent 1 | Agent 2|     | Agent 5 | Agent 6|     | Agent 9  | Agent 10|   | Agent 13 | Agent 14|
-|  scaffold|  tests |     |  refactor| research|   |  API     |  migrate|   |  docs    |  bench  |
-|---------|---------|     |---------|---------|     |---------|---------|   |---------|---------|
-| Agent 3 | Agent 4|     | Agent 7 | Agent 8|     | Agent 11 | Agent 12|   | Agent 15 | Agent 16|
-|  config |  lint  |     |  deploy |  review |     |  schema  |  ci     |   |  proto   |  fuzz   |
-===================      ===================      ===================      ===================
+┌──────────┬──────────┐  ┌──────────┬──────────┐  ┌──────────┬──────────┐  ┌──────────┬──────────┐
+│ Agent 1  │ Agent 2  │  │ Agent 5  │ Agent 6  │  │ Agent 9  │ Agent 10 │  │ Agent 13 │ Agent 14 │
+│ scaffold │ tests    │  │ refactor │ research │  │ API      │ migrate  │  │ docs     │ bench    │
+├──────────┼──────────┤  ├──────────┼──────────┤  ├──────────┼──────────┤  ├──────────┼──────────┤
+│ Agent 3  │ Agent 4  │  │ Agent 7  │ Agent 8  │  │ Agent 11 │ Agent 12 │  │ Agent 15 │ Agent 16 │
+│ config   │ lint     │  │ deploy   │ review   │  │ schema   │ ci       │  │ proto    │ fuzz     │
+└──────────┴──────────┘  └──────────┴──────────┘  └──────────┴──────────┘  └──────────┴──────────┘
 
                          Me: switching between workspaces,
                          scrolling back through conversations,
@@ -999,40 +1002,42 @@
 &lt;h2 id=&quot;kage-the-first-attempt&quot;&gt;Kage, the first attempt&lt;&#x2F;h2&gt;
 &lt;p&gt;That frustration led to &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kage&quot;&gt;kage&lt;&#x2F;a&gt;. The name means shadow in Japanese. The idea was straightforward: build a Rust binary that could orchestrate multiple terminal sessions, let me switch between them, and show me at a glance what each one was doing.&lt;&#x2F;p&gt;
 &lt;p&gt;kage used &lt;code&gt;alacritty_terminal&lt;&#x2F;code&gt; (the terminal emulation library extracted from the Alacritty terminal emulator) to manage PTY sessions, &lt;code&gt;ratatui&lt;&#x2F;code&gt; for a terminal UI, and &lt;code&gt;redb&lt;&#x2F;code&gt; for local persistence. I could spawn agents with goals, set iteration limits, checkpoint and resume sessions, and pool across multiple LLM providers. The vision was that I could use Claude Code alongside OpenAI’s Codex and whatever else was available, routing tasks to whichever provider had capacity.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;kage: terminal session orchestrator&quot;&gt;+-----------------------------------------------------------+
-|                      kage TUI (ratatui)                   |
-|  +-------+  +-------+  +-------+  +-------+  +-------+   |
-|  | Sess 1|  | Sess 2|  | Sess 3|  | Sess 4|  |  ...  |   |
-|  | goal: |  | goal: |  | goal: |  | goal: |  |       |   |
-|  | scaf. |  | tests |  | refac.|  | API   |  |       |   |
-|  +---+---+  +---+---+  +---+---+  +---+---+  +-------+   |
-|      |          |           |          |                   |
-+------|----------|-----------|----------|-------------------+
-       |          |           |          |
-  +----v----+  +--v----+  +--v----+  +--v----+
-  | PTY     |  | PTY   |  | PTY   |  | PTY   |    alacritty_terminal
-  | (Claude)|  |(Codex)|  |(Claude|  |(Claude|    manages each session
-  +---------+  +-------+  +-------+  +-------+
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;kage: terminal session orchestrator&quot;&gt;┌──────────────────────────────────────────────────────────────┐
+│                      kage TUI (ratatui)                      │
+│                                                              │
+│  ┌───────┐   ┌───────┐   ┌───────┐   ┌───────┐   ┌───────┐   │
+│  │ Sess 1│   │ Sess 2│   │ Sess 3│   │ Sess 4│   │  ...  │   │
+│  │ goal: │   │ goal: │   │ goal: │   │ goal: │   │       │   │
+│  │ scaf. │   │ tests │   │ refac.│   │  API  │   │       │   │
+│  └───┬───┘   └───┬───┘   └───┬───┘   └───┬───┘   └───────┘   │
+│      │           │           │           │                   │
+│      │           │           │           │                   │
+└──────┼───────────┼───────────┼───────────┼───────────────────┘
+       ▼           ▼           ▼           ▼
+  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐
+  │   PTY   │ │   PTY   │ │   PTY   │ │   PTY   │   alacritty_terminal
+  │ (Claude)│ │ (Codex) │ │ (Claude)│ │ (Claude)│   manages each session
+  └─────────┘ └─────────┘ └─────────┘ └─────────┘
 
-  +---------------------+    +------------------+
-  | redb (persistence)  |    | LLM provider pool|
-  | checkpoints, goals, |    | Anthropic, OpenAI|
-  | session state       |    | route by capacity|
-  +---------------------+    +------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+  ┌─────────────────────┐    ┌────────────────────┐
+  │ redb (persistence)  │    │ LLM provider pool  │
+  │ checkpoints, goals, │    │ Anthropic, OpenAI  │
+  │ session state       │    │ route by capacity  │
+  └─────────────────────┘    └────────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;It worked. Technically. I could see all my sessions in one interface. I could switch between them. I could track what each agent was supposed to be doing.&lt;&#x2F;p&gt;
 &lt;p&gt;But it felt clunky. The terminal streaming had issues. The UI was functional but not fluid. And more importantly, I realized the tool was solving the wrong problem. The problem was not that I needed a better way to look at sixteen terminal panes. The problem was that sixteen independent agents with no coordination between them produced sixteen independent streams of work with no coherence between them. Agent A would refactor a module that agent B was simultaneously writing tests for, using the old API. Agent C would make a design decision that conflicted with what agent D was building. I was the only point of integration, and I could not context-switch fast enough to catch every conflict.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The coordination problem kage could not solve&quot;&gt;  Agent A: refactors auth module         Agent B: writes tests for auth module
-  |                                       |
-  +-- removes old_login()                 +-- tests old_login()
-  +-- renames to authenticate()           +-- expects old return type
-  +-- changes return type                 +-- passes locally (stale code)
-                                          +-- FAILS after A merges
+  │                                       │
+  ├── removes old_login()                 ├── tests old_login()
+  ├── renames to authenticate()           ├── expects old return type
+  └── changes return type                 ├── passes locally (stale code)
+                                          └── FAILS after A merges
 
 Agent C: picks REST for new API        Agent D: builds gRPC client for new API
-  |                                       |
-  +-- adds &amp;#x2F;api&amp;#x2F;v2&amp;#x2F;users                  +-- generates proto stubs
-  +-- writes OpenAPI spec                 +-- implements streaming calls
-                                          +-- INCOMPATIBLE with C&amp;#x27;s design
+  │                                       │
+  ├── adds &amp;#x2F;api&amp;#x2F;v2&amp;#x2F;users                  ├── generates proto stubs
+  └── writes OpenAPI spec                 ├── implements streaming calls
+                                          └── INCOMPATIBLE with C&amp;#x27;s design
 
               Me (the only integration point):
               &amp;quot;Wait, what is everyone doing?&amp;quot;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
@@ -1042,64 +1047,65 @@ Agent C: picks REST for new API        Agent D: builds gRPC client for new API
 &lt;p&gt;What if the agents were not just parallel workers? What if they were employees in a virtual enterprise, each with a specific role, a defined skillset, a limited set of tools, and a reporting structure?&lt;&#x2F;p&gt;
 &lt;p&gt;I had been reading about organizational design and it struck me how directly the problems I was having with agent orchestration mapped to problems that real companies solve with management hierarchies. When you have sixteen people working on a project, you do not give each one independent access to everything and hope for the best. You create teams. You assign leads. You define communication channels. You escalate decisions that exceed a team’s authority.&lt;&#x2F;p&gt;
 &lt;p&gt;So that is what I built. shiioo is a Rust-based client-server system with an event-sourced persistence layer. Each agent is modeled as an employee with a &lt;code&gt;SKILLS.md&lt;&#x2F;code&gt; file that defines its capabilities, a limited set of MCP interfaces it can access, and a position in an organizational hierarchy. Agents are grouped into squads. Each squad has a lead. Squad leads report to department leads. Department leads report up to me.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;shiioo: virtual company hierarchy&quot;&gt;                            +------------------+
-                            |   CEO (me)       |
-                            |   Strategic      |
-                            |   decisions only |
-                            +--------+---------+
-                                     |
-                   +-----------------+-----------------+
-                   |                                   |
-          +--------v---------+               +---------v--------+
-          |  Dept Lead:      |               |  Dept Lead:      |
-          |  Infrastructure  |               |  Product         |
-          +--------+---------+               +---------+--------+
-                   |                                   |
-          +--------+--------+                 +--------+--------+
-          |                 |                 |                 |
-   +------v------+  +------v------+   +------v------+  +------v------+
-   | Squad Lead: |  | Squad Lead: |   | Squad Lead: |  | Squad Lead: |
-   | Backend     |  | Platform    |   | Frontend    |  | Data        |
-   +------+------+  +------+------+   +------+------+  +------+------+
-          |                 |                 |                 |
-     +----+----+       +---+---+        +----+----+       +---+---+
-     |    |    |       |       |        |    |    |       |       |
-    Ag1  Ag2  Ag3    Ag4     Ag5      Ag6  Ag7  Ag8    Ag9    Ag10
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;shiioo: virtual company hierarchy&quot;&gt;                          ┌───────────────────┐
+                          │ CEO (me)          │
+                          │ Strategic         │
+                          │ decisions only    │
+                          └─────────┬─────────┘
+                                    │
+                  ┌─────────────────┴─────────────────┐
+                  ▼                                   ▼
+         ┌─────────────────┐                 ┌─────────────────┐
+         │ Dept Lead:      │                 │ Dept Lead:      │
+         │ Infrastructure  │                 │ Product         │
+         └────────┬────────┘                 └────────┬────────┘
+                  │                                   │
+         ┌────────┴────────┐                 ┌────────┴────────┐
+         ▼                 ▼                 ▼                 ▼
+  ┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌─────────────┐
+  │ Squad Lead: │   │ Squad Lead: │   │ Squad Lead: │   │ Squad Lead: │
+  │ Backend     │   │ Platform    │   │ Frontend    │   │ Data        │
+  └──────┬──────┘   └──────┬──────┘   └──────┬──────┘   └──────┬──────┘
+         │                 │                 │                 │
+    ┌────┼────┐         ┌──┴──┐         ┌────┼────┐         ┌──┴──┐
+    │    │    │         │     │         │    │    │         │     │
+   Ag1  Ag2  Ag3       Ag4   Ag5       Ag6  Ag7  Ag8       Ag9   Ag10
 
    Each agent has:
-   - SKILLS.md (capabilities)     - Limited MCP interfaces
-   - Defined scope of authority   - Escalation path upward&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+   · SKILLS.md (capabilities)     · Limited MCP interfaces
+   · Defined scope of authority   · Escalation path upward&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The architecture uses a DAG workflow engine built on &lt;code&gt;petgraph&lt;&#x2F;code&gt; for task dependencies, a policy engine for authorization and approval gates, and a capacity broker that routes LLM calls across multiple providers. Every action is event-sourced, which means I have a complete audit trail of every decision every agent made, and I can replay any sequence of events to understand how a particular outcome was reached.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;shiioo system architecture&quot;&gt;+-------------------------------------------------------------------+
-|                         shiioo server                             |
-|                                                                   |
-|  +------------------+  +------------------+  +-----------------+  |
-|  | Workflow Engine   |  | Policy Engine    |  | Capacity Broker |  |
-|  | (petgraph DAGs)  |  | (RBAC, approval  |  | (route LLM     |  |
-|  |                  |  |  gates, authz)   |  |  calls across   |  |
-|  | task deps,       |  |                  |  |  providers)     |  |
-|  | retries,         |  | who can do what, |  |                 |  |
-|  | timeouts         |  | who approves     |  | Anthropic,      |  |
-|  +--------+---------+  +--------+---------+  | OpenAI, ...     |  |
-|           |                     |             +---------+-------+  |
-|           +----------+----------+                       |         |
-|                      |                                  |         |
-|              +-------v--------+                         |         |
-|              | Event Store    |    +--------------------v------+  |
-|              | (redb + S3)   |    | MCP Tool Server            |  |
-|              |               |    | (expose enterprise tools   |  |
-|              | every action  |    |  to agents)                |  |
-|              | is persisted, |    +----------------------------+  |
-|              | replayable    |                                    |
-|              +---------------+                                    |
-+-------------------------------------------------------------------+
-        |                                        |
-   +----v----+                              +----v----+
-   | CLI REPL|                              | Web     |
-   | (Chief  |                              | Dashboard|
-   | of Staff|                              | (real-  |
-   | mode)   |                              |  time)  |
-   +---------+                              +---------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;shiioo system architecture&quot;&gt;┌────────────────────────────────────────────────────────────────────────┐
+│                             shiioo server                              │
+│                                                                        │
+│  ┌──────────────────┐   ┌──────────────────┐   ┌───────────────────┐   │
+│  │ Workflow Engine  │   │ Policy Engine    │   │ Capacity Broker   │   │
+│  │ (petgraph DAGs)  │   │ (RBAC, approval  │   │ (route LLM        │   │
+│  │                  │   │  gates, authz)   │   │  calls across     │   │
+│  │ task deps,       │   │                  │   │  providers)       │   │
+│  │ retries,         │   │ who can do what, │   │                   │   │
+│  │ timeouts         │   │ who approves     │   │ Anthropic,        │   │
+│  └────────┬─────────┘   └────────┬─────────┘   │ OpenAI, ...       │   │
+│           │                      │             │                   │   │
+│           └──────────┬───────────┘             └─────────┬─────────┘   │
+│                      ▼                                   │             │
+│              ┌───────────────┐                           │             │
+│              │ Event Store   │                           ▼             │
+│              │ (redb + S3)   │            ┌──────────────────────────┐ │
+│              │               │            │ MCP Tool Server          │ │
+│              │ every action  │            │ (expose enterprise tools │ │
+│              │ is persisted, │            │  to agents)              │ │
+│              │ replayable    │            └──────────────────────────┘ │
+│              └───────────────┘                                         │
+│                                                                        │
+└──────────────────────┬───────────────────────────────────┬─────────────┘
+                       │                                   │
+                       ▼                                   ▼
+                ┌─────────────┐                     ┌─────────────┐
+                │   CLI REPL  │                     │     Web     │
+                │  (Chief of  │                     │  Dashboard  │
+                │ Staff mode) │                     │ (real-time) │
+                └─────────────┘                     └─────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The key insight was the escalation model. Most tasks could be handled by individual agents within their defined scope. When an agent encountered a decision that exceeded its authority, such as a design choice that would affect other teams, a dependency conflict, or a resource allocation question, it escalated to its squad lead. The squad lead either resolved it or escalated further. Only the decisions that truly required strategic judgment, market positioning, resource allocation across projects, architectural direction, reached me.&lt;&#x2F;p&gt;
 &lt;p&gt;I was the CEO. Not in some metaphorical sense. In the literal operational sense that the only decisions that required my attention were the ones that should require a CEO’s attention.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;it-worked&quot;&gt;It worked&lt;&#x2F;h2&gt;
@@ -1113,14 +1119,13 @@ Agent C: picks REST for new API        Agent D: builds gRPC client for new API
 &lt;p&gt;The problem was not the agents doing useful work. The problem was the agents talking to each other. In any organization, a significant portion of communication is overhead. Status updates. Clarifying questions. Acknowledging instructions. Confirming understanding. In a human company, this overhead is accepted because humans need it to function. In an agent company, every word of that communication costs tokens.&lt;&#x2F;p&gt;
 &lt;p&gt;I watched my weekly token budget evaporate. Not because the agents were writing code, although they were. Because the squad leads were having lengthy exchanges with their teams about task requirements. Because agents were asking clarifying questions that a slightly better prompt would have made unnecessary. Because the escalation chain, every step of it, required a full context window of conversation.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Where the tokens actually went&quot;&gt;Token budget (weekly)
-=====================
+═════════════════════
 
   Useful work (code, tests, docs)       ████████░░░░░░░░░░░░  ~35%
   Agent-to-agent coordination           ██████████████░░░░░░  ~40%
   Escalation chain overhead             ████████░░░░░░░░░░░░  ~15%
   Clarifying questions &amp;#x2F; retries        ████░░░░░░░░░░░░░░░░  ~10%
-                                        ^^^^^^^^^^^^^^^^^^^^
-                                        |---- productive ---|--- overhead ---|
+                                        █ = share of the weekly budget
 
   The overhead was not a bug. It was the cost of coordination.
   The same cost human companies pay in salaries for meetings,
@@ -1138,23 +1143,23 @@ Agent C: picks REST for new API        Agent D: builds gRPC client for new API
 &lt;p&gt;For an individual developer on a consumer subscription, shiioo’s overhead is too expensive. The token cost of agent-to-agent communication eats into the budget for actual work. I need to be hands-on, directing each agent personally, because my token budget is small enough that every token should go toward output I directly value.&lt;&#x2F;p&gt;
 &lt;p&gt;For an enterprise with API access and a meaningful budget, the calculus is completely different. If you are paying for engineering time at market rates, the token cost of agent coordination is a rounding error compared to the cost of human coordination. The overhead that made shiioo impractical for me, agents discussing requirements, leads resolving conflicts, escalation chains processing decisions, would be a bargain for a company that currently pays humans to do the same thing at 100x the cost and 10x the latency.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The economics at different scales&quot;&gt;Individual developer (consumer sub)     Enterprise (API access)
-====================================    ====================================
+════════════════════════════════════    ════════════════════════════════════
 
 Token budget:  limited, weekly cap      Token budget:  pay per use, large
 Overhead cost: eats into real work      Overhead cost: rounding error
 Control need:  high (every token        Control need:  moderate (aggregate
                must count)                             ROI matters)
 
-  +----------+                            +----------+
-  |  Useful  |  &amp;lt;-- want to maximize      |  Useful  |  &amp;lt;-- still majority
-  |  work    |      this slice            |  work    |
-  +----------+                            +----------+
-  | Overhead |  &amp;lt;-- this hurts            | Overhead |  &amp;lt;-- acceptable cost
-  +----------+                            +----------+
-  | Budget   |                            |          |
-  +----------+                            | Room to  |
-  (no room)                               | grow     |
-                                          +----------+
+  ┌──────────┐                            ┌──────────┐
+  │  Useful  │  ◀── want to maximize      │  Useful  │  ◀── still majority
+  │  work    │      this slice            │  work    │
+  ├──────────┤                            ├──────────┤
+  │ Overhead │  ◀── this hurts            │ Overhead │  ◀── acceptable cost
+  ├──────────┤                            ├──────────┤
+  │ Budget   │                            │          │
+  └──────────┘                            │ Room to  │
+  (no room)                               │ grow     │
+                                          └──────────┘
 
   Same architecture. Different economics. Different answer.&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;h2 id=&quot;then-openclaw-happened&quot;&gt;Then OpenClaw happened&lt;&#x2F;h2&gt;
@@ -1168,17 +1173,17 @@ Control need:  high (every token        Control need:  moderate (aggregate
 &lt;p&gt;Second, the token budget needs to be a first-class resource managed by the system, not an afterthought. Every agent should have a token allowance. Every escalation should have a cost. The system should make tradeoff decisions about whether a clarifying question is worth the tokens, the same way a well-run company makes tradeoff decisions about whether a meeting is worth the calendar time.&lt;&#x2F;p&gt;
 &lt;p&gt;Third, I would separate the orchestration layer from the LLM provider entirely. shiioo was built around the Anthropic Messages API. It should have been built around an abstract capability interface where the provider is a pluggable backend. Not for vendor neutrality as a principle, but because the economics change when you can route low-stakes agent communication through a smaller, cheaper model and reserve the frontier model for decisions that actually require it.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Smarter token routing by decision weight&quot;&gt;Task type                Model tier          Cost per 1K tokens
-==========               ==========          ==================
+══════════               ══════════          ══════════════════
 
 Strategic decisions       Frontier            $$$$
 (architecture, design)    (Opus, GPT-5)
-        |
-        v
+        │
+        ▼
 Squad lead coordination   Mid-tier            $$
 (conflict resolution,     (Sonnet, GPT-4o)
  task assignment)
-        |
-        v
+        │
+        ▼
 Agent-to-agent comms      Small&amp;#x2F;fast          $
 (status, ack, handoff)    (Haiku, GPT-4o-mini)
 

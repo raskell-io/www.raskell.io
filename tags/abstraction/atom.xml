@@ -108,9 +108,12 @@
 &lt;h2 id=&quot;what-the-platform-keeps&quot;&gt;What the platform keeps&lt;&#x2F;h2&gt;
 &lt;p&gt;If the loop is rented, what is left to build? Everything a harness cannot give itself, because it would have to be trusted to police its own work. I arrived at this list by building the wrong thing first.&lt;&#x2F;p&gt;
 &lt;p&gt;The first &lt;a href=&quot;&#x2F;articles&#x2F;what-sixteen-ai-agents-taught-me-about-management&#x2F;&quot;&gt;Shiioo&lt;&#x2F;a&gt; modelled a company: agents as employees with skills files, squads and leads, coordinating through messages, on top of a workflow engine I wrote. It was a harness, a framework and a platform at once, and none of them well. The &lt;a href=&quot;&#x2F;articles&#x2F;shiioo-reimagined-and-a-home-ai-lab&#x2F;&quot;&gt;second&lt;&#x2F;a&gt; started from a decision record that reads, in part:&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Harnesses are the primary employees. Claude Code and Codex run as subprocesses on a node, driven through their headless &#x2F; JSON interfaces or the Agent Client Protocol, with Shiioo recording their steps as events and routing their permission requests through Shiioo’s rules.&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote&gt;&lt;p&gt;Harnesses are the primary employees. Claude Code and Codex run as subprocesses on a node, driven through their headless &#x2F; JSON interfaces or the Agent Client Protocol, with Shiioo recording their steps as events and routing their permission requests through Shiioo’s rules.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;Shiioo’s decision record&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;The reasons it gives are practical ones. My capacity is in subscriptions, which only work through the vendors’ own programs. And those programs &lt;em&gt;“improve without any work on Shiioo’s side”&lt;&#x2F;em&gt;. An employee in the new Shiioo is five lines:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;[[&lt;&#x2F;span&gt;&lt;span&gt;employees&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;]]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;name&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt; = &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;sango&lt;&#x2F;span&gt;&lt;span style=&quot;color: #ECEFF4;&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
@@ -383,21 +386,23 @@
 &lt;h2 id=&quot;what-a-behaviour-diff-is&quot;&gt;What a behaviour diff is&lt;&#x2F;h2&gt;
 &lt;p&gt;A source diff tells you which text changed and leaves you to infer what the system will now do. A behaviour diff applies the same stimuli to both versions and shows you what it now does.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Two diffs&quot;&gt;Source diff                             Behaviour diff
-===========                             ==============
+═══════════                             ══════════════
 
-old text     new text                   same stimuli
-    \          &amp;#x2F;                          &amp;#x2F;      \
-     \        &amp;#x2F;                          v        v
-    changed lines                    old build   new build
-         |                               |        |
-         v                               v        v
-   a human reads and                  responses  responses
-   infers the behaviour                   \      &amp;#x2F;
-                                           v    v
-                                     changed behaviour
-                                             |
-                                             v
-                                  intended or not? (the oracle)&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+old text     new text                       same stimuli
+    │            │                                │
+    └─────┬──────┘                          ┌─────┴─────┐
+          ▼                                 ▼           ▼
+    changed lines                       old build   new build
+          │                                 │           │
+          ▼                                 ▼           ▼
+   a human reads and                    responses   responses
+   infers the behaviour                     │           │
+                                            └─────┬─────┘
+                                                  ▼
+                                          changed behaviour
+                                                  │
+                                                  ▼
+                                    intended or not? (the oracle)&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;An invented example, to show what it catches:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;stimulus: POST &#x2F;cart&#x2F;checkout   (captured session 8841)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;old:      200  order created   1 email    3 queries&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
@@ -517,9 +522,12 @@ old text     new text                   same stimuli
 &lt;p&gt;My thinking tends to work like this: syncretic and convergent, pulling ideas from very different places until they turn out to be the same idea at different scales. This essay is an example. The fractal will keep coming back: in the games, in the businesses, in the orchestrators, in the factory under the sea, and in the name of the engine.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;two-kinds-of-games&quot;&gt;Two kinds of games&lt;&#x2F;h2&gt;
 &lt;p&gt;I have been reading Sebastian Mallaby’s &lt;em&gt;The Infinity Machine&lt;&#x2F;em&gt;, his book about Demis Hassabis and DeepMind, which I &lt;a href=&quot;&#x2F;articles&#x2F;win-everything-control-no-one&#x2F;&quot;&gt;reviewed here&lt;&#x2F;a&gt;. In chapter 13, after the Go and chess triumphs, DeepMind turns to StarCraft II, and Mallaby describes why it was a different kind of problem:&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;StarCraft is less like a board game than like the human experience of life: an unbroken stream of choices and sub-choices, some involving long-term planning and some more immediate, all rendered more bewildering by the fog of imperfect information.&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote&gt;&lt;p&gt;StarCraft is less like a board game than like the human experience of life: an unbroken stream of choices and sub-choices, some involving long-term planning and some more immediate, all rendered more bewildering by the fog of imperfect information.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;Sebastian Mallaby, &lt;em&gt;The Infinity Machine&lt;&#x2F;em&gt;, chapter 13&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;Chess is the purest closed game there is. The board is fully visible, the rules never change, the moves alternate, and the end is defined: checkmate, or a draw. Everything that can happen is, in principle, known in advance. StarCraft is the opposite. You see only what your units see, and the rest is literally called the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Fog_of_war&quot;&gt;fog of war&lt;&#x2F;a&gt;. Nothing waits for your turn, and what counts as winning depends on what the other player is doing right now. DeepMind did eventually build &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;AlphaStar_(software)&quot;&gt;AlphaStar&lt;&#x2F;a&gt;, which by Mallaby’s account won 99.8 percent of its games against ranked human players by October 2019, but it took a different kind of machine: one that learned to act under uncertainty rather than one that searched a known tree.&lt;&#x2F;p&gt;
 &lt;p&gt;I played a lot of StarCraft. The difference between the two games is not academic to me. In chess you can be right. In StarCraft you can only be less wrong than the other player, a little faster. StarCraft is also fractal in a way chess is not. Mallaby’s “choices and sub-choices” is exact: the same problem, deciding under fog with too little time, repeats at every timescale, from the economy of the whole game down to the movement of a single unit in a single second.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;the-third-game&quot;&gt;The third game&lt;&#x2F;h3&gt;
@@ -966,35 +974,35 @@ old text     new text                   same stimuli
 &lt;h2 id=&quot;from-compilers-to-meaning-engines&quot;&gt;From compilers to meaning engines&lt;&#x2F;h2&gt;
 &lt;p&gt;The reframing I find most useful is to put the old pipeline next to the new one and look at what changes.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;From compiler to meaning engine&quot;&gt;Old pipeline
-============
+════════════
 
-  source code  -&amp;gt;  compile  -&amp;gt;  binary  -&amp;gt;  run
+  source code  ─▶  compile  ─▶  binary  ─▶  run
 
 
 New pipeline
-============
+════════════
 
   intent
-    |
-    v
-  elaborate   ---&amp;gt;  semantic artifact
-    |                (typed, content-addressed,
-    |                 effects explicit)
-    v
-  verify      ---&amp;gt;  obligation graph
-    |                (proved | tested | runtime)
-    v
-  plan        ---&amp;gt;  execution plan
-    |                (env pinned, target chosen,
-    |                 capabilities bounded)
-    v
-  lower       ---&amp;gt;  Wasm | native | GPU | distributed
-    |
-    v
-  execute     ---&amp;gt;  results
-    |
-    v
-  explain     ---&amp;gt;  provenance graph&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+    │
+    ▼
+  elaborate   ───▶  semantic artifact
+    │                (typed, content-addressed,
+    │                 effects explicit)
+    ▼
+  verify      ───▶  obligation graph
+    │                (proved │ tested │ runtime)
+    ▼
+  plan        ───▶  execution plan
+    │                (env pinned, target chosen,
+    │                 capabilities bounded)
+    ▼
+  lower       ───▶  Wasm │ native │ GPU │ distributed
+    │
+    ▼
+  execute     ───▶  results
+    │
+    ▼
+  explain     ───▶  provenance graph&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Every stage matters, and every stage has explicit outputs. Elaboration produces a fully grounded semantic artifact. Verification produces a graph of discharged and residual obligations. Planning produces a deterministic execution plan with a pinned environment and a capability set. Lowering produces target-specific code as one of several possible outputs. Execution produces results plus a provenance graph. Explanation reads the provenance graph and answers questions about why the system did what it did.&lt;&#x2F;p&gt;
 &lt;p&gt;The execution trace becomes a first-class output, not a side effect. Today, a stack trace exists because something went wrong. In a meaning engine, an execution trace exists because something happened, and the system promises to be able to reconstruct it later.&lt;&#x2F;p&gt;
 &lt;p&gt;The compiler does not disappear. It moves. It becomes one stage of a larger pipeline, and the pipeline is what people interact with.&lt;&#x2F;p&gt;
@@ -1126,28 +1134,29 @@ the current stack&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;A CPU is designed for latency. It has a small number of powerful cores (8 to 128 on a modern server chip), each with deep pipelines, branch predictors, out-of-order execution engines, and large caches. Each core is optimized to execute a single thread of instructions as fast as possible. When your program says “if this, then that,” the CPU predicts which branch you will take and starts executing it before it knows the answer. When your program accesses memory, the CPU has three levels of cache to hide the latency of going to DRAM. The entire design optimizes for one thing: getting through a single sequence of instructions with minimal delay.&lt;&#x2F;p&gt;
 &lt;p&gt;A GPU is designed for throughput. It has thousands of small cores (16,384 CUDA cores on an H100), each simple, each capable of executing one instruction per clock, grouped into blocks that execute the same instruction on different data simultaneously. There is no branch predictor because all threads in a warp (a group of 32) execute the same instruction at the same time. If your program has a branch, both paths execute and the unwanted results are discarded. There is very little cache because the design assumes you are streaming through large data sets, not randomly accessing small ones. The entire design optimizes for one thing: doing the same operation on as many data points as possible simultaneously.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;CPU vs GPU architecture&quot;&gt;CPU (latency-optimized)                 GPU (throughput-optimized)
-========================                ============================
+═══════════════════════                 ══════════════════════════
 
-+---------+  +---------+               +--+--+--+--+--+--+--+--+--+
-| Core 0  |  | Core 1  |  ...  8-128   |  |  |  |  |  |  |  |  |  |
-| complex |  | complex |  cores        |  |  |  |  |  |  |  |  |  |
-| OoO exec|  | OoO exec|               |  |  |  |  |  |  |  |  |  |
-| branch  |  | branch  |               |  SM  |  |  SM  |  |  SM  |
-| predict |  | predict |               |  |  |  |  |  |  |  |  |  |
-+---------+  +---------+               |  |  |  |  |  |  |  |  |  |
-     |            |                     +--+--+--+--+--+--+--+--+--+
-+----+----+  +----+----+                      thousands of cores
-| L1  32K |  | L1  32K |                      simple, in-order
-+---------+  +---------+                      same instruction,
-+----+------------+----+                      different data
-|     L2  ~1 MB        |
-+-----------------------+               +---------------------------+
-|     L3  ~32 MB        |               |     HBM  ~80 GB          |
-+-----------------------+               |     ~3 TB&amp;#x2F;s bandwidth    |
-|     DRAM  ~512 GB     |               +---------------------------+
-|     ~100 GB&amp;#x2F;s         |
-+-----------------------+               One instruction, 16384 data
-                                        points at once
+┌─────────┐  ┌─────────┐                ┌────────┬────────┬────────┐
+│ Core 0  │  │ Core 1  │                │   SM   │   SM   │   SM   │
+│ complex │  │ complex │                │░░░░░░░░│░░░░░░░░│░░░░░░░░│
+│ OoO exec│  │ OoO exec│  ...           │░░░░░░░░│░░░░░░░░│░░░░░░░░│
+│ branch  │  │ branch  │  8 to 128      │░░░░░░░░│░░░░░░░░│░░░░░░░░│
+│ predict │  │ predict │  cores         └────────┴────────┴────────┘
+└────┬────┘  └────┬────┘                  thousands of cores,
+     │            │                       simple, in-order:
+┌────┴────┐  ┌────┴────┐                  same instruction,
+│ L1  32K │  │ L1  32K │                  different data
+└────┬────┘  └────┬────┘
+     │            │                     ┌──────────────────────────┐
+┌────┴────────────┴────┐                │ HBM  ~80 GB              │
+│ L2    ~1 MB          │                │ ~3 TB&amp;#x2F;s bandwidth        │
+├──────────────────────┤                └──────────────────────────┘
+│ L3    ~32 MB         │
+├──────────────────────┤                One instruction, 16384 data
+│ DRAM  ~512 GB        │                points at once
+│       ~100 GB&amp;#x2F;s      │
+└──────────────────────┘
+
 One instruction at a time,
 very fast&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;This difference is why matrix multiplication, the core operation in neural network inference, runs three orders of magnitude faster on a GPU. A matrix multiply is thousands of multiply-and-add operations on independent data points. The CPU executes them one at a time (or a few at a time with SIMD), fast but serial. The GPU executes thousands simultaneously, each on its own core. The CPU finishes one row while the GPU finishes the whole matrix.&lt;&#x2F;p&gt;
@@ -1166,27 +1175,27 @@ very fast&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;In a traditional OS, the primitive is a process: an isolated address space running a sequence of CPU instructions with access to file descriptors, network sockets, and memory. The scheduler gives each process time on the CPU. The kernel mediates access to shared resources.&lt;&#x2F;p&gt;
 &lt;p&gt;In an inference-native OS, the primitive would be a shard: an isolated execution context with dedicated GPU resources, its own VRAM partition, its own compute units, its own inference pipeline. The scheduler does not give shards time on the CPU. It gives them capacity on the GPU. The kernel does not mediate file descriptors. It mediates model weights, token streams, and attention contexts.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Traditional OS vs inference-native OS&quot;&gt;Traditional OS                          Inference-native OS
-=================                       ====================
+══════════════                          ═══════════════════
 
 Process A  Process B  Process C         Shard A    Shard B    Shard C
-   |          |          |                 |          |          |
-   v          v          v                 v          v          v
-+-------------------------------+    +-------------------------------+
-|     CPU scheduler             |    |     GPU scheduler             |
-|     (time-slicing)            |    |     (capacity-slicing)        |
-+-------------------------------+    +-------------------------------+
-   |          |          |                 |          |          |
-   v          v          v                 v          v          v
-+------+  +------+  +------+        +--------+  +--------+  +--------+
-| Core | | Core | | Core  |        | CU     | | CU      | | CU     |
-| 0    | | 1    | | 2     |        | slice  | | slice   | | slice  |
-+------+  +------+  +------+        +--------+  +--------+  +--------+
-                                          |          |          |
-   GPU is a peripheral                    v          v          v
-   called via ioctl&amp;#x2F;CUDA              +-------------------------------+
-                                      |     VRAM partitions           |
-                                      |     (isolated per shard)      |
-                                      +-------------------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+   │          │          │                 │          │          │
+   ▼          ▼          ▼                 ▼          ▼          ▼
+┌───────────────────────────────┐    ┌───────────────────────────────┐
+│     CPU scheduler             │    │     GPU scheduler             │
+│     (time-slicing)            │    │     (capacity-slicing)        │
+└──┬──────────┬──────────┬──────┘    └─────┬──────────┬──────────┬───┘
+   │          │          │                 │          │          │
+   ▼          ▼          ▼                 ▼          ▼          ▼
+┌─────┐    ┌─────┐    ┌─────┐          ┌───────┐  ┌───────┐  ┌───────┐
+│ Core│    │ Core│    │ Core│          │ CU    │  │ CU    │  │ CU    │
+│ 0   │    │ 1   │    │ 2   │          │ slice │  │ slice │  │ slice │
+└─────┘    └─────┘    └─────┘          └───┬───┘  └───┬───┘  └───┬───┘
+                                           │          │          │
+   GPU is a peripheral                     ▼          ▼          ▼
+   called via ioctl&amp;#x2F;CUDA              ┌───────────────────────────────┐
+                                      │     VRAM partitions           │
+                                      │     (isolated per shard)      │
+                                      └───────────────────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The analogy that keeps coming back to me is mainframes and timesharing. In the 1960s, computers were batch-processing machines. You submitted a job, waited, got results. Then Multics and later Unix introduced timesharing: multiple users, each with the illusion of having the whole machine, isolated from each other by the OS. The transition was not just a performance improvement. It was a conceptual shift in what the machine was for. It went from “a machine that runs one job at a time” to “a machine that runs many jobs concurrently, safely isolated.”&lt;&#x2F;p&gt;
 &lt;p&gt;We need the same transition for GPUs. Right now, GPU computing is in its batch-processing era. One workload gets the GPU (or a partition of it, managed by CUDA MPS or MIG), and isolation is an afterthought bolted on by the driver. The inference-native equivalent of timesharing would be an OS that treats GPU capacity the way Unix treats CPU time: a shared resource, securely partitioned, with each tenant unable to see or affect the others.&lt;&#x2F;p&gt;
 &lt;p&gt;The isolation model is the critical piece. In a traditional OS, processes are isolated by virtual memory on the CPU side. Two processes cannot read each other’s RAM because the page tables prevent it. The MMU (Memory Management Unit) enforces this in hardware. It is not a software convention. It is a physical guarantee.&lt;&#x2F;p&gt;
@@ -1224,7 +1233,7 @@ Explicit         Declarative       Post-language     Inference-native
 languages        languages         (AI-native        operating systems
 (Vera)           (Haskell + BHC)   targets)
 
-Reduce noise --&amp;gt; Change the   --&amp;gt;  Remove the   --&amp;gt;  Redesign the
+Reduce noise ──▶ Change the   ──▶  Remove the   ──▶  Redesign the
 in the loop      signal            layer             machine
 
 HOW, but         WHAT, verified    Intent to         Intent to
@@ -1282,18 +1291,18 @@ unambiguous      by types          execution         inference&lt;&#x2F;code&gt;
 &lt;p&gt;This is the problem Vera is trying to solve, and the first approach I had been contemplating. Take the simplicity and explicitness of Go, push it further, and design a language where every instruction, every method, every design pattern is as unambiguous as possible. No implicit behaviors. No naming ambiguity. No style choices. One canonical way to write everything, so that an LLM does not have to waste inference tokens reasoning about which of seventeen valid approaches to take.&lt;&#x2F;p&gt;
 &lt;p&gt;The language would need excellent compiler diagnostics. Not just “type mismatch on line 47,” but structured feedback that a model can parse, understand, and act on immediately. Rust and Elixir already do this well for humans. Do it even better, and do it for machines.&lt;&#x2F;p&gt;
 &lt;p&gt;The pipeline looks like this:&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Explicit language feedback loop&quot;&gt;+-------+     prompt      +-------+    explicit     +-----------+
-| Human | -------------&amp;gt;  |  LLM  | -------------&amp;gt;  | Verifying |
-+-------+                 +-------+    source       | Compiler  |
-                             ^                      +-----------+
-                             |                           |
-                             |   structured error        |
-                             |   + suggested fix         |
-                             +---------------------------+
-                                                         |
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Explicit language feedback loop&quot;&gt;┌───────┐     prompt      ┌───────┐    explicit     ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Verifying │
+└───────┘                 └───────┘    source       │ Compiler  │
+                             ▲                      └───────────┘
+                             │                           │
+                             │   structured error        │
+                             │   + suggested fix         │
+                             └───────────────────────────┤
+                                                         │
                                                     verified
-                                                         |
-                                                         v
+                                                         │
+                                                         ▼
                                                   [correct program]&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The key insight is the feedback loop. The compiler does not just reject bad code. It explains what is wrong in terms the model can act on, with a concrete fix suggestion. The model re-generates. The compiler re-checks. You converge on correct code through iteration, and the tightness of that loop depends on how unambiguous the language is and how actionable the errors are.&lt;&#x2F;p&gt;
 &lt;p&gt;Vera is exactly this idea, executed with conviction. Here is what a function looks like:&lt;&#x2F;p&gt;
@@ -1345,18 +1354,18 @@ unambiguous      by types          execution         inference&lt;&#x2F;code&gt;
 - names and what they refer to&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The procedural model asks the AI to simulate execution in its head. The declarative model asks the AI to describe a transformation and let the compiler verify it. One plays to an LLM’s weakness (tracking state across many steps). The other plays to its strength (recognizing and generating patterns that satisfy formal constraints).&lt;&#x2F;p&gt;
 &lt;p&gt;The pipeline changes fundamentally:&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Type-driven proof pipeline&quot;&gt;+-------+     prompt      +-------+   type sigs      +-----------+
-| Human | -------------&amp;gt;  |  LLM  | -------------&amp;gt;    | Compiler  |
-+-------+                 +-------+   pure exprs      +-----------+
-                                                           |
-                                                      types align?
-                                                        &amp;#x2F;      \
-                                                      yes       no
-                                                      |          |
-                                                      v          v
-                                              [proven correct]  [precise type error:
-                                                                 &amp;quot;Expected LogEntry,
-                                                                  got String at ...]&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Type-driven proof pipeline&quot;&gt;┌───────┐     prompt      ┌───────┐    type sigs    ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Compiler  │
+└───────┘                 └───────┘   pure exprs    └─────┬─────┘
+                                                          │
+                                                    types align?
+                                                          │
+                                                ┌─────────┴─────────┐
+                                                │ yes               │ no
+                                                ▼                   ▼
+                                         [proven correct]   [precise type error:
+                                                             &amp;quot;Expected LogEntry,
+                                                              got String at ...]&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;No feedback loop needed in the happy path. If the types align, the program is correct by construction for the properties the type system tracks. The compiler is not iterating with the model. It is checking a proof.&lt;&#x2F;p&gt;
 &lt;p&gt;This is the approach I bet on. It is the reason this blog exists.&lt;&#x2F;p&gt;
 &lt;p&gt;Raskell, the name behind this site, is a portmanteau of Rascal (as in raccoon, which is my mascot) and Haskell. The language I have loved for years because of how elegantly it describes things close to mathematical proofs. QEDs, not TODOs. When you write a well-typed Haskell function, you are not just writing code. You are writing a proof that a certain transformation is valid, and the compiler is the proof checker.&lt;&#x2F;p&gt;
@@ -1400,9 +1409,12 @@ human intent → prompt → LLM → x86&amp;#x2F;ARM directly → CPU
 &lt;p&gt;This sounds radical until you remember that we already trust compilers we do not read the output of. When was the last time you inspected the assembly output of &lt;code&gt;gcc -O3&lt;&#x2F;code&gt; to verify it correctly compiled your C program? You trust the compiler. You test the behavior of the resulting binary. You do not audit the intermediate representation. If an AI can produce binaries that pass the same behavioral tests, the practical difference between “AI-generated machine code” and “compiler-generated machine code” becomes a question of trust calibration, not fundamental possibility.&lt;&#x2F;p&gt;
 &lt;p&gt;The analogy I keep returning to is aviation. Early pilots flew by hand and understood every mechanical system in the aircraft. Fly-by-wire changed that. The pilot communicates intent (climb, turn, maintain altitude). The computer translates that into control surface movements. The pilot does not manually adjust ailerons and elevators for every gust of wind. They trust the system. They verify outcomes (altitude, heading, airspeed), not intermediate steps. Phase one of post-language programming is fly-by-wire for software.&lt;&#x2F;p&gt;
 &lt;p&gt;If this sounds speculative, consider what happened this week. Anthropic announced &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.anthropic.com&#x2F;glasswing&quot;&gt;Project Glasswing&lt;&#x2F;a&gt;, a coalition including AWS, Apple, Google, Microsoft, NVIDIA, CrowdStrike, Palo Alto Networks, the Linux Foundation, and others, formed to secure the world’s most critical software using AI. Dario Amodei, Anthropic’s CEO, put it plainly:&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“AI models have reached a level of coding capability where they can surpass all but the most skilled humans at finding and exploiting software vulnerabilities.”&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;quote&quot;&gt;
+  &lt;blockquote cite=&quot;https:&#x2F;&#x2F;www.anthropic.com&#x2F;glasswing&quot;&gt;&lt;p&gt;AI models have reached a level of coding capability where they can surpass all but the most skilled humans at finding and exploiting software vulnerabilities.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
+  &lt;figcaption&gt;&lt;a href=&quot;https:&#x2F;&#x2F;www.anthropic.com&#x2F;glasswing&quot;&gt;Dario Amodei, announcing Project Glasswing&lt;&#x2F;a&gt;&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;p&gt;The proof point he offered: “For OpenBSD, we found a bug that’s been present for 27 years.”&lt;&#x2F;p&gt;
 &lt;p&gt;Think about what that means. OpenBSD is one of the most carefully audited codebases in the world. Decades of security-focused human review by some of the most meticulous systems programmers alive. And an AI model found something that every human reviewer missed for twenty-seven years. If AI can understand existing code deeply enough to find vulnerabilities that humans cannot, it can understand code deeply enough to generate it without human-readable source as an intermediate step. The question is no longer whether AI comprehends code at a structural level. That question was answered this week. The question is what it does with that comprehension next.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;phase-two-a-new-kind-of-machine&quot;&gt;Phase two: a new kind of machine&lt;&#x2F;h3&gt;
@@ -1411,8 +1423,8 @@ human intent → prompt → LLM → x86&amp;#x2F;ARM directly → CPU
 &lt;p&gt;But what if the execution target was designed from scratch for AI-generated code? A virtual machine or runtime that consumes a new kind of bytecode. Not optimized for human readability. Not optimized for hand-authored assembly. Optimized purely for execution density and machine generation.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;AI-native execution target&quot;&gt;Phase two:
 human intent → prompt → AI → dense symbolic bytecode → AI-native VM
-                               (opaque to humans,         |
-                                optimized for machine     v
+                               (opaque to humans,         │
+                                optimized for machine     ▼
                                 generation + execution)  [result]&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;I keep thinking about information density. Chinese characters encode meaning in individual symbols that carry far more semantic weight than Latin alphabet words. A single character can represent a concept that takes an entire English phrase to express. When a system is designed for readers who can process dense symbols natively, the representation compresses. It becomes more efficient at the cost of being less accessible to readers who were not part of the design audience.&lt;&#x2F;p&gt;
 &lt;p&gt;AI-native bytecode could follow the same principle. Each instruction could encode complex composite operations that would take dozens of conventional instructions to express. The bytecode would be dense in ways that make current machine code look verbose. Entirely opaque when decompiled or analyzed. Not obfuscated on purpose. Just natively incomprehensible to human cognition, the same way a trained neural network’s weights are incomprehensible even though they encode real, functional knowledge.&lt;&#x2F;p&gt;
@@ -1429,7 +1441,7 @@ Explicit           Declarative           Post-language
 languages          languages             (AI-native targets)
 (Vera)             (Haskell + BHC)
 
-Reduce noise  --&amp;gt;  Change the signal --&amp;gt; Remove the layer
+Reduce noise  ──▶  Change the signal ──▶ Remove the layer
 in the loop        entirely              entirely
 
 HOW, but           WHAT, verified        Intent to

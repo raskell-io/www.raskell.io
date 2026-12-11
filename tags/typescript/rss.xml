@@ -1263,13 +1263,13 @@ DRAFT NOTES (remove before publish)
 &lt;p&gt;The split that makes this work was already implied by post four. That post argued that some context is cross-cutting: the rule “do not write files” applies to every tool call, so it has to be present on every turn. Other context is topical: the glossary entry for a term the agent will use once this session, the security policy that only matters when the task touches secrets, the architecture note that only matters when the task touches the loop.&lt;&#x2F;p&gt;
 &lt;p&gt;Post four loaded both kinds the same way. Post five separates them.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Pinned context versus searchable context&quot;&gt;   .AGENTS&amp;#x2F;
-   +-- overview.md      ---+
-   +-- conventions.md   ---+----&amp;gt; PINNED  ----&amp;gt; system prompt, every turn
-   |                                            (cross-cutting, always true)
-   +-- glossary.md      ---+
-   +-- security.md      ---+----&amp;gt; SEARCHABLE -&amp;gt; context_search tool, on demand
-   +-- architecture.md  ---+                    (topical, pulled per task)
-   +-- ...              ---+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+   ┌── overview.md      ───┐
+   ├── conventions.md   ───┴────▶ PINNED  ────▶ system prompt, every turn
+   │                                            (cross-cutting, always true)
+   ├── glossary.md      ───┐
+   ├── security.md      ───┼────▶ SEARCHABLE ─▶ context_search tool, on demand
+   ├── architecture.md  ───┤                    (topical, pulled per task)
+   └── ...              ───┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Pinned files load into the system prompt on every turn, exactly as in post four, with the same budget and the same &lt;code&gt;&amp;lt;context&amp;gt;&lt;&#x2F;code&gt; wrapping. The pinned set is deliberately tiny: &lt;code&gt;overview.md&lt;&#x2F;code&gt;, so the agent knows what the project is, and &lt;code&gt;conventions.md&lt;&#x2F;code&gt;, so the agent knows the rules that apply to every action. These are the files you cannot afford to have the agent miss, so you pay for them every turn on purpose.&lt;&#x2F;p&gt;
 &lt;p&gt;Everything else in &lt;code&gt;.AGENTS&#x2F;&lt;&#x2F;code&gt; becomes searchable. It is not in the prompt. It is sitting in an index, and the agent pulls the relevant sections by calling a tool. The glossary moves here, because a glossary is a lookup table and you look things up when you need them. The security policy moves here, because the turn that prints a file needs it and the turn that counts lines does not. The architecture notes move here for the same reason.&lt;&#x2F;p&gt;
 &lt;p&gt;The contract in &lt;code&gt;context.ts&lt;&#x2F;code&gt; is two lines.&lt;&#x2F;p&gt;
@@ -1498,30 +1498,30 @@ DRAFT NOTES (remove before publish)
 &lt;p&gt;That is the thesis of this post and it determines everything that follows.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;the-three-sources-of-context&quot;&gt;The three sources of context&lt;&#x2F;h2&gt;
 &lt;p&gt;An agent gets context from three places, and the engineering decisions you make at each layer are different.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Sources of context for an agent turn&quot;&gt;   +-----------------------+        what the operator pre-loads
-   |   Static context      |        before the first turn ever runs.
-   |  --------------       |        cheap to author, expensive to fix
-   |  system prompt        |        once a million calls have run on
-   |  project rules        |        it. ships with the harness, lives
-   |  glossary, conventions|        in git, reviewed by humans.
-   +-----------+-----------+
-               |
-               v
-   +-----------------------+        what arrives during the turn,
-   |   Dynamic context     |        per request, often per tool call.
-   |  --------------       |        the agent decides what to fetch.
-   |  retrieved docs       |        the model never sees the source
-   |  tool outputs         |        of truth, only the slice the
-   |  fetched URLs         |        retriever returned.
-   +-----------+-----------+
-               |
-               v
-   +-----------------------+        what survives across turns and
-   |   Persistent context  |        across sessions. notes the agent
-   |  --------------       |        writes for its future self. covered
-   |  session memory       |        in post six. mentioned here only
-   |  cross-session memory |        so the diagram is complete.
-   +-----------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Sources of context for an agent turn&quot;&gt;   ┌───────────────────────┐        what the operator pre-loads
+   │   Static context      │        before the first turn ever runs.
+   │  ──────────────       │        cheap to author, expensive to fix
+   │  system prompt        │        once a million calls have run on
+   │  project rules        │        it. ships with the harness, lives
+   │  glossary, conventions│        in git, reviewed by humans.
+   └───────────┬───────────┘
+               │
+               ▼
+   ┌───────────────────────┐        what arrives during the turn,
+   │   Dynamic context     │        per request, often per tool call.
+   │  ──────────────       │        the agent decides what to fetch.
+   │  retrieved docs       │        the model never sees the source
+   │  tool outputs         │        of truth, only the slice the
+   │  fetched URLs         │        retriever returned.
+   └───────────┬───────────┘
+               │
+               ▼
+   ┌───────────────────────┐        what survives across turns and
+   │   Persistent context  │        across sessions. notes the agent
+   │  ──────────────       │        writes for its future self. covered
+   │  session memory       │        in post six. mentioned here only
+   │  cross-session memory │        so the diagram is complete.
+   └───────────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Static context is the layer this post is about. It is the cheapest layer to get right and the one most teams skip because it feels like documentation rather than engineering. It is also the layer that compounds: every other layer of context loads on top of it, and a confused static layer makes every retrieval ambiguous and every tool output harder to interpret.&lt;&#x2F;p&gt;
 &lt;p&gt;Dynamic context is what post three started, with &lt;code&gt;fs_read&lt;&#x2F;code&gt; and &lt;code&gt;http_get&lt;&#x2F;code&gt;. It is also what RAG systems do at industrial scale. The model decides what it needs and a tool fetches it. We will come back to dynamic context as its own design problem in &lt;a href=&quot;&#x2F;articles&#x2F;retrieval-is-a-tool-not-a-layer&#x2F;&quot;&gt;post five&lt;&#x2F;a&gt; when we look at retrieval, embedding stores, and the per-task subsetting that lets a large repository fit into a small turn.&lt;&#x2F;p&gt;
 &lt;p&gt;Persistent context is memory. Notes the agent writes to itself. A session log. A long-running working set the next conversation gets to read. &lt;a href=&quot;&#x2F;articles&#x2F;memory-is-a-write-path&#x2F;&quot;&gt;Post six&lt;&#x2F;a&gt; is dedicated to it because the engineering story is genuinely different, and the design choices are larger than they look.&lt;&#x2F;p&gt;
@@ -1547,26 +1547,26 @@ DRAFT NOTES (remove before publish)
 &lt;h2 id=&quot;the-mental-model&quot;&gt;The mental model&lt;&#x2F;h2&gt;
 &lt;p&gt;Before the code, the picture.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The context layer in the agent harness&quot;&gt;    repo on disk                       harness                       model
-    -----------                        -------                       -----
+    ───────────                        ───────                       ─────
 
-    .AGENTS&amp;#x2F;                       +----------------+
-    +-- overview.md      ----+     |                |
-    +-- conventions.md   ----+----&amp;gt;|  loadContext   |
-    +-- glossary.md      ----+     |                |
-    +-- security.md      ----+     +-------+--------+
-    +-- ...                                |
-                                           | LoadedContext
-                                           v
-                                  +-----------------+         system prompt
-                                  |  systemPrompt   |----------------------&amp;gt;
-                                  |  CORE + ctx     |
-                                  +-----------------+
+    .AGENTS&amp;#x2F;                       ┌────────────────┐
+    ┌── overview.md      ────┐     │                │
+    ├── conventions.md   ────┼────▶│  loadContext   │
+    ├── glossary.md      ────┤     │                │
+    ├── security.md      ────┘     └───────┬────────┘
+    └── ...                                │
+                                           │ LoadedContext
+                                           ▼
+                                  ┌─────────────────┐         system prompt
+                                  │  systemPrompt   │──────────────────────▶
+                                  │  CORE + ctx     │
+                                  └─────────────────┘
 
-                                           ^
-                                           |
-                                  +-----------------+
-                                  |  loop &amp;#x2F; step    |
-                                  +-----------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+                                           ▲
+                                           │
+                                  ┌─────────────────┐
+                                  │  loop &amp;#x2F; step    │
+                                  └─────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Read it left to right. The project owns a directory of markdown files. The harness owns a loader that reads them at startup, applies a byte budget, and produces a &lt;code&gt;LoadedContext&lt;&#x2F;code&gt; object. The harness’s system-prompt builder takes the core prompt (the agent’s role, the toolbox description) and concatenates the rendered context block underneath it. The loop and step functions never know any of this happened. Same &lt;code&gt;step(messages, system)&lt;&#x2F;code&gt; call as before, with a different &lt;code&gt;system&lt;&#x2F;code&gt; string.&lt;&#x2F;p&gt;
 &lt;p&gt;The loader has three responsibilities, and they are worth naming because each one is a place where teams get tempted to do something clever and pay for it.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;strong&gt;Read the files.&lt;&#x2F;strong&gt; Deterministically, in a defined order. The order matters because the model attends to the start of the prompt differently than the middle. Put the high-signal files first.&lt;&#x2F;p&gt;
@@ -1813,33 +1813,33 @@ DRAFT NOTES (remove before publish)
 &lt;p&gt;The lesson from this lineage is one sentence. The model talks JSON now. The work that remains is the work you control: the registry, the schemas, the contract for what happens after the call. That is what this post is about.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;the-mental-model&quot;&gt;The mental model&lt;&#x2F;h2&gt;
 &lt;p&gt;A tool layer has three pieces. The model picks. The registry resolves. The handler runs.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The tool layer of an agent&quot;&gt;                +-------------------+
-                |      Model        |
-                | &amp;quot;I want to call   |
-                |  fs_read with     |
-                |  path=&amp;#x2F;etc&amp;#x2F;hosts&amp;quot; |
-                +---------+---------+
-                          |
-                          | tool_use block
-                          v
-                +-------------------+         schema list
-                |  Tool registry    | &amp;lt;-----  the model sees
-                | name -&amp;gt; handler   |
-                +---------+---------+
-                          |
-                          | dispatch
-                          v
-                +-------------------+
-                |     Handler       |
-                | side effect runs  |
-                | (in the sandbox)  |
-                +---------+---------+
-                          |
-                          | { ok, value | error }
-                          v
-                +-------------------+
-                |  tool_result      | ---&amp;gt;  back into context
-                +-------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The tool layer of an agent&quot;&gt;                ┌───────────────────┐
+                │      Model        │
+                │ &amp;quot;I want to call   │
+                │  fs_read with     │
+                │  path=&amp;#x2F;etc&amp;#x2F;hosts&amp;quot; │
+                └─────────┬─────────┘
+                          │
+                          │ tool_use block
+                          ▼
+                ┌───────────────────┐         schema list
+                │  Tool registry    │ ◀─────  the model sees
+                │ name ─▶ handler   │
+                └─────────┬─────────┘
+                          │
+                          │ dispatch
+                          ▼
+                ┌───────────────────┐
+                │     Handler       │
+                │ side effect runs  │
+                │ (in the sandbox)  │
+                └─────────┬─────────┘
+                          │
+                          │ { ok, value | error }
+                          ▼
+                ┌───────────────────┐
+                │  tool_result      │ ───▶  back into context
+                └───────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;What the model sees and what the handler runs are decoupled. The model sees a name, a description, and a JSON schema for inputs. The handler sees parsed arguments and returns a result string. The registry is the seam. Every tool engineering decision in this post is about that seam.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;build-the-registry&quot;&gt;Build the registry&lt;&#x2F;h2&gt;
 &lt;p&gt;&lt;a href=&quot;&#x2F;articles&#x2F;your-agent-wants-root&#x2F;&quot;&gt;Post two&lt;&#x2F;a&gt; left the harness with a single &lt;code&gt;Tool&lt;&#x2F;code&gt; type in &lt;code&gt;types.ts&lt;&#x2F;code&gt; and one implementation in &lt;code&gt;tools.ts&lt;&#x2F;code&gt;. Three additions turn that into a real registry: a tagged-union &lt;code&gt;ToolResult&lt;&#x2F;code&gt; so errors flow as data and not exceptions, a &lt;code&gt;max_output_bytes&lt;&#x2F;code&gt; field so a 50 MB log file does not blow the context window, and a new &lt;code&gt;registry.ts&lt;&#x2F;code&gt; so the loop does not care how many tools exist. We also reorganize the tools onto their own subdirectory now that there is more than one of them. The post-03 tree looks like this.&lt;&#x2F;p&gt;
@@ -2135,42 +2135,42 @@ DRAFT NOTES (remove before publish)
 &lt;p&gt;There is usually a sixth property in production, &lt;strong&gt;memory&lt;&#x2F;strong&gt;, which is state that survives the loop. We will treat memory as a separate layer in &lt;a href=&quot;&#x2F;articles&#x2F;memory-is-a-write-path&#x2F;&quot;&gt;post six&lt;&#x2F;a&gt; and keep this first agent stateless.&lt;&#x2F;p&gt;
 &lt;p&gt;A system with all five properties is an agent. A system with four is something else worth a name. A chat window has goal, model, context, and a loop, but no tools, so it is a chatbot. A CI pipeline has a goal, context, tools, and a loop, but no model, so it is a workflow. A function call has a goal, a model, context, and a tool, but no loop, so it is a one-shot completion. The presence of the loop is what makes the behavior open-ended. The presence of tools is what makes the loop matter.&lt;&#x2F;p&gt;
 &lt;p&gt;The architecture diagram for every agent ever shipped looks like this.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The agent loop&quot;&gt;                          +--------------+
-                          |    Goal      |
-                          | (user task)  |
-                          +-------+------+
-                                  |
-                                  v
-   +------------+         +---------------+         +------------+
-   |  Context   +--------&amp;gt;|     Model     |&amp;lt;--------+   Memory   |
-   | docs, env, |         | next action?  |         | (optional) |
-   | prior turns|         +-------+-------+         +------------+
-   +------------+                 |
-                                  | tool call
-                                  v
-                          +---------------+
-                          |   Tool        |
-                          | shell, http,  |
-                          | file, custom  |
-                          +-------+-------+
-                                  |
-                                  | result
-                                  v
-                          +---------------+
-                          |    Runtime    |
-                          | (where the    |
-                          |  side effect  |
-                          |  happens)     |
-                          +-------+-------+
-                                  |
-                                  v
-                       +----------+----------+
-                       | done? --no--&amp;gt; loop  |
-                       |   |                 |
-                       |  yes                |
-                       |   v                 |
-                       | return              |
-                       +---------------------+&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;The agent loop&quot;&gt;                          ┌──────────────┐
+                          │    Goal      │
+                          │ (user task)  │
+                          └───────┬──────┘
+                                  │
+                                  ▼
+   ┌────────────┐         ┌───────────────┐         ┌────────────┐
+   │  Context   ├────────▶│     Model     │◀────────┤   Memory   │
+   │ docs, env, │         │ next action?  │         │ (optional) │
+   │ prior turns│         └───────┬───────┘         └────────────┘
+   └────────────┘                 │
+                                  │ tool call
+                                  ▼
+                          ┌───────────────┐
+                          │   Tool        │
+                          │ shell, http,  │
+                          │ file, custom  │
+                          └───────┬───────┘
+                                  │
+                                  │ result
+                                  ▼
+                          ┌───────────────┐
+                          │    Runtime    │
+                          │ (where the    │
+                          │  side effect  │
+                          │  happens)     │
+                          └───────┬───────┘
+                                  │
+                                  ▼
+                       ┌─────────────────────┐
+                       │ done? ──no──▶ loop  │
+                       │   │                 │
+                       │  yes                │
+                       │   ▼                 │
+                       │ return              │
+                       └─────────────────────┘&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The diagram is small on purpose. Almost every post in this series will redraw it with one component opened up. Post two opens the runtime. Post three opens the tool. Post four opens the context. Post six opens the memory. Post seven opens the model. The capstone at the end of the series assembles all of them into a reference architecture.&lt;&#x2F;p&gt;
 &lt;p&gt;Hold the picture in your head. We will come back to it.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;how-we-got-here&quot;&gt;How we got here&lt;&#x2F;h2&gt;

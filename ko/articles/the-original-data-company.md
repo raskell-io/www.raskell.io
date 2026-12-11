@@ -27,9 +27,11 @@ translation_of: https://raskell.io/articles/the-original-data-company/
 
 오늘날 그 기록이 어떻게 만들어지는지는 들리는 것만큼 신비롭지 않고, 대부분의 사람들이 생각하는 것만큼 공개적이지도 않습니다. 2014년 영란은행은 분기 회보(Quarterly Bulletin)에 짧은 글 [“Money creation in the modern economy”](https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy)(현대 경제에서의 화폐 창출)를 실었습니다. 현대 경제에서 돈의 대부분은 은행 예금의 형태를 띠며, 그 예금이 만들어지는 주된 방식은 시중 은행의 대출이라는 설명이었습니다. 스위스의 경제학자 [Mathias Binswanger](https://www.fhnw.ch/de/personen/mathias-binswanger)는 그 결과를 다룬 책 한 권을 썼습니다. *Geld aus dem Nichts*(무에서 나온 돈, 2015)입니다. 시중 은행이 어떻게 돈을 만드는지 다루는 첫 장은 모든 것을 말해 주는 제목 아래에서 시작합니다. “금융 중개자로서의 은행이라는 잘못된 관념”(*"Die falsche Vorstellung von Banken als Finanzintermediäre"*)입니다. 저널리스트 Paul Schreyer는 *Wer regiert das Geld?*(누가 돈을 다스리는가?, 2016)에서 이 주장을 더 밀고 나갑니다.
 
-> 한 사회의 모든 결정권과 주권은 두 가지 단순한 질문으로 귀결된다. 누가 돈을 만들어도 되는가? 그리고 누가 그 쓰임을 결정하는가?
+> Alle Entscheidungsgewalt und Souveränität einer Gesellschaft läuft auf zwei simple Fragen hinaus: Wer darf das Geld erschaffen? Und wer entscheidet über seine Verwendung?
 >
-> *Alle Entscheidungsgewalt und Souveränität einer Gesellschaft läuft auf zwei simple Fragen hinaus: Wer darf das Geld erschaffen? Und wer entscheidet über seine Verwendung?*
+> *한 사회의 모든 결정권과 주권은 두 가지 단순한 질문으로 귀결된다. 누가 돈을 만들어도 되는가? 그리고 누가 그 쓰임을 결정하는가?*
+>
+> — Paul Schreyer, *Wer regiert das Geld?*, 2016
 
 이것이 국가와 민주주의에 무엇을 뜻하는지를 두고 크고 뜨거운 논쟁이 있습니다. 저는 그 논쟁이 중요하다고 생각하지만, 여기서의 주제는 아닙니다. 제게 필요한 요점은 더 단순합니다. 금융 산업의 가장 기본적인 상품조차 추상화이며, 세심하게 유지되는 신뢰의 기록이라는 점입니다.
 

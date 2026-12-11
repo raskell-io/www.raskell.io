@@ -68,6 +68,8 @@ This is the kind of mismatch that drives architectural transitions. It is also t
 The most interesting paragraph in Freeman's preface is this one.
 
 > The goal throughout has been to make brain emulation legible as an engineering problem with identifiable bottlenecks, rather than a speculative aspiration defined mainly by what we do not know.
+>
+> — [Isaak Freeman, *From Worm to Human: Scaling Brain Emulation*, preface](https://pdf.isaak.net/scaling-emulations)
 
 That move is what the second post of my recent trilogy, on inference-native operating systems, was trying to do. The same move sits underneath my writing on edge systems and proxy infrastructure. It is, I think, the most important shift a technical field can go through, because it changes who works in it, what their day looks like, and what the next ten years of progress look like.
 

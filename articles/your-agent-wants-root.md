@@ -96,33 +96,33 @@ There are three boundaries you can put between an agent's tool call and the host
 
 ```text
                               host kernel
-       =================================================
-       |                                               |
-       |    +------------------+    +---------------+  |
-       |    |  Docker default  |    |  Hardened     |  |
-       |    |  ----------------|    |  Docker       |  |
-       |    |  shared kernel,  |    |  ----------   |  |
-       |    |  many caps,      |    |  no caps,     |  |
-       |    |  network on,     |    |  no net,      |  |
-       |    |  fs writable     |    |  ro fs        |  |
-       |    +------------------+    +---------------+  |
-       |             ^                       ^         |
-       |             |                       |         |
-       |    +--------+-----------------------+------+  |
-       |    |               gVisor (runsc)          |  |
-       |    |  user-space kernel intercepts the     |  |
-       |    |  syscall surface. host kernel sees    |  |
-       |    |  only a narrow subset.                |  |
-       |    +---------------------------------------+  |
-       |                       ^                       |
-       |                       |                       |
-       |    +------------------+--------------------+  |
-       |    |        Firecracker / Kata             |  |
-       |    |  separate Linux kernel per workload.  |  |
-       |    |  KVM is the boundary. host kernel is  |  |
-       |    |  one hypervisor call away.            |  |
-       |    +---------------------------------------+  |
-       =================================================
+       ═════════════════════════════════════════════════
+       │                                               │
+       │    ┌──────────────────┐    ┌───────────────┐  │
+       │    │  Docker default  │    │  Hardened     │  │
+       │    │  ────────────────│    │  Docker       │  │
+       │    │  shared kernel,  │    │  ──────────   │  │
+       │    │  many caps,      │    │  no caps,     │  │
+       │    │  network on,     │    │  no net,      │  │
+       │    │  fs writable     │    │  ro fs        │  │
+       │    └──────────────────┘    └───────────────┘  │
+       │             ▲                       ▲         │
+       │             │                       │         │
+       │    ┌────────┴───────────────────────┴──────┐  │
+       │    │               gVisor (runsc)          │  │
+       │    │  user-space kernel intercepts the     │  │
+       │    │  syscall surface. host kernel sees    │  │
+       │    │  only a narrow subset.                │  │
+       │    └───────────────────────────────────────┘  │
+       │                       ▲                       │
+       │                       │                       │
+       │    ┌──────────────────┴────────────────────┐  │
+       │    │        Firecracker / Kata             │  │
+       │    │  separate Linux kernel per workload.  │  │
+       │    │  KVM is the boundary. host kernel is  │  │
+       │    │  one hypervisor call away.            │  │
+       │    └───────────────────────────────────────┘  │
+       ═════════════════════════════════════════════════
                             host hardware
 ```
 

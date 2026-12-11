@@ -1072,17 +1072,17 @@
 &lt;h2 id=&quot;the-architecture&quot;&gt;The architecture&lt;&#x2F;h2&gt;
 &lt;p&gt;hx is structured as a Rust workspace with 14 crates:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;hx workspace architecture&quot;&gt;                            hx-cli
-                            |
-              +-------------+-------------+
-              |             |             |
+                            │
+              ┌─────────────┼─────────────┐
+              │             │             │
           hx-core       hx-config      hx-ui
-              |             |
-    +---------+---------+   |
-    |         |         |   |
+              │             │
+    ┌─────────┼─────────┐   │
+    │         │         │   │
 hx-cabal  hx-solver  hx-lock
-    |         |
+    │         │
 hx-cache  hx-toolchain
-    |
+    │
 hx-doctor
 
 Separate concerns: hx-plugins, hx-lsp, hx-warnings, hx-telemetry&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
