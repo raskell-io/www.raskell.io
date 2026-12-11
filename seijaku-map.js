@@ -64,6 +64,30 @@ function mount(fig, data, opts) {
     n.vx = 0; n.vy = 0;
     byId[n.id] = n; allNodes.push(n);
   });
+  // Portraits (author nodes with "image"): loaded once, kept as they are for hover and selection, and as a copy in
+  // the theme's tritone (the table of partials/grade_filter.html, applied per pixel, so it works where canvas
+  // filters do not). The map redraws as each one arrives.
+  var GRADE = [[0.043, 0.24, 0.92, 0.98], [0.078, 0.46, 0.84, 0.96], [0.071, 0.47, 0.64, 0.91]];
+  function gradeTable(t, v) { var x = v * (t.length - 1), i = Math.min(t.length - 2, Math.floor(x)), f = x - i; return t[i] + (t[i + 1] - t[i]) * f; }
+  allNodes.forEach(function (n) {
+    if (!n.image) { return; }
+    var im = new Image();
+    im.onload = function () {
+      try {
+        var c = document.createElement("canvas"), sz = 96; c.width = sz; c.height = sz;
+        var g = c.getContext("2d"); g.drawImage(im, 0, 0, sz, sz);
+        var d = g.getImageData(0, 0, sz, sz), px = d.data;
+        for (var i = 0; i < px.length; i += 4) {
+          var y = (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
+          px[i] = 255 * gradeTable(GRADE[0], y); px[i + 1] = 255 * gradeTable(GRADE[1], y); px[i + 2] = 255 * gradeTable(GRADE[2], y);
+        }
+        g.putImageData(d, 0, 0);
+        n.raw = im; n.graded = c;
+      } catch (e) { n.raw = im; n.graded = im; }
+      if (typeof draw === "function") { draw(); }
+    };
+    im.src = n.image;
+  });
   var seen = {}, allLinks = [];
   var page = function (n) { return n.kind === "article" || n.kind === "note" || n.kind === "talk" || n.kind === "dataset"; };
   data.links.forEach(function (l) {
@@ -272,7 +296,11 @@ function mount(fig, data, opts) {
       ctx.lineWidth = Math.max(0.9, n.r * 0.16); ctx.strokeStyle = st.color; ctx.stroke(); ctx.lineWidth = 1 / scale;
       // The icon once the disc is big enough on screen to read it; a small dot of the kind's colour before that.
       var parts = icon(iconOf(n));
-      if (parts && n.r * scale >= 5) {
+      if (n.graded && n.r * scale >= 5) {
+        var pr = n.r * 0.86, pic = (n === hover || n === sel || n === focus) ? n.raw : n.graded;
+        ctx.save(); ctx.beginPath(); ctx.arc(n.x, n.y, pr, 0, Math.PI * 2); ctx.clip();
+        ctx.drawImage(pic, n.x - pr, n.y - pr, pr * 2, pr * 2); ctx.restore();
+      } else if (parts && n.r * scale >= 5) {
         var s = n.r * 1.18;
         ctx.save(); ctx.translate(n.x - s / 2, n.y - s / 2); ctx.scale(s / 256, s / 256); ctx.fillStyle = st.color;
         parts.forEach(function (pt) { ctx.globalAlpha = na * pt.alpha; ctx.fill(pt.path); });
