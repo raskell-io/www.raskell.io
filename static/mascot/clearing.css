@@ -79,7 +79,7 @@ dialog.clearing {
 
 .clearing__scene { display: grid; place-items: end center; padding-bottom: clamp(.65rem, 4vh, 3rem); }
 .clearing__animal {
-  position: relative; isolation: isolate; width: clamp(8rem, min(46vw, 31vh), 20rem); aspect-ratio: 1;
+  position: relative; isolation: isolate; width: clamp(10rem, min(62vw, 41vh), 27rem); aspect-ratio: 1;
 }
 .clearing__animal::before {
   content: ""; position: absolute; z-index: -1; inset: 0; opacity: .4;
@@ -125,7 +125,7 @@ dialog.clearing {
 @media (max-aspect-ratio: 3/4) { .clearing__landscape { --viewpoint: 12%; } }
 @media (max-height: 30rem) and (orientation: landscape) {
   .clearing__room { --pad-bottom: max(.5rem, env(safe-area-inset-bottom)); grid-template-rows: auto minmax(6.5rem, 1fr) auto; padding-block-start: max(.4rem, env(safe-area-inset-top)); }
-  .clearing__animal { width: clamp(5rem, 31vh, 9rem); }
+  .clearing__animal { width: clamp(6rem, 39vh, 11.25rem); }
   .clearing__scene { padding-bottom: .3rem; }
   .clearing__controls { grid-template-columns: 1fr auto; gap: .35rem .8rem; }
   .clearing__energy { grid-area: 1 / 2; }
