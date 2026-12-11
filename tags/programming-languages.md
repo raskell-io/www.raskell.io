@@ -42,6 +42,7 @@ Languages, type systems, compilers, and how executable intent gets written down.
 
 ## Notes
 
+- [What I use](https://raskell.io/notes/what-i-use.md) (2026-12-10): From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use.
 - [The H in raskell](https://raskell.io/notes/the-h-in-raskell.md) (2026-12-07): Why Haskell is in the name of this site: the ideas I took from it, why they matter more now that agents write code, and the tools I am building for it.
 
 ## Projects

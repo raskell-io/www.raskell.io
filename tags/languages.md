@@ -21,6 +21,10 @@ Human languages and moving meaning between them: translated novels, learning to 
 
 - [The Bottleneck Is Data, and Europe Is Sitting on It](https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it.md) (2026-06-30): Frontier AI is running short on public text, not compute. Europe's edge is the high-quality data it never put online. Capturing it needs coordination.
 
+## Notes
+
+- [Seven languages, unevenly](https://raskell.io/notes/seven-languages-unevenly.md) (2026-12-10): Baslerdüütsch first, then High German, French, Spanish, Japanese, Chinese, and Hebrew: how well I speak each, why, and a line in each one.
+
 ## Projects
 
 - [Manabi](https://manabi.raskell.io): A reading-first language-learning app for Chinese, Japanese, Korean, and Hebrew. It trains recognition, pronunciation, listening, context, and recall separately, with spaced repeti…

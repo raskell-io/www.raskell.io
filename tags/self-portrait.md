@@ -20,7 +20,9 @@ Notes in which I describe myself rather than my work: where I feel at home, what
 ## Notes
 
 - [Where I feel at home](https://raskell.io/notes/where-i-feel-at-home.md) (2026-12-10): Three cities I feel at home in, four places close to my soul, the Rhine I come from, and a globe to turn them on.
+- [What I use](https://raskell.io/notes/what-i-use.md) (2026-12-10): From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use.
 - [Tenants of the Earth](https://raskell.io/notes/tenants-of-the-earth.md) (2026-12-10): Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.
+- [Seven languages, unevenly](https://raskell.io/notes/seven-languages-unevenly.md) (2026-12-10): Baslerdüütsch first, then High German, French, Spanish, Japanese, Chinese, and Hebrew: how well I speak each, why, and a line in each one.
 - [Eight functions and a car](https://raskell.io/notes/eight-functions-and-a-car.md) (2026-12-10): Jung's eight cognitive functions, the plain names Personality Hacker gave them, and their car model: an INFJ with Perspectives at the wheel.
 - [A party, and no vote](https://raskell.io/notes/a-party-and-no-vote.md) (2026-12-10): I started a political movement and I do not vote. Why both are true, and what I would put in place of the left-right axis.
 - [A map of maps of people](https://raskell.io/notes/a-map-of-maps-of-people.md) (2026-12-10): INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them.

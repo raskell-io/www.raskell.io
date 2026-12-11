@@ -27,6 +27,7 @@ Open source as the point of the work, not just its licence.
 
 ## Notes
 
+- [What I use](https://raskell.io/notes/what-i-use.md) (2026-12-10): From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use.
 - [Lindy for software](https://raskell.io/notes/lindy-for-software.md) (2026-11-21): For things that do not age, time is the only judge that cannot be fooled. A rule for choosing software: bet on what has already lasted.
 
 ## Projects

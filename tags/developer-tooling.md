@@ -37,6 +37,7 @@ Package managers, build tools, CLIs, and the daily toolchain an engineer actuall
 
 ## Notes
 
+- [What I use](https://raskell.io/notes/what-i-use.md) (2026-12-10): From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use.
 - [Lindy for software](https://raskell.io/notes/lindy-for-software.md) (2026-11-21): For things that do not age, time is the only judge that cannot be fooled. A rule for choosing software: bet on what has already lasted.
 - [Testing DeltaDB](https://raskell.io/notes/testing-deltadb.md) (2026-11-20): Where DeltaDB can be tried today, what to keep out of it, and the one question a first test should answer: is review faster with the conversation attached?
 

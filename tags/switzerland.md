@@ -29,6 +29,7 @@ The country this site is written from: CERN in Geneva, Basel, Swiss innovation a
 
 ## Notes
 
+- [Seven languages, unevenly](https://raskell.io/notes/seven-languages-unevenly.md) (2026-12-10): Baslerdüütsch first, then High German, French, Spanish, Japanese, Chinese, and Hebrew: how well I speak each, why, and a line in each one.
 - [A party, and no vote](https://raskell.io/notes/a-party-and-no-vote.md) (2026-12-10): I started a political movement and I do not vote. Why both are true, and what I would put in place of the left-right axis.
 
 ## Projects
