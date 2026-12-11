@@ -691,13 +691,18 @@ figure.globe .globe__land { fill: var(--g-land); }
   :root:not([data-theme="light"]) .tiles li:hover .tile-art { filter: url(#seijaku-grade) brightness(0.8); }
 }
 
+.tanuki-egg { margin: 0 auto 1.5em; width: 18rem; max-width: 80vw; }
+.tanuki-egg__btn { all: unset; display: block; width: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 1rem; }
+.tanuki-egg__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.tanuki-egg canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; margin: 0; }
+.tanuki-egg__say { min-height: 1.6em; margin: .2em 0 0; text-align: center; font-size: .9em; color: var(--muted); }
+.tanuki-egg canvas, .companion__bot canvas { image-rendering: pixelated; background-size: contain; background-repeat: no-repeat; }
+
 // The companion: the tanuki in its robot disguise, bottom right (templates/partials/body_end.html, static/js/companion.js).
 .companion { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; pointer-events: none; }
 .companion[hidden] { display: none; }
-.companion.is-arriving .companion__bot { animation: companion-arrive .6s cubic-bezier(.3, 1.5, .5, 1) both; }
-@keyframes companion-arrive { from { transform: translateY(120%); } to { transform: none; } }
 .companion__bot { pointer-events: auto; display: block; width: 72px; height: 72px; color: var(--ink); border-radius: 50%; -webkit-tap-highlight-color: transparent; transition: transform .2s ease; }
-.companion__bot canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+.companion__bot canvas { display: block; width: 100%; height: 100%; }
 .companion__bot:hover { transform: translateY(-2px); }
 .companion__bot:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .companion__say { position: relative; margin: 0 .4rem 0 0; max-width: 15rem; padding: .55rem .8rem; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
@@ -736,7 +741,7 @@ figure.globe .globe__land { fill: var(--g-land); }
   .companion__say { max-width: 60vw; font-size: .8rem; }
 }
 @media (max-width: 48rem) { .companion-switch { margin-inline-start: 0; } }
-@media (prefers-reduced-motion: reduce) { .companion__bot, .companion__say { transition: none; } .companion__bot:hover { transform: none; } .companion.is-arriving .companion__bot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .companion__bot, .companion__say { transition: none; } .companion__bot:hover { transform: none; } .companion__menu { animation: none; } }
 @media print { .companion { display: none; } }
 
 // Type cards ({% type_cards() %}): one card per model of personality, an icon, the model as a small label,

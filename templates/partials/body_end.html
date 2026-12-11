@@ -8,7 +8,7 @@
 {#- WebMCP tools for in-browser agents; the bundle loads only when a model context exists. -#}
 <script>(function(){if(!(document.modelContext||navigator.modelContext)){return}var s=document.createElement("script");s.src={{ get_url(path='js/webmcp.js', cachebust=true) | json_encode | safe }};s.async=true;document.head.appendChild(s)})();</script>
 {#- The companion: the tanuki in its robot disguise, bottom right on every page (static/js/companion.js). It comes out
-    after a visitor has looked at a few pages, talks now and then, opens search on a click, and can be switched off
+    after a visitor has looked at a few pages, talks now and then, opens its menu on a click, and can be switched off
     with a button the script adds to the footer. Its lines are interface labels, translated in config.toml. -#}
 {%- set c_lang = here_lang | default(value=config.default_language) %}
 {%- set c_label = i18n::t(text="Search the site", lang=c_lang, config=config) | trim %}
@@ -71,8 +71,9 @@
 <script type="application/json" id="companion-data">{"mins":{{ c_mins }},"tips":[{{ c_tips | join(sep=",") | safe }}],"map":{{ c_map | json_encode | safe }},"search":{{ c_label | json_encode | safe }},"menu":{{ i18n::t(text="Where to from here", lang=c_lang, config=config) | trim | json_encode | safe }},"switch":{{ i18n::t(text="Mascot", lang=c_lang, config=config) | trim | json_encode | safe }},"switchTitle":{{ i18n::t(text="Show the mascot in the corner", lang=c_lang, config=config) | trim | json_encode | safe }},"greet":{{ i18n::t(text="Hello. You have been reading a while, so I came out.", lang=c_lang, config=config) | trim | json_encode | safe }},"read":{{ c_read | json_encode | safe }},"end":{{ i18n::t(text="That was all of it. The map has more.", lang=c_lang, config=config) | trim | json_encode | safe }},"wake":{{ i18n::t(text="I was not asleep.", lang=c_lang, config=config) | trim | json_encode | safe }},"lines":[{{ i18n::t(text="Press / and I will look it up.", lang=c_lang, config=config) | trim | json_encode | safe }},{{ i18n::t(text="Everything on this site is on one map.", lang=c_lang, config=config) | trim | json_encode | safe }},{{ i18n::t(text="Nobody can tell I am a tanuki.", lang=c_lang, config=config) | trim | json_encode | safe }},{{ i18n::t(text="This is not a tail. It is a cable.", lang=c_lang, config=config) | trim | json_encode | safe }},{{ i18n::t(text="The fox only has seven disguises.", lang=c_lang, config=config) | trim | json_encode | safe }},{{ i18n::t(text="I have read every page here. Ask me.", lang=c_lang, config=config) | trim | json_encode | safe }}]}</script>
 <div class="companion" hidden>
   <p class="companion__say" aria-hidden="true"></p>
-  <a class="companion__bot" href="{{ c_href | safe }}" aria-label="{{ c_label | safe }}" title="{{ c_label | safe }} (/)"><canvas width="48" height="48" aria-hidden="true"></canvas></a>
+  <a class="companion__bot" href="{{ c_href | safe }}" aria-label="{{ c_label | safe }}" title="{{ c_label | safe }} (/)"><canvas width="48" height="48" aria-hidden="true" style="background-image:url('{{ get_url(path='mascot/robot-still.png', cachebust=true) | safe }}')"></canvas></a>
 </div>
+<script src="{{ get_url(path='js/mascot.js', cachebust=true) | safe }}" data-sprites="{{ get_url(path='mascot/animations.json', cachebust=true) | safe }}" defer></script>
 <script src="{{ get_url(path='js/companion.js', cachebust=true) | safe }}" defer></script>
 {#- The eighth poke on the header mark (seijaku:mark-egg, themes/seijaku/static/seijaku-mark.js) brings out the whole
     mascot under it for a moment, with the line from the mascot page and a link there. -#}
