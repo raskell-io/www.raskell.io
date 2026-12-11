@@ -2,7 +2,6 @@
 title = "People who shaped how I think"
 date = 2026-12-11
 description = "With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others."
-draft = true
 
 [taxonomies]
 tags = ["self-portrait", "philosophy", "psychology", "literature", "basel", "risk", "research-labs"]
