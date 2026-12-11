@@ -188,7 +188,7 @@ def figure_shortcodes(body):
             # Type specimens are their faces: the copy lists them, since it cannot set them.
             out = ["| Typeface | Designer | Used in | Licence |", "|---|---|---|---|"]
             for f in json.load(open("static/" + data.group(1)))["faces"]:
-                uses = ", ".join("[%s](%s)" % (u[0], u[1]) for u in f.get("uses", []))
+                uses = ", ".join("[%s](%s)" % (u[0], u[1]) for u in f.get("uses", [])) or "not in use yet"
                 out.append("| [%s](%s) | %s | %s | %s |" % (f["name"], f["url"], f.get("designer", ""), uses, f.get("licence", "")))
             return "\n".join(out) + "\n\nAs data: %s/%s" % (BASE, data.group(1))
         return "*[An interactive figure (%s) is drawn here on the HTML page%s.]*" % (

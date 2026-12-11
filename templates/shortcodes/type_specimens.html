@@ -20,7 +20,7 @@
 {%- for f in doc.faces %}{% if f.family %}
   <div class="specimen" role="listitem">
     <p class="specimen__sample" style="font-family: {{ f.family | safe }}; font-size: {{ f.size | default(value=1.8) }}em;{% if f.weight %} font-weight: {{ f.weight }};{% endif %}{% if f.style %} font-style: {{ f.style }};{% endif %}">{{ f.sample }}</p>
-    <p class="specimen__meta"><span class="specimen__name"><a href="{{ f.url }}">{{ f.name }}</a></span><span>{{ f.designer }}</span><span>{% for u in f.uses %}<a href="{{ u.1 }}">{{ u.0 }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span><span>{{ f.licence }}</span></p>
+    <p class="specimen__meta"><span class="specimen__name"><a href="{{ f.url }}">{{ f.name }}</a></span><span>{{ f.designer }}</span><span>{% for u in f.uses %}<a href="{{ u.1 }}">{{ u.0 }}</a>{% if not loop.last %}, {% endif %}{% else %}not in use yet{% endfor %}</span><span>{{ f.licence }}</span></p>
   </div>
 {%- endif %}{% endfor %}
 </div>

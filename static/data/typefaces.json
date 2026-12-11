@@ -7,7 +7,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "updated": "2026-12-11",
-    "fields": "faces: name, designer, kind (sans, serif, mono, display), uses (where it is set, with a link), licence, url (the typeface's own page), and for the specimen on the page: family (a CSS font-family list), file (a font under /fonts/), weight, style, size (em), and sample (the line it is shown with). A face without a file is listed but not set."
+    "fields": "faces: name, designer, kind (sans, serif, mono, display), uses (where it is set, with a link; empty for a face I am only considering), licence, url (the typeface's own page), and for the specimen on the page: family (a CSS font-family list), file (a font under /fonts/), weight, style, size (em), and sample (the line it is shown with). A face without a file is listed but not set."
   },
   "faces": [
     {
@@ -178,6 +178,18 @@
       "family": "'Specimen JetBrains Mono', monospace",
       "size": 1.5,
       "sample": "|> String.split() |> Enum.count()"
+    },
+    {
+      "name": "OpenMono",
+      "designer": "Anomaly, built on Iosevka by Belleve Invis",
+      "kind": "mono",
+      "uses": [],
+      "licence": "OFL 1.1",
+      "url": "https://openmono.com/",
+      "file": "fonts/specimens/openmono.woff2",
+      "family": "'Specimen OpenMono', monospace",
+      "size": 1.5,
+      "sample": "let total = count(words) + 1"
     },
     {
       "name": "Space Grotesk",
