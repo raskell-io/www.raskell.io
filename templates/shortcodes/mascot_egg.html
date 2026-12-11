@@ -10,29 +10,28 @@
 </div>
 <dialog class="clearing" id="tanuki-clearing" aria-labelledby="clearing-title">
   <div class="clearing__room">
+    <div class="clearing__landscape" aria-hidden="true"></div>
     <header class="clearing__header">
       <h2 id="clearing-title">{{ i18n::t(text="Tanuki clearing", lang=locale, config=config) }}</h2>
-      <button type="button" class="clearing__exit" autofocus><span aria-hidden="true">×</span> {{ i18n::t(text="Exit full screen", lang=locale, config=config) }}</button>
+      <details class="clearing__album">
+        <summary><svg class="kicon" width="18" height="18" aria-hidden="true"><use href="#kicon-book"/></svg><span id="album-title">{{ i18n::t(text="Disguise album", lang=locale, config=config) }}</span><span class="clearing__total"></span></summary>
+        <ol tabindex="0" aria-labelledby="album-title"></ol>
+      </details>
+      <button type="button" class="clearing__exit" autofocus title="{{ i18n::t(text='Exit full screen', lang=locale, config=config) }}"><span aria-hidden="true">×</span><span>{{ i18n::t(text="Exit full screen", lang=locale, config=config) }}</span></button>
     </header>
-    <div class="clearing__habitat">
-      <div class="clearing__scene">
-        <div class="clearing__energy">{{ i18n::t(text="Energy", lang=locale, config=config) }} <meter min="0" max="3" value="3" aria-label="{{ i18n::t(text='Energy', lang=locale, config=config) }}"></meter></div>
-        <div class="clearing__animal"><canvas width="48" height="48" aria-hidden="true" style="background-image:url('{{ get_url(path='mascot/tanuki-still.png', cachebust=true) | safe }}')"></canvas><span class="clearing__treat" aria-hidden="true"></span></div>
-      </div>
-      <div class="clearing__controls">
-        <p class="clearing__message" role="status"></p>
-        <div class="clearing__actions">
-          <button type="button" data-care="berry"><i aria-hidden="true" class="berry-icon"></i>{{ i18n::t(text="Offer a berry", lang=locale, config=config) }}</button>
-          <button type="button" data-care="guess"><i aria-hidden="true">?</i>{{ i18n::t(text="Guess the disguise", lang=locale, config=config) }}</button>
-          <button type="button" data-care="nap"><i aria-hidden="true">z</i><span>{{ i18n::t(text="Take a nap", lang=locale, config=config) }}</span></button>
-        </div>
-        <div class="clearing__choices" hidden></div>
-      </div>
+    <div class="clearing__scene">
+      <div class="clearing__animal"><canvas width="48" height="48" aria-hidden="true" style="background-image:url('{{ get_url(path='mascot/tanuki-still.png', cachebust=true) | safe }}')"></canvas><span class="clearing__treat" aria-hidden="true"></span></div>
     </div>
-    <section class="clearing__album" aria-labelledby="album-title">
-      <div class="clearing__album-head"><h3 id="album-title">{{ i18n::t(text="Disguise album", lang=locale, config=config) }}</h3><span class="clearing__total"></span></div>
-      <ol></ol>
-    </section>
+    <div class="clearing__controls">
+      <p class="clearing__message" role="status"></p>
+      <div class="clearing__energy">{{ i18n::t(text="Energy", lang=locale, config=config) }} <meter min="0" max="3" value="3" aria-label="{{ i18n::t(text='Energy', lang=locale, config=config) }}"></meter></div>
+      <div class="clearing__actions">
+        <button type="button" data-care="berry">{{ i18n::t(text="Offer a berry", lang=locale, config=config) }}</button>
+        <button type="button" data-care="guess">{{ i18n::t(text="Guess the disguise", lang=locale, config=config) }}</button>
+        <button type="button" data-care="nap"><span>{{ i18n::t(text="Take a nap", lang=locale, config=config) }}</span></button>
+      </div>
+      <div class="clearing__choices" hidden></div>
+    </div>
   </div>
 </dialog>
 <script src="{{ get_url(path='mascot/clearing.js', cachebust=true) | safe }}" defer></script>

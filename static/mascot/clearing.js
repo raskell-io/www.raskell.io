@@ -22,7 +22,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const guess = actions.querySelector('[data-care="guess"]');
   const nap = actions.querySelector('[data-care="nap"]');
   const exit = dialog.querySelector(".clearing__exit");
-  const album = dialog.querySelector(".clearing__album ol");
+  const journal = dialog.querySelector(".clearing__album");
+  const album = journal.querySelector("ol");
   const meter = dialog.querySelector("meter");
   const message = dialog.querySelector(".clearing__message");
   const found = new Set();
@@ -43,11 +44,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const clip = actor.data.clips["costume-" + id];
         const canvas = document.createElement("canvas");
         canvas.width = canvas.height = actor.data.size;
-        canvas.setAttribute("role", "img");
-        canvas.setAttribute("aria-label", T(name));
+        canvas.setAttribute("aria-hidden", "true");
         actor.paint(canvas.getContext("2d"), clip.sheet, clip.frames[0]);
-        slot.title = T(name);
-        slot.append(canvas);
+        slot.append(canvas, T(name));
       } else {
         slot.textContent = found.has(id) ? T(name) : "?";
         slot.setAttribute("aria-label", found.has(id) ? T(name) : T("Undiscovered disguise"));
@@ -70,7 +69,12 @@ document.addEventListener("DOMContentLoaded", () => {
     choices.hidden = true;
     choices.replaceChildren();
     guess.disabled = false;
-    nap.querySelector("span").textContent = T(sleeping ? "Wake up" : "Take a nap");
+  }
+
+  function setSleeping(value) {
+    sleeping = value;
+    dialog.querySelector(".clearing__room").toggleAttribute("data-resting", value);
+    nap.querySelector("span").textContent = T(value ? "Wake up" : "Take a nap");
   }
 
   function pick(items) {
@@ -122,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const first = pick(other);
     const options = [first, pick(other.filter(id => id !== first))];
     options.splice(Math.floor(Math.random() * 3), 0, target);
-    sleeping = false;
+    setSleeping(false);
     actor.lastActive = performance.now();
     actor.play("idle");
     actor.disguise(ids.indexOf(target), true);
@@ -140,12 +144,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function feed() {
-    sleeping = false;
+    setSleeping(false);
     actor.lastActive = performance.now();
     actor.play("idle");
     actor.wave(true);
     setEnergy(energy + 1);
-    nap.querySelector("span").textContent = T("Take a nap");
     message.textContent = T("The tanuki takes the berry in both paws.");
     clearTimeout(feedingTimer);
     dialog.classList.add("is-feeding");
@@ -161,8 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
       actor.play("doze");
       message.textContent = T("The tanuki curls up under its tail.");
     }
-    sleeping = !sleeping;
-    nap.querySelector("span").textContent = T(sleeping ? "Wake up" : "Take a nap");
+    setSleeping(!sleeping);
   }
 
   // A modal covers the viewport on phones. A direct press also requests native full screen, as on the Map.
@@ -172,7 +174,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function openRoom(native) {
     if (dialog.open) return;
     const currentVisit = ++visit;
-    sleeping = false;
+    setSleeping(false);
+    journal.open = false;
     showCare();
     dialog.showModal();
     document.documentElement.classList.add("clearing-open");
@@ -196,6 +199,15 @@ document.addEventListener("DOMContentLoaded", () => {
   launch.hidden = false;
   launch.addEventListener("click", () => openRoom(true));
   exit.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (journal.open && !journal.contains(event.target)) journal.open = false;
+  });
+  dialog.addEventListener("cancel", event => {
+    if (!journal.open) return;
+    event.preventDefault();
+    journal.open = false;
+    journal.querySelector("summary").focus();
+  });
   document.addEventListener("fullscreenchange", () => {
     if (ownsFullscreen && !document.fullscreenElement && dialog.open) dialog.close();
   });
