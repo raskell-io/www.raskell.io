@@ -113,6 +113,11 @@ def plain_shortcodes(body):
     return "\n".join(out)
 
 
+def drop_inline_shortcodes(body):
+    # {{ portrait(...) }} is decoration in front of a name; the Markdown copy keeps only the name.
+    return re.sub(r"\{\{\s*portrait\([^)]*\)\s*\}\}\s*", "", body)
+
+
 def wrapper_shortcodes(body):
     # {% type_cards(...) %} and {% tiles(...) %} only set a Markdown list apart: drop the tags, keep the list.
     return re.sub(r"^[ \t]*\{%\s*(?:type_cards|tiles)\(.*?\)\s*%\}[ \t]*\n(.*?)\n[ \t]*\{%\s*end\s*%\}[ \t]*$",
@@ -243,7 +248,7 @@ def entry(section, slug, fm, body):
         "section": section,
         "url": "%s/%s/%s/" % (BASE, section, slug),
         "md": "%s/%s/%s.md" % (BASE, section, slug),
-        "body": slides_to_markdown(body) if section == "talks" else figure_shortcodes(quote_shortcodes(excerpt_shortcodes(wrapper_shortcodes(plain_shortcodes(absolute_links(body.strip())))))),
+        "body": slides_to_markdown(body) if section == "talks" else figure_shortcodes(quote_shortcodes(excerpt_shortcodes(wrapper_shortcodes(plain_shortcodes(drop_inline_shortcodes(absolute_links(body.strip()))))))),
     }
 
 

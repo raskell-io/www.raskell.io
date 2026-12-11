@@ -1,0 +1,12 @@
+{#- A small round portrait set in front of a name, the size of the text around it:
+    {{ portrait(src="images/people/nietzsche.avif") }}**Friedrich Nietzsche.** ...
+    {{ portrait(initials="AW") }} when there is no free portrait.
+    The picture sits in the theme's tritone (#seijaku-grade) and shows its own colours when the portrait or its
+    paragraph is hovered. Decorative: the name beside it says who it is. Credit the picture under References.
+    Markdown copies drop it. -#}
+{%- set src = src | default(value="") %}{%- set initials = initials | default(value="") -%}
+{%- if src -%}
+<span class="portrait" aria-hidden="true"><img class="portrait__img" src="{{ get_url(path=src) | safe }}" alt="" width="80" height="80" loading="lazy" decoding="async"><img class="portrait__img portrait__grade" src="{{ get_url(path=src) | safe }}" alt="" width="80" height="80" loading="lazy" decoding="async"></span>
+{%- else -%}
+<span class="portrait portrait--initials" aria-hidden="true"><span>{{ initials }}</span></span>
+{%- endif -%}

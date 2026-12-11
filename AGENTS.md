@@ -61,7 +61,7 @@ Once registered, content reaches all of these without further work, unless the t
 | `/reading/` (shelves, covers, ratings, review links) | theme `reading.html` | `data/reading.toml`, reviews |
 | `/gallery/` (the stream, filters by topic, place, and year), the photo strip on topic pages, `/gallery.json` | theme `gallery.html` and `partials/photo_strip.html`; `mise run llms` writes the JSON file | `data/gallery.toml` |
 | `/radar/` (the technology radar), `/radar.json`, MCP `list_radar`, `get_blip`, `radar_changes` | theme `radar.html`; `mise run llms` writes the JSON file | `data/radar.toml` |
-| The map `/map/` and `/map.json` | theme `partials/graph_data.html` (links as `[subject, object, relation]`); `mise run map-json` after the build (version 2, schema in `static/map.schema.json`) | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works and their authors (a node for anyone with two or more works in `data/reading.toml`), projects, photos (to their topics, the page they illustrate, and the work they show), every in-text link between pages |
+| The map `/map/` and `/map.json` | theme `partials/graph_data.html` (links as `[subject, object, relation]`); `mise run map-json` after the build (version 2, schema in `static/map.schema.json`) | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works and their authors (a node for anyone with two or more works in `data/reading.toml`, or named by a page in `extra.people`), projects, photos (to their topics, the page they illustrate, and the work they show), every in-text link between pages |
 | `/tags.json`, `/tags.skos.jsonld`, topic Markdown copies `/tags/<slug>.md` | `mise run map-json` after the build, from the same graph | `data/tags.toml` and its translations (SKOS labels), everything filed under each topic |
 | MCP server `https://mcp.raskell.io/mcp` | Cloudflare Worker `raskell-mcp` in `workers/mcp/` (`npx wrangler deploy` there, or paste `src/index.js` into the dashboard editor; not part of CI). Tools include `search` and `fetch` in the shape ChatGPT connectors and deep research expect; keep those two schemas as they are | reads the published map.json, tags.json, topic Markdown, garden.json, reading.json, llms.txt, and Markdown copies, so it follows every deploy without redeploying; set `mcp_url` under `[extra.seijaku]` once it is live |
 | Search `/search/`, the `/` dialog, `/garden.json`, `/links.json` | theme `partials/garden_data.html` and `static/seijaku-search.js`; `mise run garden-json` after the build | pages (datasets with their file and licence), works, projects, photos, topics, every external link in page bodies (links under a `## References` heading are marked as references) |
@@ -101,6 +101,8 @@ external memory, legibility). Ideas are what make the map interesting.
    references in links.json and search.
 4. If the article discusses a work from the reading log without reviewing it, add `reads = ["<id>"]`
    under `[extra]`.
+   If it is about people, name them in `people = ["Name", ...]` under `[extra]`, spelled as in the reading log's
+   `author` field: each becomes a person node on the map, joined to the page ("names") and to their works ("by").
 5. Hero image (also the article's thumbnail in post lists and on the home page cards): `mise run hero <slug> <picture>` takes one picture (3:1, at least 1440 px wide; anything else is
    cropped to 3:1 around `--focus`) and writes `static/<slug>.png` and `.avif` at 1440x480 with the raskell badge
    in a corner, the on-page cover `static/covers/<slug>.avif` without the badge, and `image`, `cover`, and
@@ -345,6 +347,10 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - A passage in another language goes in `{% excerpt(language="ja", translation="...", source="...") %} ... {% end %}`:
   the original upright in its own script (Hebrew right to left), the translation and the source under it. The parameter
   is `language`, not `lang`, which Zola reserves for the page's own language.
+- A small round portrait in front of a person's name: `{{ portrait(src="images/people/<name>.avif") }}**Name.**`, or
+  `{{ portrait(initials="AW") }}` when no freely licensed picture exists. It sits in the tritone and shows its colours
+  on hover. Files are 80x80 AVIF in `static/images/people/`, cropped to the face and stripped of metadata; credit each
+  picture (author, licence, Commons page) under References. The Markdown copy drops it.
 
 ## Committing
 
