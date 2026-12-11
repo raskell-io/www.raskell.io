@@ -83,10 +83,11 @@ under `[extra]`.
   `{% excerpt(language="zh-Hans", translation="...", source="Confucius, *Analects* 1.1") %} ... {% end %}`. The original
   is set upright in its own script (Mincho for Japanese, Song for Chinese, right to left for Hebrew), with the
   translation and the source under it. Name the parameter `language`: `lang` is Zola's own variable.
-- A small round portrait in front of a person's name: `{{ portrait(src="images/people/<name>.avif") }}**Name.**`, or
-  `{{ portrait(initials="AW") }}` when no freely licensed picture exists. It sits in the tritone and shows its colours
-  on hover. Files are 80x80 AVIF in `static/images/people/`, cropped to the face and stripped of metadata; credit each
-  picture (author, licence, Commons page) under References. The Markdown copy drops it.
+- A small round portrait in front of a person's name: `{{ portrait(name="C. G. Jung") }}**C. G. Jung.**`. The picture is
+  `static/images/people/<slug of the name>.avif` (80x80, cropped to the face, no metadata; the folder is `portraits`
+  under `[extra.seijaku]`); without one the circle carries the initials. It sits in the tritone and shows its colours
+  on hover, and the same file becomes the person's node on the map. Credit each picture (author, licence, Commons
+  page) under References. The Markdown copy drops it.
 - To put people on the map, name them under `[extra]`: `people = ["C. G. Jung", "Joe Rogan"]`, spelled as in the
   reading log's `author` field. Each becomes a person node joined to the page and to their works in the log.
 - Notes to yourself can sit in an HTML comment at the top of the draft. Remove them before publishing.

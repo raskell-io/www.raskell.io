@@ -347,10 +347,11 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - A passage in another language goes in `{% excerpt(language="ja", translation="...", source="...") %} ... {% end %}`:
   the original upright in its own script (Hebrew right to left), the translation and the source under it. The parameter
   is `language`, not `lang`, which Zola reserves for the page's own language.
-- A small round portrait in front of a person's name: `{{ portrait(src="images/people/<name>.avif") }}**Name.**`, or
-  `{{ portrait(initials="AW") }}` when no freely licensed picture exists. It sits in the tritone and shows its colours
-  on hover. Files are 80x80 AVIF in `static/images/people/`, cropped to the face and stripped of metadata; credit each
-  picture (author, licence, Commons page) under References. The Markdown copy drops it.
+- A small round portrait in front of a person's name: `{{ portrait(name="C. G. Jung") }}**C. G. Jung.**`. The picture is
+  `static/images/people/<slug of the name>.avif` (80x80, cropped to the face, no metadata; the folder is `portraits`
+  under `[extra.seijaku]`); without one the circle carries the initials. It sits in the tritone and shows its colours
+  on hover, and the same file becomes the person's node on the map. Credit each picture (author, licence, Commons
+  page) under References. The Markdown copy drops it.
 
 ## Committing
 

@@ -58,6 +58,7 @@
         "slug": { "type": "string", "description": "A project's slug." },
         "status": { "type": "string", "description": "A project's status, or a work's reading status (reading, on-hold, next, backlog, read, set-aside)." },
         "author": { "type": "string" },
+        "image": { "type": "string", "description": "A person's portrait (author nodes), a small square AVIF." },
         "work_kind": { "enum": ["book", "novel", "paper", "report", "article", "essay", "journal"] },
         "year": { "type": "integer" },
         "finished": { "type": "string", "description": "YYYY-MM or YYYY." },

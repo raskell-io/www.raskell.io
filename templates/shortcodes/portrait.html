@@ -1,12 +1,16 @@
 {#- A small round portrait set in front of a name, the size of the text around it:
-    {{ portrait(src="images/people/nietzsche.avif") }}**Friedrich Nietzsche.** ...
-    {{ portrait(initials="AW") }} when there is no free portrait.
-    The picture sits in the theme's tritone (#seijaku-grade) and shows its own colours when the portrait or its
-    paragraph is hovered. Decorative: the name beside it says who it is. Credit the picture under References.
-    Markdown copies drop it. -#}
-{%- set src = src | default(value="") %}{%- set initials = initials | default(value="") -%}
-{%- if src -%}
+    {{ portrait(name="Friedrich Nietzsche") }}**Friedrich Nietzsche.** ...
+    The picture is <portraits>/<slug of the name>.avif (portraits under [extra.seijaku] in config.toml, a folder
+    under static/); the map uses the same file for the person's node. Without a file, the circle carries the
+    initials. The picture sits in the theme's tritone (#seijaku-grade) and shows its own colours when the portrait
+    or its paragraph is hovered. Decorative: the name beside it says who it is. Credit each picture under
+    References. Markdown copies drop it. -#}
+{%- set name = name | default(value="") %}{%- set dir = config.extra.seijaku.portraits | default(value="images/people") %}
+{%- set pslug = name | slugify %}{% set src = dir ~ "/" ~ pslug ~ ".avif" %}
+{%- set meta = get_image_metadata(path="static/" ~ src, allow_missing=true) -%}
+{%- if meta -%}
 <span class="portrait" aria-hidden="true"><img class="portrait__img" src="{{ get_url(path=src) | safe }}" alt="" width="80" height="80" loading="lazy" decoding="async"><img class="portrait__img portrait__grade" src="{{ get_url(path=src) | safe }}" alt="" width="80" height="80" loading="lazy" decoding="async"></span>
 {%- else -%}
-<span class="portrait portrait--initials" aria-hidden="true"><span>{{ initials }}</span></span>
+{%- set words = name | split(pat=" ") %}{% set i1 = words | first | truncate(length=1, end="") %}{% set i2 = words | last | truncate(length=1, end="") %}{% set ini = i1 ~ i2 -%}
+<span class="portrait portrait--initials" aria-hidden="true"><span>{{ ini | upper }}</span></span>
 {%- endif -%}
