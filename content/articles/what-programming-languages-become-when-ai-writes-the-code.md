@@ -71,18 +71,18 @@ The language would need excellent compiler diagnostics. Not just "type mismatch 
 The pipeline looks like this:
 
 {% diagram(title="Explicit language feedback loop") %}
-+-------+     prompt      +-------+    explicit     +-----------+
-| Human | ------------->  |  LLM  | ------------->  | Verifying |
-+-------+                 +-------+    source       | Compiler  |
-                             ^                      +-----------+
-                             |                           |
-                             |   structured error        |
-                             |   + suggested fix         |
-                             +---------------------------+
-                                                         |
+┌───────┐     prompt      ┌───────┐    explicit     ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Verifying │
+└───────┘                 └───────┘    source       │ Compiler  │
+                             ▲                      └───────────┘
+                             │                           │
+                             │   structured error        │
+                             │   + suggested fix         │
+                             └───────────────────────────┤
+                                                         │
                                                     verified
-                                                         |
-                                                         v
+                                                         │
+                                                         ▼
                                                   [correct program]
 {% end %}
 
@@ -167,18 +167,18 @@ The procedural model asks the AI to simulate execution in its head. The declarat
 The pipeline changes fundamentally:
 
 {% diagram(title="Type-driven proof pipeline") %}
-+-------+     prompt      +-------+   type sigs      +-----------+
-| Human | ------------->  |  LLM  | ------------->    | Compiler  |
-+-------+                 +-------+   pure exprs      +-----------+
-                                                           |
-                                                      types align?
-                                                        /      \
-                                                      yes       no
-                                                      |          |
-                                                      v          v
-                                              [proven correct]  [precise type error:
-                                                                 "Expected LogEntry,
-                                                                  got String at ...]
+┌───────┐     prompt      ┌───────┐    type sigs    ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Compiler  │
+└───────┘                 └───────┘   pure exprs    └─────┬─────┘
+                                                          │
+                                                    types align?
+                                                          │
+                                                ┌─────────┴─────────┐
+                                                │ yes               │ no
+                                                ▼                   ▼
+                                         [proven correct]   [precise type error:
+                                                             "Expected LogEntry,
+                                                              got String at ...]
 {% end %}
 
 No feedback loop needed in the happy path. If the types align, the program is correct by construction for the properties the type system tracks. The compiler is not iterating with the model. It is checking a proof.
@@ -256,7 +256,9 @@ The analogy I keep returning to is aviation. Early pilots flew by hand and under
 
 If this sounds speculative, consider what happened this week. Anthropic announced [Project Glasswing](https://www.anthropic.com/glasswing), a coalition including AWS, Apple, Google, Microsoft, NVIDIA, CrowdStrike, Palo Alto Networks, the Linux Foundation, and others, formed to secure the world's most critical software using AI. Dario Amodei, Anthropic's CEO, put it plainly:
 
-> "AI models have reached a level of coding capability where they can surpass all but the most skilled humans at finding and exploiting software vulnerabilities."
+{% quote(source="Dario Amodei, announcing Project Glasswing", url="https://www.anthropic.com/glasswing") %}
+AI models have reached a level of coding capability where they can surpass all but the most skilled humans at finding and exploiting software vulnerabilities.
+{% end %}
 
 The proof point he offered: "For OpenBSD, we found a bug that's been present for 27 years."
 
@@ -273,8 +275,8 @@ But what if the execution target was designed from scratch for AI-generated code
 {% diagram(title="AI-native execution target") %}
 Phase two:
 human intent → prompt → AI → dense symbolic bytecode → AI-native VM
-                               (opaque to humans,         |
-                                optimized for machine     v
+                               (opaque to humans,         │
+                                optimized for machine     ▼
                                 generation + execution)  [result]
 {% end %}
 
@@ -302,7 +304,7 @@ Explicit           Declarative           Post-language
 languages          languages             (AI-native targets)
 (Vera)             (Haskell + BHC)
 
-Reduce noise  -->  Change the signal --> Remove the layer
+Reduce noise  ──▶  Change the signal ──▶ Remove the layer
 in the loop        entirely              entirely
 
 HOW, but           WHAT, verified        Intent to

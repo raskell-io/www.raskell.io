@@ -153,7 +153,9 @@ Code Mode, 그리고 6월에 들어온 동적 워크플로는 하네스가 자�
 
 첫 번째 [Shiioo](/articles/what-sixteen-ai-agents-taught-me-about-management/)는 회사를 모델로 삼았습니다. 스킬 파일을 가진 직원으로서의 에이전트, 스쿼드와 리드, 메시지로 하는 조율, 그리고 그 아래에 제가 쓴 워크플로 엔진이었습니다. 그것은 하네스이자 프레임워크이자 플랫폼이었고, 어느 것도 잘하지 못했습니다. [두 번째](/articles/shiioo-reimagined-and-a-home-ai-lab/)는 한 결정 기록에서 출발했고, 그 일부는 이렇습니다.
 
-> 하네스가 주된 직원입니다. Claude Code와 Codex는 노드에서 하위 프로세스로 돌며, 헤드리스 / JSON 인터페이스나 Agent Client Protocol을 통해 구동되고, Shiioo는 그 단계를 이벤트로 기록하며 그들의 권한 요청을 Shiioo의 규칙으로 보냅니다.
+{% quote(source="Shiioo's decision record") %}
+하네스가 주된 직원입니다. Claude Code와 Codex는 노드에서 하위 프로세스로 돌며, 헤드리스 / JSON 인터페이스나 Agent Client Protocol을 통해 구동되고, Shiioo는 그 단계를 이벤트로 기록하며 그들의 권한 요청을 Shiioo의 규칙으로 보냅니다.
+{% end %}
 
 그것이 드는 이유는 실용적입니다. 제 역량은 구독에 있고, 구독은 벤더 자신의 프로그램을 통해서만 작동합니다. 그리고 그 프로그램들은 “Shiioo 쪽에서 아무 일도 하지 않아도 나아집니다”. 새 Shiioo의 직원 한 명은 다섯 줄입니다.
 

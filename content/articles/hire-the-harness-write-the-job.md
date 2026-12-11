@@ -156,7 +156,9 @@ If the loop is rented, what is left to build? Everything a harness cannot give i
 
 The first [Shiioo](/articles/what-sixteen-ai-agents-taught-me-about-management/) modelled a company: agents as employees with skills files, squads and leads, coordinating through messages, on top of a workflow engine I wrote. It was a harness, a framework and a platform at once, and none of them well. The [second](/articles/shiioo-reimagined-and-a-home-ai-lab/) started from a decision record that reads, in part:
 
-> Harnesses are the primary employees. Claude Code and Codex run as subprocesses on a node, driven through their headless / JSON interfaces or the Agent Client Protocol, with Shiioo recording their steps as events and routing their permission requests through Shiioo's rules.
+{% quote(source="Shiioo's decision record") %}
+Harnesses are the primary employees. Claude Code and Codex run as subprocesses on a node, driven through their headless / JSON interfaces or the Agent Client Protocol, with Shiioo recording their steps as events and routing their permission requests through Shiioo's rules.
+{% end %}
 
 The reasons it gives are practical ones. My capacity is in subscriptions, which only work through the vendors' own programs. And those programs *"improve without any work on Shiioo's side"*. An employee in the new Shiioo is five lines:
 

@@ -68,18 +68,18 @@ HackerNews는 지금도 베이 에어리어, 기술, 과학, 그리고 밤사이
 파이프라인은 다음과 같습니다.
 
 {% diagram(title="Explicit language feedback loop") %}
-+-------+     prompt      +-------+    explicit     +-----------+
-| Human | ------------->  |  LLM  | ------------->  | Verifying |
-+-------+                 +-------+    source       | Compiler  |
-                             ^                      +-----------+
-                             |                           |
-                             |   structured error        |
-                             |   + suggested fix         |
-                             +---------------------------+
-                                                         |
+┌───────┐     prompt      ┌───────┐    explicit     ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Verifying │
+└───────┘                 └───────┘    source       │ Compiler  │
+                             ▲                      └───────────┘
+                             │                           │
+                             │   structured error        │
+                             │   + suggested fix         │
+                             └───────────────────────────┤
+                                                         │
                                                     verified
-                                                         |
-                                                         v
+                                                         │
+                                                         ▼
                                                   [correct program]
 {% end %}
 
@@ -164,18 +164,18 @@ Procedural (Vera, Python, Go)          Declarative (Haskell)
 파이프라인은 근본적으로 바뀝니다.
 
 {% diagram(title="Type-driven proof pipeline") %}
-+-------+     prompt      +-------+   type sigs      +-----------+
-| Human | ------------->  |  LLM  | ------------->    | Compiler  |
-+-------+                 +-------+   pure exprs      +-----------+
-                                                           |
-                                                      types align?
-                                                        /      \
-                                                      yes       no
-                                                      |          |
-                                                      v          v
-                                              [proven correct]  [precise type error:
-                                                                 "Expected LogEntry,
-                                                                  got String at ...]
+┌───────┐     prompt      ┌───────┐    type sigs    ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Compiler  │
+└───────┘                 └───────┘   pure exprs    └─────┬─────┘
+                                                          │
+                                                    types align?
+                                                          │
+                                                ┌─────────┴─────────┐
+                                                │ yes               │ no
+                                                ▼                   ▼
+                                         [proven correct]   [precise type error:
+                                                             "Expected LogEntry,
+                                                              got String at ...]
 {% end %}
 
 순조로운 경로에서는 피드백 루프가 필요 없습니다. 타입이 맞으면, 타입 시스템이 추적하는 속성에 관한 한 그 프로그램은 구성상 올바릅니다(correct by construction). 컴파일러는 모델과 함께 반복하고 있는 것이 아닙니다. 증명을 검사하고 있는 것입니다.
@@ -253,7 +253,9 @@ human intent → prompt → LLM → x86/ARM directly → CPU
 
 이것이 추측처럼 들린다면, 이번 주에 일어난 일을 생각해 보십시오. Anthropic은 AWS, Apple, Google, Microsoft, NVIDIA, CrowdStrike, Palo Alto Networks, Linux Foundation 등이 참여하는 연합인 [Project Glasswing](https://www.anthropic.com/glasswing)을 발표했습니다. AI를 활용해 세계에서 가장 중요한 소프트웨어를 지키기 위해 결성된 연합입니다. Anthropic의 CEO Dario Amodei는 이렇게 분명히 말했습니다.
 
-> “AI 모델은 소프트웨어 취약점을 찾아내고 악용하는 데 있어 가장 숙련된 인간을 제외한 모두를 능가할 수 있는 수준의 코딩 능력에 도달했습니다.”
+{% quote(source="Dario Amodei, announcing Project Glasswing", url="https://www.anthropic.com/glasswing") %}
+AI 모델은 소프트웨어 취약점을 찾아내고 악용하는 데 있어 가장 숙련된 인간을 제외한 모두를 능가할 수 있는 수준의 코딩 능력에 도달했습니다.
+{% end %}
 
 그가 제시한 증거는 이것이었습니다. “OpenBSD에서 27년 동안 존재해 온 버그를 찾았습니다.”
 
@@ -270,8 +272,8 @@ AI가 기계가 실행할 코드를 생성하고 인간은 아무도 그것을 �
 {% diagram(title="AI-native execution target") %}
 Phase two:
 human intent → prompt → AI → dense symbolic bytecode → AI-native VM
-                               (opaque to humans,         |
-                                optimized for machine     v
+                               (opaque to humans,         │
+                                optimized for machine     ▼
                                 generation + execution)  [result]
 {% end %}
 
@@ -299,7 +301,7 @@ Explicit           Declarative           Post-language
 languages          languages             (AI-native targets)
 (Vera)             (Haskell + BHC)
 
-Reduce noise  -->  Change the signal --> Remove the layer
+Reduce noise  ──▶  Change the signal ──▶ Remove the layer
 in the loop        entirely              entirely
 
 HOW, but           WHAT, verified        Intent to

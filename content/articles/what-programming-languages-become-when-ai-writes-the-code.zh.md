@@ -68,18 +68,18 @@ in_short = [
 流水线是这样的：
 
 {% diagram(title="Explicit language feedback loop") %}
-+-------+     prompt      +-------+    explicit     +-----------+
-| Human | ------------->  |  LLM  | ------------->  | Verifying |
-+-------+                 +-------+    source       | Compiler  |
-                             ^                      +-----------+
-                             |                           |
-                             |   structured error        |
-                             |   + suggested fix         |
-                             +---------------------------+
-                                                         |
+┌───────┐     prompt      ┌───────┐    explicit     ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Verifying │
+└───────┘                 └───────┘    source       │ Compiler  │
+                             ▲                      └───────────┘
+                             │                           │
+                             │   structured error        │
+                             │   + suggested fix         │
+                             └───────────────────────────┤
+                                                         │
                                                     verified
-                                                         |
-                                                         v
+                                                         │
+                                                         ▼
                                                   [correct program]
 {% end %}
 
@@ -164,18 +164,18 @@ Procedural (Vera, Python, Go)          Declarative (Haskell)
 流水线发生了根本的变化：
 
 {% diagram(title="Type-driven proof pipeline") %}
-+-------+     prompt      +-------+   type sigs      +-----------+
-| Human | ------------->  |  LLM  | ------------->    | Compiler  |
-+-------+                 +-------+   pure exprs      +-----------+
-                                                           |
-                                                      types align?
-                                                        /      \
-                                                      yes       no
-                                                      |          |
-                                                      v          v
-                                              [proven correct]  [precise type error:
-                                                                 "Expected LogEntry,
-                                                                  got String at ...]
+┌───────┐     prompt      ┌───────┐    type sigs    ┌───────────┐
+│ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Compiler  │
+└───────┘                 └───────┘   pure exprs    └─────┬─────┘
+                                                          │
+                                                    types align?
+                                                          │
+                                                ┌─────────┴─────────┐
+                                                │ yes               │ no
+                                                ▼                   ▼
+                                         [proven correct]   [precise type error:
+                                                             "Expected LogEntry,
+                                                              got String at ...]
 {% end %}
 
 在一切顺利的情况下，根本不需要反馈循环。如果类型对得上，那么就类型系统所跟踪的那些性质而言，程序在构造上就是正确的。编译器不是在和模型来回迭代，它是在检查一个证明。
@@ -253,7 +253,9 @@ human intent → prompt → LLM → x86/ARM directly → CPU
 
 如果这听起来像是空想，想想这周发生的事。Anthropic 宣布了 [Project Glasswing](https://www.anthropic.com/glasswing)，一个包括 AWS、Apple、Google、Microsoft、NVIDIA、CrowdStrike、Palo Alto Networks、Linux 基金会等在内的联盟，旨在用 AI 保护世界上最关键的软件。Anthropic 的 CEO Dario Amodei 说得很直白：
 
-> 「AI 模型的编程能力已经达到这样的水平：在发现和利用软件漏洞方面，除了最顶尖的人类之外，它们可以超越所有人。」
+{% quote(source="Dario Amodei, announcing Project Glasswing", url="https://www.anthropic.com/glasswing") %}
+AI 模型的编程能力已经达到这样的水平：在发现和利用软件漏洞方面，除了最顶尖的人类之外，它们可以超越所有人。
+{% end %}
 
 他给出的证据是：「在 OpenBSD 中，我们发现了一个已经存在 27 年的 bug。」
 
@@ -270,8 +272,8 @@ human intent → prompt → LLM → x86/ARM directly → CPU
 {% diagram(title="AI-native execution target") %}
 Phase two:
 human intent → prompt → AI → dense symbolic bytecode → AI-native VM
-                               (opaque to humans,         |
-                                optimized for machine     v
+                               (opaque to humans,         │
+                                optimized for machine     ▼
                                 generation + execution)  [result]
 {% end %}
 
@@ -299,7 +301,7 @@ Explicit           Declarative           Post-language
 languages          languages             (AI-native targets)
 (Vera)             (Haskell + BHC)
 
-Reduce noise  -->  Change the signal --> Remove the layer
+Reduce noise  ──▶  Change the signal ──▶ Remove the layer
 in the loop        entirely              entirely
 
 HOW, but           WHAT, verified        Intent to

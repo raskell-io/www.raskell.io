@@ -238,17 +238,17 @@ hx is structured as a Rust workspace with 14 crates:
 
 {% diagram(title="hx workspace architecture") %}
                           hx-cli
-                            |
-              +-------------+-------------+
-              |             |             |
+                            │
+              ┌─────────────┼─────────────┐
+              │             │             │
           hx-core       hx-config      hx-ui
-              |             |
-    +---------+---------+   |
-    |         |         |   |
+              │             │
+    ┌─────────┼─────────┐   │
+    │         │         │   │
 hx-cabal  hx-solver  hx-lock
-    |         |
+    │         │
 hx-cache  hx-toolchain
-    |
+    │
 hx-doctor
 
 Separate concerns: hx-plugins, hx-lsp, hx-warnings, hx-telemetry

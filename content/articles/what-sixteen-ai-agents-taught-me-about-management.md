@@ -29,13 +29,13 @@ The setup started simple. Mitchell Hashimoto's Ghostty, which I consider one of 
 
 {% diagram(title="The terminal wall: 4 workspaces x 4 Ghostty panes") %}
 Workspace 1              Workspace 2              Workspace 3              Workspace 4
-===================      ===================      ===================      ===================
-| Agent 1 | Agent 2|     | Agent 5 | Agent 6|     | Agent 9  | Agent 10|   | Agent 13 | Agent 14|
-|  scaffold|  tests |     |  refactor| research|   |  API     |  migrate|   |  docs    |  bench  |
-|---------|---------|     |---------|---------|     |---------|---------|   |---------|---------|
-| Agent 3 | Agent 4|     | Agent 7 | Agent 8|     | Agent 11 | Agent 12|   | Agent 15 | Agent 16|
-|  config |  lint  |     |  deploy |  review |     |  schema  |  ci     |   |  proto   |  fuzz   |
-===================      ===================      ===================      ===================
+┌──────────┬──────────┐  ┌──────────┬──────────┐  ┌──────────┬──────────┐  ┌──────────┬──────────┐
+│ Agent 1  │ Agent 2  │  │ Agent 5  │ Agent 6  │  │ Agent 9  │ Agent 10 │  │ Agent 13 │ Agent 14 │
+│ scaffold │ tests    │  │ refactor │ research │  │ API      │ migrate  │  │ docs     │ bench    │
+├──────────┼──────────┤  ├──────────┼──────────┤  ├──────────┼──────────┤  ├──────────┼──────────┤
+│ Agent 3  │ Agent 4  │  │ Agent 7  │ Agent 8  │  │ Agent 11 │ Agent 12 │  │ Agent 15 │ Agent 16 │
+│ config   │ lint     │  │ deploy   │ review   │  │ schema   │ ci       │  │ proto    │ fuzz     │
+└──────────┴──────────┘  └──────────┴──────────┘  └──────────┴──────────┘  └──────────┴──────────┘
 
                          Me: switching between workspaces,
                          scrolling back through conversations,
@@ -57,26 +57,28 @@ That frustration led to [kage](https://github.com/raskell-io/kage). The name mea
 kage used `alacritty_terminal` (the terminal emulation library extracted from the Alacritty terminal emulator) to manage PTY sessions, `ratatui` for a terminal UI, and `redb` for local persistence. I could spawn agents with goals, set iteration limits, checkpoint and resume sessions, and pool across multiple LLM providers. The vision was that I could use Claude Code alongside OpenAI's Codex and whatever else was available, routing tasks to whichever provider had capacity.
 
 {% diagram(title="kage: terminal session orchestrator") %}
-+-----------------------------------------------------------+
-|                      kage TUI (ratatui)                   |
-|  +-------+  +-------+  +-------+  +-------+  +-------+   |
-|  | Sess 1|  | Sess 2|  | Sess 3|  | Sess 4|  |  ...  |   |
-|  | goal: |  | goal: |  | goal: |  | goal: |  |       |   |
-|  | scaf. |  | tests |  | refac.|  | API   |  |       |   |
-|  +---+---+  +---+---+  +---+---+  +---+---+  +-------+   |
-|      |          |           |          |                   |
-+------|----------|-----------|----------|-------------------+
-       |          |           |          |
-  +----v----+  +--v----+  +--v----+  +--v----+
-  | PTY     |  | PTY   |  | PTY   |  | PTY   |    alacritty_terminal
-  | (Claude)|  |(Codex)|  |(Claude|  |(Claude|    manages each session
-  +---------+  +-------+  +-------+  +-------+
+┌──────────────────────────────────────────────────────────────┐
+│                      kage TUI (ratatui)                      │
+│                                                              │
+│  ┌───────┐   ┌───────┐   ┌───────┐   ┌───────┐   ┌───────┐   │
+│  │ Sess 1│   │ Sess 2│   │ Sess 3│   │ Sess 4│   │  ...  │   │
+│  │ goal: │   │ goal: │   │ goal: │   │ goal: │   │       │   │
+│  │ scaf. │   │ tests │   │ refac.│   │  API  │   │       │   │
+│  └───┬───┘   └───┬───┘   └───┬───┘   └───┬───┘   └───────┘   │
+│      │           │           │           │                   │
+│      │           │           │           │                   │
+└──────┼───────────┼───────────┼───────────┼───────────────────┘
+       ▼           ▼           ▼           ▼
+  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐
+  │   PTY   │ │   PTY   │ │   PTY   │ │   PTY   │   alacritty_terminal
+  │ (Claude)│ │ (Codex) │ │ (Claude)│ │ (Claude)│   manages each session
+  └─────────┘ └─────────┘ └─────────┘ └─────────┘
 
-  +---------------------+    +------------------+
-  | redb (persistence)  |    | LLM provider pool|
-  | checkpoints, goals, |    | Anthropic, OpenAI|
-  | session state       |    | route by capacity|
-  +---------------------+    +------------------+
+  ┌─────────────────────┐    ┌────────────────────┐
+  │ redb (persistence)  │    │ LLM provider pool  │
+  │ checkpoints, goals, │    │ Anthropic, OpenAI  │
+  │ session state       │    │ route by capacity  │
+  └─────────────────────┘    └────────────────────┘
 {% end %}
 
 It worked. Technically. I could see all my sessions in one interface. I could switch between them. I could track what each agent was supposed to be doing.
@@ -85,17 +87,17 @@ But it felt clunky. The terminal streaming had issues. The UI was functional but
 
 {% diagram(title="The coordination problem kage could not solve") %}
 Agent A: refactors auth module         Agent B: writes tests for auth module
-  |                                       |
-  +-- removes old_login()                 +-- tests old_login()
-  +-- renames to authenticate()           +-- expects old return type
-  +-- changes return type                 +-- passes locally (stale code)
-                                          +-- FAILS after A merges
+  │                                       │
+  ├── removes old_login()                 ├── tests old_login()
+  ├── renames to authenticate()           ├── expects old return type
+  └── changes return type                 ├── passes locally (stale code)
+                                          └── FAILS after A merges
 
 Agent C: picks REST for new API        Agent D: builds gRPC client for new API
-  |                                       |
-  +-- adds /api/v2/users                  +-- generates proto stubs
-  +-- writes OpenAPI spec                 +-- implements streaming calls
-                                          +-- INCOMPATIBLE with C's design
+  │                                       │
+  ├── adds /api/v2/users                  ├── generates proto stubs
+  └── writes OpenAPI spec                 ├── implements streaming calls
+                                          └── INCOMPATIBLE with C's design
 
               Me (the only integration point):
               "Wait, what is everyone doing?"
@@ -114,68 +116,69 @@ I had been reading about organizational design and it struck me how directly the
 So that is what I built. shiioo is a Rust-based client-server system with an event-sourced persistence layer. Each agent is modeled as an employee with a `SKILLS.md` file that defines its capabilities, a limited set of MCP interfaces it can access, and a position in an organizational hierarchy. Agents are grouped into squads. Each squad has a lead. Squad leads report to department leads. Department leads report up to me.
 
 {% diagram(title="shiioo: virtual company hierarchy") %}
-                            +------------------+
-                            |   CEO (me)       |
-                            |   Strategic      |
-                            |   decisions only |
-                            +--------+---------+
-                                     |
-                   +-----------------+-----------------+
-                   |                                   |
-          +--------v---------+               +---------v--------+
-          |  Dept Lead:      |               |  Dept Lead:      |
-          |  Infrastructure  |               |  Product         |
-          +--------+---------+               +---------+--------+
-                   |                                   |
-          +--------+--------+                 +--------+--------+
-          |                 |                 |                 |
-   +------v------+  +------v------+   +------v------+  +------v------+
-   | Squad Lead: |  | Squad Lead: |   | Squad Lead: |  | Squad Lead: |
-   | Backend     |  | Platform    |   | Frontend    |  | Data        |
-   +------+------+  +------+------+   +------+------+  +------+------+
-          |                 |                 |                 |
-     +----+----+       +---+---+        +----+----+       +---+---+
-     |    |    |       |       |        |    |    |       |       |
-    Ag1  Ag2  Ag3    Ag4     Ag5      Ag6  Ag7  Ag8    Ag9    Ag10
+                          ┌───────────────────┐
+                          │ CEO (me)          │
+                          │ Strategic         │
+                          │ decisions only    │
+                          └─────────┬─────────┘
+                                    │
+                  ┌─────────────────┴─────────────────┐
+                  ▼                                   ▼
+         ┌─────────────────┐                 ┌─────────────────┐
+         │ Dept Lead:      │                 │ Dept Lead:      │
+         │ Infrastructure  │                 │ Product         │
+         └────────┬────────┘                 └────────┬────────┘
+                  │                                   │
+         ┌────────┴────────┐                 ┌────────┴────────┐
+         ▼                 ▼                 ▼                 ▼
+  ┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌─────────────┐
+  │ Squad Lead: │   │ Squad Lead: │   │ Squad Lead: │   │ Squad Lead: │
+  │ Backend     │   │ Platform    │   │ Frontend    │   │ Data        │
+  └──────┬──────┘   └──────┬──────┘   └──────┬──────┘   └──────┬──────┘
+         │                 │                 │                 │
+    ┌────┼────┐         ┌──┴──┐         ┌────┼────┐         ┌──┴──┐
+    │    │    │         │     │         │    │    │         │     │
+   Ag1  Ag2  Ag3       Ag4   Ag5       Ag6  Ag7  Ag8       Ag9   Ag10
 
    Each agent has:
-   - SKILLS.md (capabilities)     - Limited MCP interfaces
-   - Defined scope of authority   - Escalation path upward
+   · SKILLS.md (capabilities)     · Limited MCP interfaces
+   · Defined scope of authority   · Escalation path upward
 {% end %}
 
 The architecture uses a DAG workflow engine built on `petgraph` for task dependencies, a policy engine for authorization and approval gates, and a capacity broker that routes LLM calls across multiple providers. Every action is event-sourced, which means I have a complete audit trail of every decision every agent made, and I can replay any sequence of events to understand how a particular outcome was reached.
 
 {% diagram(title="shiioo system architecture") %}
-+-------------------------------------------------------------------+
-|                         shiioo server                             |
-|                                                                   |
-|  +------------------+  +------------------+  +-----------------+  |
-|  | Workflow Engine   |  | Policy Engine    |  | Capacity Broker |  |
-|  | (petgraph DAGs)  |  | (RBAC, approval  |  | (route LLM     |  |
-|  |                  |  |  gates, authz)   |  |  calls across   |  |
-|  | task deps,       |  |                  |  |  providers)     |  |
-|  | retries,         |  | who can do what, |  |                 |  |
-|  | timeouts         |  | who approves     |  | Anthropic,      |  |
-|  +--------+---------+  +--------+---------+  | OpenAI, ...     |  |
-|           |                     |             +---------+-------+  |
-|           +----------+----------+                       |         |
-|                      |                                  |         |
-|              +-------v--------+                         |         |
-|              | Event Store    |    +--------------------v------+  |
-|              | (redb + S3)   |    | MCP Tool Server            |  |
-|              |               |    | (expose enterprise tools   |  |
-|              | every action  |    |  to agents)                |  |
-|              | is persisted, |    +----------------------------+  |
-|              | replayable    |                                    |
-|              +---------------+                                    |
-+-------------------------------------------------------------------+
-        |                                        |
-   +----v----+                              +----v----+
-   | CLI REPL|                              | Web     |
-   | (Chief  |                              | Dashboard|
-   | of Staff|                              | (real-  |
-   | mode)   |                              |  time)  |
-   +---------+                              +---------+
+┌────────────────────────────────────────────────────────────────────────┐
+│                             shiioo server                              │
+│                                                                        │
+│  ┌──────────────────┐   ┌──────────────────┐   ┌───────────────────┐   │
+│  │ Workflow Engine  │   │ Policy Engine    │   │ Capacity Broker   │   │
+│  │ (petgraph DAGs)  │   │ (RBAC, approval  │   │ (route LLM        │   │
+│  │                  │   │  gates, authz)   │   │  calls across     │   │
+│  │ task deps,       │   │                  │   │  providers)       │   │
+│  │ retries,         │   │ who can do what, │   │                   │   │
+│  │ timeouts         │   │ who approves     │   │ Anthropic,        │   │
+│  └────────┬─────────┘   └────────┬─────────┘   │ OpenAI, ...       │   │
+│           │                      │             │                   │   │
+│           └──────────┬───────────┘             └─────────┬─────────┘   │
+│                      ▼                                   │             │
+│              ┌───────────────┐                           │             │
+│              │ Event Store   │                           ▼             │
+│              │ (redb + S3)   │            ┌──────────────────────────┐ │
+│              │               │            │ MCP Tool Server          │ │
+│              │ every action  │            │ (expose enterprise tools │ │
+│              │ is persisted, │            │  to agents)              │ │
+│              │ replayable    │            └──────────────────────────┘ │
+│              └───────────────┘                                         │
+│                                                                        │
+└──────────────────────┬───────────────────────────────────┬─────────────┘
+                       │                                   │
+                       ▼                                   ▼
+                ┌─────────────┐                     ┌─────────────┐
+                │   CLI REPL  │                     │     Web     │
+                │  (Chief of  │                     │  Dashboard  │
+                │ Staff mode) │                     │ (real-time) │
+                └─────────────┘                     └─────────────┘
 {% end %}
 
 The key insight was the escalation model. Most tasks could be handled by individual agents within their defined scope. When an agent encountered a decision that exceeded its authority, such as a design choice that would affect other teams, a dependency conflict, or a resource allocation question, it escalated to its squad lead. The squad lead either resolved it or escalated further. Only the decisions that truly required strategic judgment, market positioning, resource allocation across projects, architectural direction, reached me.
@@ -204,14 +207,13 @@ I watched my weekly token budget evaporate. Not because the agents were writing 
 
 {% diagram(title="Where the tokens actually went") %}
 Token budget (weekly)
-=====================
+═════════════════════
 
   Useful work (code, tests, docs)       ████████░░░░░░░░░░░░  ~35%
   Agent-to-agent coordination           ██████████████░░░░░░  ~40%
   Escalation chain overhead             ████████░░░░░░░░░░░░  ~15%
   Clarifying questions / retries        ████░░░░░░░░░░░░░░░░  ~10%
-                                        ^^^^^^^^^^^^^^^^^^^^
-                                        |---- productive ---|--- overhead ---|
+                                        █ = share of the weekly budget
 
   The overhead was not a bug. It was the cost of coordination.
   The same cost human companies pay in salaries for meetings,
@@ -241,23 +243,23 @@ For an enterprise with API access and a meaningful budget, the calculus is compl
 
 {% diagram(title="The economics at different scales") %}
 Individual developer (consumer sub)     Enterprise (API access)
-====================================    ====================================
+════════════════════════════════════    ════════════════════════════════════
 
 Token budget:  limited, weekly cap      Token budget:  pay per use, large
 Overhead cost: eats into real work      Overhead cost: rounding error
 Control need:  high (every token        Control need:  moderate (aggregate
                must count)                             ROI matters)
 
-  +----------+                            +----------+
-  |  Useful  |  <-- want to maximize      |  Useful  |  <-- still majority
-  |  work    |      this slice            |  work    |
-  +----------+                            +----------+
-  | Overhead |  <-- this hurts            | Overhead |  <-- acceptable cost
-  +----------+                            +----------+
-  | Budget   |                            |          |
-  +----------+                            | Room to  |
-  (no room)                               | grow     |
-                                          +----------+
+  ┌──────────┐                            ┌──────────┐
+  │  Useful  │  ◀── want to maximize      │  Useful  │  ◀── still majority
+  │  work    │      this slice            │  work    │
+  ├──────────┤                            ├──────────┤
+  │ Overhead │  ◀── this hurts            │ Overhead │  ◀── acceptable cost
+  ├──────────┤                            ├──────────┤
+  │ Budget   │                            │          │
+  └──────────┘                            │ Room to  │
+  (no room)                               │ grow     │
+                                          └──────────┘
 
   Same architecture. Different economics. Different answer.
 {% end %}
@@ -284,17 +286,17 @@ Third, I would separate the orchestration layer from the LLM provider entirely. 
 
 {% diagram(title="Smarter token routing by decision weight") %}
 Task type                Model tier          Cost per 1K tokens
-==========               ==========          ==================
+══════════               ══════════          ══════════════════
 
 Strategic decisions       Frontier            $$$$
 (architecture, design)    (Opus, GPT-5)
-        |
-        v
+        │
+        ▼
 Squad lead coordination   Mid-tier            $$
 (conflict resolution,     (Sonnet, GPT-4o)
  task assignment)
-        |
-        v
+        │
+        ▼
 Agent-to-agent comms      Small/fast          $
 (status, ack, handoff)    (Haiku, GPT-4o-mini)
 

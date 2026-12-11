@@ -29,9 +29,9 @@ in_short = [
 
 这种记录在今天是如何产生的，并没有听起来那么神秘，也没有大多数人以为的那么公开。2014 年，英格兰银行在它的季刊上发表了一篇短文[「Money creation in the modern economy」](https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy)，解释说现代经济中的大部分货币以银行存款的形式存在，而这些存款被创造出来的主要途径，是商业银行发放贷款。瑞士经济学家 [Mathias Binswanger](https://www.fhnw.ch/de/personen/mathias-binswanger) 围绕这件事的后果写了一整本书：*Geld aus dem Nichts*（*Money Out of Nothing*，2015）。书的第一章讲商业银行如何创造货币，章首的标题已经说明了一切：「把银行视为金融中介的错误观念」（*"Die falsche Vorstellung von Banken als Finanzintermediäre"*）。记者 Paul Schreyer 在 *Wer regiert das Geld?*（*Who Governs Money?*，2016）中把这个论点推得更远：
 
-> 一个社会的全部决策权和主权，归结起来就是两个简单的问题：谁可以创造货币？谁来决定它的用途？
->
-> *Alle Entscheidungsgewalt und Souveränität einer Gesellschaft läuft auf zwei simple Fragen hinaus: Wer darf das Geld erschaffen? Und wer entscheidet über seine Verwendung?*
+{% excerpt(language="de", translation="一个社会的全部决策权和主权，归结起来就是两个简单的问题：谁可以创造货币？谁来决定它的用途？", source="Paul Schreyer, *Wer regiert das Geld?*, 2016") %}
+Alle Entscheidungsgewalt und Souveränität einer Gesellschaft läuft auf zwei simple Fragen hinaus: Wer darf das Geld erschaffen? Und wer entscheidet über seine Verwendung?
+{% end %}
 
 关于这对国家和民主意味着什么，有一场规模很大、争论激烈的辩论，我觉得它很重要，但它不是这里的主题。我需要的论点更简单：即便是金融业最基本的产品，也是一种抽象，一份被小心维护的信任记录。
 

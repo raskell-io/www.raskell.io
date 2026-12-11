@@ -39,13 +39,13 @@ When I sketch these worlds, I keep arriving at the same three layers.
 {% diagram(title="Rules own the facts, models own the voices") %}
   THE WORLD     plain code, deterministic, saved
                 grain, walls, weather, who is where, who owns what
-                   |                                  ^
-                   | what this person could know      | accepted actions only
-                   v                                  |
+                   │                                  ▲
+                   │ what this person could know      │ accepted actions only
+                   ▼                                  │
   THE PERSON    needs, traits, memory, beliefs     THE GATE
                 (beliefs may be wrong)             is it possible? is it allowed?
-                   |                                  ^
-                   v                                  |
+                   │                                  ▲
+                   ▼                                  │
   THE VOICE     a language model: speaks, chooses one proposed action
 {% end %}
 

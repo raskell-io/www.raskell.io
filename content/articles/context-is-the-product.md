@@ -46,31 +46,30 @@ An agent gets context from three places, and the engineering decisions you make 
 
 {% diagram(title="Sources of context for an agent turn") %}
 
-   +-----------------------+        what the operator pre-loads
-   |   Static context      |        before the first turn ever runs.
-   |  --------------       |        cheap to author, expensive to fix
-   |  system prompt        |        once a million calls have run on
-   |  project rules        |        it. ships with the harness, lives
-   |  glossary, conventions|        in git, reviewed by humans.
-   +-----------+-----------+
-               |
-               v
-   +-----------------------+        what arrives during the turn,
-   |   Dynamic context     |        per request, often per tool call.
-   |  --------------       |        the agent decides what to fetch.
-   |  retrieved docs       |        the model never sees the source
-   |  tool outputs         |        of truth, only the slice the
-   |  fetched URLs         |        retriever returned.
-   +-----------+-----------+
-               |
-               v
-   +-----------------------+        what survives across turns and
-   |   Persistent context  |        across sessions. notes the agent
-   |  --------------       |        writes for its future self. covered
-   |  session memory       |        in post six. mentioned here only
-   |  cross-session memory |        so the diagram is complete.
-   +-----------------------+
-
+   ┌───────────────────────┐        what the operator pre-loads
+   │   Static context      │        before the first turn ever runs.
+   │  ──────────────       │        cheap to author, expensive to fix
+   │  system prompt        │        once a million calls have run on
+   │  project rules        │        it. ships with the harness, lives
+   │  glossary, conventions│        in git, reviewed by humans.
+   └───────────┬───────────┘
+               │
+               ▼
+   ┌───────────────────────┐        what arrives during the turn,
+   │   Dynamic context     │        per request, often per tool call.
+   │  ──────────────       │        the agent decides what to fetch.
+   │  retrieved docs       │        the model never sees the source
+   │  tool outputs         │        of truth, only the slice the
+   │  fetched URLs         │        retriever returned.
+   └───────────┬───────────┘
+               │
+               ▼
+   ┌───────────────────────┐        what survives across turns and
+   │   Persistent context  │        across sessions. notes the agent
+   │  ──────────────       │        writes for its future self. covered
+   │  session memory       │        in post six. mentioned here only
+   │  cross-session memory │        so the diagram is complete.
+   └───────────────────────┘
 {% end %}
 
 Static context is the layer this post is about. It is the cheapest layer to get right and the one most teams skip because it feels like documentation rather than engineering. It is also the layer that compounds: every other layer of context loads on top of it, and a confused static layer makes every retrieval ambiguous and every tool output harder to interpret.
@@ -124,27 +123,26 @@ Before the code, the picture.
 {% diagram(title="The context layer in the agent harness") %}
 
     repo on disk                       harness                       model
-    -----------                        -------                       -----
+    ───────────                        ───────                       ─────
 
-    .AGENTS/                       +----------------+
-    +-- overview.md      ----+     |                |
-    +-- conventions.md   ----+---->|  loadContext   |
-    +-- glossary.md      ----+     |                |
-    +-- security.md      ----+     +-------+--------+
-    +-- ...                                |
-                                           | LoadedContext
-                                           v
-                                  +-----------------+         system prompt
-                                  |  systemPrompt   |---------------------->
-                                  |  CORE + ctx     |
-                                  +-----------------+
+    .AGENTS/                       ┌────────────────┐
+    ┌── overview.md      ────┐     │                │
+    ├── conventions.md   ────┼────▶│  loadContext   │
+    ├── glossary.md      ────┤     │                │
+    ├── security.md      ────┘     └───────┬────────┘
+    └── ...                                │
+                                           │ LoadedContext
+                                           ▼
+                                  ┌─────────────────┐         system prompt
+                                  │  systemPrompt   │──────────────────────▶
+                                  │  CORE + ctx     │
+                                  └─────────────────┘
 
-                                           ^
-                                           |
-                                  +-----------------+
-                                  |  loop / step    |
-                                  +-----------------+
-
+                                           ▲
+                                           │
+                                  ┌─────────────────┐
+                                  │  loop / step    │
+                                  └─────────────────┘
 {% end %}
 
 Read it left to right. The project owns a directory of markdown files. The harness owns a loader that reads them at startup, applies a byte budget, and produces a `LoadedContext` object. The harness's system-prompt builder takes the core prompt (the agent's role, the toolbox description) and concatenates the rendered context block underneath it. The loop and step functions never know any of this happened. Same `step(messages, system)` call as before, with a different `system` string.

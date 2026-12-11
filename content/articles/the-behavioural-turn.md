@@ -74,21 +74,23 @@ A source diff tells you which text changed and leaves you to infer what the syst
 
 {% diagram(title="Two diffs") %}
 Source diff                             Behaviour diff
-===========                             ==============
+═══════════                             ══════════════
 
-old text     new text                   same stimuli
-    \          /                          /      \
-     \        /                          v        v
-    changed lines                    old build   new build
-         |                               |        |
-         v                               v        v
-   a human reads and                  responses  responses
-   infers the behaviour                   \      /
-                                           v    v
-                                     changed behaviour
-                                             |
-                                             v
-                                  intended or not? (the oracle)
+old text     new text                       same stimuli
+    │            │                                │
+    └─────┬──────┘                          ┌─────┴─────┐
+          ▼                                 ▼           ▼
+    changed lines                       old build   new build
+          │                                 │           │
+          ▼                                 ▼           ▼
+   a human reads and                    responses   responses
+   infers the behaviour                     │           │
+                                            └─────┬─────┘
+                                                  ▼
+                                          changed behaviour
+                                                  │
+                                                  ▼
+                                    intended or not? (the oracle)
 {% end %}
 
 An invented example, to show what it catches:
