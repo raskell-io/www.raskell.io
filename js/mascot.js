@@ -41,7 +41,8 @@
       this.render = this.render.bind(this);
       document.addEventListener("visibilitychange", this.render);
       motion.addEventListener("change", () => {
-        if (motion.matches && this.changing) this.play("costume");
+        if (this.changing && (motion.matches || this.holdDisguise)) this.play("costume");
+        else if (this.asleep) this.play("sleep");
         else this.play("idle");
       });
       if ("IntersectionObserver" in window) {
@@ -59,6 +60,7 @@
       this.nextBlink = this.lastActive + 2600;
       this.nextLook = this.lastActive + 8200;
       this.eyes = this.head = 4;
+      this.holdDisguise = false;
       this.gazeUntil = this.talkUntil = 0;
       this.play(arrive && !motion.matches ? "arrive" : "idle");
       this.load();
@@ -98,7 +100,7 @@
     wake() {
       this.lastActive = performance.now();
       if (!this.asleep) return false;
-      this.play("wake");
+      this.play(motion.matches ? "idle" : "wake");
       return true;
     }
 
@@ -115,9 +117,10 @@
       if (!motion.matches && this.attentive) this.play("talk");
     }
 
-    disguise() {
+    disguise(index, hold = false) {
       if (!this.data || this.wake() || this.changing || this.mode === "wake") return 0;
-      this.formIndex = (this.formIndex + 1) % this.data.forms.length;
+      this.formIndex = index ?? (this.formIndex + 1) % this.data.forms.length;
+      this.holdDisguise = hold;
       this.play(motion.matches ? "costume" : "into");
       return this.formIndex + 1;
     }
@@ -140,12 +143,16 @@
       this.play("gaze");
     }
 
+    paint(context, sheet, frame) {
+      const { size, columns } = this.data;
+      context.clearRect(0, 0, size, size);
+      context.drawImage(this.sheet[sheet], (frame % columns) * size, Math.floor(frame / columns) * size,
+        size, size, 0, 0, size, size);
+    }
+
     draw(sheet, frame) {
       if (this.lastSheet === sheet && this.lastFrame === frame) return;
-      const { size, columns } = this.data;
-      this.ctx.clearRect(0, 0, size, size);
-      this.ctx.drawImage(this.sheet[sheet], (frame % columns) * size, Math.floor(frame / columns) * size,
-        size, size, 0, 0, size, size);
+      this.paint(this.ctx, sheet, frame);
       this.canvas.style.backgroundImage = "none";
       this.lastSheet = sheet;
       this.lastFrame = frame;
@@ -160,9 +167,9 @@
       const name = this.changing ? this.mode + "-" + form : this.character + "-" + this.mode;
 
       if (motion.matches) {
-        const clip = this.data.clips[this.changing ? "costume-" + form : this.character + "-idle"];
+        const clip = this.data.clips[this.changing ? "costume-" + form : this.character + (this.asleep ? "-sleep" : "-idle")];
         this.draw(clip.sheet, clip.frames[0]);
-        if (this.changing) {
+        if (this.changing && !this.holdDisguise) {
           if (elapsed >= 2800) return this.play("idle");
           this.timer = setTimeout(this.render, 2800 - elapsed);
         }
@@ -192,7 +199,7 @@
         }
       }
       if (this.mode === "talk" && now >= this.talkUntil) return this.play("idle");
-      if (this.mode === "costume" && elapsed >= 2800) return this.play("outof");
+      if (this.mode === "costume" && !this.holdDisguise && elapsed >= 2800) return this.play("outof");
 
       const clip = this.data.clips[name];
       const duration = clip.ms.reduce((sum, ms) => sum + ms, 0);
@@ -211,7 +218,7 @@
       this.head = clip.heads ? clip.heads[index] : 4;
       this.draw(clip.sheet, clip.frames[index]);
       let delay = clip.ms[index] - offset;
-      if (this.mode === "costume") delay = Math.min(delay, 2800 - elapsed);
+      if (this.mode === "costume" && !this.holdDisguise) delay = Math.min(delay, 2800 - elapsed);
       if (this.mode === "talk") delay = Math.min(delay, this.talkUntil - now);
       this.timer = setTimeout(this.render, Math.ceil(delay));
     }

@@ -1,0 +1,58 @@
+.clearing-launch { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; margin: .2rem auto 0; padding: .5rem 1rem; border: 1px solid var(--line-strong); border-radius: 2rem; background: var(--paper); color: var(--ink); font: 600 .88rem/1.2 var(--font-prose); cursor: pointer; }
+.clearing-launch span { font-size: 1.2rem; }
+.clearing-launch[hidden], .clearing [hidden] { display: none; }
+html.clearing-open, html.clearing-open body { overflow: hidden; }
+dialog.clearing { position: fixed; inset: 0; box-sizing: border-box; width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: 1rem; padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); border: 0; border-radius: 0; overflow: auto; overscroll-behavior: contain; background: var(--paper); color: var(--ink); font-family: var(--font-prose); }
+.clearing::backdrop { background: var(--paper); }
+.clearing__room { display: grid; gap: clamp(.8rem, 2.5vh, 1.7rem); width: min(100%, 58rem); margin: auto; }
+.clearing[open] { display: flex; }
+.clearing__header, .clearing__album-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.clearing h2, .clearing h3, .clearing p { margin: 0; }
+.clearing h2 { font: 600 clamp(1.55rem, 4vw, 2.8rem)/1.06 var(--font-prose); letter-spacing: -.045em; }
+.clearing button { color: inherit; font: inherit; cursor: pointer; }
+.clearing button:focus-visible, .clearing-launch:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.clearing__exit { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; padding: .4rem .85rem; border: 1px solid var(--line-strong); border-radius: 3rem; background: var(--paper); }
+.clearing__exit span { font-size: 1.4em; }
+.clearing__habitat { overflow: hidden; border: 2px solid #30483a; border-radius: 1.15rem; background: #fbf5e4; color: #242e26; box-shadow: 0 4px 0 #30483a; }
+.clearing__scene { position: relative; height: clamp(12rem, 45vh, 28rem); background: #a6b983 url("clearing.png") center 65% / cover no-repeat; image-rendering: pixelated; isolation: isolate; }
+.clearing__energy { position: absolute; top: .8rem; left: .85rem; display: flex; align-items: center; gap: .55rem; padding: .35rem .65rem; border-radius: 2rem; background: #233a30; color: #fff6dc; font: 600 .8rem/1.2 var(--font-prose); }
+.clearing meter { width: 3.5rem; height: .6rem; border: 0; border-radius: 1rem; background: #62796c; appearance: none; }
+.clearing meter::-webkit-meter-bar { height: 100%; border: 0; border-radius: 1rem; background: #62796c; }
+.clearing meter::-webkit-meter-optimum-value { background: #ffcc75; border-radius: 1rem; }
+.clearing meter::-moz-meter-bar { background: #ffcc75; border-radius: 1rem; }
+.clearing__animal { position: absolute; left: 50%; bottom: 8%; width: clamp(7rem, min(34vw, 29vh), 15rem); aspect-ratio: 1; transform: translateX(-50%); }
+.clearing__animal::before { content: ""; position: absolute; z-index: -1; left: 27%; right: 24%; bottom: 2%; height: 6%; border-radius: 50%; background: #3a503e45; }
+.clearing__animal canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; background-size: contain; }
+.clearing__treat, .clearing .berry-icon { background: #c85b44; box-shadow: inset -3px -2px #983f35; border-radius: 50% 45% 48% 52%; }
+.clearing__treat::before, .clearing .berry-icon::before { content: ""; position: absolute; top: -20%; left: 49%; width: 45%; height: 35%; background: #4f754a; transform: rotate(-18deg); }
+.clearing__treat { position: absolute; width: 12%; aspect-ratio: 1; left: 10%; top: 48%; opacity: 0; }
+.clearing.is-feeding .clearing__treat { opacity: 1; animation: clearing-berry .8s ease-out both; }
+@keyframes clearing-berry { from { transform: translate(-100%, 50%); } to { transform: translate(20%, -25%); } }
+.clearing__controls { padding: clamp(.85rem, 2.1vw, 1.45rem); border-top: 2px solid #30483a; }
+.clearing__message { min-height: 1.5em; font-size: clamp(1rem, 2vw, 1.25rem); line-height: 1.4; }
+.clearing__actions, .clearing__choices { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .85rem; }
+.clearing__controls button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 46px; padding: .5rem 1rem; border: 1px solid #b7b7a0; border-radius: .65rem; background: #fffdf4; color: #24372c; font-weight: 600; }
+.clearing__controls button[data-care="guess"] { background: #294d3d; color: #fff9e5; border-color: #294d3d; }
+.clearing__controls button:focus-visible { outline-color: #365c49; }
+.clearing__controls button:hover { border-color: #344d3c; }
+.clearing__controls button:disabled { opacity: .55; cursor: default; }
+.clearing__controls i { display: inline-block; flex: none; font: bold 1.15rem/1 monospace; }
+.clearing .berry-icon { position: relative; width: .85rem; height: .85rem; }
+.clearing__album h3 { font: 600 1.05rem/1.4 var(--font-prose); }
+.clearing__total { font: .85rem var(--font-mono); color: var(--muted); }
+.clearing__album ol { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: clamp(.18rem, 1vw, .65rem); list-style: none; padding: 0; margin: .55rem 0 0; }
+.clearing__album li { display: grid; place-items: center; height: clamp(2.1rem, 7vh, 4.5rem); border: 1px dashed var(--line-strong); border-radius: .45rem; color: var(--muted); font: .9rem var(--font-mono); }
+.clearing__album li:has(canvas) { border-style: solid; background: var(--tint-bar); }
+.clearing__album canvas { display: block; width: min(100%, 3.2rem); max-height: 100%; object-fit: contain; image-rendering: pixelated; }
+@media (max-width: 36rem) {
+  .clearing__scene { height: clamp(12rem, 40svh, 24rem); }
+  .clearing__actions button, .clearing__choices button { flex: 1 1 7rem; padding-inline: .55rem; }
+  .clearing__exit { font-size: .85rem; }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  .clearing__room { gap: .55rem; }
+  .clearing__habitat { display: grid; grid-template-columns: 1.1fr 1fr; }
+  .clearing__scene { height: auto; min-height: 10rem; }
+  .clearing__controls { border-top: 0; border-left: 2px solid #30483a; }
+}
+@media (prefers-reduced-motion: reduce) { .clearing.is-feeding .clearing__treat { animation: none; } }

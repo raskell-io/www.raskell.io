@@ -58,6 +58,9 @@
   (function build() {
     if (D.menu) { var h = document.createElement("p"); h.className = "companion__menu-head"; h.textContent = D.menu; menu.appendChild(h); }
     (D.tips || []).forEach(function (t) { menu.appendChild(item(t.k, t.t, t.href)); });
+    var play = item("play", root.dataset.playLabel, root.dataset.playUrl);
+    play.addEventListener("click", close);
+    menu.appendChild(play);
     var s = item("search", D.search || "Search", btn.getAttribute("href"));
     s.className = "companion__menu-search";
     s.insertAdjacentHTML("afterbegin", '<svg class="kicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
