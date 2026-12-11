@@ -11,6 +11,7 @@ such a link this fetches what the overlay shows and the entry does not have yet:
                                static/images/charts/<chart>/art/<slug>.webp
   developer, publisher         for games, from the article's Wikidata item (P178, P123)
   director                     for films (P57)
+  author                       for novels (P50)
                                Wikidata is a first guess, not a source to print: it lists porting studios and
                                later publishers beside the original ones, and misses some. Check each against
                                the article's infobox and correct the file by hand.
@@ -41,7 +42,7 @@ import urllib.request
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 UA = {"User-Agent": "static-site-build/1.0 (cover chart artwork)"}
-PEOPLE = {"game": (("developer", "P178"), ("publisher", "P123")), "film": (("director", "P57"),)}
+PEOPLE = {"game": (("developer", "P178"), ("publisher", "P123")), "film": (("director", "P57"),), "novel": (("author", "P50"),)}
 
 
 def get(url, binary=False):
