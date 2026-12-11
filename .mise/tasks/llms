@@ -119,6 +119,23 @@ def wrapper_shortcodes(body):
                   lambda m: re.sub(r"[ \t]{2,}", " ", re.sub(r"<[^>]+>", " ", m.group(1))), body, flags=re.M | re.S)
 
 
+def excerpt_shortcodes(body):
+    # {% excerpt(lang="ja", source="...", translation="...") %} original {% end %}  ->  a block quote: the original,
+    # the translation in italics, and the source on its last line.
+    def one(m):
+        args = m.group(1)
+        get = lambda k: (re.search(k + r'\s*=\s*"([^"]*)"', args) or [None, ""])[1]
+        original = re.sub(r"<br\s*/?>", "  ", m.group(2).strip())
+        lines = ["> " + l if l.strip() else ">" for l in original.split("\n")]
+        if get("translation"):
+            lines += [">", "> *%s*" % get("translation")]
+        if get("source"):
+            src = "[%s](%s)" % (get("source"), get("url")) if get("url") else get("source")
+            lines += [">", "> \u2014 " + src]
+        return "\n".join(lines)
+    return re.sub(r"^[ \t]*\{%\s*excerpt\((.*?)\)\s*%\}[ \t]*\n?(.*?)\n?[ \t]*\{%\s*end\s*%\}[ \t]*$", one, body, flags=re.M | re.S)
+
+
 def quote_shortcodes(body):
     # {% quote(source="chapter 3", url="") %} text {% end %}  ->  a block quote, the source on its last line.
     def one(m):
@@ -226,7 +243,7 @@ def entry(section, slug, fm, body):
         "section": section,
         "url": "%s/%s/%s/" % (BASE, section, slug),
         "md": "%s/%s/%s.md" % (BASE, section, slug),
-        "body": slides_to_markdown(body) if section == "talks" else figure_shortcodes(quote_shortcodes(wrapper_shortcodes(plain_shortcodes(absolute_links(body.strip()))))),
+        "body": slides_to_markdown(body) if section == "talks" else figure_shortcodes(quote_shortcodes(excerpt_shortcodes(wrapper_shortcodes(plain_shortcodes(absolute_links(body.strip())))))),
     }
 
 

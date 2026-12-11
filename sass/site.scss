@@ -809,3 +809,20 @@ figure.globe .globe__land { fill: var(--g-land); }
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
+
+// A passage in another language (shortcode excerpt): the original upright in its own script and face (Mincho for
+// Japanese, Song for Chinese, so the characters come from one font), the translation and the source in the sans
+// under it. Like a quote, it is not a numbered figure: its source follows a dash.
+.prose figure.excerpt { margin: 1.6rem 0 1.9rem; counter-increment: none; }
+.prose figure.excerpt blockquote.excerpt__original {
+  margin: 0; padding: 0; padding-inline-start: 1.1rem; border: 0; border-inline-start: 2px solid var(--accent, currentColor);
+  font-style: normal; font-size: 1.32rem; line-height: 1.5; color: var(--ink);
+}
+.prose figure.excerpt blockquote.excerpt__original p { margin: 0; }
+.prose figure.excerpt blockquote.excerpt__original:is([lang|="ja"], [lang|="zh"]) { font-size: 1.45rem; letter-spacing: 0.04em; line-height: 1.6; font-weight: 400; }
+.prose figure.excerpt blockquote.excerpt__original[lang|="ja"] { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+.prose figure.excerpt blockquote.excerpt__original[lang|="zh"] { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+.prose figure.excerpt blockquote.excerpt__original[dir="rtl"] { font-size: 1.6rem; line-height: 1.7; font-family: "SBL Hebrew", "Times New Roman", "Noto Serif Hebrew", serif; }
+.prose figure.excerpt .excerpt__translation { margin: 0.55rem 0 0; padding-inline-start: 1.1rem; color: var(--muted); font-size: 0.95rem; }
+.prose figure.excerpt figcaption { margin-top: 0.3rem; padding-inline-start: 1.1rem; color: var(--muted); font-size: 0.82rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
+.prose figure.excerpt figcaption::before { content: "\2014\00a0"; margin: 0; font: inherit; color: inherit; }

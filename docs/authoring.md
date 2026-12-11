@@ -79,6 +79,10 @@ under `[extra]`.
 - A longer quotation set apart from the text goes in the `quote` shortcode, with its source as a parameter:
   `{% quote(source="Steve Brusatte, *The Rise and Fall of the Dinosaurs*, chapter 3") %} ... {% end %}`. It is set
   in italics with the source under it after a dash; `url` makes the source a link.
+- A passage in another language goes in the `excerpt` shortcode:
+  `{% excerpt(language="zh-Hans", translation="...", source="Confucius, *Analects* 1.1") %} ... {% end %}`. The original
+  is set upright in its own script (Mincho for Japanese, Song for Chinese, right to left for Hebrew), with the
+  translation and the source under it. Name the parameter `language`: `lang` is Zola's own variable.
 - Notes to yourself can sit in an HTML comment at the top of the draft. Remove them before publishing.
 
 ### 5. The picture

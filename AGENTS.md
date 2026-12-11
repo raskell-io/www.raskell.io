@@ -342,6 +342,9 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - A longer quotation set apart goes in `{% quote(source="Author, *Work*, chapter 3") %} ... {% end %}`, not in a
   Markdown `>` block (those are for notes and series lines): it is set in the same italic, with its source after a dash
   that the theme draws, so the prose itself still holds none.
+- A passage in another language goes in `{% excerpt(language="ja", translation="...", source="...") %} ... {% end %}`:
+  the original upright in its own script (Hebrew right to left), the translation and the source under it. The parameter
+  is `language`, not `lang`, which Zola reserves for the page's own language.
 
 ## Committing
 

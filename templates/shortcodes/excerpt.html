@@ -1,0 +1,16 @@
+{#- A short passage in another language, set in its own script and direction, with a translation and a source:
+    {% excerpt(language="ja", source="Matsuo Bashō, 1686", translation="The old pond ...") %}古池や<br>...{% end %}
+    language is a BCP 47 tag (not lang, which Zola reserves for the page's own language); gsw, de, fr, es, ja, zh-Hans, he; right-to-left scripts (he, ar, yi) get dir="rtl".
+    The original is set upright and large, so Chinese, Japanese, and Hebrew are not forced into a Latin italic;
+    the translation and the source follow in the sans. Markdown copies turn it into a block quote with both. -#}
+{%- set code = language | default(value="") %}{%- set source = source | default(value="") %}{%- set translation = translation | default(value="") %}{%- set url = url | default(value="") %}
+{%- set rtl = code is starting_with("he") or code is starting_with("ar") or code is starting_with("yi") %}
+<figure class="excerpt">
+  <blockquote class="excerpt__original"{% if code %} lang="{{ code }}"{% endif %}{% if rtl %} dir="rtl"{% endif %}{% if url %} cite="{{ url | safe }}"{% endif %}>{{ body | markdown | safe }}</blockquote>
+  {%- if translation %}
+  <p class="excerpt__translation">{{ translation | markdown(inline=true) | safe }}</p>
+  {%- endif %}
+  {%- if source %}
+  <figcaption>{% if url %}<a href="{{ url | safe }}">{{ source | markdown(inline=true) | safe }}</a>{% else %}{{ source | markdown(inline=true) | safe }}{% endif %}</figcaption>
+  {%- endif %}
+</figure>
