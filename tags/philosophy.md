@@ -31,6 +31,7 @@ Questions about knowledge, mind, morality, and belief, from how science knows th
 
 - [People who shaped how I think](https://raskell.io/notes/people-who-shaped-how-i-think.md) (2026-12-11): With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others.
 - [My GOAT novels](https://raskell.io/notes/goat-novels.md) (2026-12-11): My twenty greatest novels of all time as one chart, from The Brothers Karamazov to The Odyssey.
+- [Language as a lens](https://raskell.io/notes/language-as-a-lens.md) (2026-12-11): Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models.
 - [An emergent property of matter](https://raskell.io/notes/an-emergent-property-of-matter.md) (2026-11-14): Sam Altman said intelligence may be an emergent property of matter, like a rule of physics. Karen Hao calls it hype. I share the conviction.
 - [I wrote a short book about peace](https://raskell.io/notes/the-art-of-peace.md) (2026-11-13): The Art of Peace is a short web book on living together without thinking alike: thirteen chapters, 104 passages, free to read.
 - [Information is the fundamental unit](https://raskell.io/notes/information-is-the-fundamental-unit.md) (2026-10-26): Hassabis's Cambridge epiphany: information at the bottom, computation on top, and machines that design their own computation above that.

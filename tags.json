@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-11T08:43:11+00:00",
+ "generated": "2026-12-11T09:52:06+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -279,7 +279,7 @@
    "name": "Antiquity",
    "kind": "domain",
    "description": "The ancient world and the deep past behind it: Egypt, Mesopotamia, the early empires and scriptures, and prehistory as genes and stones tell it.",
-   "url": "https://raskell.io/tags#antiquity",
+   "url": "https://raskell.io/tags/antiquity/",
    "markdown": "https://raskell.io/tags/antiquity.md",
    "broader": [
     "history"
@@ -288,6 +288,7 @@
     "lost-civilisations"
    ],
    "filed": {
+    "note": 1,
     "work": 10
    }
   },
@@ -432,7 +433,7 @@
     "bhc"
    ],
    "filed": {
-    "note": 4,
+    "note": 5,
     "article": 2,
     "talk": 1,
     "project": 2,
@@ -510,6 +511,23 @@
    "filed": {
     "note": 3,
     "article": 1
+   }
+  },
+  {
+   "slug": "calligraphy",
+   "id": "t:calligraphy",
+   "name": "Calligraphy",
+   "kind": "concept",
+   "description": "Writing as an art of the hand: the brush, the pen and the stroke, from Chinese and Japanese brush writing to Arabic and Latin scripts, and what type inherited from it.",
+   "url": "https://raskell.io/tags/calligraphy/",
+   "markdown": "https://raskell.io/tags/calligraphy.md",
+   "broader": [
+    "typography",
+    "writing-systems"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 2
    }
   },
   {
@@ -659,6 +677,23 @@
    }
   },
   {
+   "slug": "constructed-languages",
+   "id": "t:constructed-languages",
+   "name": "Constructed languages",
+   "kind": "concept",
+   "description": "Languages designed on purpose rather than grown, from Esperanto and Toki Pona to the formal languages of logic and code, and what their design says about language itself.",
+   "url": "https://raskell.io/tags/constructed-languages/",
+   "markdown": "https://raskell.io/tags/constructed-languages.md",
+   "broader": [
+    "languages",
+    "programming-languages"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1
+   }
+  },
+  {
    "slug": "context-engineering",
    "id": "t:context-engineering",
    "name": "Context engineering",
@@ -726,6 +761,7 @@
    "narrower": [
     "belonging",
     "creativity",
+    "design",
     "films",
     "games",
     "internet-culture",
@@ -853,6 +889,24 @@
    }
   },
   {
+   "slug": "design",
+   "id": "t:design",
+   "name": "Design",
+   "kind": "domain",
+   "description": "How things are shaped for people: visual and interface design, layout, colour and form, and the decisions behind a page, a product, or a mark.",
+   "url": "https://raskell.io/tags/design/",
+   "markdown": "https://raskell.io/tags/design.md",
+   "broader": [
+    "culture"
+   ],
+   "narrower": [
+    "typography"
+   ],
+   "filed": {
+    "note": 1
+   }
+  },
+  {
    "slug": "determinism",
    "id": "t:determinism",
    "name": "Determinism",
@@ -950,7 +1004,7 @@
    ],
    "narrower": [],
    "filed": {
-    "note": 2,
+    "note": 3,
     "work": 1
    }
   },
@@ -1017,6 +1071,7 @@
    ],
    "narrower": [],
    "filed": {
+    "note": 1,
     "article": 4,
     "project": 3,
     "work": 1,
@@ -1630,7 +1685,7 @@
     "arcanist"
    ],
    "filed": {
-    "note": 2,
+    "note": 3,
     "article": 7,
     "project": 3,
     "radar": 1
@@ -2013,7 +2068,7 @@
     "interfaces"
    ],
    "filed": {
-    "note": 4,
+    "note": 5,
     "work": 3
    }
   },
@@ -2028,7 +2083,9 @@
    "broader": [
     "literature"
    ],
-   "narrower": [],
+   "narrower": [
+    "constructed-languages"
+   ],
    "filed": {
     "note": 1,
     "article": 1,
@@ -2115,10 +2172,11 @@
    "narrower": [
     "language",
     "programming-languages",
-    "semiotics"
+    "semiotics",
+    "writing-systems"
    ],
    "filed": {
-    "note": 2,
+    "note": 5,
     "article": 2,
     "work": 4
    }
@@ -2217,7 +2275,7 @@
     "training-data"
    ],
    "filed": {
-    "note": 4,
+    "note": 5,
     "article": 3,
     "dataset": 1,
     "work": 8,
@@ -2717,7 +2775,7 @@
     "utopias"
    ],
    "filed": {
-    "note": 6,
+    "note": 7,
     "project": 1,
     "work": 29
    }
@@ -2916,6 +2974,7 @@
    "narrower": [
     "abstraction",
     "compilers",
+    "constructed-languages",
     "elixir",
     "formal-methods",
     "golang",
@@ -2925,7 +2984,7 @@
     "typescript"
    ],
    "filed": {
-    "note": 2,
+    "note": 3,
     "article": 7,
     "project": 4,
     "work": 2,
@@ -2969,7 +3028,7 @@
     "personality-types"
    ],
    "filed": {
-    "note": 4,
+    "note": 5,
     "article": 1,
     "work": 13
    }
@@ -3206,7 +3265,7 @@
    ],
    "narrower": [],
    "filed": {
-    "note": 12,
+    "note": 16,
     "photo": 1
    }
   },
@@ -3241,10 +3300,11 @@
     "philosophy"
    ],
    "narrower": [
-    "media"
+    "media",
+    "writing-systems"
    ],
    "filed": {
-    "note": 1,
+    "note": 4,
     "article": 1,
     "work": 5
    }
@@ -3707,6 +3767,25 @@
    }
   },
   {
+   "slug": "typography",
+   "id": "t:typography",
+   "name": "Typography",
+   "kind": "domain",
+   "description": "Letters set for reading: typefaces and their history, type design, and how a page, a terminal, or an interface is set.",
+   "url": "https://raskell.io/tags/typography/",
+   "markdown": "https://raskell.io/tags/typography.md",
+   "broader": [
+    "design",
+    "writing-systems"
+   ],
+   "narrower": [
+    "calligraphy"
+   ],
+   "filed": {
+    "note": 1
+   }
+  },
+  {
    "slug": "united-states",
    "id": "t:united-states",
    "name": "United States",
@@ -3830,6 +3909,26 @@
    "filed": {
     "note": 1,
     "work": 1
+   }
+  },
+  {
+   "slug": "writing-systems",
+   "id": "t:writing-systems",
+   "name": "Writing systems",
+   "kind": "concept",
+   "description": "Scripts and how they record language: from cuneiform, hieroglyphs, and oracle bones to Chinese characters, alphabets, Hangul's designed syllables, and scripts nobody has read.",
+   "url": "https://raskell.io/tags/writing-systems/",
+   "markdown": "https://raskell.io/tags/writing-systems.md",
+   "broader": [
+    "linguistics",
+    "semiotics"
+   ],
+   "narrower": [
+    "calligraphy",
+    "typography"
+   ],
+   "filed": {
+    "note": 1
    }
   },
   {

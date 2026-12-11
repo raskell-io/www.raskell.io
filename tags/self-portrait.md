@@ -19,9 +19,13 @@ Notes in which I describe myself rather than my work: where I feel at home, what
 
 ## Notes
 
+- [Typefaces I build with](https://raskell.io/notes/typefaces-i-build-with.md) (2026-12-11): The typefaces raskell.io and my projects are set in, each shown in itself: Geist, Computer Modern, IBM Plex Mono, and the rest, and why I chose them.
+- [Scripts](https://raskell.io/notes/scripts.md) (2026-12-11): Writing systems as some of the finest things people have made: cuneiform, hieroglyphs, oracle bones, Hangul, Mongolian, and the Voynich manuscript.
+- [Programming languages are languages](https://raskell.io/notes/programming-languages-are-languages.md) (2026-12-11): Python and Ruby wrote code for people, Haskell and Elixir said more with less, and a terminal full of monospaced symbols has always looked beautiful to me.
 - [People who shaped how I think](https://raskell.io/notes/people-who-shaped-how-i-think.md) (2026-12-11): With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others.
 - [Own the source, rent the sinks](https://raskell.io/notes/own-the-source-rent-the-sinks.md) (2026-12-11): My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered.
 - [My GOAT novels](https://raskell.io/notes/goat-novels.md) (2026-12-11): My twenty greatest novels of all time as one chart, from The Brothers Karamazov to The Odyssey.
+- [Language as a lens](https://raskell.io/notes/language-as-a-lens.md) (2026-12-11): Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models.
 - [Where I feel at home](https://raskell.io/notes/where-i-feel-at-home.md) (2026-12-10): Three cities I feel at home in, four places close to my soul, the Rhine I come from, and a globe to turn them on.
 - [What I use](https://raskell.io/notes/what-i-use.md) (2026-12-10): From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use.
 - [Tenants of the Earth](https://raskell.io/notes/tenants-of-the-earth.md) (2026-12-10): Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.

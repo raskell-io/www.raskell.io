@@ -743,7 +743,7 @@
    ]
   },
   {
-   "@id": "https://raskell.io/tags#antiquity",
+   "@id": "https://raskell.io/tags/antiquity/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
     {
@@ -1319,6 +1319,50 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/calligraphy/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Calligraphy",
+     "@language": "en"
+    },
+    {
+     "@value": "书法",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "서예",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "calligraphy",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Writing as an art of the hand: the brush, the pen and the stroke, from Chinese and Japanese brush writing to Arabic and Latin scripts, and what type inherited from it.",
+     "@language": "en"
+    },
+    {
+     "@value": "作为手艺的书写：毛笔、笔与笔画，从中国和日本的书法到阿拉伯文和拉丁文书写，以及字体从中继承的东西。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "손의 예술로서의 글쓰기입니다. 붓과 펜과 획을 다루며, 중국과 일본의 붓글씨부터 아랍 문자와 라틴 문자까지, 그리고 활자가 그로부터 물려받은 것을 살펴봅니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/typography/"
+    },
+    {
+     "@id": "https://raskell.io/tags/writing-systems/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/capital-allocation/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -1657,6 +1701,50 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/constructed-languages/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Constructed languages",
+     "@language": "en"
+    },
+    {
+     "@value": "人造语言",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "인공어",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "constructed-languages",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Languages designed on purpose rather than grown, from Esperanto and Toki Pona to the formal languages of logic and code, and what their design says about language itself.",
+     "@language": "en"
+    },
+    {
+     "@value": "有意设计而非自然生长的语言，从世界语和道本语到逻辑与代码的形式语言，以及它们的设计如何揭示语言本身。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "저절로 자란 것이 아니라 의도적으로 설계된 언어입니다. 에스페란토와 토키 포나부터 논리와 코드의 형식 언어까지, 그 설계가 언어 자체에 대해 말해 주는 것을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/languages/"
+    },
+    {
+     "@id": "https://raskell.io/tags/programming-languages/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/context-engineering/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -1837,6 +1925,9 @@
     },
     {
      "@id": "https://raskell.io/tags/creativity/"
+    },
+    {
+     "@id": "https://raskell.io/tags/design/"
     },
     {
      "@id": "https://raskell.io/tags/films/"
@@ -2121,6 +2212,52 @@
     },
     {
      "@id": "https://raskell.io/tags/commons/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/design/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Design",
+     "@language": "en"
+    },
+    {
+     "@value": "设计",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "디자인",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "design",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "How things are shaped for people: visual and interface design, layout, colour and form, and the decisions behind a page, a product, or a mark.",
+     "@language": "en"
+    },
+    {
+     "@value": "事物如何为人而塑造：视觉与界面设计、版式、色彩与形式，以及一个页面、一个产品或一个标志背后的决定。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사물이 사람을 위해 어떻게 형태를 갖추는지를 다룹니다. 시각 디자인과 인터페이스 디자인, 레이아웃, 색과 형태, 그리고 페이지, 제품, 마크 뒤에 있는 결정을 살펴봅니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/culture/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/typography/"
     }
    ]
   },
@@ -4892,6 +5029,11 @@
     {
      "@id": "https://raskell.io/tags/literature/"
     }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/constructed-languages/"
+    }
    ]
   },
   {
@@ -5099,6 +5241,9 @@
     },
     {
      "@id": "https://raskell.io/tags/semiotics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/writing-systems/"
     }
    ]
   },
@@ -7024,6 +7169,9 @@
      "@id": "https://raskell.io/tags/compilers/"
     },
     {
+     "@id": "https://raskell.io/tags/constructed-languages/"
+    },
+    {
      "@id": "https://raskell.io/tags/elixir/"
     },
     {
@@ -7799,6 +7947,9 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/media/"
+    },
+    {
+     "@id": "https://raskell.io/tags/writing-systems/"
     }
    ]
   },
@@ -8882,6 +9033,55 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/typography/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Typography",
+     "@language": "en"
+    },
+    {
+     "@value": "字体排印",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "타이포그래피",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "typography",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Letters set for reading: typefaces and their history, type design, and how a page, a terminal, or an interface is set.",
+     "@language": "en"
+    },
+    {
+     "@value": "为阅读而排列的文字：字体及其历史、字体设计，以及页面、终端或界面如何排版。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "읽기 위해 짜인 글자입니다. 서체와 그 역사, 서체 디자인, 그리고 페이지, 터미널, 인터페이스가 어떻게 조판되는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/design/"
+    },
+    {
+     "@id": "https://raskell.io/tags/writing-systems/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/calligraphy/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/united-states/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -9183,6 +9383,58 @@
     },
     {
      "@id": "https://raskell.io/tags/simulation/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/writing-systems/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Writing systems",
+     "@language": "en"
+    },
+    {
+     "@value": "文字系统",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "문자 체계",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "writing-systems",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Scripts and how they record language: from cuneiform, hieroglyphs, and oracle bones to Chinese characters, alphabets, Hangul's designed syllables, and scripts nobody has read.",
+     "@language": "en"
+    },
+    {
+     "@value": "文字如何记录语言：从楔形文字、象形文字和甲骨文到汉字、字母、精心设计的韩文音节，以及无人能读的文字。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "문자가 언어를 어떻게 기록하는지를 다룹니다. 쐐기 문자, 상형 문자, 갑골문부터 한자, 알파벳, 설계된 음절 문자인 한글, 그리고 아무도 읽지 못한 문자까지 살펴봅니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/linguistics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/semiotics/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/calligraphy/"
+    },
+    {
+     "@id": "https://raskell.io/tags/typography/"
     }
    ]
   },

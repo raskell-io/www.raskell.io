@@ -31,6 +31,7 @@ How models learn from data: the mathematics, the training methods, and what the 
 
 ## Notes
 
+- [Language as a lens](https://raskell.io/notes/language-as-a-lens.md) (2026-12-11): Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models.
 - [The model goes to whoever sees the road](https://raskell.io/notes/the-model-goes-to-whoever-sees-the-road.md) (2026-11-15): Whoever has the best model of a risk can offer the best price for it, and the best model goes to whoever has the sensors. Cars, phones and watches already do.
 - [A prediction wrapped in a promise](https://raskell.io/notes/a-prediction-wrapped-in-a-promise.md) (2026-11-14): An insurance policy is a prediction about the world, wrapped in a contract that promises what happens if it goes wrong for you. That is a data product.
 - [Who contributed to AI](https://raskell.io/notes/who-contributed-to-ai.md) (2026-11-01): A companion piece to Karen Hao's Empire of AI and Sebastian Mallaby's The Infinity Machine: who built AI, where, and which idea led to which product.

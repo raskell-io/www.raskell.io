@@ -29,6 +29,7 @@ The city this site is written from, on the Rhine where Switzerland meets France 
 
 ## Notes
 
+- [Typefaces I build with](https://raskell.io/notes/typefaces-i-build-with.md) (2026-12-11): The typefaces raskell.io and my projects are set in, each shown in itself: Geist, Computer Modern, IBM Plex Mono, and the rest, and why I chose them.
 - [People who shaped how I think](https://raskell.io/notes/people-who-shaped-how-i-think.md) (2026-12-11): With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others.
 - [Where I feel at home](https://raskell.io/notes/where-i-feel-at-home.md) (2026-12-10): Three cities I feel at home in, four places close to my soul, the Rhine I come from, and a globe to turn them on.
 - [Seven languages, unevenly](https://raskell.io/notes/seven-languages-unevenly.md) (2026-12-10): Baslerdüütsch first, then High German, French, Spanish, Japanese, Chinese, and Hebrew: how well I speak each, why, and a line in each one.

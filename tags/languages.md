@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/languages/
 graph_id: t:languages
 broader: [literature]
+narrower: [constructed-languages]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -16,6 +17,10 @@ Human languages and moving meaning between them: translated novels, learning to 
 ## Broader topics
 
 - [Literature](https://raskell.io/tags/literature.md): Fiction and writing about fiction: novels read for their own sake, and the forms they take.
+
+## Narrower topics
+
+- [Constructed languages](https://raskell.io/tags/constructed-languages.md): Languages designed on purpose rather than grown, from Esperanto and Toki Pona to the formal languages of logic and code, and what their design says about language itself.
 
 ## Articles
 

@@ -1,0 +1,27 @@
+---
+title: "Design"
+kind: topic
+topic_kind: domain
+url: https://raskell.io/tags/design/
+graph_id: t:design
+broader: [culture]
+narrower: [typography]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Design
+
+How things are shaped for people: visual and interface design, layout, colour and form, and the decisions behind a page, a product, or a mark.
+
+## Broader topics
+
+- [Culture](https://raskell.io/tags/culture.md): The stories, games, films, books, and images people live with, what they make of them, and what those make of people.
+
+## Narrower topics
+
+- [Typography](https://raskell.io/tags/typography.md): Letters set for reading: typefaces and their history, type design, and how a page, a terminal, or an interface is set.
+
+## Notes
+
+- [Typefaces I build with](https://raskell.io/notes/typefaces-i-build-with.md) (2026-12-11): The typefaces raskell.io and my projects are set in, each shown in itself: Geist, Computer Modern, IBM Plex Mono, and the rest, and why I chose them.

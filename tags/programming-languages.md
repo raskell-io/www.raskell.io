@@ -5,7 +5,7 @@ topic_kind: domain
 url: https://raskell.io/tags/programming-languages/
 graph_id: t:programming-languages
 broader: [linguistics]
-narrower: [abstraction, compilers, elixir, formal-methods, golang, haskell, rust, type-systems, typescript]
+narrower: [abstraction, compilers, constructed-languages, elixir, formal-methods, golang, haskell, rust, type-systems, typescript]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -22,6 +22,7 @@ Languages, type systems, compilers, and how executable intent gets written down.
 
 - [Abstraction](https://raskell.io/tags/abstraction.md): Layers that let people stop thinking about the layer below, from assembly and programming languages to orchestrators and agents, and how each new layer becomes the ground for the next.
 - [Compilers](https://raskell.io/tags/compilers.md): Turning programs into other programs: parsers, interpreters, type checkers, and code generation.
+- [Constructed languages](https://raskell.io/tags/constructed-languages.md): Languages designed on purpose rather than grown, from Esperanto and Toki Pona to the formal languages of logic and code, and what their design says about language itself.
 - [Elixir](https://raskell.io/tags/elixir.md): Elixir, Phoenix, and the BEAM for the long-running, fault-tolerant parts.
 - [Formal methods](https://raskell.io/tags/formal-methods.md): Proofs, verification, and types as specifications, especially once machines write the code.
 - [Go](https://raskell.io/tags/golang.md): Go, the plain and readable language for services that many teams share.
@@ -42,6 +43,7 @@ Languages, type systems, compilers, and how executable intent gets written down.
 
 ## Notes
 
+- [Programming languages are languages](https://raskell.io/notes/programming-languages-are-languages.md) (2026-12-11): Python and Ruby wrote code for people, Haskell and Elixir said more with less, and a terminal full of monospaced symbols has always looked beautiful to me.
 - [What I use](https://raskell.io/notes/what-i-use.md) (2026-12-10): From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use.
 - [The H in raskell](https://raskell.io/notes/the-h-in-raskell.md) (2026-12-07): Why Haskell is in the name of this site: the ideas I took from it, why they matter more now that agents write code, and the tools I am building for it.
 

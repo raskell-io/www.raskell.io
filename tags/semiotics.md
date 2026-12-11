@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/semiotics/
 graph_id: t:semiotics
 broader: [linguistics, philosophy]
-narrower: [media]
+narrower: [media, writing-systems]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -22,6 +22,7 @@ Signs and how they carry meaning: symbols, codes and interpretation, and the gap
 ## Narrower topics
 
 - [Media](https://raskell.io/tags/media.md): How a medium shapes the people who live with it: books, films, games, feeds, and what each trains its audience to want.
+- [Writing systems](https://raskell.io/tags/writing-systems.md): Scripts and how they record language: from cuneiform, hieroglyphs, and oracle bones to Chinese characters, alphabets, Hangul's designed syllables, and scripts nobody has read.
 
 ## Articles
 
@@ -29,6 +30,9 @@ Signs and how they carry meaning: symbols, codes and interpretation, and the gap
 
 ## Notes
 
+- [Scripts](https://raskell.io/notes/scripts.md) (2026-12-11): Writing systems as some of the finest things people have made: cuneiform, hieroglyphs, oracle bones, Hangul, Mongolian, and the Voynich manuscript.
+- [Programming languages are languages](https://raskell.io/notes/programming-languages-are-languages.md) (2026-12-11): Python and Ruby wrote code for people, Haskell and Elixir said more with less, and a terminal full of monospaced symbols has always looked beautiful to me.
+- [Language as a lens](https://raskell.io/notes/language-as-a-lens.md) (2026-12-11): Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models.
 - [In vivo, not in vitro](https://raskell.io/notes/in-vivo-not-in-vitro.md) (2026-11-07): An open question: can intelligence be measured anywhere but in performance? My hunch is that it shows only when an agent acts.
 
 ## Reading

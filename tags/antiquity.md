@@ -2,7 +2,7 @@
 title: "Antiquity"
 kind: topic
 topic_kind: domain
-url: https://raskell.io/tags#antiquity
+url: https://raskell.io/tags/antiquity/
 graph_id: t:antiquity
 broader: [history]
 narrower: [lost-civilisations]
@@ -21,6 +21,10 @@ The ancient world and the deep past behind it: Egypt, Mesopotamia, the early emp
 ## Narrower topics
 
 - [Lost civilisations](https://raskell.io/tags/lost-civilisations.md): The fringe of ancient history: Ice Age civilisations, cataclysms, the precession of the equinoxes read into myths and monuments, and the argument with the accepted timeline.
+
+## Notes
+
+- [Scripts](https://raskell.io/notes/scripts.md) (2026-12-11): Writing systems as some of the finest things people have made: cuneiform, hieroglyphs, oracle bones, Hangul, Mongolian, and the Voynich manuscript.
 
 ## Reading
 

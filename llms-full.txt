@@ -106,6 +106,75 @@ Looking at the list as a whole, I start to see anarchist tendencies in my inspir
 ================================================================================
 
 ---
+title: "Programming languages are languages"
+url: https://raskell.io/notes/programming-languages-are-languages/
+author: Raffael Schneider
+date: 2026-12-11
+description: "Python and Ruby wrote code for people, Haskell and Elixir said more with less, and a terminal full of monospaced symbols has always looked beautiful to me."
+tags: [programming-languages, haskell, elixir, constructed-languages, semiotics, linguistics, self-portrait]
+---
+
+# Programming languages are languages
+
+Programming languages borrowed their whole vocabulary from linguistics: syntax, semantics, grammar, parsing, idioms, dialects. That is not a coincidence. A programming language is a natural language's strict sibling, a set of signs with rules so exact that a machine can follow them. This note continues [Language as a lens](https://raskell.io/notes/language-as-a-lens/), from the side I work in every day. Which languages I use now, and why, is in [What I use](https://raskell.io/notes/what-i-use/#languages); here I am after what drew me to them.
+
+## Python and Ruby: code for people {#python-and-ruby}
+
+Python came first. Guido van Rossum began it in the late 1980s, and its design rules, the Zen of Python, read like a style guide for prose: *"Beautiful is better than ugly."* and, a few lines further down, *"Readability counts."* Python was the first language that looked to me like something a person might say.
+
+Ruby came next, and Yukihiro Matsumoto, who released it in 1995, put the same idea more radically. In a 2003 interview with Bill Venners, he said:
+
+> Often people, especially computer engineers, focus on the machines. They think, "By doing this, the machine will run faster. By doing this, the machine will run more effectively. By doing this, the machine will something something something." They are focusing on machines. But in fact we need to focus on humans, on how humans care about doing programming or operating the application of the machines. We are the masters. They are the slaves.
+>
+> — Yukihiro Matsumoto, in Bill Venners, *The Philosophy of Ruby*, 2003
+
+Venners answered *"For the time being anyway"*, and Matsumoto agreed: *"until the age of Terminator."* I find the whole exchange visionary. In 2003 it was a design principle for a scripting language. Today I write instructions for [agents](https://raskell.io/articles/what-an-agent-actually-is/) in plain English, and the machine is finally expected to meet people in their own language rather than the other way round. Matsumoto asked for that twenty years before it was possible.
+
+## Haskell and Elixir: saying more with less {#haskell-and-elixir}
+
+Then came the functional languages, Haskell first and Elixir later, and with them a different kind of beauty: expressiveness. A Haskell program says what something is rather than how to compute it, and types read like sentences about the program. [All beginning is Haskell](https://raskell.io/articles/all-beginning-is-haskell/) is where that story is told. Elixir, José Valim's language on the Erlang virtual machine, brought the same clarity to systems that run for years and keep talking to each other. Both can say a lot in a line. Counting the words in a sentence, in each:
+
+```haskell
+wordCount :: String -> Int
+wordCount = length . words
+```
+
+```elixir
+"the limits of my language"
+|> String.split()
+|> Enum.count()
+```
+
+The first composes two functions into a new one, and its type signature is a short, exact sentence: a string goes in, a whole number comes out. The second reads like a recipe, each line handing its result to the next with the pipe. Neither tells the machine where to put anything. They describe meaning and let the machine work out the rest.
+
+## The terminal as a field of signs {#terminal}
+
+Somewhere along the way I fell for how code looks. A terminal in a monospaced typeface is a grid: every character takes the same width, and code becomes a field of signs in rows and columns. Its symbols are pure convention in Peirce's sense, signs that mean what they mean only because a language says so: `->` for a function from one type to another, `|>` for a pipe, `::` for "has the type", `=>` and `<-` and `λ`. To someone who does not read them they are noise. To someone who does, a screen of them is as legible as a page of prose, and to my eye more beautiful.
+
+I think that is semiotics working on me. The same pleasure is behind my love of scripts like Hangul and of calligraphy, which get notes of their own.
+
+## Between the two: constructed languages {#constructed-languages}
+
+Constructed languages sit exactly between natural and formal languages, which is why I have always liked them. L. L. Zamenhof published Esperanto in 1887 as *the International Language*, meant to be a universal second language: a language for people, with the regular grammar of a designed one. Sonja Lang went the other way with Toki Pona, first drafted online in 2001 and completed in a book in 2014, a language with a deliberately tiny vocabulary, created with the stated purpose of simplifying her thoughts and communication. Esperanto is a language designed to be learned easily; Toki Pona one designed to make you think simply. Both are what programming language designers do, applied to people.
+
+Robert Nystrom's *Crafting Interpreters*, which I read in 2024, builds one small language twice, once as a tree-walking interpreter and once as a bytecode virtual machine, and it made the point concrete for me: a language is a designed artefact, and its design decides what is easy to say.
+
+## The gap is closing {#the-gap}
+
+For most of computing's history there were two kinds of language: the natural ones people speak, and the formal ones machines follow. Programmers were the translators. With language models, the gap is closing from both sides: natural language is becoming a way to program, and programming languages are becoming something models read and write fluently. I wrote about where that leads in [What comes after the last programming language](https://raskell.io/articles/what-comes-after-the-last-programming-language/). I still love the formal ones, for the same reason I love scripts and conlangs. They show what a language can be when someone designs it on purpose.
+
+## References
+
+- Tim Peters, [PEP 20, The Zen of Python](https://peps.python.org/pep-0020/); Wikipedia, [Python](https://en.wikipedia.org/wiki/Python_(programming_language)), on Guido van Rossum beginning it in the late 1980s.
+- Bill Venners, [The Philosophy of Ruby: A Conversation with Yukihiro Matsumoto, Part I](https://www.artima.com/intv/ruby4.html), Artima, 29 September 2003; Wikipedia, [Ruby](https://en.wikipedia.org/wiki/Ruby_(programming_language)), released in 1995.
+- Wikipedia, [Elixir](https://en.wikipedia.org/wiki/Elixir_(programming_language)), created by José Valim, running on the Erlang virtual machine.
+- Wikipedia, [Esperanto](https://en.wikipedia.org/wiki/Esperanto) (L. L. Zamenhof, 1887) and [Toki Pona](https://en.wikipedia.org/wiki/Toki_Pona) (Sonja Lang; drafts online in 2001, the complete book in 2014).
+- Robert Nystrom, [Crafting Interpreters](https://craftinginterpreters.com/).
+
+
+================================================================================
+
+---
 title: "Own the source, rent the sinks"
 url: https://raskell.io/notes/own-the-source-rent-the-sinks/
 author: Raffael Schneider
@@ -188,6 +257,62 @@ Promotion is the weak part. The source is in good shape, but the echo plane stil
 ================================================================================
 
 ---
+title: "Typefaces I build with"
+url: https://raskell.io/notes/typefaces-i-build-with/
+author: Raffael Schneider
+date: 2026-12-11
+description: "The typefaces raskell.io and my projects are set in, each shown in itself: Geist, Computer Modern, IBM Plex Mono, and the rest, and why I chose them."
+tags: [typography, design, calligraphy, basel, self-portrait]
+---
+
+# Typefaces I build with
+
+The last note on [scripts](https://raskell.io/notes/scripts/) ended with calligraphy, where the hand is part of the meaning. Type is what became of that hand once letters were cast in metal and then drawn as outlines on a screen. On the web it is the script everything is written in, and most readers never notice it, which is the point: good type disappears into the reading. I notice it anyway, and every site and project I build has meant choosing its typefaces.
+
+This note shows the typefaces I chose, each set in itself, rather than describing them. That is the only honest way to talk about type.
+
+## The specimens {#specimens}
+
+| Typeface | Designer | Used in | Licence |
+|---|---|---|---|
+| [Geist](https://vercel.com/font) | Vercel (Andrés Briganti, Mateo Zaragoza, Guillermo Rauch, Evil Rabbit, José Rago, Facundo Santana) | [raskell.io, body text](https://raskell.io/), [Kurumi](https://kurumi.raskell.io), [Sango](https://sango.raskell.io) | OFL 1.1 |
+| [Computer Modern Italic](https://en.wikipedia.org/wiki/Computer_Modern) | Donald Knuth, with Metafont; set here as CMU Serif | [raskell.io, italics and quotations](https://raskell.io/) | OFL 1.1 (CMU Serif) |
+| [IBM Plex Mono](https://github.com/IBM/plex) | Mike Abbink with Bold Monday, for IBM | [raskell.io, code and dates](https://raskell.io/), [Refrakt](https://refrakt.raskell.io) | OFL 1.1 |
+| [Unbounded](https://fonts.google.com/specimen/Unbounded) | NaN | [raskell.io, the wordmark](https://raskell.io/brand/) | OFL 1.1 |
+| [iA Writer Quattro S](https://github.com/iaolo/iA-Fonts) | Information Architects, based on IBM Plex | [Kurumi, the editor](https://kurumi.raskell.io) | OFL 1.1 |
+| [Newsreader](https://github.com/productiontype/Newsreader) | Production Type | [Terrarium](https://terrarium.raskell.io), [Kurumi, an editor option](https://kurumi.raskell.io) | OFL 1.1 |
+| [Inter](https://rsms.me/inter/) | Rasmus Andersson | [Refrakt](https://refrakt.raskell.io), [Shiioo](https://shiioo.raskell.io), [Hotaru](https://hotaru.raskell.io) | OFL 1.1 |
+| [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | JetBrains (Philipp Nurullin, Konstantin Bulenkov) | [Shiioo](https://shiioo.raskell.io), [Terrarium](https://terrarium.raskell.io), [Vela](https://vela.raskell.io), [Hotaru](https://hotaru.raskell.io) | OFL 1.1 |
+| [Space Grotesk](https://floriankarsten.github.io/space-grotesk/) | Florian Karsten, from Colophon's Space Mono | [Hotaru](https://hotaru.raskell.io) | OFL 1.1 |
+| [Archivo](https://github.com/Omnibus-Type/Archivo) | Omnibus-Type | [Vela](https://vela.raskell.io) | OFL 1.1 |
+| [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) | Mathieu Triay | [Shiioo](https://shiioo.raskell.io) | OFL 1.1 |
+| [Clash Display](https://www.fontshare.com/fonts/clash-display) | Indian Type Foundry, through Fontshare | [Refrakt](https://refrakt.raskell.io) | ITF Free Font License |
+
+As data: https://raskell.io/data/typefaces.json
+
+The specimens are set in the real fonts. The ones this site uses anyway load with every page; the others are small cuts, one weight and the basic Latin letters, served from this site and fetched only on this page.
+
+## What the choices have in common {#choices}
+
+**A Swiss inheritance.** I live in Basel, and the clean sans serif I reach for first belongs to a tradition with roots here. The International Typographic Style, the Swiss style of grids, sans serif faces like Akzidenz-Grotesk and Helvetica, and flush left, ragged right text, grew out of grid-based design teaching that entered the foundational course at the Basel School of Design in 1908. Geist, the body text of this site, was made at Vercel and, in their words, draws *"inspiration from the renowned Swiss design movement."* Inter, Archivo, Space Grotesk, and Bricolage Grotesque are all grotesques of one kind or another, cousins in the same family.
+
+**One old serif, for the human voice.** The italics on this site, which carry titles, foreign words, and every quotation, are Computer Modern. Donald Knuth created it with his own Metafont program for TeX, his typesetting system, out of a desire to achieve the *"classic style"* of books printed in metal type. It is the face of mathematics papers, and I like that a site about software quotes people in the typeface a programmer drew to make books beautiful again. Newsreader, by Production Type, made for continuous reading on screens, is the serif in Terrarium and an option in Kurumi's editor.
+
+**Monospace, because code is a field of signs.** I wrote in [Programming languages are languages](https://raskell.io/notes/programming-languages-are-languages/#terminal) about why a screen of monospaced code looks beautiful to me. The faces that set it are IBM Plex Mono on this site and JetBrains Mono in most of my projects. Kurumi's editor is set in iA Writer Quattro, a writing face that Information Architects built on IBM Plex, so the two are relatives.
+
+**Open licences.** Every face here but one is under the SIL Open Font License, so it can ship inside an open project without asking anyone. The exception is Clash Display in Refrakt, which comes from the Indian Type Foundry under its own free licence. A typeface is software, and I treat it like the rest of the stack: [own what I can](https://raskell.io/notes/own-the-source-rent-the-sinks/), and know exactly what I rent.
+
+
+## References
+
+- Wikipedia, [International Typographic Style](https://en.wikipedia.org/wiki/International_Typographic_Style), on its hallmarks and the Basel School of Design in 1908; Vercel, [Geist](https://vercel.com/font), on its Swiss inspiration.
+- Wikipedia, [Computer Modern](https://en.wikipedia.org/wiki/Computer_Modern), on Knuth, Metafont, and TeX.
+- The designers and licences in the specimens come from each family's metadata in the [Google Fonts repository](https://github.com/google/fonts) and, for Clash Display, from [Fontshare](https://www.fontshare.com/fonts/clash-display); the list of faces is a [data file](https://raskell.io/data/typefaces.json), and the font files carry their licences in [/fonts/specimens/LICENSES.md](https://raskell.io/fonts/specimens/LICENSES.md).
+
+
+================================================================================
+
+---
 title: "My GOAT novels"
 url: https://raskell.io/notes/goat-novels/
 author: Raffael Schneider
@@ -228,6 +353,139 @@ As data: https://raskell.io/data/goat-novels.json
 I count *The Odyssey*, *Also sprach Zarathustra*, and *The Prophet* as novels, though none of them is one by the usual definition: Homer's is an epic poem, Nietzsche's a philosophical work told as a story, and Gibran's twenty-six prose poems with a frame around them. All three read to me like novels, and the last two shaped me more than most novels did, as I wrote in [People who shaped how I think](https://raskell.io/notes/people-who-shaped-how-i-think/).
 
 Four of the twenty are by Dostoevsky, two each by Hesse and Crichton, and a quarter of the chart is science fiction of one kind or another. Authors, years of first publication, and original languages come from the Wikipedia article linked on each title. The covers are the editions in my [reading log](https://raskell.io/reading/), from Open Library. The companion charts are [my GOAT films](https://raskell.io/notes/goat-films/) and [my GOAT games](https://raskell.io/notes/goat-games/).
+
+
+================================================================================
+
+---
+title: "Language as a lens"
+url: https://raskell.io/notes/language-as-a-lens/
+author: Raffael Schneider
+date: 2026-12-11
+description: "Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models."
+tags: [language, linguistics, semiotics, philosophy, psychology, machine-learning, self-portrait]
+---
+
+# Language as a lens
+
+I speak a few languages, [unevenly](https://raskell.io/notes/seven-languages-unevenly/), and I enjoy learning more. But language has mattered to me for a deeper reason than conversation. Whenever I have tried to understand something, a person, a culture, a machine, I have ended up looking at the language it uses: what it can say, what it cannot, and what its signs stand for. Three thinkers gave me the lenses, and one field ties them together. This is the first of a few notes on that cluster; [the people who shaped how I think](https://raskell.io/notes/people-who-shaped-how-i-think/) are the background.
+
+## Wittgenstein: the limits {#wittgenstein}
+
+The *Tractatus Logico-Philosophicus* tries to say exactly how language can describe the world. Its core is what came to be called the picture theory: a sentence that means something shares a logical form with the fact it depicts, the way a map shares a shape with its territory. I understood little of the book when I first read about it, but one proposition stayed with me for good:
+
+> Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.
+>
+> *The limits of my language mean the limits of my world.*
+>
+> — Ludwig Wittgenstein, *Tractatus Logico-Philosophicus*, 5.6
+
+I read it as a practical warning as much as a philosophical claim. What I cannot put into words, I cannot reason about well, share with anyone, or hand to a machine. And the attempt itself, to formalise language until it says exactly what can be said, struck me as noble long before I wrote code. Every programming language is a small, strict version of that attempt.
+
+## Everett: a tool {#everett}
+
+Daniel Everett spent decades among the Pirahã of the Amazon, and in *Language: The Cultural Tool* (2012), which I read the year it came out, he argues against the view that language is innate, a universal grammar we are born with. Language is, as Wikipedia sums up his argument, *"like the bow and arrow, a tool to solve a common human problem, the need to communicate efficiently and effectively."* A culture shapes its language, and the language carries the culture.
+
+His fieldwork is contested: his 2005 article on Pirahã grammar caused a controversy in linguistics, and I am in no position to judge the grammar. What I took from the book is broader, and it is my reading rather than his thesis: if language is a tool, then it is the tool that makes the other tools possible. Instructions, contracts, recipes, laws, and mathematics are all language put to work, and every step of what we call progress needed a way to say it, keep it, and pass it on. Writing, which I will come back to in a note on scripts, made that memory outlast the people who had it.
+
+## Jung: symbols {#jung}
+
+C. G. Jung looked at signs from the other side, from below. For him the unconscious speaks in symbols, in dreams above all, and a symbol is not a code with one correct decoding but an image that points at something not yet fully known. *Man and His Symbols* (1964), which I read in 2010, explains his ideas for a wide readership of non-specialists, with four of its five parts written by his associates. It taught me to look at the images that keep returning in myths and in religions, and to take them seriously without taking them literally.
+
+So where Wittgenstein asks what language can state, and Everett what it is for, Jung asks what it carries without meaning to. I do not have to choose between them: all three are true at once.
+
+## Semiotics: the thread {#semiotics}
+
+Semiotics is the study of signs, and it gave me the vocabulary to hold the three together. Charles Sanders Peirce sorted signs into three kinds. An icon resembles what it stands for, like a portrait or a diagram. An index has a direct physical link to it, like smoke as a sign of fire. A symbol stands for its object by convention alone, which is true of most words.
+
+Seen this way, Wittgenstein worked on the symbols and the rules that join them, Everett on the conventions a culture builds, and Jung on images that hover between icon and symbol, meaning more than any convention assigns them. The same lens works far outside philosophy. A programming language is symbols all the way down, and a terminal full of monospaced code is one of the most beautiful fields of signs I know; that is the next note. Chinese characters began as pictures and became conventions, and Hangul was designed from scratch; that is the note after.
+
+## Language models: language, again {#language-models}
+
+All of this stopped being only a way of thinking for me when language models arrived. In 2017, the paper *Attention Is All You Need* introduced the transformer, and in June 2018 OpenAI published GPT-1, the first generative pre-trained transformer. A GPT model is pre-trained to do one thing: predict the next token in a sequence, given the tokens before it. Trained on a vast share of everything people have written, that one skill turned out to hold an astonishing amount of what people know.
+
+I think this is a turning point in human history of the same kind as writing, and at its core it is a revolution in processing natural language. Everett's tool has turned around: for the first time, the tool can use language back. Wittgenstein's limits apply to it with a vengeance, because a model's world is, at least at first, exactly its language, and [the web was the training set](https://raskell.io/articles/the-web-was-the-training-set/). And Jung would have recognised something in it too: a model trained on everything we wrote is an archive of the images and phrases people keep returning to, a statistical echo of our shared symbols. That last thought is mine, not his.
+
+It is not an abstract interest. It shapes my work, which is now building platforms for [agents](https://raskell.io/articles/what-an-agent-actually-is/) that act on instructions written in plain language, and it shapes how I and the people around me live: how we search, learn, write, decide, and talk to each other, often with a model somewhere in the conversation. Language was always how people coordinated. Now it is also how we coordinate with machines, and how they coordinate with each other.
+
+## Where the world ends {#closing}
+
+The point I keep coming back to is simple: to understand something, find its signs, ask how they mean, and notice where its language runs out. That is where its world does too, for people, and now for machines.
+
+## References
+
+- Ludwig Wittgenstein, *Tractatus Logico-Philosophicus* (1921), 5.6, German original and the Ogden translation as given on Wikiquote, [Ludwig Wittgenstein](https://en.wikiquote.org/wiki/Ludwig_Wittgenstein); Wikipedia, [Tractatus Logico-Philosophicus](https://en.wikipedia.org/wiki/Tractatus_Logico-Philosophicus) on the picture theory.
+- Daniel L. Everett, *Language: The Cultural Tool* (Pantheon, 2012); Wikipedia, [Daniel Everett](https://en.wikipedia.org/wiki/Daniel_Everett), for the summary quoted above and the controversy around his 2005 article in *Current Anthropology*.
+- C. G. Jung and others, *Man and His Symbols* (1964); Wikipedia, [Man and His Symbols](https://en.wikipedia.org/wiki/Man_and_His_Symbols).
+- Ashish Vaswani and others, [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (2017); Wikipedia, [Generative pre-trained transformer](https://en.wikipedia.org/wiki/Generative_pre-trained_transformer), on GPT-1 (June 2018) and next-token prediction.
+- Wikipedia, [Semiotics](https://en.wikipedia.org/wiki/Semiotics), on Peirce's icons, indices, and symbols.
+
+
+================================================================================
+
+---
+title: "Scripts"
+url: https://raskell.io/notes/scripts/
+author: Raffael Schneider
+date: 2026-12-11
+description: "Writing systems as some of the finest things people have made: cuneiform, hieroglyphs, oracle bones, Hangul, Mongolian, and the Voynich manuscript."
+tags: [writing-systems, calligraphy, semiotics, antiquity, east-asia, linguistics, self-portrait]
+---
+
+# Scripts
+
+I love scripts. Not only the languages behind them, which I have written about in [Language as a lens](https://raskell.io/notes/language-as-a-lens/), but the writing itself: the shapes, the systems, the decisions someone made about how a mark should stand for a sound or a thing. When I learn a language, as I described in [Seven languages, unevenly](https://raskell.io/notes/seven-languages-unevenly/), I learn its script too, and I enjoy that part as much as the words. This note is a small cabinet of the ones I find most beautiful, intellectually or to the eye.
+
+## Putting words on clay {#cuneiform}
+
+Cuneiform is the earliest known writing system, first recorded in Uruk at the end of the fourth millennium BC, and it was developed for the Sumerian language of southern Mesopotamia. Its first job was bookkeeping. A Mesopotamian poem, *Enmerkar and the Lord of Aratta*, gives the oldest known story of how writing was invented, and I like it for how practical it is:
+
+> Because the messenger's mouth was heavy and he couldn't repeat [the message], the Lord of Kulaba patted some clay and put words on it, like a tablet. Until then, there had been no putting words on clay.
+>
+> — *Enmerkar and the Lord of Aratta*, about 1800 BC, as quoted on Wikipedia
+
+<figure><img src="/scripts-cuneiform.avif" alt="A clay tablet covered in pressed signs, among them ears of grain and small round number marks, with a seal impression of figures and animals along the bottom." width="1200" height="675" loading="lazy"><figcaption>A proto-cuneiform tablet, probably from Uruk, about 3100 to 2900 BC: an account of barley rations, with a cylinder seal rolled across it. The Metropolitan Museum of Art.</figcaption></figure>
+
+This is Everett's tool, in clay. A message no longer depended on a messenger's memory, and an account of barley could outlive both the barley and the scribe.
+
+## Pictures that became signs {#pictures}
+
+Egyptian hieroglyphs and the first Chinese characters both began close to pictures, and that is what I find most fascinating about ideographic writing. A sign that shows a thing can be read by someone who does not speak your language; a sign that stands for a sound cannot. Hieroglyphs were not read again until the 1820s, when Jean-François Champollion deciphered them with the help of the Rosetta Stone. Miriam Lichtheim's anthology *Ancient Egyptian Literature*, which I read in 2024, is what that decipherment gave back: three thousand years of tomb inscriptions, teachings, and tales.
+
+<figure><img src="/scripts-hieroglyphs.avif" alt="A painted wall fragment with columns of hieroglyphs: birds, an eye, a seated figure, and water signs, separated by vertical lines." width="589" height="331" loading="lazy"><figcaption>Hieroglyphs on a wall fragment from the tomb of Seti I, who reigned around 1290 to 1279 BC.</figcaption></figure>
+
+Chinese writing is first attested on oracle bones from the 13th century BC, carved during divinations for the Shang royal house at what is now Anyang. The characters were pictographic or ideographic at first, and over centuries scribes abstracted them to make them faster to write. In a few you can still see the picture: 山 is a mountain with three peaks. In most the picture has become a convention, Peirce's symbol, and that convention has carried meaning across languages for three thousand years: the same characters were read in Chinese, Japanese, and Korean, each with its own sounds.
+
+<figure><img src="/scripts-oracle-bone.avif" alt="A cracked, flat piece of ox bone densely carved with columns of early Chinese characters." width="1200" height="675" loading="lazy"><figcaption>An inscribed ox scapula used for divination, late Shang dynasty, about 1200 BC.</figcaption></figure>
+
+## Hangul: a script designed on purpose {#hangul}
+
+That shared script had a cost, and Korea is where someone did something about it. Chinese characters were poorly suited to the Korean language, and their difficulty kept most people illiterate. So King Sejong had a new script made: announced around 1443 and published in 1446 in the *Hunminjeongeum*, literally *"The Correct Sounds for the Instruction of the People"*. The shapes of its five basic consonants are based on the human speech organs that make them. Its letters were designed to be simple, straight lines, dots, and circles, and they combine into blocks of one syllable each:
+
+<p style="font-size: 1.6em; line-height: 1.5; letter-spacing: 0.04em;">ㅎ + ㅏ + ㄴ = 한<br>ㄱ + ㅡ + ㄹ = 글<br>한 + 글 = 한글</p>
+
+To me that is one of the most idealistic things a state has ever built: a writing system designed from first principles, so that anyone could learn to read. It is what a good programming language tries to be, and it predates them by five hundred years.
+
+<figure><img src="/scripts-hunminjeongeum.avif" alt="An old printed page in columns of Chinese characters, beginning with the four characters of the title." width="626" height="352" loading="lazy"><figcaption>The opening of the <em>Hunminjeongeum</em> (1446). Fittingly, the preface that introduces the new script is still written in Chinese characters.</figcaption></figure>
+
+## Mongolian: writing that falls {#mongolian}
+
+The traditional Mongolian script is, to my eye, the most beautiful of all. Derived from the Old Uyghur alphabet, it is a true alphabet, with letters for consonants and vowels, and it is written vertically, top to bottom, with the columns running from left to right. Written with a brush, a line looks like something falling, or growing. It is still taught in schools in Inner Mongolia.
+
+<figure><img src="/scripts-mongolian.avif" alt="Columns of Mongolian script brushed in black ink, running from top to bottom across a long sheet." width="1200" height="675" loading="lazy"><figcaption>Mongolian calligraphy, by Anand.orkhon (CC BY-SA 4.0).</figcaption></figure>
+
+This is where scripts turn into calligraphy for me. In Chinese and Japanese brush writing, in Mongolian, in Arabic, the hand is part of the meaning, and the line carries a mood the letters alone do not. Type inherited from that, which is the next note.
+
+## The script nobody can read {#voynich}
+
+And then there is the Voynich manuscript, a codex in a script nobody has deciphered. Its parchment was radiocarbon dated in 2009 to between 1404 and 1438, and it has been at Yale's Beinecke Library since 1969. It is full of plants nobody has identified and of text in an unidentified language, and it has never been demonstrably deciphered: the hypotheses range from a natural or constructed language to a cipher or a hoax. I find it irresistible: a perfect sign, with the signified missing.
+
+<figure><img src="/scripts-voynich.avif" alt="A manuscript page with lines of an unknown flowing script beside drawings of star-shaped flowers." width="1143" height="643" loading="lazy"><figcaption>A page of the Voynich manuscript, early 15th century, Beinecke Rare Book and Manuscript Library.</figcaption></figure>
+
+## References
+
+- Wikipedia, [Cuneiform](https://en.wikipedia.org/wiki/Cuneiform), on its origin in Uruk and the passage from *Enmerkar and the Lord of Aratta*; [Egyptian hieroglyphs](https://en.wikipedia.org/wiki/Egyptian_hieroglyphs), on Champollion; [Chinese characters](https://en.wikipedia.org/wiki/Chinese_characters), on the oracle bones and the abstraction of the forms; [Hangul](https://en.wikipedia.org/wiki/Hangul), on its origin and design; [Mongolian script](https://en.wikipedia.org/wiki/Mongolian_script); [Voynich manuscript](https://en.wikipedia.org/wiki/Voynich_manuscript), on the radiocarbon dating.
+- Images from Wikimedia Commons, cropped and toned: [proto-cuneiform tablet](https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_administrative_account_of_barley_distribution_with_cylinder_seal_impression_of_a_male_figure,_hunting_dogs,_and_boars_MET_DT847.jpg) (Metropolitan Museum of Art, CC0); [hieroglyphs from the tomb of Seti I](https://commons.wikimedia.org/wiki/File:Hieroglyphs_from_the_tomb_of_Seti_I.jpg) (free use); [Shang inscribed ox scapula](https://commons.wikimedia.org/wiki/File:Shang_Inscribed_Ox_Scapula_(for_divination).jpg) (Gary Lee Todd, CC0); [Hunminjeongeum](https://commons.wikimedia.org/wiki/File:Hunminjeongum.jpg) (public domain); [Mongolian calligraphy](https://commons.wikimedia.org/wiki/File:Mongolian_Calligraphy_(1).jpg) (Anand.orkhon, CC BY-SA 4.0; the toned crop here is under the same licence); [Voynich manuscript](https://commons.wikimedia.org/wiki/File:Voynich_Manuscript_(32).jpg) (public domain).
 
 
 ================================================================================

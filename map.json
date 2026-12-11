@@ -2,40 +2,40 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-11T08:43:11+00:00",
+ "generated": "2026-12-11T09:52:06+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 668,
-  "links": 3289,
+  "nodes": 680,
+  "links": 3356,
   "kinds": {
    "article": 67,
-   "note": 96,
+   "note": 100,
    "talk": 1,
    "dataset": 2,
-   "tag": 193,
+   "tag": 198,
    "series": 2,
    "category": 1,
    "project": 32,
    "work": 179,
-   "author": 39,
+   "author": 42,
    "photo": 12,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 1970,
-   "broader": 264,
+   "about": 1996,
+   "broader": 273,
    "part_of": 15,
    "in_category": 9,
-   "links_to": 512,
-   "mentions": 158,
+   "links_to": 526,
+   "mentions": 165,
    "in_group": 35,
    "related": 8,
-   "names": 21,
-   "by": 81,
+   "names": 26,
+   "by": 82,
    "reviews": 9,
-   "discusses": 143,
+   "discusses": 148,
    "cites": 5,
    "illustrates": 12,
    "depicts": 2,
@@ -462,7 +462,7 @@
    "minutes": 16,
    "review_of": "this-is-for-everyone",
    "markdown": "https://raskell.io/articles/the-web-was-the-training-set.md",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "a:/articles/observability-is-not-logging/",
@@ -618,7 +618,7 @@
    "date": "2026-06-02",
    "minutes": 19,
    "markdown": "https://raskell.io/articles/what-an-agent-actually-is.md",
-   "degree": 19
+   "degree": 21
   },
   {
    "id": "a:/articles/the-field-exists-now/",
@@ -690,7 +690,7 @@
    "date": "2026-04-19",
    "minutes": 23,
    "markdown": "https://raskell.io/articles/what-comes-after-the-last-programming-language.md",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "a:/articles/crdts-in-practice-what-the-papers-dont-tell-you/",
@@ -865,7 +865,7 @@
    "updated": "2026-03-09",
    "minutes": 10,
    "markdown": "https://raskell.io/articles/all-beginning-is-haskell.md",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "a:/articles/my-openbsd-journey-getting-it-virtualized-with-libvirt-1/",
@@ -905,6 +905,17 @@
    "degree": 28
   },
   {
+   "id": "a:/notes/language-as-a-lens/",
+   "kind": "note",
+   "label": "Language as a lens",
+   "url": "https://raskell.io/notes/language-as-a-lens/",
+   "meta": "2026-12-11",
+   "description": "Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models.",
+   "date": "2026-12-11",
+   "markdown": "https://raskell.io/notes/language-as-a-lens.md",
+   "degree": 18
+  },
+  {
    "id": "a:/notes/own-the-source-rent-the-sinks/",
    "kind": "note",
    "label": "Own the source, rent the sinks",
@@ -913,7 +924,7 @@
    "description": "My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/own-the-source-rent-the-sinks.md",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "a:/notes/people-who-shaped-how-i-think/",
@@ -924,7 +935,40 @@
    "description": "With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/people-who-shaped-how-i-think.md",
-   "degree": 72
+   "degree": 73
+  },
+  {
+   "id": "a:/notes/programming-languages-are-languages/",
+   "kind": "note",
+   "label": "Programming languages are languages",
+   "url": "https://raskell.io/notes/programming-languages-are-languages/",
+   "meta": "2026-12-11",
+   "description": "Python and Ruby wrote code for people, Haskell and Elixir said more with less, and a terminal full of monospaced symbols has always looked beautiful to me.",
+   "date": "2026-12-11",
+   "markdown": "https://raskell.io/notes/programming-languages-are-languages.md",
+   "degree": 17
+  },
+  {
+   "id": "a:/notes/scripts/",
+   "kind": "note",
+   "label": "Scripts",
+   "url": "https://raskell.io/notes/scripts/",
+   "meta": "2026-12-11",
+   "description": "Writing systems as some of the finest things people have made: cuneiform, hieroglyphs, oracle bones, Hangul, Mongolian, and the Voynich manuscript.",
+   "date": "2026-12-11",
+   "markdown": "https://raskell.io/notes/scripts.md",
+   "degree": 11
+  },
+  {
+   "id": "a:/notes/typefaces-i-build-with/",
+   "kind": "note",
+   "label": "Typefaces I build with",
+   "url": "https://raskell.io/notes/typefaces-i-build-with/",
+   "meta": "2026-12-11",
+   "description": "The typefaces raskell.io and my projects are set in, each shown in itself: Geist, Computer Modern, IBM Plex Mono, and the rest, and why I chose them.",
+   "date": "2026-12-11",
+   "markdown": "https://raskell.io/notes/typefaces-i-build-with.md",
+   "degree": 15
   },
   {
    "id": "a:/notes/a-map-of-maps-of-people/",
@@ -979,7 +1023,7 @@
    "description": "Baslerdüütsch first, then High German, French, Spanish, Japanese, Chinese, and Hebrew: how well I speak each, why, and a line in each one.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/seven-languages-unevenly.md",
-   "degree": 9
+   "degree": 11
   },
   {
    "id": "a:/notes/tenants-of-the-earth/",
@@ -1001,7 +1045,7 @@
    "description": "From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/what-i-use.md",
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "a:/notes/when-work-is-no-longer-forced/",
@@ -2131,6 +2175,17 @@
    "degree": 18
   },
   {
+   "id": "t:antiquity",
+   "kind": "tag",
+   "label": "Antiquity",
+   "url": "https://raskell.io/tags/antiquity/",
+   "meta": "Domain · 1 page",
+   "description": "The ancient world and the deep past behind it: Egypt, Mesopotamia, the early empires and scriptures, and prehistory as genes and stones tell it.",
+   "topic_kind": "domain",
+   "pages": 1,
+   "degree": 13
+  },
+  {
    "id": "t:applied-security",
    "kind": "tag",
    "label": "Applied security",
@@ -2179,11 +2234,11 @@
    "kind": "tag",
    "label": "Basel",
    "url": "https://raskell.io/tags/basel/",
-   "meta": "Concept · 7 pages",
+   "meta": "Concept · 8 pages",
    "description": "The city this site is written from, on the Rhine where Switzerland meets France and Germany: its pharmaceutical cluster, and the thinkers who lived there, Nietzsche as a professor, Hesse as a child and a bookseller, Jung as a medical student.",
    "topic_kind": "concept",
-   "pages": 7,
-   "degree": 26
+   "pages": 8,
+   "degree": 27
   },
   {
    "id": "t:belonging",
@@ -2228,6 +2283,17 @@
    "topic_kind": "concept",
    "pages": 4,
    "degree": 6
+  },
+  {
+   "id": "t:calligraphy",
+   "kind": "tag",
+   "label": "Calligraphy",
+   "url": "https://raskell.io/tags/calligraphy/",
+   "meta": "Concept · 2 pages",
+   "description": "Writing as an art of the hand: the brush, the pen and the stroke, from Chinese and Japanese brush writing to Arabic and Latin scripts, and what type inherited from it.",
+   "topic_kind": "concept",
+   "pages": 2,
+   "degree": 4
   },
   {
    "id": "t:capital-allocation",
@@ -2318,6 +2384,17 @@
    "degree": 24
   },
   {
+   "id": "t:constructed-languages",
+   "kind": "tag",
+   "label": "Constructed languages",
+   "url": "https://raskell.io/tags/constructed-languages/",
+   "meta": "Concept · 1 page",
+   "description": "Languages designed on purpose rather than grown, from Esperanto and Toki Pona to the formal languages of logic and code, and what their design says about language itself.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 3
+  },
+  {
    "id": "t:context-engineering",
    "kind": "tag",
    "label": "Context engineering",
@@ -2359,7 +2436,7 @@
    "description": "The stories, games, films, books, and images people live with, what they make of them, and what those make of people.",
    "topic_kind": "domain",
    "pages": 3,
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "t:data-fusion",
@@ -2417,6 +2494,17 @@
    "degree": 12
   },
   {
+   "id": "t:design",
+   "kind": "tag",
+   "label": "Design",
+   "url": "https://raskell.io/tags/design/",
+   "meta": "Domain · 1 page",
+   "description": "How things are shaped for people: visual and interface design, layout, colour and form, and the decisions behind a page, a product, or a mark.",
+   "topic_kind": "domain",
+   "pages": 1,
+   "degree": 3
+  },
+  {
    "id": "t:determinism",
    "kind": "tag",
    "label": "Determinism",
@@ -2465,11 +2553,11 @@
    "kind": "tag",
    "label": "East Asia",
    "url": "https://raskell.io/tags/east-asia/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 3 pages",
    "description": "Japan, Korea, Taiwan, Hong Kong, and the wider region: how its cities live, build, and solve problems so that everyone benefits.",
    "topic_kind": "concept",
-   "pages": 2,
-   "degree": 4
+   "pages": 3,
+   "degree": 5
   },
   {
    "id": "t:economics",
@@ -2498,11 +2586,11 @@
    "kind": "tag",
    "label": "Elixir",
    "url": "https://raskell.io/tags/elixir/",
-   "meta": "Technology · 4 pages",
+   "meta": "Technology · 5 pages",
    "description": "Elixir, Phoenix, and the BEAM for the long-running, fault-tolerant parts.",
    "topic_kind": "technology",
-   "pages": 4,
-   "degree": 10
+   "pages": 5,
+   "degree": 11
   },
   {
    "id": "t:emergence",
@@ -2806,11 +2894,11 @@
    "kind": "tag",
    "label": "Haskell",
    "url": "https://raskell.io/tags/haskell/",
-   "meta": "Technology · 9 pages",
+   "meta": "Technology · 10 pages",
    "description": "The language that shaped how I think about types, effects, and correctness.",
    "topic_kind": "technology",
-   "pages": 9,
-   "degree": 15
+   "pages": 10,
+   "degree": 16
   },
   {
    "id": "t:high-modernism",
@@ -3004,11 +3092,11 @@
    "kind": "tag",
    "label": "Language",
    "url": "https://raskell.io/tags/language/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 5 pages",
    "description": "Language as a faculty and a medium: how it carries thought and knowledge, and whether a machine that learns only text learns the world.",
    "topic_kind": "concept",
-   "pages": 4,
-   "degree": 10
+   "pages": 5,
+   "degree": 11
   },
   {
    "id": "t:languages",
@@ -3019,7 +3107,7 @@
    "description": "Human languages and moving meaning between them: translated novels, learning to read Chinese, Japanese, and Hebrew, and Europe's multilingual text.",
    "topic_kind": "concept",
    "pages": 2,
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "t:lean",
@@ -3059,11 +3147,11 @@
    "kind": "tag",
    "label": "Linguistics",
    "url": "https://raskell.io/tags/linguistics/",
-   "meta": "Domain · 4 pages",
+   "meta": "Domain · 7 pages",
    "description": "How human language works: grammar, meaning and culture, how languages differ and change, and what the languages we write for machines borrow from them.",
    "topic_kind": "domain",
-   "pages": 4,
-   "degree": 11
+   "pages": 7,
+   "degree": 15
   },
   {
    "id": "t:linux",
@@ -3103,11 +3191,11 @@
    "kind": "tag",
    "label": "Machine learning",
    "url": "https://raskell.io/tags/machine-learning/",
-   "meta": "Domain · 8 pages",
+   "meta": "Domain · 9 pages",
    "description": "How models learn from data: the mathematics, the training methods, and what the results can and cannot do.",
    "topic_kind": "domain",
-   "pages": 8,
-   "degree": 25
+   "pages": 9,
+   "degree": 26
   },
   {
    "id": "t:mathematics",
@@ -3378,11 +3466,11 @@
    "kind": "tag",
    "label": "Philosophy",
    "url": "https://raskell.io/tags/philosophy/",
-   "meta": "Domain · 6 pages",
+   "meta": "Domain · 7 pages",
    "description": "Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God.",
    "topic_kind": "domain",
-   "pages": 6,
-   "degree": 47
+   "pages": 7,
+   "degree": 48
   },
   {
    "id": "t:philosophy-of-science",
@@ -3488,11 +3576,11 @@
    "kind": "tag",
    "label": "Programming languages",
    "url": "https://raskell.io/tags/programming-languages/",
-   "meta": "Domain · 9 pages",
+   "meta": "Domain · 10 pages",
    "description": "Languages, type systems, compilers, and how executable intent gets written down.",
    "topic_kind": "domain",
-   "pages": 9,
-   "degree": 30
+   "pages": 10,
+   "degree": 32
   },
   {
    "id": "t:provenance",
@@ -3510,11 +3598,11 @@
    "kind": "tag",
    "label": "Psychology",
    "url": "https://raskell.io/tags/psychology/",
-   "meta": "Domain · 5 pages",
+   "meta": "Domain · 6 pages",
    "description": "How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.",
    "topic_kind": "domain",
-   "pages": 5,
-   "degree": 23
+   "pages": 6,
+   "degree": 24
   },
   {
    "id": "t:reinforcement-learning",
@@ -3642,11 +3730,11 @@
    "kind": "tag",
    "label": "Self-portrait",
    "url": "https://raskell.io/tags/self-portrait/",
-   "meta": "Site · 12 pages",
+   "meta": "Site · 16 pages",
    "description": "Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others.",
    "topic_kind": "site",
-   "pages": 12,
-   "degree": 14
+   "pages": 16,
+   "degree": 18
   },
   {
    "id": "t:semiconductors",
@@ -3664,11 +3752,11 @@
    "kind": "tag",
    "label": "Semiotics",
    "url": "https://raskell.io/tags/semiotics/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 5 pages",
    "description": "Signs and how they carry meaning: symbols, codes and interpretation, and the gap between a sign and what it stands for, in texts, myths and machines.",
    "topic_kind": "concept",
-   "pages": 2,
-   "degree": 10
+   "pages": 5,
+   "degree": 14
   },
   {
    "id": "t:shogi",
@@ -3869,6 +3957,17 @@
    "degree": 15
   },
   {
+   "id": "t:typography",
+   "kind": "tag",
+   "label": "Typography",
+   "url": "https://raskell.io/tags/typography/",
+   "meta": "Domain · 1 page",
+   "description": "Letters set for reading: typefaces and their history, type design, and how a page, a terminal, or an interface is set.",
+   "topic_kind": "domain",
+   "pages": 1,
+   "degree": 4
+  },
+  {
    "id": "t:united-states",
    "kind": "tag",
    "label": "United States",
@@ -3935,6 +4034,17 @@
    "degree": 19
   },
   {
+   "id": "t:writing-systems",
+   "kind": "tag",
+   "label": "Writing systems",
+   "url": "https://raskell.io/tags/writing-systems/",
+   "meta": "Concept · 1 page",
+   "description": "Scripts and how they record language: from cuneiform, hieroglyphs, and oracle bones to Chinese characters, alphabets, Hangul's designed syllables, and scripts nobody has read.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 5
+  },
+  {
    "id": "t:zola",
    "kind": "tag",
    "label": "Zola",
@@ -3955,17 +4065,6 @@
    "topic_kind": "concept",
    "pages": 0,
    "degree": 8
-  },
-  {
-   "id": "t:antiquity",
-   "kind": "tag",
-   "label": "Antiquity",
-   "url": "https://raskell.io/tags#antiquity",
-   "meta": "Domain · no pages yet",
-   "description": "The ancient world and the deep past behind it: Egypt, Mesopotamia, the early empires and scriptures, and prehistory as genes and stones tell it.",
-   "topic_kind": "domain",
-   "pages": 0,
-   "degree": 12
   },
   {
    "id": "t:architecture",
@@ -4221,7 +4320,7 @@
    "description": "A virtual company of AI agents on your Mac, run from your phone. Claude Code, Codex and local models work in their own branches; a rules file decides what they may do alone, the re…",
    "slug": "shiioo",
    "status": "dev",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "p:aqueduct",
@@ -4243,7 +4342,7 @@
    "description": "A convention-first web framework for Gleam. Productive like Phoenix, explicit like Gleam, composable with Wisp and Lustre. Full-stack code generation, CRUD scaffolding, and a batte…",
    "slug": "refrakt",
    "status": "dev",
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "p:vela",
@@ -4254,7 +4353,7 @@
    "description": "No-downtime app deployment on bare metal. One binary. No containers. A self-hosted PaaS alternative to Heroku, Fly.io, Coolify, and Kamal. Built in Rust with zero-downtime deploys …",
    "slug": "vela",
    "status": "dev",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "p:broodwar-live",
@@ -4342,7 +4441,7 @@
    "description": "A societal simulation engine where LLM-powered agents form emergent civilizations. Each agent has a personality, needs, memories, and beliefs that can be wrong. You set the rules o…",
    "slug": "terrarium",
    "status": "dev",
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "p:hotaru",
@@ -4353,7 +4452,7 @@
    "description": "Simulated neuron cultures on a 60-electrode array play Pong in your browser, as in the DishBrain experiment. Feedback for hits and misses alone did not make them better. Input that…",
    "slug": "hotaru",
    "status": "live",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "p:kishi",
@@ -4375,7 +4474,7 @@
    "description": "Edge diagnostics for the modern web. An operator-grade CLI that performs comprehensive endpoint analysis in a single command. TLS inspection, HTTP protocol detection (HTTP/1.1, HTT…",
    "slug": "sango",
    "status": "dev",
-   "degree": 8
+   "degree": 9
   },
   {
    "id": "p:conflux",
@@ -4463,7 +4562,7 @@
    "description": "A local-first, AI-native second brain. Capture notes, links, and meetings, then find them again through wikilinks, backlinks, a graph view, and full-text search. Everything works o…",
    "slug": "kurumi",
    "status": "live",
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "p:paw-and-claw",
@@ -4772,7 +4871,7 @@
    "work_kind": "book",
    "year": 2019,
    "finished": "2023",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "w:crafting-interpreters",
@@ -4786,7 +4885,7 @@
    "work_kind": "book",
    "year": 2021,
    "finished": "2024",
-   "degree": 1
+   "degree": 2
   },
   {
    "id": "w:building-a-second-brain",
@@ -5383,7 +5482,7 @@
    "work_kind": "book",
    "year": 2012,
    "finished": "2012",
-   "degree": 4
+   "degree": 6
   },
   {
    "id": "w:erkenne-die-welt",
@@ -5495,7 +5594,7 @@
    "work_kind": "book",
    "year": 1973,
    "finished": "2024-12",
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "w:der-kult",
@@ -5747,7 +5846,7 @@
    "work_kind": "book",
    "year": 1964,
    "finished": "2010",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "w:psychological-types",
@@ -7113,7 +7212,7 @@
    "meta": "2 works in the reading log",
    "works": 2,
    "image": "https://raskell.io/images/people/c-g-jung.avif",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "u:graham-hancock",
@@ -7200,6 +7299,25 @@
    "degree": 3
   },
   {
+   "id": "u:ludwig-wittgenstein",
+   "kind": "author",
+   "label": "Ludwig Wittgenstein",
+   "url": "https://raskell.io/search/?q=Ludwig%20Wittgenstein",
+   "meta": "Person",
+   "works": 0,
+   "image": "https://raskell.io/images/people/ludwig-wittgenstein.avif",
+   "degree": 2
+  },
+  {
+   "id": "u:daniel-everett",
+   "kind": "author",
+   "label": "Daniel Everett",
+   "url": "https://raskell.io/search/?q=Daniel%20Everett&type=work",
+   "meta": "1 work in the reading log",
+   "works": 1,
+   "degree": 2
+  },
+  {
    "id": "u:arthur-schopenhauer",
    "kind": "author",
    "label": "Arthur Schopenhauer",
@@ -7208,16 +7326,6 @@
    "works": 1,
    "image": "https://raskell.io/images/people/arthur-schopenhauer.avif",
    "degree": 2
-  },
-  {
-   "id": "u:ludwig-wittgenstein",
-   "kind": "author",
-   "label": "Ludwig Wittgenstein",
-   "url": "https://raskell.io/search/?q=Ludwig%20Wittgenstein",
-   "meta": "Person",
-   "works": 0,
-   "image": "https://raskell.io/images/people/ludwig-wittgenstein.avif",
-   "degree": 1
   },
   {
    "id": "u:martin-heidegger",
@@ -7306,6 +7414,24 @@
    "meta": "Person",
    "works": 0,
    "image": "https://raskell.io/images/people/joe-rogan.avif",
+   "degree": 1
+  },
+  {
+   "id": "u:yukihiro-matsumoto",
+   "kind": "author",
+   "label": "Yukihiro Matsumoto",
+   "url": "https://raskell.io/search/?q=Yukihiro%20Matsumoto",
+   "meta": "Person",
+   "works": 0,
+   "degree": 1
+  },
+  {
+   "id": "u:jose-valim",
+   "kind": "author",
+   "label": "José Valim",
+   "url": "https://raskell.io/search/?q=Jos%C3%A9%20Valim",
+   "meta": "Person",
+   "works": 0,
    "degree": 1
   },
   {
@@ -8568,6 +8694,16 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/scripts/",
+   "target": "t:antiquity",
+   "rel": "about"
+  },
+  {
+   "source": "t:antiquity",
+   "target": "t:history",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/a-blueprint-for-the-static-web/",
    "target": "t:applied-security",
    "rel": "about"
@@ -8728,6 +8864,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/typefaces-i-build-with/",
+   "target": "t:basel",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/a-map-of-maps-of-people/",
    "target": "t:basel",
    "rel": "about"
@@ -8845,6 +8986,26 @@
   {
    "source": "t:bureaucracy",
    "target": "t:economics",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/notes/scripts/",
+   "target": "t:calligraphy",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/typefaces-i-build-with/",
+   "target": "t:calligraphy",
+   "rel": "about"
+  },
+  {
+   "source": "t:calligraphy",
+   "target": "t:typography",
+   "rel": "broader"
+  },
+  {
+   "source": "t:calligraphy",
+   "target": "t:writing-systems",
    "rel": "broader"
   },
   {
@@ -9046,6 +9207,21 @@
    "source": "a:/articles/review-how-life-works/",
    "target": "t:complex-systems",
    "rel": "about"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "t:constructed-languages",
+   "rel": "about"
+  },
+  {
+   "source": "t:constructed-languages",
+   "target": "t:languages",
+   "rel": "broader"
+  },
+  {
+   "source": "t:constructed-languages",
+   "target": "t:programming-languages",
+   "rel": "broader"
   },
   {
    "source": "a:/articles/the-spec-the-agent-does-not-write/",
@@ -9338,6 +9514,16 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/typefaces-i-build-with/",
+   "target": "t:design",
+   "rel": "about"
+  },
+  {
+   "source": "t:design",
+   "target": "t:culture",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/your-agents-are-a-cluster/",
    "target": "t:determinism",
    "rel": "about"
@@ -9543,6 +9729,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/scripts/",
+   "target": "t:east-asia",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/seven-languages-unevenly/",
    "target": "t:east-asia",
    "rel": "about"
@@ -9675,6 +9866,11 @@
   {
    "source": "a:/articles/looking-back-on-2025/",
    "target": "t:edge-systems",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "t:elixir",
    "rel": "about"
   },
   {
@@ -10653,6 +10849,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "t:haskell",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-h-in-raskell/",
    "target": "t:haskell",
    "rel": "about"
@@ -11298,6 +11499,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "t:language",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/intelligence-is-compression/",
    "target": "t:language",
    "rel": "about"
@@ -11433,6 +11639,21 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "t:linguistics",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "t:linguistics",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/scripts/",
+   "target": "t:linguistics",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/seven-languages-unevenly/",
    "target": "t:linguistics",
    "rel": "about"
@@ -11516,6 +11737,11 @@
    "source": "t:local-first",
    "target": "t:distributed-systems",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "t:machine-learning",
+   "rel": "about"
   },
   {
    "source": "a:/notes/the-model-goes-to-whoever-sees-the-road/",
@@ -12068,6 +12294,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "t:philosophy",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/people-who-shaped-how-i-think/",
    "target": "t:philosophy",
    "rel": "about"
@@ -12303,6 +12534,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "t:programming-languages",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/what-i-use/",
    "target": "t:programming-languages",
    "rel": "about"
@@ -12411,6 +12647,11 @@
    "source": "t:provenance",
    "target": "t:applied-security",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "t:psychology",
+   "rel": "about"
   },
   {
    "source": "a:/notes/people-who-shaped-how-i-think/",
@@ -12858,12 +13099,32 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "t:self-portrait",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/own-the-source-rent-the-sinks/",
    "target": "t:self-portrait",
    "rel": "about"
   },
   {
    "source": "a:/notes/people-who-shaped-how-i-think/",
+   "target": "t:self-portrait",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "t:self-portrait",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/scripts/",
+   "target": "t:self-portrait",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/typefaces-i-build-with/",
    "target": "t:self-portrait",
    "rel": "about"
   },
@@ -12935,6 +13196,21 @@
   {
    "source": "a:/articles/notes-from-rsac-2026/",
    "target": "t:semiconductors",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "t:semiotics",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "t:semiotics",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/scripts/",
+   "target": "t:semiotics",
    "rel": "about"
   },
   {
@@ -13513,6 +13789,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/typefaces-i-build-with/",
+   "target": "t:typography",
+   "rel": "about"
+  },
+  {
+   "source": "t:typography",
+   "target": "t:design",
+   "rel": "broader"
+  },
+  {
+   "source": "t:typography",
+   "target": "t:writing-systems",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/where-i-feel-at-home/",
    "target": "t:united-states",
    "rel": "about"
@@ -13643,6 +13934,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/scripts/",
+   "target": "t:writing-systems",
+   "rel": "about"
+  },
+  {
+   "source": "t:writing-systems",
+   "target": "t:linguistics",
+   "rel": "broader"
+  },
+  {
+   "source": "t:writing-systems",
+   "target": "t:semiotics",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/a-blueprint-for-the-static-web/",
    "target": "t:zola",
    "rel": "about"
@@ -13665,11 +13971,6 @@
   {
    "source": "t:anarchism",
    "target": "t:philosophy",
-   "rel": "broader"
-  },
-  {
-   "source": "t:antiquity",
-   "target": "t:history",
    "rel": "broader"
   },
   {
@@ -15308,6 +15609,26 @@
    "rel": "links_to"
   },
   {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "a:/articles/the-web-was-the-training-set/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "a:/articles/what-an-agent-actually-is/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "a:/notes/people-who-shaped-how-i-think/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "a:/notes/seven-languages-unevenly/",
+   "rel": "links_to"
+  },
+  {
    "source": "a:/notes/own-the-source-rent-the-sinks/",
    "target": "a:/articles/context-is-king/",
    "rel": "links_to"
@@ -15385,6 +15706,56 @@
   {
    "source": "a:/notes/people-who-shaped-how-i-think/",
    "target": "a:/notes/bureaucracy-separates-people-from-consequences/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "a:/articles/what-an-agent-actually-is/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "a:/articles/what-comes-after-the-last-programming-language/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "a:/articles/all-beginning-is-haskell/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "a:/notes/language-as-a-lens/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "a:/notes/what-i-use/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/scripts/",
+   "target": "a:/notes/language-as-a-lens/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/scripts/",
+   "target": "a:/notes/seven-languages-unevenly/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/typefaces-i-build-with/",
+   "target": "a:/notes/own-the-source-rent-the-sinks/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/typefaces-i-build-with/",
+   "target": "a:/notes/programming-languages-are-languages/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/typefaces-i-build-with/",
+   "target": "a:/notes/scripts/",
    "rel": "links_to"
   },
   {
@@ -16858,6 +17229,11 @@
    "rel": "mentions"
   },
   {
+   "source": "a:/notes/typefaces-i-build-with/",
+   "target": "p:shiioo",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/talks/iat-13-basel/",
    "target": "p:shiioo",
    "rel": "mentions"
@@ -16908,6 +17284,11 @@
    "rel": "mentions"
   },
   {
+   "source": "a:/notes/typefaces-i-build-with/",
+   "target": "p:refrakt",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/talks/iat-13-basel/",
    "target": "p:refrakt",
    "rel": "mentions"
@@ -16924,6 +17305,11 @@
   },
   {
    "source": "a:/articles/mise-ate-my-makefile/",
+   "target": "p:vela",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/notes/typefaces-i-build-with/",
    "target": "p:vela",
    "rel": "mentions"
   },
@@ -17018,6 +17404,11 @@
    "rel": "mentions"
   },
   {
+   "source": "a:/notes/typefaces-i-build-with/",
+   "target": "p:terrarium",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/talks/iat-13-basel/",
    "target": "p:terrarium",
    "rel": "mentions"
@@ -17039,6 +17430,11 @@
   },
   {
    "source": "a:/articles/learning-to-play/",
+   "target": "p:hotaru",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/notes/typefaces-i-build-with/",
    "target": "p:hotaru",
    "rel": "mentions"
   },
@@ -17109,6 +17505,11 @@
   },
   {
    "source": "a:/articles/mise-ate-my-makefile/",
+   "target": "p:sango",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/notes/typefaces-i-build-with/",
    "target": "p:sango",
    "rel": "mentions"
   },
@@ -17229,6 +17630,11 @@
   },
   {
    "source": "a:/notes/own-the-source-rent-the-sinks/",
+   "target": "p:kurumi",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/notes/typefaces-i-build-with/",
    "target": "p:kurumi",
    "rel": "mentions"
   },
@@ -18258,6 +18664,21 @@
    "rel": "in_group"
   },
   {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "u:ludwig-wittgenstein",
+   "rel": "names"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "u:daniel-everett",
+   "rel": "names"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "u:c-g-jung",
+   "rel": "names"
+  },
+  {
    "source": "a:/notes/people-who-shaped-how-i-think/",
    "target": "u:arthur-schopenhauer",
    "rel": "names"
@@ -18360,6 +18781,16 @@
   {
    "source": "a:/notes/people-who-shaped-how-i-think/",
    "target": "u:joe-rogan",
+   "rel": "names"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "u:yukihiro-matsumoto",
+   "rel": "names"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "u:jose-valim",
    "rel": "names"
   },
   {
@@ -19063,9 +19494,19 @@
    "rel": "discusses"
   },
   {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "w:elixir-in-action",
+   "rel": "discusses"
+  },
+  {
    "source": "w:crafting-interpreters",
    "target": "t:compilers",
    "rel": "about"
+  },
+  {
+   "source": "a:/notes/programming-languages-are-languages/",
+   "target": "w:crafting-interpreters",
+   "rel": "discusses"
   },
   {
    "source": "w:building-a-second-brain",
@@ -20373,6 +20814,16 @@
    "rel": "about"
   },
   {
+   "source": "w:language-the-cultural-tool",
+   "target": "u:daniel-everett",
+   "rel": "by"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "w:language-the-cultural-tool",
+   "rel": "discusses"
+  },
+  {
    "source": "w:erkenne-die-welt",
    "target": "t:philosophy",
    "rel": "about"
@@ -20656,6 +21107,11 @@
    "source": "w:ancient-egyptian-literature",
    "target": "t:antiquity",
    "rel": "about"
+  },
+  {
+   "source": "a:/notes/scripts/",
+   "target": "w:ancient-egyptian-literature",
+   "rel": "discusses"
   },
   {
    "source": "w:der-kult",
@@ -21101,6 +21557,11 @@
    "source": "w:man-and-his-symbols",
    "target": "u:jolande-jacobi",
    "rel": "by"
+  },
+  {
+   "source": "a:/notes/language-as-a-lens/",
+   "target": "w:man-and-his-symbols",
+   "rel": "discusses"
   },
   {
    "source": "a:/notes/people-who-shaped-how-i-think/",
