@@ -30,6 +30,7 @@ Biology and medicine: how living systems work, and how we learn to measure, mode
 
 ## Notes
 
+- [Basel, at home on the Rhine](https://raskell.io/notes/basel.md) (2026-12-11): The city I am from and still choose: the river, paper and print, silk and dye, the thinkers, the meetings that changed the world, and Termina.
 - [The atom, the bit, and the gene](https://raskell.io/notes/the-atom-the-bit-and-the-gene.md) (2026-11-14): Walter Isaacson sees three revolutions: physics, information, and now life science. I agree, and I think the third has barely begun.
 - [How CRISPR works](https://raskell.io/notes/how-crispr-works.md) (2026-11-14): Bacteria keep mug shots of the viruses that attacked them, and Cas9 uses them to cut. A 3D model to step through, from the discovery to the tool.
 - [Beautiful, and useful](https://raskell.io/notes/beautiful-and-useful.md) (2026-11-14): Isaacson sets curiosity-driven science against applied work. I am on the side that builds, and I think the two need each other more than the split suggests.

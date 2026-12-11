@@ -31,7 +31,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let energy = 3;
   let target = null;
   let sleeping = false;
-  let feedingTimer;
   let visit = 0;
   let ownsFullscreen = false;
 
@@ -146,13 +145,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function feed() {
     setSleeping(false);
     actor.lastActive = performance.now();
-    actor.play("idle");
-    actor.wave(true);
+    actor.play("feed");
+    if (!actor.data) actor.load();
     setEnergy(energy + 1);
     message.textContent = T("The tanuki takes the berry in both paws.");
-    clearTimeout(feedingTimer);
-    dialog.classList.add("is-feeding");
-    feedingTimer = setTimeout(() => dialog.classList.remove("is-feeding"), 850);
   }
 
   function rest() {
@@ -217,8 +213,6 @@ document.addEventListener("DOMContentLoaded", () => {
   dialog.addEventListener("close", () => {
     ++visit;
     actor.stop();
-    clearTimeout(feedingTimer);
-    dialog.classList.remove("is-feeding");
     document.documentElement.classList.remove("clearing-open");
     if (ownsFullscreen) leaveNative();
     ownsFullscreen = false;

@@ -2,7 +2,7 @@
 title: "Art history"
 kind: topic
 topic_kind: domain
-url: https://raskell.io/tags#art-history
+url: https://raskell.io/tags/art-history/
 graph_id: t:art-history
 broader: [history]
 narrower: [architecture]
@@ -21,6 +21,10 @@ How people have made pictures, sculpture and buildings, from cave paintings to t
 ## Narrower topics
 
 - [Architecture](https://raskell.io/tags/architecture.md): Buildings and the cities they make: monuments of the ancient world, planned capitals, and what built form says about the people behind it.
+
+## Notes
+
+- [Basel, at home on the Rhine](https://raskell.io/notes/basel.md) (2026-12-11): The city I am from and still choose: the river, paper and print, silk and dye, the thinkers, the meetings that changed the world, and Termina.
 
 ## Reading
 

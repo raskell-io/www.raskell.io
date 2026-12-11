@@ -165,10 +165,11 @@
       const elapsed = now - this.since;
       const form = this.data.forms[this.formIndex];
       const name = this.changing ? this.mode + "-" + form : this.character + "-" + this.mode;
+      const clip = this.data.clips[name];
 
-      if (motion.matches) {
-        const clip = this.data.clips[this.changing ? "costume-" + form : this.character + (this.asleep ? "-sleep" : "-idle")];
-        this.draw(clip.sheet, clip.frames[0]);
+      if (motion.matches && clip?.still === undefined) {
+        const pose = this.data.clips[this.changing ? "costume-" + form : this.character + (this.asleep ? "-sleep" : "-idle")];
+        this.draw(pose.sheet, pose.frames[0]);
         if (this.changing && !this.holdDisguise) {
           if (elapsed >= 2800) return this.play("idle");
           this.timer = setTimeout(this.render, 2800 - elapsed);
@@ -201,13 +202,18 @@
       if (this.mode === "talk" && now >= this.talkUntil) return this.play("idle");
       if (this.mode === "costume" && !this.holdDisguise && elapsed >= 2800) return this.play("outof");
 
-      const clip = this.data.clips[name];
       const duration = clip.ms.reduce((sum, ms) => sum + ms, 0);
       const loop = ["idle", "sleep", "talk", "costume"].includes(this.mode);
       if (!loop && elapsed >= duration) {
         if (this.mode === "into") return this.play("costume");
         if (this.mode === "doze") return this.play("sleep");
         return this.play("idle");
+      }
+      if (motion.matches) {
+        // Hold the designated pose for this one-shot action, then return to idle on its normal deadline.
+        this.draw(clip.sheet, clip.frames[clip.still]);
+        this.timer = setTimeout(this.render, Math.ceil(duration - elapsed));
+        return;
       }
       let offset = elapsed % duration;
       let index = 0;
