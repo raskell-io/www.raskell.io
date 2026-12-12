@@ -4,7 +4,8 @@ date = 2026-11-23
 description = "My twenty-five greatest films of all time as one chart, from Eyes Wide Shut to Lost in Translation."
 
 [taxonomies]
-tags = ["goat", "films", "science-fiction", "culture", "self-portrait"]
+tags = ["goat", "films", "science-fiction", "culture"]
+categories = ["self-portrait"]
 +++
 
 These are my twenty-five GOAT films, as one chart. The first five are in order and the rest are not. Pick a poster to see the film.

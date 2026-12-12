@@ -4,7 +4,8 @@ date = 2026-12-10
 description = "From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use."
 
 [taxonomies]
-tags = ["self-portrait", "developer-tooling", "programming-languages", "oss", "ai-engineering"]
+tags = ["developer-tooling", "programming-languages", "oss", "ai-engineering"]
+categories = ["self-portrait"]
 +++
 
 Many developers keep a page listing the tools they use. Mine needs a little history first, because the tools only make sense next to the ones they replaced. It carries a date, December 2026, since it keeps changing. How I work with all of it is told in [How I Work These Days](@/articles/how-i-work-these-days.md); this is the inventory.

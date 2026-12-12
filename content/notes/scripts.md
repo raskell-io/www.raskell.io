@@ -4,7 +4,7 @@ date = 2026-12-11
 description = "Writing systems as some of the finest things people have made: cuneiform, hieroglyphs, oracle bones, Hangul, Mongolian, and the Voynich manuscript."
 
 [taxonomies]
-tags = ["writing-systems", "calligraphy", "semiotics", "antiquity", "east-asia", "linguistics", "self-portrait"]
+tags = ["writing-systems", "calligraphy", "semiotics", "antiquity", "east-asia", "linguistics"]
 
 [extra]
 author = "Raffael"

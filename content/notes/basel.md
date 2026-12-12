@@ -4,7 +4,8 @@ date = 2026-12-11
 description = "The city I am from and still choose: the river, paper and print, silk and dye, the thinkers, the meetings that changed the world, and Termina."
 
 [taxonomies]
-tags = ["basel", "cities", "history", "life-sciences", "art-history", "self-portrait"]
+tags = ["basel", "cities", "history", "life-sciences", "art-history"]
+categories = ["self-portrait"]
 
 [extra]
 author = "Raffael"

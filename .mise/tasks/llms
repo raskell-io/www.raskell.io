@@ -373,9 +373,15 @@ def vocabulary():
             cur = {"slug": m.group(1), "broader": []}
             entries.append(cur)
             continue
-        m = re.match(r'^(name|kind|description)\s*=\s*"(.*)"\s*$', line)
+        m = re.match(r'^(name|kind|description|origin|first_used|page|credit|credit_title|credit_url)\s*=\s*"(.*)"\s*$', line)
         if cur and m:
             cur[m.group(1)] = m.group(2)
+        m = re.match(r"^credit_year\s*=\s*(\d{4})", line)
+        if cur and m:
+            cur["credit_year"] = m.group(1)
+        m = re.match(r"^aliases\s*=\s*\[(.*)\]", line)
+        if cur and m:
+            cur["aliases"] = re.findall(r'"([^"]+)"', m.group(1))
         m = re.match(r"^broader\s*=\s*\[(.*)\]", line)
         if cur and m:
             cur["broader"] = re.findall(r'"([^"]+)"', m.group(1))
@@ -417,7 +423,7 @@ lines = [
     "- [About](%s/about/): who %s is, what he works on, and how to reach him" % (BASE, AUTHOR.split()[0]),
     "- [Start here](%s/start-here/): curated reading tracks through the archive" % BASE,
     "- [Map](%s/map/): every article, note, topic, series, and project as one graph; machine-readable at [map.json](%s/map.json) (typed, directed links; [schema](%s/map.schema.json))" % (BASE, BASE, BASE),
-    *(["- [MCP server](%s): connect an agent (Streamable HTTP, read-only, no authentication); tools: search and fetch (for ChatGPT connectors and deep research), search_site, get_page_markdown, list_topics, get_topic, get_connections, find_path, list_reading, list_datasets, find_links, get_site_index" % MCP_URL] if MCP_URL else []),
+    *(["- [MCP server](%s): connect an agent (Streamable HTTP, read-only, no authentication); tools: search and fetch (for ChatGPT connectors and deep research), search_site, get_page_markdown, list_topics, get_topic, define_term, get_connections, find_path, list_reading, list_datasets, find_links, get_site_index" % MCP_URL] if MCP_URL else []),
     "- [Topics](%s/tags/): the topic vocabulary; as data at [tags.json](%s/tags.json) and SKOS [tags.skos.jsonld](%s/tags.skos.jsonld); each topic as Markdown at %s/tags/<slug>.md" % (BASE, BASE, BASE, BASE),
     "- [All writing in full](%s/llms-full.txt): every article and note in one Markdown file, newest first" % BASE,
     "- [Notes](%s/notes/): short notes that sit between the articles" % BASE,
@@ -613,6 +619,33 @@ if top:
     lines.append("")
 
 vocab = vocabulary()
+# The lexicon: topics that are terms (origin coined, sharpened, or adopted), with their history; the same as
+# /lexicon/ and the `term` field of tags.json. Pages are found by their path under content/ ("notes/x.md").
+by_path = {"%s/%s.md" % (a["section"], a["slug"]): a for a in articles + notes + talks}
+terms = [v for v in vocab if v.get("origin")]
+if terms:
+    lines += ["## Lexicon", "", "Terms used on this site, with where each comes from: coined here (no earlier use found when "
+              "it was named), sharpened here (named by someone else, defined here in my own words), or adopted (used as "
+              "its author meant it). The page: %s/lexicon/" % BASE, ""]
+    for origin, title in (("coined", "Coined here"), ("sharpened", "Sharpened here"), ("adopted", "Adopted")):
+        group = sorted((v for v in terms if v["origin"] == origin), key=lambda v: v.get("name", "").lower())
+        if not group:
+            continue
+        lines += ["### %s" % title, ""]
+        for v in group:
+            fu, dp = by_path.get(v.get("first_used", "")), by_path.get(v.get("page", ""))
+            parts = ["- [%s](%s/tags/%s/)" % (v.get("name"), BASE, v["slug"])]
+            if v.get("aliases"):
+                parts.append(" (also %s)" % ", ".join(v["aliases"]))
+            parts.append(": %s" % v.get("description", ""))
+            if origin != "coined" and v.get("credit"):
+                parts.append(" Named by %s%s%s." % (v["credit"], " (%s)" % v["credit_year"] if v.get("credit_year") else "", ", %s" % v["credit_url"] if v.get("credit_url") else ""))
+            if fu:
+                parts.append(" First used here in [%s](%s) (%s)." % (fu["title"], fu["md"], fu["date"]))
+            if dp:
+                parts.append(" Explained in [%s](%s)." % (dp["title"], dp["md"]))
+            lines.append("".join(parts))
+        lines.append("")
 if vocab:
     names = {v["slug"]: v.get("name", v["slug"]) for v in vocab}
     lines += ["## Topics", "", "The topic vocabulary every page is filed under, with broader topics in brackets. "
@@ -752,12 +785,13 @@ if TRANSLATED:
             open("static/%s/llms-full.txt" % code, "w").write("\n".join(full_l))
 
 lines += ["## For agents", "",
-          *(["- MCP server: %s (Streamable HTTP, read-only, no authentication): search and fetch (the pair ChatGPT connectors and deep research use), search_site, get_page_markdown, list_topics, get_topic, get_connections, find_path, list_reading, list_datasets, find_links, get_site_index" % MCP_URL] if MCP_URL else []),
+          *(["- MCP server: %s (Streamable HTTP, read-only, no authentication): search and fetch (the pair ChatGPT connectors and deep research use), search_site, get_page_markdown, list_topics, get_topic, define_term, get_connections, find_path, list_reading, list_datasets, find_links, get_site_index" % MCP_URL] if MCP_URL else []),
           "- Each article and note as Markdown: its URL with `.md` instead of the trailing slash, e.g. %s/articles/the-model-is-a-dependency.md" % BASE,
           "- Each talk as Markdown too, e.g. %s/talks/iat-13-basel.md" % BASE,
           "- Each translated article as Markdown in its language, e.g. %s/zh/articles/the-river-and-the-canal.md (see Translations)" % BASE,
           "- [map.json](%s/map.json): the site graph (articles, notes, talks, topics with definitions, series, categories, works from the reading log, projects, and their typed, directed links: about, broader, links_to, reviews, discusses, mentions, ...); schema at [map.schema.json](%s/map.schema.json)" % (BASE, BASE),
           "- Each topic as Markdown: %s/tags/<slug>.md (definition, broader and narrower topics, everything filed under it); the vocabulary as [tags.json](%s/tags.json) and as SKOS JSON-LD, [tags.skos.jsonld](%s/tags.skos.jsonld), with Chinese and Korean labels" % (BASE, BASE, BASE),
+          "- The lexicon, %s/lexicon/: the terms of the vocabulary with their history (coined here, sharpened here, or adopted, who named each, its first use here, and the page that explains it); the same in tags.json (`term`), in SKOS (skos:historyNote, skos:altLabel, dct:creator, rdfs:isDefinedBy), and under Lexicon above" % BASE,
           "- [garden.json](%s/garden.json): the search index as data: every article, review, note, talk, work, project, topic, and cited link, with kinds, topics, and dates" % BASE,
           "- [links.json](%s/links.json): every external link the writing cites, with the pages that cite it and whether it is a reference" % BASE,
           "- [reading.json](%s/reading.json): the reading log, with status, dates, ratings, and reviews" % BASE,
@@ -767,7 +801,7 @@ lines += ["## For agents", "",
           "- Search as a URL: %s/search/?q={query}&type={article|review|note|talk|dataset|work|project|photo|radar|topic|link}" % BASE,
           "- [api-catalog](%s/.well-known/api-catalog): RFC 9727 discovery of the machine-readable files" % BASE,
           "- Feeds: [RSS](%s/rss.xml), [Atom](%s/atom.xml), [articles](%s/articles/rss.xml), [notes](%s/notes/rss.xml), [reviews](%s/categories/reviews/rss.xml), [talks](%s/talks/rss.xml)" % (BASE, BASE, BASE, BASE, BASE, BASE),
-          "- In the browser: WebMCP tools (search_site, list_reading, list_datasets, find_links, get_current_page, get_page_markdown, get_site_index, list_topics, get_connections, cite_current_page, open_page) register when an agent exposes `document.modelContext`.",
+          "- In the browser: WebMCP tools (search_site, list_reading, list_datasets, find_links, get_current_page, get_page_markdown, get_site_index, list_topics, define_term, get_connections, cite_current_page, open_page) register when an agent exposes `document.modelContext`.",
           "- No authentication, no rate limits ([auth.md](%s/.well-known/auth.md)). Crawling for search, answers, and training is welcome (robots.txt Content-Signal)." % BASE,
           ""]
 lines += ["## Optional", "",

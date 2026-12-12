@@ -76,7 +76,7 @@ og_home_meta = "Raffael Schneider · Basel"
 series_descriptions = { "the-agent-platform-handbook" = "Building an agent platform from first principles, one working piece of TypeScript per part.", "learning-to-play" = "How game-playing programs learn, shown on chess, shogi and Go with Kishi: three engines in Rust, trained by self-play on one laptop, measured against engines you can download." }
 # Categories are forms of writing (topics say what a page is about). Every category used in content must be
 # described here; `mise run tags-check` enforces it. Reviews: pages with extra.review, and only those.
-categories_descriptions = { "reviews" = "Reviews of books, papers, and long articles from the reading log: what the work argues, where I was persuaded, and what I made of it." }
+categories_descriptions = { "reviews" = "Reviews of books, papers, and long articles from the reading log: what the work argues, where I was persuaded, and what I made of it.", "self-portrait" = "Pages in which I describe myself rather than my work: where I feel at home, what I use, the people and languages that shaped me, the games, films, and novels I rate above all others. Unlike other notes, I keep them up to date." }
 categories_deck = "Forms of writing on this site, alongside the topics they cover."
 og_locale = "en_US"
 scheme_toggle = true
@@ -111,11 +111,13 @@ search = "@/search.md"
 reading_data = "data/reading.toml"
 graph_sections = ["articles", "notes", "talks", "data"]
 tag_data = "data/tags.toml"
+# The header: the stream (articles), the garden (notes, the map), the work, and the person. Apps and Speaking live in
+# the footer's Work column, Reading, Topics, and the rest in its Explore column and in the search dialog.
 nav = [
   { name = "Articles", url = "@/articles/_index.md" },
+  { name = "Notes", url = "@/notes/_index.md" },
+  { name = "Map", url = "@/map.md" },
   { name = "Projects", url = "@/projects/_index.md" },
-  { name = "Apps", url = "@/apps/_index.md" },
-  { name = "Speaking", url = "@/speaking.md" },
   { name = "About", url = "@/about.md" },
 ]
 # The search dialog's doors into the site, shown before anything is typed (icon: a kind icon of the theme).
@@ -129,6 +131,7 @@ search_links = [
   { name = "Projects", url = "@/projects/_index.md", icon = "project" },
   { name = "Map", url = "@/map.md", icon = "link" },
   { name = "Topics", url = "/tags", icon = "topic" },
+  { name = "Lexicon", url = "@/lexicon.md", icon = "topic" },
   { name = "Gallery", url = "@/gallery.md", icon = "photo" },
   { name = "Radar", url = "@/radar.md", icon = "radar" },
   { name = "Data", url = "@/data/_index.md", icon = "dataset" },
@@ -139,6 +142,7 @@ explore = [
   { name = "Invest", url = "@/invest.md" },
   { name = "Map", url = "@/map.md" },
   { name = "Topics", url = "/tags" },
+  { name = "Lexicon", url = "@/lexicon.md" },
   { name = "Notes", url = "@/notes/_index.md" },
   { name = "Reading", url = "@/reading.md" },
   { name = "Gallery", url = "@/gallery.md" },
@@ -183,6 +187,7 @@ footer_columns = [
       { name = "Map", url = "@/map.md" },
       { name = "Ontology", url = "@/ontology.md" },
       { name = "Topics", url = "/tags" },
+      { name = "Lexicon", url = "@/lexicon.md" },
       { name = "Series", url = "/series" },
       { name = "Reading", url = "@/reading.md" },
       { name = "Gallery", url = "@/gallery.md" },
@@ -249,6 +254,10 @@ taxonomies = []
 
 # Interface text per language: labels map the English text to its translation (anything missing stays in
 # English); footer_about and tagline replace the footer's introduction.
+# English labels: only where the English shown should differ from the text a template builds (a category slug title-cased).
+[extra.seijaku.i18n.en.labels]
+"Self Portrait" = "Self-portrait"
+
 [extra.seijaku.i18n.zh]
 keywords = "平台自动化, 边缘系统, 应用安全, 开放标准, Rust, DevOps, 基础设施"
 tagline = "(由 Raffael 整理的网络空间)"
@@ -368,6 +377,29 @@ Raskell 是我在网络上的一角，也是通往我所构建的一切的入口
 "Notes" = "笔记"
 "Reading" = "阅读"
 "Reviews" = "书评"
+"Self Portrait" = "自画像"
+"Lexicon" = "术语"
+"Coined here" = "本站创造"
+"Sharpened here" = "本站精确化"
+"Adopted" = "沿用"
+"A term coined on this site, first used in {page} on {date}." = "本站创造的术语，首次用于 {page}（{date}）。"
+"Named by {credit} in {year}; the definition above is mine." = "由 {credit} 于 {year} 年命名；上面的定义是我自己的。"
+"A term from {credit} ({year}), used here as they meant it." = "来自 {credit}（{year}）的术语，本站按其原意使用。"
+"First used here in {page} on {date}." = "本站首次用于 {page}（{date}）。"
+"Also called {aliases}." = "又称 {aliases}。"
+"Read the full explanation" = "阅读完整解释"
+"{n} terms" = "{n} 个术语"
+"No terms yet." = "还没有术语。"
+"1 page filed under it" = "归在其下的页面：1 篇"
+"{n} pages filed under it" = "归在其下的页面：{n} 篇"
+"Terms I named. Each was searched for before it was called mine, and no earlier use in this sense turned up." = "我命名的术语。每一个在被称为我的之前都经过检索，没有找到此义上更早的用法。"
+"Terms someone else named, which I use with a definition of my own. The credit goes to whoever named them." = "由别人命名、我用自己的定义来使用的术语。功劳归于命名者。"
+"Terms from others that I use as they meant them, with where they come from." = "来自他人、我按其原意使用的术语，并注明出处。"
+"Explained in" = "解释于"
+"Explains" = "解释"
+"First used in" = "首次用于"
+"First use of" = "首次使用"
+"Pages in which I describe myself rather than my work: where I feel at home, what I use, the people and languages that shaped me, the games, films, and novels I rate above all others. Unlike other notes, I keep them up to date." = "描写我自己而非我的工作的页面：我在哪里感到如家，我用什么，塑造了我的人和语言，以及我评价最高的游戏、电影和小说。与其他笔记不同，这些页面我会持续更新。"
 "Talks" = "演讲稿"
 "Data" = "数据"
 "Dataset" = "数据集"
@@ -878,6 +910,29 @@ Raskell은 웹 위의 제 작은 공간이자, 제가 만드는 모든 것으로
 "Notes" = "노트"
 "Reading" = "독서"
 "Reviews" = "서평"
+"Self Portrait" = "자화상"
+"Lexicon" = "용어집"
+"Coined here" = "여기서 만든 용어"
+"Sharpened here" = "여기서 다듬은 용어"
+"Adopted" = "가져온 용어"
+"A term coined on this site, first used in {page} on {date}." = "이 사이트에서 만든 용어로, {date} {page}에서 처음 썼습니다."
+"Named by {credit} in {year}; the definition above is mine." = "{year}년 {credit}이(가) 이름 붙였으며, 위의 정의는 제 것입니다."
+"A term from {credit} ({year}), used here as they meant it." = "{credit}({year})의 용어로, 여기서는 원래 뜻대로 씁니다."
+"First used here in {page} on {date}." = "이 사이트에서는 {date} {page}에서 처음 썼습니다."
+"Also called {aliases}." = "다른 이름: {aliases}."
+"Read the full explanation" = "자세한 설명 읽기"
+"{n} terms" = "용어 {n}개"
+"No terms yet." = "아직 용어가 없습니다."
+"1 page filed under it" = "이 용어로 분류된 페이지 1개"
+"{n} pages filed under it" = "이 용어로 분류된 페이지 {n}개"
+"Terms I named. Each was searched for before it was called mine, and no earlier use in this sense turned up." = "제가 이름 붙인 용어입니다. 제 것이라고 부르기 전에 모두 검색해 보았고, 이 뜻으로 쓰인 더 이른 용례는 나오지 않았습니다."
+"Terms someone else named, which I use with a definition of my own. The credit goes to whoever named them." = "다른 사람이 이름 붙였고 제가 제 정의로 쓰는 용어입니다. 공은 이름 붙인 사람에게 돌아갑니다."
+"Terms from others that I use as they meant them, with where they come from." = "다른 사람의 용어를 원래 뜻대로 쓰며, 출처를 함께 적습니다."
+"Explained in" = "설명하는 글"
+"Explains" = "설명하는 용어"
+"First used in" = "처음 쓴 글"
+"First use of" = "처음 쓴 용어"
+"Pages in which I describe myself rather than my work: where I feel at home, what I use, the people and languages that shaped me, the games, films, and novels I rate above all others. Unlike other notes, I keep them up to date." = "제 일보다 저 자신을 묘사하는 페이지입니다. 제가 집처럼 느끼는 곳, 제가 쓰는 것, 저를 만든 사람들과 언어, 그리고 제가 무엇보다 높이 평가하는 게임, 영화, 소설입니다. 다른 노트와 달리 이 페이지들은 계속 갱신합니다."
 "Talks" = "발표 자료"
 "Data" = "데이터"
 "Dataset" = "데이터셋"

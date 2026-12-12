@@ -145,10 +145,9 @@
       "inLanguage": {{ ld_tag | json_encode | safe }},
       "author": { "@id": {{ id_person | json_encode | safe }} },
       "publisher": { "@id": {{ id_person | json_encode | safe }} },
-      "datePublished": {{ page.date | date(format="%Y-%m-%dT00:00:00+00:00") | json_encode | safe }}
-      {%- if page.updated %},
-      "dateModified": {{ page.updated | date(format="%Y-%m-%dT00:00:00+00:00") | json_encode | safe }}
-      {%- endif %}
+      "datePublished": {{ page.date | date(format="%Y-%m-%dT00:00:00+00:00") | json_encode | safe }},
+      {#- Always stated, so an agent can tell how current a page is: the last `updated`, else the date it went up. -#}
+      "dateModified": {{ page.updated | default(value=page.date) | date(format="%Y-%m-%dT00:00:00+00:00") | json_encode | safe }}
       {%- if ptags %},
       "keywords": {% set_global kw = [] %}{% for t in ptags %}{% if tagnames and t in tagnames and tagnames[t].name %}{% set_global kw = kw | concat(with=tagnames[t].name) %}{% elif tagdata and t in tagdata %}{% set_global kw = kw | concat(with=tagdata[t].name) %}{% else %}{% set_global kw = kw | concat(with=t) %}{% endif %}{% endfor %}{{ kw | join(sep=", ") | json_encode | safe }}
       {%- endif %}
@@ -182,8 +181,11 @@
       {%- if psec == "articles" and page.reading_time %},
       "timeRequired": "PT{{ page.reading_time }}M"
       {%- endif %}
-      {%- if ptags %},
-      "about": [{% for t in ptags %}{% if lpre %}{% set turl = base ~ "/" ~ lpre ~ "tags/" ~ t ~ "/" %}{% else %}{% set turl = get_taxonomy_url(kind="tags", name=t) %}{% endif %}{ "@type": "DefinedTerm", "@id": {{ turl | json_encode | safe }}, "name": {% if tagnames and t in tagnames and tagnames[t].name %}{{ tagnames[t].name | json_encode | safe }}{% elif tagdata and t in tagdata %}{{ tagdata[t].name | json_encode | safe }}{% else %}{{ t | json_encode | safe }}{% endif %}, "termCode": {{ t | json_encode | safe }}, "inDefinedTermSet": { "@id": {{ id_termset | json_encode | safe }} } }{% if not loop.last %}, {% endif %}{% endfor %}]
+      {#- A self-portrait page is about me, not only by me: the Person comes first in `about`, so an agent asked who I am
+          finds the pages I keep for that question. A translation takes its categories from the original. -#}
+      {%- if ldsrc %}{% set pcats = ldsrc.taxonomies.categories | default(value=[]) %}{% else %}{% set pcats = page.taxonomies.categories | default(value=[]) %}{% endif %}
+      {%- if ptags or "self-portrait" in pcats %},
+      "about": [{% if "self-portrait" in pcats %}{ "@id": {{ id_person | json_encode | safe }} }{% if ptags %}, {% endif %}{% endif %}{% for t in ptags %}{% if lpre %}{% set turl = base ~ "/" ~ lpre ~ "tags/" ~ t ~ "/" %}{% else %}{% set turl = get_taxonomy_url(kind="tags", name=t) %}{% endif %}{ "@type": "DefinedTerm", "@id": {{ turl | json_encode | safe }}, "name": {% if tagnames and t in tagnames and tagnames[t].name %}{{ tagnames[t].name | json_encode | safe }}{% elif tagdata and t in tagdata %}{{ tagdata[t].name | json_encode | safe }}{% else %}{{ t | json_encode | safe }}{% endif %}, "termCode": {{ t | json_encode | safe }}, "inDefinedTermSet": { "@id": {{ id_termset | json_encode | safe }} } }{% if not loop.last %}, {% endif %}{% endfor %}]
       {%- endif %}
       {%- if page.extra.og_image %},
       "image": {{ get_url(path=page.extra.og_image) | json_encode | safe }}
@@ -316,7 +318,27 @@
       "termCode": {{ term.slug | json_encode | safe }},
       "description": {{ td.description | json_encode | safe }},
       "url": {{ term.permalink | json_encode | safe }},
-      "inDefinedTermSet": { "@type": "DefinedTermSet", "@id": {{ id_termset | json_encode | safe }}, "name": "raskell.io topics", "url": {{ url_tags | json_encode | safe }} }
+      {#- A term (a concept with a history): its other names, the page that explains it, and the lexicon it is part of. -#}
+      {%- if td.aliases %}
+      "alternateName": {{ td.aliases | json_encode | safe }},
+      {%- endif %}
+      {%- if td.page %}{% set_global known_paths = [] %}{% for ks in ["articles/_index.md", "notes/_index.md", "talks/_index.md"] %}{% set ksec = get_section(path=ks, required=false) %}{% if ksec %}{% for kp in ksec.pages %}{% set_global known_paths = known_paths | concat(with=kp.relative_path) %}{% endfor %}{% endif %}{% endfor %}{% if td.page in known_paths %}{% set tdp = get_page(path=td.page) %}
+      "subjectOf": { "@type": "BlogPosting", "@id": {{ tdp.permalink ~ "#article" | json_encode | safe }}, "headline": {{ tdp.title | json_encode | safe }}, "url": {{ tdp.permalink | json_encode | safe }} },
+      {%- endif %}{% endif %}
+      "inDefinedTermSet": [{ "@type": "DefinedTermSet", "@id": {{ id_termset | json_encode | safe }}, "name": "raskell.io topics", "url": {{ url_tags | json_encode | safe }} }{% if td.origin %}, { "@type": "DefinedTermSet", "@id": {{ base ~ "/lexicon/#lexicon" | json_encode | safe }}, "name": "raskell.io lexicon", "url": {{ base ~ "/lexicon/" | json_encode | safe }} }{% endif %}]
+    }
+    {%- elif page is defined and page.extra.lexicon is defined and tagdata %}{% set lex_lang = page.lang | default(value=config.default_language) %},
+    {#- The lexicon: the terms of the vocabulary as a DefinedTermSet, each term by the @id of its topic page. -#}
+    {
+      "@type": "DefinedTermSet",
+      "@id": {{ base ~ "/lexicon/#lexicon" | json_encode | safe }},
+      "name": "raskell.io lexicon",
+      "description": {{ page.description | default(value="") | json_encode | safe }},
+      "url": {{ here | json_encode | safe }},
+      "inLanguage": {{ ld_tag | json_encode | safe }},
+      "creator": { "@id": {{ id_person | json_encode | safe }} },
+      "isPartOf": { "@id": {{ id_site | json_encode | safe }} },
+      "hasDefinedTerm": [{% set_global lex_n = 0 %}{% for slug, td in tagdata %}{% if td.origin %}{% if lex_n > 0 %}, {% endif %}{% set_global lex_n = lex_n + 1 %}{ "@type": "DefinedTerm", "@id": {{ base ~ "/tags/" ~ slug ~ "/" | json_encode | safe }}, "name": {{ td.name | json_encode | safe }}, "termCode": {{ slug | json_encode | safe }}, "description": {{ td.description | json_encode | safe }}{% if td.aliases %}, "alternateName": {{ td.aliases | json_encode | safe }}{% endif %} }{% endif %}{% endfor %}]
     }
     {%- elif page is defined and page.path == "/reading/" %}{% set rdata = load_data(path="data/reading.toml", required=false) %},
     {

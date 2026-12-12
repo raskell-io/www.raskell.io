@@ -4,7 +4,8 @@ date = 2026-12-11
 description = "The typefaces raskell.io and my projects are set in, each shown in itself: Geist, Computer Modern, IBM Plex Mono, and the rest, and why I chose them."
 
 [taxonomies]
-tags = ["typography", "design", "calligraphy", "basel", "self-portrait"]
+tags = ["typography", "design", "calligraphy", "basel"]
+categories = ["self-portrait"]
 
 [extra]
 author = "Raffael"

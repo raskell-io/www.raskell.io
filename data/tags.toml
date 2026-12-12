@@ -4,8 +4,28 @@
 #   name         how the tag is shown
 #   kind         domain (a field of work), concept (an idea that cuts across fields),
 #                technology (a language, tool, or platform), or site (about raskell.io itself)
-#   description  one sentence, what the tag means here
+#   description  one sentence. For a concept, a definition first: what the idea is, so that the sentence stands on
+#                its own when an agent quotes it (published as skos:definition); what it covers here may follow
+#                after a colon. For a domain, technology, or site topic, what the topic covers here.
 #   broader      parent tags; drawn as edges on the map, so the vocabulary is a graph, not a list
+#
+# A concept can also be a term: a word or phrase with a history, coined here, sharpened here, or adopted. These
+# fields are optional, one line each, and published in the topic page, the lexicon (/lexicon/), SKOS, tags.json,
+# JSON-LD, the map, and llms.txt:
+#
+#   page          the page that explains the idea in full ("notes/digital-garden.md"); it must carry the topic
+#   origin        "coined" (named here first), "sharpened" (named by someone else, defined here in my own words),
+#                 or "adopted" (someone else's term, used as they meant it)
+#   first_used    the first page on this site that uses the term ("articles/agent-experience.md"); its date is the
+#                 date of first use. Required with origin.
+#   credit        who named the term, for sharpened and adopted (required there, never for coined)
+#   credit_year   the year they named it
+#   credit_title  the title of the work where they named it
+#   credit_url    where they named it, a page opened and read before it was written down
+#   aliases       other names and abbreviations, ["AX"] (published as skos:altLabel)
+#
+# Coined is a claim about the outside world: before writing it, search for earlier uses of the phrase, and if there
+# is one, the term is sharpened, with credit. The defining page says what the search found.
 #
 # Adding a tag: add an entry here first, then use the slug. `mise run tags-check` reports tags used
 # in content that are missing here, and entries nothing uses yet.
@@ -300,6 +320,62 @@ name = "Agent experience"
 kind = "concept"
 description = "How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context."
 broader = ["agents", "developer-tooling", "interfaces"]
+page = "articles/agent-experience.md"
+origin = "sharpened"
+first_used = "articles/agent-experience.md"
+credit = "Mathias Biilmann"
+credit_year = 2025
+credit_title = "Introducing AX: Why Agent Experience Matters"
+credit_url = "https://biilmann.blog/articles/introducing-ax"
+aliases = ["AX"]
+
+[cold-start-test]
+name = "Cold-start test"
+kind = "concept"
+description = "A test of agent experience: a fresh agent with no prior context gets a task in a system, and what is counted is how much it has to guess; the agent stays fixed and the system is what is measured."
+broader = ["agent-experience", "evaluation"]
+origin = "sharpened"
+first_used = "articles/agent-experience.md"
+credit = "Danny Huang"
+credit_year = 2026
+credit_title = "CLAUDE.md Writing Guide (Termdock)"
+credit_url = "https://www.termdock.com/en/blog/claude-md-writing-guide"
+
+[legibility-ladder]
+name = "Legibility ladder"
+kind = "concept"
+description = "Interfaces ordered by how much an agent has to guess to use them, from compilers and schemas that leave nothing to guess down to HTML and screenshots that leave everything; errors and feedback are the rungs that matter most."
+broader = ["legibility", "agent-experience", "interfaces"]
+origin = "sharpened"
+first_used = "articles/agent-experience.md"
+credit = "William Edward Hahn"
+credit_year = 2026
+credit_title = "The Humility Gap"
+credit_url = "https://williamedwardhahn.substack.com/p/the-humility-gap"
+
+[rewrite-threshold]
+name = "Rewrite threshold"
+kind = "concept"
+description = "The point at which rewriting a tool costs less than living with its premises; coding agents have pushed it down, so choosing an ecosystem now commits you to its premises more than to its code."
+broader = ["developer-tooling", "ai-engineering", "economics"]
+origin = "coined"
+first_used = "articles/agent-experience.md"
+
+[conquest-mode]
+name = "Conquest mode"
+kind = "concept"
+description = "A stretch of intense and joyful work in which agents let ideas that waited for years finally get built: a conquest over inertia, backlog, and hesitation, not over other people. Familiar from video games as a name for a game mode, not in this sense."
+broader = ["ai-engineering", "creativity", "augmentation"]
+origin = "coined"
+first_used = "articles/how-i-work-these-days.md"
+
+[artifact-over-trust]
+name = "Artifact over-trust"
+kind = "concept"
+description = "Trusting a generated artifact because it reads well: a form of automation bias in which a fluent document, such as an AI-written business case, is wrong in a way only the team that owns the subject would spot."
+broader = ["trust", "provenance", "evaluation"]
+origin = "coined"
+first_used = "articles/it-intelligence.md"
 
 [context-engineering]
 name = "Context engineering"
@@ -313,10 +389,22 @@ kind = "concept"
 description = "Running models in production: routing, cost, hardware, and inference as a metered utility."
 broader = ["ai-platforms"]
 
+[inference-as-a-utility]
+name = "Inference as a utility"
+kind = "concept"
+description = "Inference treated as a utility like electricity or water: consumed continuously, metered per unit, and backed by heavy physical infrastructure, so that its economics follow chips, energy, and supply chains more than software."
+broader = ["inference", "economics"]
+origin = "sharpened"
+first_used = "articles/the-economics-of-inference.md"
+credit = "John McCarthy"
+credit_year = 1961
+credit_title = "MIT centennial lecture: computing organised as a public utility"
+credit_url = "https://multicians.org/project-mac.html"
+
 [isolation]
 name = "Isolation"
 kind = "concept"
-description = "Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely."
+description = "Keeping work apart so that one failure or one untrusted program cannot reach the rest: sandboxes, processes, and failure domains."
 broader = ["applied-security", "reliability"]
 
 [typography]
@@ -433,7 +521,33 @@ broader = ["distributed-systems"]
 [knowledge-management]
 name = "Knowledge management"
 kind = "concept"
-description = "Second brains, knowledge graphs, and how notes, links, and memory turn into understanding."
+description = "The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding."
+
+[digital-garden]
+name = "Digital garden"
+kind = "concept"
+description = "A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten."
+broader = ["knowledge-management", "hypertext", "open-web"]
+page = "notes/digital-garden.md"
+origin = "adopted"
+first_used = "articles/this-site-is-becoming-a-map.md"
+credit = "Mark Bernstein"
+credit_year = 1998
+credit_title = "Hypertext Gardens: Delightful Vistas"
+credit_url = "https://www.eastgate.com/garden/"
+
+[own-the-source-rent-the-sinks]
+name = "Own the source, rent the sinks"
+kind = "concept"
+description = "Keeping one's context in files one owns and publishes from, and treating social platforms as rented sinks that receive copies and point back home; a variant of POSSE, publish on your own site and syndicate elsewhere."
+broader = ["data-sovereignty", "open-web", "digital-garden"]
+page = "notes/own-the-source-rent-the-sinks.md"
+origin = "sharpened"
+first_used = "notes/own-the-source-rent-the-sinks.md"
+credit = "Nishar Diwan"
+credit_year = 2026
+credit_title = "Own the Source, Rent the Convenience"
+credit_url = "https://theindividualchef.com/writing/own-the-source-rent-the-convenience"
 
 [simulation]
 name = "Simulation"
@@ -492,7 +606,7 @@ broader = ["machine-learning"]
 [privacy]
 name = "Privacy"
 kind = "concept"
-description = "Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place."
+description = "Control by a person over what others know about them: tracking, profiling, and consent on the web, and designs that avoid collecting the data at all."
 broader = ["applied-security", "sovereignty"]
 
 [data-sovereignty]
@@ -896,12 +1010,6 @@ name = "Personality types"
 kind = "concept"
 description = "Typologies of character: Jung's types and cognitive functions, MBTI, the Enneagram, astrology, and what such maps capture and miss."
 broader = ["psychology"]
-
-[self-portrait]
-name = "Self-portrait"
-kind = "site"
-description = "Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others."
-broader = ["meta"]
 
 [mythology]
 name = "Mythology"

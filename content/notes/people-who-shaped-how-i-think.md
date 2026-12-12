@@ -4,7 +4,8 @@ date = 2026-12-11
 description = "With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others."
 
 [taxonomies]
-tags = ["self-portrait", "philosophy", "psychology", "literature", "basel", "risk", "research-labs"]
+tags = ["philosophy", "psychology", "literature", "basel", "risk", "research-labs"]
+categories = ["self-portrait"]
 
 [extra]
 people = ["Arthur Schopenhauer", "Friedrich Nietzsche", "Ludwig Wittgenstein", "Martin Heidegger", "Alan Watts", "C. G. Jung", "Sun Tzu", "Kahlil Gibran", "Hermann Hesse", "Fyodor Dostoevsky", "David Foster Wallace", "Michael Crichton", "Simon Sebag Montefiore", "Graham Hancock", "Silvio Gesell", "David Graeber", "Nassim Nicholas Taleb", "David Berlinski", "Paul Feyerabend", "Demis Hassabis", "Joe Rogan"]

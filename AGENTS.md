@@ -28,15 +28,15 @@ Every kind of content has exactly one source of truth.
 |---|---|---|---|
 | Article | `content/articles/<slug>.md` | title, date, description (under 160 chars), `tags` | `extra.image` (hero), `extra.cover`, and `extra.hero`, all three written by `mise run hero <slug> <picture>`, optional |
 | Review | an article (or note) with `extra.review = "<work-id>"` and `categories = ["reviews"]` | the work in `data/reading.toml` with `status = "read"`, `finished`, `rating` | `mise run review <work-id>` scaffolds it; a hand-made review card goes in `extra.og_image` (`static/review-<id>.png`, 1200x630) with an AVIF copy beside it, which the post lists and the home page cards show |
-| Note | `content/notes/<slug>.md` | title, date, description, `tags` | no image, cover, or series; a paragraph or a page |
+| Note | `content/notes/<slug>.md` | title, date, description, `tags` | no image, cover, series, or social launch; a paragraph, or a page that grew |
 | Talk | `content/talks/<slug>.md` with `template = "slide-deck.html"` | title, date, description, `extra.event`, `extra.venue`, `extra.event_url` | slides are HTML sections; assets in `static/talks/<slug>/`; add a card to `content/speaking.md` |
 | Dataset | `content/data/<slug>.md` beside its file `static/data/<slug>.json` | title, date, description (under 160 chars), `tags`, `extra.file` (`"data/<slug>.json"`, a path under `static/`), `extra.licence` | `extra.licence_url`, `extra.sources = [{ title, author, publisher, year, isbn, url }]`, `extra.reads`, `extra.counts` (top-level arrays to count), `updated` when the data changes; served at `/data/<slug>/` and `/data/<slug>.json`; listed on `/data/` |
 | Work (book, novel, paper, report, article, essay, journal) | `data/reading.toml`, one `[[works]]` block | id, title, author, kind, status | dates are months, `"YYYY-MM"`; `rating` 1 to 10 (half steps allowed) when reviewed; cover via `mise run reading-covers <id>` |
 | Photo | `data/gallery.toml`, one `[[photos]]` block, beside its file under `static/` (new ones in `static/gallery/`) | id, file, width, height, alt, caption, taken, topics | `place` (a city or a region, written by hand), `page` (the page it illustrates), `work` (a work it shows), `graded = true` when the file already carries the tritone; AVIF, at most 2400 px wide, no EXIF or XMP (`tags-check` rejects a file that still has any) |
 | Radar entry | `data/radar.toml`, one `[[blips]]` block | id, name, sector, ring, fits, security, topics, moves, reviewed; `take` (the opinion) is optional; evidence for rely-on and let-go | fields at the top of the file; rings rest on personal projects and public sources, never on what an employer runs; `disclosure` for a conflict of interest; at most fifteen per sector |
 | Project or app | `data/projects/<slug>.toml` | title, description, status, links, topics | listed by adding the slug to a tier in `content/projects/_index.md` or `content/apps/_index.md`; `schema_type` (default SoftwareApplication; VideoGame, Book, ResearchProject, Project) and `app_category` (default DeveloperApplication) set its JSON-LD; `entity_id` is the `@id` the project's own site uses for itself in its JSON-LD, added to `sameAs` |
-| Topic | `data/tags.toml` | name, kind (domain, concept, technology, site), description | `broader` links it into the graph; define it before using it; translate it in `data/tags.<code>.toml` |
-| Category | `config.toml`, `extra.seijaku.categories_descriptions` | a one-line description | a form of writing, not a subject; today only `reviews` |
+| Topic | `data/tags.toml` | name, kind (domain, concept, technology, site), description | `broader` links it into the graph; define it before using it; translate it in `data/tags.<code>.toml`. A concept's description is a definition first. A concept with a history is a term: `origin` (coined, sharpened, adopted), `first_used`, `credit`, `credit_year`, `credit_title`, `credit_url`, `aliases`, and `page` (the page that explains it), documented at the top of the file |
+| Category | `config.toml`, `extra.seijaku.categories_descriptions` | a one-line description | a form of writing, not a subject: `reviews`, `self-portrait` |
 | Series | `taxonomies.series` on each part, `extra.seijaku.series_descriptions` in config | | only for real multi-part reading orders |
 
 The brand page (`content/brand.md` and its translations) is the media kit: its files live in `static/brand/` and are
@@ -62,7 +62,8 @@ Once registered, content reaches all of these without further work, unless the t
 | `/gallery/` (the stream, filters by topic, place, and year), the photo strip on topic pages, `/gallery.json` | theme `gallery.html` and `partials/photo_strip.html`; `mise run llms` writes the JSON file | `data/gallery.toml` |
 | `/radar/` (the technology radar), `/radar.json`, MCP `list_radar`, `get_blip`, `radar_changes` | theme `radar.html`; `mise run llms` writes the JSON file | `data/radar.toml` |
 | The map `/map/` and `/map.json` | theme `partials/graph_data.html` (links as `[subject, object, relation]`); `mise run map-json` after the build (version 2, schema in `static/map.schema.json`) | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works and their authors (a node for anyone with two or more works in `data/reading.toml`, or named by a page in `extra.people`), projects, photos (to their topics, the page they illustrate, and the work they show), every in-text link between pages |
-| `/tags.json`, `/tags.skos.jsonld`, topic Markdown copies `/tags/<slug>.md` | `mise run map-json` after the build, from the same graph | `data/tags.toml` and its translations (SKOS labels), everything filed under each topic |
+| `/tags.json`, `/tags.skos.jsonld`, topic Markdown copies `/tags/<slug>.md` | `mise run map-json` after the build, from the same graph | `data/tags.toml` and its translations (SKOS labels), everything filed under each topic; for terms `term` in tags.json, and skos:altLabel, skos:historyNote, dct:creator, dct:created, rdfs:isDefinedBy in SKOS |
+| The lexicon `/lexicon/` (and `/zh/lexicon/`, `/ko/lexicon/`), the history on each term's topic page, the map links `defined_in` and `first_used_in`, Lexicon in llms.txt, MCP and WebMCP `define_term` | theme `lexicon.html` and `partials/term_origin.html`; `mise run llms`; `mise run map-json` | the term fields of `data/tags.toml`; the labels in config |
 | MCP server `https://mcp.raskell.io/mcp` | Cloudflare Worker `raskell-mcp` in `workers/mcp/` (`npx wrangler deploy` there, or paste `src/index.js` into the dashboard editor; not part of CI). Tools include `search` and `fetch` in the shape ChatGPT connectors and deep research expect; keep those two schemas as they are | reads the published map.json, tags.json, topic Markdown, garden.json, reading.json, llms.txt, and Markdown copies, so it follows every deploy without redeploying; set `mcp_url` under `[extra.seijaku]` once it is live |
 | Search `/search/`, the `/` dialog, `/garden.json`, `/links.json` | theme `partials/garden_data.html` and `static/seijaku-search.js`; `mise run garden-json` after the build | pages (datasets with their file and licence), works, projects, photos, topics, every external link in page bodies (links under a `## References` heading are marked as references) |
 | `/llms.txt`, `/llms-full.txt`, Markdown copies (`<url>.md` for articles, notes, talks, dataset pages), `/reading.json` | `mise run llms` before the build | content front matter and bodies, `data/reading.toml`, `data/tags.toml`, project tiers |
@@ -77,6 +78,11 @@ CI order matters: `tags-check`, `security-txt`, `llms`, `topic-pages`, `zola bui
 deploy, IndexNow.
 
 ## Topics are for discovery
+
+Three layers, each answering one question. A kind (article, note, talk, dataset) is the shape: template, URL, feed,
+icon, schema.org type. A category (`reviews`, `self-portrait`) is the form of writing. A topic is the subject. None
+of them is decided by length, and a form never becomes a topic: a topic that would join pages by how they are written
+rather than by what they discuss belongs in categories.
 
 The map is meant to make connections visible that nobody drew by hand, so topics come in two kinds:
 subjects (machine learning, history) and ideas that cut across them (augmentation, hubris, the commons,
@@ -126,8 +132,13 @@ external memory, legibility). Ideas are what make the map interesting.
    and `review_of` and `rating` in the Markdown copy.
 
 ### A new note
-`content/notes/<slug>.md` with title, date, description, tags. Keep it short: a few lines, a table, some
-links. A note may later grow into an article; link the two.
+`content/notes/<slug>.md` with title, date, description, tags. Most notes are a few lines, a table, some links; a note
+may also grow into a page with sections. What makes a piece an article is not its length but its launch: an article
+gets a hero, and posts on X and LinkedIn; a note goes up quietly. A note may later become an article; link the two.
+
+A page in which I describe myself rather than my work (what I use, where I feel at home, the people who shaped me,
+the GOAT charts) is a note in the `self-portrait` category: `categories = ["self-portrait"]` under `[taxonomies]`,
+topics for what it is about, and `updated` when it changes, since these pages are kept up to date.
 
 ### A new talk
 1. `content/talks/<slug>.md` with `template = "slide-deck.html"`, `date`, `description`, and under
@@ -229,9 +240,27 @@ line holding only `---`. A LinkedIn draft is plain text.
 3. What was posted is appended to `data/social.toml` (channel, page, date, post ids, URL); commit it. Delete the
    draft afterwards. LinkedIn posts are still pasted by hand.
 
+### A new term
+A term is a concept topic with a history: a word or phrase I coined, one someone else named that I use with my own
+definition, or one I adopted as its author meant it.
+1. Search for earlier uses of the phrase before writing anything, in the session, and open what you find. An earlier
+   use of the same phrase for the same or a close idea makes the term `sharpened`, with credit to whoever named it,
+   even if I arrived at it on my own. `coined` is only for a phrase nobody used that way before, as far as the search
+   reaches; when in doubt, it is sharpened.
+2. Define the topic in `data/tags.toml` (or add the fields to an existing concept): a description that is a
+   definition, `origin`, `first_used` (the earliest published page here that names it; `tags-check` finds an earlier
+   one), and for sharpened and adopted `credit`, `credit_year`, `credit_title`, `credit_url` (a page opened and read).
+   `aliases` for abbreviations. Translate name and description in `data/tags.zh.toml` and `data/tags.ko.toml`.
+3. Tag the first use with the topic. If the term deserves a full explanation, write a note for it, tag it, and set
+   `page`. The note says where the term comes from and what the search found.
+4. `mise run tags-check`, then look at `/lexicon/`, the topic page, and the term in `public/tags.json`.
+
 ### A new category
 Describe it in `config.toml` under `categories_descriptions` first; `tags-check` rejects undescribed
-categories. Categories are forms of writing; subjects are topics.
+categories. Categories are forms of writing; subjects are topics. In each translated language it needs a page,
+`content/taxonomy-categories-<slug>.<code>.md` (copy the reviews one), and labels for its name (the slug title-cased,
+`"Self Portrait"`) and its description; `tags-check` fails without the page and notes missing labels. When the
+title-cased slug reads wrong in English, give it a label under `[extra.seijaku.i18n.en.labels]`.
 
 ## Adding a new kind of content
 
@@ -260,7 +289,7 @@ A new kind (say, podcasts or bookmarks) has to be taught to every sink. Touch po
 English is the source language and lives at `/`; Simplified Chinese (`zh`) and Korean (`ko`) live under
 `/zh/` and `/ko/`. Every page the navigation, footer, and indexes link to exists in all three languages, so a
 reader never drops back into English chrome: home, about, projects, apps, invest and the investor briefs,
-speaking, start here, search, map, ontology, reading, gallery, brand, licence, privacy, and the articles, notes, talks, and data indexes.
+speaking, start here, search, map, ontology, lexicon, reading, gallery, brand, licence, privacy, and the articles, notes, talks, and data indexes.
 Most of the writing (articles, reviews, notes, talks) is English only; translated lists show it in English
 inside the translated page, and swap in a translation where an article has one. Topics are translated:
 names, definitions, and a page per topic in every language.

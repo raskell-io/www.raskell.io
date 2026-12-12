@@ -4,7 +4,8 @@ date = 2026-12-11
 description = "My twenty greatest novels of all time as one chart, from The Brothers Karamazov to The Odyssey."
 
 [taxonomies]
-tags = ["goat", "literature", "science-fiction", "philosophy", "self-portrait"]
+tags = ["goat", "literature", "science-fiction", "philosophy"]
+categories = ["self-portrait"]
 
 [extra]
 reads = ["the-brothers-karamazov", "infinite-jest", "der-steppenwolf", "the-prophet", "also-sprach-zarathustra", "notes-from-underground", "crime-and-punishment", "demons", "siddhartha", "der-zauberberg", "die-leiden-des-jungen-werther", "foucaults-pendulum", "cloud-atlas", "the-books-of-jacob", "dune", "childhoods-end", "brave-new-world", "jurassic-park", "state-of-fear", "the-odyssey"]

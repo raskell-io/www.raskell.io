@@ -14,6 +14,15 @@ The topic vocabulary in data/tags.toml is the source of truth for tags. This rep
 Exit status 1 when there is an error, so CI or a pre-commit hook can use it.
   - translations of the vocabulary (data/tags.<lang>.toml) with slugs it does not define (an error),
     and topics they do not translate yet (a note).
+  - categories: each described one needs its page in every translated language,
+    content/taxonomy-categories-<slug>.<lang>.md (an error), and labels for its name and description in that
+    language (a note: they show in English).
+  - terms (concept topics with origin, first_used, credit, page, aliases; see the header of data/tags.toml): known
+    origin, only on a concept, first_used and page existing and carrying the topic, first_used naming the term and
+    no earlier published page naming it, credit with year and URL for sharpened and adopted and none for coined
+    (an error); a page or first use that is still a draft (a note).
+  - self-portrait pages, which promise to be current: one whose `updated` (or, without it, `date`) is more than a
+    year old is a note, so it gets read again and either changed or confirmed with a new `updated`.
 """
 import glob
 import os
@@ -245,6 +254,120 @@ for path in sorted(glob.glob("data/tags.*.toml")):
     missing = [s for s in vocab if s not in tr]
     if missing:
         print("%s: no translation yet for %s" % (path, ", ".join(missing)))
+
+# Terms: concept topics with a history (fields documented at the top of data/tags.toml). Coined, sharpened, and
+# adopted are claims about the outside world, so the fields that carry them are checked here; whether a term was
+# really first named here is checked by a search before it is written down, which no script can do.
+TERM_FIELDS = ("page", "origin", "first_used", "credit", "credit_year", "credit_title", "credit_url", "aliases")
+def content_page(rel):
+    """A page under content/ by its path ("notes/x.md"): (text, date, draft), or None."""
+    path = os.path.join("content", rel)
+    if not os.path.isfile(path):
+        return None
+    text = open(path).read()
+    d = re.search(r"^date\s*=\s*(\d{4}-\d{2}-\d{2})", text, re.M)
+    return text, d.group(1) if d else "", bool(re.search(r"^draft\s*=\s*true", text, re.M))
+def body_of(text):
+    parts = text.split("+++", 2)
+    return parts[2] if len(parts) == 3 else text
+def names_term(text, names, skip_links_to=()):
+    """Whether a page names the term in its title or body. A mention that is itself a link to one of skip_links_to
+    (the term's first use or defining page, as "articles/x.md") does not count: it points back, added later."""
+    body = body_of(text)
+    for rel in skip_links_to:
+        sec, slug_ = rel[:-3].split("/", 1) if "/" in rel else ("", rel[:-3])
+        body = re.sub(r"\[[^\]]*\]\((?:@/%s|/%s/%s/?)(?:#[^)]*)?\)" % (re.escape(rel), re.escape(sec), re.escape(slug_)), " ", body)
+    b = re.sub(r"\s+", " ", body + " " + (re.search(r'^title\s*=\s*"(.*)"', text, re.M) or [None, ""])[1]).lower()
+    return any(re.search(r"(?<![a-z0-9])" + re.escape(n.lower()).replace(r"\ ", r"[\s-]") + r"(?:s|es)?(?![a-z0-9])", b) for n in names)
+tagtext = open("data/tags.toml").read()
+for m in re.finditer(r"^\[([a-z0-9-]+)\]\n(.*?)(?=^\[|\Z)", tagtext, re.M | re.S):
+    slug, block = m.group(1), m.group(2)
+    f = lambda k: (re.search(r'^%s\s*=\s*"([^"]*)"' % k, block, re.M) or [None, None])[1]
+    has = [k for k in TERM_FIELDS if re.search(r"^%s\s*=" % k, block, re.M)]
+    if not has:
+        continue
+    problems, notes = [], []
+    kind, origin, name = f("kind"), f("origin"), f("name") or slug
+    am = re.search(r"^aliases\s*=\s*\[(.*?)\]", block, re.M)
+    aliases = re.findall(r'"([^"]+)"', am.group(1)) if am else []
+    if origin and origin not in ("coined", "sharpened", "adopted"):
+        problems.append("origin %s is not coined, sharpened, or adopted" % origin)
+    if origin and kind != "concept":
+        problems.append("origin on a %s topic (only a concept can be a term)" % kind)
+    if origin and not f("first_used"):
+        problems.append("origin without first_used")
+    if origin in ("sharpened", "adopted"):
+        problems += ["%s without %s" % (origin, k) for k in ("credit", "credit_url") if not f(k)]
+        if not re.search(r"^credit_year\s*=\s*\d{4}\s*$", block, re.M):
+            problems.append("%s without credit_year (a four-digit year, not quoted)" % origin)
+    if origin == "coined" and any(re.search(r"^%s\s*=" % k, block, re.M) for k in ("credit", "credit_year", "credit_title", "credit_url")):
+        problems.append("coined with a credit (a credited term is sharpened or adopted)")
+    if f("credit_url") and not f("credit_url").startswith("https://"):
+        problems.append("credit_url is not an https URL")
+    for k in ("page", "first_used"):
+        rel = f(k)
+        if not rel:
+            continue
+        cp = content_page(rel)
+        if not cp:
+            problems.append("%s %s is not a file under content/" % (k, rel)); continue
+        text, date, draft = cp
+        if draft:
+            notes.append("%s %s is still a draft (the link shows once it is published)" % (k, rel))
+        tm = re.search(r"^tags\s*=\s*\[(.*?)\]", text, re.M)
+        if slug not in (re.findall(r'"([^"]+)"', tm.group(1)) if tm else []):
+            problems.append("%s %s does not carry the topic %s" % (k, rel, slug))
+        if k == "first_used":
+            if not names_term(text, [name] + aliases):
+                problems.append("first_used %s does not name the term (%s)" % (rel, ", ".join([name] + aliases)))
+            # Earlier uses are searched by the name only: an alias such as "AX" is too short to search for.
+            for path in sorted(glob.glob("content/**/*.md", recursive=True)):
+                if re.search(r"\.[a-z]{2}\.md$", path) or path.endswith("_index.md") or path == os.path.join("content", rel):
+                    continue
+                other = content_page(os.path.relpath(path, "content"))
+                if other and not other[2] and other[1] and other[1] < date and names_term(other[0], [name], [x for x in (f("first_used"), f("page")) if x]):
+                    problems.append("first_used is %s (%s), but %s (%s) names the term earlier" % (rel, date, os.path.relpath(path, "content"), other[1]))
+    for p in problems:
+        errors += 1
+        print("term %-24s %s" % (slug, p))
+    for n in notes:
+        print("term %-24s %s" % (slug, n))
+
+# Categories in the translated languages: Zola builds taxonomies only in the default language, so each language
+# has a small page per category (content/taxonomy-categories-<slug>.<lang>.md); without it the category is a 404
+# there. Its name (the slug title-cased, as the templates build it) and its description are labels.
+langs = re.findall(r"^\[languages\.([a-z]{2})\]", config, re.M)
+def labels(lang):
+    m = re.search(r"^\[extra\.seijaku\.i18n\.%s\.labels\]\n(.*?)(?=^\[|\Z)" % lang, config, re.M | re.S)
+    return set(re.findall(r'^"((?:[^"\\]|\\.)*)"\s*=', m.group(1), re.M)) if m else set()
+cdescs = dict(re.findall(r'"([a-z0-9-]+)"\s*=\s*"((?:[^"\\]|\\.)*)"', re.search(r"^categories_descriptions\s*=\s*\{(.*?)\}\s*$", config, re.M).group(1)))
+for lang in langs:
+    have = labels(lang)
+    for c, desc in sorted(cdescs.items()):
+        page = "content/taxonomy-categories-%s.%s.md" % (c, lang)
+        if not os.path.exists(page):
+            errors += 1
+            print("category %s has no page in %s (write %s)" % (c, lang, page))
+        missing = [k for k in (c.replace("-", " ").title(), desc) if k not in have]
+        if missing:
+            print("category %s: no %s label in [extra.seijaku.i18n.%s.labels] for %s" % (c, lang, lang, " and ".join("its name" if k != desc else "its description" for k in missing)))
+
+# Self-portrait pages say they are kept up to date. A year without `updated` is a note: read it again, then change
+# it or confirm it as it stands by setting `updated` to the day you read it.
+import datetime
+today = datetime.date.today()
+for path in sorted(glob.glob("content/**/*.md", recursive=True)):
+    if re.search(r"\.[a-z]{2}\.md$", path):
+        continue
+    text = open(path).read()
+    m = re.search(r"^categories\s*=\s*\[(.*?)\]", text, re.M)
+    if not m or '"self-portrait"' not in m.group(1) or re.search(r"^draft\s*=\s*true", text, re.M):
+        continue
+    d = re.search(r"^updated\s*=\s*(\d{4}-\d{2}-\d{2})", text, re.M) or re.search(r"^date\s*=\s*(\d{4}-\d{2}-\d{2})", text, re.M)
+    if d:
+        age = (today - datetime.date.fromisoformat(d.group(1))).days
+        if age > 365:
+            print("%s: self-portrait last %s %s, %d days ago (read it again, then change it or set updated)" % (path, "updated" if "updated" in d.group(0) else "dated", d.group(1), age))
 
 print("tags-check: %d defined, %d used, %d errors" % (len(vocab), len(used), errors))
 sys.exit(1 if errors else 0)

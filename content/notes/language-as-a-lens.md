@@ -4,7 +4,7 @@ date = 2026-12-11
 description = "Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models."
 
 [taxonomies]
-tags = ["language", "linguistics", "semiotics", "philosophy", "psychology", "machine-learning", "self-portrait"]
+tags = ["language", "linguistics", "semiotics", "philosophy", "psychology", "machine-learning"]
 
 [extra]
 author = "Raffael"

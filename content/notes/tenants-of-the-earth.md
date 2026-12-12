@@ -4,7 +4,7 @@ date = 2026-12-10
 description = "Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland."
 
 [taxonomies]
-tags = ["land", "political-philosophy", "commons", "abundance", "social-reform", "utopias", "self-portrait"]
+tags = ["land", "political-philosophy", "commons", "abundance", "social-reform", "utopias"]
 +++
 
 If you ask me where I stand in political philosophy, this is the closest answer I have. We humans are tenants of planet Earth. Nature and its resources are there for all of us, but they are scarce, and they are fragile. Nobody made the land, the rivers, or the ore in the ground, so nobody has a better claim to them than anyone else. What a person makes with their own hands and mind, on the other hand, is theirs.

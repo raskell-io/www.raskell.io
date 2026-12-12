@@ -9,7 +9,7 @@ const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05
 const SERVER = { name: "raskell.io", title: "raskell.io: Raffael Schneider's writing, topics, projects, and reading", version: "1.2.0" };
 const INSTRUCTIONS = [
   "raskell.io is the site of Raffael Schneider, an AI architect in Basel: articles, reviews, notes, talks, datasets, projects, a reading log, and a topic vocabulary, all connected in one graph.",
-  "Start with search_site or list_topics (ChatGPT connectors and deep research can use search and fetch). get_topic gives a topic's definition, its broader and narrower topics, and everything filed under it. get_connections shows how one node links to others (each link typed: about, broader, links_to, reviews, discusses, mentions, ...). find_path explains how two ideas connect through the writing. Read any page in full with get_page_markdown.",
+  "Start with search_site or list_topics (ChatGPT connectors and deep research can use search and fetch). get_topic gives a topic's definition, its broader and narrower topics, and everything filed under it; define_term gives what a term means here and where it comes from (coined, sharpened, or adopted), the lexicon of https://raskell.io/lexicon/. get_connections shows how one node links to others (each link typed: about, broader, links_to, reviews, discusses, mentions, ...). find_path explains how two ideas connect through the writing. Read any page in full with get_page_markdown.",
   "Writing is CC BY 4.0: quote it with attribution (Raffael Schneider, title, raskell.io, date, URL)."
 ].join(" ");
 
@@ -141,11 +141,30 @@ const TOOLS = [
   {
     name: "list_topics",
     title: "List the topics",
-    description: "The topic vocabulary: every topic with its kind (domain, concept, technology), definition, broader and narrower topics, and how many pages, projects, and works are filed under it. Concepts are the ideas that cut across fields.",
-    inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["any", "domain", "concept", "technology", "site"], description: "Only this kind of topic (default any)" } }, additionalProperties: false },
+    description: "The topic vocabulary: every topic with its kind (domain, concept, technology), definition, broader and narrower topics, and how many pages, projects, and works are filed under it. Concepts are the ideas that cut across fields. A topic that is a term carries `term`: whether it was coined here, sharpened here (named by someone else, defined here), or adopted, who named it, its first use on the site, and the page that explains it.",
+    inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["any", "domain", "concept", "technology", "site"], description: "Only this kind of topic (default any)" }, origin: { type: "string", enum: ["any", "term", "coined", "sharpened", "adopted"], description: "Only terms ('term': any origin), or terms of one origin (default any topic)" } }, additionalProperties: false },
     async run(env, a) {
-      const t = await fetchJson(env, "/tags.json"), k = a.kind && a.kind !== "any" ? a.kind : null;
-      return { topics: t.topics.filter((x) => !k || x.kind === k) };
+      const t = await fetchJson(env, "/tags.json"), k = a.kind && a.kind !== "any" ? a.kind : null, o = a.origin && a.origin !== "any" ? a.origin : null;
+      return { topics: t.topics.filter((x) => (!k || x.kind === k) && (!o || (x.term && x.term.origin && (o === "term" || x.term.origin === o)))) };
+    }
+  },
+  {
+    name: "define_term",
+    title: "Define a term",
+    description: "What a term means on raskell.io and where it comes from: its definition, other names, whether it was coined here, sharpened here, or adopted (with who named it, when, and where), its first use on the site, and the page that explains it, plus the topic page as Markdown. Pass a name ('digital garden'), an abbreviation ('AX'), or a slug. The terms are listed at https://raskell.io/lexicon/.",
+    inputSchema: { type: "object", properties: { term: { type: "string", minLength: 1 } }, required: ["term"], additionalProperties: false },
+    async run(env, a) {
+      const t = await fetchJson(env, "/tags.json"), q = String(a.term).trim().toLowerCase().replace(/^t:/, "");
+      const slugFromUrl = (q.match(/\/tags\/([^/.]+)/) || [])[1];
+      const names = (x) => [x.slug, x.name.toLowerCase(), ...((x.term && x.term.aliases) || []).map((s) => s.toLowerCase())];
+      const hit = t.topics.find((x) => names(x).includes(slugFromUrl || q)) || t.topics.find((x) => x.slug === q.replace(/\s+/g, "-"));
+      if (!hit) {
+        const near = t.topics.filter((x) => names(x).some((n) => n.includes(q))).slice(0, 8).map((x) => x.name);
+        return { error: `No term or topic '${a.term}'.`, did_you_mean: near, lexicon: "https://raskell.io/lexicon/" };
+      }
+      return { name: hit.name, definition: hit.description, kind: hit.kind, term: hit.term || null, url: hit.url,
+               note: hit.term ? null : "A topic of the vocabulary, not a term with a recorded history.",
+               markdown: await fetchText(env, `/tags/${hit.slug}.md`) };
     }
   },
   {

@@ -54,6 +54,7 @@
         "event": { "type": "string", "description": "Where a talk was given." },
         "file": { "type": "string", "format": "uri", "description": "A dataset's data file." },
         "topic_kind": { "enum": ["domain", "concept", "technology", "site", ""] },
+        "origin": { "enum": ["coined", "sharpened", "adopted"], "description": "For a topic that is a term: whether it was coined here, named elsewhere and defined here (sharpened), or adopted as meant." },
         "pages": { "type": "integer", "description": "Pages filed under a topic." },
         "slug": { "type": "string", "description": "A project's slug." },
         "status": { "type": "string", "description": "A project's status, or a work's reading status (reading, on-hold, next, backlog, read, set-aside)." },
@@ -75,7 +76,7 @@
       "properties": {
         "source": { "type": "string", "description": "The subject." },
         "target": { "type": "string", "description": "The object." },
-        "rel": { "enum": ["about", "broader", "links_to", "part_of", "in_category", "mentions", "in_group", "related", "reviews", "discusses", "cites", "by", "names", "illustrates", "evidence", "depicts"] }
+        "rel": { "enum": ["about", "broader", "links_to", "part_of", "in_category", "mentions", "in_group", "related", "reviews", "discusses", "cites", "by", "names", "illustrates", "evidence", "depicts", "defined_in", "first_used_in"] }
       }
     }
   }

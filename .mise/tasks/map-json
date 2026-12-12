@@ -26,6 +26,8 @@ RELATIONS = {
     "related": "a project is related to another project",
     "reviews": "a page reviews a work from the reading log",
     "discusses": "a page discusses a work without reviewing it",
+    "defined_in": "a term (a concept with a history) is explained in full on a page",
+    "first_used_in": "a term was first used on this site on a page (coined, sharpened, or adopted; see the topic's origin)",
     "cites": "a page links to a work's own URL",
     "by": "a work from the reading log is by an author (authors with two or more works in the log, or named by a page)",
     "names": "a page names a person (extra.people), who appears as an author node",
@@ -56,7 +58,7 @@ def markdown(url):
     return m.group(1) + ".md" if m else None
 
 KEEP = ("date", "updated", "minutes", "review_of", "event", "file", "topic_kind", "pages", "slug", "status",
-        "author", "work_kind", "year", "finished", "rating", "works", "image", "taken", "place")
+        "author", "work_kind", "year", "finished", "rating", "works", "image", "taken", "place", "origin")
 out_nodes = []
 for n in nodes.values():
     if not degree.get(n["id"]):
@@ -129,6 +131,62 @@ slug = lambda tid: tid[2:]
 md_url = lambda tid: "%s/tags/%s.md" % (BASE, slug(tid))
 tr = {code: read_simple_toml(os.path.join(ROOT, "data", "tags.%s.toml" % code)) for code in ("zh", "ko")}
 
+
+def read_terms(path):
+    """The term fields of each topic in data/tags.toml (see its header): origin, credit, credit_year, credit_title,
+    credit_url, aliases. page and first_used come from the graph (defined_in and first_used_in links)."""
+    out = {}
+    text = open(path, encoding="utf-8").read()
+    for m in re.finditer(r"^\[([a-z0-9-]+)\]\n(.*?)(?=^\[|\Z)", text, re.M | re.S):
+        block, entry = m.group(2), {}
+        for k in ("origin", "credit", "credit_title", "credit_url"):
+            f = re.search(r'^%s\s*=\s*"((?:[^"\\]|\\.)*)"' % k, block, re.M)
+            if f:
+                entry[k] = json.loads('"%s"' % f.group(1))
+        y = re.search(r"^credit_year\s*=\s*(\d{4})", block, re.M)
+        if y:
+            entry["credit_year"] = int(y.group(1))
+        a = re.search(r"^aliases\s*=\s*\[(.*?)\]", block, re.M)
+        if a:
+            entry["aliases"] = re.findall(r'"([^"]+)"', a.group(1))
+        if entry:
+            out[m.group(1)] = entry
+    return out
+
+
+terms = read_terms(os.path.join(ROOT, "data", "tags.toml"))
+defined_in, first_used_in = {}, {}
+for l in links:
+    if l["rel"] == "defined_in":
+        defined_in[l["source"]] = l["target"]
+    elif l["rel"] == "first_used_in":
+        first_used_in[l["source"]] = l["target"]
+
+
+def term_of(tid):
+    """A topic's history as published in tags.json: {} unless it is a term."""
+    e = dict(terms.get(slug(tid), {}))
+    if tid in defined_in and defined_in[tid] in byid:
+        e["page"] = byid[defined_in[tid]]["url"]
+    if tid in first_used_in and first_used_in[tid] in byid:
+        fu = byid[first_used_in[tid]]
+        e["first_used"] = {"url": fu["url"], "title": fu["label"], "date": fu.get("date")}
+    return e
+
+
+def history_note(v):
+    """One English sentence for skos:historyNote and the Markdown copy."""
+    e = v.get("term") or {}
+    fu = e.get("first_used")
+    where = " First used on raskell.io in \"%s\" (%s)." % (fu["title"], fu["date"]) if fu else ""
+    if e.get("origin") == "coined":
+        return ("Coined on raskell.io by Raffael Schneider." + where).strip()
+    if e.get("origin") == "sharpened":
+        return ("Named by %s (%s)%s; defined on raskell.io in Raffael Schneider's own words.%s" % (e.get("credit"), e.get("credit_year"), ", " + e["credit_url"] if e.get("credit_url") else "", where)).strip()
+    if e.get("origin") == "adopted":
+        return ("A term from %s (%s)%s, used on raskell.io as they meant it.%s" % (e.get("credit"), e.get("credit_year"), ", " + e["credit_url"] if e.get("credit_url") else "", where)).strip()
+    return None
+
 vocab = []
 for t in sorted(topics, key=lambda n: n["label"].lower()):
     items = [byid[i] for i in filed.get(t["id"], []) if i in byid]
@@ -139,9 +197,11 @@ for t in sorted(topics, key=lambda n: n["label"].lower()):
                   "description": t.get("description"), "url": t["url"], "markdown": md_url(t["id"]),
                   "broader": [slug(b) for b in broader.get(t["id"], [])], "narrower": sorted(slug(n) for n in narrower.get(t["id"], [])),
                   "filed": count})
+    if term_of(t["id"]):
+        vocab[-1]["term"] = term_of(t["id"])
 with open(os.path.join(ROOT, "public", "tags.json"), "w") as f:
     json.dump({"source": BASE + "/tags/", "generated": out["generated"], "license": out["license"],
-               "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. The same as SKOS: " + BASE + "/tags.skos.jsonld",
+               "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. A topic that is a term carries `term`: its origin (coined here, sharpened here, or adopted), who named it, other names, its first use on the site, and the page that explains it. The terms alone, with their history, are listed at " + BASE + "/lexicon/. The same as SKOS: " + BASE + "/tags.skos.jsonld",
                "topics": vocab}, f, indent=1, ensure_ascii=False)
 
 SCHEME = BASE + "/tags/"
@@ -158,6 +218,23 @@ for v in vocab:
     c = {"@id": v["url"], "@type": "skos:Concept", "skos:prefLabel": labels, "skos:notation": v["slug"], "skos:inScheme": {"@id": SCHEME}}
     if defs:
         c["skos:definition"] = defs
+    e = v.get("term") or {}
+    if e.get("aliases"):
+        c["skos:altLabel"] = [{"@value": a, "@language": "en"} for a in e["aliases"]]
+    if history_note(v):
+        c["skos:historyNote"] = {"@value": history_note(v), "@language": "en"}
+    if e.get("origin") == "coined":
+        c["dct:creator"] = {"@id": BASE + "/#person"}
+        if e.get("first_used", {}).get("date"):
+            c["dct:created"] = e["first_used"]["date"]
+    elif e.get("credit"):
+        c["dct:creator"] = {"foaf:name": e["credit"]}
+        if e.get("credit_year"):
+            c["dct:created"] = str(e["credit_year"])
+        if e.get("credit_url"):
+            c["dct:source"] = {"@id": e["credit_url"]}
+    if e.get("page"):
+        c["rdfs:isDefinedBy"] = {"@id": e["page"]}
     if v["broader"]:
         c["skos:broader"] = [{"@id": "%s/tags/%s/" % (BASE, b)} for b in v["broader"]]
     else:
@@ -165,7 +242,7 @@ for v in vocab:
     if v["narrower"]:
         c["skos:narrower"] = [{"@id": "%s/tags/%s/" % (BASE, n)} for n in v["narrower"]]
     concepts.append(c)
-skos = {"@context": {"skos": "http://www.w3.org/2004/02/skos/core#", "dct": "http://purl.org/dc/terms/"},
+skos = {"@context": {"skos": "http://www.w3.org/2004/02/skos/core#", "dct": "http://purl.org/dc/terms/", "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "foaf": "http://xmlns.com/foaf/0.1/"},
         "@graph": [{"@id": SCHEME, "@type": "skos:ConceptScheme", "dct:title": "Topics of raskell.io",
                     "dct:creator": "Raffael Schneider", "dct:license": {"@id": out["license"]},
                     "skos:hasTopConcept": [{"@id": v["url"]} for v in vocab if not v["broader"]]}] + concepts}
@@ -183,10 +260,25 @@ for v in vocab:
         fm.append("broader: [%s]" % ", ".join(v["broader"]))
     if v["narrower"]:
         fm.append("narrower: [%s]" % ", ".join(v["narrower"]))
+    e = v.get("term") or {}
+    if e.get("origin"):
+        fm.append("origin: %s" % e["origin"])
+    if e.get("credit"):
+        fm.append("credit: %s" % json.dumps(e["credit"], ensure_ascii=False))
+    if e.get("aliases"):
+        fm.append("aliases: [%s]" % ", ".join(json.dumps(a, ensure_ascii=False) for a in e["aliases"]))
+    if e.get("page"):
+        fm.append("defined_in: %s" % e["page"])
     fm += ["source: %s/map.json" % BASE, "license: %s" % out["license"], "---", ""]
     body = ["# %s" % v["name"], ""]
     if v["description"]:
         body += [v["description"], ""]
+    if history_note(v):
+        body += [history_note(v), ""]
+    if e.get("aliases"):
+        body += ["Also called: %s." % ", ".join(e["aliases"]), ""]
+    if e.get("page"):
+        body += ["Explained in full: %s" % (markdown(e["page"]) or e["page"]), ""]
     for key, head in (("broader", "Broader topics"), ("narrower", "Narrower topics")):
         if v[key]:
             body += ["## %s" % head, ""] + ["- [%s](%s): %s" % (byid["t:" + s]["label"], md_url("t:" + s), byid["t:" + s].get("description", "")) for s in v[key] if "t:" + s in byid] + [""]

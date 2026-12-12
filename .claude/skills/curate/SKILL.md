@@ -33,6 +33,9 @@ Write the source file(s) per the recipe in `AGENTS.md`. Checklist:
       and translated in `data/tags.zh.toml` and `data/tags.ko.toml`.
       Include at least one idea that joins this piece to something of a different kind (see "Topics are
       for discovery" in `AGENTS.md`), and only where the text actually discusses it.
+- [ ] A concept topic's description is a definition first (what the idea is), then what it covers here.
+- [ ] A new term (a phrase coined, sharpened, or adopted): follow "A new term" in `AGENTS.md`. Search for earlier
+      uses first and report them to the user before writing `origin`; never write `coined` without that search.
 - [ ] In-body links to related pages (they become map edges and backlinks).
 - [ ] Sources under a `## References` heading when there are several.
 - [ ] Reviews: `extra.review`, `categories = ["reviews"]`, and in `data/reading.toml` `status = "read"`,

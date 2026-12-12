@@ -4,7 +4,8 @@ date = 2026-12-10
 description = "I started a political movement and I do not vote. Why both are true, and what I would put in place of the left-right axis."
 
 [taxonomies]
-tags = ["self-portrait", "political-philosophy", "democracy", "switzerland", "bureaucracy", "social-reform", "abundance"]
+tags = ["political-philosophy", "democracy", "switzerland", "bureaucracy", "social-reform", "abundance"]
+categories = ["self-portrait"]
 +++
 
 In May 2026 I started [Die Zukunft](https://die-zukunft.ch), and I do not vote. Both are true, and the second explains the first.

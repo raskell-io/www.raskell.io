@@ -4,7 +4,8 @@ date = 2026-12-10
 description = "Jung's eight cognitive functions, the plain names Personality Hacker gave them, and their car model: an INFJ with Perspectives at the wheel."
 
 [taxonomies]
-tags = ["personality-types", "psychology", "internet-culture", "self-portrait"]
+tags = ["personality-types", "psychology", "internet-culture"]
+categories = ["self-portrait"]
 
 [extra]
 reads = ["psychological-types"]

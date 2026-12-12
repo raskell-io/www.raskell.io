@@ -4,7 +4,8 @@ date = 2026-12-10
 description = "INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them."
 
 [taxonomies]
-tags = ["personality-types", "psychology", "internet-culture", "basel", "fractals", "complex-systems", "self-portrait"]
+tags = ["personality-types", "psychology", "internet-culture", "basel", "fractals", "complex-systems"]
+categories = ["self-portrait"]
 
 [extra]
 reads = ["psychological-types", "die-psychologie-von-c-g-jung"]

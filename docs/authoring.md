@@ -8,7 +8,7 @@ fields and the recipe for each kind of content are in [`AGENTS.md`](../AGENTS.md
 | You have | It is | It lives in |
 |---|---|---|
 | An argument that needs sections, evidence, and counterarguments | an article | `content/articles/<slug>.md` |
-| One idea, observation, table, or open question; a paragraph or a page | a note | `content/notes/<slug>.md` |
+| One idea, observation, table, or open question; a paragraph, or a page that grew; nothing to launch | a note | `content/notes/<slug>.md` |
 | Something specific to say about a book or a paper you finished | a review: an article with `review = "<work-id>"` | `content/articles/`, and the work in `data/reading.toml` |
 | A slide deck you gave | a talk | `content/talks/<slug>.md`, and a card on `content/speaking.md` |
 | A data file others could use | a dataset | `static/data/<slug>.json` and its page `content/data/<slug>.md` |
@@ -57,7 +57,8 @@ Topics are what puts a piece on the map, so they deserve a minute.
   `data/tags.zh.toml` and `data/tags.ko.toml`, then used.
 - Prefer topics that join different kinds of things: a book, an article, a project. Tag an idea only where the
   text discusses it.
-- A category is a form of writing, not a subject. Today there is one, `reviews`.
+- A category is a form of writing, not a subject. Today there are two: `reviews`, and `self-portrait` for the notes
+  in which I describe myself rather than my work, which I keep up to date.
 
 `mise run tags-check` tells you when a topic is undefined.
 
@@ -155,6 +156,10 @@ Once the page is live: a post on X and one on LinkedIn, each written for its pla
 - **A photo.** Convert it with `-strip` so no position data leaves the machine; one block in
   `data/gallery.toml`.
 - **A project.** A file in `data/projects/`, the slug in a tier, and the two translation tables at its end.
+- **A term.** A phrase with a history is a concept topic with `origin` (coined, sharpened, or adopted), its first
+  use on the site, a credit when someone else named it, and optionally the page that explains it. Search for
+  earlier uses before calling anything coined. It shows on its topic page, in the lexicon at `/lexicon/`, in SKOS,
+  in tags.json, on the map, and in llms.txt.
 
 Each has a recipe in `AGENTS.md` with every field.
 

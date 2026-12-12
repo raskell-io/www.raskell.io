@@ -4,7 +4,7 @@ date = 2026-12-11
 description = "Python and Ruby wrote code for people, Haskell and Elixir said more with less, and a terminal full of monospaced symbols has always looked beautiful to me."
 
 [taxonomies]
-tags = ["programming-languages", "haskell", "elixir", "constructed-languages", "semiotics", "linguistics", "self-portrait"]
+tags = ["programming-languages", "haskell", "elixir", "constructed-languages", "semiotics", "linguistics"]
 
 [extra]
 author = "Raffael"

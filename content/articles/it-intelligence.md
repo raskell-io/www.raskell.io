@@ -4,7 +4,7 @@ date = 2026-11-04
 description = "Business intelligence tells a company how it sells. Nothing tells it how its IT fits together. Why I started building an Enterprise Context Platform."
 
 [taxonomies]
-tags = ["enterprise-architecture", "context-engineering", "legibility", "knowledge-management", "provenance", "democratisation", "oss", "future-of-work"]
+tags = ["enterprise-architecture", "context-engineering", "legibility", "knowledge-management", "artifact-over-trust", "democratisation", "oss", "future-of-work"]
 
 [extra]
 author = "Raffael"
