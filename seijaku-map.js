@@ -119,8 +119,8 @@ function mount(fig, data, opts) {
     var stack = Object.keys(held);
     while (stack.length) { var id = stack.pop(); (up[id] || []).forEach(function (p) { if (!held[p]) { held[p] = true; stack.push(p); } }); }
     allNodes.forEach(function (n) { if (n.kind === "tag") { n.core = !!held[n.id]; } });
-    // An author shows with the writing when one of their works does.
-    allNodes.forEach(function (n) { if (n.kind === "author") { n.core = (nb[n.id] || []).some(function (m) { return m.kind === "work" && m.core; }); } });
+    // A person shows with the writing when one of their works does, or when a page names them (extra.people).
+    allNodes.forEach(function (n) { if (n.kind === "author") { n.core = (nb[n.id] || []).some(function (m) { return (m.kind === "work" && m.core) || page(m); }); } });
   })();
   // Domains pull their own: each node has a home among the root topics (a topic: the roots above it; anything else:
   // the roots most of its topics sit under), and every home with a few nodes gets an anchor on a ring. Neighbouring
