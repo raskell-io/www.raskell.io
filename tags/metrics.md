@@ -26,5 +26,6 @@ What to measure, leading versus lagging signals, and vanity numbers that look li
 
 ## Notes
 
+- [The charts AI Twitter ranks itself with](https://raskell.io/notes/the-charts-ai-twitter-ranks-itself-with.md) (2026-12-12): Aura charts and tier lists put the AI scene on invented scales. Why they travel, what they really measure, and what benchmarks share with them.
 - [A maturity ladder for internal sources](https://raskell.io/notes/a-maturity-ladder-for-internal-sources.md) (2026-10-26): Rate every internal system on how readable it is, five-star style, and measure the time from asking to the first record. Two numbers for how far a company is.
 - [The bottleneck is read access](https://raskell.io/notes/the-bottleneck-is-read-access.md) (2026-10-25): The loop assumes the sources can be read. In a large company that is the hard part: data has owners, ownership feels like standing, APIs mature slowly.

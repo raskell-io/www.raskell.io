@@ -31,6 +31,10 @@ Platforms that sell attention and optimise for engagement, what that does to the
 - [I Stopped Consuming](https://raskell.io/articles/i-stopped-consuming.md) (2026-11-24): I stopped renting my entertainment and started building it: games, a language app, a chess app, ambient music. What it costs, and why it feels like play.
 - [Looking back on 2025](https://raskell.io/articles/looking-back-on-2025.md) (2025-12-31): On reading Tim Berners-Lee in Okinawa, and why AI might accidentally save the web from itself.
 
+## Notes
+
+- [The charts AI Twitter ranks itself with](https://raskell.io/notes/the-charts-ai-twitter-ranks-itself-with.md) (2026-12-12): Aura charts and tier lists put the AI scene on invented scales. Why they travel, what they really measure, and what benchmarks share with them.
+
 ## Reading
 
 - [Faster](https://raskell.io/reading/#faster) (James Gleick, backlog): How technology sped up daily life, from the elevator door-close button to the minute-by-minute schedule.

@@ -31,6 +31,7 @@ Measuring whether an AI system does the right thing: golden sets, structural che
 
 ## Notes
 
+- [The charts AI Twitter ranks itself with](https://raskell.io/notes/the-charts-ai-twitter-ranks-itself-with.md) (2026-12-12): Aura charts and tier lists put the AI scene on invented scales. Why they travel, what they really measure, and what benchmarks share with them.
 - [In vivo, not in vitro](https://raskell.io/notes/in-vivo-not-in-vitro.md) (2026-11-07): An open question: can intelligence be measured anywhere but in performance? My hunch is that it shows only when an agent acts.
 - [Goals in a wide range of environments](https://raskell.io/notes/goals-in-a-wide-range-of-environments.md) (2026-10-26): Shane Legg could not build intelligence without measuring it, so he defined it. My agents and my chess engines both sit under the definition.
 - [Context inertia, and the cure is forgetting](https://raskell.io/notes/context-inertia-and-the-cure-is-forgetting.md) (2026-10-26): Long-running agents fixate on a subtask and will not let go. The fix is the oldest tool in the box: clear the context and keep the work.
