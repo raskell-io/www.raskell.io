@@ -3,6 +3,12 @@ title: "A map of maps of people"
 url: https://raskell.io/notes/a-map-of-maps-of-people/
 author: Raffael Schneider
 date: 2026-12-10
+updated: 2026-12-12
+revisions:
+  - date: 2026-12-12
+    note: "Added my element (water, then fire) and the decks I play in Magic: The Gathering (control first, with combo; black or white with blue)."
+  - date: 2026-12-10
+    note: "Written: my types, the forum, the meetup, and the project that came out of them."
 description: "INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them."
 tags: [personality-types, psychology, internet-culture, basel, fractals, complex-systems]
 categories: [self-portrait]
@@ -23,6 +29,8 @@ In the subculture you wear your types the way a general wears medals: as many as
 - *Astrology* ☉  Pisces ☽  Capricorn ↑ Scorpio Sun, Moon, and rising, the way Co-Star shows them.
 - *DISC in colours* **Yellow** Influence, in Thomas Erikson's colours.
 - *Hogwarts house* **Slytherin** According to Pottermore.
+- *Element* ▽ Water then △ Fire Water first, then fire, of the four: fire, water, air, and earth.
+- *Magic: The Gathering* Control and combo W/B + U Black, white, or both, usually with blue. Not a typology, but it says something.
 
 **MBTI and the functions are two different things**, often taken for one. MBTI sorts me on four preferences and hands me a letter for each: INFJ. The cognitive functions are Jung's, and the stack is what the forums built from them: for an INFJ, introverted intuition first, extraverted feeling second, introverted thinking third, extraverted sensing last. The two meet at one letter. In Myers and Briggs's reading, J and P *"indicate a person's most preferred extraverted function"*, which for an introvert is the second one: for me, Fe. You can accept the letters and reject the stack, or the other way round, and in the forums people do both, loudly. I care more about the stack, and I wrote a separate note on [the eight functions and the names Personality Hacker gave them](https://raskell.io/notes/eight-functions-and-a-car/). Ni is the part I recognise: I take in the world as patterns, and I tend to see where something is going before I can say why. Fe keeps it company, reading the mood of a room and wanting it to be well.
 
