@@ -1,6 +1,7 @@
 +++
 title = "A map of maps of people"
 date = 2026-12-10
+updated = 2026-12-12
 description = "INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them."
 
 [taxonomies]
@@ -9,6 +10,14 @@ categories = ["self-portrait"]
 
 [extra]
 reads = ["psychological-types", "die-psychologie-von-c-g-jung"]
+
+[[extra.revisions]]
+date = 2026-12-10
+note = "Written: my types, the forum, the meetup, and the project that came out of them."
+
+[[extra.revisions]]
+date = 2026-12-12
+note = "Added my element (water, then fire) and the decks I play in Magic: The Gathering (control first, with combo; black or white with blue)."
 +++
 
 Early on, as a young and very online person, I found an internet forum called PersonalityCafe. People there typed themselves, typed each other, typed fictional characters and dead philosophers, and argued about all of it with a seriousness I had not seen anywhere else. I was hooked, and it never quite let go. In that world the first question is always what you are, so that is where this note starts.
@@ -17,7 +26,7 @@ Early on, as a young and very online person, I found an internet forum called Pe
 
 In the subculture you wear your types the way a general wears medals: as many as fit on the chest, each one from a different campaign. I enjoy thinking about all of them, and I have enough distance not to take any of them too seriously. So, with a straight face:
 
-{% type_cards(icons=["mbti", "jung", "keirsey", "enneagram", "zodiac", "disc", "house"]) %}
+{% type_cards(icons=["mbti", "jung", "keirsey", "enneagram", "zodiac", "disc", "house", "element", "mtg"]) %}
 - *MBTI* **INFJ** Introversion, intuition, feeling, judging.
 - *Jungian functions* **Ni Fe Ti Se** Introverted intuition leads, extraverted feeling follows.
 - *Keirsey temperament* **NF** The Idealist, and among them the Counselor.
@@ -25,6 +34,8 @@ In the subculture you wear your types the way a general wears medals: as many as
 - *Astrology* <strong class="typecards__split"><span><span class="typecards__glyph">☉</span> Pisces</span><span class="typecards__stack"><span><span class="typecards__glyph">☽</span> Capricorn</span><span>↑ Scorpio</span></span></strong> Sun, Moon, and rising, the way Co-Star shows them.
 - *DISC in colours* **Yellow** Influence, in Thomas Erikson's colours.
 - *Hogwarts house* **Slytherin** According to Pottermore.
+- *Element* <strong class="typecards__split"><span><span class="typecards__glyph">▽</span> Water</span><span class="typecards__stack"><span>then</span><span><span class="typecards__glyph">△</span> Fire</span></span></strong> Water first, then fire, of the four: fire, water, air, and earth.
+- *Magic: The Gathering* <strong class="typecards__split"><span>Control</span><span class="typecards__stack"><span>and combo</span><span>W/B + U</span></span></strong> Black, white, or both, usually with blue. Not a typology, but it says something.
 {% end %}
 
 **MBTI and the functions are two different things**, often taken for one. MBTI sorts me on four preferences and hands me a letter for each: INFJ. The cognitive functions are Jung's, and the stack is what the forums built from them: for an INFJ, introverted intuition first, extraverted feeling second, introverted thinking third, extraverted sensing last. The two meet at one letter. In Myers and Briggs's reading, J and P *"indicate a person's most preferred extraverted function"*, which for an introvert is the second one: for me, Fe. You can accept the letters and reject the stack, or the other way round, and in the forums people do both, loudly. I care more about the stack, and I wrote a separate note on [the eight functions and the names Personality Hacker gave them](@/notes/eight-functions-and-a-car.md). Ni is the part I recognise: I take in the world as patterns, and I tend to see where something is going before I can say why. Fe keeps it company, reading the mood of a room and wanting it to be well.
