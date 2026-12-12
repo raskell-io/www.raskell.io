@@ -16,6 +16,12 @@ window.RaskellField = function (room, game) {
   // Every page a line can point to: notes, articles, reviews, projects, and the site's own rooms.
   // A path in `rooms` has a translation, so it keeps the reader's language.
   const notes = {
+    go: ["Go on raskell.io", "/tags/golang/"],
+    pythonGuide: ["The Python Tutorial", "https://docs.python.org/3/tutorial/"],
+    bsdSongs: ["OpenBSD release songs", "https://www.openbsd.org/lyrics.html"],
+    linux: ["The Linux Kernel Archives", "https://www.kernel.org/"],
+    gopherArt: ["The Go Gopher", "https://go.dev/blog/gopher"],
+    workflow: ["The enterprise stack: Next.js, Go and Temporal", "/articles/the-enterprise-stack-nextjs-go-and-temporal/"],
     gate: ["Standing at the Door", "https://learn-you-the-web.raskell.io/standing-at-the-door/"],
     busy: ["When Things Get Busy", "https://learn-you-the-web.raskell.io/when-things-get-busy/"],
     web: ["Learn You the Web", "https://learn-you-the-web.raskell.io/"],
@@ -61,7 +67,7 @@ window.RaskellField = function (room, game) {
     manabi: ["Manabi", "https://manabi.raskell.io"],
     peace: ["The Art of Peace", "https://artofpeace.raskell.io"]
   };
-  const rooms = new Set(["mascot", "reading", "map", "lexicon", "radar"]);
+  const rooms = new Set(["mascot", "reading", "map", "lexicon", "radar", "go"]);
   const language = location.pathname.match(/^\/(zh|ko)\//)?.[1];
   const thoughts = [
     ["spark", "One berry is a snack. Two berries and a line between them? Now you have a map.", "notes"],
@@ -204,11 +210,90 @@ window.RaskellField = function (room, game) {
         ["Visit the paper mill", "In Basel a canal was turned to papermaking in 1453. Every page I ever loved started as river water somewhere.", "basel", "I went back to the paper mill and watched a sheet being made. I did not eat it. Mostly."],
         ["Talk about type", "Geist is German for ghost. I flew all over this site looking for it, and it was only the letters.", "typefaces", "I found the italics. Computer Modern, like old mathematics papers. I read them very slowly, out of respect."]
       ]
+    },
+    gopher: {
+      name: "Go Gopher",
+      hello: "Tanuki! I dug a shortcut to your clearing. It comes out under this very bush. I owe the bush an apology.",
+      topics: [
+        ["Try the acorn channel", "Put an acorn in this end. I'll catch it at the other end. Wait until you hear my paws!", "busy", "Your acorn came through. So did three more. I think the squirrels found our channel."],
+        ["Unroll the tunnel map", "This dot is the kitchen. This other dot is also the kitchen. I drew the map before I noticed I'd walked in a circle.", "map", "I rubbed out the second kitchen. Now there's room on the map for your nest."],
+        ["Tidy the signposts", "I ran gofmt on my tunnel signs. Every arrow lines up. The one pointing into the pond worries me.", "go", "I turned the pond sign around. A very damp frog came by to thank us."],
+        ["Put the kettle on", "You watch the kettle. I'll fetch the cups. Whoever finishes first gets to sit on the warm stone.", "games", "I found a stone wide enough for both of us. Shall we put the kettle on again?"],
+        ["Sketch the Gopher", "Renee French drew my ears like this. Hold still, Tanuki. Let me try yours.", "gopherArt", "I put your portrait above my burrow door. Everyone knows whose ears they are."],
+        ["Mark the fork", "I leave a pebble at each fork. If I drop the lunch basket, I can pick up where I left off.", "workflow", "Your pebble was right where we left it. The basket was there too. Only the plum was missing."]
+      ]
+    },
+    crow: {
+      name: "Hill crow",
+      hello: "Hold out your paw, Tanuki. I brought you something shiny. Careful, it still thinks it's a snail.",
+      topics: [
+        ["Inspect the treasure", "See that stripe? I've flown over rivers that look just like it.", "notes", "The shell walked off my shelf. I've left a gap in case it walks back."],
+        ["Look down from the pine", "From the top branch your path looks like a bent twig. Your nest is the knot in it.", "map", "I found your nest from the air today. I followed the knot."],
+        ["Crack a chestnut", "Steady it with one paw. I'll tap here. Oh, that's the stone. No wonder lunch is taking so long.", "tools", "I brought the right chestnut this time. I tasted it first. Half of it, actually."],
+        ["Hide a button", "Under the third root. Say it back to me? Good. Now two of us can forget.", "memory", "Third root! I remembered in the middle of the night. Sorry for the cawing."]
+      ]
+    },
+    frog: {
+      name: "Tree frog",
+      hello: "Tanuki, would you listen to this puddle? The big drops go plonk and the little ones go pip.",
+      topics: [
+        ["Launch a leaf boat", "That curled edge makes a good bow. I'll sit at the stern. Push when I tuck my toes in.", "map", "We made it to the far bank. An ant asked when the next ferry leaves."],
+        ["Write down the rain", "One reed for a long plonk, one seed for a pip. There. Now we can play the shower again.", "notes", "I played our rain song at dusk. Three frogs sang the puddle part."],
+        ["Hop the stepping stones", "Pick my next stone and I'll pick yours. Hmm. I forgot your paws are bigger.", "games", "I found a flatter stone for you. I tested it with four feet at once."],
+        ["Name the little pool", "I call it Deep Water. You call it Wet Toes. We should both sign the map.", "lexicon", "The new sign says Wet Toes above the water and Deep Water below it."]
+      ]
+    },
+    mouse: {
+      name: "Field mouse",
+      hello: "Is there a dry corner under your pack? I have a crumb here I'd rather keep crisp.",
+      topics: [
+        ["Split a rice cracker", "One half for you, one half for me. The bit that fell between us is tomorrow's breakfast.", "games", "Breakfast was right where we left it. You even put a leaf over it."],
+        ["Line the nest", "Dry grass at the bottom, thistledown on top. Press here with one finger. See how it springs back?", "home", "I slept so well in that lining that a whole beetle walked over me."],
+        ["Count the seed jars", "Five jars, six lids. I sat on this problem all morning. Oh. Here's the sixth jar.", "memory", "Six jars and six lids today. I sit on a stone now, just in case."],
+        ["Follow the whisker trail", "The fence is one whisker away all the way home. In the dark that matters more than the moon.", "map", "I knew it was your paw beside the fence. The wood never tickles back."]
+      ]
+    },
+    python: {
+      name: "Python",
+      hello: "Morning, Tanuki. Mind the blue loop by your foot. That's still me.",
+      topics: [
+        ["Count a word", "Try len('tanuki'). Six! I'd count on my fingers, but here we are.", "pythonGuide", "I tried len('ssss'). Four letters. You would not believe how long I can make them sound."],
+        ["Unpack the picnic", "Plum, pear, persimmon. Three fruits, three names. That last bump under the cloth is my tail.", "pythonGuide", "I packed my tail separately today. The pears have more room."],
+        ["Indent the tracks", "Four little steps in from the margin, please. I like to see which pawprints belong to the loop.", "scripts", "The centipede tried our indentation lesson. The whole path is indented now."],
+        ["Whisper a line of Python", "I like print('hello'). One line and the whole burrow knows I'm home.", "lexicon", "The burrow answered hello. Three voices, then a fourth from inside the teapot."]
+      ]
+    },
+    puffy: {
+      name: "Puffy",
+      hello: "Puffy from OpenBSD, arriving by bubble. May I moor at that blade of grass?",
+      topics: [
+        ["Hum a release song", "You tap the shell. I'll do the low notes. Give me a moment to fill up on bubbles.", "bsdSongs", "We tried our song at the reef. The clams kept excellent time."],
+        ["Mind the tide gate", "When the tide rises, lift that little twig. The water can come in and my picnic stays dry.", "gate", "The gate worked. Even the crumbs stayed dry. The water had to bring its own lunch."],
+        ["Patch the bubble", "See that little leak? A dab of pine sap should hold until I get back to the shore.", "tools", "Your patch held all the way home. It smells of pine at the bottom of the sea now."],
+        ["Draw the spines", "Start with the outline. Leave room at the edges. I get a little rounder when people draw me.", "notes", "I hung your drawing in the cabin. It nearly fills the porthole."]
+      ]
+    },
+    tux: {
+      name: "Tux",
+      hello: "Tux here. I followed the Linux penguin tracks on your sign. Halfway up the hill I realised they were mine.",
+      topics: [
+        ["Make room on the log", "Yes, both yellow feet have to fit. There. A perfectly good bench with a tanuki at one end.", "linux", "I brought a smooth pebble for the short end of our bench. No more wobble."],
+        ["Sort the pebbles", "Small to large, please. The last one belongs at the far end. Oh. That's my foot.", "scripts", "I sorted the beach. One wave and I have a whole new afternoon's work."],
+        ["Slide down the bank", "Flippers flat, feet forward. If anyone asks, we meant to land in the leaves.", "games", "I still have a maple leaf behind my flipper. Best hill I've tried all year."],
+        ["Read over a shoulder", "I'll hold the book open with a flipper. You turn the pages. Corners are a bit beyond me.", "reading", "I kept our place with a feather. For a moment I forgot it was still attached."]
+      ]
     }
   };
   const neighbours = Object.keys(friends);
+  const locals = ["crow", "frog", "mouse", "moth"];
+  const visitors = neighbours.filter(id => !locals.includes(id));
   const between = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
-  const fresh = () => ({ bag: {}, fruit: null, leaf: "leaf", fruitAt: 0, leafAt: 0, fruitPlace: 1, leafPlace: 1, bushAt: 0, nextFriend: 0, memories: {}, talked: {}, visit: null });
+  function drawFriend(previous) {
+    const pool = between(1, 12) === 1 ? visitors : locals;
+    const choices = pool.filter(id => id !== previous);
+    return choices[between(0, choices.length - 1)];
+  }
+  const fresh = () => ({ bag: {}, fruit: null, leaf: "leaf", fruitAt: 0, leafAt: 0, fruitPlace: 1, leafPlace: 1, bushAt: 0, nextFriend: null, memories: {}, talked: {}, visit: null });
   const quantity = (n, limit) => Number.isInteger(n) && n >= 0 && n <= limit;
   let state = fresh(), held = null, timer, active = false;
   let speechUntil = 0, nextThought = 0, lastThought = -1;
@@ -367,8 +452,8 @@ window.RaskellField = function (room, game) {
       message(T("A few leaves stir. Your friends are out on the path."));
       return;
     }
-    const friend = neighbours[state.nextFriend];
-    state.nextFriend = (state.nextFriend + 1) % neighbours.length;
+    const friend = state.nextFriend;
+    state.nextFriend = drawFriend(friend);
     state.visit = { friend, last: state.memories[friend] ?? null, reply: null, offer: offerFor(friend) };
     game.collect?.("friends", friend);
     game.meet(friend, paintVisit);
@@ -501,7 +586,10 @@ window.RaskellField = function (room, game) {
       state.leaf = ["leaf","broad"].includes(saved.leaf) ? saved.leaf : null;
       for (const k of ["fruitPlace", "leafPlace"]) if (quantity(saved[k], 2)) state[k] = saved[k];
       if (Object.hasOwn(names, saved.held) && count(saved.held)) held = saved.held;
-      if (quantity(saved.nextFriend, neighbours.length - 1)) state.nextFriend = saved.nextFriend;
+      // Earlier saves queued one of the original visitors by its position in the rotation.
+      const queued = Number.isInteger(saved.nextFriend)
+        ? ["shisa", "crabs", "moth", "gopher"][saved.nextFriend] : saved.nextFriend;
+      if (neighbours.includes(queued)) state.nextFriend = queued;
       for (const id of neighbours) {
         const limit = friends[id].topics.length - 1;
         if (quantity(saved.memories?.[id], limit)) state.memories[id] = saved.memories[id];
@@ -520,6 +608,7 @@ window.RaskellField = function (room, game) {
         state.visit = { friend: "moth", reply: null, last: null, offer: [0, 1] };
       }
     }
+    if (!state.nextFriend || state.nextFriend === state.visit?.friend) state.nextFriend = drawFriend(state.visit?.friend);
     active = true;
     speech.hidden = true;
     nextThought = Date.now() + 18000;
