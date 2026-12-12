@@ -99,26 +99,33 @@
   }
   self.RaskellClearingSave = { load, save, write };
 
-  if (typeof document === "undefined" || !("serviceWorker" in navigator)) return;
+  if (typeof document === "undefined") return;
   const dialog = document.getElementById("tanuki-clearing");
   if (!dialog) return;
+  // Only the clearing itself is kept offline: hide the links to other pages while there is no connection.
+  const connection = () => dialog.toggleAttribute("data-offline", !navigator.onLine);
+  addEventListener("online", connection);
+  addEventListener("offline", connection);
+  connection();
+  if (!("serviceWorker" in navigator)) return;
   // Use a separate narrow registration for /mascot/, /zh/mascot/ and /ko/mascot/.
   navigator.serviceWorker
     .register(dialog.dataset.worker, { scope: new URL("./", location.href).href, updateViaCache: "none" })
     .then(() => navigator.serviceWorker.ready)
     .then(async (registration) => {
       await document.fonts?.ready;
-      const resources = [
+      // The worker publishes the offline page only once everything in `required` is cached.
+      const required = [
         ...Array.from(
           document.querySelectorAll('script[src], link[rel="stylesheet"]'),
           (el) => el.src || el.href,
         ),
-        ...performance.getEntriesByType("resource").map((entry) => entry.name),
         dialog.querySelector("[data-terrain]").dataset.terrain,
         dialog.querySelector("[data-objects]").dataset.objects,
       ];
+      const resources = performance.getEntriesByType("resource").map((entry) => entry.name);
       const manifest = document.querySelector("script[data-sprites]").dataset.sprites;
-      registration.active?.postMessage({ type: "prepare", resources, manifest });
+      registration.active?.postMessage({ type: "prepare", required, resources, manifest });
     })
     .catch(() => {});
 })();
