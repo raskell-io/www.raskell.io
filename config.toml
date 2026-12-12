@@ -118,6 +118,8 @@ languages = [
   { code = "ko", name = "한국어", mark = "한", hreflang = "ko", og_locale = "ko_KR" },
 ]
 search = "@/search.md"
+# Offline reading and instant search: a service worker keeps the pages read, the search index, and the map.
+offline = true
 reading_data = "data/reading.toml"
 graph_sections = ["articles", "notes", "talks", "data"]
 tag_data = "data/tags.toml"
@@ -374,6 +376,10 @@ Raskell 是我在网络上的一角，也是通往我所构建的一切的入口
 "Search the writing" = "搜索文章"
 "Close search" = "关闭搜索"
 "Open the full search" = "打开完整搜索"
+"You are offline" = "你现在处于离线状态"
+"These pages are saved on this device and can be read without a connection." = "这些页面已保存在本设备上，没有网络也能阅读。"
+"Nothing is saved yet. Pages you read while online are kept here for when the connection drops." = "还没有保存任何页面。联网时读过的页面会保存在这里，断网时也能看。"
+"Try again" = "重试"
 "The book" = "原书"
 "The novel" = "原作"
 "The paper" = "论文原文"
@@ -1232,6 +1238,10 @@ Raskell은 웹 위의 제 작은 공간이자, 제가 만드는 모든 것으로
 "Search the writing" = "글 검색"
 "Close search" = "검색 닫기"
 "Open the full search" = "전체 검색 열기"
+"You are offline" = "오프라인 상태입니다"
+"These pages are saved on this device and can be read without a connection." = "이 페이지들은 이 기기에 저장되어 있어 연결 없이도 읽을 수 있습니다."
+"Nothing is saved yet. Pages you read while online are kept here for when the connection drops." = "아직 저장된 페이지가 없습니다. 온라인일 때 읽은 페이지는 연결이 끊길 때를 위해 여기에 보관됩니다."
+"Try again" = "다시 시도"
 "The book" = "원서"
 "The novel" = "원작"
 "The paper" = "논문 원문"
