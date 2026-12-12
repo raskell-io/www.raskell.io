@@ -261,6 +261,8 @@ dialog.clearing {
   display: block; position: relative; margin-top: var(--px); color: #395c4e; text-decoration: underline;
   text-underline-offset: .14em; font: 400 var(--dialogue-small)/1.15 var(--dialogue-type);
 }
+/* Offline, only the clearing works: the links to other pages are hidden until the connection is back. */
+.clearing[data-offline] .clearing__speech a, .clearing[data-offline] .clearing__reading { display: none; }
 .clearing a[target="_blank"]::after {
   content: "\00a0↗" / "";
   font: bold .9em/1 system-ui, sans-serif;
