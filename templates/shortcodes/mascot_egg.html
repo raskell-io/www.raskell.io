@@ -6,14 +6,13 @@
     <canvas width="48" height="48" aria-hidden="true" style="background-image:url('{{ get_url(path='mascot/tanuki-still.png', cachebust=true) | safe }}')"></canvas>
   </button>
   <p class="tanuki-egg__say" aria-live="polite"></p>
-  <button type="button" class="clearing-launch" id="play" aria-haspopup="dialog" aria-controls="tanuki-clearing" hidden><span aria-hidden="true">⛶</span> {{ i18n::t(text="Full screen", lang=locale, config=config) }}</button>
+  <button type="button" class="clearing-launch" id="play" aria-haspopup="dialog" aria-controls="tanuki-clearing" hidden>{{ i18n::t(text="Enter the clearing", lang=locale, config=config) }}</button>
 </div>
 <dialog class="clearing" id="tanuki-clearing" aria-labelledby="clearing-title" data-worker="{{ get_url(path='clearing-sw.js') | safe }}">
   <div class="clearing__room">
     <div class="clearing__landscape" aria-hidden="true"><canvas width="200" height="112" data-objects="{{ get_url(path='mascot/visitors.png', cachebust=true) | safe }}" data-terrain="{{ get_url(path='mascot/satoyama.png', cachebust=true) | safe }}"></canvas><canvas class="clearing__near"></canvas><canvas class="clearing__weather" width="200" height="112"></canvas></div>
     <header class="clearing__header">
       <h2 id="clearing-title" class="clearing__sr">{{ i18n::t(text="Tanuki clearing", lang=locale, config=config) }}</h2>
-      <button type="button" class="clearing__menu-button" aria-controls="clearing-menu" aria-expanded="false" autofocus><span class="clearing__burger" aria-hidden="true"></span><span>{{ i18n::t(text="Menu", lang=locale, config=config) }}</span><i class="clearing__news" hidden></i></button>
       <div class="clearing__supplies">
         <div class="clearing__energy" title="{{ i18n::t(text='Energy', lang=locale, config=config) }}">
           <meter min="0" max="3" value="3" aria-label="{{ i18n::t(text='Energy', lang=locale, config=config) }}"></meter>
@@ -39,20 +38,23 @@
       </div>
       <div class="clearing__patches" hidden></div>
     </div>
-    <div class="clearing__controls">
-      <div class="clearing__messages" role="log" aria-label="{{ i18n::t(text='Clearing messages', lang=locale, config=config) }}" aria-relevant="additions"></div>
-      <section class="clearing__chat" aria-labelledby="clearing-friend" hidden>
-        <strong id="clearing-friend"></strong>
-        <p class="clearing__dialogue" aria-live="polite" aria-atomic="true"></p>
-        <div class="clearing__replies"></div><a class="clearing__reading" hidden></a>
-      </section>
-      <div class="clearing__commands">
-        <div class="clearing__choices" hidden></div>
-        <div class="clearing__tools" hidden>
-          <button type="button" data-care="hint">{{ i18n::t(text="Hint", lang=locale, config=config) }}</button>
-          <button type="button" data-care="back">{{ i18n::t(text="Back to clearing", lang=locale, config=config) }}</button>
+    <div class="clearing__footer">
+      <div class="clearing__controls">
+        <div class="clearing__messages" role="log" aria-label="{{ i18n::t(text='Clearing messages', lang=locale, config=config) }}" aria-relevant="additions"></div>
+        <section class="clearing__chat" aria-labelledby="clearing-friend" hidden>
+          <strong id="clearing-friend"></strong>
+          <p class="clearing__dialogue" aria-live="polite" aria-atomic="true"></p>
+          <div class="clearing__replies"></div><a class="clearing__reading" hidden></a>
+        </section>
+        <div class="clearing__commands">
+          <div class="clearing__choices" hidden></div>
+          <div class="clearing__tools" hidden>
+            <button type="button" data-care="hint">{{ i18n::t(text="Hint", lang=locale, config=config) }}</button>
+            <button type="button" data-care="back">{{ i18n::t(text="Back to clearing", lang=locale, config=config) }}</button>
+          </div>
         </div>
       </div>
+      <button type="button" class="clearing__menu-button" aria-haspopup="dialog" aria-controls="clearing-menu" aria-expanded="false" autofocus><span class="clearing__menu-mark" aria-hidden="true"></span><span>{{ i18n::t(text="Menu", lang=locale, config=config) }}</span><i class="clearing__news" hidden></i></button>
     </div>
     <div class="clearing__menu" id="clearing-menu" role="dialog" aria-labelledby="clearing-menu-title" hidden>
       <div class="clearing__menu-window">

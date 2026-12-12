@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const entry = menu.querySelector(".clearing__entry");
   const headerPanels = Array.from(room.querySelectorAll(".clearing__header details"));
   // Everything behind the paused menu. The menu itself sits outside these.
-  const behind = [".clearing__header", ".clearing__scene", ".clearing__controls"].map(s => room.querySelector(s));
+  const behind = room.querySelectorAll(".clearing__header, .clearing__scene, .clearing__controls, .clearing__menu-button");
   const meter = dialog.querySelector("meter");
   const messages = dialog.querySelector(".clearing__messages");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -368,6 +368,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function putOn(id) {
+    target = id;
     setSleeping(false);
     actor.lastActive = performance.now();
     actor.play("idle");
@@ -400,6 +401,18 @@ document.addEventListener("DOMContentLoaded", () => {
     field.costume(id, "replay", true);
   }
 
+  async function loadDisguises(round) {
+    showMessage(T("Loading…"));
+    back.focus();
+    await actor.load();
+    if (!dialog.open || turn !== round) return false;
+    if (!actor.data) {
+      leaveActivity(T("The disguises could not load. Try again."), animal);
+      return false;
+    }
+    return true;
+  }
+
   async function beginRound(leaf) {
     readSupplies();
     drawSupplies();
@@ -409,16 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     const round = setActivity("guess");
-    if (!actor.data) {
-      showMessage(T("Loading…"));
-      back.focus();
-      await actor.load();
-    }
-    if (!dialog.open || turn !== round) return;
-    if (!actor.data) {
-      leaveActivity(T("The disguises could not load. Try again."), animal);
-      return;
-    }
+    if (!actor.data && !await loadDisguises(round)) return;
     const ids = actor.data.forms;
     const missing = ids.filter(id => !found.has(id));
     if (!field.spend(leaf)) {
@@ -520,7 +524,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const id = button => button.dataset.plant || button.dataset.form;
       window.RaskellClearingSave.save({
         field: field.snapshot(), energy, berries, found: [...found], activity, sleeping, lastForm,
-        form: activity === "replay" ? actor.data.forms[actor.formIndex] : target,
+        form: target,
         items: items.map(id), missed: items.filter(b => b.disabled).map(id), hinted: hint.hidden,
         lang: document.documentElement.lang, messages: Array.from(messages.children, p => p.textContent),
         almanac: Array.from(almanac.querySelectorAll("select"), select => select.value),
@@ -618,8 +622,8 @@ document.addEventListener("DOMContentLoaded", () => {
     restoring = false;
     room.querySelector(".clearing__supplies").inert = false;
     remember();
-    dialog.querySelector(".clearing__controls").inert = false;
-    dialog.querySelector(".clearing__scene").inert = false;
+    dialog.querySelector(".clearing__controls").inert = !menu.hidden;
+    dialog.querySelector(".clearing__scene").inert = !menu.hidden;
     notice();
     clearInterval(watch);
     watch = setInterval(notice, 20000);
@@ -644,8 +648,7 @@ document.addEventListener("DOMContentLoaded", () => {
     menu.hidden = true;
     room.removeAttribute("data-menu");
     menuButton.setAttribute("aria-expanded", "false");
-    room.querySelector(".clearing__header").inert = false;
-    if (!restoring) for (const el of behind) el.inert = false;
+    for (const el of behind) el.inert = restoring && el.matches(".clearing__scene, .clearing__controls");
     if (focus) menuButton.focus();
   }
   function showPage(page) {
@@ -658,7 +661,7 @@ document.addEventListener("DOMContentLoaded", () => {
   almanac.addEventListener("change", () => { remember(); notice(); });
   almanac.querySelector("[data-now]").addEventListener("click", () => { remember(); notice(); });
   menuButton.addEventListener("click", () => openMenu());
-  menu.addEventListener("click", event => {
+  menu.addEventListener("click", async event => {
     if (event.target === menu) return closeMenu();
     const button = event.target.closest("button");
     if (!button || !menu.contains(button)) return;
@@ -669,7 +672,9 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (button.dataset.replay && !button.disabled) {
       const id = button.dataset.replay;
       closeMenu(false);
-      setActivity("replay");
+      const round = setActivity("replay");
+      target = id;
+      if (!actor.data && !await loadDisguises(round)) return;
       putOn(id);
       showMessage(T(forms[id][1]));
       back.focus();
@@ -736,7 +741,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   dialog.addEventListener("cancel", dismissActivity);
   document.addEventListener("fullscreenchange", () => {
-    if (ownsFullscreen && !document.fullscreenElement && dialog.open) dialog.close();
+    if (ownsFullscreen && !document.fullscreenElement) {
+      ownsFullscreen = false;
+      if (dialog.open) openMenu();
+    }
   });
   dialog.addEventListener("keydown", event => {
     if (event.key === "Escape") dismissActivity(event);
@@ -755,6 +763,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ownsFullscreen = false;
     if (location.hash === "#play") history.replaceState(history.state, "", location.pathname + location.search);
     launch.focus({ preventScroll: true });
+    launch.scrollIntoView({ block: "nearest", behavior: "instant" });
   });
   function followLink() {
     if (location.hash === "#play") openRoom(false);

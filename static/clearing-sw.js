@@ -27,6 +27,7 @@ async function prepare({ resources, manifest }) {
     "field-items.png",
     "pouch.png",
     "hearts.png",
+    "menu-dial.png",
     "bubble-frame.png",
     "bubble-tails.png",
     "visitors.png",

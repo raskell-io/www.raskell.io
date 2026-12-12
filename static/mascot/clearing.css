@@ -5,8 +5,7 @@
   font-display: swap;
 }
 
-.clearing-launch { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; margin: .2rem auto 0; padding: .5rem 1rem; border: 1px solid var(--line-strong); border-radius: 2rem; background: var(--paper); color: var(--ink); font: 600 .88rem/1.2 var(--font-prose); cursor: pointer; }
-.clearing-launch span { font-size: 1.2rem; }
+.clearing-launch { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: .2rem auto 0; scroll-margin-block-start: 6rem; padding: .5rem 1rem; border: 1px solid var(--line-strong); border-radius: 2rem; background: var(--paper); color: var(--ink); font: 600 .88rem/1.2 var(--font-prose); cursor: pointer; }
 .clearing-launch:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .clearing-launch[hidden], .clearing [hidden] { display: none; }
 html.clearing-open, html.clearing-open body { overflow: hidden; }
@@ -54,10 +53,10 @@ dialog.clearing {
   color: inherit; font: 500 .9rem/1.3 var(--font-prose);
 }
 .clearing :is(button, summary, ol):focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
-.clearing__header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .6rem; position: relative; z-index: 5; }
+.clearing__header { position: relative; z-index: 5; }
 
 .clearing__supplies {
-  position: relative; grid-column: 2; grid-row: 1; display: flex; gap: .6rem;
+  position: relative; display: flex; gap: .6rem;
   align-items: center; justify-content: space-between;
   image-rendering: pixelated;
   color: #fff1ca; font: 400 1.5rem/1 var(--dialogue-type);
@@ -136,11 +135,12 @@ dialog.clearing {
 .clearing__patches button:disabled { opacity: .48; cursor: default; }
 @media (hover: hover) { .clearing__patches button:enabled:hover::before { filter: brightness(1.15); } }
 
-.clearing__controls {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr);
-  align-items: center; row-gap: .8rem;
+.clearing__footer {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: .8rem 1rem;
 }
-.clearing__controls::before {
+.clearing__controls { display: contents; }
+.clearing__footer::before {
   --fade: clamp(2rem, 6vmin, 3.5rem);
   content: ""; position: absolute; z-index: -1;
   inset: calc(-1 * var(--fade)) calc(-1 * var(--pad-end)) calc(-1 * var(--pad-bottom)) calc(-1 * var(--pad-start));
@@ -150,7 +150,7 @@ dialog.clearing {
 .clearing__messages {
   --past-row: clamp(1.35rem, 2.5vh, 1.65rem);
   --oldest-row: var(--past-row);
-  display: grid; grid-template-rows: var(--oldest-row) var(--past-row) auto;
+  grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-rows: var(--oldest-row) var(--past-row) auto;
   min-width: 0; overflow: hidden; font-family: "CMU Serif", var(--font-prose);
   mask-image: linear-gradient(to bottom, transparent, #000c calc(var(--oldest-row) * .6), black calc(var(--oldest-row) + .25rem));
 }
@@ -162,7 +162,8 @@ dialog.clearing {
   opacity: .72; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
 }
 .clearing__message { grid-row: 3; max-width: 42ch; font-size: clamp(1.3rem, 2.65vw, 2.25rem); line-height: 1.14; text-wrap: pretty; }
-.clearing__commands { grid-column: 1 / -1; }
+.clearing__room[data-activity="care"] .clearing__messages { grid-column: 1; }
+.clearing__commands { grid-column: 1; grid-row: 2; }
 .clearing__commands, .clearing__choices, .clearing__tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .clearing__tools { margin-inline-start: auto; }
 .clearing__controls button { padding: .55rem 1.1rem; border: 1px solid var(--edge); border-radius: 3rem; background: var(--glass); }
@@ -174,7 +175,6 @@ dialog.clearing {
 
 @media (max-width: 42rem) {
   .clearing__room { grid-template-rows: auto minmax(8rem, 1fr) auto; }
-  .clearing__controls { gap: .65rem; }
   .clearing__messages { --oldest-row: 1.35rem; --past-row: 2.45rem; }
   .clearing__messages > :nth-last-child(2) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
   .clearing__message { min-height: 2lh; }
@@ -188,7 +188,7 @@ dialog.clearing {
 @media (max-height: 30rem) and (orientation: landscape) {
   .clearing__room { --pad-bottom: max(.5rem, env(safe-area-inset-bottom)); grid-template-rows: auto minmax(6.5rem, 1fr) auto; padding-block-start: max(.4rem, env(safe-area-inset-top)); }
   .clearing__scene { --actor-size: clamp(6rem, 39vh, 11.25rem); --floor: .3rem; }
-  .clearing__controls { gap: .35rem; }
+  .clearing__footer { gap: .35rem .65rem; }
   .clearing__message { min-height: 0; font-size: 1.15rem; }
   .clearing__choices { width: auto; display: flex; }
   .clearing__commands, .clearing__choices, .clearing__tools { gap: .3rem; }
@@ -262,9 +262,10 @@ dialog.clearing {
   transform: translateX(var(--bed-x)); --lift: calc(var(--floor) + var(--actor-size) * .78 + 4 * var(--field-pixel));
 }
 /* The guest waits across the path. Both animals keep the field's native pixel size. */
+.clearing__room[data-activity="visit"] { height: 100dvh; grid-template-rows: auto minmax(0, 1fr) auto; }
 .clearing__room[data-activity="visit"] .clearing__animal { transform: translateX(var(--social-x)); }
 .clearing__room[data-activity="visit"] .clearing__animal canvas { transform: scaleX(-1); }
-.clearing__room[data-activity="visit"] .clearing__messages { display: block; grid-column: 1/-1; grid-row: 2; text-align: center; mask: none; }
+.clearing__room[data-activity="visit"] .clearing__messages { display: block; grid-column: 1; grid-row: 2; text-align: center; mask: none; }
 .clearing__room[data-activity="visit"] .clearing__messages p:not(:last-child) { display: none; }
 .clearing__room[data-activity="visit"] .clearing__message { max-width: none; min-height: 0; font: .85rem/1.2 var(--font-prose); }
 .clearing__chat {
@@ -293,7 +294,7 @@ dialog.clearing {
   .clearing__messages:not(:has(p:nth-child(2))) { grid-template-rows: auto; mask-image: none; }
   .clearing__messages:not(:has(p:nth-child(2))) .clearing__message { grid-row: 1; }
   .clearing__messages > :nth-last-child(2) { -webkit-line-clamp: 1; }
-  .clearing__controls { gap: .45rem; }
+  .clearing__footer { gap: .45rem .65rem; }
 }
 @media (max-width: 25rem) {
   .clearing__room { --pad-start: max(.65rem, env(safe-area-inset-left)); --pad-end: max(.65rem, env(safe-area-inset-right)); }
@@ -305,7 +306,6 @@ dialog.clearing {
 }
 @media (max-width: 25rem) and (max-height: 41rem) {
   .clearing__room { padding-top: max(.5rem, env(safe-area-inset-top)); }
-  .clearing__room[data-activity="visit"] { height: 100dvh; grid-template-rows: auto minmax(6rem,1fr) auto; }
   .clearing__room[data-activity="visit"] .clearing__scene { --actor-size: clamp(7rem, 25dvh, 11rem); }
   .clearing__chat { --dialogue-size: 1.375rem; --dialogue-small: 1.125rem; }
 }
@@ -320,6 +320,11 @@ dialog.clearing {
   }
   .clearing__chat { padding-block: 0; }
   .clearing .clearing__dialogue { margin: .12em 0; }
+}
+@media (max-height: 26rem) and (orientation: landscape) {
+  .clearing__room[data-activity="visit"] .clearing__scene { --actor-size: clamp(4.75rem, 23dvh, 8rem); }
+  .clearing__chat { grid-column: 1; max-height: 52dvh; overflow-y: auto; --dialogue-size: 1.25rem; --dialogue-small: 1.125rem; }
+  .clearing__room[data-activity="visit"] .clearing__menu-button { grid-row: 1 / span 2; }
 }
 
 [data-icon="steam"] { --icon: 0.0%; --row: 100%; }
@@ -336,17 +341,18 @@ dialog.clearing {
 
 /* The menu: a paused game in the same pixel type and paper as the speech bubbles. */
 .clearing .clearing__menu-button {
-  --px: 3px; position: relative; justify-self: start; display: inline-flex; align-items: center; gap: .55rem;
-  padding: 0 calc(2 * var(--px)) 0 var(--px); border: calc(3 * var(--px)) solid transparent;
-  border-image: url("bubble-frame.png") 3 fill / 1 / 0 stretch; image-rendering: pixelated;
-  background: none; color: #35392f; font: 400 1.5rem/1 var(--dialogue-type);
+  grid-column: 2; grid-row: 2; align-self: end; position: relative;
+  display: grid; justify-items: center; align-content: center; gap: 2px;
+  min-width: 48px; padding: 2px; border: 0; background: none;
+  color: #f2e8cb; text-shadow: 0 1px 2px #15221e; font: 400 1.125rem/1 var(--dialogue-type);
 }
-.clearing__menu-button:is(:hover, :focus-visible) { filter: brightness(1.05); }
-.clearing__burger {
-  width: 18px; height: 15px; flex: none;
-  background: linear-gradient(#423835 0 0) top / 100% 3px no-repeat, linear-gradient(#423835 0 0) center / 100% 3px no-repeat, linear-gradient(#423835 0 0) bottom / 100% 3px no-repeat;
+.clearing__room[data-activity="care"] .clearing__menu-button { grid-row: 1; }
+.clearing__menu-mark {
+  width: 32px; height: 32px; image-rendering: pixelated;
+  background: url("menu-dial.png") center / contain no-repeat;
 }
-.clearing__news { position: absolute; top: -9px; right: -9px; width: 12px; height: 12px; background: #d65a43; box-shadow: 0 0 0 3px #423835; }
+.clearing__menu-button:is(:hover, :focus-visible) .clearing__menu-mark { filter: brightness(1.2); }
+.clearing__news { position: absolute; top: 2px; left: calc(50% + 9px); width: 6px; height: 6px; background: #ff9e76; box-shadow: 0 0 0 2px #40352e; }
 @media (prefers-reduced-motion: no-preference) { .clearing__news { animation: clearing-blink 1.2s steps(2, jump-none) infinite; } }
 @keyframes clearing-blink { 50% { opacity: .35; } }
 
