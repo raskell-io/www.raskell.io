@@ -15,9 +15,7 @@ date = 2026-12-12
 note = "Written: the demoscene, the plasma effect and the plasma fractal, size-limited intros, and the line to compression and machine learning."
 +++
 
-I have never been to a demoparty. But the first C programs I ever ran were demo effects, and most of them were not mine. I found code that sceners had written, compiled it, and then did the only thing I could do at the time: I changed the starting values and watched what happened. A different divisor, a different palette, a second wave on top of the first, and the screen did something new. I wanted to see how much I could get out of a few lines I barely understood, and I think that question has stayed with me ever since.
-
-<!-- TODO (Raffael): which machine and which years? Where did you find the code (a BBS, a CD, a magazine, a website)? Any demo or group you remember? -->
+I have never been to a demoparty. But the first C programs I ever ran were demo effects, and most of them were not mine. It was the early 2000s, on Debian. I found code that sceners had written, on a website I visited constantly and whose name I no longer remember, compiled it, and then did the only thing I could do at the time: I changed the starting values and watched what happened. A different divisor, a different palette, a second wave on top of the first, and the screen did something new. I wanted to see how much I could get out of a few lines I barely understood, and I think that question has stayed with me ever since. I could not name the demos now, though I would know them the moment I saw them again.
 
 ## What the demoscene is {#scene}
 

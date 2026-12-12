@@ -149,8 +149,6 @@ What I think this means in practice, for each kind of inferior function:
 
 For me it is Sensation, and I recognise both faces of it. Under stress I can lose myself in the senses in ways I would not choose. On a good day the same function is the one that swims against the current of the Rhine in summer, and the one that draws: the hand on paper that I wrote about in [About Art and Skill](@/notes/about-art-and-skill.md). I think the drawing was my 3 Year Old all along, given a pencil.
 
-<!-- TODO (Raffael): does that last paragraph ring true? Correct it or give your own example of your Se growing up. -->
-
 ## What a balanced stack is {#balance}
 
 Balance does not mean that all four functions become equal. The Driver stays the Driver; a balanced INFJ still sees the world through Perspectives. Jung called the lifelong work of becoming whole individuation, and the type community reads it as something like this: each function learns its own seat. The Driver leads without having to prove itself. The Co-Pilot is trusted, so the Driver is not alone with its certainty. The 10 Year Old helps instead of colluding, and is asked for its opinion rather than run to for comfort. And the 3 Year Old is listened to before it starts screaming: its needs are met on purpose, a little and often, so that it does not seize the wheel in a crisis.

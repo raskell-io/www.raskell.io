@@ -25,7 +25,7 @@ The numbers first, because they are the easiest part to check. When that post we
 
 > **TODO:** counted on 12 December; recount the day before publishing.
 
-> **TODO (Raffael):** the moment you noticed it had stopped being a blog. Was there one evening, one page, one search on your own site where the garden answered something the timeline never could? One true scene beats the numbers as an opening; if there is none, the numbers stay.
+The change was not one moment. It was a thought that burned slowly through the summer and the autumn. I noticed how little of the internet I actually read: a handful of places, each curated, each looked after by someone who cares about it and owns it. That care is what makes a site worth visiting, and it is the only thing that does. And I noticed what I wanted from my own site: to read it myself, through my agents and assistants, and for other people to read it that way too.
 
 ## The launch decides, not the length {#stream-and-garden}
 
@@ -41,7 +41,7 @@ The numbers first, because they are the easiest part to check. When that post we
 
 <!-- The technical artifact: a small table. -->
 
-- The mistake: "self-portrait" started as a topic, and grouped pages by how they were written rather than what they discuss. (TODO: what it looked like on the map before the fix, if it showed anything.)
+- The mistake: "self-portrait" started as a topic, and grouped pages by how they were written rather than what they discuss.
 - The fix: kind, category, topic, each answering one question.
 
 | Layer | Answers | Examples | Drives |
@@ -60,9 +60,7 @@ The numbers first, because they are the easiest part to check. When that post we
 - The short version of [Own the source, rent the sinks](@/notes/own-the-source-rent-the-sinks.md): an assistant will say something about me either way; I would rather it answer from a source I keep.
 - What an agent needs from a garden, concretely: a definition that stands alone, a date that says how current a page is, a source for every fact. Show it with one page: the topic page, its Markdown copy, and `define_term` answering for the same term.
 - What it asks of the writing: sourced facts and my opinions kept apart in the prose, so a sentence lifted out cannot turn a thought into a claim. Example: how a review separates what the author argues from what I infer.
-- The lexicon as the clearest case: each term says whether I coined it, sharpened it, or adopted it, after a search for earlier uses. Of nineteen terms, fifteen turned out to be sharpened, three coined, one adopted. Say which one surprised me.
-
-> **TODO (Raffael):** which term did you think you had coined, until the search found it?
+- The lexicon as the clearest case: each term says whether I coined it, sharpened it, or adopted it, after a search for earlier uses. Of nineteen terms, fifteen turned out to be sharpened, three coined, one adopted. None of that bothered me: I had arrived at most of those ideas on my own, without knowing that someone else had named them first, and ideas happen in parallel. The search does not take a word away from me; it tells me whom to credit.
 
 ## Formats that carry the meaning {#formats}
 
