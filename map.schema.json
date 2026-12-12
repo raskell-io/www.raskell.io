@@ -37,7 +37,7 @@
         "id": {
           "type": "string",
           "pattern": "^[atscpwhug]:",
-          "description": "Prefix by kind: a: a page (its path), t: a topic slug, s: a series, c: a category, p: a project slug, w: a work id from the reading log, u: an author, h: a project group, g: a photo id from the gallery."
+          "description": "Prefix by kind: a: a page (its path), t: a topic slug, s: a series, c: a category, p: a project slug, w: a work id from the reading log, u: a person (an author, someone a page names, or a peer), h: a project group, g: a photo id from the gallery."
         },
         "kind": { "enum": ["article", "note", "talk", "dataset", "tag", "series", "category", "project", "work", "author", "photo", "radar", "hub"] },
         "label": { "type": "string" },
@@ -65,6 +65,8 @@
         "finished": { "type": "string", "description": "YYYY-MM or YYYY." },
         "rating": { "type": "number", "minimum": 1, "maximum": 10 },
         "works": { "type": "integer", "description": "An author's works in the reading log." },
+        "peer": { "type": "boolean", "description": "A person node for a peer from /peers/: someone with a site of their own; its url is their site." },
+        "feed": { "type": "string", "format": "uri", "description": "A peer's RSS or Atom feed." },
         "image": { "type": "string", "format": "uri", "description": "A photo's image file." },
         "taken": { "type": "string", "description": "When a photo was taken: YYYY-MM or YYYY." },
         "place": { "type": "string", "description": "Where a photo was taken: a city or a region." }

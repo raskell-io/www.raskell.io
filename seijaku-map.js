@@ -120,7 +120,7 @@ function mount(fig, data, opts) {
     while (stack.length) { var id = stack.pop(); (up[id] || []).forEach(function (p) { if (!held[p]) { held[p] = true; stack.push(p); } }); }
     allNodes.forEach(function (n) { if (n.kind === "tag") { n.core = !!held[n.id]; } });
     // A person shows with the writing when one of their works does, or when a page names them (extra.people).
-    allNodes.forEach(function (n) { if (n.kind === "author") { n.core = (nb[n.id] || []).some(function (m) { return (m.kind === "work" && m.core) || page(m); }); } });
+    allNodes.forEach(function (n) { if (n.kind === "author") { n.core = !!n.peer || (nb[n.id] || []).some(function (m) { return (m.kind === "work" && m.core) || page(m); }); } });
   })();
   // Domains pull their own: each node has a home among the root topics (a topic: the roots above it; anything else:
   // the roots most of its topics sit under), and every home with a few nodes gets an anchor on a ring. Neighbouring
@@ -422,7 +422,7 @@ function mount(fig, data, opts) {
     if (how !== "pop") { remember(n); }
     if (!card) { draw(); return; }
     if (!n) { card.hidden = true; draw(); return; }
-    card.querySelector(".map__card-kind").textContent = (n.kind === "hub" && n.of === "work" ? T("Shelf") : KIND_NAME[n.kind]) + (n.meta && n.kind !== "project" && n.kind !== "hub" ? " · " + n.meta : "") + " · " + fill(n.deg === 1 ? "{n} link" : "{n} links", { n: n.deg });
+    card.querySelector(".map__card-kind").textContent = (n.kind === "hub" && n.of === "work" ? T("Shelf") : n.peer ? T("Peer") : KIND_NAME[n.kind]) + (n.meta && n.kind !== "project" && n.kind !== "hub" ? " · " + n.meta : "") + " · " + fill(n.deg === 1 ? "{n} link" : "{n} links", { n: n.deg });
     card.querySelector(".map__card-title").textContent = n.label;
     var desc = card.querySelector(".map__card-desc");
     desc.textContent = n.desc || ""; desc.hidden = !n.desc;
@@ -636,7 +636,7 @@ function mount(fig, data, opts) {
         li.id = "map-find-" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", i === cur ? "true" : "false");
         li.setAttribute("data-k", n.kind);
         var t = document.createElement("span"); t.textContent = n.label;
-        var k = document.createElement("small"); k.textContent = KIND_NAME[n.kind] || "";
+        var k = document.createElement("small"); k.textContent = (n.peer ? T("Peer") : KIND_NAME[n.kind]) || "";
         li.appendChild(t); li.appendChild(k);
         li.addEventListener("mousedown", function (e) { e.preventDefault(); pick(i); });
         list.appendChild(li);
