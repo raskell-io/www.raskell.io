@@ -2,7 +2,6 @@
 title = "Blue water, white plastic"
 date = 2026-12-12
 description = "The internet names aesthetics. Mine are Y2K and Solarpunk, and under them the sea and sky of the Dreamcast and GameCube."
-draft = true
 
 [taxonomies]
 tags = ["aesthetics", "games", "films", "escapism", "immersion", "internet-culture", "utopias"]
