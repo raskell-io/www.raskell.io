@@ -41,7 +41,7 @@ Errors (exit status 1):
     the aura rules: phrases that read as LinkedIn on X (see CRINGE);
   - Bluesky: an empty post, a post over 300 graphemes or 3000 bytes, an image over 2 MB or without alt text, a
     `quote` that is not a bsky.app post URL, the same aura rules;
-  - LinkedIn: a post over 3000 characters.
+  - LinkedIn: a post over 3000 characters, a link in the post (links go in the first comment).
 Notes (no error): a page that is still a draft, a launch draft that never links its page, a draft without a picture,
 corporate vocabulary or brainrot used straight on X, a link in the first post of a native take on X, LinkedIn
 first lines over 200 characters and hashtags anywhere but the last line.
@@ -525,6 +525,8 @@ def check(draft, strict=False):
             notes.append("hashtags in the body; keep them on the last line")
         if lines and len(re.findall(r"(?<![\w/&])#[A-Za-z_]\w*", lines[-1])) > 5:
             notes.append("more than five hashtags")
+        if URL.search(text):
+            errors.append("a link in the post; on LinkedIn links go in the first comment (a second ```text block)")
     return errors, notes
 
 

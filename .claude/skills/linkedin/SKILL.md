@@ -35,7 +35,10 @@ punish hype ("AI changes everything"), humblebrags, and vague transformation tal
 - Short paragraphs, 800 to 1,500 characters in all (3,000 at most).
 - Calm and professional; polemical in substance, not in tone. Corporate vocabulary is understood here, but used
   for what it means, not as decoration.
-- The URL on its own line at the end; at most three hashtags on the last line.
+- No URL in the post. Links go in the first comment, which Raffael adds right after posting: LinkedIn shows posts
+  with an outside link to fewer people. The post says where to look ("link in the first comment") only if it needs
+  to; the brief holds the comment as a second ```text block, the page URL and nothing more, or one short line and the
+  URL. At most three hashtags on the last line.
 - No em or en dashes, no filler words, no engagement bait ("Thoughts?", "Agree?").
 - Names of people and companies as plain text; Raffael turns them into mentions when he pastes.
 - Views are his own: no employer data, projects, or suppliers.
@@ -43,5 +46,5 @@ punish hype ("AI changes everything"), humblebrags, and vague transformation tal
 ## Check and post
 
 `mise run social-check <file>` checks the length, the writing rules, the first line, and the hashtags. Raffael pastes
-the post into LinkedIn himself; afterwards `scripts/new-linkedin-post-record` and `linkedin/posts/index.md`, and the
+the post into LinkedIn himself, then the link comment; afterwards `scripts/new-linkedin-post-record` and `linkedin/posts/index.md`, and the
 take's line in `takes.md`. Tuesday and Thursday mornings, Swiss time, are the usual slots.

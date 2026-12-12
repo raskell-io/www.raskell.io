@@ -88,7 +88,8 @@ The second post, if it is a thread.
   with the quoted post's URL (the API's `quote_tweet_id` needs an Enterprise plan).
 - Bluesky: 300 graphemes and 3,000 bytes a post; one image up to 2 MB; `quote = "<bsky.app post URL>"` quotes a
   post; a post that links the draft's `page` gets a link card with the page's social card.
-- LinkedIn: a brief with the post in its first ```text block, or plain text; up to 3,000 characters.
+- LinkedIn: a brief with the post in its first ```text block, or plain text; up to 3,000 characters, no links. The
+  link goes in the first comment, a second ```text block in the brief.
 - `<!-- comments -->` are dropped. `at` and `approved` are written by `social-approve`.
 
 ### The approval stamp and the queue
@@ -113,7 +114,7 @@ Errors, which stop a post:
   over 5 MB, or without alt text;
 - Bluesky: over 300 graphemes or 3,000 bytes, an image over 2 MB or without alt text, a `quote` that is not a
   bsky.app post URL;
-- LinkedIn: over 3,000 characters.
+- LinkedIn: over 3,000 characters, a link in the post.
 
 Notes, which do not stop it: a page that is still a draft, a launch that never links its page, an X draft without a
 picture, LinkedIn vocabulary or a credential or brainrot used straight on X, a link in the first post of a native
@@ -211,8 +212,9 @@ Bluesky charges nothing for posting or reading.
 ## LinkedIn, for now
 
 A LinkedIn draft is a brief in the context repository (`linkedin/drafts/<slug>.md`, the post in its first ```text
-block) or `linkedin-<slug>.md` here: a first line that stands alone, short paragraphs, the link at the end, a short
-line of hashtags. `mise run social-check` checks it. Raffael pastes it into LinkedIn and turns the names of people
+block) or `linkedin-<slug>.md` here: a first line that stands alone, short paragraphs, a short line of hashtags, and no
+link in the post. LinkedIn shows posts with an outside link to fewer people, so the URL goes in the first comment
+(a second ```text block in the brief), added right after posting. `mise run social-check` checks it. Raffael pastes it into LinkedIn and turns the names of people
 and companies into mentions there.
 
 ## Hacker News
