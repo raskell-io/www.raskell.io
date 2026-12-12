@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-12T10:09:40+00:00",
+ "generated": "2026-12-12T10:12:01+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. A topic that is a term carries `term`: its origin (coined here, sharpened here, or adopted), who named it, other names, its first use on the site, and the page that explains it. The terms alone, with their history, are listed at https://raskell.io/lexicon/. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -16,9 +16,11 @@
     "programming-languages",
     "history-of-technology"
    ],
-   "narrower": [],
+   "narrower": [
+    "semantic-artifact"
+   ],
    "filed": {
-    "article": 6,
+    "article": 5,
     "note": 5
    }
   },
@@ -116,6 +118,37 @@
    }
   },
   {
+   "slug": "agent-factory",
+   "id": "t:agent-factory",
+   "name": "Agent factory",
+   "kind": "concept",
+   "description": "A fleet of coding agents, each on a short-lived sandbox for one task, working in the same tickets and pull requests as the employees and run like a remote team.",
+   "url": "https://raskell.io/tags/agent-factory/",
+   "markdown": "https://raskell.io/tags/agent-factory.md",
+   "broader": [
+    "agents",
+    "factories",
+    "isolation"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Davide Rutigliano",
+    "credit_title": "Gas Town: The Industrial Revolution of Vibe Coding",
+    "credit_url": "https://daviderutigliano.github.io/portfolio-website/posts/2026/01/gas-town-the-industrial-revolution-of-vibe-coding/",
+    "credit_year": 2026,
+    "page": "https://raskell.io/notes/the-agent-factory/",
+    "first_used": {
+     "url": "https://raskell.io/notes/the-agent-factory/",
+     "title": "The agent factory",
+     "date": "2026-10-25"
+    }
+   }
+  },
+  {
    "slug": "agent-harness",
    "id": "t:agent-harness",
    "name": "Agent harness",
@@ -147,7 +180,9 @@
     "agents",
     "applied-security"
    ],
-   "narrower": [],
+   "narrower": [
+    "own-identity-human-sponsor"
+   ],
    "filed": {
     "note": 3,
     "radar": 1
@@ -186,11 +221,13 @@
    ],
    "narrower": [
     "agent-experience",
+    "agent-factory",
     "agent-harness",
     "agent-identity",
     "agent-protocols",
     "context-engineering",
-    "evaluation"
+    "evaluation",
+    "meta-factory"
    ],
    "filed": {
     "article": 23,
@@ -493,6 +530,38 @@
    }
   },
   {
+   "slug": "behaviour-diff",
+   "id": "t:behaviour-diff",
+   "name": "Behaviour diff",
+   "kind": "concept",
+   "description": "A review of a change by what the system now does rather than by which text changed: the same stimuli applied to both versions, and the differences in their behaviour shown side by side.",
+   "url": "https://raskell.io/tags/behaviour-diff/",
+   "markdown": "https://raskell.io/tags/behaviour-diff.md",
+   "broader": [
+    "evaluation",
+    "observability"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Massimiliano Menarini, Yan Yan and William G. Griswold",
+    "credit_title": "Semantics-Assisted Code Review: An Efficient Toolchain and a User Study",
+    "credit_url": "https://par.nsf.gov/servlets/purl/10061392",
+    "credit_year": 2017,
+    "aliases": [
+     "behavior diff"
+    ],
+    "first_used": {
+     "url": "https://raskell.io/articles/the-behavioural-turn/",
+     "title": "The Behavioural Turn in Software Engineering",
+     "date": "2026-11-05"
+    }
+   }
+  },
+  {
    "slug": "belonging",
    "id": "t:belonging",
    "name": "Belonging",
@@ -718,10 +787,12 @@
     "programming-languages"
    ],
    "narrower": [
-    "bhc"
+    "bhc",
+    "meaning-engine",
+    "semantic-artifact"
    ],
    "filed": {
-    "article": 6,
+    "article": 5,
     "note": 1,
     "project": 1,
     "work": 3,
@@ -829,11 +900,14 @@
    ],
    "narrower": [
     "data-fusion",
-    "external-memory"
+    "enterprise-context-platform",
+    "enterprise-context-warehouse",
+    "external-memory",
+    "personal-context-layer"
    ],
    "filed": {
-    "article": 9,
-    "note": 9,
+    "article": 7,
+    "note": 8,
     "radar": 5
    }
   },
@@ -945,7 +1019,8 @@
     "privacy"
    ],
    "narrower": [
-    "own-the-source-rent-the-sinks"
+    "own-the-source-rent-the-sinks",
+    "personal-context-layer"
    ],
    "filed": {
     "note": 3,
@@ -1043,7 +1118,9 @@
     "reliability",
     "philosophy"
    ],
-   "narrower": [],
+   "narrower": [
+    "meta-factory"
+   ],
    "filed": {
     "article": 7,
     "note": 5,
@@ -1288,12 +1365,76 @@
    "markdown": "https://raskell.io/tags/enterprise-architecture.md",
    "broader": [],
    "narrower": [
-    "data-fusion"
+    "data-fusion",
+    "it-intelligence"
    ],
    "filed": {
     "note": 10,
     "article": 3,
     "work": 1
+   }
+  },
+  {
+   "slug": "enterprise-context-platform",
+   "id": "t:enterprise-context-platform",
+   "name": "Enterprise context platform",
+   "kind": "concept",
+   "description": "The platform that provides IT intelligence: it ingests every source of IT knowledge, scores each record for trust, resolves the records into one ontology with provenance, and serves the result to people and agents.",
+   "url": "https://raskell.io/tags/enterprise-context-platform/",
+   "markdown": "https://raskell.io/tags/enterprise-context-platform.md",
+   "broader": [
+    "it-intelligence",
+    "context-engineering"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Atlan",
+    "credit_title": "AI context platform",
+    "credit_url": "https://atlan.com/know/ai-agent/context-layer/ai-context-platform/",
+    "credit_year": 2026,
+    "aliases": [
+     "ECP"
+    ],
+    "first_used": {
+     "url": "https://raskell.io/articles/it-intelligence/",
+     "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
+     "date": "2026-11-04"
+    }
+   }
+  },
+  {
+   "slug": "enterprise-context-warehouse",
+   "id": "t:enterprise-context-warehouse",
+   "name": "Enterprise context warehouse",
+   "kind": "concept",
+   "description": "A read-mostly export of a company's systems of record into formats a model reads natively, Markdown, JSON and diagrams as text, with provenance on every record: a second brain for the company that agents read instead of searching.",
+   "url": "https://raskell.io/tags/enterprise-context-warehouse/",
+   "markdown": "https://raskell.io/tags/enterprise-context-warehouse.md",
+   "broader": [
+    "context-engineering",
+    "knowledge-management",
+    "external-memory"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Lizzie Epton (PostHog)",
+    "credit_title": "What is a context warehouse?",
+    "credit_url": "https://posthog.com/blog/what-is-a-context-warehouse",
+    "credit_year": 2026,
+    "page": "https://raskell.io/notes/the-enterprise-context-warehouse/",
+    "first_used": {
+     "url": "https://raskell.io/notes/the-enterprise-context-warehouse/",
+     "title": "The enterprise context warehouse",
+     "date": "2026-10-25"
+    }
    }
   },
   {
@@ -1391,10 +1532,11 @@
    ],
    "narrower": [
     "artifact-over-trust",
+    "behaviour-diff",
     "cold-start-test"
    ],
    "filed": {
-    "article": 2,
+    "article": 1,
     "note": 4,
     "work": 3,
     "radar": 1
@@ -1454,10 +1596,13 @@
     "knowledge-management",
     "context-engineering"
    ],
-   "narrower": [],
+   "narrower": [
+    "enterprise-context-warehouse",
+    "personal-context-layer"
+   ],
    "filed": {
-    "article": 4,
-    "note": 5,
+    "note": 4,
+    "article": 3,
     "project": 2,
     "work": 6,
     "radar": 1
@@ -1476,11 +1621,12 @@
     "complex-systems"
    ],
    "narrower": [
+    "agent-factory",
+    "meta-factory",
     "robotics"
    ],
    "filed": {
-    "note": 3,
-    "article": 1
+    "note": 2
    }
   },
   {
@@ -2189,12 +2335,45 @@
     "applied-security",
     "reliability"
    ],
-   "narrower": [],
+   "narrower": [
+    "agent-factory"
+   ],
    "filed": {
-    "note": 2,
+    "note": 1,
     "article": 4,
     "project": 3,
     "radar": 4
+   }
+  },
+  {
+   "slug": "it-intelligence",
+   "id": "t:it-intelligence",
+   "name": "IT intelligence",
+   "kind": "concept",
+   "description": "What business intelligence is for sales, applied to a company's own IT: knowing what it runs, who owns each part, and how the parts connect, as current and checked facts that people and agents can query.",
+   "url": "https://raskell.io/tags/it-intelligence/",
+   "markdown": "https://raskell.io/tags/it-intelligence.md",
+   "broader": [
+    "enterprise-architecture",
+    "knowledge-management"
+   ],
+   "narrower": [
+    "enterprise-context-platform"
+   ],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Enov8",
+    "credit_title": "What is Enterprise IT Intelligence?",
+    "credit_url": "https://www.enov8.com/blog/what-is-enterprise-it-intelligence/",
+    "credit_year": 2019,
+    "first_used": {
+     "url": "https://raskell.io/articles/it-intelligence/",
+     "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
+     "date": "2026-11-04"
+    }
    }
   },
   {
@@ -2208,12 +2387,14 @@
    "broader": [],
    "narrower": [
     "digital-garden",
+    "enterprise-context-warehouse",
     "external-memory",
+    "it-intelligence",
     "technology-radar"
    ],
    "filed": {
-    "article": 5,
-    "note": 8,
+    "article": 4,
+    "note": 7,
     "project": 3,
     "work": 1,
     "radar": 1
@@ -2552,6 +2733,36 @@
    }
   },
   {
+   "slug": "meaning-engine",
+   "id": "t:meaning-engine",
+   "name": "Meaning engine",
+   "kind": "concept",
+   "description": "What compilers and runtimes become around semantic artifacts: machines that elaborate an intent, verify it, plan and lower it to code, execute it, and explain what they did.",
+   "url": "https://raskell.io/tags/meaning-engine/",
+   "markdown": "https://raskell.io/tags/meaning-engine.md",
+   "broader": [
+    "compilers",
+    "semantic-artifact"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Karen R. Blaedow",
+    "credit_title": "Method and apparatus for determining the meaning of natural language (US patent 7,702,500)",
+    "credit_url": "https://patents.google.com/patent/US7702500B2",
+    "credit_year": 2004,
+    "page": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/",
+    "first_used": {
+     "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/",
+     "title": "Source Code Is the New Assembly",
+     "date": "2026-05-07"
+    }
+   }
+  },
+  {
    "slug": "media",
    "id": "t:media",
    "name": "Media",
@@ -2586,6 +2797,36 @@
    ],
    "filed": {
     "work": 6
+   }
+  },
+  {
+   "slug": "meta-factory",
+   "id": "t:meta-factory",
+   "name": "Meta-factory",
+   "kind": "concept",
+   "description": "A loop in which agents explore, write down what works as a workflow, a deterministic engine runs it, and agents repair or retire it when the world changes: exploration hardening into procedure, at every scale.",
+   "url": "https://raskell.io/tags/meta-factory/",
+   "markdown": "https://raskell.io/tags/meta-factory.md",
+   "broader": [
+    "factories",
+    "agents",
+    "determinism"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Elon Musk",
+    "credit_title": "Tesla's the machine behind the machine (Fortune)",
+    "credit_url": "https://fortune.com/2016/06/06/teslas-the-machine-behind-the-machine/",
+    "credit_year": 2016,
+    "first_used": {
+     "url": "https://raskell.io/articles/the-river-and-the-canal/",
+     "title": "The River and the Canal",
+     "date": "2026-10-31"
+    }
    }
   },
   {
@@ -2775,6 +3016,7 @@
     "reliability"
    ],
    "narrower": [
+    "behaviour-diff",
     "legibility",
     "opentelemetry"
    ],
@@ -2932,6 +3174,36 @@
    }
   },
   {
+   "slug": "own-identity-human-sponsor",
+   "id": "t:own-identity-human-sponsor",
+   "name": "Own identity, human sponsor",
+   "kind": "concept",
+   "description": "The rule that every agent has an identity of its own, with entitlements granted to it rather than borrowed from a user, and a named human sponsor who answers for it, approves its access and retires it.",
+   "url": "https://raskell.io/tags/own-identity-human-sponsor/",
+   "markdown": "https://raskell.io/tags/own-identity-human-sponsor.md",
+   "broader": [
+    "agent-identity",
+    "policy"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 2
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Microsoft (Entra Agent ID)",
+    "credit_title": "Administrative relationships in Microsoft Entra Agent ID: owners, sponsors, and managers",
+    "credit_url": "https://learn.microsoft.com/en-us/entra/agent-id/agent-owners-sponsors-managers",
+    "credit_year": 2025,
+    "page": "https://raskell.io/notes/own-identity-human-sponsor/",
+    "first_used": {
+     "url": "https://raskell.io/notes/agents-are-their-own-principals/",
+     "title": "Agents are their own principals",
+     "date": "2026-10-25"
+    }
+   }
+  },
+  {
    "slug": "own-the-source-rent-the-sinks",
    "id": "t:own-the-source-rent-the-sinks",
    "name": "Own the source, rent the sinks",
@@ -2996,6 +3268,37 @@
    "narrower": [],
    "filed": {
     "work": 4
+   }
+  },
+  {
+   "slug": "personal-context-layer",
+   "id": "t:personal-context-layer",
+   "name": "Personal context layer",
+   "kind": "concept",
+   "description": "An owned store, in open formats, of who a person is and what they are building, which every agent session starts from: the model is rented, so the context should be owned.",
+   "url": "https://raskell.io/tags/personal-context-layer/",
+   "markdown": "https://raskell.io/tags/personal-context-layer.md",
+   "broader": [
+    "context-engineering",
+    "external-memory",
+    "data-sovereignty"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Cleve Gibbon",
+    "credit_title": "Your Personal Context Layer",
+    "credit_url": "https://clevegibbon.com/2026/06/your-personal-context-layer/",
+    "credit_year": 2026,
+    "page": "https://raskell.io/articles/context-is-king/",
+    "first_used": {
+     "url": "https://raskell.io/articles/context-is-king/",
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "date": "2026-12-01"
+    }
    }
   },
   {
@@ -3139,10 +3442,11 @@
     "existential-risk",
     "intellectual-property",
     "open-data",
+    "own-identity-human-sponsor",
     "social-reform"
    ],
    "filed": {
-    "note": 2,
+    "note": 1,
     "article": 2,
     "project": 1,
     "work": 11
@@ -3269,7 +3573,8 @@
    ],
    "narrower": [
     "artifact-over-trust",
-    "content-addressing"
+    "content-addressing",
+    "semantic-artifact"
    ],
    "filed": {
     "note": 5,
@@ -3543,6 +3848,42 @@
    "narrower": [],
    "filed": {
     "article": 1
+   }
+  },
+  {
+   "slug": "semantic-artifact",
+   "id": "t:semantic-artifact",
+   "name": "Semantic artifact",
+   "kind": "concept",
+   "description": "The unit of software when machines write the code: an intent-first, typed, content-addressed definition that can be verified and explained, of which source code is only one rendering.",
+   "url": "https://raskell.io/tags/semantic-artifact/",
+   "markdown": "https://raskell.io/tags/semantic-artifact.md",
+   "broader": [
+    "abstraction",
+    "compilers",
+    "provenance"
+   ],
+   "narrower": [
+    "meaning-engine"
+   ],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Yann Le Franc et al. (FAIRsFAIR)",
+    "credit_title": "FAIR Semantics: First recommendations",
+    "credit_url": "https://zenodo.org/records/3707985",
+    "credit_year": 2020,
+    "aliases": [
+     "semantic artefact"
+    ],
+    "page": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/",
+    "first_used": {
+     "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/",
+     "title": "Source Code Is the New Assembly",
+     "date": "2026-05-07"
+    }
    }
   },
   {

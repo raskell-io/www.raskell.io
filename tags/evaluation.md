@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/evaluation/
 graph_id: t:evaluation
 broader: [agents, metrics]
-narrower: [artifact-over-trust, cold-start-test]
+narrower: [artifact-over-trust, behaviour-diff, cold-start-test]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -22,12 +22,12 @@ Measuring whether an AI system does the right thing: golden sets, structural che
 ## Narrower topics
 
 - [Artifact over-trust](https://raskell.io/tags/artifact-over-trust.md): Trusting a generated artifact because it reads well: a form of automation bias in which a fluent document, such as an AI-written business case, is wrong in a way only the team that owns the subject would spot.
+- [Behaviour diff](https://raskell.io/tags/behaviour-diff.md): A review of a change by what the system now does rather than by which text changed: the same stimuli applied to both versions, and the differences in their behaviour shown side by side.
 - [Cold-start test](https://raskell.io/tags/cold-start-test.md): A test of agent experience: a fresh agent with no prior context gets a task in a system, and what is counted is how much it has to guess; the agent stays fixed and the system is what is measured.
 
 ## Articles
 
 - [Evaluation Closes the Loop](https://raskell.io/articles/evaluation-closes-the-loop.md) (2026-11-12): A trace shows what an agent did, not whether it was right. This part scores the agent against known cases and fails the build when a passing case breaks.
-- [The Behavioural Turn in Software Engineering](https://raskell.io/articles/the-behavioural-turn.md) (2026-11-05): Moving from assembly to C changed what we read. Coding agents change whether we read. What psychology learned about black boxes, and what it got wrong.
 
 ## Notes
 

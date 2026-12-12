@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Raskell - enterprise-context-warehouse</title>
+    <subtitle>Raffael&#x27;s digital garden: agent platforms, edge infrastructure, and applied security, and the books, games, films, and stories that shape the thinking.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://raskell.io/tags/enterprise-context-warehouse/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://raskell.io"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-10-25T00:00:00+00:00</updated>
+    <id>https://raskell.io/tags/enterprise-context-warehouse/atom.xml</id>
+    <entry xml:lang="en">
+        <title>The enterprise context warehouse</title>
+        <published>2026-10-25T00:00:00+00:00</published>
+        <updated>2026-10-25T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/the-enterprise-context-warehouse/"/>
+        <id>https://raskell.io/notes/the-enterprise-context-warehouse/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/the-enterprise-context-warehouse/">&lt;p&gt;A large company already has the systems of record: LeanIX for the application portfolio, ServiceNow for services and the CMDB, Jira and Confluence for decisions and the reasons behind them, the identity directory, the cloud inventories. Each has a UI built for people and an API built for integrators, and an agent that needs all of them spends its budget on plumbing before it has read a single fact.&lt;&#x2F;p&gt;
+&lt;p&gt;The warehouse is an export with an opinion. It is a second brain for the company, in the sense Tiago Forte gives the phrase in &lt;em&gt;Building a Second Brain&lt;&#x2F;em&gt;, with the difference that the reader is a model. Every source is pulled into one read-mostly corpus in the formats a model reads natively: Markdown for prose and decisions, JSON for inventories and relations, and diagrams as text, Mermaid for what is really a graph, and for architecture views a textual form such as the ArchiMate exchange format or the C4 model in Structurizr DSL, because text can be diffed, generated and reviewed. The opinion is the &lt;a href=&quot;&#x2F;notes&#x2F;a-taxonomy-agents-can-read&#x2F;&quot;&gt;taxonomy&lt;&#x2F;a&gt; the exports are organised by, and it is where most of the work goes.&lt;&#x2F;p&gt;
+&lt;p&gt;Two rules I would not bend. Provenance travels with every record, which source, which version, when, so an agent can tell current from stale and a reviewer can trace a claim back. And the warehouse stays read-mostly: it is the company’s context, in the sense I argued in &lt;a href=&quot;&#x2F;articles&#x2F;context-is-the-product&#x2F;&quot;&gt;Context Is the Product&lt;&#x2F;a&gt;, not another system that teams have to keep in sync by hand. The systems of record stay the record; the warehouse is what the agents read. What the agents learn while working goes back through a write path of its own, which is &lt;a href=&quot;&#x2F;articles&#x2F;memory-is-a-write-path&#x2F;&quot;&gt;a different problem&lt;&#x2F;a&gt;. This site runs a toy version of the idea: every page is also published as Markdown and JSON for agents, as described in &lt;a href=&quot;&#x2F;articles&#x2F;this-site-is-becoming-a-map&#x2F;&quot;&gt;This Site Is Becoming a Map&lt;&#x2F;a&gt;, and &lt;a href=&quot;&#x2F;articles&#x2F;context-is-king&#x2F;&quot;&gt;Context Is King&lt;&#x2F;a&gt; describes the same pattern at the scale of one person.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;The Open Group, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;pubs.opengroup.org&#x2F;architecture&#x2F;archimate3-doc&#x2F;&quot;&gt;ArchiMate 3 specification&lt;&#x2F;a&gt;, with its exchange format.&lt;&#x2F;li&gt;
+&lt;li&gt;Simon Brown, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;c4model.com&#x2F;&quot;&gt;The C4 model&lt;&#x2F;a&gt;, and the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;docs.structurizr.com&#x2F;dsl&quot;&gt;Structurizr DSL&lt;&#x2F;a&gt; that writes it as text.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.leanix.net&#x2F;en&#x2F;&quot;&gt;LeanIX&lt;&#x2F;a&gt; and &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;docs.servicenow.com&#x2F;&quot;&gt;ServiceNow&lt;&#x2F;a&gt;, two of the systems of record the warehouse reads from.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</content>
+        
+    </entry>
+</feed>

@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/external-memory/
 graph_id: t:external-memory
 broader: [knowledge-management, context-engineering]
+narrower: [enterprise-context-warehouse, personal-context-layer]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -18,9 +19,13 @@ Notes, links, and stores that remember for us: second brains, the web as a share
 - [Knowledge management](https://raskell.io/tags/knowledge-management.md): The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding.
 - [Context engineering](https://raskell.io/tags/context-engineering.md): Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.
 
+## Narrower topics
+
+- [Enterprise context warehouse](https://raskell.io/tags/enterprise-context-warehouse.md): A read-mostly export of a company's systems of record into formats a model reads natively, Markdown, JSON and diagrams as text, with provenance on every record: a second brain for the company that agents read instead of searching.
+- [Personal context layer](https://raskell.io/tags/personal-context-layer.md): An owned store, in open formats, of who a person is and what they are building, which every agent session starts from: the model is rented, so the context should be owned.
+
 ## Articles
 
-- [Context Is King: The Layer That Makes a Model Yours](https://raskell.io/articles/context-is-king.md) (2026-12-01): Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents.
 - [This Site Is Becoming a Map](https://raskell.io/articles/this-site-is-becoming-a-map.md) (2026-10-15): A blog shows what I wrote last. The new map on raskell.io shows what I keep coming back to, and it is the start of a public second brain.
 - [Memory Is a Write Path](https://raskell.io/articles/memory-is-a-write-path.md) (2026-06-23): Retrieval reads context the project authored. Memory is the agent writing context for its own future sessions, and the write is the part that is dangerous. Why session memory comes free from the transcript, why cross-session memory needs a separate write surface, and how to let an agent remember without letting it corrupt its own ground truth. Part six of The Agent Platform Handbook.
 - [Context Is the Product](https://raskell.io/articles/context-is-the-product.md) (2026-06-13): Models are commodities. Context is not. The sources of context an agent draws on, why retrieval alone is not enough, and a minimal .AGENTS/ convention that loads context from disk into the same harness we have been building. Part four of The Agent Platform Handbook.
@@ -30,7 +35,6 @@ Notes, links, and stores that remember for us: second brains, the web as a share
 - [Memory that dreams](https://raskell.io/notes/memory-that-dreams.md) (2026-11-15): A colleague showed me that agent memory should dream before Anthropic published on it. Replay the day, and check the notes against what happened.
 - [Strategic forgetting](https://raskell.io/notes/strategic-forgetting.md) (2026-10-26): Breunig's prediction for the context problem of 2027: memories that accumulate for months stop helping. Old facts are not deleted, they are contradicted.
 - [Context inertia, and the cure is forgetting](https://raskell.io/notes/context-inertia-and-the-cure-is-forgetting.md) (2026-10-26): Long-running agents fixate on a subtask and will not let go. The fix is the oldest tool in the box: clear the context and keep the work.
-- [The enterprise context warehouse](https://raskell.io/notes/the-enterprise-context-warehouse.md) (2026-10-25): What the company knows about itself, exported from its systems of record into text a model reads natively, with provenance on every record.
 - [Notes are the smallest unit](https://raskell.io/notes/notes-are-the-smallest-unit.md) (2026-10-17): Why this site now has notes next to articles, and what a note is for.
 
 ## Projects

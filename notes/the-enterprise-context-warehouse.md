@@ -4,7 +4,7 @@ url: https://raskell.io/notes/the-enterprise-context-warehouse/
 author: Raffael Schneider
 date: 2026-10-25
 description: "What the company knows about itself, exported from its systems of record into text a model reads natively, with provenance on every record."
-tags: [enterprise-architecture, context-engineering, knowledge-management, provenance, agents, external-memory, open-standards]
+tags: [enterprise-context-warehouse, enterprise-architecture, provenance, agents, open-standards]
 ---
 
 # The enterprise context warehouse

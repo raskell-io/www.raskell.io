@@ -2,18 +2,18 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-12T10:09:40+00:00",
+ "generated": "2026-12-12T10:12:01+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 702,
-  "links": 3437,
+  "nodes": 712,
+  "links": 3475,
   "kinds": {
    "article": 67,
    "note": 102,
    "talk": 1,
    "dataset": 2,
-   "tag": 206,
+   "tag": 216,
    "series": 2,
    "category": 2,
    "project": 32,
@@ -24,10 +24,10 @@
    "hub": 6
   },
   "relations": {
-   "about": 2004,
-   "broader": 296,
-   "defined_in": 2,
-   "first_used_in": 9,
+   "about": 2001,
+   "broader": 321,
+   "defined_in": 8,
+   "first_used_in": 19,
    "part_of": 15,
    "in_category": 21,
    "links_to": 539,
@@ -149,9 +149,10 @@
    "meta": "2026-12-01 · 21 min",
    "description": "Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents.",
    "date": "2026-12-01",
+   "updated": "2026-12-12",
    "minutes": 21,
    "markdown": "https://raskell.io/articles/context-is-king.md",
-   "degree": 21
+   "degree": 20
   },
   {
    "id": "a:/articles/review-the-code-breaker/",
@@ -349,10 +350,11 @@
    "kind": "article",
    "label": "IT Intelligence: The Missing Data Layer of Enterprise IT",
    "url": "https://raskell.io/articles/it-intelligence/",
-   "meta": "2026-11-04 · 50 min",
+   "meta": "2026-11-04 · 51 min",
    "description": "Business intelligence tells a company how it sells. Nothing tells it how its IT fits together. Why I started building an Enterprise Context Platform.",
    "date": "2026-11-04",
-   "minutes": 50,
+   "updated": "2026-12-12",
+   "minutes": 51,
    "markdown": "https://raskell.io/articles/it-intelligence.md",
    "degree": 27
   },
@@ -1842,7 +1844,7 @@
    "description": "On-behalf-of is already outdated. An agent needs its own identity, entitlements, budget and audit trail, like an employee, plus a human sponsor.",
    "date": "2026-10-25",
    "markdown": "https://raskell.io/notes/agents-are-their-own-principals.md",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "a:/notes/architecture-becomes-a-loop/",
@@ -1909,7 +1911,7 @@
    "description": "Coding agents on short-lived microVMs, orchestrated like a remote team and working in the same tickets and pull requests as employees. The new work style.",
    "date": "2026-10-25",
    "markdown": "https://raskell.io/notes/the-agent-factory.md",
-   "degree": 18
+   "degree": 17
   },
   {
    "id": "a:/notes/the-bottleneck-is-read-access/",
@@ -1931,7 +1933,7 @@
    "description": "What the company knows about itself, exported from its systems of record into text a model reads natively, with provenance on every record.",
    "date": "2026-10-25",
    "markdown": "https://raskell.io/notes/the-enterprise-context-warehouse.md",
-   "degree": 19
+   "degree": 17
   },
   {
    "id": "a:/notes/the-move-to-the-city/",
@@ -2063,10 +2065,10 @@
    "kind": "tag",
    "label": "Abstraction",
    "url": "https://raskell.io/tags/abstraction/",
-   "meta": "Concept · 11 pages",
+   "meta": "Concept · 10 pages",
    "description": "Layers that let people stop thinking about the layer below, from assembly and programming languages to orchestrators and agents, and how each new layer becomes the ground for the next.",
    "topic_kind": "concept",
-   "pages": 11,
+   "pages": 10,
    "degree": 13
   },
   {
@@ -2115,6 +2117,18 @@
    "degree": 8
   },
   {
+   "id": "t:agent-factory",
+   "kind": "tag",
+   "label": "Agent factory",
+   "url": "https://raskell.io/tags/agent-factory/",
+   "meta": "Concept · 1 page",
+   "description": "A fleet of coding agents, each on a short-lived sandbox for one task, working in the same tickets and pull requests as the employees and run like a remote team.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 4
+  },
+  {
    "id": "t:agent-harness",
    "kind": "tag",
    "label": "Agent harness",
@@ -2134,7 +2148,7 @@
    "description": "Agents as principals of their own: identities, entitlements, credentials, budgets and audit trails provisioned like an employee's, with a human sponsor, instead of borrowed rights.",
    "topic_kind": "concept",
    "pages": 3,
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "t:agent-protocols",
@@ -2156,7 +2170,7 @@
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
    "pages": 53,
-   "degree": 75
+   "degree": 77
   },
   {
    "id": "t:ai-alignment",
@@ -2290,6 +2304,18 @@
    "topic_kind": "concept",
    "pages": 9,
    "degree": 29
+  },
+  {
+   "id": "t:behaviour-diff",
+   "kind": "tag",
+   "label": "Behaviour diff",
+   "url": "https://raskell.io/tags/behaviour-diff/",
+   "meta": "Concept · 1 page",
+   "description": "A review of a change by what the system now does rather than by which text changed: the same stimuli applied to both versions, and the differences in their behaviour shown side by side.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 3
   },
   {
    "id": "t:belonging",
@@ -2429,11 +2455,11 @@
    "kind": "tag",
    "label": "Compilers",
    "url": "https://raskell.io/tags/compilers/",
-   "meta": "Concept · 7 pages",
+   "meta": "Concept · 6 pages",
    "description": "Turning programs into other programs: parsers, interpreters, type checkers, and code generation.",
    "topic_kind": "concept",
-   "pages": 7,
-   "degree": 15
+   "pages": 6,
+   "degree": 16
   },
   {
    "id": "t:complex-systems",
@@ -2485,10 +2511,10 @@
    "kind": "tag",
    "label": "Context engineering",
    "url": "https://raskell.io/tags/context-engineering/",
-   "meta": "Concept · 18 pages",
+   "meta": "Concept · 15 pages",
    "description": "Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.",
    "topic_kind": "concept",
-   "pages": 18,
+   "pages": 15,
    "degree": 26
   },
   {
@@ -2544,7 +2570,7 @@
    "description": "Control over one's own data: pods, portability, and the right to choose the software and the agent that reads it; the personal counterpart of national sovereignty.",
    "topic_kind": "concept",
    "pages": 4,
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "t:decentralisation",
@@ -2599,7 +2625,7 @@
    "description": "Machines and institutions that do the same thing every time, what that sameness is worth, and where it breaks against an open world.",
    "topic_kind": "concept",
    "pages": 12,
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "t:developer-tooling",
@@ -2721,7 +2747,31 @@
    "description": "How a company's capabilities, applications, data and infrastructure fit together, who owns what, and how the landscape is changed on purpose.",
    "topic_kind": "domain",
    "pages": 13,
-   "degree": 15
+   "degree": 16
+  },
+  {
+   "id": "t:enterprise-context-platform",
+   "kind": "tag",
+   "label": "Enterprise context platform",
+   "url": "https://raskell.io/tags/enterprise-context-platform/",
+   "meta": "Concept · 1 page",
+   "description": "The platform that provides IT intelligence: it ingests every source of IT knowledge, scores each record for trust, resolves the records into one ontology with provenance, and serves the result to people and agents.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 3
+  },
+  {
+   "id": "t:enterprise-context-warehouse",
+   "kind": "tag",
+   "label": "Enterprise context warehouse",
+   "url": "https://raskell.io/tags/enterprise-context-warehouse/",
+   "meta": "Concept · 1 page",
+   "description": "A read-mostly export of a company's systems of record into formats a model reads natively, Markdown, JSON and diagrams as text, with provenance on every record: a second brain for the company that agents read instead of searching.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 4
   },
   {
    "id": "t:entrepreneurship",
@@ -2772,10 +2822,10 @@
    "kind": "tag",
    "label": "Evaluation",
    "url": "https://raskell.io/tags/evaluation/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 5 pages",
    "description": "Measuring whether an AI system does the right thing: golden sets, structural checks, LLM-as-judge, and regression suites.",
    "topic_kind": "concept",
-   "pages": 6,
+   "pages": 5,
    "degree": 14
   },
   {
@@ -2805,10 +2855,10 @@
    "kind": "tag",
    "label": "External memory",
    "url": "https://raskell.io/tags/external-memory/",
-   "meta": "Concept · 9 pages",
+   "meta": "Concept · 7 pages",
    "description": "Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.",
    "topic_kind": "concept",
-   "pages": 9,
+   "pages": 7,
    "degree": 20
   },
   {
@@ -2816,10 +2866,10 @@
    "kind": "tag",
    "label": "Factories",
    "url": "https://raskell.io/tags/factories/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 2 pages",
    "description": "Machines that make machines: the factory pattern in code, real plants, universal constructors, and purpose-built things made on demand.",
    "topic_kind": "concept",
-   "pages": 4,
+   "pages": 2,
    "degree": 7
   },
   {
@@ -3158,21 +3208,33 @@
    "kind": "tag",
    "label": "Isolation",
    "url": "https://raskell.io/tags/isolation/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 5 pages",
    "description": "Keeping work apart so that one failure or one untrusted program cannot reach the rest: sandboxes, processes, and failure domains.",
    "topic_kind": "concept",
-   "pages": 6,
+   "pages": 5,
    "degree": 15
+  },
+  {
+   "id": "t:it-intelligence",
+   "kind": "tag",
+   "label": "IT intelligence",
+   "url": "https://raskell.io/tags/it-intelligence/",
+   "meta": "Concept · 1 page",
+   "description": "What business intelligence is for sales, applied to a company's own IT: knowing what it runs, who owns each part, and how the parts connect, as current and checked facts that people and agents can query.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 4
   },
   {
    "id": "t:knowledge-management",
    "kind": "tag",
    "label": "Knowledge management",
    "url": "https://raskell.io/tags/knowledge-management/",
-   "meta": "Concept · 13 pages",
+   "meta": "Concept · 11 pages",
    "description": "The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding.",
    "topic_kind": "concept",
-   "pages": 13,
+   "pages": 11,
    "degree": 21
   },
   {
@@ -3342,6 +3404,18 @@
    "degree": 11
   },
   {
+   "id": "t:meaning-engine",
+   "kind": "tag",
+   "label": "Meaning engine",
+   "url": "https://raskell.io/tags/meaning-engine/",
+   "meta": "Concept · 1 page",
+   "description": "What compilers and runtimes become around semantic artifacts: machines that elaborate an intent, verify it, plan and lower it to code, execute it, and explain what they did.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 3
+  },
+  {
    "id": "t:meta",
    "kind": "tag",
    "label": "This site",
@@ -3351,6 +3425,18 @@
    "topic_kind": "site",
    "pages": 5,
    "degree": 5
+  },
+  {
+   "id": "t:meta-factory",
+   "kind": "tag",
+   "label": "Meta-factory",
+   "url": "https://raskell.io/tags/meta-factory/",
+   "meta": "Concept · 1 page",
+   "description": "A loop in which agents explore, write down what works as a workflow, a deterministic engine runs it, and agents repair or retire it when the world changes: exploration hardening into procedure, at every scale.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 4
   },
   {
    "id": "t:metrics",
@@ -3460,7 +3546,7 @@
    "description": "Seeing what a running system does: traces, metering, glass-box infrastructure, and what not to log.",
    "topic_kind": "concept",
    "pages": 6,
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "t:olfaction",
@@ -3562,6 +3648,18 @@
    "degree": 14
   },
   {
+   "id": "t:own-identity-human-sponsor",
+   "kind": "tag",
+   "label": "Own identity, human sponsor",
+   "url": "https://raskell.io/tags/own-identity-human-sponsor/",
+   "meta": "Concept · 2 pages",
+   "description": "The rule that every agent has an identity of its own, with entitlements granted to it rather than borrowed from a user, and a named human sponsor who answers for it, approves its access and retires it.",
+   "topic_kind": "concept",
+   "pages": 2,
+   "origin": "sharpened",
+   "degree": 4
+  },
+  {
    "id": "t:own-the-source-rent-the-sinks",
    "kind": "tag",
    "label": "Own the source, rent the sinks",
@@ -3583,6 +3681,18 @@
    "topic_kind": "domain",
    "pages": 2,
    "degree": 7
+  },
+  {
+   "id": "t:personal-context-layer",
+   "kind": "tag",
+   "label": "Personal context layer",
+   "url": "https://raskell.io/tags/personal-context-layer/",
+   "meta": "Concept · 1 page",
+   "description": "An owned store, in open formats, of who a person is and what they are building, which every agent session starts from: the model is rented, so the context should be owned.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 4
   },
   {
    "id": "t:personality-types",
@@ -3655,10 +3765,10 @@
    "kind": "tag",
    "label": "Policy",
    "url": "https://raskell.io/tags/policy/",
-   "meta": "Domain · 4 pages",
+   "meta": "Domain · 3 pages",
    "description": "Where engineering meets regulation, public institutions, procurement, and national strategy.",
    "topic_kind": "domain",
-   "pages": 4,
+   "pages": 3,
    "degree": 22
   },
   {
@@ -3725,7 +3835,7 @@
    "description": "Where something came from and who vouches for it: signed media, rights-clear training data, and artifacts that carry their own history.",
    "topic_kind": "concept",
    "pages": 9,
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "t:psychology",
@@ -3870,6 +3980,18 @@
    "topic_kind": "concept",
    "pages": 1,
    "degree": 3
+  },
+  {
+   "id": "t:semantic-artifact",
+   "kind": "tag",
+   "label": "Semantic artifact",
+   "url": "https://raskell.io/tags/semantic-artifact/",
+   "meta": "Concept · 1 page",
+   "description": "The unit of software when machines write the code: an intent-first, typed, content-addressed definition that can be verified and explained, of which source code is only one rendering.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 5
   },
   {
    "id": "t:semiconductors",
@@ -8262,11 +8384,6 @@
    "rel": "about"
   },
   {
-   "source": "a:/articles/semantic-artifacts-and-meaning-engines/",
-   "target": "t:abstraction",
-   "rel": "about"
-  },
-  {
    "source": "a:/articles/what-comes-after-the-last-programming-language/",
    "target": "t:abstraction",
    "rel": "about"
@@ -8364,6 +8481,26 @@
   {
    "source": "t:agent-experience",
    "target": "t:interfaces",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-agent-factory/",
+   "target": "t:agent-factory",
+   "rel": "about"
+  },
+  {
+   "source": "t:agent-factory",
+   "target": "t:agents",
+   "rel": "broader"
+  },
+  {
+   "source": "t:agent-factory",
+   "target": "t:factories",
+   "rel": "broader"
+  },
+  {
+   "source": "t:agent-factory",
+   "target": "t:isolation",
    "rel": "broader"
   },
   {
@@ -9192,6 +9329,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/the-behavioural-turn/",
+   "target": "t:behaviour-diff",
+   "rel": "about"
+  },
+  {
+   "source": "t:behaviour-diff",
+   "target": "t:evaluation",
+   "rel": "broader"
+  },
+  {
+   "source": "t:behaviour-diff",
+   "target": "t:observability",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/where-i-feel-at-home/",
    "target": "t:belonging",
    "rel": "about"
@@ -9482,11 +9634,6 @@
    "rel": "about"
   },
   {
-   "source": "a:/articles/semantic-artifacts-and-meaning-engines/",
-   "target": "t:compilers",
-   "rel": "about"
-  },
-  {
    "source": "a:/articles/what-programming-languages-become-when-ai-writes-the-code/",
    "target": "t:compilers",
    "rel": "about"
@@ -9582,11 +9729,6 @@
    "rel": "about"
   },
   {
-   "source": "a:/articles/context-is-king/",
-   "target": "t:context-engineering",
-   "rel": "about"
-  },
-  {
    "source": "a:/articles/agent-experience/",
    "target": "t:context-engineering",
    "rel": "about"
@@ -9603,11 +9745,6 @@
   },
   {
    "source": "a:/notes/memory-that-dreams/",
-   "target": "t:context-engineering",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/it-intelligence/",
    "target": "t:context-engineering",
    "rel": "about"
   },
@@ -9633,11 +9770,6 @@
   },
   {
    "source": "a:/notes/the-job-is-choosing-when-to-be-deterministic/",
-   "target": "t:context-engineering",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/the-enterprise-context-warehouse/",
    "target": "t:context-engineering",
    "rel": "about"
   },
@@ -10412,6 +10544,41 @@
    "rel": "about"
   },
   {
+   "source": "a:/articles/it-intelligence/",
+   "target": "t:enterprise-context-platform",
+   "rel": "about"
+  },
+  {
+   "source": "t:enterprise-context-platform",
+   "target": "t:it-intelligence",
+   "rel": "broader"
+  },
+  {
+   "source": "t:enterprise-context-platform",
+   "target": "t:context-engineering",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-enterprise-context-warehouse/",
+   "target": "t:enterprise-context-warehouse",
+   "rel": "about"
+  },
+  {
+   "source": "t:enterprise-context-warehouse",
+   "target": "t:context-engineering",
+   "rel": "broader"
+  },
+  {
+   "source": "t:enterprise-context-warehouse",
+   "target": "t:knowledge-management",
+   "rel": "broader"
+  },
+  {
+   "source": "t:enterprise-context-warehouse",
+   "target": "t:external-memory",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/review-skin-in-the-game/",
    "target": "t:entrepreneurship",
    "rel": "about"
@@ -10572,11 +10739,6 @@
    "rel": "about"
   },
   {
-   "source": "a:/articles/the-behavioural-turn/",
-   "target": "t:evaluation",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/context-inertia-and-the-cure-is-forgetting/",
    "target": "t:evaluation",
    "rel": "about"
@@ -10637,11 +10799,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/context-is-king/",
-   "target": "t:external-memory",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/memory-that-dreams/",
    "target": "t:external-memory",
    "rel": "about"
@@ -10653,11 +10810,6 @@
   },
   {
    "source": "a:/notes/strategic-forgetting/",
-   "target": "t:external-memory",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/the-enterprise-context-warehouse/",
    "target": "t:external-memory",
    "rel": "about"
   },
@@ -10697,17 +10849,7 @@
    "rel": "about"
   },
   {
-   "source": "a:/articles/the-river-and-the-canal/",
-   "target": "t:factories",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/citizen-entrepreneurs/",
-   "target": "t:factories",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/the-agent-factory/",
    "target": "t:factories",
    "rel": "about"
   },
@@ -11762,11 +11904,6 @@
    "rel": "about"
   },
   {
-   "source": "a:/notes/the-agent-factory/",
-   "target": "t:isolation",
-   "rel": "about"
-  },
-  {
    "source": "a:/articles/your-agent-wants-root/",
    "target": "t:isolation",
    "rel": "about"
@@ -11797,6 +11934,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/it-intelligence/",
+   "target": "t:it-intelligence",
+   "rel": "about"
+  },
+  {
+   "source": "t:it-intelligence",
+   "target": "t:enterprise-architecture",
+   "rel": "broader"
+  },
+  {
+   "source": "t:it-intelligence",
+   "target": "t:knowledge-management",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/context-is-king/",
    "target": "t:knowledge-management",
    "rel": "about"
@@ -11808,11 +11960,6 @@
   },
   {
    "source": "a:/notes/memory-that-dreams/",
-   "target": "t:knowledge-management",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/it-intelligence/",
    "target": "t:knowledge-management",
    "rel": "about"
   },
@@ -11838,11 +11985,6 @@
   },
   {
    "source": "a:/notes/the-bottleneck-is-read-access/",
-   "target": "t:knowledge-management",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/the-enterprise-context-warehouse/",
    "target": "t:knowledge-management",
    "rel": "about"
   },
@@ -12207,6 +12349,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/semantic-artifacts-and-meaning-engines/",
+   "target": "t:meaning-engine",
+   "rel": "about"
+  },
+  {
+   "source": "t:meaning-engine",
+   "target": "t:compilers",
+   "rel": "broader"
+  },
+  {
+   "source": "t:meaning-engine",
+   "target": "t:semantic-artifact",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/the-h-in-raskell/",
    "target": "t:meta",
    "rel": "about"
@@ -12230,6 +12387,26 @@
    "source": "a:/articles/hello-and-outlook/",
    "target": "t:meta",
    "rel": "about"
+  },
+  {
+   "source": "a:/articles/the-river-and-the-canal/",
+   "target": "t:meta-factory",
+   "rel": "about"
+  },
+  {
+   "source": "t:meta-factory",
+   "target": "t:factories",
+   "rel": "broader"
+  },
+  {
+   "source": "t:meta-factory",
+   "target": "t:agents",
+   "rel": "broader"
+  },
+  {
+   "source": "t:meta-factory",
+   "target": "t:determinism",
+   "rel": "broader"
   },
   {
    "source": "a:/articles/three-parts-and-no-brain/",
@@ -12657,6 +12834,26 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/own-identity-human-sponsor/",
+   "target": "t:own-identity-human-sponsor",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/agents-are-their-own-principals/",
+   "target": "t:own-identity-human-sponsor",
+   "rel": "about"
+  },
+  {
+   "source": "t:own-identity-human-sponsor",
+   "target": "t:agent-identity",
+   "rel": "broader"
+  },
+  {
+   "source": "t:own-identity-human-sponsor",
+   "target": "t:policy",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/own-the-source-rent-the-sinks/",
    "target": "t:own-the-source-rent-the-sinks",
    "rel": "about"
@@ -12694,6 +12891,26 @@
   {
    "source": "t:palaeontology",
    "target": "t:evolution",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/articles/context-is-king/",
+   "target": "t:personal-context-layer",
+   "rel": "about"
+  },
+  {
+   "source": "t:personal-context-layer",
+   "target": "t:context-engineering",
+   "rel": "broader"
+  },
+  {
+   "source": "t:personal-context-layer",
+   "target": "t:external-memory",
+   "rel": "broader"
+  },
+  {
+   "source": "t:personal-context-layer",
+   "target": "t:data-sovereignty",
    "rel": "broader"
   },
   {
@@ -12829,11 +13046,6 @@
   {
    "source": "a:/articles/mise-ate-my-makefile/",
    "target": "t:platform-automation",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/own-identity-human-sponsor/",
-   "target": "t:policy",
    "rel": "about"
   },
   {
@@ -13539,6 +13751,26 @@
   {
    "source": "t:self-play",
    "target": "t:game-ai",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/articles/semantic-artifacts-and-meaning-engines/",
+   "target": "t:semantic-artifact",
+   "rel": "about"
+  },
+  {
+   "source": "t:semantic-artifact",
+   "target": "t:abstraction",
+   "rel": "broader"
+  },
+  {
+   "source": "t:semantic-artifact",
+   "target": "t:compilers",
+   "rel": "broader"
+  },
+  {
+   "source": "t:semantic-artifact",
+   "target": "t:provenance",
    "rel": "broader"
   },
   {
@@ -14452,8 +14684,23 @@
    "rel": "first_used_in"
   },
   {
+   "source": "t:agent-factory",
+   "target": "a:/notes/the-agent-factory/",
+   "rel": "defined_in"
+  },
+  {
+   "source": "t:agent-factory",
+   "target": "a:/notes/the-agent-factory/",
+   "rel": "first_used_in"
+  },
+  {
    "source": "t:artifact-over-trust",
    "target": "a:/articles/it-intelligence/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:behaviour-diff",
+   "target": "a:/articles/the-behavioural-turn/",
    "rel": "first_used_in"
   },
   {
@@ -14472,13 +14719,58 @@
    "rel": "first_used_in"
   },
   {
+   "source": "t:enterprise-context-platform",
+   "target": "a:/articles/it-intelligence/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:enterprise-context-warehouse",
+   "target": "a:/notes/the-enterprise-context-warehouse/",
+   "rel": "defined_in"
+  },
+  {
+   "source": "t:enterprise-context-warehouse",
+   "target": "a:/notes/the-enterprise-context-warehouse/",
+   "rel": "first_used_in"
+  },
+  {
    "source": "t:inference-as-a-utility",
    "target": "a:/articles/the-economics-of-inference/",
    "rel": "first_used_in"
   },
   {
+   "source": "t:it-intelligence",
+   "target": "a:/articles/it-intelligence/",
+   "rel": "first_used_in"
+  },
+  {
    "source": "t:legibility-ladder",
    "target": "a:/articles/agent-experience/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:meaning-engine",
+   "target": "a:/articles/semantic-artifacts-and-meaning-engines/",
+   "rel": "defined_in"
+  },
+  {
+   "source": "t:meaning-engine",
+   "target": "a:/articles/semantic-artifacts-and-meaning-engines/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:meta-factory",
+   "target": "a:/articles/the-river-and-the-canal/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:own-identity-human-sponsor",
+   "target": "a:/notes/own-identity-human-sponsor/",
+   "rel": "defined_in"
+  },
+  {
+   "source": "t:own-identity-human-sponsor",
+   "target": "a:/notes/agents-are-their-own-principals/",
    "rel": "first_used_in"
   },
   {
@@ -14492,8 +14784,28 @@
    "rel": "first_used_in"
   },
   {
+   "source": "t:personal-context-layer",
+   "target": "a:/articles/context-is-king/",
+   "rel": "defined_in"
+  },
+  {
+   "source": "t:personal-context-layer",
+   "target": "a:/articles/context-is-king/",
+   "rel": "first_used_in"
+  },
+  {
    "source": "t:rewrite-threshold",
    "target": "a:/articles/agent-experience/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:semantic-artifact",
+   "target": "a:/articles/semantic-artifacts-and-meaning-engines/",
+   "rel": "defined_in"
+  },
+  {
+   "source": "t:semantic-artifact",
+   "target": "a:/articles/semantic-artifacts-and-meaning-engines/",
    "rel": "first_used_in"
   },
   {

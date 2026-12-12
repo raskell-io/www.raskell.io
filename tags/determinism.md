@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/determinism/
 graph_id: t:determinism
 broader: [reliability, philosophy]
+narrower: [meta-factory]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,10 @@ Machines and institutions that do the same thing every time, what that sameness 
 
 - [Reliability](https://raskell.io/tags/reliability.md): Failure modes, operability, and keeping systems up when the inputs and the dependencies misbehave.
 - [Philosophy](https://raskell.io/tags/philosophy.md): Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God.
+
+## Narrower topics
+
+- [Meta-factory](https://raskell.io/tags/meta-factory.md): A loop in which agents explore, write down what works as a workflow, a deterministic engine runs it, and agents repair or retire it when the world changes: exploration hardening into procedure, at every scale.
 
 ## Articles
 

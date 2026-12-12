@@ -4,7 +4,7 @@ kind: topic
 topic_kind: domain
 url: https://raskell.io/tags/policy/
 graph_id: t:policy
-narrower: [abundance, democracy, existential-risk, intellectual-property, open-data, social-reform]
+narrower: [abundance, democracy, existential-risk, intellectual-property, open-data, own-identity-human-sponsor, social-reform]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -20,6 +20,7 @@ Where engineering meets regulation, public institutions, procurement, and nation
 - [Existential risk](https://raskell.io/tags/existential-risk.md): Technologies that could end or permanently cripple civilisation, from nuclear weapons to misaligned AI, and how people have tried to contain them.
 - [Intellectual property](https://raskell.io/tags/intellectual-property.md): Patents, copyright, and licences: who owns an invention or a text, from the web given to the public domain to books scraped for training data.
 - [Open data](https://raskell.io/tags/open-data.md): Data published for anyone to use: government records, archives, and the five-star ladder from a file on the web to linked data with addresses.
+- [Own identity, human sponsor](https://raskell.io/tags/own-identity-human-sponsor.md): The rule that every agent has an identity of its own, with entitlements granted to it rather than borrowed from a user, and a named human sponsor who answers for it, approves its access and retires it.
 - [Social reform](https://raskell.io/tags/social-reform.md): Plans to redesign society or the economy, from nineteenth-century utopias to high-modernist states and basic income, and what happened when they met people.
 
 ## Articles
@@ -29,7 +30,6 @@ Where engineering meets regulation, public institutions, procurement, and nation
 
 ## Notes
 
-- [Own identity, human sponsor](https://raskell.io/notes/own-identity-human-sponsor.md) (2026-10-26): An agent that can act needs its own identity and a named human who answers for it, the way a contractor has a manager. The rule on its own.
 - [The tumult in between](https://raskell.io/notes/the-tumult-in-between.md) (2026-10-25): If AI ends in post-scarcity, the dangerous part is the interval: jobs going before goods become nearly free, with no agreed idea of where the ship steers.
 
 ## Projects

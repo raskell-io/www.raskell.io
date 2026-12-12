@@ -4,7 +4,7 @@ url: https://raskell.io/ko/articles/context-is-king/
 author: Raffael Schneider
 date: 2026-12-01
 description: "모델은 범용이고, 컨텍스트가 모델을 나의 것으로 만듭니다. 왜 모든 사람이 컨텍스트 레이어를 갖게 될지, 그리고 제 에이전트를 위해 하나를 만들며 배운 것을 씁니다."
-tags: [agent-experience, context-engineering, knowledge-management, external-memory, provenance, local-first, agents]
+tags: [agent-experience, personal-context-layer, knowledge-management, provenance, local-first, agents]
 lang: ko
 translation_of: https://raskell.io/articles/context-is-king/
 ---

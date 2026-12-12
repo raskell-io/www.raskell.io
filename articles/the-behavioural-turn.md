@@ -4,7 +4,7 @@ url: https://raskell.io/articles/the-behavioural-turn/
 author: Raffael Schneider
 date: 2026-11-05
 description: "Moving from assembly to C changed what we read. Coding agents change whether we read. What psychology learned about black boxes, and what it got wrong."
-tags: [ai-engineering, abstraction, evaluation, psychology, neuroscience, trust, observability]
+tags: [ai-engineering, abstraction, behaviour-diff, psychology, neuroscience, trust, observability]
 ---
 
 # The Behavioural Turn in Software Engineering

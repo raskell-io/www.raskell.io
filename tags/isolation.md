@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/isolation/
 graph_id: t:isolation
 broader: [applied-security, reliability]
+narrower: [agent-factory]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -18,6 +19,10 @@ Keeping work apart so that one failure or one untrusted program cannot reach the
 - [Applied security](https://raskell.io/tags/applied-security.md): Security under production pressure: adversarial input, signal versus noise, and controls that operators can live with.
 - [Reliability](https://raskell.io/tags/reliability.md): Failure modes, operability, and keeping systems up when the inputs and the dependencies misbehave.
 
+## Narrower topics
+
+- [Agent factory](https://raskell.io/tags/agent-factory.md): A fleet of coding agents, each on a short-lived sandbox for one task, working in the same tickets and pull requests as the employees and run like a remote team.
+
 ## Articles
 
 - [Your Agent Wants Root](https://raskell.io/articles/your-agent-wants-root.md) (2026-06-05): An agent with a shell tool is arbitrary code execution with a friendly face. A short tour of why Docker alone is not enough, what Firecracker, gVisor, and Kata actually solve, and a hardened sandbox you can wrap the post-one agent in today. Part two of The Agent Platform Handbook.
@@ -27,7 +32,6 @@ Keeping work apart so that one failure or one untrusted program cannot reach the
 
 ## Notes
 
-- [The agent factory](https://raskell.io/notes/the-agent-factory.md) (2026-10-25): Coding agents on short-lived microVMs, orchestrated like a remote team and working in the same tickets and pull requests as employees. The new work style.
 - [Agents are their own principals](https://raskell.io/notes/agents-are-their-own-principals.md) (2026-10-25): On-behalf-of is already outdated. An agent needs its own identity, entitlements, budget and audit trail, like an employee, plus a human sponsor.
 
 ## Projects

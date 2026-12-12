@@ -3,8 +3,9 @@ title: "Context Is King: The Layer That Makes a Model Yours"
 url: https://raskell.io/articles/context-is-king/
 author: Raffael Schneider
 date: 2026-12-01
+updated: 2026-12-12
 description: "Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents."
-tags: [agent-experience, context-engineering, knowledge-management, external-memory, provenance, local-first, agents]
+tags: [agent-experience, personal-context-layer, knowledge-management, provenance, local-first, agents]
 ---
 
 # Context Is King: The Layer That Makes a Model Yours
@@ -23,7 +24,7 @@ Generality is the gift of these models and it is also their gap. A model that ca
 
 Context closes both gaps. In [Context Is the Product](https://raskell.io/articles/context-is-the-product/) I argued that models are becoming commodities and context is not. In [Agent Experience](https://raskell.io/articles/agent-experience/) I described how much an agent has to guess as the measure of how well a system serves it. A personal context layer is agent experience for a person: the same model, given a short page about who you are, what you are building and which mistakes not to repeat, asks fewer questions, guesses less, spends fewer tokens getting oriented, and makes the kind of change you would have made. It becomes bespoke without being retrained.
 
-The craft already has a name. Andrej Karpathy, as [quoted by Simon Willison](https://simonwillison.net/2025/Jun/27/context-engineering/) in June 2025, called context engineering *"the delicate art and science of filling the context window with just the right information"*. Most of that information is about the task. A personal context layer is the part that is about you, and it is the part that does not change from one task to the next.
+The craft already has a name. Andrej Karpathy, as [quoted by Simon Willison](https://simonwillison.net/2025/Jun/27/context-engineering/) in June 2025, called context engineering *"the delicate art and science of filling the context window with just the right information"*. Most of that information is about the task. A personal context layer is the part that is about you, and it is the part that does not change from one task to the next. The phrase is not mine first: Cleve Gibbon wrote about *"your personal context layer"* in June 2026, with the same thought that *"models are rented and increasingly interchangeable."*
 
 There is measured evidence that a curated layer adds something that search alone does not. In [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory), Anthropic reports that when Claude had both a search tool and a wiki it had built up over time, its score rose *"from 54% to 61% as that wiki grew, compared with 53% when it had access to the search tool alone"*. Search finds what exists. A curated layer says what matters.
 
@@ -195,6 +196,7 @@ The models will keep getting better, and everyone will have the same ones. What 
 
 ## References
 
+- Cleve Gibbon, [Your Personal Context Layer](https://clevegibbon.com/2026/06/your-personal-context-layer/), June 2026.
 - Lance Martin, [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory), Anthropic, 6 November 2026.
 - Anthropic, [New in Claude Managed Agents: dreaming, outcomes, and multiagent orchestration](https://claude.com/blog/new-in-claude-managed-agents), 19 May 2026.
 - Letta, [Sleep-time Compute](https://www.letta.com/blog/sleep-time-compute), 21 April 2025.

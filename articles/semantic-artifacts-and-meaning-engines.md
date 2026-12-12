@@ -4,7 +4,7 @@ url: https://raskell.io/articles/semantic-artifacts-and-meaning-engines/
 author: Raffael Schneider
 date: 2026-05-07
 description: "Closing the trilogy. The artifact you author is no longer source code. It is a typed, verifiable object that carries meaning. Code becomes a lowering target."
-tags: [ai-engineering, abstraction, determinism, formal-methods, lean, haskell, compilers, provenance, type-systems, linguistics, semiotics, content-addressing]
+tags: [ai-engineering, semantic-artifact, determinism, formal-methods, lean, haskell, meaning-engine, provenance, type-systems, linguistics, semiotics, content-addressing]
 ---
 
 # Source Code Is the New Assembly

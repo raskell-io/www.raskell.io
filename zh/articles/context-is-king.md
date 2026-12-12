@@ -4,7 +4,7 @@ url: https://raskell.io/zh/articles/context-is-king/
 author: Raffael Schneider
 date: 2026-12-01
 description: "模型是通用的，上下文让它属于你。为什么每个人都会有一层上下文，以及我为自己的智能体构建它时学到了什么。"
-tags: [agent-experience, context-engineering, knowledge-management, external-memory, provenance, local-first, agents]
+tags: [agent-experience, personal-context-layer, knowledge-management, provenance, local-first, agents]
 lang: zh-Hans
 translation_of: https://raskell.io/articles/context-is-king/
 ---

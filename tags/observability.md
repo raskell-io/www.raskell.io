@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/observability/
 graph_id: t:observability
 broader: [reliability]
-narrower: [legibility, opentelemetry]
+narrower: [behaviour-diff, legibility, opentelemetry]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -20,6 +20,7 @@ Seeing what a running system does: traces, metering, glass-box infrastructure, a
 
 ## Narrower topics
 
+- [Behaviour diff](https://raskell.io/tags/behaviour-diff.md): A review of a change by what the system now does rather than by which text changed: the same stimuli applied to both versions, and the differences in their behaviour shown side by side.
 - [Legibility](https://raskell.io/tags/legibility.md): Making a complex system readable from above: what the measure captures, what it erases, and what breaks when the map replaces the territory.
 - [OpenTelemetry](https://raskell.io/tags/opentelemetry.md): The vendor-neutral standard for traces, metrics, and logs, including the GenAI semantic conventions for model calls.
 

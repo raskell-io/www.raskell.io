@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/provenance/
 graph_id: t:provenance
 broader: [training-data, applied-security]
-narrower: [artifact-over-trust, content-addressing]
+narrower: [artifact-over-trust, content-addressing, semantic-artifact]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -23,6 +23,7 @@ Where something came from and who vouches for it: signed media, rights-clear tra
 
 - [Artifact over-trust](https://raskell.io/tags/artifact-over-trust.md): Trusting a generated artifact because it reads well: a form of automation bias in which a fluent document, such as an AI-written business case, is wrong in a way only the team that owns the subject would spot.
 - [Content addressing](https://raskell.io/tags/content-addressing.md): Naming a thing by a hash of what it is rather than by where it lives: Git objects, Unison definitions, and a commons of code that is verified once.
+- [Semantic artifact](https://raskell.io/tags/semantic-artifact.md): The unit of software when machines write the code: an intent-first, typed, content-addressed definition that can be verified and explained, of which source code is only one rendering.
 
 ## Articles
 

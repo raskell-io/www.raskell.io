@@ -4,7 +4,7 @@ url: https://raskell.io/notes/agents-are-their-own-principals/
 author: Raffael Schneider
 date: 2026-10-25
 description: "On-behalf-of is already outdated. An agent needs its own identity, entitlements, budget and audit trail, like an employee, plus a human sponsor."
-tags: [agent-identity, agents, applied-security, isolation, ai-platforms, observability]
+tags: [agent-identity, own-identity-human-sponsor, agents, applied-security, isolation, ai-platforms, observability]
 ---
 
 # Agents are their own principals

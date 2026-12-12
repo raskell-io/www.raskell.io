@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/abstraction/
 graph_id: t:abstraction
 broader: [programming-languages, history-of-technology]
+narrower: [semantic-artifact]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -18,12 +19,15 @@ Layers that let people stop thinking about the layer below, from assembly and pr
 - [Programming languages](https://raskell.io/tags/programming-languages.md): Languages, type systems, compilers, and how executable intent gets written down.
 - [History of technology](https://raskell.io/tags/history-of-technology.md): How tools, machines, and networks came to be built, and the choices that shaped them.
 
+## Narrower topics
+
+- [Semantic artifact](https://raskell.io/tags/semantic-artifact.md): The unit of software when machines write the code: an intent-first, typed, content-addressed definition that can be verified and explained, of which source code is only one rendering.
+
 ## Articles
 
 - [Hire the Harness, Write the Job](https://raskell.io/articles/hire-the-harness-write-the-job.md) (2026-12-10): Coding agents have become general runtimes for work. A platform should rent the loop from one and build what the harness cannot: the record, the rules, the capacity.
 - [The Behavioural Turn in Software Engineering](https://raskell.io/articles/the-behavioural-turn.md) (2026-11-05): Moving from assembly to C changed what we read. Coding agents change whether we read. What psychology learned about black boxes, and what it got wrong.
 - [The River and the Canal](https://raskell.io/articles/the-river-and-the-canal.md) (2026-10-31): Agents explore the rugged world; workflows are what exploration leaves behind. Chess, StarCraft, a factory under the sea, and why I build an engine.
-- [Source Code Is the New Assembly](https://raskell.io/articles/semantic-artifacts-and-meaning-engines.md) (2026-05-07): Closing the trilogy. The artifact you author is no longer source code. It is a typed, verifiable object that carries meaning. Code becomes a lowering target.
 - [What Comes After the Last Programming Language](https://raskell.io/articles/what-comes-after-the-last-programming-language.md) (2026-04-19): If AI generates machine code directly, why are we still running operating systems designed for humans? The answer might be an inference-native OS.
 - [The Last Programming Language Might Not Be for Humans](https://raskell.io/articles/what-programming-languages-become-when-ai-writes-the-code.md) (2026-04-11): Three futures for programming languages as AI becomes the primary author of code, and why I bet on Haskell.
 

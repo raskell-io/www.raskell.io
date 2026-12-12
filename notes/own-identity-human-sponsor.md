@@ -4,7 +4,7 @@ url: https://raskell.io/notes/own-identity-human-sponsor/
 author: Raffael Schneider
 date: 2026-10-26
 description: "An agent that can act needs its own identity and a named human who answers for it, the way a contractor has a manager. The rule on its own."
-tags: [agent-identity, agents, applied-security, ethics, policy]
+tags: [own-identity-human-sponsor, agent-identity, agents, applied-security, ethics]
 ---
 
 # Own identity, human sponsor

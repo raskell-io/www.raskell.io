@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/data-sovereignty/
 graph_id: t:data-sovereignty
 broader: [sovereignty, privacy]
-narrower: [own-the-source-rent-the-sinks]
+narrower: [own-the-source-rent-the-sinks, personal-context-layer]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -22,6 +22,7 @@ Control over one's own data: pods, portability, and the right to choose the soft
 ## Narrower topics
 
 - [Own the source, rent the sinks](https://raskell.io/tags/own-the-source-rent-the-sinks.md): Keeping one's context in files one owns and publishes from, and treating social platforms as rented sinks that receive copies and point back home; a variant of POSSE, publish on your own site and syndicate elsewhere.
+- [Personal context layer](https://raskell.io/tags/personal-context-layer.md): An owned store, in open formats, of who a person is and what they are building, which every agent session starts from: the model is rented, so the context should be owned.
 
 ## Articles
 

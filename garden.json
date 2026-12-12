@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-12T10:09:40+00:00",
+ "generated": "2026-12-12T10:12:01+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
@@ -13,8 +13,8 @@
   "project": 32,
   "photo": 19,
   "radar": 38,
-  "topic": 206,
-  "link": 1276
+  "topic": 216,
+  "link": 1279
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -138,9 +138,8 @@
    "date": "2026-12-01",
    "topics": [
     "agent-experience",
-    "context-engineering",
+    "personal-context-layer",
     "knowledge-management",
-    "external-memory",
     "provenance",
     "local-first",
     "agents"
@@ -384,7 +383,7 @@
    "topics": [
     "ai-engineering",
     "abstraction",
-    "evaluation",
+    "behaviour-diff",
     "psychology",
     "neuroscience",
     "trust",
@@ -419,15 +418,15 @@
    "date": "2026-11-04",
    "topics": [
     "enterprise-architecture",
-    "context-engineering",
+    "it-intelligence",
+    "enterprise-context-platform",
     "legibility",
-    "knowledge-management",
     "artifact-over-trust",
     "democratisation",
     "oss",
     "future-of-work"
    ],
-   "meta": "50 min"
+   "meta": "51 min"
   },
   {
    "kind": "article",
@@ -465,7 +464,7 @@
     "determinism",
     "durable-execution",
     "trust",
-    "factories",
+    "meta-factory",
     "post-scarcity",
     "legibility",
     "finance",
@@ -835,12 +834,12 @@
    "date": "2026-05-07",
    "topics": [
     "ai-engineering",
-    "abstraction",
+    "semantic-artifact",
     "determinism",
     "formal-methods",
     "lean",
     "haskell",
-    "compilers",
+    "meaning-engine",
     "provenance",
     "type-systems",
     "linguistics",
@@ -2264,11 +2263,11 @@
    "description": "An agent that can act needs its own identity and a named human who answers for it, the way a contractor has a manager. The rule on its own.",
    "date": "2026-10-26",
    "topics": [
+    "own-identity-human-sponsor",
     "agent-identity",
     "agents",
     "applied-security",
-    "ethics",
-    "policy"
+    "ethics"
    ]
   },
   {
@@ -2376,6 +2375,7 @@
    "date": "2026-10-25",
    "topics": [
     "agent-identity",
+    "own-identity-human-sponsor",
     "agents",
     "applied-security",
     "isolation",
@@ -2462,12 +2462,11 @@
    "description": "Coding agents on short-lived microVMs, orchestrated like a remote team and working in the same tickets and pull requests as employees. The new work style.",
    "date": "2026-10-25",
    "topics": [
+    "agent-factory",
     "agents",
-    "isolation",
     "future-of-work",
     "ai-platforms",
     "economics",
-    "factories",
     "self-hosting"
    ]
   },
@@ -2493,12 +2492,10 @@
    "description": "What the company knows about itself, exported from its systems of record into text a model reads natively, with provenance on every record.",
    "date": "2026-10-25",
    "topics": [
+    "enterprise-context-warehouse",
     "enterprise-architecture",
-    "context-engineering",
-    "knowledge-management",
     "provenance",
     "agents",
-    "external-memory",
     "open-standards"
    ]
   },
@@ -6351,6 +6348,13 @@
   },
   {
    "kind": "topic",
+   "title": "Agent factory",
+   "url": "https://raskell.io/tags/agent-factory/",
+   "description": "A fleet of coding agents, each on a short-lived sandbox for one task, working in the same tickets and pull requests as the employees and run like a remote team.",
+   "meta": "Concept"
+  },
+  {
+   "kind": "topic",
    "title": "Agent harness",
    "url": "https://raskell.io/tags/agent-harness/",
    "description": "The software around a model that turns it into an agent: the loop, the action surface, typed contracts, state, and how much of it is ordinary code.",
@@ -6473,6 +6477,13 @@
    "title": "Basel",
    "url": "https://raskell.io/tags/basel/",
    "description": "The city this site is written from, on the Rhine where Switzerland meets France and Germany: its pharmaceutical cluster, and the thinkers who lived there, Nietzsche as a professor, Hesse as a child and a bookseller, Jung as a medical student.",
+   "meta": "Concept"
+  },
+  {
+   "kind": "topic",
+   "title": "Behaviour diff",
+   "url": "https://raskell.io/tags/behaviour-diff/",
+   "description": "A review of a change by what the system now does rather than by which text changed: the same stimuli applied to both versions, and the differences in their behaviour shown side by side.",
    "meta": "Concept"
   },
   {
@@ -6761,6 +6772,20 @@
    "url": "https://raskell.io/tags/enterprise-architecture/",
    "description": "How a company's capabilities, applications, data and infrastructure fit together, who owns what, and how the landscape is changed on purpose.",
    "meta": "Domain"
+  },
+  {
+   "kind": "topic",
+   "title": "Enterprise context platform",
+   "url": "https://raskell.io/tags/enterprise-context-platform/",
+   "description": "The platform that provides IT intelligence: it ingests every source of IT knowledge, scores each record for trust, resolves the records into one ontology with provenance, and serves the result to people and agents.",
+   "meta": "Concept"
+  },
+  {
+   "kind": "topic",
+   "title": "Enterprise context warehouse",
+   "url": "https://raskell.io/tags/enterprise-context-warehouse/",
+   "description": "A read-mostly export of a company's systems of record into formats a model reads natively, Markdown, JSON and diagrams as text, with provenance on every record: a second brain for the company that agents read instead of searching.",
+   "meta": "Concept"
   },
   {
    "kind": "topic",
@@ -7058,6 +7083,13 @@
   },
   {
    "kind": "topic",
+   "title": "IT intelligence",
+   "url": "https://raskell.io/tags/it-intelligence/",
+   "description": "What business intelligence is for sales, applied to a company's own IT: knowing what it runs, who owns each part, and how the parts connect, as current and checked facts that people and agents can query.",
+   "meta": "Concept"
+  },
+  {
+   "kind": "topic",
    "title": "Knowledge management",
    "url": "https://raskell.io/tags/knowledge-management/",
    "description": "The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding.",
@@ -7177,6 +7209,13 @@
   },
   {
    "kind": "topic",
+   "title": "Meaning engine",
+   "url": "https://raskell.io/tags/meaning-engine/",
+   "description": "What compilers and runtimes become around semantic artifacts: machines that elaborate an intent, verify it, plan and lower it to code, execute it, and explain what they did.",
+   "meta": "Concept"
+  },
+  {
+   "kind": "topic",
    "title": "Media",
    "url": "https://raskell.io/tags#media",
    "description": "How a medium shapes the people who live with it: books, films, games, feeds, and what each trains its audience to want.",
@@ -7195,6 +7234,13 @@
    "url": "https://raskell.io/tags/meta/",
    "description": "Posts about raskell.io itself: why it exists, how it is built, and where it is going.",
    "meta": "Site"
+  },
+  {
+   "kind": "topic",
+   "title": "Meta-factory",
+   "url": "https://raskell.io/tags/meta-factory/",
+   "description": "A loop in which agents explore, write down what works as a workflow, a deterministic engine runs it, and agents repair or retire it when the world changes: exploration hardening into procedure, at every scale.",
+   "meta": "Concept"
   },
   {
    "kind": "topic",
@@ -7331,6 +7377,13 @@
   },
   {
    "kind": "topic",
+   "title": "Own identity, human sponsor",
+   "url": "https://raskell.io/tags/own-identity-human-sponsor/",
+   "description": "The rule that every agent has an identity of its own, with entitlements granted to it rather than borrowed from a user, and a named human sponsor who answers for it, approves its access and retires it.",
+   "meta": "Concept"
+  },
+  {
+   "kind": "topic",
    "title": "Own the source, rent the sinks",
    "url": "https://raskell.io/tags/own-the-source-rent-the-sinks/",
    "description": "Keeping one's context in files one owns and publishes from, and treating social platforms as rented sinks that receive copies and point back home; a variant of POSSE, publish on your own site and syndicate elsewhere.",
@@ -7348,6 +7401,13 @@
    "title": "Pandemics",
    "url": "https://raskell.io/tags#pandemics",
    "description": "Diseases that spread across the world and the responses to them: preparedness exercises, outbreaks real and fictional, and the politics that follow.",
+   "meta": "Concept"
+  },
+  {
+   "kind": "topic",
+   "title": "Personal context layer",
+   "url": "https://raskell.io/tags/personal-context-layer/",
+   "description": "An owned store, in open formats, of who a person is and what they are building, which every agent session starts from: the model is rented, so the context should be owned.",
    "meta": "Concept"
   },
   {
@@ -7530,6 +7590,13 @@
    "title": "Self-play",
    "url": "https://raskell.io/tags/self-play/",
    "description": "A program improving by playing itself: generating its own training data, learning from the outcomes, and testing each generation against the last.",
+   "meta": "Concept"
+  },
+  {
+   "kind": "topic",
+   "title": "Semantic artifact",
+   "url": "https://raskell.io/tags/semantic-artifact/",
+   "description": "The unit of software when machines write the code: an intent-first, typed, content-addressed definition that can be verified and explained, of which source code is only one rendering.",
    "meta": "Concept"
   },
   {
@@ -12351,6 +12418,19 @@
   },
   {
    "kind": "link",
+   "title": "AI context platform",
+   "url": "https://atlan.com/know/ai-agent/context-layer/ai-context-platform/",
+   "domain": "atlan.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
+     "url": "https://raskell.io/articles/it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Atlan’s",
    "url": "https://atlan.com/know/ai-agent/context-layer/gartner-impact-radar-ai-context-platform/",
    "domain": "atlan.com",
@@ -12827,6 +12907,19 @@
     {
      "title": "Hire the Harness, Write the Job",
      "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Your Personal Context Layer",
+   "url": "https://clevegibbon.com/2026/06/your-personal-context-layer/",
+   "domain": "clevegibbon.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
     }
    ]
   },
@@ -23586,6 +23679,19 @@
    "title": "TopQuadrant Launches Enterprise Context Platform to Build Trusted AI",
    "url": "https://www.einpresswire.com/article/893232971/topquadrant-launches-enterprise-context-platform-to-build-trusted-ai",
    "domain": "einpresswire.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
+     "url": "https://raskell.io/articles/it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "What is Enterprise IT Intelligence?",
+   "url": "https://www.enov8.com/blog/what-is-enterprise-it-intelligence/",
+   "domain": "enov8.com",
    "reference": true,
    "cited_in": [
     {

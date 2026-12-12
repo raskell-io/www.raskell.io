@@ -4,7 +4,7 @@ url: https://raskell.io/notes/the-agent-factory/
 author: Raffael Schneider
 date: 2026-10-25
 description: "Coding agents on short-lived microVMs, orchestrated like a remote team and working in the same tickets and pull requests as employees. The new work style."
-tags: [agents, isolation, future-of-work, ai-platforms, economics, factories, self-hosting]
+tags: [agent-factory, agents, future-of-work, ai-platforms, economics, self-hosting]
 ---
 
 # The agent factory

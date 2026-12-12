@@ -4,7 +4,7 @@ kind: topic
 topic_kind: concept
 url: https://raskell.io/tags/knowledge-management/
 graph_id: t:knowledge-management
-narrower: [digital-garden, external-memory, technology-radar]
+narrower: [digital-garden, enterprise-context-warehouse, external-memory, it-intelligence, technology-radar]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -16,14 +16,15 @@ The practice of keeping what one learns so that it can be found, linked, and use
 ## Narrower topics
 
 - [Digital garden](https://raskell.io/tags/digital-garden.md): A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten.
+- [Enterprise context warehouse](https://raskell.io/tags/enterprise-context-warehouse.md): A read-mostly export of a company's systems of record into formats a model reads natively, Markdown, JSON and diagrams as text, with provenance on every record: a second brain for the company that agents read instead of searching.
 - [External memory](https://raskell.io/tags/external-memory.md): Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.
+- [IT intelligence](https://raskell.io/tags/it-intelligence.md): What business intelligence is for sales, applied to a company's own IT: knowing what it runs, who owns each part, and how the parts connect, as current and checked facts that people and agents can query.
 - [Technology radar](https://raskell.io/tags/technology-radar.md): A dated map of tools, languages, and techniques, each placed in a ring that says how ready it is and how far its author would trust it.
 
 ## Articles
 
 - [Context Is King: The Layer That Makes a Model Yours](https://raskell.io/articles/context-is-king.md) (2026-12-01): Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents.
 - [Building IT Intelligence: A Reference Implementation in One Repository](https://raskell.io/articles/building-it-intelligence.md) (2026-11-16): How to build an Enterprise Context Platform from open source parts: ontology, connectors, workflows, store, API, MCP and UI, in one repository you can run.
-- [IT Intelligence: The Missing Data Layer of Enterprise IT](https://raskell.io/articles/it-intelligence.md) (2026-11-04): Business intelligence tells a company how it sells. Nothing tells it how its IT fits together. Why I started building an Enterprise Context Platform.
 - [This Site Is Becoming a Map](https://raskell.io/articles/this-site-is-becoming-a-map.md) (2026-10-15): A blog shows what I wrote last. The new map on raskell.io shows what I keep coming back to, and it is the start of a public second brain.
 - [Memory Is a Write Path](https://raskell.io/articles/memory-is-a-write-path.md) (2026-06-23): Retrieval reads context the project authored. Memory is the agent writing context for its own future sessions, and the write is the part that is dangerous. Why session memory comes free from the transcript, why cross-session memory needs a separate write surface, and how to let an agent remember without letting it corrupt its own ground truth. Part six of The Agent Platform Handbook.
 
@@ -33,7 +34,6 @@ The practice of keeping what one learns so that it can be found, linked, and use
 - [The annotations are the most valuable records](https://raskell.io/notes/the-annotations-are-the-most-valuable-records.md) (2026-10-26): Every ontology of a company is wrong where the company runs on informal knowledge. The records that say so are the best thing in it.
 - [Strategic forgetting](https://raskell.io/notes/strategic-forgetting.md) (2026-10-26): Breunig's prediction for the context problem of 2027: memories that accumulate for months stop helping. Old facts are not deleted, they are contradicted.
 - [A maturity ladder for internal sources](https://raskell.io/notes/a-maturity-ladder-for-internal-sources.md) (2026-10-26): Rate every internal system on how readable it is, five-star style, and measure the time from asking to the first record. Two numbers for how far a company is.
-- [The enterprise context warehouse](https://raskell.io/notes/the-enterprise-context-warehouse.md) (2026-10-25): What the company knows about itself, exported from its systems of record into text a model reads natively, with provenance on every record.
 - [The bottleneck is read access](https://raskell.io/notes/the-bottleneck-is-read-access.md) (2026-10-25): The loop assumes the sources can be read. In a large company that is the hard part: data has owners, ownership feels like standing, APIs mature slowly.
 - [A taxonomy agents can read](https://raskell.io/notes/a-taxonomy-agents-can-read.md) (2026-10-25): The ontology lets agents reason over the warehouse. It also makes the company legible to them, and the map is wrong wherever the company is informal.
 - [Notes are the smallest unit](https://raskell.io/notes/notes-are-the-smallest-unit.md) (2026-10-17): Why this site now has notes next to articles, and what a note is for.

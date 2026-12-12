@@ -4,7 +4,7 @@ url: https://raskell.io/zh/articles/it-intelligence/
 author: Raffael Schneider
 date: 2026-11-04
 description: "商业智能告诉一家公司它是怎么做生意的，却没有什么告诉它，它的 IT 是怎么拼在一起的。我为什么开始构建一个 Enterprise Context Platform。"
-tags: [enterprise-architecture, context-engineering, legibility, knowledge-management, artifact-over-trust, democratisation, oss, future-of-work]
+tags: [enterprise-architecture, it-intelligence, enterprise-context-platform, legibility, artifact-over-trust, democratisation, oss, future-of-work]
 lang: zh-Hans
 translation_of: https://raskell.io/articles/it-intelligence/
 ---

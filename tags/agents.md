@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/agents/
 graph_id: t:agents
 broader: [ai-platforms]
-narrower: [agent-experience, agent-harness, agent-identity, agent-protocols, context-engineering, evaluation]
+narrower: [agent-experience, agent-factory, agent-harness, agent-identity, agent-protocols, context-engineering, evaluation, meta-factory]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -21,11 +21,13 @@ LLM agents as software: the loop, tools, context, memory, sandboxes, and the pla
 ## Narrower topics
 
 - [Agent experience](https://raskell.io/tags/agent-experience.md): How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.
+- [Agent factory](https://raskell.io/tags/agent-factory.md): A fleet of coding agents, each on a short-lived sandbox for one task, working in the same tickets and pull requests as the employees and run like a remote team.
 - [Agent harness](https://raskell.io/tags/agent-harness.md): The software around a model that turns it into an agent: the loop, the action surface, typed contracts, state, and how much of it is ordinary code.
 - [Agent identity](https://raskell.io/tags/agent-identity.md): Agents as principals of their own: identities, entitlements, credentials, budgets and audit trails provisioned like an employee's, with a human sponsor, instead of borrowed rights.
 - [Agent protocols](https://raskell.io/tags/agent-protocols.md): The agreements at each boundary of an agent, MCP for tools, A2A for other agents, and the smaller ones for users, editors and traces, and what each makes replaceable.
 - [Context engineering](https://raskell.io/tags/context-engineering.md): Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.
 - [Evaluation](https://raskell.io/tags/evaluation.md): Measuring whether an AI system does the right thing: golden sets, structural checks, LLM-as-judge, and regression suites.
+- [Meta-factory](https://raskell.io/tags/meta-factory.md): A loop in which agents explore, write down what works as a workflow, a deterministic engine runs it, and agents repair or retire it when the world changes: exploration hardening into procedure, at every scale.
 
 ## Articles
 

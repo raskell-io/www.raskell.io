@@ -5,7 +5,7 @@
     <link rel="self" type="application/atom+xml" href="https://raskell.io/articles/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://raskell.io/articles/"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-12-10T00:00:00+00:00</updated>
+    <updated>2026-12-12T00:00:00+00:00</updated>
     <id>https://raskell.io/articles/atom.xml</id>
     <entry xml:lang="en">
         <title>Hire the Harness, Write the Job</title>
@@ -1087,7 +1087,7 @@
     <entry xml:lang="en">
         <title>Context Is King: The Layer That Makes a Model Yours</title>
         <published>2026-12-01T00:00:00+00:00</published>
-        <updated>2026-12-01T00:00:00+00:00</updated>
+        <updated>2026-12-12T00:00:00+00:00</updated>
         
         <author>
           <name>
@@ -1105,7 +1105,7 @@
 &lt;h2 id=&quot;the-general-model-and-the-missing-context&quot;&gt;The general model and the missing context&lt;&#x2F;h2&gt;
 &lt;p&gt;Generality is the gift of these models and it is also their gap. A model that can do almost anything does not know which of those things you need, in which style, under which constraints, with which history. Every session with an assistant that lacks that knowledge starts with a stranger, and you pay for it twice: in effectiveness, because the stranger guesses and some guesses are wrong, and in efficiency, because it spends tokens and minutes rediscovering your world before it does anything useful. I made the same argument for companies in &lt;a href=&quot;&#x2F;notes&#x2F;context-is-cheaper-than-exploration&#x2F;&quot;&gt;Context is cheaper than exploration&lt;&#x2F;a&gt;: context is a cache, computed once and read many times.&lt;&#x2F;p&gt;
 &lt;p&gt;Context closes both gaps. In &lt;a href=&quot;&#x2F;articles&#x2F;context-is-the-product&#x2F;&quot;&gt;Context Is the Product&lt;&#x2F;a&gt; I argued that models are becoming commodities and context is not. In &lt;a href=&quot;&#x2F;articles&#x2F;agent-experience&#x2F;&quot;&gt;Agent Experience&lt;&#x2F;a&gt; I described how much an agent has to guess as the measure of how well a system serves it. A personal context layer is agent experience for a person: the same model, given a short page about who you are, what you are building and which mistakes not to repeat, asks fewer questions, guesses less, spends fewer tokens getting oriented, and makes the kind of change you would have made. It becomes bespoke without being retrained.&lt;&#x2F;p&gt;
-&lt;p&gt;The craft already has a name. Andrej Karpathy, as &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;simonwillison.net&#x2F;2025&#x2F;Jun&#x2F;27&#x2F;context-engineering&#x2F;&quot;&gt;quoted by Simon Willison&lt;&#x2F;a&gt; in June 2025, called context engineering &lt;em&gt;“the delicate art and science of filling the context window with just the right information”&lt;&#x2F;em&gt;. Most of that information is about the task. A personal context layer is the part that is about you, and it is the part that does not change from one task to the next.&lt;&#x2F;p&gt;
+&lt;p&gt;The craft already has a name. Andrej Karpathy, as &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;simonwillison.net&#x2F;2025&#x2F;Jun&#x2F;27&#x2F;context-engineering&#x2F;&quot;&gt;quoted by Simon Willison&lt;&#x2F;a&gt; in June 2025, called context engineering &lt;em&gt;“the delicate art and science of filling the context window with just the right information”&lt;&#x2F;em&gt;. Most of that information is about the task. A personal context layer is the part that is about you, and it is the part that does not change from one task to the next. The phrase is not mine first: Cleve Gibbon wrote about &lt;em&gt;“your personal context layer”&lt;&#x2F;em&gt; in June 2026, with the same thought that &lt;em&gt;“models are rented and increasingly interchangeable.”&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;There is measured evidence that a curated layer adds something that search alone does not. In &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.anthropic.com&#x2F;research&#x2F;components-of-agent-memory&quot;&gt;The components of agent memory&lt;&#x2F;a&gt;, Anthropic reports that when Claude had both a search tool and a wiki it had built up over time, its score rose &lt;em&gt;“from 54% to 61% as that wiki grew, compared with 53% when it had access to the search tool alone”&lt;&#x2F;em&gt;. Search finds what exists. A curated layer says what matters.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;every-person-a-context-layer&quot;&gt;Every person, a context layer&lt;&#x2F;h2&gt;
 &lt;p&gt;I think every person who works with agents will have something like this within a few years, and that the way people interact with their assistants will be shaped by it. You will not prompt a model; you will talk to an assistant, by text or by voice, that already knows your projects, your commitments and your way of working, and that acts for you across your tools. Several assistants, probably, from different vendors, for different jobs. What makes them yours, and what keeps them consistent with each other, is the layer they all draw from.&lt;&#x2F;p&gt;
@@ -1327,6 +1327,7 @@
 &lt;p&gt;The models will keep getting better, and everyone will have the same ones. What will differ is what each of them knows about the person or the company it works for. That knowledge does not come with the model, it does not have to be locked inside a vendor’s product, and it is not hard to start: a folder of linked notes, a command that prints the right page, and a few gates you can trust. Context is what turns a general model into your assistant, and it is the part you can own.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
 &lt;ul&gt;
+&lt;li&gt;Cleve Gibbon, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;clevegibbon.com&#x2F;2026&#x2F;06&#x2F;your-personal-context-layer&#x2F;&quot;&gt;Your Personal Context Layer&lt;&#x2F;a&gt;, June 2026.&lt;&#x2F;li&gt;
 &lt;li&gt;Lance Martin, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.anthropic.com&#x2F;research&#x2F;components-of-agent-memory&quot;&gt;The components of agent memory&lt;&#x2F;a&gt;, Anthropic, 6 November 2026.&lt;&#x2F;li&gt;
 &lt;li&gt;Anthropic, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;claude.com&#x2F;blog&#x2F;new-in-claude-managed-agents&quot;&gt;New in Claude Managed Agents: dreaming, outcomes, and multiagent orchestration&lt;&#x2F;a&gt;, 19 May 2026.&lt;&#x2F;li&gt;
 &lt;li&gt;Letta, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.letta.com&#x2F;blog&#x2F;sleep-time-compute&quot;&gt;Sleep-time Compute&lt;&#x2F;a&gt;, 21 April 2025.&lt;&#x2F;li&gt;
@@ -3642,7 +3643,7 @@ old text     new text                       same stimuli
     <entry xml:lang="en">
         <title>IT Intelligence: The Missing Data Layer of Enterprise IT</title>
         <published>2026-11-04T00:00:00+00:00</published>
-        <updated>2026-11-04T00:00:00+00:00</updated>
+        <updated>2026-12-12T00:00:00+00:00</updated>
         
         <author>
           <name>
@@ -3657,6 +3658,7 @@ old text     new text                       same stimuli
         
         <content type="html" xml:base="https://raskell.io/articles/it-intelligence/">&lt;p&gt;Ask a large company how many insurance policies it sold in Germany last quarter and you get an answer in seconds, with a chart, a trend line and a breakdown by channel. Ask the same company which applications process customer health data, who owns them, which clusters they run on and which of them already call a language model, and you get a meeting, then a spreadsheet, then a second meeting because the spreadsheet disagrees with the CMDB.&lt;&#x2F;p&gt;
 &lt;p&gt;Companies spent thirty years building business intelligence. They never built the equivalent for their own IT. I have started calling that missing thing &lt;strong&gt;IT intelligence&lt;&#x2F;strong&gt;, and the platform that provides it an &lt;strong&gt;Enterprise Context Platform&lt;&#x2F;strong&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;Neither name is new. Enov8 has sold an &lt;em&gt;“Enterprise IT Intelligence”&lt;&#x2F;em&gt; platform since at least 2019, with the same nod to business intelligence, though for IT delivery (environments, releases, test data) rather than for knowing what IT holds. And by the summer of 2026, Atlan and Gartner were writing about enterprise context platforms for governed context served to agents. What I mean by both is narrower and more specific, and the rest of this piece says what.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;the-job-that-made-the-gap-visible&quot;&gt;The job that made the gap visible&lt;&#x2F;h2&gt;
 &lt;p&gt;For the last while I was an Enterprise Solution Architect for agentic AI and AI platforms at a Swiss financial group, one with both a large insurance business and a bank, operating through more than ten market units. My task was harmony: making sure that the solution architecture directives, policies and designs across all of those market units properly interpreted the capabilities enterprise architecture had defined, which in turn were derived from the corporate strategy.&lt;&#x2F;p&gt;
 &lt;p&gt;On paper that is a clean chain.&lt;&#x2F;p&gt;
@@ -3963,6 +3965,11 @@ old text     new text                       same stimuli
 &lt;p&gt;Business intelligence made a company legible to its executives. IT intelligence makes it legible to everyone who builds it, people and agents alike, and as the level at which software gets built moves up, that shared picture of the company becomes the thing everything else is built on. The loop I sketched for architecture needs a place to start from and a place to land back in, and the Context Model is meant to be both.&lt;&#x2F;p&gt;
 &lt;p&gt;If you want to see what this looks like as running code, &lt;a href=&quot;&#x2F;articles&#x2F;building-it-intelligence&#x2F;&quot;&gt;Building IT Intelligence&lt;&#x2F;a&gt; walks through a reference implementation in one open source repository, with a fictional company inside it that you can run on a laptop.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;p&gt;The names:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Enov8, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.enov8.com&#x2F;blog&#x2F;what-is-enterprise-it-intelligence&#x2F;&quot;&gt;What is Enterprise IT Intelligence?&lt;&#x2F;a&gt;, archived by 2019.&lt;&#x2F;li&gt;
+&lt;li&gt;Atlan, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;atlan.com&#x2F;know&#x2F;ai-agent&#x2F;context-layer&#x2F;ai-context-platform&#x2F;&quot;&gt;AI context platform&lt;&#x2F;a&gt;, July 2026.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
 &lt;p&gt;Knowledge, tacit and explicit:&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;Michael Polanyi, &lt;em&gt;The Tacit Dimension&lt;&#x2F;em&gt;, Doubleday, 1966; reissued by the University of Chicago Press, 2009, with a foreword by Amartya Sen.&lt;&#x2F;li&gt;

@@ -2852,8 +2852,9 @@ title: "Context Is King: The Layer That Makes a Model Yours"
 url: https://raskell.io/articles/context-is-king/
 author: Raffael Schneider
 date: 2026-12-01
+updated: 2026-12-12
 description: "Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents."
-tags: [agent-experience, context-engineering, knowledge-management, external-memory, provenance, local-first, agents]
+tags: [agent-experience, personal-context-layer, knowledge-management, provenance, local-first, agents]
 ---
 
 # Context Is King: The Layer That Makes a Model Yours
@@ -2872,7 +2873,7 @@ Generality is the gift of these models and it is also their gap. A model that ca
 
 Context closes both gaps. In [Context Is the Product](https://raskell.io/articles/context-is-the-product/) I argued that models are becoming commodities and context is not. In [Agent Experience](https://raskell.io/articles/agent-experience/) I described how much an agent has to guess as the measure of how well a system serves it. A personal context layer is agent experience for a person: the same model, given a short page about who you are, what you are building and which mistakes not to repeat, asks fewer questions, guesses less, spends fewer tokens getting oriented, and makes the kind of change you would have made. It becomes bespoke without being retrained.
 
-The craft already has a name. Andrej Karpathy, as [quoted by Simon Willison](https://simonwillison.net/2025/Jun/27/context-engineering/) in June 2025, called context engineering *"the delicate art and science of filling the context window with just the right information"*. Most of that information is about the task. A personal context layer is the part that is about you, and it is the part that does not change from one task to the next.
+The craft already has a name. Andrej Karpathy, as [quoted by Simon Willison](https://simonwillison.net/2025/Jun/27/context-engineering/) in June 2025, called context engineering *"the delicate art and science of filling the context window with just the right information"*. Most of that information is about the task. A personal context layer is the part that is about you, and it is the part that does not change from one task to the next. The phrase is not mine first: Cleve Gibbon wrote about *"your personal context layer"* in June 2026, with the same thought that *"models are rented and increasingly interchangeable."*
 
 There is measured evidence that a curated layer adds something that search alone does not. In [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory), Anthropic reports that when Claude had both a search tool and a wiki it had built up over time, its score rose *"from 54% to 61% as that wiki grew, compared with 53% when it had access to the search tool alone"*. Search finds what exists. A curated layer says what matters.
 
@@ -3044,6 +3045,7 @@ The models will keep getting better, and everyone will have the same ones. What 
 
 ## References
 
+- Cleve Gibbon, [Your Personal Context Layer](https://clevegibbon.com/2026/06/your-personal-context-layer/), June 2026.
 - Lance Martin, [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory), Anthropic, 6 November 2026.
 - Anthropic, [New in Claude Managed Agents: dreaming, outcomes, and multiagent orchestration](https://claude.com/blog/new-in-claude-managed-agents), 19 May 2026.
 - Letta, [Sleep-time Compute](https://www.letta.com/blog/sleep-time-compute), 21 April 2025.
@@ -7243,7 +7245,7 @@ url: https://raskell.io/articles/the-behavioural-turn/
 author: Raffael Schneider
 date: 2026-11-05
 description: "Moving from assembly to C changed what we read. Coding agents change whether we read. What psychology learned about black boxes, and what it got wrong."
-tags: [ai-engineering, abstraction, evaluation, psychology, neuroscience, trust, observability]
+tags: [ai-engineering, abstraction, behaviour-diff, psychology, neuroscience, trust, observability]
 ---
 
 # The Behavioural Turn in Software Engineering
@@ -7467,8 +7469,9 @@ title: "IT Intelligence: The Missing Data Layer of Enterprise IT"
 url: https://raskell.io/articles/it-intelligence/
 author: Raffael Schneider
 date: 2026-11-04
+updated: 2026-12-12
 description: "Business intelligence tells a company how it sells. Nothing tells it how its IT fits together. Why I started building an Enterprise Context Platform."
-tags: [enterprise-architecture, context-engineering, legibility, knowledge-management, artifact-over-trust, democratisation, oss, future-of-work]
+tags: [enterprise-architecture, it-intelligence, enterprise-context-platform, legibility, artifact-over-trust, democratisation, oss, future-of-work]
 ---
 
 # IT Intelligence: The Missing Data Layer of Enterprise IT
@@ -7480,6 +7483,8 @@ Companies built business intelligence to know how they sell, but cannot cheaply 
 Ask a large company how many insurance policies it sold in Germany last quarter and you get an answer in seconds, with a chart, a trend line and a breakdown by channel. Ask the same company which applications process customer health data, who owns them, which clusters they run on and which of them already call a language model, and you get a meeting, then a spreadsheet, then a second meeting because the spreadsheet disagrees with the CMDB.
 
 Companies spent thirty years building business intelligence. They never built the equivalent for their own IT. I have started calling that missing thing **IT intelligence**, and the platform that provides it an **Enterprise Context Platform**.
+
+Neither name is new. Enov8 has sold an *"Enterprise IT Intelligence"* platform since at least 2019, with the same nod to business intelligence, though for IT delivery (environments, releases, test data) rather than for knowing what IT holds. And by the summer of 2026, Atlan and Gartner were writing about enterprise context platforms for governed context served to agents. What I mean by both is narrower and more specific, and the rest of this piece says what.
 
 ## The job that made the gap visible
 
@@ -7943,6 +7948,11 @@ Business intelligence made a company legible to its executives. IT intelligence 
 If you want to see what this looks like as running code, [Building IT Intelligence](https://raskell.io/articles/building-it-intelligence/) walks through a reference implementation in one open source repository, with a fictional company inside it that you can run on a laptop.
 
 ## References
+
+The names:
+
+- Enov8, [What is Enterprise IT Intelligence?](https://www.enov8.com/blog/what-is-enterprise-it-intelligence/), archived by 2019.
+- Atlan, [AI context platform](https://atlan.com/know/ai-agent/context-layer/ai-context-platform/), July 2026.
 
 Knowledge, tacit and explicit:
 
@@ -8514,7 +8524,7 @@ url: https://raskell.io/articles/the-river-and-the-canal/
 author: Raffael Schneider
 date: 2026-10-31
 description: "Agents explore the rugged world; workflows are what exploration leaves behind. Chess, StarCraft, a factory under the sea, and why I build an engine."
-tags: [agents, game-ai, fractals, abstraction, determinism, durable-execution, trust, factories, post-scarcity, legibility, finance, insurance, chess, go-game, starcraft, internet-culture]
+tags: [agents, game-ai, fractals, abstraction, determinism, durable-execution, trust, meta-factory, post-scarcity, legibility, finance, insurance, chess, go-game, starcraft, internet-culture]
 ---
 
 # The River and the Canal
@@ -10434,7 +10444,7 @@ url: https://raskell.io/notes/own-identity-human-sponsor/
 author: Raffael Schneider
 date: 2026-10-26
 description: "An agent that can act needs its own identity and a named human who answers for it, the way a contractor has a manager. The rule on its own."
-tags: [agent-identity, agents, applied-security, ethics, policy]
+tags: [own-identity-human-sponsor, agent-identity, agents, applied-security, ethics]
 ---
 
 # Own identity, human sponsor
@@ -10603,7 +10613,7 @@ url: https://raskell.io/notes/the-agent-factory/
 author: Raffael Schneider
 date: 2026-10-25
 description: "Coding agents on short-lived microVMs, orchestrated like a remote team and working in the same tickets and pull requests as employees. The new work style."
-tags: [agents, isolation, future-of-work, ai-platforms, economics, factories, self-hosting]
+tags: [agent-factory, agents, future-of-work, ai-platforms, economics, self-hosting]
 ---
 
 # The agent factory
@@ -10694,7 +10704,7 @@ url: https://raskell.io/notes/agents-are-their-own-principals/
 author: Raffael Schneider
 date: 2026-10-25
 description: "On-behalf-of is already outdated. An agent needs its own identity, entitlements, budget and audit trail, like an employee, plus a human sponsor."
-tags: [agent-identity, agents, applied-security, isolation, ai-platforms, observability]
+tags: [agent-identity, own-identity-human-sponsor, agents, applied-security, isolation, ai-platforms, observability]
 ---
 
 # Agents are their own principals
@@ -10738,7 +10748,7 @@ url: https://raskell.io/notes/the-enterprise-context-warehouse/
 author: Raffael Schneider
 date: 2026-10-25
 description: "What the company knows about itself, exported from its systems of record into text a model reads natively, with provenance on every record."
-tags: [enterprise-architecture, context-engineering, knowledge-management, provenance, agents, external-memory, open-standards]
+tags: [enterprise-context-warehouse, enterprise-architecture, provenance, agents, open-standards]
 ---
 
 # The enterprise context warehouse
@@ -14995,7 +15005,7 @@ url: https://raskell.io/articles/semantic-artifacts-and-meaning-engines/
 author: Raffael Schneider
 date: 2026-05-07
 description: "Closing the trilogy. The artifact you author is no longer source code. It is a typed, verifiable object that carries meaning. Code becomes a lowering target."
-tags: [ai-engineering, abstraction, determinism, formal-methods, lean, haskell, compilers, provenance, type-systems, linguistics, semiotics, content-addressing]
+tags: [ai-engineering, semantic-artifact, determinism, formal-methods, lean, haskell, meaning-engine, provenance, type-systems, linguistics, semiotics, content-addressing]
 ---
 
 # Source Code Is the New Assembly

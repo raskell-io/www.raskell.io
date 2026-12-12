@@ -149,6 +149,11 @@
     {
      "@id": "https://raskell.io/tags/history-of-technology/"
     }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/semantic-artifact/"
+    }
    ]
   },
   {
@@ -362,6 +367,67 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/agent-factory/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Agent factory",
+     "@language": "en"
+    },
+    {
+     "@value": "智能体工厂",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트 공장",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "agent-factory",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A fleet of coding agents, each on a short-lived sandbox for one task, working in the same tickets and pull requests as the employees and run like a remote team.",
+     "@language": "en"
+    },
+    {
+     "@value": "一组编码智能体，每个都在只为一项任务存在的短期沙箱里，与员工在同样的工单和拉取请求中工作，像一支远程团队那样运作。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "코딩 에이전트의 무리입니다. 각 에이전트는 한 작업만을 위한 짧은 수명의 샌드박스에서 직원들과 같은 티켓과 풀 리퀘스트로 일하며, 원격 팀처럼 운영됩니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Davide Rutigliano (2026), https://daviderutigliano.github.io/portfolio-website/posts/2026/01/gas-town-the-industrial-revolution-of-vibe-coding/; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"The agent factory\" (2026-10-25).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Davide Rutigliano"
+   },
+   "dct:created": "2026",
+   "dct:source": {
+    "@id": "https://daviderutigliano.github.io/portfolio-website/posts/2026/01/gas-town-the-industrial-revolution-of-vibe-coding/"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "https://raskell.io/notes/the-agent-factory/"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/agents/"
+    },
+    {
+     "@id": "https://raskell.io/tags/factories/"
+    },
+    {
+     "@id": "https://raskell.io/tags/isolation/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/agent-harness/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -446,6 +512,11 @@
     },
     {
      "@id": "https://raskell.io/tags/applied-security/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/own-identity-human-sponsor/"
     }
    ]
   },
@@ -538,6 +609,9 @@
      "@id": "https://raskell.io/tags/agent-experience/"
     },
     {
+     "@id": "https://raskell.io/tags/agent-factory/"
+    },
+    {
      "@id": "https://raskell.io/tags/agent-harness/"
     },
     {
@@ -551,6 +625,9 @@
     },
     {
      "@id": "https://raskell.io/tags/evaluation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/meta-factory/"
     }
    ]
   },
@@ -1237,6 +1314,67 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/behaviour-diff/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Behaviour diff",
+     "@language": "en"
+    },
+    {
+     "@value": "行为差异",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "행동 디프",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "behaviour-diff",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A review of a change by what the system now does rather than by which text changed: the same stimuli applied to both versions, and the differences in their behaviour shown side by side.",
+     "@language": "en"
+    },
+    {
+     "@value": "按系统现在做什么而不是哪段文字变了来审查一次改动：对两个版本施加同样的刺激，并把它们行为上的差异并排展示。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "어떤 글자가 바뀌었는지가 아니라 시스템이 이제 무엇을 하는지로 변경을 검토하는 방법입니다. 두 버전에 같은 자극을 주고 행동의 차이를 나란히 보여 줍니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "behavior diff",
+     "@language": "en"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Massimiliano Menarini, Yan Yan and William G. Griswold (2017), https://par.nsf.gov/servlets/purl/10061392; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"The Behavioural Turn in Software Engineering\" (2026-11-05).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Massimiliano Menarini, Yan Yan and William G. Griswold"
+   },
+   "dct:created": "2017",
+   "dct:source": {
+    "@id": "https://par.nsf.gov/servlets/purl/10061392"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/evaluation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/observability/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/belonging/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -1781,6 +1919,12 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/bhc/"
+    },
+    {
+     "@id": "https://raskell.io/tags/meaning-engine/"
+    },
+    {
+     "@id": "https://raskell.io/tags/semantic-artifact/"
     }
    ]
   },
@@ -2037,7 +2181,16 @@
      "@id": "https://raskell.io/tags/data-fusion/"
     },
     {
+     "@id": "https://raskell.io/tags/enterprise-context-platform/"
+    },
+    {
+     "@id": "https://raskell.io/tags/enterprise-context-warehouse/"
+    },
+    {
      "@id": "https://raskell.io/tags/external-memory/"
+    },
+    {
+     "@id": "https://raskell.io/tags/personal-context-layer/"
     }
    ]
   },
@@ -2331,6 +2484,9 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/own-the-source-rent-the-sinks/"
+    },
+    {
+     "@id": "https://raskell.io/tags/personal-context-layer/"
     }
    ]
   },
@@ -2555,6 +2711,11 @@
     },
     {
      "@id": "https://raskell.io/tags/philosophy/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/meta-factory/"
     }
    ]
   },
@@ -3111,6 +3272,131 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/data-fusion/"
+    },
+    {
+     "@id": "https://raskell.io/tags/it-intelligence/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/enterprise-context-platform/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Enterprise context platform",
+     "@language": "en"
+    },
+    {
+     "@value": "企业上下文平台",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기업 컨텍스트 플랫폼",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "enterprise-context-platform",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The platform that provides IT intelligence: it ingests every source of IT knowledge, scores each record for trust, resolves the records into one ontology with provenance, and serves the result to people and agents.",
+     "@language": "en"
+    },
+    {
+     "@value": "提供 IT 智能的平台：接入每一个 IT 知识来源，为每条记录评定可信度，把它们解析进一个带来源的本体，再把结果提供给人和智能体。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "IT 인텔리전스를 제공하는 플랫폼입니다. 모든 IT 지식 출처를 받아들이고, 기록마다 신뢰도를 매기고, 출처가 남는 하나의 온톨로지로 정리한 뒤 그 결과를 사람과 에이전트에게 제공합니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "ECP",
+     "@language": "en"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Atlan (2026), https://atlan.com/know/ai-agent/context-layer/ai-context-platform/; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"IT Intelligence: The Missing Data Layer of Enterprise IT\" (2026-11-04).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Atlan"
+   },
+   "dct:created": "2026",
+   "dct:source": {
+    "@id": "https://atlan.com/know/ai-agent/context-layer/ai-context-platform/"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/it-intelligence/"
+    },
+    {
+     "@id": "https://raskell.io/tags/context-engineering/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/enterprise-context-warehouse/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Enterprise context warehouse",
+     "@language": "en"
+    },
+    {
+     "@value": "企业上下文仓库",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기업 컨텍스트 웨어하우스",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "enterprise-context-warehouse",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A read-mostly export of a company's systems of record into formats a model reads natively, Markdown, JSON and diagrams as text, with provenance on every record: a second brain for the company that agents read instead of searching.",
+     "@language": "en"
+    },
+    {
+     "@value": "把公司的记录系统只读导出为模型原生可读的格式（Markdown、JSON 和文本形式的图），每条记录都带来源：一个公司的第二大脑，智能体查阅它而不必四处搜索。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "회사의 기록 시스템을 모델이 그대로 읽는 형식, 곧 Markdown, JSON, 텍스트 다이어그램으로 내보낸 읽기 위주의 사본이며, 모든 기록에 출처가 붙습니다. 에이전트가 검색하는 대신 읽는 회사의 두 번째 뇌입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Lizzie Epton (PostHog) (2026), https://posthog.com/blog/what-is-a-context-warehouse; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"The enterprise context warehouse\" (2026-10-25).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Lizzie Epton (PostHog)"
+   },
+   "dct:created": "2026",
+   "dct:source": {
+    "@id": "https://posthog.com/blog/what-is-a-context-warehouse"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "https://raskell.io/notes/the-enterprise-context-warehouse/"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/context-engineering/"
+    },
+    {
+     "@id": "https://raskell.io/tags/knowledge-management/"
+    },
+    {
+     "@id": "https://raskell.io/tags/external-memory/"
     }
    ]
   },
@@ -3347,6 +3633,9 @@
      "@id": "https://raskell.io/tags/artifact-over-trust/"
     },
     {
+     "@id": "https://raskell.io/tags/behaviour-diff/"
+    },
+    {
      "@id": "https://raskell.io/tags/cold-start-test/"
     }
    ]
@@ -3494,6 +3783,14 @@
     {
      "@id": "https://raskell.io/tags/context-engineering/"
     }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/enterprise-context-warehouse/"
+    },
+    {
+     "@id": "https://raskell.io/tags/personal-context-layer/"
+    }
    ]
   },
   {
@@ -3540,6 +3837,12 @@
     }
    ],
    "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/agent-factory/"
+    },
+    {
+     "@id": "https://raskell.io/tags/meta-factory/"
+    },
     {
      "@id": "https://raskell.io/tags/robotics/"
     }
@@ -5211,6 +5514,71 @@
     {
      "@id": "https://raskell.io/tags/reliability/"
     }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/agent-factory/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/it-intelligence/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "IT intelligence",
+     "@language": "en"
+    },
+    {
+     "@value": "IT 智能",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "IT 인텔리전스",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "it-intelligence",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "What business intelligence is for sales, applied to a company's own IT: knowing what it runs, who owns each part, and how the parts connect, as current and checked facts that people and agents can query.",
+     "@language": "en"
+    },
+    {
+     "@value": "商业智能之于销售，换到公司自己的 IT 上：清楚它运行着什么、每部分归谁、各部分如何相连，并把这些作为最新、经过核实的事实，供人和智能体查询。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "비즈니스 인텔리전스가 영업에 하는 일을 회사 자신의 IT에 적용한 것입니다. 무엇을 운영하는지, 각 부분의 주인이 누구인지, 부분들이 어떻게 연결되는지를 사람과 에이전트가 조회할 수 있는 최신의 검증된 사실로 아는 일입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Enov8 (2019), https://www.enov8.com/blog/what-is-enterprise-it-intelligence/; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"IT Intelligence: The Missing Data Layer of Enterprise IT\" (2026-11-04).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Enov8"
+   },
+   "dct:created": "2019",
+   "dct:source": {
+    "@id": "https://www.enov8.com/blog/what-is-enterprise-it-intelligence/"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/enterprise-architecture/"
+    },
+    {
+     "@id": "https://raskell.io/tags/knowledge-management/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/enterprise-context-platform/"
+    }
    ]
   },
   {
@@ -5256,7 +5624,13 @@
      "@id": "https://raskell.io/tags/digital-garden/"
     },
     {
+     "@id": "https://raskell.io/tags/enterprise-context-warehouse/"
+    },
+    {
      "@id": "https://raskell.io/tags/external-memory/"
+    },
+    {
+     "@id": "https://raskell.io/tags/it-intelligence/"
     },
     {
      "@id": "https://raskell.io/tags/technology-radar/"
@@ -6056,6 +6430,64 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/meaning-engine/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Meaning engine",
+     "@language": "en"
+    },
+    {
+     "@value": "意义引擎",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "의미 엔진",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "meaning-engine",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "What compilers and runtimes become around semantic artifacts: machines that elaborate an intent, verify it, plan and lower it to code, execute it, and explain what they did.",
+     "@language": "en"
+    },
+    {
+     "@value": "编译器和运行时围绕语义制品所变成的东西：能展开意图、验证它、规划并下降为代码、执行它，并解释自己做了什么的机器。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "컴파일러와 런타임이 시맨틱 아티팩트를 둘러싸고 변해 가는 모습입니다. 의도를 구체화하고, 검증하고, 계획해 코드로 낮추고, 실행하고, 자신이 한 일을 설명하는 기계입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Karen R. Blaedow (2004), https://patents.google.com/patent/US7702500B2; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"Source Code Is the New Assembly\" (2026-05-07).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Karen R. Blaedow"
+   },
+   "dct:created": "2004",
+   "dct:source": {
+    "@id": "https://patents.google.com/patent/US7702500B2"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/compilers/"
+    },
+    {
+     "@id": "https://raskell.io/tags/semantic-artifact/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags#media",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -6148,6 +6580,64 @@
     },
     {
      "@id": "https://raskell.io/tags/pandemics/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/meta-factory/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Meta-factory",
+     "@language": "en"
+    },
+    {
+     "@value": "元工厂",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "메타 공장",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "meta-factory",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A loop in which agents explore, write down what works as a workflow, a deterministic engine runs it, and agents repair or retire it when the world changes: exploration hardening into procedure, at every scale.",
+     "@language": "en"
+    },
+    {
+     "@value": "一个循环：智能体探索，把行之有效的做法写成工作流，由确定性引擎运行，世界变化时再由智能体修复或淘汰；探索在每个尺度上沉淀为流程。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트가 탐색하고, 효과가 있는 것을 워크플로로 적어 두면 결정론적 엔진이 실행하고, 세상이 바뀌면 에이전트가 고치거나 폐기하는 순환입니다. 모든 규모에서 탐색이 절차로 굳어 갑니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Elon Musk (2016), https://fortune.com/2016/06/06/teslas-the-machine-behind-the-machine/; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"The River and the Canal\" (2026-10-31).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Elon Musk"
+   },
+   "dct:created": "2016",
+   "dct:source": {
+    "@id": "https://fortune.com/2016/06/06/teslas-the-machine-behind-the-machine/"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/factories/"
+    },
+    {
+     "@id": "https://raskell.io/tags/agents/"
+    },
+    {
+     "@id": "https://raskell.io/tags/determinism/"
     }
    ]
   },
@@ -6601,6 +7091,9 @@
    ],
    "skos:narrower": [
     {
+     "@id": "https://raskell.io/tags/behaviour-diff/"
+    },
+    {
      "@id": "https://raskell.io/tags/legibility/"
     },
     {
@@ -6957,6 +7450,64 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/own-identity-human-sponsor/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Own identity, human sponsor",
+     "@language": "en"
+    },
+    {
+     "@value": "自有身份，人类担保人",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "자기 신원, 인간 후원자",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "own-identity-human-sponsor",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The rule that every agent has an identity of its own, with entitlements granted to it rather than borrowed from a user, and a named human sponsor who answers for it, approves its access and retires it.",
+     "@language": "en"
+    },
+    {
+     "@value": "一条规则：每个智能体都有自己的身份，权限直接授予它而不是借用某个用户的，并有一位具名的人类担保人为它负责、批准它的访问并让它退役。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "모든 에이전트가 자기 신원을 가지고, 사용자에게서 빌린 것이 아니라 직접 부여된 권한을 가지며, 그 에이전트를 책임지고 접근을 승인하고 퇴역시키는 이름 있는 인간 후원자를 둔다는 규칙입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Microsoft (Entra Agent ID) (2025), https://learn.microsoft.com/en-us/entra/agent-id/agent-owners-sponsors-managers; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"Agents are their own principals\" (2026-10-25).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Microsoft (Entra Agent ID)"
+   },
+   "dct:created": "2025",
+   "dct:source": {
+    "@id": "https://learn.microsoft.com/en-us/entra/agent-id/agent-owners-sponsors-managers"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "https://raskell.io/notes/own-identity-human-sponsor/"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/agent-identity/"
+    },
+    {
+     "@id": "https://raskell.io/tags/policy/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/own-the-source-rent-the-sinks/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -7102,6 +7653,67 @@
     },
     {
      "@id": "https://raskell.io/tags/risk/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/personal-context-layer/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Personal context layer",
+     "@language": "en"
+    },
+    {
+     "@value": "个人上下文层",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "개인 컨텍스트 레이어",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "personal-context-layer",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "An owned store, in open formats, of who a person is and what they are building, which every agent session starts from: the model is rented, so the context should be owned.",
+     "@language": "en"
+    },
+    {
+     "@value": "一个以开放格式保存、归个人所有的存储，记录这个人是谁、在构建什么，每次智能体会话都从这里开始；模型是租来的，所以上下文应当自己拥有。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "한 사람이 누구이고 무엇을 만들고 있는지를 개방형 형식으로 담아 스스로 소유하는 저장소이며, 모든 에이전트 세션이 여기서 시작합니다. 모델은 빌린 것이므로 컨텍스트는 소유해야 합니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Cleve Gibbon (2026), https://clevegibbon.com/2026/06/your-personal-context-layer/; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"Context Is King: The Layer That Makes a Model Yours\" (2026-12-01).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Cleve Gibbon"
+   },
+   "dct:created": "2026",
+   "dct:source": {
+    "@id": "https://clevegibbon.com/2026/06/your-personal-context-layer/"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "https://raskell.io/articles/context-is-king/"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/context-engineering/"
+    },
+    {
+     "@id": "https://raskell.io/tags/external-memory/"
+    },
+    {
+     "@id": "https://raskell.io/tags/data-sovereignty/"
     }
    ]
   },
@@ -7468,6 +8080,9 @@
      "@id": "https://raskell.io/tags/open-data/"
     },
     {
+     "@id": "https://raskell.io/tags/own-identity-human-sponsor/"
+    },
+    {
      "@id": "https://raskell.io/tags/social-reform/"
     }
    ]
@@ -7775,6 +8390,9 @@
     },
     {
      "@id": "https://raskell.io/tags/content-addressing/"
+    },
+    {
+     "@id": "https://raskell.io/tags/semantic-artifact/"
     }
    ]
   },
@@ -8408,6 +9026,78 @@
     },
     {
      "@id": "https://raskell.io/tags/game-ai/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/semantic-artifact/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Semantic artifact",
+     "@language": "en"
+    },
+    {
+     "@value": "语义制品",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "시맨틱 아티팩트",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "semantic-artifact",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The unit of software when machines write the code: an intent-first, typed, content-addressed definition that can be verified and explained, of which source code is only one rendering.",
+     "@language": "en"
+    },
+    {
+     "@value": "机器写代码时的软件单元：以意图为先、带类型、按内容寻址、可验证也可解释的定义，源代码只是它的一种呈现。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "기계가 코드를 쓸 때의 소프트웨어 단위입니다. 의도가 먼저이고, 타입이 있고, 내용으로 주소가 매겨지며, 검증하고 설명할 수 있는 정의이고, 소스 코드는 그 표현 가운데 하나일 뿐입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "semantic artefact",
+     "@language": "en"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Yann Le Franc et al. (FAIRsFAIR) (2020), https://zenodo.org/records/3707985; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"Source Code Is the New Assembly\" (2026-05-07).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Yann Le Franc et al. (FAIRsFAIR)"
+   },
+   "dct:created": "2020",
+   "dct:source": {
+    "@id": "https://zenodo.org/records/3707985"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/abstraction/"
+    },
+    {
+     "@id": "https://raskell.io/tags/compilers/"
+    },
+    {
+     "@id": "https://raskell.io/tags/provenance/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/meaning-engine/"
     }
    ]
   },

@@ -4,7 +4,7 @@ kind: topic
 topic_kind: domain
 url: https://raskell.io/tags/enterprise-architecture/
 graph_id: t:enterprise-architecture
-narrower: [data-fusion]
+narrower: [data-fusion, it-intelligence]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -16,6 +16,7 @@ How a company's capabilities, applications, data and infrastructure fit together
 ## Narrower topics
 
 - [Data fusion](https://raskell.io/tags/data-fusion.md): Giving data from many sources one shared meaning, one customer, one revenue figure, and the question of which layer should do that work.
+- [IT intelligence](https://raskell.io/tags/it-intelligence.md): What business intelligence is for sales, applied to a company's own IT: knowing what it runs, who owns each part, and how the parts connect, as current and checked facts that people and agents can query.
 
 ## Articles
 

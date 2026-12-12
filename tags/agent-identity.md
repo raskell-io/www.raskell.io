@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/agent-identity/
 graph_id: t:agent-identity
 broader: [agents, applied-security]
+narrower: [own-identity-human-sponsor]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,10 @@ Agents as principals of their own: identities, entitlements, credentials, budget
 
 - [Agents](https://raskell.io/tags/agents.md): LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.
 - [Applied security](https://raskell.io/tags/applied-security.md): Security under production pressure: adversarial input, signal versus noise, and controls that operators can live with.
+
+## Narrower topics
+
+- [Own identity, human sponsor](https://raskell.io/tags/own-identity-human-sponsor.md): The rule that every agent has an identity of its own, with entitlements granted to it rather than borrowed from a user, and a named human sponsor who answers for it, approves its access and retires it.
 
 ## Notes
 
