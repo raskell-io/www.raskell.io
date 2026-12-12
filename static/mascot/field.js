@@ -205,6 +205,7 @@ window.RaskellField = function (room, game) {
     const mode = room.dataset.activity;
     if (!["care","guess","replay"].includes(mode) || speech.contains(document.activeElement) || speech.matches(":hover")) return;
     if (!speech.hidden && now >= speechUntil) speech.hidden = true;
+    if (mode === "care" && !held && speech.hidden) game.wander();
     if (now >= nextThought && !held && !room.querySelector("details[open]") && !room.hasAttribute("data-menu") && !room.hasAttribute("data-resting")) {
       if (mode === "care") muse(true);
       else costume(game.currentForm(), mode);
