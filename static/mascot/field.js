@@ -220,6 +220,7 @@ window.RaskellField = function (room, game) {
       link.href = language && rooms.has(id) ? "/" + language + path : path;
       link.target = "_blank";
       link.rel = "noopener";
+      link.title = T("Opens in a new tab");
       link.textContent = T(title);
     } else link.removeAttribute("href");
   }
@@ -330,7 +331,7 @@ window.RaskellField = function (room, game) {
       remember();
     }
     const mode = room.dataset.activity;
-    if (!["care","guess","replay"].includes(mode) || speech.contains(document.activeElement) || speech.matches(":hover")) return;
+    if (game.busy() || !["care","guess","replay"].includes(mode) || speech.contains(document.activeElement) || speech.matches(":hover")) return;
     if (!speech.hidden && now >= speechUntil) speech.hidden = true;
     if (mode === "care" && !held && speech.hidden) game.wander();
     if (now >= nextThought && !held && !room.querySelector("details[open]") && !room.hasAttribute("data-menu") && !room.hasAttribute("data-resting")) {
@@ -363,15 +364,12 @@ window.RaskellField = function (room, game) {
       message(T("A few leaves stir. Your friends are out on the path."));
       return;
     }
-    game.wake();
     const friend = neighbours[state.nextFriend];
     state.nextFriend = (state.nextFriend + 1) % neighbours.length;
     state.visit = { friend, last: state.memories[friend] ?? null, reply: null, offer: offerFor(friend) };
     game.collect?.("friends", friend);
-    game.activity("visit");
-    message(T("The tanuki waves an old friend over."));
-    paintVisit();
-    replies.firstElementChild.focus();
+    game.meet(friend, paintVisit);
+    remember();
   }
   // Two topics the tanuki has not talked about with this friend yet: the next one in order, and a surprise from
   // the rest. Once all are done the friend starts over, without repeating the topic of the last visit.
@@ -394,7 +392,6 @@ window.RaskellField = function (room, game) {
   function paintVisit() {
     const { friend, last, reply } = state.visit;
     const guest = friends[friend];
-    room.dataset.friend = friend;
     chat.querySelector("strong").textContent = T(guest.name);
     const greeting = last === null ? guest.hello : guest.topics[last][3];
     chat.querySelector(".clearing__dialogue").textContent = T(reply === null ? greeting : guest.topics[reply][1]);
@@ -404,15 +401,16 @@ window.RaskellField = function (room, game) {
     linkTo(chat.querySelector("a"), reply === null ? null : guest.topics[reply][2]);
   }
   function leaveVisit() {
+    if (game.busy() || !state.visit) return;
     state.visit = null;
     state.bushAt = Date.now() + between(32, 54) * 1000;
-    game.leave(T("The tanuki waves until the path bends out of sight."), spots.bush);
+    game.farewell(spots.bush);
     drawField();
   }
   replies.addEventListener("click", event => {
     const button = event.target.closest("[data-reply]");
     const visit = state.visit;
-    if (!button || !visit || room.dataset.activity !== "visit") return;
+    if (!button || !visit || game.busy() || room.dataset.activity !== "visit") return;
     if (button.dataset.reply === "bye") return leaveVisit();
     const index = Number(button.dataset.reply);
     if (visit.reply !== null || !visit.offer.includes(index)) return;
@@ -433,9 +431,9 @@ window.RaskellField = function (room, game) {
 
   habitat.addEventListener("click", event => {
     const slot = event.target.closest("[data-spot]")?.dataset.spot;
-    if (!slot || room.dataset.activity !== "care") return;
+    if (!slot || game.busy() || room.dataset.activity !== "care") return;
     if (slot === "bush") encounter();
-    else if (slot === "bed") { held = null; game.rest(); drawField(); say(room.hasAttribute("data-resting") ? "sleep" : "heart"); }
+    else if (slot === "bed") { held = null; game.rest(); drawField(); }
     else pick(slot);
   });
   habitat.addEventListener("keydown", event => {
@@ -446,7 +444,7 @@ window.RaskellField = function (room, game) {
   });
   slots.addEventListener("click", event => {
     const id = event.target.closest("[data-item]")?.dataset.item;
-    if (!id || room.dataset.activity !== "care" || !count(id)) return;
+    if (!id || game.busy() || room.dataset.activity !== "care" || !count(id)) return;
     held = held === id ? null : id;
     remember();
     drawPouch();
@@ -460,15 +458,15 @@ window.RaskellField = function (room, game) {
   this.offer = () => {
     if (!held || !count(held)) return false;
     const id = held;
-    game.wake();
-    if (["leaf","broad"].includes(id)) {
-      game.round(id);  // Spend the leaf only after the disguise sheet is ready.
-    } else {
-      this.spend(id);
-      game.feed(id);
-      const lines = tastes[id] || tastes.berry;
-      say("heart", lines[between(0, lines.length - 1)]);
-    }
+    game.whenAwake(() => {
+      if (["leaf","broad"].includes(id)) {
+        game.round(id);  // Spend the leaf only after the disguise sheet is ready.
+      } else if (this.spend(id)) {
+        game.feed(id);
+        const lines = tastes[id] || tastes.berry;
+        say("heart", lines[between(0, lines.length - 1)]);
+      }
+    });
     return true;
   };
   this.spend = id => {
@@ -486,8 +484,6 @@ window.RaskellField = function (room, game) {
   this.resting = value => describe(spots.bed, T(value ? "Wake up" : "Rest in the straw nest"));
   this.activity = mode => {
     habitat.hidden = mode !== "care";
-    chat.hidden = mode !== "visit";
-    if (mode !== "visit") delete room.dataset.friend;
     speech.hidden = true;
     if (mode !== "care") held = null;
     drawPouch();
@@ -529,7 +525,8 @@ window.RaskellField = function (room, game) {
   };
   this.resumeVisit = () => {
     if (!state.visit) return false;
-    game.activity("visit"); paintVisit(); return true;
+    game.meet(state.visit.friend, paintVisit);
+    return true;
   };
   this.close = () => { active = false; clearInterval(timer); };
   document.addEventListener("visibilitychange", tick);
