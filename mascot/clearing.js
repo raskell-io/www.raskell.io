@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const world = new window.RaskellLandscape(room);
   const almanac = room.querySelector(".clearing__almanac");
   const animal = dialog.querySelector(".clearing__animal");
+  const scene = animal.parentElement;
   const actor = new window.RaskellMascot(animal.querySelector("canvas"), "tanuki");
   const choices = dialog.querySelector(".clearing__choices");
   const patches = dialog.querySelector(".clearing__patches");
@@ -47,6 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let canStoreSupplies = true;
   let target = null, lastForm = null;
   let sleeping = false;
+  let trail = 0, strideFrom = 0, strideTo = 0, nextStroll = 0;
   let turn = 0, visit = 0;
   let ownsFullscreen = false, restoring = false, saveQueued = false;
   let currentShelf = "disguises", watch = 0;
@@ -83,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     currentForm: () => target || actor.data?.forms[actor.formIndex],
     wake() { if (sleeping || actor.asleep) rest(); },
     berries: () => berries, addBerries(n) { berries += n; saveSupplies(); },
-    heard, collect
+    heard, collect, wander
   });
   const { names: itemNames, friends: guests, thoughts: musings, voices } = field.catalogue;
   const sayings = new Set([...musings.map(m => m[1]), ...Object.values(voices).flatMap(v => v.slice(2))]);
@@ -321,8 +323,45 @@ document.addEventListener("DOMContentLoaded", () => {
     drawSupplies();
   }
 
+  // Distances are sprite pixels. The paw touching the path determines when the body advances.
+  function placeOnTrail(position) {
+    trail = position;
+    scene.style.setProperty("--trail", trail);
+  }
+  actor.onStride = (distance, length) => placeOnTrail(strideFrom + Math.round((strideTo - strideFrom) * distance / length));
+
+  function stroll(right, invited) {
+    if (!dialog.open || restoring || !menu.hidden || sleeping || room.dataset.activity !== "care" ||
+        document.hidden || headerPanels.some(panel => panel.open)) return;
+    if (!actor.data) return;
+    if (invited && actor.asleep) actor.wake();
+    if (!actor.attentive && !(invited && ["walk", "wake"].includes(actor.mode))) return;
+    if (invited) actor.lastActive = performance.now();
+    actor.facingRight = right;
+    animal.toggleAttribute("data-facing-right", right);
+    strideFrom = trail;
+    strideTo = Math.max(-12, Math.min(12, trail + (right ? 9 : -9)));
+    nextStroll = performance.now() + 9000 + Math.random() * 4500;
+    if (reducedMotion.matches || strideFrom === strideTo) {
+      placeOnTrail(strideTo);
+      actor.play("idle");
+    } else actor.play("walk");
+  }
+  function wander() {
+    if (performance.now() < nextStroll || reducedMotion.matches || scene.hasAttribute("data-dragging") ||
+        animal.matches(":hover, :focus-visible")) return;
+    stroll(trail >= 9 ? false : trail <= -9 || Math.random() < .5, false);
+  }
+  function centerOnPath() {
+    if (actor.mode === "walk") actor.play("idle");
+    placeOnTrail(0);
+    actor.facingRight = false;
+    animal.removeAttribute("data-facing-right");
+    nextStroll = performance.now() + 4400;
+  }
   function setActivity(activity) {
     ++turn;
+    centerOnPath();
     room.dataset.activity = activity;
     actor.inConversation = activity === "visit";
     if (actor.inConversation) actor.play("wave");
@@ -342,6 +381,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function setSleeping(value) {
+    if (value !== sleeping) centerOnPath();
     sleeping = value;
     room.toggleAttribute("data-resting", value);
     field.resting(value);
@@ -633,6 +673,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // The paused menu: resume, the album, the almanac, the manual, and the only way out of the game.
   function openMenu(page = "album") {
     if (!menu.hidden || !dialog.open) return;
+    if (actor.mode === "walk") actor.play("idle");
     for (const panel of headerPanels) panel.open = false;
     menu.hidden = false;
     room.toggleAttribute("data-menu", true);
@@ -706,6 +747,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const activity = room.dataset.activity;
     if (activity === "visit") return field.leaveVisit();
     leaveActivity(T("The tanuki peeks out of the grass."), activity === "replay" ? menuButton : animal);
+  });
+  scene.addEventListener("click", event => {
+    if (event.target !== scene || !event.detail) return;
+    const body = animal.getBoundingClientRect();
+    if (event.clientY >= body.top + body.height * .56) stroll(event.clientX > body.left + body.width / 2, true);
+  });
+  animal.addEventListener("keydown", event => {
+    if (room.dataset.activity !== "care" || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    if (!event.repeat) stroll(event.key === "ArrowRight", true);
   });
   animal.addEventListener("click", () => {
     const mode = room.dataset.activity;

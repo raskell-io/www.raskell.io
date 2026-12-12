@@ -129,7 +129,7 @@
     follow(event) {
       if (!this.enabled || !this.visible || !this.data || this.inConversation || document.hidden || motion.matches || event.pointerType === "touch") return;
       const r = this.canvas.getBoundingClientRect();
-      const dx = (event.clientX - r.left) / r.width - 0.5;
+      const dx = ((event.clientX - r.left) / r.width - 0.5) * (this.facingRight ? -1 : 1);
       const dy = (event.clientY - r.top) / r.height - 0.4;
       const now = performance.now();
       const near = this.character === "robot" ? 3 : 1;
@@ -223,6 +223,7 @@
         index++;
       }
       this.head = clip.heads ? clip.heads[index] : 4;
+      if (clip.travel) this.onStride?.(clip.travel[index], clip.travel.at(-1));
       this.draw(clip.sheet, clip.frames[index]);
       let delay = clip.ms[index] - offset;
       if (this.mode === "costume" && !this.holdDisguise) delay = Math.min(delay, 2800 - elapsed);

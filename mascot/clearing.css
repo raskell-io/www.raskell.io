@@ -110,6 +110,10 @@ dialog.clearing {
   padding: 0; border: 0; border-radius: .5rem; background: none; transform-origin: bottom center;
 }
 .clearing__animal:disabled { cursor: default; }
+.clearing__room[data-activity="care"]:not([data-resting]) .clearing__animal {
+  transform: translateX(calc(var(--trail, 0) * var(--field-pixel)));
+}
+.clearing__animal[data-facing-right] canvas { transform: scaleX(-1); }
 .clearing__room[data-activity="forage"] .clearing__animal { transform: translateY(clamp(-3rem, -4.5vh, -1.5rem)) scale(.72); }
 .clearing__animal::before {
   content: ""; position: absolute; z-index: -1; inset: 0; opacity: .56;
@@ -239,6 +243,9 @@ dialog.clearing {
   display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center;
   width: max-content; max-width: min(calc(98 * var(--px)), 100%);
   column-gap: calc(2 * var(--px)); padding: var(--px) calc(2 * var(--px));
+}
+.clearing__room[data-activity="care"]:not([data-resting]) .clearing__balloons {
+  padding-inline: max(0px, calc(2 * var(--trail, 0) * var(--field-pixel))) max(0px, calc(-2 * var(--trail, 0) * var(--field-pixel)));
 }
 .clearing__speech::after, .clearing__chat::before {
   position: absolute; content: ""; pointer-events: none;
@@ -410,10 +417,10 @@ dialog.clearing {
 .clearing .clearing__grid .clearing__unknown button { border-style: dashed; background: transparent; color: #b2a587; font-size: 1.75rem; }
 .clearing__grid canvas { display: block; width: 3.25rem; height: 3.25rem; image-rendering: pixelated; }
 .clearing__grid .field-icon { width: 2.25rem; height: 2.25rem; }
-.clearing__friend { display: block; width: 3.25rem; height: 3.25rem; background: url("visitors.png") 0 0 / 1600% 400% no-repeat; image-rendering: pixelated; }
-.clearing__friend[data-friend="moth"] { background-position-x: 66.6667%; }
-.clearing__friend[data-friend="shisa"] { background-position-x: 73.3333%; }
-.clearing__friend[data-friend="crabs"] { background-position-x: 80%; }
+.clearing__friend { display: block; width: 3.25rem; height: 3.25rem; background: url("visitors.png") 0 0 / 1700% 400% no-repeat; image-rendering: pixelated; }
+.clearing__friend[data-friend="moth"] { background-position-x: 62.5%; }
+.clearing__friend[data-friend="shisa"] { background-position-x: 68.75%; }
+.clearing__friend[data-friend="crabs"] { background-position-x: 75%; }
 /* A die-cut sticker: stepped corners, a white margin, and the colour of the moment it remembers. */
 .clearing__sticker {
   display: grid; place-items: center; width: 3.25rem; height: 3.25rem; box-sizing: border-box;

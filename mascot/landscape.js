@@ -286,7 +286,7 @@ window.RaskellLandscape = function (room) {
       if (!frame.data[p + 3]) continue;
       // Faces share the tanuki's gentler lighting, so eyes stay legible after dusk.
       const tile = context === ink ? Math.floor(((p / 4) % sprites.width) / 32) : -1;
-      if ((tile >= 10 && tile <= 13) || tile === 15) {
+      if ((tile >= 10 && tile <= 13) || tile === 15 || tile === 16) {
         const exposure = Math.min(1, 0.69 + 0.34 * tones[7]);
         for (let c = 0; c < 3; c++) frame.data[p + c] *= exposure;
         continue;
@@ -479,10 +479,14 @@ window.RaskellLandscape = function (room) {
     if (room.dataset.activity !== "visit") return;
     const gx = x + chat - 1;
     if (room.dataset.friend === "crabs") {
-      tile(13, gx + 6, y - 4);
-      shadow(gx - 4, y, 12);
-      tile(12, gx - 4, y);
-      tile(13, gx + 8, y + 2);
+      const sidestep = motion.matches ? 0 : Math.round(Math.sin(t * 1.6));
+      const backCrab = gx + 11 + sidestep, nearCrab = gx + 10 - sidestep;
+      shadow(backCrab, y - 11, 8);
+      tile(13, backCrab, y - 11);
+      shadow(gx - 4, y, 16);
+      tile(!motion.matches && t % 3.6 < .55 ? 16 : 12, gx - 4, y);
+      shadow(nearCrab, y + 3, 8);
+      tile(13, nearCrab, y + 3);
     } else if (room.dataset.friend === "moth") {
       shadow(gx, y, 11);
       tile(10, gx, y - 7 - (motion.matches ? 0 : Math.round(Math.sin(t * 1.8))));
