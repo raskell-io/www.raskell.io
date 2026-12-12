@@ -4,7 +4,7 @@ date = 2026-11-14
 description = "Ilya Sutskever's internal slogan at OpenAI: a model that must predict the world has to compress it. I think it is the most useful definition we have."
 
 [taxonomies]
-tags = ["intelligence", "language", "neural-networks", "mathematics"]
+tags = ["intelligence", "compression", "language", "neural-networks", "mathematics"]
 
 [extra]
 reads = ["empire-of-ai"]

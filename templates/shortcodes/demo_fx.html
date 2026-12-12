@@ -1,0 +1,17 @@
+{#- A demo effect, running: {{ demo_fx(fx="sine", label="...", caption="...") }} on a line of its own.
+    fx is one of sine (the classic plasma of sine waves), silk (fractal noise warped through itself), or julia (a Julia
+    set). label describes the picture for screen readers; caption (Markdown) goes under it. Drawn in WebGL by
+    static/js/demo-fx.js, adapted from arcanist.sh; it pauses off-screen and with its button, and shows a still frame
+    to readers who prefer reduced motion. Without WebGL the figure keeps its caption and a dark screen. The Markdown
+    copy says an interactive figure is drawn here. -#}
+{%- set fx = fx | default(value="sine") -%}
+<figure class="demofx not-prose">
+  <div class="demofx__frame">
+    <canvas class="demofx__screen" data-demofx="{{ fx }}" role="img" aria-label="{{ label | default(value='A demo effect, drawn live') }}"></canvas>
+    <button type="button" class="demofx__toggle" data-demofx-toggle aria-pressed="false" data-pause="Pause" data-play="Play" hidden>Pause</button>
+  </div>
+  {%- if caption %}
+  <figcaption>{{ caption | markdown(inline=true) | safe }}</figcaption>
+  {%- endif %}
+</figure>
+<script src="{{ get_url(path='js/demo-fx.js', cachebust=true) | safe }}" defer></script>

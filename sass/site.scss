@@ -847,3 +847,20 @@ figure.globe .globe__land { fill: var(--g-land); }
 .prose .portrait--initials { color: var(--muted); }
 .prose .portrait--initials > span { position: absolute; inset: 0; display: grid; place-items: center; font: 600 0.55em/1 var(--font-mono); letter-spacing: 0.02em; }
 @media (prefers-reduced-motion: reduce) { .prose .portrait__grade { transition: none; } }
+
+// Demo effects (templates/shortcodes/demo_fx.html, static/js/demo-fx.js): a small screen running a demoscene effect
+// in WebGL, on the ink ground of the map, with a pause button in the corner.
+.demofx { margin-block: 2em; }
+.demofx__frame { position: relative; aspect-ratio: 2 / 1; border-radius: 0.75rem; overflow: hidden; background: #0b1412; }
+.demofx__screen { display: block; width: 100%; height: 100%; }
+.demofx__screen--pixel { image-rendering: pixelated; }
+.demofx__toggle {
+  position: absolute; right: 0.6rem; bottom: 0.6rem; padding: 0.25rem 0.7rem; border: 0; border-radius: 999px;
+  background: rgba(244, 240, 223, 0.86); color: #0b1412; font: 600 0.75rem/1.4 var(--font-mono); cursor: pointer;
+}
+.demofx__toggle:focus-visible { outline: 2px solid #efd093; outline-offset: 2px; }
+.demofx figcaption { margin-top: 0.55em; padding-inline: 0.25em; font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+
+// A displayed formula (<p class="formula">), set in the page's own type with Computer Modern italics for the variables.
+.prose .formula { margin-block: 1.4em; text-align: center; font-size: 1.08em; line-height: 1.9; overflow-x: auto; }
+.prose .formula__big { font-size: 1.4em; vertical-align: -0.12em; }
