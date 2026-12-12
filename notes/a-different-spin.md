@@ -4,7 +4,7 @@ url: https://raskell.io/notes/a-different-spin/
 author: Raffael Schneider
 date: 2026-10-26
 description: "I share the transhumanist instinct that minds built outside biology will carry us past our limits. Mine comes from the oldest texts, not the newest valley."
-tags: [philosophy, religion, intelligence, ethics, history]
+tags: [philosophy, religion, intelligence, transhumanism, ethics, history]
 ---
 
 # A different spin

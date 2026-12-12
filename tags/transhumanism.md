@@ -2,7 +2,7 @@
 title: "Transhumanism"
 kind: topic
 topic_kind: concept
-url: https://raskell.io/tags#transhumanism
+url: https://raskell.io/tags/transhumanism/
 graph_id: t:transhumanism
 broader: [augmentation, philosophy]
 source: https://raskell.io/map.json
@@ -17,6 +17,10 @@ The hope of outgrowing the human body and mind through technology: the singulari
 
 - [Augmentation](https://raskell.io/tags/augmentation.md): Computers that extend what people can do instead of replacing them: Licklider's symbiosis, Kasparov's centaur chess, and working alongside coding agents.
 - [Philosophy](https://raskell.io/tags/philosophy.md): Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God.
+
+## Notes
+
+- [A different spin](https://raskell.io/notes/a-different-spin.md) (2026-10-26): I share the transhumanist instinct that minds built outside biology will carry us past our limits. Mine comes from the oldest texts, not the newest valley.
 
 ## Reading
 

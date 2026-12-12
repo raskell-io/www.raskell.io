@@ -2,12 +2,12 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-12T19:28:52+00:00",
+ "generated": "2026-12-12T19:37:27+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
   "nodes": 757,
-  "links": 3587,
+  "links": 3588,
   "kinds": {
    "article": 67,
    "note": 108,
@@ -24,7 +24,7 @@
    "hub": 6
   },
   "relations": {
-   "about": 2045,
+   "about": 2046,
    "broader": 329,
    "defined_in": 9,
    "first_used_in": 19,
@@ -1750,7 +1750,7 @@
    "description": "I share the transhumanist instinct that minds built outside biology will carry us past our limits. Mine comes from the oldest texts, not the newest valley.",
    "date": "2026-10-26",
    "markdown": "https://raskell.io/notes/a-different-spin.md",
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "a:/notes/a-maturity-ladder-for-internal-sources/",
@@ -4307,6 +4307,17 @@
    "degree": 11
   },
   {
+   "id": "t:transhumanism",
+   "kind": "tag",
+   "label": "Transhumanism",
+   "url": "https://raskell.io/tags/transhumanism/",
+   "meta": "Concept · 1 page",
+   "description": "The hope of outgrowing the human body and mind through technology: the singularity, mind uploading, ending death, and the critics of all three.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 9
+  },
+  {
    "id": "t:tree-search",
    "kind": "tag",
    "label": "Tree search",
@@ -4544,17 +4555,6 @@
    "url": "https://raskell.io/tags#theology",
    "meta": "Concept · no pages yet",
    "description": "Arguments about God: design and chance, faith and doubt, the death of God and its return, and how scripture was read.",
-   "topic_kind": "concept",
-   "pages": 0,
-   "degree": 8
-  },
-  {
-   "id": "t:transhumanism",
-   "kind": "tag",
-   "label": "Transhumanism",
-   "url": "https://raskell.io/tags#transhumanism",
-   "meta": "Concept · no pages yet",
-   "description": "The hope of outgrowing the human body and mind through technology: the singularity, mind uploading, ending death, and the critics of all three.",
    "topic_kind": "concept",
    "pages": 0,
    "degree": 8
@@ -14884,6 +14884,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/a-different-spin/",
+   "target": "t:transhumanism",
+   "rel": "about"
+  },
+  {
+   "source": "t:transhumanism",
+   "target": "t:augmentation",
+   "rel": "broader"
+  },
+  {
+   "source": "t:transhumanism",
+   "target": "t:philosophy",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/three-parts-and-no-brain/",
    "target": "t:tree-search",
    "rel": "about"
@@ -15335,16 +15350,6 @@
   },
   {
    "source": "t:theology",
-   "target": "t:philosophy",
-   "rel": "broader"
-  },
-  {
-   "source": "t:transhumanism",
-   "target": "t:augmentation",
-   "rel": "broader"
-  },
-  {
-   "source": "t:transhumanism",
    "target": "t:philosophy",
    "rel": "broader"
   },
