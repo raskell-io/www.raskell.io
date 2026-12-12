@@ -30,6 +30,7 @@ The practice of keeping what one learns so that it can be found, linked, and use
 
 ## Notes
 
+- [Digital garden](https://raskell.io/notes/digital-garden.md) (2026-12-12): What a digital garden is, where the idea comes from, how this site practises it, and why gardens matter more once agents do the reading.
 - [Memory that dreams](https://raskell.io/notes/memory-that-dreams.md) (2026-11-15): A colleague showed me that agent memory should dream before Anthropic published on it. Replay the day, and check the notes against what happened.
 - [The annotations are the most valuable records](https://raskell.io/notes/the-annotations-are-the-most-valuable-records.md) (2026-10-26): Every ontology of a company is wrong where the company runs on informal knowledge. The records that say so are the best thing in it.
 - [Strategic forgetting](https://raskell.io/notes/strategic-forgetting.md) (2026-10-26): Breunig's prediction for the context problem of 2027: memories that accumulate for months stop helping. Old facts are not deleted, they are contradicted.

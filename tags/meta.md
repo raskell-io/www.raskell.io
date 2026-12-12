@@ -20,5 +20,6 @@ Posts about raskell.io itself: why it exists, how it is built, and where it is g
 
 ## Notes
 
+- [Digital garden](https://raskell.io/notes/digital-garden.md) (2026-12-12): What a digital garden is, where the idea comes from, how this site practises it, and why gardens matter more once agents do the reading.
 - [The H in raskell](https://raskell.io/notes/the-h-in-raskell.md) (2026-12-07): Why Haskell is in the name of this site: the ideas I took from it, why they matter more now that agents write code, and the tools I am building for it.
 - [Notes are the smallest unit](https://raskell.io/notes/notes-are-the-smallest-unit.md) (2026-10-17): Why this site now has notes next to articles, and what a note is for.

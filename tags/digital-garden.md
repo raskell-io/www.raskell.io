@@ -8,6 +8,7 @@ broader: [knowledge-management, hypertext, open-web]
 narrower: [own-the-source-rent-the-sinks]
 origin: adopted
 credit: "Mark Bernstein"
+defined_in: https://raskell.io/notes/digital-garden/
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,8 @@ license: https://creativecommons.org/licenses/by/4.0/
 A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten.
 
 A term from Mark Bernstein (1998), https://www.eastgate.com/garden/, used on raskell.io as they meant it. First used on raskell.io in "This Site Is Becoming a Map" (2026-10-15).
+
+Explained in full: https://raskell.io/notes/digital-garden.md
 
 ## Broader topics
 
@@ -34,4 +37,5 @@ A term from Mark Bernstein (1998), https://www.eastgate.com/garden/, used on ras
 
 ## Notes
 
+- [Digital garden](https://raskell.io/notes/digital-garden.md) (2026-12-12): What a digital garden is, where the idea comes from, how this site practises it, and why gardens matter more once agents do the reading.
 - [Own the source, rent the sinks](https://raskell.io/notes/own-the-source-rent-the-sinks.md) (2026-12-11): My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered.

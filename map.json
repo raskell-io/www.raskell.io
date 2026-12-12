@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-12T12:02:52+00:00",
+ "generated": "2026-12-12T12:25:41+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 714,
-  "links": 3493,
+  "nodes": 715,
+  "links": 3503,
   "kinds": {
    "article": 67,
-   "note": 104,
+   "note": 105,
    "talk": 1,
    "dataset": 2,
    "tag": 216,
@@ -24,13 +24,13 @@
    "hub": 6
   },
   "relations": {
-   "about": 2014,
+   "about": 2020,
    "broader": 321,
-   "defined_in": 8,
+   "defined_in": 9,
    "first_used_in": 19,
    "part_of": 15,
    "in_category": 21,
-   "links_to": 543,
+   "links_to": 546,
    "mentions": 165,
    "in_group": 35,
    "related": 8,
@@ -492,7 +492,7 @@
    "date": "2026-10-15",
    "minutes": 9,
    "markdown": "https://raskell.io/articles/this-site-is-becoming-a-map.md",
-   "degree": 21
+   "degree": 22
   },
   {
    "id": "a:/articles/the-bill-is-part-of-the-loop/",
@@ -900,6 +900,17 @@
    "degree": 4
   },
   {
+   "id": "a:/notes/digital-garden/",
+   "kind": "note",
+   "label": "Digital garden",
+   "url": "https://raskell.io/notes/digital-garden/",
+   "meta": "2026-12-12",
+   "description": "What a digital garden is, where the idea comes from, how this site practises it, and why gardens matter more once agents do the reading.",
+   "date": "2026-12-12",
+   "markdown": "https://raskell.io/notes/digital-garden.md",
+   "degree": 9
+  },
+  {
    "id": "a:/notes/the-charts-ai-twitter-ranks-itself-with/",
    "kind": "note",
    "label": "The charts AI Twitter ranks itself with",
@@ -964,7 +975,7 @@
    "date": "2026-12-11",
    "updated": "2026-12-12",
    "markdown": "https://raskell.io/notes/own-the-source-rent-the-sinks.md",
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "a:/notes/people-who-shaped-how-i-think/",
@@ -2043,7 +2054,7 @@
    "description": "Why this site now has notes next to articles, and what a note is for.",
    "date": "2026-10-17",
    "markdown": "https://raskell.io/notes/notes-are-the-smallest-unit.md",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "a:/talks/iat-13-basel/",
@@ -2665,12 +2676,12 @@
    "kind": "tag",
    "label": "Digital garden",
    "url": "https://raskell.io/tags/digital-garden/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 3 pages",
    "description": "A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten.",
    "topic_kind": "concept",
-   "pages": 2,
+   "pages": 3,
    "origin": "adopted",
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "t:distributed-systems",
@@ -2877,11 +2888,11 @@
    "kind": "tag",
    "label": "External memory",
    "url": "https://raskell.io/tags/external-memory/",
-   "meta": "Concept · 7 pages",
+   "meta": "Concept · 8 pages",
    "description": "Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.",
    "topic_kind": "concept",
-   "pages": 7,
-   "degree": 20
+   "pages": 8,
+   "degree": 21
   },
   {
    "id": "t:factories",
@@ -3141,11 +3152,11 @@
    "kind": "tag",
    "label": "Hypertext",
    "url": "https://raskell.io/tags/hypertext/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 5 pages",
    "description": "Links as the unit of the web: addresses that can point at anything, the read-write web that was intended, and what a graph of documents can do that a tree cannot.",
    "topic_kind": "concept",
-   "pages": 4,
-   "degree": 7
+   "pages": 5,
+   "degree": 8
   },
   {
    "id": "t:immersion",
@@ -3264,11 +3275,11 @@
    "kind": "tag",
    "label": "Knowledge management",
    "url": "https://raskell.io/tags/knowledge-management/",
-   "meta": "Concept · 11 pages",
+   "meta": "Concept · 12 pages",
    "description": "The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding.",
    "topic_kind": "concept",
-   "pages": 11,
-   "degree": 21
+   "pages": 12,
+   "degree": 22
   },
   {
    "id": "t:kubernetes",
@@ -3464,11 +3475,11 @@
    "kind": "tag",
    "label": "This site",
    "url": "https://raskell.io/tags/meta/",
-   "meta": "Site · 5 pages",
+   "meta": "Site · 6 pages",
    "description": "Posts about raskell.io itself: why it exists, how it is built, and where it is going.",
    "topic_kind": "site",
-   "pages": 5,
-   "degree": 5
+   "pages": 6,
+   "degree": 6
   },
   {
    "id": "t:meta-factory",
@@ -3630,11 +3641,11 @@
    "kind": "tag",
    "label": "The open web",
    "url": "https://raskell.io/tags/open-web/",
-   "meta": "Domain · 4 pages",
+   "meta": "Domain · 5 pages",
    "description": "The web as a commons: open protocols, small independent sites, and publishing outside the platforms.",
    "topic_kind": "domain",
-   "pages": 4,
-   "degree": 20
+   "pages": 5,
+   "degree": 21
   },
   {
    "id": "t:openbsd",
@@ -10166,6 +10177,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/digital-garden/",
+   "target": "t:digital-garden",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/own-the-source-rent-the-sinks/",
    "target": "t:digital-garden",
    "rel": "about"
@@ -10839,6 +10855,11 @@
    "source": "t:existential-risk",
    "target": "t:policy",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/digital-garden/",
+   "target": "t:external-memory",
+   "rel": "about"
   },
   {
    "source": "a:/notes/memory-that-dreams/",
@@ -11676,6 +11697,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/digital-garden/",
+   "target": "t:hypertext",
+   "rel": "about"
+  },
+  {
    "source": "a:/data/web-people/",
    "target": "t:hypertext",
    "rel": "about"
@@ -12019,6 +12045,11 @@
    "source": "t:it-intelligence",
    "target": "t:knowledge-management",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/digital-garden/",
+   "target": "t:knowledge-management",
+   "rel": "about"
   },
   {
    "source": "a:/articles/context-is-king/",
@@ -12461,6 +12492,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/digital-garden/",
+   "target": "t:meta",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-h-in-raskell/",
    "target": "t:meta",
    "rel": "about"
@@ -12824,6 +12860,11 @@
    "source": "t:open-standards",
    "target": "t:open-web",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/digital-garden/",
+   "target": "t:open-web",
+   "rel": "about"
   },
   {
    "source": "a:/notes/own-the-source-rent-the-sinks/",
@@ -14802,6 +14843,11 @@
   },
   {
    "source": "t:digital-garden",
+   "target": "a:/notes/digital-garden/",
+   "rel": "defined_in"
+  },
+  {
+   "source": "t:digital-garden",
    "target": "a:/articles/this-site-is-becoming-a-map/",
    "rel": "first_used_in"
   },
@@ -16463,6 +16509,21 @@
   {
    "source": "a:/articles/all-beginning-is-haskell/",
    "target": "a:/articles/mise-ate-my-makefile/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/digital-garden/",
+   "target": "a:/articles/this-site-is-becoming-a-map/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/digital-garden/",
+   "target": "a:/notes/own-the-source-rent-the-sinks/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/digital-garden/",
+   "target": "a:/notes/notes-are-the-smallest-unit/",
    "rel": "links_to"
   },
   {

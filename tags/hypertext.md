@@ -29,6 +29,7 @@ Links as the unit of the web: addresses that can point at anything, the read-wri
 
 ## Notes
 
+- [Digital garden](https://raskell.io/notes/digital-garden.md) (2026-12-12): What a digital garden is, where the idea comes from, how this site practises it, and why gardens matter more once agents do the reading.
 - [Who built the web](https://raskell.io/notes/who-built-the-web.md) (2026-11-03): A companion piece to Tim Berners-Lee's This Is for Everyone: who built the web, where they worked, and which idea led to which product.
 
 ## Datasets
