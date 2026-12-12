@@ -13,6 +13,7 @@ licence = "CC BY 4.0"
 licence_url = "https://creativecommons.org/licenses/by/4.0/"
 counts = ["people", "orgs", "links", "moments", "lineage"]
 reads = ["empire-of-ai", "the-infinity-machine"]
+people = ["John McCarthy", "Geoffrey Hinton", "Demis Hassabis", "Shane Legg", "Mustafa Suleyman", "David Silver", "Koray Kavukcuoglu", "John Jumper", "Peter Thiel", "Elon Musk", "Reid Hoffman", "Larry Page", "Sundar Pichai", "Jeff Dean", "Yann LeCun", "Timnit Gebru", "Satya Nadella", "Sam Altman", "Greg Brockman", "Ilya Sutskever", "Andrej Karpathy", "John Schulman", "Jakub Pachocki", "Dario Amodei", "Daniela Amodei", "Jan Leike", "Mira Murati", "Helen Toner", "Tasha McCauley", "Adam D'Angelo", "Boris Cherny"]
 sources = [
   { title = "Empire of AI: Dreams and Nightmares in Sam Altman's OpenAI", author = "Karen Hao", publisher = "Penguin Press", year = 2025, isbn = "9780593657508" },
   { title = "The Infinity Machine: Demis Hassabis, DeepMind, and the Quest for Superintelligence", author = "Sebastian Mallaby", publisher = "Penguin Press", year = 2026, isbn = "9780593831847" },
