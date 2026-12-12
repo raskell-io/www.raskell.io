@@ -4,7 +4,7 @@ date = 2026-10-25
 description = "On-behalf-of is already outdated. An agent needs its own identity, entitlements, budget and audit trail, like an employee, plus a human sponsor."
 
 [taxonomies]
-tags = ["agent-identity", "agents", "applied-security", "isolation", "ai-platforms", "observability"]
+tags = ["agent-identity", "own-identity-human-sponsor", "agents", "applied-security", "isolation", "ai-platforms", "observability"]
 +++
 
 The first generation of enterprise agents acts on behalf of a person: it borrows the user's token and the user's rights, and whatever it does is logged as the user. It was a reasonable first step and it is already wrong. It makes the audit trail lie, because the person did not do the thing. It caps the agent at one person's permissions, which is either too much or too little for the task. And it ties the agent's existence to a person's account, so the agent dies when the employee leaves or the token expires.

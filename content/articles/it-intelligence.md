@@ -1,10 +1,11 @@
 +++
 title = "IT Intelligence: The Missing Data Layer of Enterprise IT"
 date = 2026-11-04
+updated = 2026-12-12
 description = "Business intelligence tells a company how it sells. Nothing tells it how its IT fits together. Why I started building an Enterprise Context Platform."
 
 [taxonomies]
-tags = ["enterprise-architecture", "context-engineering", "legibility", "knowledge-management", "artifact-over-trust", "democratisation", "oss", "future-of-work"]
+tags = ["enterprise-architecture", "it-intelligence", "enterprise-context-platform", "legibility", "artifact-over-trust", "democratisation", "oss", "future-of-work"]
 
 [extra]
 author = "Raffael"
@@ -23,6 +24,8 @@ in_short = [
 Ask a large company how many insurance policies it sold in Germany last quarter and you get an answer in seconds, with a chart, a trend line and a breakdown by channel. Ask the same company which applications process customer health data, who owns them, which clusters they run on and which of them already call a language model, and you get a meeting, then a spreadsheet, then a second meeting because the spreadsheet disagrees with the CMDB.
 
 Companies spent thirty years building business intelligence. They never built the equivalent for their own IT. I have started calling that missing thing **IT intelligence**, and the platform that provides it an **Enterprise Context Platform**.
+
+Neither name is new. Enov8 has sold an *"Enterprise IT Intelligence"* platform since at least 2019, with the same nod to business intelligence, though for IT delivery (environments, releases, test data) rather than for knowing what IT holds. And by the summer of 2026, Atlan and Gartner were writing about enterprise context platforms for governed context served to agents. What I mean by both is narrower and more specific, and the rest of this piece says what.
 
 ## The job that made the gap visible
 
@@ -478,6 +481,11 @@ Business intelligence made a company legible to its executives. IT intelligence 
 If you want to see what this looks like as running code, [Building IT Intelligence](/articles/building-it-intelligence/) walks through a reference implementation in one open source repository, with a fictional company inside it that you can run on a laptop.
 
 ## References
+
+The names:
+
+- Enov8, [What is Enterprise IT Intelligence?](https://www.enov8.com/blog/what-is-enterprise-it-intelligence/), archived by 2019.
+- Atlan, [AI context platform](https://atlan.com/know/ai-agent/context-layer/ai-context-platform/), July 2026.
 
 Knowledge, tacit and explicit:
 

@@ -4,7 +4,7 @@ date = 2026-10-25
 description = "What the company knows about itself, exported from its systems of record into text a model reads natively, with provenance on every record."
 
 [taxonomies]
-tags = ["enterprise-architecture", "context-engineering", "knowledge-management", "provenance", "agents", "external-memory", "open-standards"]
+tags = ["enterprise-context-warehouse", "enterprise-architecture", "provenance", "agents", "open-standards"]
 
 [extra]
 reads = ["building-a-second-brain"]

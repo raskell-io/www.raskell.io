@@ -4,7 +4,7 @@ date = 2026-10-26
 description = "An agent that can act needs its own identity and a named human who answers for it, the way a contractor has a manager. The rule on its own."
 
 [taxonomies]
-tags = ["agent-identity", "agents", "applied-security", "ethics", "policy"]
+tags = ["own-identity-human-sponsor", "agent-identity", "agents", "applied-security", "ethics"]
 +++
 
 When I wrote that [agents are their own principals](/notes/agents-are-their-own-principals/), the objection I expect is accountability: if the agent has its own identity and its own rights, who is responsible when it does something wrong? The on-behalf-of pattern answered that by construction, badly, by making the person whose token was borrowed responsible for things they did not do.

@@ -1289,3 +1289,132 @@ name = "Content addressing"
 kind = "concept"
 description = "Naming a thing by a hash of what it is rather than by where it lives: Git objects, Unison definitions, and a commons of code that is verified once."
 broader = ["provenance", "programming-languages"]
+
+[it-intelligence]
+name = "IT intelligence"
+kind = "concept"
+description = "What business intelligence is for sales, applied to a company's own IT: knowing what it runs, who owns each part, and how the parts connect, as current and checked facts that people and agents can query."
+broader = ["enterprise-architecture", "knowledge-management"]
+origin = "sharpened"
+first_used = "articles/it-intelligence.md"
+credit = "Enov8"
+credit_year = 2019
+credit_title = "What is Enterprise IT Intelligence?"
+credit_url = "https://www.enov8.com/blog/what-is-enterprise-it-intelligence/"
+
+[enterprise-context-platform]
+name = "Enterprise context platform"
+kind = "concept"
+description = "The platform that provides IT intelligence: it ingests every source of IT knowledge, scores each record for trust, resolves the records into one ontology with provenance, and serves the result to people and agents."
+broader = ["it-intelligence", "context-engineering"]
+origin = "sharpened"
+first_used = "articles/it-intelligence.md"
+credit = "Atlan"
+credit_year = 2026
+credit_title = "AI context platform"
+credit_url = "https://atlan.com/know/ai-agent/context-layer/ai-context-platform/"
+aliases = ["ECP"]
+
+[enterprise-context-warehouse]
+name = "Enterprise context warehouse"
+kind = "concept"
+description = "A read-mostly export of a company's systems of record into formats a model reads natively, Markdown, JSON and diagrams as text, with provenance on every record: a second brain for the company that agents read instead of searching."
+broader = ["context-engineering", "knowledge-management", "external-memory"]
+page = "notes/the-enterprise-context-warehouse.md"
+origin = "sharpened"
+first_used = "notes/the-enterprise-context-warehouse.md"
+credit = "Lizzie Epton (PostHog)"
+credit_year = 2026
+credit_title = "What is a context warehouse?"
+credit_url = "https://posthog.com/blog/what-is-a-context-warehouse"
+
+[semantic-artifact]
+name = "Semantic artifact"
+kind = "concept"
+description = "The unit of software when machines write the code: an intent-first, typed, content-addressed definition that can be verified and explained, of which source code is only one rendering."
+broader = ["abstraction", "compilers", "provenance"]
+page = "articles/semantic-artifacts-and-meaning-engines.md"
+origin = "sharpened"
+first_used = "articles/semantic-artifacts-and-meaning-engines.md"
+credit = "Yann Le Franc et al. (FAIRsFAIR)"
+credit_year = 2020
+credit_title = "FAIR Semantics: First recommendations"
+credit_url = "https://zenodo.org/records/3707985"
+aliases = ["semantic artefact"]
+
+[meaning-engine]
+name = "Meaning engine"
+kind = "concept"
+description = "What compilers and runtimes become around semantic artifacts: machines that elaborate an intent, verify it, plan and lower it to code, execute it, and explain what they did."
+broader = ["compilers", "semantic-artifact"]
+page = "articles/semantic-artifacts-and-meaning-engines.md"
+origin = "sharpened"
+first_used = "articles/semantic-artifacts-and-meaning-engines.md"
+credit = "Karen R. Blaedow"
+credit_year = 2004
+credit_title = "Method and apparatus for determining the meaning of natural language (US patent 7,702,500)"
+credit_url = "https://patents.google.com/patent/US7702500B2"
+
+[meta-factory]
+name = "Meta-factory"
+kind = "concept"
+description = "A loop in which agents explore, write down what works as a workflow, a deterministic engine runs it, and agents repair or retire it when the world changes: exploration hardening into procedure, at every scale."
+broader = ["factories", "agents", "determinism"]
+origin = "sharpened"
+first_used = "articles/the-river-and-the-canal.md"
+credit = "Elon Musk"
+credit_year = 2016
+credit_title = "Tesla's the machine behind the machine (Fortune)"
+credit_url = "https://fortune.com/2016/06/06/teslas-the-machine-behind-the-machine/"
+
+[behaviour-diff]
+name = "Behaviour diff"
+kind = "concept"
+description = "A review of a change by what the system now does rather than by which text changed: the same stimuli applied to both versions, and the differences in their behaviour shown side by side."
+broader = ["evaluation", "observability"]
+origin = "sharpened"
+first_used = "articles/the-behavioural-turn.md"
+credit = "Massimiliano Menarini, Yan Yan and William G. Griswold"
+credit_year = 2017
+credit_title = "Semantics-Assisted Code Review: An Efficient Toolchain and a User Study"
+credit_url = "https://par.nsf.gov/servlets/purl/10061392"
+aliases = ["behavior diff"]
+
+[personal-context-layer]
+name = "Personal context layer"
+kind = "concept"
+description = "An owned store, in open formats, of who a person is and what they are building, which every agent session starts from: the model is rented, so the context should be owned."
+broader = ["context-engineering", "external-memory", "data-sovereignty"]
+page = "articles/context-is-king.md"
+origin = "sharpened"
+first_used = "articles/context-is-king.md"
+credit = "Cleve Gibbon"
+credit_year = 2026
+credit_title = "Your Personal Context Layer"
+credit_url = "https://clevegibbon.com/2026/06/your-personal-context-layer/"
+
+[own-identity-human-sponsor]
+name = "Own identity, human sponsor"
+kind = "concept"
+description = "The rule that every agent has an identity of its own, with entitlements granted to it rather than borrowed from a user, and a named human sponsor who answers for it, approves its access and retires it."
+broader = ["agent-identity", "policy"]
+page = "notes/own-identity-human-sponsor.md"
+origin = "sharpened"
+first_used = "notes/agents-are-their-own-principals.md"
+credit = "Microsoft (Entra Agent ID)"
+credit_year = 2025
+credit_title = "Administrative relationships in Microsoft Entra Agent ID: owners, sponsors, and managers"
+credit_url = "https://learn.microsoft.com/en-us/entra/agent-id/agent-owners-sponsors-managers"
+
+[agent-factory]
+name = "Agent factory"
+kind = "concept"
+description = "A fleet of coding agents, each on a short-lived sandbox for one task, working in the same tickets and pull requests as the employees and run like a remote team."
+broader = ["agents", "factories", "isolation"]
+page = "notes/the-agent-factory.md"
+origin = "sharpened"
+first_used = "notes/the-agent-factory.md"
+credit = "Davide Rutigliano"
+credit_year = 2026
+credit_title = "Gas Town: The Industrial Revolution of Vibe Coding"
+credit_url = "https://daviderutigliano.github.io/portfolio-website/posts/2026/01/gas-town-the-industrial-revolution-of-vibe-coding/"
