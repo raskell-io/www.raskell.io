@@ -15,6 +15,15 @@ window.RaskellLandscape = function (room) {
   const ink = sprites.getContext("2d", { willReadFrequently: true });
   const spots = Object.fromEntries(Array.from(stage.querySelectorAll("[data-spot]"), el => [el.dataset.spot, el]));
   const itemTiles = { berry: 4, plum: 5, persimmon: 6, yuzu: 7, leaf: 8, broad: 9 };
+  // Four consecutive poses per animal, starting with the resting portrait.
+  const visitorSprites = {
+    crow:   { first: 21, shadow: 13, height: 25, strides: 3, hop: 4, idle: 1 },
+    frog:   { first: 25, shadow: 12, height: 20, strides: 3, hop: 7, idle: 3 },
+    mouse:  { first: 29, shadow: 10, height: 22, strides: 6, hop: 1, idle: 3 },
+    python: { first: 33, shadow: 19, height: 22, strides: 4, hop: 0, idle: 2 },
+    puffy:  { first: 37, shadow: 14, height: 31, strides: 4, hop: 1, idle: 1 },
+    tux:    { first: 41, shadow: 20, height: 28, strides: 4, hop: 1, idle: 3 }
+  };
   const groundHeight = 44;
   const pathRow = 23;
   const terrain = document.createElement("canvas");
@@ -294,7 +303,7 @@ window.RaskellLandscape = function (room) {
       if (!frame.data[p + 3]) continue;
       // Faces share the tanuki's gentler lighting, so eyes stay legible after dusk.
       const tile = context === ink ? Math.floor(((p / 4) % sprites.width) / 32) : -1;
-      if ((tile >= 10 && tile <= 13) || tile === 15 || tile === 16) {
+      if ((tile >= 10 && tile <= 13) || tile >= 15) {
         const exposure = Math.min(1, 0.69 + 0.34 * tones[7]);
         for (let c = 0; c < 3; c++) frame.data[p + c] *= exposure;
         continue;
@@ -490,6 +499,23 @@ window.RaskellLandscape = function (room) {
     if (friend === "moth") {
       const flutter = motion.matches ? 0 : Math.round(moving ? 3 * step : Math.sin(t * 1.8));
       return [pose(10, 0, 0, 7 + flutter, 11, 30)];
+    }
+    if (friend === "gopher") {
+      const walking = moving && !motion.matches;
+      const stride = walking && Math.abs(step) > .35;
+      const blink = !moving && !motion.matches && t % 4.2 < .18;
+      const frame = stride ? (step > 0 ? 18 : 19) : blink ? 20 : 17;
+      return [pose(frame, 0, 0, Number(stride), 15, 29)];
+    }
+    const sprite = visitorSprites[friend];
+    if (sprite) {
+      const phase = (elapsed * sprite.strides * (leaving ? 2 : 1)) % 1;
+      let frame = sprite.first, lift = friend === "puffy" ? 3 : 0;
+      if (!motion.matches && moving) {
+        frame += Math.floor(phase * 4);
+        lift += Math.round(sprite.hop * Math.sin(phase * Math.PI));
+      } else if (!motion.matches && t % 3.7 < .4) frame += sprite.idle;
+      return [pose(frame, 0, 0, lift, sprite.shadow, sprite.height)];
     }
     return [pose(!motion.matches && t % 4.8 < .28 ? 15 : 11, 0, 0,
       moving ? Math.round(2 * Math.abs(step)) : 0, 23, 34)];

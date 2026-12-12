@@ -426,10 +426,21 @@ dialog.clearing {
 .clearing .clearing__grid .clearing__unknown button { border-style: dashed; background: transparent; color: #b2a587; font-size: 1.75rem; }
 .clearing__grid canvas { display: block; width: 3.25rem; height: 3.25rem; image-rendering: pixelated; }
 .clearing__grid .field-icon { width: 2.25rem; height: 2.25rem; }
-.clearing__friend { display: block; width: 3.25rem; height: 3.25rem; background: url("visitors.png") 0 0 / 1700% 400% no-repeat; image-rendering: pixelated; }
-.clearing__friend[data-friend="moth"] { background-position-x: 62.5%; }
-.clearing__friend[data-friend="shisa"] { background-position-x: 68.75%; }
-.clearing__friend[data-friend="crabs"] { background-position-x: 75%; }
+.clearing__friend {
+  --columns: 45;
+  display: block; width: 3.25rem; height: 3.25rem; image-rendering: pixelated;
+  background: url("visitors.png") calc(100% * var(--portrait) / (var(--columns) - 1)) 0 / calc(100% * var(--columns)) 400% no-repeat;
+}
+.clearing__friend[data-friend="moth"] { --portrait: 10; }
+.clearing__friend[data-friend="shisa"] { --portrait: 11; }
+.clearing__friend[data-friend="crabs"] { --portrait: 12; }
+.clearing__friend[data-friend="gopher"] { --portrait: 17; }
+.clearing__friend[data-friend="crow"] { --portrait: 21; }
+.clearing__friend[data-friend="frog"] { --portrait: 25; }
+.clearing__friend[data-friend="mouse"] { --portrait: 29; }
+.clearing__friend[data-friend="python"] { --portrait: 33; }
+.clearing__friend[data-friend="puffy"] { --portrait: 37; }
+.clearing__friend[data-friend="tux"] { --portrait: 41; }
 /* A die-cut sticker: stepped corners, a white margin, and the colour of the moment it remembers. */
 .clearing__sticker {
   display: grid; place-items: center; width: 3.25rem; height: 3.25rem; box-sizing: border-box;
