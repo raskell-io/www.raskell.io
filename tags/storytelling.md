@@ -29,6 +29,7 @@ How stories are built and what moves them forward: conflict, the turn, accumulat
 
 ## Notes
 
+- [The Model 8 rumour and AI 2027](https://raskell.io/notes/the-model-8-rumour-and-ai-2027.md) (2026-12-12): A viral rumour about Anthropic's Model 8 stretched a real risk report into the shape of AI 2027. What the report says, and why the shape sold it.
 - [The traveller mode](https://raskell.io/notes/the-traveller-mode.md) (2026-12-07): Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.
 
 ## Reading

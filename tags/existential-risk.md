@@ -26,6 +26,7 @@ Technologies that could end or permanently cripple civilisation, from nuclear we
 
 ## Notes
 
+- [The Model 8 rumour and AI 2027](https://raskell.io/notes/the-model-8-rumour-and-ai-2027.md) (2026-12-12): A viral rumour about Anthropic's Model 8 stretched a real risk report into the shape of AI 2027. What the report says, and why the shape sold it.
 - [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.
 
 ## Reading

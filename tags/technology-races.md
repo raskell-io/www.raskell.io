@@ -27,6 +27,7 @@ Powers racing to build a technology first, from the bomb and its deterrence to f
 
 ## Notes
 
+- [The Model 8 rumour and AI 2027](https://raskell.io/notes/the-model-8-rumour-and-ai-2027.md) (2026-12-12): A viral rumour about Anthropic's Model 8 stretched a real risk report into the shape of AI 2027. What the report says, and why the shape sold it.
 - [A self-fulfilling prophecy](https://raskell.io/notes/a-self-fulfilling-prophecy.md) (2026-11-14): Karen Hao says scaling laws are like Moore's Law: not a law of nature but a self-fulfilling prophecy. She is half right, and the half matters.
 - [A billion without a plan](https://raskell.io/notes/a-billion-without-a-plan.md) (2026-11-07): Large language models were funded before anyone could say what they were for. That took a dense pool of capital and a few people deciding where it went.
 - [Who contributed to AI](https://raskell.io/notes/who-contributed-to-ai.md) (2026-11-01): A companion piece to Karen Hao's Empire of AI and Sebastian Mallaby's The Infinity Machine: who built AI, where, and which idea led to which product.

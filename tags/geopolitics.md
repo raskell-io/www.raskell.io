@@ -2,7 +2,7 @@
 title: "Geopolitics"
 kind: topic
 topic_kind: concept
-url: https://raskell.io/tags#geopolitics
+url: https://raskell.io/tags/geopolitics/
 graph_id: t:geopolitics
 broader: [history, geography]
 narrower: [china, middle-east, strategy, technology-races, united-states]
@@ -26,6 +26,10 @@ How geography, empires, and arms shape the balance of power between states and r
 - [Strategy](https://raskell.io/tags/strategy.md): Winning against an opponent who adapts: in war, in business, and in games, from Sun Tzu to real-time strategy.
 - [Technology races](https://raskell.io/tags/technology-races.md): Powers racing to build a technology first, from the bomb and its deterrence to frontier AI and the data it needs.
 - [United States](https://raskell.io/tags/united-states.md): America's place in technology and power: where the frontier labs and chips are, its founding ideas, and its race with China.
+
+## Notes
+
+- [The Model 8 rumour and AI 2027](https://raskell.io/notes/the-model-8-rumour-and-ai-2027.md) (2026-12-12): A viral rumour about Anthropic's Model 8 stretched a real risk report into the shape of AI 2027. What the report says, and why the shape sold it.
 
 ## Projects
 
