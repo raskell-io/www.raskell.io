@@ -5,6 +5,14 @@ description = "What a digital garden is, where the idea comes from, how this sit
 
 [taxonomies]
 tags = ["digital-garden", "knowledge-management", "hypertext", "open-web", "external-memory", "meta"]
+
+[[extra.revisions]]
+date = 2026-12-12
+note = "Written: the definition, where the term comes from (Bernstein, Caulfield, Critchlow, Hooks, Appleton, Matuschak), four traits, how this site does it, and where it falls short."
+
+[[extra.revisions]]
+date = 2026-12-12
+note = "Extended: the three layers (kind, category, topic), the promise of the self-portrait pages, why the garden exists (a vetted source about me), facts kept apart from opinions, and choosing page by page what goes public."
 +++
 
 A digital garden is a personal website tended like a garden rather than published like a stream. A blog is a stream: each post is dated, finished, pushed out, and read once, near the top of a feed, before the next one buries it. A garden is a place: pages link to one another, get revised when I learn more, and grow at their own pace, and a reader finds them by walking the links rather than by scrolling back in time. This site began as a blog in 2022 and has been [becoming a garden](@/articles/this-site-is-becoming-a-map.md) since October 2026. This note is the definition I work from, and the page the [lexicon](@/lexicon.md) points to for the term.

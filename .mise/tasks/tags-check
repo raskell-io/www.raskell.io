@@ -23,6 +23,8 @@ Exit status 1 when there is an error, so CI or a pre-commit hook can use it.
     (an error); a page or first use that is still a draft (a note).
   - self-portrait pages, which promise to be current: one whose `updated` (or, without it, `date`) is more than a
     year old is a note, so it gets read again and either changed or confirmed with a new `updated`.
+  - revisions ([[extra.revisions]] on a page): each needs a date (YYYY-MM-DD, not before the page's `date` and not
+    in the future) and a note; when the newest is later than `date`, `updated` must name the same day (an error).
 """
 import glob
 import os
@@ -368,6 +370,32 @@ for path in sorted(glob.glob("content/**/*.md", recursive=True)):
         age = (today - datetime.date.fromisoformat(d.group(1))).days
         if age > 365:
             print("%s: self-portrait last %s %s, %d days ago (read it again, then change it or set updated)" % (path, "updated" if "updated" in d.group(0) else "dated", d.group(1), age))
+
+# Revisions: a changelog the author writes ([[extra.revisions]], date and note). The newest entry and `updated` agree,
+# so the list, the header, the feeds, the sitemap, and dateModified tell the same story.
+for path in sorted(glob.glob("content/**/*.md", recursive=True)):
+    text = open(path).read()
+    fmm = re.match(r"\+\+\+\n(.*?)\n\+\+\+", text, re.S)
+    fm = fmm.group(1) if fmm else ""
+    blocks = re.findall(r"^\[\[extra\.revisions\]\][ \t]*\n((?:(?!\[).*(?:\n|$))*)", fm, re.M)
+    if not blocks:
+        continue
+    pd = re.search(r"^date\s*=\s*(\d{4}-\d{2}-\d{2})", fm, re.M)
+    pu = re.search(r"^updated\s*=\s*(\d{4}-\d{2}-\d{2})", fm, re.M)
+    dates = []
+    for i, blk in enumerate(blocks, 1):
+        d = re.search(r'^date\s*=\s*"?(\d{4}-\d{2}-\d{2})"?\s*(#.*)?$', blk, re.M)
+        if not d:
+            print("%s: revision %d has no date (YYYY-MM-DD)" % (path, i)); errors += 1; continue
+        if not re.search(r'^note\s*=\s*"[^"]+', blk, re.M):
+            print("%s: revision %d (%s) has no note" % (path, i, d.group(1))); errors += 1
+        if pd and d.group(1) < pd.group(1):
+            print("%s: revision %s is before the page's date %s" % (path, d.group(1), pd.group(1))); errors += 1
+        if datetime.date.fromisoformat(d.group(1)) > today:
+            print("%s: revision %s is in the future" % (path, d.group(1))); errors += 1
+        dates.append(d.group(1))
+    if dates and pd and max(dates) > pd.group(1) and (not pu or pu.group(1) != max(dates)):
+        print("%s: newest revision is %s, but updated is %s (set updated = %s)" % (path, max(dates), pu.group(1) if pu else "missing", max(dates))); errors += 1
 
 print("tags-check: %d defined, %d used, %d errors" % (len(vocab), len(used), errors))
 sys.exit(1 if errors else 0)

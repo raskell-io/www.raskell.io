@@ -145,7 +145,9 @@ Once the page is live: a post on X and one on LinkedIn, each written for its pla
   cover with `mise run reading-covers <id>` and check that it is the right edition. `mise run review <id>` writes
   the draft. From there it is an article; the "Review of" row, the rating, the book cover, and the Reviews
   category follow on their own.
-- **A note.** Title, date, description, topics. No picture, no cover, no series. Keep it short.
+- **A note.** Title, date, description, topics. No picture, no cover, no series. Keep it short. When you change it
+  in a way a reader should know about, add a `[[extra.revisions]]` entry (date and one line on what changed) and set
+  `updated` to that date; the note shows the list in a Revisions box.
 - **A talk.** A page with `template = "slide-deck.html"` and the event fields; assets in `static/talks/<slug>/`;
   a card on `content/speaking.md`.
 - **A dataset.** The file first, with an `about` object so it makes sense on its own; then its page, which says

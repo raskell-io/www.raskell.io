@@ -72,6 +72,16 @@ def fm_num(fm, key):
     return int(n) if n.is_integer() else n
 
 
+def revisions_of(fm):
+    # [[extra.revisions]] blocks, each `date = YYYY-MM-DD` (bare or quoted) and `note = "..."`; newest first.
+    out = []
+    for blk in re.findall(r"^\[\[extra\.revisions\]\][ \t]*\n((?:(?!\[).*(?:\n|$))*)", fm, re.M):
+        d = re.search(r'^date\s*=\s*"?(\d{4}-\d{2}-\d{2})"?', blk, re.M)
+        if d:
+            out.append({"date": d.group(1), "note": fm_str(blk, "note")})
+    return sorted(out[::-1], key=lambda r: r["date"], reverse=True)  # same day: the later entry first
+
+
 def fm_date(fm, key):
     m = re.search(r"^%s\s*=\s*(\d{4}-\d{2}-\d{2})" % key, fm, re.M)
     return m.group(1) if m else ""
@@ -283,6 +293,7 @@ def entry(section, slug, fm, body):
         "title": fm_str(fm, "title"),
         "date": fm_date(fm, "date"),
         "updated": fm_date(fm, "updated"),
+        "revisions": revisions_of(fm),
         "description": fm_str(fm, "description"),
         "tags": fm_list(fm, "tags"),
         "series": fm_list(fm, "series"),
@@ -341,6 +352,11 @@ def article_markdown(a):
             "date: %s" % a["date"]]
     if a["updated"]:
         head.append("updated: %s" % a["updated"])
+    if a.get("revisions"):
+        head.append("revisions:")
+        for r in a["revisions"]:
+            head.append('  - date: %s' % r["date"])
+            head.append('    note: "%s"' % r["note"].replace('"', '\\"'))
     head.append('description: "%s"' % a["description"].replace('"', '\\"'))
     if a["tags"]:
         head.append("tags: [%s]" % ", ".join(a["tags"]))

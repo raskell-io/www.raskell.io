@@ -28,7 +28,7 @@ Every kind of content has exactly one source of truth.
 |---|---|---|---|
 | Article | `content/articles/<slug>.md` | title, date, description (under 160 chars), `tags` | `extra.image` (hero), `extra.cover`, and `extra.hero`, all three written by `mise run hero <slug> <picture>`, optional |
 | Review | an article (or note) with `extra.review = "<work-id>"` and `categories = ["reviews"]` | the work in `data/reading.toml` with `status = "read"`, `finished`, `rating` | `mise run review <work-id>` scaffolds it; a hand-made review card goes in `extra.og_image` (`static/review-<id>.png`, 1200x630) with an AVIF copy beside it, which the post lists and the home page cards show |
-| Note | `content/notes/<slug>.md` | title, date, description, `tags` | no image, cover, series, or social launch; a paragraph, or a page that grew |
+| Note | `content/notes/<slug>.md` | title, date, description, `tags` | no image, cover, series, or social launch; a paragraph, or a page that grew; `[[extra.revisions]]` (date, note) and `updated` when it changes |
 | Talk | `content/talks/<slug>.md` with `template = "slide-deck.html"` | title, date, description, `extra.event`, `extra.venue`, `extra.event_url` | slides are HTML sections; assets in `static/talks/<slug>/`; add a card to `content/speaking.md` |
 | Dataset | `content/data/<slug>.md` beside its file `static/data/<slug>.json` | title, date, description (under 160 chars), `tags`, `extra.file` (`"data/<slug>.json"`, a path under `static/`), `extra.licence` | `extra.licence_url`, `extra.sources = [{ title, author, publisher, year, isbn, url }]`, `extra.reads`, `extra.counts` (top-level arrays to count), `updated` when the data changes; served at `/data/<slug>/` and `/data/<slug>.json`; listed on `/data/` |
 | Work (book, novel, paper, report, article, essay, journal) | `data/reading.toml`, one `[[works]]` block | id, title, author, kind, status | dates are months, `"YYYY-MM"`; `rating` 1 to 10 (half steps allowed) when reviewed; cover via `mise run reading-covers <id>` |
@@ -135,6 +135,11 @@ external memory, legibility). Ideas are what make the map interesting.
 `content/notes/<slug>.md` with title, date, description, tags. Most notes are a few lines, a table, some links; a note
 may also grow into a page with sections. What makes a piece an article is not its length but its launch: an article
 gets a hero, and posts on X and LinkedIn; a note goes up quietly. A note may later become an article; link the two.
+
+A note is tended, so it may say how it grew: a `[[extra.revisions]]` block per revision that counts, with `date` and a
+one-line `note` (the first entry is usually the note going up). The note shows them in a Revisions box, newest first, and
+its Markdown copy carries them; set `updated` to the newest date (`tags-check` fails when the two disagree). Articles
+take the same field, for a correction or a section added after the launch.
 
 A page in which I describe myself rather than my work (what I use, where I feel at home, the people who shaped me,
 the GOAT charts) is a note in the `self-portrait` category: `categories = ["self-portrait"]` under `[taxonomies]`,
