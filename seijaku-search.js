@@ -149,7 +149,11 @@
 
     if (isPage) {
       var q = new URLSearchParams(location.search);
-      input.value = q.get("q") || "";
+      // Something shared to an installed site (the manifest's share_target sends title, text as q, and url): a
+      // shared link is searched as the index writes it, host and path, so the result is the pages that cite it.
+      var link = q.get("url") || ((q.get("q") || "").match(/https?:\/\/\S+/) || [])[0];
+      var linked = link && host(link) ? short(link).replace(/…$/, "") : "";
+      input.value = (linked.length < 47 ? linked : host(link || "")) || q.get("q") || q.get("title") || "";
       if (q.get("type")) { kind = q.get("type"); }
     }
 
