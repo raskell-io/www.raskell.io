@@ -34,6 +34,8 @@ RELATIONS = {
     "illustrates": "a photo from the gallery illustrates a page",
     "evidence": "an entry of the technology radar rests on a page",
     "depicts": "a photo from the gallery shows a work from the reading log",
+    "portrays": "a category of pages portrays a person (the self-portrait notes, the author)",
+    "mascot_of": "a mascot belongs to a person or a site",
 }
 seen, links = set(), []
 for link in raw["links"]:
@@ -58,7 +60,7 @@ def markdown(url):
     return m.group(1) + ".md" if m else None
 
 KEEP = ("date", "updated", "minutes", "review_of", "event", "file", "topic_kind", "pages", "slug", "status",
-        "author", "work_kind", "year", "finished", "rating", "works", "image", "taken", "place", "origin", "peer", "feed")
+        "author", "work_kind", "year", "finished", "rating", "works", "image", "taken", "place", "origin", "peer", "feed", "role", "aliases")
 out_nodes = []
 for n in nodes.values():
     if not degree.get(n["id"]):

@@ -50,7 +50,8 @@ Hand-curated places that are not generated: the homepage "Currently hacking on" 
 (`content/_index.md`, `[[extra.now]]`; the `reading = true` block fills itself from the reading log: a "Reading now"
 row above that heading, and a line under the buttons of the hero),
 the reading tracks on `content/start-here.md`, the talk cards on `content/speaking.md`, the project
-order inside tiers, and `featured = true` for homepage project cards.
+order inside tiers, `featured = true` for homepage project cards, and on the map the people added by hand (`map_nodes` and `map_links` in
+config.toml: the author, found also as Raskell, and the tanuki) and the pictures on category nodes (`categories_images`).
 
 ## Sinks: where content goes
 
