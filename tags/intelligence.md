@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/intelligence/
 graph_id: t:intelligence
 broader: [machine-learning, neuroscience]
-narrower: [augmentation, language]
+narrower: [augmentation, compression, language]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -22,6 +22,7 @@ What intelligence is and how it arises, in brains, in neuron cultures, and in ma
 ## Narrower topics
 
 - [Augmentation](https://raskell.io/tags/augmentation.md): Computers that extend what people can do instead of replacing them: Licklider's symbiosis, Kasparov's centaur chess, and working alongside coding agents.
+- [Compression](https://raskell.io/tags/compression.md): Saying the same thing in fewer bits: lossless and lossy data compression, and the idea that to compress something well is to have understood it.
 - [Language](https://raskell.io/tags/language.md): Language as a faculty and a medium: how it carries thought and knowledge, and whether a machine that learns only text learns the world.
 
 ## Articles

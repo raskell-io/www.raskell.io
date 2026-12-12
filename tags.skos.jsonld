@@ -1994,6 +1994,50 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/compression/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Compression",
+     "@language": "en"
+    },
+    {
+     "@value": "压缩",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "압축",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "compression",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Saying the same thing in fewer bits: lossless and lossy data compression, and the idea that to compress something well is to have understood it.",
+     "@language": "en"
+    },
+    {
+     "@value": "用更少的比特说同样的事：无损与有损数据压缩，以及这样一种观点：能把一样东西压缩得好，就是理解了它。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "같은 것을 더 적은 비트로 말하는 일입니다. 무손실 및 손실 데이터 압축, 그리고 무언가를 잘 압축한다는 것은 그것을 이해했다는 뜻이라는 생각을 포함합니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/intelligence/"
+    },
+    {
+     "@id": "https://raskell.io/tags/mathematics/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/conquest-mode/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -2621,6 +2665,50 @@
     },
     {
      "@id": "https://raskell.io/tags/commons/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#demoscene",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Demoscene",
+     "@language": "en"
+    },
+    {
+     "@value": "演示场景",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "데모신",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "demoscene",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The computer art subculture that makes demos, real-time audiovisual pieces run by code, often under strict size limits; grown from the crack intros of the 1980s and met at demoparties.",
+     "@language": "en"
+    },
+    {
+     "@value": "制作演示（demo）的计算机艺术亚文化：由代码实时运行的视听作品，常受严格的体积限制；源自 1980 年代的破解开场动画，聚会于演示派对。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "데모를 만드는 컴퓨터 예술 하위문화입니다. 데모는 코드가 실시간으로 실행하는 시청각 작품으로, 흔히 엄격한 용량 제한 아래 만들어집니다. 1980년대의 크랙 인트로에서 자라났고 데모파티에서 만납니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/creativity/"
+    },
+    {
+     "@id": "https://raskell.io/tags/history-of-technology/"
     }
    ]
   },
@@ -4942,6 +5030,9 @@
      "@id": "https://raskell.io/tags/cybernetics/"
     },
     {
+     "@id": "https://raskell.io/tags/demoscene/"
+    },
+    {
      "@id": "https://raskell.io/tags/research-labs/"
     }
    ]
@@ -5082,6 +5173,9 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/conquest-mode/"
+    },
+    {
+     "@id": "https://raskell.io/tags/demoscene/"
     }
    ]
   },
@@ -5367,6 +5461,9 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/augmentation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/compression/"
     },
     {
      "@id": "https://raskell.io/tags/language/"
@@ -6379,6 +6476,9 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/chaos-theory/"
+    },
+    {
+     "@id": "https://raskell.io/tags/compression/"
     },
     {
      "@id": "https://raskell.io/tags/fractals/"

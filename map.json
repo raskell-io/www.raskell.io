@@ -2,18 +2,18 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-12T16:51:10+00:00",
+ "generated": "2026-12-12T17:01:15+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 748,
-  "links": 3540,
+  "nodes": 750,
+  "links": 3545,
   "kinds": {
    "article": 67,
    "note": 105,
    "talk": 1,
    "dataset": 2,
-   "tag": 216,
+   "tag": 218,
    "series": 2,
    "category": 2,
    "project": 32,
@@ -24,8 +24,8 @@
    "hub": 6
   },
   "relations": {
-   "about": 2024,
-   "broader": 321,
+   "about": 2025,
+   "broader": 325,
    "defined_in": 9,
    "first_used_in": 19,
    "part_of": 15,
@@ -1453,7 +1453,7 @@
    "description": "Ilya Sutskever's internal slogan at OpenAI: a model that must predict the world has to compress it. I think it is the most useful definition we have.",
    "date": "2026-11-14",
    "markdown": "https://raskell.io/notes/intelligence-is-compression.md",
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "a:/notes/its-magic-crumbles-away/",
@@ -2511,6 +2511,17 @@
    "degree": 24
   },
   {
+   "id": "t:compression",
+   "kind": "tag",
+   "label": "Compression",
+   "url": "https://raskell.io/tags/compression/",
+   "meta": "Concept · 1 page",
+   "description": "Saying the same thing in fewer bits: lossless and lossy data compression, and the idea that to compress something well is to have understood it.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 3
+  },
+  {
    "id": "t:conquest-mode",
    "kind": "tag",
    "label": "Conquest mode",
@@ -2564,7 +2575,7 @@
    "description": "Making things instead of only consuming them: the imagination behind a work, and what changes when making becomes cheap.",
    "topic_kind": "concept",
    "pages": 3,
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "t:cryptocurrency",
@@ -3139,7 +3150,7 @@
    "description": "How tools, machines, and networks came to be built, and the choices that shaped them.",
    "topic_kind": "concept",
    "pages": 18,
-   "degree": 39
+   "degree": 40
   },
   {
    "id": "t:hubris",
@@ -3228,7 +3239,7 @@
    "description": "What intelligence is and how it arises, in brains, in neuron cultures, and in machines that learn.",
    "topic_kind": "concept",
    "pages": 12,
-   "degree": 34
+   "degree": 35
   },
   {
    "id": "t:interfaces",
@@ -3439,7 +3450,7 @@
    "description": "The mathematics underneath the systems on this site: probability, linear algebra, optimisation, and proof.",
    "topic_kind": "domain",
    "pages": 1,
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "t:maximalist-novels",
@@ -4415,6 +4426,17 @@
    "topic_kind": "domain",
    "pages": 0,
    "degree": 5
+  },
+  {
+   "id": "t:demoscene",
+   "kind": "tag",
+   "label": "Demoscene",
+   "url": "https://raskell.io/tags#demoscene",
+   "meta": "Domain · no pages yet",
+   "description": "The computer art subculture that makes demos, real-time audiovisual pieces run by code, often under strict size limits; grown from the crack intros of the 1980s and met at demoparties.",
+   "topic_kind": "domain",
+   "pages": 0,
+   "degree": 2
   },
   {
    "id": "t:geography",
@@ -10024,6 +10046,21 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/intelligence-is-compression/",
+   "target": "t:compression",
+   "rel": "about"
+  },
+  {
+   "source": "t:compression",
+   "target": "t:intelligence",
+   "rel": "broader"
+  },
+  {
+   "source": "t:compression",
+   "target": "t:mathematics",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/how-i-work-these-days/",
    "target": "t:conquest-mode",
    "rel": "about"
@@ -15060,6 +15097,16 @@
   },
   {
    "source": "t:cybernetics",
+   "target": "t:history-of-technology",
+   "rel": "broader"
+  },
+  {
+   "source": "t:demoscene",
+   "target": "t:creativity",
+   "rel": "broader"
+  },
+  {
+   "source": "t:demoscene",
    "target": "t:history-of-technology",
    "rel": "broader"
   },

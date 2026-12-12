@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/creativity/
 graph_id: t:creativity
 broader: [culture, psychology]
-narrower: [conquest-mode]
+narrower: [conquest-mode, demoscene]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -22,6 +22,7 @@ Making things instead of only consuming them: the imagination behind a work, and
 ## Narrower topics
 
 - [Conquest mode](https://raskell.io/tags/conquest-mode.md): A stretch of intense and joyful work in which agents let ideas that waited for years finally get built: a conquest over inertia, backlog, and hesitation, not over other people. Familiar from video games as a name for a game mode, not in this sense.
+- [Demoscene](https://raskell.io/tags/demoscene.md): The computer art subculture that makes demos, real-time audiovisual pieces run by code, often under strict size limits; grown from the crack intros of the 1980s and met at demoparties.
 
 ## Articles
 

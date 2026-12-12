@@ -4,7 +4,7 @@ kind: topic
 topic_kind: domain
 url: https://raskell.io/tags/mathematics/
 graph_id: t:mathematics
-narrower: [chaos-theory, fractals, game-theory, probability]
+narrower: [chaos-theory, compression, fractals, game-theory, probability]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -16,6 +16,7 @@ The mathematics underneath the systems on this site: probability, linear algebra
 ## Narrower topics
 
 - [Chaos theory](https://raskell.io/tags/chaos-theory.md): How simple deterministic rules produce behaviour nobody can predict: sensitive dependence, strange attractors, and the limits of forecasting.
+- [Compression](https://raskell.io/tags/compression.md): Saying the same thing in fewer bits: lossless and lossy data compression, and the idea that to compress something well is to have understood it.
 - [Fractals](https://raskell.io/tags/fractals.md): Self-similar patterns that repeat at every scale, from rivers and coastlines to software, organisations and ideas; the lens behind much of this site.
 - [Game theory](https://raskell.io/tags/game-theory.md): The mathematics of decisions that depend on other people's decisions: deterrence, incentives, payoffs, and who carries the risk.
 - [Probability](https://raskell.io/tags/probability.md): Chance made countable: the law of large numbers behind insurance, error margins on a measurement, and tails that are fatter than they look.

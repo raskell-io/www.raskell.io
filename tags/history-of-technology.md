@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/history-of-technology/
 graph_id: t:history-of-technology
 broader: [history]
-narrower: [abstraction, cybernetics, research-labs]
+narrower: [abstraction, cybernetics, demoscene, research-labs]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -22,6 +22,7 @@ How tools, machines, and networks came to be built, and the choices that shaped 
 
 - [Abstraction](https://raskell.io/tags/abstraction.md): Layers that let people stop thinking about the layer below, from assembly and programming languages to orchestrators and agents, and how each new layer becomes the ground for the next.
 - [Cybernetics](https://raskell.io/tags/cybernetics.md): The science of control and feedback in machines, organisms, and organisations, and the attempts to run economies and societies with it.
+- [Demoscene](https://raskell.io/tags/demoscene.md): The computer art subculture that makes demos, real-time audiovisual pieces run by code, often under strict size limits; grown from the crack intros of the 1980s and met at demoparties.
 - [Research labs](https://raskell.io/tags/research-labs.md): The institutions where discovery happens and how they are funded and run: CERN, Bell Labs, ARPA, Los Alamos, DeepMind, and the labs behind modern medicine.
 
 ## Articles

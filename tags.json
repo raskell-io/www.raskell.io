@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-12T16:51:10+00:00",
+ "generated": "2026-12-12T17:01:15+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. A topic that is a term carries `term`: its origin (coined here, sharpened here, or adopted), who named it, other names, its first use on the site, and the page that explains it. The terms alone, with their history, are listed at https://raskell.io/lexicon/. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -829,6 +829,23 @@
    }
   },
   {
+   "slug": "compression",
+   "id": "t:compression",
+   "name": "Compression",
+   "kind": "concept",
+   "description": "Saying the same thing in fewer bits: lossless and lossy data compression, and the idea that to compress something well is to have understood it.",
+   "url": "https://raskell.io/tags/compression/",
+   "markdown": "https://raskell.io/tags/compression.md",
+   "broader": [
+    "intelligence",
+    "mathematics"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1
+   }
+  },
+  {
    "slug": "conquest-mode",
    "id": "t:conquest-mode",
    "name": "Conquest mode",
@@ -1089,6 +1106,21 @@
     "work": 2,
     "photo": 1
    }
+  },
+  {
+   "slug": "demoscene",
+   "id": "t:demoscene",
+   "name": "Demoscene",
+   "kind": "domain",
+   "description": "The computer art subculture that makes demos, real-time audiovisual pieces run by code, often under strict size limits; grown from the crack intros of the 1980s and met at demoparties.",
+   "url": "https://raskell.io/tags#demoscene",
+   "markdown": "https://raskell.io/tags/demoscene.md",
+   "broader": [
+    "creativity",
+    "history-of-technology"
+   ],
+   "narrower": [],
+   "filed": {}
   },
   {
    "slug": "design",
@@ -2086,6 +2118,7 @@
    "narrower": [
     "abstraction",
     "cybernetics",
+    "demoscene",
     "research-labs"
    ],
    "filed": {
@@ -2148,7 +2181,8 @@
     "psychology"
    ],
    "narrower": [
-    "conquest-mode"
+    "conquest-mode",
+    "demoscene"
    ],
    "filed": {
     "note": 1,
@@ -2276,6 +2310,7 @@
    ],
    "narrower": [
     "augmentation",
+    "compression",
     "language"
    ],
    "filed": {
@@ -2712,6 +2747,7 @@
    "broader": [],
    "narrower": [
     "chaos-theory",
+    "compression",
     "fractals",
     "game-theory",
     "probability"
