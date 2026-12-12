@@ -14,7 +14,8 @@ window.RaskellLandscape = function (room) {
   sprites.height = 32;
   const ink = sprites.getContext("2d", { willReadFrequently: true });
   const spots = Object.fromEntries(Array.from(stage.querySelectorAll("[data-spot]"), el => [el.dataset.spot, el]));
-  const itemTiles = { berry: 4, plum: 5, persimmon: 6, yuzu: 7, leaf: 8, broad: 9 };
+  const itemTiles = { berry: 4, plum: 5, persimmon: 6, yuzu: 7, leaf: 8, broad: 9,
+    apple: 45, pear: 46, chestnut: 47, bamboo: 48, mushroom: 49 };
   // Four consecutive poses per animal, starting with the resting portrait.
   const visitorSprites = {
     crow:   { first: 21, shadow: 13, height: 25, strides: 3, hop: 4, idle: 1 },
@@ -303,7 +304,7 @@ window.RaskellLandscape = function (room) {
       if (!frame.data[p + 3]) continue;
       // Faces share the tanuki's gentler lighting, so eyes stay legible after dusk.
       const tile = context === ink ? Math.floor(((p / 4) % sprites.width) / 32) : -1;
-      if ((tile >= 10 && tile <= 13) || tile >= 15) {
+      if ((tile >= 10 && tile <= 13) || (tile >= 15 && tile < itemTiles.apple)) {
         const exposure = Math.min(1, 0.69 + 0.34 * tones[7]);
         for (let c = 0; c < 3; c++) frame.data[p + c] *= exposure;
         continue;
@@ -537,7 +538,75 @@ window.RaskellLandscape = function (room) {
     tile(guest.frame, guest.x, guest.foot - guest.lift);
     front.restore();
   }
-  const foreground = t => {
+  function drawPickup(el, [x, y], bush, t, now) {
+    const { icon, arrival, landsAt, duration } = el.dataset;
+    if (!Object.hasOwn(itemTiles, icon)) return false;
+    const sprite = itemTiles[icon];
+    const p = motion.matches ? 1 : portion(1 - (Number(landsAt) - now) / Number(duration));
+    if (p === 1) {
+      shadow(x, y, 6);
+      tile(sprite, x, y);
+      if (!motion.matches && (t + x) % 6 > 5.6) {
+        front.fillStyle = "#eedda5";
+        front.fillRect(x + 3, y - 8, 1, 1);
+      }
+      return false;
+    }
+    front.save();
+    if (arrival === "sprout") {
+      // The soil holds still while the tip breaks through and the stem follows.
+      const growth = p * p * (3 - 2 * p);
+      front.beginPath();
+      front.rect(x - 9, y - 16, 18, 16);
+      front.clip();
+      tile(sprite, x, y + Math.round(11 * (1 - growth)));
+      if (p > .1 && p < .88) {
+        front.fillStyle = "#756143";
+        const spread = Math.round(1 + growth * 5);
+        front.fillRect(x - spread, y - 1, 2, 1);
+        front.fillRect(x + spread, y - 1, 1, 1);
+      }
+    } else {
+      let cx = x, foot = y, angle = 0;
+      if (arrival === "roll") {
+        const left = -7, remaining = (1 - p) ** 2;
+        cx = x - (x - left) * remaining;
+        angle = (cx - x) / 4;
+        foot -= Math.abs(Math.sin(angle)) * remaining * 2;
+      } else if (arrival === "drift") {
+        const sway = Math.sin(p * Math.PI * 3);
+        cx += (1 - p) * 18 + sway * 9;
+        foot = between(-3, y, p) - sway * 2;
+        angle = Math.sin(p * Math.PI * 4) * .65;
+      } else if (arrival === "tumble") {
+        const flight = portion(p / .76), bounce = portion((p - .76) / .24);
+        cx = between(bush[0] + 2, x, p);
+        foot = between(bush[1] - 1, y, flight) - 17 * Math.sin(flight * Math.PI) - 2 * Math.sin(bounce * Math.PI);
+        angle = (p - 1) * 2;
+        if (p < .32) {
+          front.beginPath();
+          front.rect(0, 0, near.width, bush[1] - 9);
+          front.clip();
+        }
+      } else {
+        const fall = portion(p / .61), bounce = portion((p - .61) / .39);
+        cx -= 11 * (1 - p) ** 1.5;
+        foot = between(-3, y, fall * fall) - Math.abs(Math.sin(bounce * Math.PI * 2)) * 7 * (1 - bounce) ** 2;
+        angle = -.6 * (1 - p) + Math.sin(bounce * Math.PI) * .4;
+      }
+      if (foot > y - 12) {
+        front.globalAlpha = portion(1 - (y - foot) / 12);
+        shadow(Math.round(cx), y, 6);
+        front.globalAlpha = 1;
+      }
+      front.translate(Math.round(cx), Math.round(foot) - 4);
+      front.rotate(angle);
+      tile(sprite, 0, 4);
+    }
+    front.restore();
+    return true;
+  }
+  const foreground = (t, now) => {
     if (!ground) return;
     const { x, y, den } = ground;
     const left = x - 100, top = y - pathRow;
@@ -600,15 +669,9 @@ window.RaskellLandscape = function (room) {
       front.fillRect(bed[0] - 3, bed[1] - 5, 4, 1);
     }
     if (room.dataset.activity === "care") {
-      for (const [el, pos] of [[spots.fruit, fruit], [spots.leaf, leaf]]) {
-        if (el.hidden || !Object.hasOwn(itemTiles, el.dataset.icon)) continue;
-        shadow(pos[0], pos[1], 6);
-        tile(itemTiles[el.dataset.icon], pos[0], pos[1]);
-        if (!motion.matches && (t + pos[0]) % 6 > 5.6) {
-          front.fillStyle = "#eedda5";
-          front.fillRect(pos[0] + 3, pos[1] - 8, 1, 1);
-        }
-      }
+      const foodMoving = drawPickup(spots.fruit, fruit, bush, t, now);
+      const leafMoving = drawPickup(spots.leaf, leaf, bush, t, now);
+      return foodMoving || leafMoving;
     }
   };
   function ridgePerspective(brush = ctx) {
@@ -681,6 +744,7 @@ window.RaskellLandscape = function (room) {
       prepare(now);
       stamp = key;
     }
+    let moving = false;
     if (ctx && atlas.naturalWidth && land) {
       const t = motion.matches ? 17 : performance.now() / 1000;
       ctx.imageSmoothingEnabled = false;
@@ -694,10 +758,10 @@ window.RaskellLandscape = function (room) {
       farmhouse(t);
       swayGrass(t, grass, 0);
       ctx.restore();
-      foreground(t);
+      moving = foreground(t, Date.now());
       if (ground) atmosphere(t);
     }
-    timer = setTimeout(refresh, motion.matches ? 60000 - (now.getTime() % 60000) : 140);
+    timer = setTimeout(refresh, motion.matches ? 60000 - (now.getTime() % 60000) : moving ? 40 : 140);
   }
   function invalidate() {
     stamp = "";

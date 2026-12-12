@@ -12,7 +12,18 @@ window.RaskellField = function (room, game) {
   const chat = room.querySelector(".clearing__chat");
   const replies = chat.querySelector(".clearing__replies");
   const spots = Object.fromEntries(Array.from(habitat.children, el => [el.dataset.spot, el]));
-  const names = { berry: "Berry", plum: "Plum", persimmon: "Persimmon", yuzu: "Yuzu", leaf: "Small leaf", broad: "Broad leaf" };
+  const names = {
+    berry: "Berry", plum: "Plum", persimmon: "Persimmon", yuzu: "Yuzu",
+    apple: "Apple", pear: "Pear", chestnut: "Chestnut", bamboo: "Bamboo shoot", mushroom: "Forest mushroom",
+    leaf: "Small leaf", broad: "Broad leaf"
+  };
+  const arrivals = { roll: 1950, sprout: 2650, drift: 3200, drop: 1450, tumble: 1250 };
+  const motions = { berry: "tumble", chestnut: "roll", bamboo: "sprout", mushroom: "sprout", leaf: "drift", broad: "drift" };
+  const arrivalOf = id => motions[id] || "drop";
+  const seasonalFood = {
+    Spring: ["plum", "bamboo"], Summer: ["berry", "pear", "apple"],
+    Autumn: ["apple", "pear", "persimmon", "chestnut", "mushroom"], Winter: ["yuzu", "apple", "chestnut"]
+  };
   // Every page a line can point to: notes, articles, reviews, projects, and the site's own rooms.
   // A path in `rooms` has a translation, so it keeps the reader's language.
   const notes = {
@@ -146,12 +157,17 @@ window.RaskellField = function (room, game) {
       ["I am the companion in the corner of every page. Press the slash key and I search for you. Please do not poke the ears.", "mascot"],
       ["An agent with a shell is code execution with a friendly face. That is my face. It is friendly.", "root"]] }
   };
-  // Fruit has something to say too.
+  // A taste of the season.
   const tastes = {
     berry: ["Peer review tastes better with a snack.", "Same colour, same taste, every time. Berries are content-addressed."],
     plum: ["Peer review tastes better with a snack.", "Blossom in spring, plums by summer. Patience is a slow way of eating."],
     persimmon: ["Peer review tastes better with a snack.", "A ripe persimmon is a lesson in waiting. An unripe one is a lesson in regret."],
-    yuzu: ["My hypothesis was sour. So was my evidence."]
+    yuzu: ["My hypothesis was sour. So was my evidence."],
+    apple: ["Did you hear that crunch? I think the crow heard it too."],
+    pear: ["A drop of pear juice went all the way to my elbow."],
+    chestnut: ["I chased this chestnut halfway down the hill."],
+    bamboo: ["Yesterday that was a bump in the path. Today, lunch."],
+    mushroom: ["It grew its own little hat. I like that in a snack."]
   };
   let spokenForm = null, thoughtIndex = 0;
   function costume(id, mode, arriving = false) {
@@ -293,9 +309,9 @@ window.RaskellField = function (room, game) {
     const choices = pool.filter(id => id !== previous);
     return choices[between(0, choices.length - 1)];
   }
-  const fresh = () => ({ bag: {}, fruit: null, leaf: "leaf", fruitAt: 0, leafAt: 0, fruitPlace: 1, leafPlace: 1, bushAt: 0, nextFriend: null, memories: {}, talked: {}, visit: null });
+  const fresh = () => ({ bag: {}, fruit: null, leaf: null, fruitAt: 0, leafAt: 0, fruitLandsAt: 0, leafLandsAt: 0, fruitPlace: 1, leafPlace: 1, bushAt: 0, nextFriend: null, memories: {}, talked: {}, visit: null });
   const quantity = (n, limit) => Number.isInteger(n) && n >= 0 && n <= limit;
-  let state = fresh(), held = null, timer, active = false;
+  let state = fresh(), held = null, timer, landingTimer, active = false;
   let speechUntil = 0, nextThought = 0, lastThought = -1;
 
   function linkTo(link, id) {
@@ -381,36 +397,52 @@ window.RaskellField = function (room, game) {
     el.setAttribute("aria-label", label);
   }
   function drawField() {
+    clearTimeout(landingTimer);
+    const now = Date.now();
+    let nextLanding = Infinity;
     for (const slot of ["fruit", "leaf"]) {
       const id = state[slot], el = spots[slot];
-      el.hidden = !id;
+      const landsAt = state[slot + "LandsAt"];
+      el.hidden = !id || landsAt > now;
       el.dataset.place = state[slot + "Place"];
-      if (!id) continue;
+      if (!id) { delete el.dataset.icon; continue; }
       el.dataset.icon = id;
+      el.dataset.arrival = arrivalOf(id);
+      el.dataset.duration = arrivals[el.dataset.arrival];
+      el.dataset.landsAt = landsAt;
+      if (landsAt > now) nextLanding = Math.min(nextLanding, landsAt);
       describe(el, T("Pick up {item}").replace("{item}", T(names[id])));
     }
+    if (active && Number.isFinite(nextLanding)) landingTimer = setTimeout(drawField, nextLanding - now);
     const ready = state.bushAt <= Date.now();
     spots.bush.dataset.ready = String(ready);
     describe(spots.bush, T(ready ? "Investigate the rustling bush" : "Listen to the bush"));
     describe(spots.bed, T(room.hasAttribute("data-resting") ? "Wake up" : "Rest in the straw nest"));
     drawPouch();
   }
-  function fruitInSeason() {
+  function foodInSeason() {
     const { season, weather, dark } = game.conditions();
     if (Math.random() < (weather === "Light rain" ? 0.58 : dark ? 0.38 : 0.22)) return "berry";
-    return { Spring: "plum", Summer: "berry", Autumn: "persimmon", Winter: "yuzu" }[season];
+    const choices = seasonalFood[season];
+    return choices[between(0, choices.length - 1)];
+  }
+  function arrive(slot, id, now) {
+    state[slot] = id;
+    state[slot + "Place"] = between(0, 2);
+    state[slot + "LandsAt"] = reducedMotion.matches ? 0 : now + arrivals[arrivalOf(id)];
   }
   function tick() {
     if (!active || document.hidden) return;
     game.creditNap();
     const now = Date.now();
     let changed = false;
-    if (!state.fruit && now >= state.fruitAt) {
-      state.fruit = fruitInSeason(); state.fruitPlace = between(0, 2); changed = true;
+    const inClearing = room.dataset.activity === "care" && !room.hasAttribute("data-menu");
+    if (inClearing && !state.fruit && now >= state.fruitAt) {
+      arrive("fruit", foodInSeason(), now);
+      changed = true;
     }
-    if (!state.leaf && now >= state.leafAt) {
-      state.leafPlace = between(0, 2);
-      state.leaf = Math.random() < 0.10 ? "broad" : "leaf";
+    if (inClearing && !state.leaf && now >= state.leafAt) {
+      arrive("leaf", state.leafAt && Math.random() < 0.10 ? "broad" : "leaf", now);
       changed = true;
     }
     if (changed || (spots.bush.dataset.ready === "false" && now >= state.bushAt)) {
@@ -429,7 +461,7 @@ window.RaskellField = function (room, game) {
   }
   function pick(slot) {
     const id = state[slot];
-    if (!id) return;
+    if (!id || state[slot + "LandsAt"] > Date.now()) return;
     if (count(id) >= (id === "berry" ? 3 : 9)) {
       message(T("There is plenty in your pouch. Offer some to the tanuki."));
       return;
@@ -582,8 +614,13 @@ window.RaskellField = function (room, game) {
     if (saved) {
       for (const id of Object.keys(names)) if (id !== "berry" && quantity(saved.bag?.[id],9)) state.bag[id] = saved.bag[id];
       for (const key of ["fruitAt","leafAt","bushAt"]) if (Number.isSafeInteger(saved[key]) && saved[key]>=0) state[key]=saved[key];
-      state.fruit = ["berry","plum","persimmon","yuzu"].includes(saved.fruit) ? saved.fruit : null;
+      state.fruit = Object.hasOwn(tastes, saved.fruit) ? saved.fruit : null;
       state.leaf = ["leaf","broad"].includes(saved.leaf) ? saved.leaf : null;
+      for (const slot of ["fruit", "leaf"]) {
+        const key = slot + "LandsAt", remaining = saved[key] - Date.now();
+        if (!reducedMotion.matches && state[slot] && Number.isSafeInteger(saved[key]) &&
+            remaining > 0 && remaining <= arrivals[arrivalOf(state[slot])]) state[key] = saved[key];
+      }
       for (const k of ["fruitPlace", "leafPlace"]) if (quantity(saved[k], 2)) state[k] = saved[k];
       if (Object.hasOwn(names, saved.held) && count(saved.held)) held = saved.held;
       // Earlier saves queued one of the original visitors by its position in the rotation.
@@ -612,7 +649,8 @@ window.RaskellField = function (room, game) {
     active = true;
     speech.hidden = true;
     nextThought = Date.now() + 18000;
-    tick(); drawField();
+    drawField();
+    queueMicrotask(tick); // Let the room restore its activity before admitting new pickups.
     clearInterval(timer); timer = setInterval(tick,1500);
   };
   this.resumeVisit = () => {
@@ -620,6 +658,12 @@ window.RaskellField = function (room, game) {
     game.meet(state.visit.friend, paintVisit);
     return true;
   };
-  this.close = () => { active = false; clearInterval(timer); };
+  this.close = () => { active = false; clearInterval(timer); clearTimeout(landingTimer); };
+  reducedMotion.addEventListener("change", () => {
+    if (!active || !reducedMotion.matches) return;
+    state.fruitLandsAt = state.leafLandsAt = 0;
+    drawField();
+    remember();
+  });
   document.addEventListener("visibilitychange", tick);
 };

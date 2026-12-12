@@ -267,7 +267,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return slot(!!day, T(s.name), day ? T("Found on {date}").replace("{date}", longDate(day)) : T(s.hint), picture, { key: s.id });
       }), "clearing__grid--stickers"));
     } else if (name === "finds") {
-      shelfNote.textContent = T("Fruit and leaves you picked up, and friends who came to visit.");
+      shelfNote.textContent = T("Food and leaves you picked up, and friends who came to visit.");
       shelf.append(heading(T("Pouch finds")), list(Object.entries(itemNames).map(([id, label]) =>
         slot(codex.items.has(id), T(label), codex.items.has(id) ? T(label) : T("Something to pick up in the clearing."), icon(id), { key: id }))));
       shelf.append(heading(T("Friends")), list(Object.entries(guests).map(([id, guest]) => {
@@ -593,7 +593,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!actor.data) actor.load();
     energy = Math.min(capacity, energy + 1);
     saveSupplies();
-    showMessage(T(id === "berry" ? "The tanuki takes the berry in both paws." : "The tanuki eats the fruit, right down to the pip."));
+    showMessage(T(id === "berry" ? "The tanuki takes the berry in both paws." : "The tanuki holds the snack in both paws and takes a bite."));
   }
 
   async function rise() {
