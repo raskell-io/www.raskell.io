@@ -2,7 +2,7 @@
 title: "Aesthetics"
 kind: topic
 topic_kind: concept
-url: https://raskell.io/tags#aesthetics
+url: https://raskell.io/tags/aesthetics/
 graph_id: t:aesthetics
 broader: [design, internet-culture]
 narrower: [soundscapes]
@@ -22,3 +22,8 @@ A named look and mood shared by a community: colours, materials, places, music, 
 ## Narrower topics
 
 - [Soundscapes](https://raskell.io/tags/soundscapes.md): Music and sound made to put the listener in a place: ambient, downtempo, and game soundtracks, often over a looping scene from a game or an imagined landscape.
+
+## Notes
+
+- [Soundscapes](https://raskell.io/notes/soundscapes.md) (2026-12-12): Ambient and game-inspired downtempo over a looping scene from a game or a distant place: the music I listen to most, and why it works on me.
+- [Blue water, white plastic](https://raskell.io/notes/blue-water-white-plastic.md) (2026-12-12): The internet names aesthetics. Mine are Y2K and Solarpunk, and under them the sea and sky of the Dreamcast and GameCube.

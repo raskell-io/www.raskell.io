@@ -27,6 +27,11 @@ Stepping out of your own days into another world, as rest that sends you back re
 
 - [Choose With Care](https://raskell.io/articles/review-infinite-jest.md) (2026-12-08): Infinite Jest warns about entertainment and is the best entertainment I have read. Why I think stories are for widening the mind, escapism included.
 
+## Notes
+
+- [Soundscapes](https://raskell.io/notes/soundscapes.md) (2026-12-12): Ambient and game-inspired downtempo over a looping scene from a game or a distant place: the music I listen to most, and why it works on me.
+- [Blue water, white plastic](https://raskell.io/notes/blue-water-white-plastic.md) (2026-12-12): The internet names aesthetics. Mine are Y2K and Solarpunk, and under them the sea and sky of the Dreamcast and GameCube.
+
 ## Reading
 
 - [Infinite Jest](https://raskell.io/articles/review-infinite-jest.md) (David Foster Wallace, read, rated 9.5/10): A tennis academy, a halfway house, and a film so entertaining it kills, in a near-future North America.
