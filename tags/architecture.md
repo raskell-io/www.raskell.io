@@ -2,7 +2,7 @@
 title: "Architecture"
 kind: topic
 topic_kind: domain
-url: https://raskell.io/tags#architecture
+url: https://raskell.io/tags/architecture/
 graph_id: t:architecture
 broader: [art-history, cities]
 source: https://raskell.io/map.json
@@ -17,6 +17,10 @@ Buildings and the cities they make: monuments of the ancient world, planned capi
 
 - [Art history](https://raskell.io/tags/art-history.md): How people have made pictures, sculpture and buildings, from cave paintings to the modern era, and what makes a work authentic.
 - [Cities](https://raskell.io/tags/cities.md): How cities are planned and how they actually grow: Jerusalem over three thousand years, Brasilia drawn on paper, and the rational city the web was designed against.
+
+## Notes
+
+- [About Art and Skill](https://raskell.io/notes/about-art-and-skill.md) (2026-12-12): I was raised to become an artist and became a computer person instead. The talent turned into design, and art is still what I think humans are for.
 
 ## Reading
 

@@ -24,6 +24,7 @@ How people have made pictures, sculpture and buildings, from cave paintings to t
 
 ## Notes
 
+- [About Art and Skill](https://raskell.io/notes/about-art-and-skill.md) (2026-12-12): I was raised to become an artist and became a computer person instead. The talent turned into design, and art is still what I think humans are for.
 - [Basel, at home on the Rhine](https://raskell.io/notes/basel.md) (2026-12-11): The city I am from and still choose: the river, paper and print, silk and dye, the thinkers, the meetings that changed the world, and Termina.
 
 ## Reading

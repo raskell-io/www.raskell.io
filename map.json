@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-12T19:17:47+00:00",
+ "generated": "2026-12-12T19:28:52+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 754,
-  "links": 3569,
+  "nodes": 757,
+  "links": 3587,
   "kinds": {
    "article": 67,
-   "note": 107,
+   "note": 108,
    "talk": 1,
    "dataset": 2,
    "tag": 220,
@@ -18,28 +18,28 @@
    "category": 2,
    "project": 32,
    "work": 179,
-   "author": 79,
+   "author": 81,
    "photo": 19,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 2037,
+   "about": 2045,
    "broader": 329,
    "defined_in": 9,
    "first_used_in": 19,
    "part_of": 15,
-   "in_category": 23,
+   "in_category": 24,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 552,
+   "links_to": 557,
    "mentions": 165,
    "in_group": 35,
    "related": 8,
-   "names": 64,
+   "names": 67,
    "by": 82,
    "reviews": 9,
-   "discusses": 149,
+   "discusses": 150,
    "cites": 5,
    "illustrates": 19,
    "depicts": 2,
@@ -904,6 +904,17 @@
    "degree": 4
   },
   {
+   "id": "a:/notes/about-art-and-skill/",
+   "kind": "note",
+   "label": "About Art and Skill",
+   "url": "https://raskell.io/notes/about-art-and-skill/",
+   "meta": "2026-12-12",
+   "description": "I was raised to become an artist and became a computer person instead. The talent turned into design, and art is still what I think humans are for.",
+   "date": "2026-12-12",
+   "markdown": "https://raskell.io/notes/about-art-and-skill.md",
+   "degree": 18
+  },
+  {
    "id": "a:/notes/blue-water-white-plastic/",
    "kind": "note",
    "label": "Blue water, white plastic",
@@ -923,7 +934,7 @@
    "description": "What a digital garden is, where the idea comes from, how this site practises it, and why gardens matter more once agents do the reading.",
    "date": "2026-12-12",
    "markdown": "https://raskell.io/notes/digital-garden.md",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "a:/notes/soundscapes/",
@@ -934,7 +945,7 @@
    "description": "Ambient and game-inspired downtempo over a looping scene from a game or a distant place: the music I listen to most, and why it works on me.",
    "date": "2026-12-12",
    "markdown": "https://raskell.io/notes/soundscapes.md",
-   "degree": 8
+   "degree": 9
   },
   {
    "id": "a:/notes/the-charts-ai-twitter-ranks-itself-with/",
@@ -967,7 +978,7 @@
    "description": "The city I am from and still choose: the river, paper and print, silk and dye, the thinkers, the meetings that changed the world, and Termina.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/basel.md",
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "a:/notes/goat-novels/",
@@ -1045,7 +1056,7 @@
    "description": "The typefaces raskell.io and my projects are set in, each shown in itself: Geist, Computer Modern, IBM Plex Mono, and the rest, and why I chose them.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/typefaces-i-build-with.md",
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "a:/notes/unison/",
@@ -1673,7 +1684,7 @@
    "description": "My twenty-five greatest games of all time as one chart, from Phantasy Star Online to Anno 1602.",
    "date": "2026-11-03",
    "markdown": "https://raskell.io/notes/goat-games.md",
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "a:/notes/who-built-the-web/",
@@ -2321,15 +2332,26 @@
    "degree": 5
   },
   {
+   "id": "t:architecture",
+   "kind": "tag",
+   "label": "Architecture",
+   "url": "https://raskell.io/tags/architecture/",
+   "meta": "Domain · 1 page",
+   "description": "Buildings and the cities they make: monuments of the ancient world, planned capitals, and what built form says about the people behind it.",
+   "topic_kind": "domain",
+   "pages": 1,
+   "degree": 7
+  },
+  {
    "id": "t:art-history",
    "kind": "tag",
    "label": "Art history",
    "url": "https://raskell.io/tags/art-history/",
-   "meta": "Domain · 1 page",
+   "meta": "Domain · 2 pages",
    "description": "How people have made pictures, sculpture and buildings, from cave paintings to the modern era, and what makes a work authentic.",
    "topic_kind": "domain",
-   "pages": 1,
-   "degree": 6
+   "pages": 2,
+   "degree": 7
   },
   {
    "id": "t:artifact-over-trust",
@@ -2370,11 +2392,11 @@
    "kind": "tag",
    "label": "Basel",
    "url": "https://raskell.io/tags/basel/",
-   "meta": "Concept · 9 pages",
+   "meta": "Concept · 10 pages",
    "description": "The city this site is written from, on the Rhine where Switzerland meets France and Germany: its pharmaceutical cluster, and the thinkers who lived there, Nietzsche as a professor, Hesse as a child and a bookseller, Jung as a medical student.",
    "topic_kind": "concept",
-   "pages": 9,
-   "degree": 29
+   "pages": 10,
+   "degree": 30
   },
   {
    "id": "t:behaviour-diff",
@@ -2692,11 +2714,11 @@
    "kind": "tag",
    "label": "Design",
    "url": "https://raskell.io/tags/design/",
-   "meta": "Domain · 1 page",
+   "meta": "Domain · 2 pages",
    "description": "How things are shaped for people: visual and interface design, layout, colour and form, and the decisions behind a page, a product, or a mark.",
    "topic_kind": "domain",
-   "pages": 1,
-   "degree": 4
+   "pages": 2,
+   "degree": 5
   },
   {
    "id": "t:determinism",
@@ -3036,11 +3058,11 @@
    "kind": "tag",
    "label": "Game design",
    "url": "https://raskell.io/tags/game-design/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 7 pages",
    "description": "Making games: rules that are fun to play, worlds that reward attention, and games that model something larger than themselves.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 13
+   "pages": 7,
+   "degree": 14
   },
   {
    "id": "t:game-theory",
@@ -3324,11 +3346,11 @@
    "kind": "tag",
    "label": "Knowledge management",
    "url": "https://raskell.io/tags/knowledge-management/",
-   "meta": "Concept · 12 pages",
+   "meta": "Concept · 13 pages",
    "description": "The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding.",
    "topic_kind": "concept",
-   "pages": 12,
-   "degree": 22
+   "pages": 13,
+   "degree": 23
   },
   {
    "id": "t:kubernetes",
@@ -4157,11 +4179,11 @@
    "kind": "tag",
    "label": "Soundscapes",
    "url": "https://raskell.io/tags/soundscapes/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 2 pages",
    "description": "Music and sound made to put the listener in a place: ambient, downtempo, and game soundtracks, often over a looping scene from a game or an imagined landscape.",
    "topic_kind": "concept",
-   "pages": 1,
-   "degree": 3
+   "pages": 2,
+   "degree": 4
   },
   {
    "id": "t:sovereignty",
@@ -4333,11 +4355,11 @@
    "kind": "tag",
    "label": "Typography",
    "url": "https://raskell.io/tags/typography/",
-   "meta": "Domain · 1 page",
+   "meta": "Domain · 2 pages",
    "description": "Letters set for reading: typefaces and their history, type design, and how a page, a terminal, or an interface is set.",
    "topic_kind": "domain",
-   "pages": 1,
-   "degree": 4
+   "pages": 2,
+   "degree": 5
   },
   {
    "id": "t:united-states",
@@ -4437,17 +4459,6 @@
    "topic_kind": "concept",
    "pages": 0,
    "degree": 8
-  },
-  {
-   "id": "t:architecture",
-   "kind": "tag",
-   "label": "Architecture",
-   "url": "https://raskell.io/tags#architecture",
-   "meta": "Domain · no pages yet",
-   "description": "Buildings and the cities they make: monuments of the ancient world, planned capitals, and what built form says about the people behind it.",
-   "topic_kind": "domain",
-   "pages": 0,
-   "degree": 6
   },
   {
    "id": "t:cryptography",
@@ -4589,10 +4600,10 @@
    "kind": "category",
    "label": "Self-portrait",
    "url": "https://raskell.io/categories/self-portrait/",
-   "meta": "14 entries",
+   "meta": "15 entries",
    "description": "Pages in which I describe myself rather than my work: where I feel at home, what I use, the people and languages that shaped me, the games, films, and novels I rate above all others. Unlike other notes, I keep them up to date.",
    "image": "https://raskell.io/images/raskell-icon.avif",
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "p:archipelag-io",
@@ -5898,7 +5909,7 @@
    "work_kind": "book",
    "year": 1950,
    "finished": "2014-01",
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "w:die-psychologie-von-c-g-jung",
@@ -7490,7 +7501,7 @@
    "url": "https://raskell.io/search/?q=E%2E%20H%2E%20Gombrich&type=work",
    "meta": "2 works in the reading log",
    "works": 2,
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "u:umberto-eco",
@@ -7657,6 +7668,24 @@
    "meta": "3 works in the reading log",
    "works": 3,
    "degree": 3
+  },
+  {
+   "id": "u:albrecht-durer",
+   "kind": "author",
+   "label": "Albrecht Dürer",
+   "url": "https://raskell.io/search/?q=Albrecht%20D%C3%BCrer",
+   "meta": "Person",
+   "works": 0,
+   "degree": 1
+  },
+  {
+   "id": "u:m-c-escher",
+   "kind": "author",
+   "label": "M. C. Escher",
+   "url": "https://raskell.io/search/?q=M%2E%20C%2E%20Escher",
+   "meta": "Person",
+   "works": 0,
+   "degree": 1
   },
   {
    "id": "u:erasmus",
@@ -9600,6 +9629,26 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "t:architecture",
+   "rel": "about"
+  },
+  {
+   "source": "t:architecture",
+   "target": "t:art-history",
+   "rel": "broader"
+  },
+  {
+   "source": "t:architecture",
+   "target": "t:cities",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "t:art-history",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/basel/",
    "target": "t:art-history",
    "rel": "about"
@@ -9723,6 +9772,11 @@
    "source": "t:augmentation",
    "target": "t:intelligence",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "t:basel",
+   "rel": "about"
   },
   {
    "source": "a:/notes/basel/",
@@ -10458,6 +10512,11 @@
    "source": "t:democratisation",
    "target": "t:commons",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "t:design",
+   "rel": "about"
   },
   {
    "source": "a:/notes/typefaces-i-build-with/",
@@ -11650,6 +11709,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "t:game-design",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-traveller-mode/",
    "target": "t:game-design",
    "rel": "about"
@@ -12503,6 +12567,11 @@
    "source": "t:it-intelligence",
    "target": "t:knowledge-management",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "t:knowledge-management",
+   "rel": "about"
   },
   {
    "source": "a:/notes/digital-garden/",
@@ -14520,6 +14589,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "t:soundscapes",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/soundscapes/",
    "target": "t:soundscapes",
    "rel": "about"
@@ -15010,6 +15084,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "t:typography",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/typefaces-i-build-with/",
    "target": "t:typography",
    "rel": "about"
@@ -15197,16 +15276,6 @@
   {
    "source": "t:anarchism",
    "target": "t:philosophy",
-   "rel": "broader"
-  },
-  {
-   "source": "t:architecture",
-   "target": "t:art-history",
-   "rel": "broader"
-  },
-  {
-   "source": "t:architecture",
-   "target": "t:cities",
    "rel": "broader"
   },
   {
@@ -15547,6 +15616,11 @@
   {
    "source": "a:/articles/the-web-was-the-training-set/",
    "target": "c:reviews",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "c:self-portrait",
    "rel": "in_category"
   },
   {
@@ -17020,6 +17094,26 @@
    "rel": "links_to"
   },
   {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "a:/notes/digital-garden/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "a:/notes/basel/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "a:/notes/typefaces-i-build-with/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "a:/notes/goat-games/",
+   "rel": "links_to"
+  },
+  {
    "source": "a:/notes/blue-water-white-plastic/",
    "target": "a:/notes/soundscapes/",
    "rel": "links_to"
@@ -17052,6 +17146,11 @@
   {
    "source": "a:/notes/digital-garden/",
    "target": "a:/notes/notes-are-the-smallest-unit/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/soundscapes/",
+   "target": "a:/notes/about-art-and-skill/",
    "rel": "links_to"
   },
   {
@@ -20220,6 +20319,21 @@
    "rel": "in_group"
   },
   {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "u:e-h-gombrich",
+   "rel": "names"
+  },
+  {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "u:albrecht-durer",
+   "rel": "names"
+  },
+  {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "u:m-c-escher",
+   "rel": "names"
+  },
+  {
    "source": "a:/notes/basel/",
    "target": "u:erasmus",
    "rel": "names"
@@ -22673,6 +22787,11 @@
    "source": "w:die-geschichte-der-kunst",
    "target": "u:e-h-gombrich",
    "rel": "by"
+  },
+  {
+   "source": "a:/notes/about-art-and-skill/",
+   "target": "w:die-geschichte-der-kunst",
+   "rel": "discusses"
   },
   {
    "source": "w:die-psychologie-von-c-g-jung",
