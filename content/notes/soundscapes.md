@@ -20,7 +20,7 @@ The form has older roots. The word *soundscape* was coined by Michael Southworth
 
 What I am after is the feeling of being moved somewhere else, to a remote place that is not mine and asks nothing of me, where a virtual world becomes almost tangible. It is the same pull as the sea of the Dreamcast and GameCube in [Blue water, white plastic](@/notes/blue-water-white-plastic.md), and the same reason I would rather walk through a game's world than fight in it ([The traveller mode](@/notes/the-traveller-mode.md)). It is escapism, and I know it. It is the kind that sends me back rested.
 
-Much of this music is made by independent artists, and the pictures, the mood, and the sound come as one piece. I make some of it myself now and then, as an amateur.
+Much of this music is made by independent artists, and the pictures, the mood, and the sound come as one piece. I make some of it myself now and then, as an amateur; that part is in [About Art and Skill](@/notes/about-art-and-skill.md#design).
 
 ## References
 

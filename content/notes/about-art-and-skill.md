@@ -2,7 +2,6 @@
 title = "About Art and Skill"
 date = 2026-12-12
 description = "I was raised to become an artist and became a computer person instead. The talent turned into design, and art is still what I think humans are for."
-draft = true
 
 [taxonomies]
 tags = ["design", "typography", "art-history", "architecture", "game-design", "soundscapes", "basel", "knowledge-management"]
