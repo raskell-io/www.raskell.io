@@ -223,7 +223,12 @@ dialog.clearing {
 }
 .clearing__spot:focus-visible::after { opacity: 1; }
 @media (hover: hover) { .clearing__spot:hover::after { opacity: 1; } }
-.field-icon { display: inline-block; width: 1.3rem; height: 1.3rem; flex: none; background: url("field-items.png") var(--icon, 0%) var(--row, 0%) / 1000% 200% no-repeat; image-rendering: pixelated; }
+.field-icon { display: inline-block; width: 1.3rem; height: 1.3rem; flex: none; background: url("field-items.png") var(--icon, 0%) var(--row, 0%) / 1000% 300% no-repeat; image-rendering: pixelated; }
+[data-icon="apple"] { --icon: 0%; --row: 100%; }
+[data-icon="pear"] { --icon: 11.1111%; --row: 100%; }
+[data-icon="chestnut"] { --icon: 22.2222%; --row: 100%; }
+[data-icon="bamboo"] { --icon: 33.3333%; --row: 100%; }
+[data-icon="mushroom"] { --icon: 44.4444%; --row: 100%; }
 [data-icon="plum"] { --icon: 11.1111%; } [data-icon="persimmon"] { --icon: 22.2222%; }
 [data-icon="yuzu"] { --icon: 33.3333%; } [data-icon="leaf"] { --icon: 44.4444%; } [data-icon="broad"] { --icon: 55.5556%; }
 [data-icon="heart"] { --icon: 66.6667%; } [data-icon="spark"] { --icon: 77.7778%; }
@@ -342,17 +347,17 @@ dialog.clearing {
   .clearing__room[data-chat] .clearing__menu-button { grid-row: 1 / span 2; }
 }
 
-[data-icon="steam"] { --icon: 0.0%; --row: 100%; }
-[data-icon="glow"] { --icon: 11.1111%; --row: 100%; }
-[data-icon="drop"] { --icon: 22.2222%; --row: 100%; }
-[data-icon="still"] { --icon: 33.3333%; --row: 100%; }
-[data-icon="breeze"] { --icon: 44.4444%; --row: 100%; }
-[data-icon="page"] { --icon: 55.5556%; --row: 100%; }
-[data-icon="wink"] { --icon: 66.6667%; --row: 100%; }
-[data-icon="gear"] { --icon: 77.7778%; --row: 100%; }
+[data-icon="steam"] { --icon: 0.0%; --row: 50%; }
+[data-icon="glow"] { --icon: 11.1111%; --row: 50%; }
+[data-icon="drop"] { --icon: 22.2222%; --row: 50%; }
+[data-icon="still"] { --icon: 33.3333%; --row: 50%; }
+[data-icon="breeze"] { --icon: 44.4444%; --row: 50%; }
+[data-icon="page"] { --icon: 55.5556%; --row: 50%; }
+[data-icon="wink"] { --icon: 66.6667%; --row: 50%; }
+[data-icon="gear"] { --icon: 77.7778%; --row: 50%; }
 
-[data-icon="snow"] { --icon: 88.8889%; --row: 100%; }
-[data-icon="moon"] { --icon: 100%; --row: 100%; }
+[data-icon="snow"] { --icon: 88.8889%; --row: 50%; }
+[data-icon="moon"] { --icon: 100%; --row: 50%; }
 
 /* The menu: a paused game in the same pixel type and paper as the speech bubbles. */
 .clearing .clearing__menu-button {
@@ -427,7 +432,7 @@ dialog.clearing {
 .clearing__grid canvas { display: block; width: 3.25rem; height: 3.25rem; image-rendering: pixelated; }
 .clearing__grid .field-icon { width: 2.25rem; height: 2.25rem; }
 .clearing__friend {
-  --columns: 45;
+  --columns: 50;
   display: block; width: 3.25rem; height: 3.25rem; image-rendering: pixelated;
   background: url("visitors.png") calc(100% * var(--portrait) / (var(--columns) - 1)) 0 / calc(100% * var(--columns)) 400% no-repeat;
 }
