@@ -3,6 +3,11 @@ title: "Digital garden"
 url: https://raskell.io/notes/digital-garden/
 author: Raffael Schneider
 date: 2026-12-12
+revisions:
+  - date: 2026-12-12
+    note: "Extended: the three layers (kind, category, topic), the promise of the self-portrait pages, why the garden exists (a vetted source about me), facts kept apart from opinions, and choosing page by page what goes public."
+  - date: 2026-12-12
+    note: "Written: the definition, where the term comes from (Bernstein, Caulfield, Critchlow, Hooks, Appleton, Matuschak), four traits, how this site does it, and where it falls short."
 description: "What a digital garden is, where the idea comes from, how this site practises it, and why gardens matter more once agents do the reading."
 tags: [digital-garden, knowledge-management, hypertext, open-web, external-memory, meta]
 ---
