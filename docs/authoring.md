@@ -15,6 +15,7 @@ fields and the recipe for each kind of content are in [`AGENTS.md`](../AGENTS.md
 | A book, paper, or essay you are reading or have read | a work | one `[[works]]` block in `data/reading.toml` |
 | An opinion on a tool, language, or field | a radar entry | one `[[blips]]` block in `data/radar.toml` |
 | A photograph | a photo | `static/gallery/` and one `[[photos]]` block in `data/gallery.toml` |
+| Someone with a site of their own whom you read | a peer | one `[[peers]]` block in `data/peers.toml` |
 | A thing you built | a project or app | `data/projects/<slug>.toml`, listed in a tier |
 
 A note may grow into an article later; link the two. If it fits none of these, it is a new kind of content, which

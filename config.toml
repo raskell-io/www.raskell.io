@@ -100,6 +100,9 @@ gallery = "@/gallery.md"
 gallery_data = "data/gallery.toml"
 radar = "@/radar.md"          # while this page is a draft, the map, search, and the data files leave the radar out
 radar_data = "data/radar.toml"
+peers = "@/peers.md"          # while this page is a draft, the map, the JSON-LD, llms.txt, and peers.opml leave the peers out
+peers_data = "data/peers.toml"
+peers_opml = "peers.opml"
 # Languages: English first (the default, at /), then translations under /<code>/. URLs keep the English
 # names (/zh/about/), because a translation is named after its source file (about.zh.md). Labels and the
 # footer text per language live under [extra.seijaku.i18n.<code>] at the end of this file.
@@ -270,6 +273,16 @@ Raskell 是我在网络上的一角，也是通往我所构建的一切的入口
 """
 
 [extra.seijaku.i18n.zh.labels]
+"1 peer" = "1 位同道"
+"{n} peers" = "{n} 位同道"
+"Subscribe to all (OPML)" = "全部订阅（OPML）"
+"Draft" = "草稿"
+"Blog" = "博客"
+"Garden" = "花园"
+"read since {year}" = "自 {year} 年起阅读"
+"Feed" = "订阅源"
+"Peer" = "同道"
+"Peers" = "同道"
 "Revisions" = "修订记录"
 "1 revision" = "1 次修订"
 "{n} revisions" = "{n} 次修订"
@@ -991,6 +1004,16 @@ Raskell은 웹 위의 제 작은 공간이자, 제가 만드는 모든 것으로
 """
 
 [extra.seijaku.i18n.ko.labels]
+"1 peer" = "동료 1명"
+"{n} peers" = "동료 {n}명"
+"Subscribe to all (OPML)" = "모두 구독(OPML)"
+"Draft" = "초안"
+"Blog" = "블로그"
+"Garden" = "가든"
+"read since {year}" = "{year}년부터 읽음"
+"Feed" = "피드"
+"Peer" = "동료"
+"Peers" = "동료"
 "Revisions" = "개정 이력"
 "1 revision" = "개정 1회"
 "{n} revisions" = "개정 {n}회"

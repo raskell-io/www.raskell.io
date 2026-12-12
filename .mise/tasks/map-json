@@ -16,7 +16,7 @@ raw = json.loads(re.search(r'id="?map-data"?[^>]*>(.*?)</script>', html, re.S).g
 nodes = {n["id"]: n for n in raw["nodes"] if n}
 # What each relation means, subject first. The theme's graph_data.html writes links as [subject, object, relation].
 RELATIONS = {
-    "about": "a page, project, or work is filed under a topic",
+    "about": "a page, project, or work is filed under a topic, or a peer writes about it",
     "broader": "a topic sits under a broader topic",
     "links_to": "a page links to another page in its text",
     "part_of": "a page is a part of a series",
@@ -58,7 +58,7 @@ def markdown(url):
     return m.group(1) + ".md" if m else None
 
 KEEP = ("date", "updated", "minutes", "review_of", "event", "file", "topic_kind", "pages", "slug", "status",
-        "author", "work_kind", "year", "finished", "rating", "works", "image", "taken", "place", "origin")
+        "author", "work_kind", "year", "finished", "rating", "works", "image", "taken", "place", "origin", "peer", "feed")
 out_nodes = []
 for n in nodes.values():
     if not degree.get(n["id"]):

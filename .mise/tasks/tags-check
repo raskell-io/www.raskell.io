@@ -11,6 +11,9 @@ The topic vocabulary in data/tags.toml is the source of truth for tags. This rep
     metadata, or an unknown topic, page, or work (an error).
   - the radar (data/radar.toml): fields, sectors, rings, topics, evidence, and moves (an error); once its page is
     published also a missing take or evidence, an open question, or more than ten blips in a sector.
+  - peers (data/peers.toml): id, name, url (https), kind (garden, blog, site), topics from the vocabulary, a note,
+    known XFN values, a unique id (an error); a note still starting with TODO on an entry that is not a draft
+    (an error).
 Exit status 1 when there is an error, so CI or a pre-commit hook can use it.
   - translations of the vocabulary (data/tags.<lang>.toml) with slugs it does not define (an error),
     and topics they do not translate yet (a note).
@@ -168,6 +171,41 @@ if os.path.exists("data/gallery.toml"):
         for p in problems:
             errors += 1
             print("gallery %-24s %s" % (pid, p))
+
+# Peers (data/peers.toml): people with a site of their own, shown on /peers/, on the map, in llms.txt and peers.opml.
+XFN = {"friend", "acquaintance", "contact", "met", "co-worker", "colleague", "co-resident", "neighbor", "child",
+       "parent", "sibling", "spouse", "kin", "muse", "crush", "date", "sweetheart", "me"}
+if os.path.exists("data/peers.toml"):
+    ids = set()
+    for block in re.split(r"^\[\[peers\]\]\s*$", open("data/peers.toml").read(), flags=re.M)[1:]:
+        field = lambda k: (re.search(r'^%s\s*=\s*"([^"]*)"' % k, block, re.M) or [None, None])[1]
+        qid = field("id") or "?"
+        draft = re.search(r"^draft\s*=\s*true", block, re.M)
+        m = re.search(r"^topics\s*=\s*\[(.*?)\]", block, re.M)
+        for tg in re.findall(r'"([^"]+)"', m.group(1)) if m else []:
+            used.setdefault(tg, []).append("data/peers.toml (%s)" % qid)
+        problems = ["missing %s" % k for k in ("id", "name", "url", "kind", "note") if not field(k)]
+        if not m:
+            problems.append("missing topics")
+        if field("url") and not field("url").startswith("https://"):
+            problems.append("url is not https")
+        if field("feed") and not re.match(r"^https?://", field("feed")):
+            problems.append("feed is not a URL")
+        if field("kind") and field("kind") not in ("garden", "blog", "site"):
+            problems.append("kind %s is not garden, blog, or site" % field("kind"))
+        for r in (field("xfn") or "").split():
+            if r not in XFN:
+                problems.append("unknown XFN value %s" % r)
+        if field("since") and not re.match(r"^\d{4}$", field("since")):
+            problems.append("since is not a year")
+        if not draft and (field("note") or "").startswith("TODO"):
+            problems.append("note still says TODO")
+        if qid in ids:
+            problems.append("duplicate id")
+        ids.add(qid)
+        for p in problems:
+            errors += 1
+            print("peer %-27s %s" % (qid, p))
 
 # The radar (data/radar.toml): fields, known sectors, rings, topics and pages. Once content/radar.md is published, an
 # entry also needs evidence where the ring asks for it, and nothing left to confirm.

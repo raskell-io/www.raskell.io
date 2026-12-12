@@ -129,6 +129,15 @@
       "jobTitle": {{ config.extra.job_title | json_encode | safe }},
       {%- endif %}
       "url": {{ base | json_encode | safe }},
+      {#- knows: peers from data/peers.toml whose xfn says I know them (friend, acquaintance, contact, colleague,
+          co-worker, met); not while the peers page or the entry is a draft, except under `zola serve`. #}
+      {%- set_global knows = [] %}{% set kpage = config.extra.seijaku.peers | default(value="") %}
+      {%- if kpage %}{% set kprev = config.mode | default(value="build") == "serve" %}{% set kfile = kpage | replace(from="@/", to="content/") %}{% set ksrc = load_data(path=kfile, format="plain", required=false) %}
+      {%- if ksrc and (kprev or not ksrc is containing("draft = true")) %}{% set kd = load_data(path=config.extra.seijaku.peers_data | default(value="data/peers.toml"), required=false) %}
+      {%- if kd and kd.peers %}{% for pr in kd.peers %}{% if (kprev or not pr.draft) and pr.xfn %}{% set_global kk = false %}{% set kparts = pr.xfn | split(pat=" ") %}{% for r in ["friend", "acquaintance", "contact", "colleague", "co-worker", "met"] %}{% if r in kparts %}{% set_global kk = true %}{% endif %}{% endfor %}{% if kk %}{% set_global knows = knows | concat(with=pr) %}{% endif %}{% endif %}{% endfor %}{% endif %}{% endif %}{% endif %}
+      {%- if knows | length > 0 %}
+      "knows": [{% for pr in knows %}{ "@type": "Person", "name": {{ pr.name | json_encode | safe }}, "url": {{ pr.url | json_encode | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}],
+      {%- endif %}
       "sameAs": {{ socials | json_encode | safe }}
     }
     {%- if page is defined and page.date and (psec == "articles" or psec == "notes") %},

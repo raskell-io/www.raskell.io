@@ -1,0 +1,34 @@
+# Peers: people who build on the web the way I try to, with a site of their own, their own source, and their thinking
+# in public. Some of them I know well; all of them I read. Shown on /peers/ (theme `peers.html`), as person nodes on
+# the map joined to their topics, in llms.txt, as an OPML subscription list at /peers.opml, and, for the ones I know
+# personally, as `knows` on the Person in the JSON-LD.
+#
+# One [[peers]] block per person:
+#   id        slug, unique (usually the name, slugified)
+#   name      as they write it themselves
+#   url       their site, the address they want listed
+#   feed      their RSS or Atom feed, if they have one (goes into /peers.opml)
+#   kind      "garden" (a digital garden), "blog" (dated posts), or "site" (a personal site of another shape);
+#             what the site is, in their own terms, not mine
+#   topics    from data/tags.toml: what they write about, the subjects that join them to the rest of the garden
+#   note      one line in my words: why I read them. Opinion, marked as mine by being mine; nothing they would not
+#             recognise. No private details, nothing about how we know each other unless we both want it here.
+#   xfn       optional, the XFN relation on links to their site: "friend met", "acquaintance met", "colleague", ...
+#             (https://gmpg.org/xfn/11). Any of friend, acquaintance, contact, colleague, co-worker, or met also
+#             puts them in the JSON-LD as someone I know. Leave it out for a peer I read but have not met.
+#   since     optional, the year I started reading them
+#   draft     optional, true keeps the entry off every page and file (the local preview shows it, marked as a draft)
+#
+# Before an entry goes public: ask the person, and let them read their line.
+# A portrait, as everywhere on the site, is static/images/people/<slug of the name>.avif (80x80, no metadata).
+
+[[peers]]
+id = "ralfe-poisson"
+name = "Ralfe Poisson"
+url = "https://www.ralfepoisson.com/"
+feed = "https://www.ralfepoisson.com/index.php/feed/"
+kind = "blog"
+topics = ["enterprise-architecture", "machine-learning", "psychology", "medicine", "physics"]
+note = "TODO (Raffael): one line on why you read him."
+xfn = "friend met"
+draft = true
