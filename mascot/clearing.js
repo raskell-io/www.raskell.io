@@ -21,18 +21,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const almanac = room.querySelector(".clearing__almanac");
   const animal = dialog.querySelector(".clearing__animal");
   const actor = new window.RaskellMascot(animal.querySelector("canvas"), "tanuki");
-  const actions = dialog.querySelector(".clearing__actions");
   const choices = dialog.querySelector(".clearing__choices");
   const patches = dialog.querySelector(".clearing__patches");
   const tools = dialog.querySelector(".clearing__tools");
   const control = name => dialog.querySelector(`[data-care="${name}"]`);
-  const guess = control("guess"), nap = control("nap"), hint = control("hint"), back = control("back");
-  const exit = dialog.querySelector(".clearing__exit");
-  const journal = dialog.querySelector(".clearing__album");
-  const album = journal.querySelector("ol");
-  const albumNote = journal.querySelector(".clearing__album-note");
+  const hint = control("hint"), back = control("back");
+  const menu = room.querySelector(".clearing__menu");
+  const menuButton = room.querySelector(".clearing__menu-button");
+  const news = menuButton.querySelector(".clearing__news");
+  const shelfTabs = Array.from(menu.querySelectorAll("[data-shelf]"));
+  const shelf = menu.querySelector(".clearing__shelf");
+  const shelfNote = menu.querySelector(".clearing__shelf-note");
+  const entry = menu.querySelector(".clearing__entry");
+  const headerPanels = Array.from(room.querySelectorAll(".clearing__header details"));
+  // Everything behind the paused menu. The menu itself sits outside these.
+  const behind = [".clearing__header", ".clearing__scene", ".clearing__controls"].map(s => room.querySelector(s));
   const meter = dialog.querySelector("meter");
-  const berriesLabel = dialog.querySelector(".clearing__berries span");
   const messages = dialog.querySelector(".clearing__messages");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const found = new Set();
@@ -45,6 +49,44 @@ document.addEventListener("DOMContentLoaded", () => {
   let sleeping = false;
   let turn = 0, visit = 0;
   let ownsFullscreen = false, restoring = false, saveQueued = false;
+  let currentShelf = "disguises", watch = 0;
+  // The album: what was found, heard and seen. It only grows, and it is kept in the visit save.
+  const codex = { items: new Set(), friends: new Set(), thoughts: new Set(), moods: new Set(), stickers: {} };
+  const moods = {
+    heart: "Fond", spark: "Inspired", wonder: "Curious", sleep: "Sleepy", steam: "Simmering", glow: "Brave",
+    drop: "Sociable", still: "Patient", breeze: "Restless", page: "Bookish", wink: "Sly", gear: "Methodical"
+  };
+  // A sticker comes only with the real conditions: every almanac setting on Automatic.
+  const stickers = [
+    { id: "spring", name: "Plum blossom", icon: "plum", hint: "Comes in spring.", season: "Spring" },
+    { id: "summer", name: "Summer berries", icon: "berry", hint: "Comes in summer.", season: "Summer" },
+    { id: "autumn", name: "Ripe persimmon", icon: "persimmon", hint: "Comes in autumn.", season: "Autumn" },
+    { id: "winter", name: "Winter yuzu", icon: "yuzu", hint: "Comes in winter.", season: "Winter" },
+    { id: "clear", name: "Blue sky", icon: "glow", hint: "Comes on a clear day.", weather: "Clear" },
+    { id: "mist", name: "Mist on the ridge", icon: "breeze", hint: "Comes with the mist.", weather: "Mist" },
+    { id: "rain", name: "Rain on the leaves", icon: "drop", hint: "Comes with the rain.", weather: "Light rain" },
+    { id: "snow", name: "First snow", icon: "snow", hint: "Comes with the snow.", weather: "Snow" },
+    { id: "dawn", name: "Early riser", icon: "spark", hint: "Comes at dawn.", period: ["Dawn"] },
+    { id: "noon", name: "Midday nap", icon: "sleep", hint: "Comes at noon.", period: ["Noon"] },
+    { id: "dusk", name: "Evening story", icon: "page", hint: "Comes in the evening.", period: ["Evening", "Dusk"] },
+    { id: "night", name: "Night noises", icon: "wonder", hint: "Comes on a dark night.", period: ["Night"] },
+    { id: "moon", name: "Moon viewing", icon: "moon", hint: "Comes under a bright moon.", period: ["Moonlit night"] },
+    { id: "spring-rain", name: "Spring rain", icon: "drop", hint: "Comes with rain in spring.", season: "Spring", weather: "Light rain" },
+    { id: "autumn-mist", name: "Autumn mist", icon: "broad", hint: "Comes with mist in autumn.", season: "Autumn", weather: "Mist" },
+    { id: "summer-stars", name: "Summer stars", icon: "spark", hint: "Comes on a clear summer night.", season: "Summer", weather: "Clear", period: ["Night", "Moonlit night"] },
+    { id: "snow-moon", name: "Snow by moonlight", icon: "moon", hint: "Comes with snow under a bright moon.", weather: "Snow", period: ["Moonlit night"] }
+  ];
+
+  const field = new window.RaskellField(room, {
+    T, remember, message: showMessage, activity: setActivity, leave: leaveActivity,
+    round: beginRound, rest, feed, conditions: world.conditions,
+    currentForm: () => target || actor.data?.forms[actor.formIndex],
+    wake() { if (sleeping || actor.asleep) rest(); },
+    berries: () => berries, addBerries(n) { berries += n; saveSupplies(); },
+    heard, collect
+  });
+  const { names: itemNames, friends: guests, thoughts: musings, voices } = field.catalogue;
+  const sayings = new Set([...musings.map(m => m[1]), ...Object.values(voices).flatMap(v => v.slice(2))]);
 
   function showMessage(text) {
     remember();
@@ -79,40 +121,177 @@ document.addEventListener("DOMContentLoaded", () => {
     current.animate([{ opacity: 0, transform: "translateY(.45em)" }, { opacity: 1, transform: "none" }], timing);
   }
 
-  function updateAlbum() {
-    const focused = document.activeElement?.dataset.replay;
-    album.replaceChildren();
-    for (const [id, [name]] of Object.entries(forms)) {
+  function refreshAlbum() {
+    for (const id of Object.keys(forms)) {
       try { if (localStorage.getItem(storageKey + id) === "1") found.add(id); } catch {}
-      const slot = document.createElement("li");
-      if (found.has(id) && actor.data) {
-        const clip = actor.data.clips["costume-" + id];
-        const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = actor.data.size;
-        canvas.setAttribute("aria-hidden", "true");
-        actor.paint(canvas.getContext("2d"), clip.sheet, clip.frames[0]);
-        const button = document.createElement("button");
-        button.type = "button";
-        button.dataset.replay = id;
-        button.setAttribute("aria-label", T("Try on {name}").replace("{name}", T(name)));
-        button.append(canvas, T(name));
-        slot.append(button);
-      } else {
-        slot.textContent = found.has(id) ? T(name) : "?";
-        slot.setAttribute("aria-label", found.has(id) ? T(name) : T("Undiscovered disguise"));
-      }
-      album.append(slot);
     }
-    dialog.querySelector(".clearing__total").textContent = found.size + " / " + album.children.length;
-    updateAlbumControls();
-    if (focused) album.querySelector(`[data-replay="${focused}"]:enabled`)?.focus();
+    if (!menu.hidden) drawShelf();
   }
 
-  function updateAlbumControls() {
-    const busy = ["guess", "forage"].includes(room.dataset.activity);
-    for (const btn of album.querySelectorAll("button")) btn.disabled = busy;
-    albumNote.textContent = T(!found.size ? "Guess a disguise to add it here." :
-      busy ? "Disguises you have found." : "Choose a disguise to try it on again.");
+  function today() {
+    const d = new Date(), pad = n => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function longDate(day) {
+    try { return new Intl.DateTimeFormat(document.documentElement.lang || undefined, { dateStyle: "medium" }).format(new Date(day + "T12:00")); }
+    catch { return day; }
+  }
+  function markNew() {
+    news.hidden = !menu.hidden;
+    menuButton.title = news.hidden ? "" : T("Something new in the album");
+  }
+  function heard(icon, line) {
+    let changed = false;
+    if (Object.hasOwn(moods, icon) && !codex.moods.has(icon)) { codex.moods.add(icon); changed = true; }
+    if (line && sayings.has(line) && !codex.thoughts.has(line)) { codex.thoughts.add(line); changed = true; }
+    if (changed) { markNew(); remember(); if (currentShelf === "thoughts" && !menu.hidden) drawShelf(); }
+  }
+  function collect(kind, id) {
+    if (codex[kind].has(id)) return;
+    codex[kind].add(id);
+    markNew();
+    remember();
+  }
+  function notice() {
+    const scene = world.conditions();
+    if (!scene || restoring || !dialog.open) return;
+    if (!Array.from(almanac.querySelectorAll("select")).every(select => select.value === "Automatic")) return;
+    const fresh = stickers.filter(s => !codex.stickers[s.id] && (!s.season || s.season === scene.season) &&
+      (!s.weather || s.weather === scene.weather) && (!s.period || s.period.includes(scene.period)));
+    if (!fresh.length) return;
+    for (const s of fresh) codex.stickers[s.id] = today();
+    showMessage(T("New sticker: {name}").replace("{name}", fresh.map(s => T(s.name)).join(", ")));
+    markNew();
+    if (!menu.hidden && currentShelf === "stickers") drawShelf();
+  }
+
+  // One slot of a shelf: a picture and a name when found, a question mark before.
+  function slot(known, label, detail, picture, extra = {}) {
+    const li = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.detail = detail;
+    Object.assign(button.dataset, extra);
+    if (known) {
+      if (picture) button.append(picture);
+      const name = document.createElement("span");
+      name.textContent = label;
+      button.append(name);
+    } else {
+      li.className = "clearing__unknown";
+      button.textContent = "?";
+      button.setAttribute("aria-label", T("Not found yet") + ". " + detail);
+    }
+    li.append(button);
+    return li;
+  }
+  function icon(id, kind = "field-icon") {
+    const i = document.createElement("i");
+    i.className = kind;
+    i.dataset.icon = id;
+    i.setAttribute("aria-hidden", "true");
+    return i;
+  }
+  function list(items, className = "") {
+    const ol = document.createElement("ol");
+    ol.className = "clearing__grid " + className;
+    ol.append(...items);
+    return ol;
+  }
+  function heading(text) {
+    const h = document.createElement("h5");
+    h.textContent = text;
+    return h;
+  }
+
+  const totals = {
+    disguises: () => [found.size, Object.keys(forms).length],
+    stickers: () => [Object.keys(codex.stickers).filter(id => stickers.some(s => s.id === id)).length, stickers.length],
+    finds: () => [codex.items.size + codex.friends.size, Object.keys(itemNames).length + Object.keys(guests).length],
+    thoughts: () => [codex.thoughts.size + codex.moods.size, sayings.size + Object.keys(moods).length]
+  };
+
+  function drawShelf(name = currentShelf) {
+    currentShelf = name;
+    const focused = shelf.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+    for (const tab of shelfTabs) {
+      const [have, all] = totals[tab.dataset.shelf]();
+      tab.setAttribute("aria-selected", String(tab.dataset.shelf === name));
+      tab.tabIndex = tab.dataset.shelf === name ? 0 : -1;
+      tab.querySelector("small").textContent = have + "/" + all;
+    }
+    shelf.dataset.shelf = name;
+    shelf.replaceChildren();
+    entry.textContent = "";
+    const busy = ["guess", "forage", "visit"].includes(room.dataset.activity);
+    if (name === "disguises") {
+      shelfNote.textContent = T(!found.size ? "Guess a disguise to add it here." :
+        busy ? "Disguises you have found." : "Choose a disguise to try it on again.");
+      shelf.append(list(Object.entries(forms).map(([id, [label, clue]]) => {
+        let picture = null;
+        if (found.has(id) && actor.data) {
+          const clip = actor.data.clips["costume-" + id];
+          picture = document.createElement("canvas");
+          picture.width = picture.height = actor.data.size;
+          picture.setAttribute("aria-hidden", "true");
+          actor.paint(picture.getContext("2d"), clip.sheet, clip.frames[0]);
+        }
+        const li = slot(found.has(id), T(label), found.has(id) ? T(clue) : T("Undiscovered disguise"), picture, { key: id });
+        const button = li.firstElementChild;
+        if (found.has(id)) {
+          button.dataset.replay = id;
+          button.disabled = busy;
+          button.setAttribute("aria-label", T("Try on {name}").replace("{name}", T(label)));
+        }
+        return li;
+      }), "clearing__grid--disguises"));
+    } else if (name === "stickers") {
+      const manual = !Array.from(almanac.querySelectorAll("select")).every(select => select.value === "Automatic");
+      shelfNote.textContent = T(manual ? "Stickers only come while the almanac is on Automatic." :
+        "Stickers come with the real season, hour and weather. Come back at another time.");
+      shelf.append(list(stickers.map(s => {
+        const day = codex.stickers[s.id];
+        let picture = null;
+        if (day) {
+          picture = document.createElement("span");
+          picture.className = "clearing__sticker";
+          picture.dataset.tint = s.id;
+          picture.append(icon(s.icon));
+        }
+        return slot(!!day, T(s.name), day ? T("Found on {date}").replace("{date}", longDate(day)) : T(s.hint), picture, { key: s.id });
+      }), "clearing__grid--stickers"));
+    } else if (name === "finds") {
+      shelfNote.textContent = T("Fruit and leaves you picked up, and friends who came to visit.");
+      shelf.append(heading(T("Pouch finds")), list(Object.entries(itemNames).map(([id, label]) =>
+        slot(codex.items.has(id), T(label), codex.items.has(id) ? T(label) : T("Something to pick up in the clearing."), icon(id), { key: id }))));
+      shelf.append(heading(T("Friends")), list(Object.entries(guests).map(([id, guest]) => {
+        const picture = document.createElement("i");
+        picture.className = "clearing__friend";
+        picture.dataset.friend = id;
+        picture.setAttribute("aria-hidden", "true");
+        return slot(codex.friends.has(id), T(guest.name), codex.friends.has(id) ? T(guest.hello) : T("Someone who lives beyond the rustling bush."), picture, { key: id });
+      })));
+    } else {
+      shelfNote.textContent = T("How the tanuki felt, and what it said.");
+      shelf.append(heading(T("Moods")), list(Object.entries(moods).map(([id, label]) =>
+        slot(codex.moods.has(id), T(label), codex.moods.has(id) ? T(label) : T("A mood you have not seen yet."), icon(id), { key: id })), "clearing__grid--moods"));
+      const lines = document.createElement("ol");
+      lines.className = "clearing__sayings";
+      const group = (title, entries) => {
+        lines.append(Object.assign(document.createElement("li"), { className: "clearing__saying-group", textContent: title }));
+        for (const [mood, line] of entries) {
+          const li = document.createElement("li");
+          if (codex.thoughts.has(line)) { li.append(icon(mood), document.createTextNode(T(line))); }
+          else { li.className = "clearing__unknown"; li.textContent = "…"; li.setAttribute("aria-label", T("A thought you have not heard yet.")); }
+          lines.append(li);
+        }
+      };
+      group(T("Musings"), musings.map(([mood, line]) => [mood, line]));
+      for (const [id, voice] of Object.entries(voices))
+        group(found.has(id) ? T(forms[id][0]) : T("Undiscovered disguise"), voice.slice(2).map(line => [voice[0], line]));
+      shelf.append(heading(T("Thoughts")), lines);
+    }
+    if (focused) shelf.querySelector(`[data-key="${focused}"]`)?.focus();
   }
 
   function readSupplies() {
@@ -129,7 +308,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function drawSupplies() {
     meter.value = energy;
     meter.setAttribute("aria-valuetext", energy + " / " + capacity);
-    berriesLabel.textContent = berries + " / " + capacity;
+    meter.parentElement.style.setProperty("--energy", energy);
+    meter.parentElement.title = T("Energy") + " · " + energy + " / " + capacity;
+    field.draw();
   }
 
   function saveSupplies() {
@@ -143,24 +324,28 @@ document.addEventListener("DOMContentLoaded", () => {
   function setActivity(activity) {
     ++turn;
     room.dataset.activity = activity;
+    actor.inConversation = activity === "visit";
+    if (actor.inConversation) actor.play("wave");
     target = null;
     actor.holdDisguise = false;
-    animal.disabled = activity !== "care";
-    actions.hidden = activity !== "care";
+    animal.disabled = !["care", "guess", "replay"].includes(activity);
+    field.activity(activity);
     choices.hidden = activity !== "guess";
     choices.replaceChildren();
     patches.hidden = activity !== "forage";
     patches.replaceChildren();
     tools.hidden = activity === "care";
+    room.querySelector(".clearing__commands").hidden = activity === "care" || activity === "visit";
     hint.hidden = true;
-    updateAlbumControls();
+    if (!menu.hidden && currentShelf === "disguises") drawShelf();
     return turn;
   }
 
   function setSleeping(value) {
     sleeping = value;
     room.toggleAttribute("data-resting", value);
-    nap.querySelector("span").textContent = T(value ? "Wake up" : "Take a nap");
+    field.resting(value);
+
     animal.setAttribute("aria-label", T(value ? "Wake up" : "Greet the tanuki"));
   }
 
@@ -187,6 +372,8 @@ document.addEventListener("DOMContentLoaded", () => {
     actor.lastActive = performance.now();
     actor.play("idle");
     actor.disguise(actor.data.forms.indexOf(id), true);
+    field.draw();
+    field.costume(id, room.dataset.activity, true);
   }
 
   function answer(event) {
@@ -202,21 +389,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const id = target, isNew = !found.has(id);
     found.add(id);
     try { localStorage.setItem(storageKey + id, "1"); } catch {}
-    updateAlbum();
+    if (isNew) markNew();
+    refreshAlbum();
     readSupplies();
     energy = Math.max(0, energy - 1);
     saveSupplies();
-    const description = isNew && found.size === album.children.length ? T("You found all nine disguises!") :
+    const description = isNew && found.size === Object.keys(forms).length ? T("You found all nine disguises!") :
       T(isNew ? "{name} joined your album." : "{name}! You guessed it.").replace("{name}", T(forms[id][0]));
-    leaveActivity(description, energy ? guess : control(berries ? "berry" : "forage"));
+    leaveActivity(description, animal);
+    field.costume(id, "replay", true);
   }
 
-  async function beginRound() {
+  async function beginRound(leaf) {
     readSupplies();
     drawSupplies();
     if (!energy) {
       showMessage(T("A berry or a nap will give the tanuki energy to play."));
-      control(berries ? "berry" : "nap").focus();
+      room.querySelector('[data-spot="bed"]').focus();
       return;
     }
     const round = setActivity("guess");
@@ -227,12 +416,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (!dialog.open || turn !== round) return;
     if (!actor.data) {
-      leaveActivity(T("The disguises could not load. Try again."), guess);
+      leaveActivity(T("The disguises could not load. Try again."), animal);
       return;
     }
     const ids = actor.data.forms;
     const missing = ids.filter(id => !found.has(id));
-    target = shuffled(missing.length ? missing : ids.filter(id => id !== lastForm))[0];
+    if (!field.spend(leaf)) {
+      leaveActivity(T("The leaf has already been used."), animal);
+      return;
+    }
+    const familiar = ids.filter(id => found.has(id));
+    const pool = leaf === "broad" ? (missing.length ? missing : ids) : (familiar.length ? familiar : ["stone"]);
+    target = shuffled(pool.length > 1 ? pool.filter(id => id !== lastForm) : pool)[0];
     lastForm = target;
     const others = shuffled(ids.filter(id => id !== target)).slice(0, 2);
     putOn(target);
@@ -256,23 +451,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const forageLabels = {
     leaves: "A patch of folded leaves", flowers: "A patch with white flowers", ripe: "A patch with red berries"
   };
-
-  function forage() {
-    readSupplies();
-    drawSupplies();
-    if (berries >= capacity) {
-      showMessage(T("Your pouch is full. Offer the tanuki a berry."));
-      control("berry").focus();
-      return;
-    }
-    setSleeping(false);
-    setActivity("forage");
-    actor.lastActive = performance.now();
-    actor.play("look");
-    drawPatches(shuffled(Object.keys(forageLabels)));
-    showMessage(T("Find the ripe berries among the leaves."));
-    patches.firstElementChild.focus();
-  }
 
   function drawPatches(plants, missed = []) {
     for (const plant of plants) {
@@ -298,29 +476,21 @@ document.addEventListener("DOMContentLoaded", () => {
     if (berries < capacity) {
       berries++;
       saveSupplies();
-      leaveActivity(T("You tucked a ripe berry into your pouch."), control("berry"));
+      leaveActivity(T("You tucked a ripe berry into your pouch."), animal);
     } else {
       drawSupplies();
-      leaveActivity(T("Your pouch is full. Offer the tanuki a berry."), control("berry"));
+      leaveActivity(T("Your pouch is full. Offer the tanuki a berry."), animal);
     }
   }
 
-  function feed() {
-    readSupplies();
-    if (!berries) {
-      drawSupplies();
-      showMessage(T("Your pouch is empty. Look for berries in the clearing."));
-      control("forage").focus();
-      return;
-    }
+  function feed(id) {
     setSleeping(false);
     actor.lastActive = performance.now();
-    actor.play("feed");
+    actor.play(id === "berry" ? "feed" : "feed-" + id);
     if (!actor.data) actor.load();
-    berries--;
     energy = Math.min(capacity, energy + 1);
     saveSupplies();
-    showMessage(T("The tanuki takes the berry in both paws."));
+    showMessage(T(id === "berry" ? "The tanuki takes the berry in both paws." : "The tanuki eats the fruit, right down to the pip."));
   }
 
   function rest() {
@@ -349,11 +519,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const items = Array.from(activity === "forage" ? patches.children : choices.children);
       const id = button => button.dataset.plant || button.dataset.form;
       window.RaskellClearingSave.save({
-        energy, berries, found: [...found], activity, sleeping, lastForm,
+        field: field.snapshot(), energy, berries, found: [...found], activity, sleeping, lastForm,
         form: activity === "replay" ? actor.data.forms[actor.formIndex] : target,
         items: items.map(id), missed: items.filter(b => b.disabled).map(id), hinted: hint.hidden,
         lang: document.documentElement.lang, messages: Array.from(messages.children, p => p.textContent),
-        almanac: Array.from(almanac.querySelectorAll("select"), select => select.value)
+        almanac: Array.from(almanac.querySelectorAll("select"), select => select.value),
+        codex: { items: [...codex.items], friends: [...codex.friends], thoughts: [...codex.thoughts], moods: [...codex.moods], stickers: { ...codex.stickers } }
       });
     });
   }
@@ -363,7 +534,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const items = Array.isArray(saved?.items) ? saved.items : [];
     const missed = Array.isArray(saved?.missed) ? saved.missed : [];
     const trio = new Set(items).size === 3 && items.length === 3;
-    let caption = T("The tanuki peeks out of the grass.");
+    let caption = T("Pick up a fallen leaf or listen to the rustling bush.");
     if (activity === "guess" && actor.data && trio && items.every(id => Object.hasOwn(forms,id)) && items.includes(saved.form)) {
       setActivity("guess");
       target = saved.form;
@@ -375,6 +546,8 @@ document.addEventListener("DOMContentLoaded", () => {
       setActivity("forage");
       drawPatches(items, missed.filter(id => id !== "ripe"));
       caption = T("Find the ripe berries among the leaves.");
+    } else if (["visit", "debate"].includes(activity) && field.resumeVisit()) {
+      caption = T("The tanuki waves an old friend over.");
     } else if (activity === "replay" && actor.data && found.has(saved.form)) {
       setActivity("replay");
       putOn(saved.form);
@@ -398,10 +571,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (dialog.open) return;
     const currentVisit = ++visit;
     restoring = true;
-    dialog.querySelector(".clearing__commands").inert = true;
+    room.querySelector(".clearing__supplies").inert = true;
+    dialog.querySelector(".clearing__controls").inert = true;
     dialog.querySelector(".clearing__scene").inert = true;
     setSleeping(false);
-    journal.open = almanac.open = false;
+    for (const panel of headerPanels) panel.open = false;
+    closeMenu(false);
     setActivity("care");
     dialog.showModal();
     document.documentElement.classList.add("clearing-open");
@@ -422,6 +597,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (valid(saved.berries)) berries = saved.berries;
       for (const id of saved.found || []) if (Object.hasOwn(forms,id)) found.add(id);
       lastForm = saved.lastForm;
+      const shelves = saved.codex || {};
+      for (const kind of ["items", "friends", "thoughts", "moods"])
+        for (const id of Array.isArray(shelves[kind]) ? shelves[kind] : []) if (typeof id === "string") codex[kind].add(id);
+      for (const [id, day] of Object.entries(shelves.stickers || {}))
+        if (stickers.some(s => s.id === id) && /^\d{4}-\d\d-\d\d$/.test(day) && !codex.stickers[id]) codex.stickers[id] = day;
       almanac.querySelectorAll("select").forEach((select,i) => {
         const value = saved.almanac?.[i];
         if (Array.from(select.options).some(o => o.value === value)) select.value = value;
@@ -432,19 +612,84 @@ document.addEventListener("DOMContentLoaded", () => {
     drawSupplies();
     if (["guess","replay"].includes(saved?.activity) && !actor.data) await actor.load();
     if (!dialog.open || currentVisit !== visit) return;
-    updateAlbum();
+    field.open(saved?.field);
+    refreshAlbum();
     resume(saved);
     restoring = false;
-    if (!saved) remember();
-    dialog.querySelector(".clearing__commands").inert = false;
+    room.querySelector(".clearing__supplies").inert = false;
+    remember();
+    dialog.querySelector(".clearing__controls").inert = false;
     dialog.querySelector(".clearing__scene").inert = false;
-    actor.load()?.then(() => { if (dialog.open && visit === currentVisit) updateAlbum(); });
+    notice();
+    clearInterval(watch);
+    watch = setInterval(notice, 20000);
+    actor.load()?.then(() => { if (dialog.open && visit === currentVisit) refreshAlbum(); });
   }
 
-  almanac.addEventListener("change", remember);
-  almanac.querySelector("[data-now]").addEventListener("click", remember);
+  // The paused menu: resume, the album, the almanac, the manual, and the only way out of the game.
+  function openMenu(page = "album") {
+    if (!menu.hidden || !dialog.open) return;
+    for (const panel of headerPanels) panel.open = false;
+    menu.hidden = false;
+    room.toggleAttribute("data-menu", true);
+    menuButton.setAttribute("aria-expanded", "true");
+    for (const el of behind) el.inert = true;
+    news.hidden = true;
+    menuButton.title = "";
+    showPage(page);
+    menu.querySelector("[data-resume]").focus();
+  }
+  function closeMenu(focus = true) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    room.removeAttribute("data-menu");
+    menuButton.setAttribute("aria-expanded", "false");
+    room.querySelector(".clearing__header").inert = false;
+    if (!restoring) for (const el of behind) el.inert = false;
+    if (focus) menuButton.focus();
+  }
+  function showPage(page) {
+    for (const section of menu.querySelectorAll(".clearing__page")) section.hidden = section.dataset.page !== page;
+    for (const button of menu.querySelectorAll(".clearing__menu-nav [data-page]"))
+      button.setAttribute("aria-current", String(button.dataset.page === page));
+    if (page === "album") drawShelf();
+  }
+
+  almanac.addEventListener("change", () => { remember(); notice(); });
+  almanac.querySelector("[data-now]").addEventListener("click", () => { remember(); notice(); });
+  menuButton.addEventListener("click", () => openMenu());
+  menu.addEventListener("click", event => {
+    if (event.target === menu) return closeMenu();
+    const button = event.target.closest("button");
+    if (!button || !menu.contains(button)) return;
+    if (button.hasAttribute("data-resume")) closeMenu();
+    else if (button.hasAttribute("data-quit")) dialog.close();
+    else if (button.dataset.page && button.closest(".clearing__menu-nav")) showPage(button.dataset.page);
+    else if (button.dataset.shelf) { drawShelf(button.dataset.shelf); button.focus(); }
+    else if (button.dataset.replay && !button.disabled) {
+      const id = button.dataset.replay;
+      closeMenu(false);
+      setActivity("replay");
+      putOn(id);
+      showMessage(T(forms[id][1]));
+      back.focus();
+    } else if (button.dataset.detail) entry.textContent = button.dataset.detail;
+  });
+  menu.addEventListener("focusin", event => {
+    const detail = event.target.closest?.("[data-detail]")?.dataset.detail;
+    if (detail) entry.textContent = detail;
+  });
+  // Arrow keys move between the album's shelves, as in any tab list.
+  menu.querySelector(".clearing__shelves").addEventListener("keydown", event => {
+    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const i = shelfTabs.findIndex(tab => tab.dataset.shelf === currentShelf);
+    const next = shelfTabs[(i + step + shelfTabs.length) % shelfTabs.length];
+    drawShelf(next.dataset.shelf);
+    next.focus();
+  });
   choices.addEventListener("click", answer);
-  control("forage").addEventListener("click", forage);
   patches.addEventListener("click", harvest);
   hint.addEventListener("click", () => {
     if (!target) return;
@@ -454,46 +699,40 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   back.addEventListener("click", () => {
     const activity = room.dataset.activity;
-    leaveActivity(T("The tanuki peeks out of the grass."), activity === "replay" ? journal.querySelector("summary") :
-      activity === "forage" ? control("forage") : guess);
-  });
-  album.addEventListener("click", event => {
-    const entry = event.target.closest("button[data-replay]");
-    if (!entry || entry.disabled) return;
-    const id = entry.dataset.replay;
-    journal.open = false;
-    setActivity("replay");
-    putOn(id);
-    showMessage(T(forms[id][1]));
-    back.focus();
+    if (activity === "visit") return field.leaveVisit();
+    leaveActivity(T("The tanuki peeks out of the grass."), activity === "replay" ? menuButton : animal);
   });
   animal.addEventListener("click", () => {
-    if (sleeping || actor.asleep) return rest();
+    const mode = room.dataset.activity;
+    if (mode === "guess" || mode === "replay") {
+      field.costume(target || actor.data?.forms[actor.formIndex], mode);
+      return;
+    }
+    if (field.offer()) return;
+    if (sleeping || actor.asleep) { rest(); field.react("heart"); return; }
     actor.lastActive = performance.now();
     actor.play("wave");
+    field.greet();
     showMessage(T("The tanuki raises a paw to greet you."));
   });
-  guess.addEventListener("click", beginRound);
-  actions.querySelector('[data-care="berry"]').addEventListener("click", feed);
-  nap.addEventListener("click", rest);
   launch.hidden = false;
   launch.addEventListener("click", () => openRoom(true));
-  exit.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
-    if (journal.open && !journal.contains(event.target)) journal.open = false;
-    if (almanac.open && !almanac.contains(event.target)) almanac.open = false;
+    for (const panel of headerPanels) {
+      if (panel.open && !panel.contains(event.target)) panel.open = false;
+    }
   });
+  // Escape never ends the game: it closes what is open, steps back, or pauses. Quit is in the menu.
   function dismissActivity(event) {
     if (!event.cancelable) return;
-    const book = journal.open ? journal : almanac.open ? almanac : null;
-    if (book) {
-      event.preventDefault();
-      book.open = false;
-      book.querySelector("summary").focus();
-    } else if (room.dataset.activity !== "care") {
-      event.preventDefault();
-      back.click();
-    }
+    event.preventDefault();
+    const panel = headerPanels.find(item => item.open);
+    if (panel) {
+      panel.open = false;
+      panel.querySelector("summary").focus();
+    } else if (!menu.hidden) closeMenu();
+    else if (room.dataset.activity !== "care") back.click();
+    else openMenu();
   }
   dialog.addEventListener("cancel", dismissActivity);
   document.addEventListener("fullscreenchange", () => {
@@ -506,8 +745,11 @@ document.addEventListener("DOMContentLoaded", () => {
   dialog.addEventListener("close", () => {
     ++visit;
     ++turn;
+    clearInterval(watch);
+    closeMenu(false);
     actor.stop();
     world.stop();
+    field.close();
     document.documentElement.classList.remove("clearing-open");
     if (ownsFullscreen) leaveNative();
     ownsFullscreen = false;
@@ -526,7 +768,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (event.key === null || event.key.startsWith(storageKey)) {
       found.clear();
-      if (dialog.open) updateAlbum();
+      if (dialog.open) refreshAlbum();
     }
   });
   followLink();

@@ -4,6 +4,17 @@ window.RaskellLandscape = function (room) {
   const ctx = canvas.getContext("2d");
   const stage = room.querySelector(".clearing__scene");
   const animal = stage.querySelector(".clearing__animal");
+  // The ridge and its weather share a camera. The near path uses the tanuki's pixel grid.
+  const near = room.querySelector(".clearing__near");
+  const front = near.getContext("2d");
+  const skyWeather = room.querySelector(".clearing__weather");
+  const air = skyWeather.getContext("2d");
+  const objects = new Image();
+  const sprites = document.createElement("canvas");
+  sprites.height = 32;
+  const ink = sprites.getContext("2d", { willReadFrequently: true });
+  const spots = Object.fromEntries(Array.from(stage.querySelectorAll("[data-spot]"), el => [el.dataset.spot, el]));
+  const itemTiles = { berry: 4, plum: 5, persimmon: 6, yuzu: 7, leaf: 8, broad: 9 };
   const groundHeight = 44;
   const pathRow = 23;
   const terrain = document.createElement("canvas");
@@ -13,6 +24,7 @@ window.RaskellLandscape = function (room) {
   const atlas = new Image();
   const panel = room.querySelector(".clearing__almanac");
   const controls = panel.querySelectorAll("select");
+  const look = panel.querySelector("[data-look]");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const seasons = ["Spring", "Summer", "Autumn", "Winter"];
   const T = (s) => window.SEIJAKU_I18N?.[s] || s;
@@ -71,34 +83,123 @@ window.RaskellLandscape = function (room) {
     stamp = "",
     ground,
     scene;
+  let camera, viewpoint = null, drag = null, blockClick = false;
+
+  function showView(fraction) {
+    // The ridge may occupy only part of the canvas. Stop at its painted edges.
+    const crop = camera.left + fraction * camera.travel;
+    canvas.parentElement.style.setProperty("--camera-x", (camera.overflow ? 100 * crop / camera.overflow : 50) + "%");
+    look.value = Math.round(100 * fraction);
+  }
+  function turnTo(fraction) {
+    viewpoint = Math.max(0, Math.min(1, fraction));
+    showView(viewpoint);
+  }
+  function endDrag() {
+    if (drag && stage.hasPointerCapture(drag.id)) stage.releasePointerCapture(drag.id);
+    drag = null;
+    stage.removeAttribute("data-dragging");
+  }
+  stage.addEventListener("pointerdown", event => {
+    if (!event.isPrimary) { endDrag(); return; }
+    blockClick = false;
+    if (!active || !camera?.travel || event.button !== 0 || event.target.closest(".clearing__speech")) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, moving: false };
+  });
+  stage.addEventListener("pointermove", event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    if (!drag.moving) {
+      const dy = event.clientY - drag.y;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      if (Math.abs(dx) <= Math.abs(dy)) { endDrag(); return; }
+      drag.moving = blockClick = true;
+      stage.setPointerCapture(event.pointerId);
+      stage.setAttribute("data-dragging", "");
+    }
+    turnTo((viewpoint ?? camera.home) - dx / camera.travel);
+    drag.x = event.clientX;
+  });
+  function finishPointer(event) {
+    if (drag?.id === event.pointerId) endDrag();
+  }
+  stage.addEventListener("pointerup", finishPointer);
+  stage.addEventListener("pointercancel", finishPointer);
+  stage.addEventListener("lostpointercapture", event => {
+    if (event.target === stage) finishPointer(event);
+  });
+  stage.addEventListener("pointerleave", event => {
+    if (!drag?.moving) finishPointer(event);
+  });
+  stage.addEventListener("click", event => {
+    if (!blockClick || event.detail === 0) return;
+    blockClick = false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+  look.addEventListener("input", () => turnTo(look.valueAsNumber / 100));
+
   function placeGround() {
     const view = canvas.getBoundingClientRect();
     if (!view.width || !view.height || !animal.offsetWidth) return;
     const stageBox = stage.getBoundingClientRect();
-    // Invert the backdrop's CSS cover crop so the near ground follows the standing
-    // paws even when the phone rotates or the controls wrap onto another line.
     const scale = Math.max(view.width / canvas.width, view.height / canvas.height);
-    const [px, py] = getComputedStyle(canvas).objectPosition.split(" ").map(parseFloat);
-    const cropX = (canvas.width * scale - view.width) * px / 100;
-    const cropY = (canvas.height * scale - view.height) * py / 100;
+    const home = parseFloat(getComputedStyle(canvas).getPropertyValue("--viewpoint") || "50%") / 100;
     const center = stageBox.left - view.left + animal.offsetLeft + animal.offsetWidth / 2;
     const feet = stageBox.top - view.top + animal.offsetTop + animal.offsetHeight * 44 / 48;
-    const width = Math.max(2 * Math.max(center, view.width - center), animal.offsetWidth * 3.2);
-    const pixel = Math.min(width / terrain.width, animal.offsetHeight / 48);
-    const pawY = Math.round((cropY + feet) / scale);
-    const groundPixel = pixel / scale;
-    // Leave the torii and the first terrace above the near grass in portrait.
+    const unit = animal.offsetWidth / 48;
+    room.style.setProperty("--field-pixel", unit + "px");
+    const originX = (center % unit) - unit;
+    const originY = (feet % unit) - unit;
+    const columns = Math.ceil((view.width - originX) / unit);
+    const rows = Math.ceil((view.height - originY) / unit);
+    if (near.width !== columns) near.width = columns;
+    if (near.height !== rows) near.height = rows;
+    Object.assign(near.style, { left: originX + "px", top: originY + "px", width: columns * unit + "px", height: rows * unit + "px" });
+    const x = Math.round((center - originX) / unit);
+    const y = Math.round((feet - originY) / unit);
+    const den = Math.max(15, Math.min(46, Math.round(stageBox.width * .32 / unit), Math.floor(columns / 2) - 13));
+    const chat = Math.min(22, Math.round(columns * .20));
+    stage.style.setProperty("--bed-x", den * unit + "px");
+    stage.style.setProperty("--social-x", -chat * unit + "px");
     const distance = Math.min(1, Math.max(view.width / (canvas.width * scale),
-      (feet - pathRow * pixel) / (67 * scale)));
+      (feet - pathRow * unit) / (67 * scale)));
+    const ridgeX = (1 - distance) * canvas.width * home;
+    const overflow = Math.max(0, canvas.width * scale - view.width);
+    const travel = canvas.width * scale * distance - view.width;
+    camera = { home, left: ridgeX * scale, overflow, travel: travel > 1 ? travel : 0 };
+    look.parentElement.hidden = !camera.travel;
+    stage.toggleAttribute("data-can-pan", Boolean(camera.travel));
+    if (!camera.travel) endDrag();
+    showView(viewpoint ?? home);
     ground = {
-      left: Math.floor((cropX + center - width / 2) / scale),
-      width: Math.ceil(width / scale) + 1,
-      top: Math.round(pawY - pathRow * groundPixel),
-      pixel: groundPixel,
-      distance,
-      ridgeX: (1 - distance) * canvas.width * px / 100,
+      x, y, den, chat, unit, distance, ridgeX,
+      stageX: (stageBox.left - view.left - originX) / unit,
+      stageBottom: (stageBox.bottom - view.top - originY) / unit
+    };
+    positionSpots();
+  }
+
+  function anchors() {
+    const { x, y, den } = ground;
+    const drift = el => [0, 2, -2][Number(el.dataset.place)] || 0;
+    return {
+      bush: [x - den, y - 5, 23, 14], bed: [x + den, y + 1, 25, 10],
+      fruit: [x - Math.round(den * .70) + drift(spots.fruit), y + 5, 8, 8],
+      leaf: [x + Math.round(den * .61) + drift(spots.leaf), y + 6, 10, 9]
     };
   }
+  function positionSpots() {
+    if (!ground) return;
+    const { unit, stageX, stageBottom } = ground;
+    for (const [id, [x, y, w, h]] of Object.entries(anchors())) {
+      Object.assign(spots[id].style, {
+        left: (x - stageX) * unit + "px", bottom: (stageBottom - y) * unit + Math.min(0, (h * unit - 44) / 2) + "px",
+        width: w * unit + "px", height: h * unit + "px"
+      });
+    }
+  }
+
   function prepare(now) {
     const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
     const hour = now.getHours() + now.getMinutes() / 60;
@@ -164,26 +265,43 @@ window.RaskellLandscape = function (room) {
       dawn,
       sunset,
     };
-    panel.querySelector(".clearing__conditions").textContent = [season, period, weather].map(T).join(" · ");
+    room.querySelector(".clearing__conditions").textContent = [season, period, weather].map(T).join(" · ");
     room.style.setProperty("--daylight", Math.min(1, 0.69 + 0.34 * tones[7]).toFixed(2));
     if (!atlas.naturalWidth || !land) return;
     land.clearRect(0, 0, terrain.width, terrain.height);
     land.drawImage(atlas, 0, index * 112, 200, 112, 0, 0, 200, 112);
     land.drawImage(atlas, 0, seasons.length * 112 + index * groundHeight, 200, groundHeight, 0, 112, 200, groundHeight);
-    const frame = land.getImageData(0, 0, terrain.width, terrain.height);
+    if (objects.naturalWidth) {
+      if (sprites.width !== objects.naturalWidth) sprites.width = objects.naturalWidth;
+      ink.clearRect(0, 0, sprites.width, sprites.height);
+      ink.drawImage(objects, 0, index * 32, sprites.width, 32, 0, 0, sprites.width, 32);
+    }
+    grade(land, tones, weather);
+    if (objects.naturalWidth) grade(ink, tones, weather);
+  }
+  function grade(context, tones, weather) {
+    const frame = context.getImageData(0, 0, context.canvas.width, context.canvas.height);
     const shade = weather === "Light rain" ? 0.86 : weather === "Mist" ? 0.92 : 1;
     for (let p = 0; p < frame.data.length; p += 4) {
+      if (!frame.data[p + 3]) continue;
+      // Faces share the tanuki's gentler lighting, so eyes stay legible after dusk.
+      const tile = context === ink ? Math.floor(((p / 4) % sprites.width) / 32) : -1;
+      if ((tile >= 10 && tile <= 13) || tile === 15) {
+        const exposure = Math.min(1, 0.69 + 0.34 * tones[7]);
+        for (let c = 0; c < 3; c++) frame.data[p + c] *= exposure;
+        continue;
+      }
       for (let c = 0; c < 3; c++) frame.data[p + c] = frame.data[p + c] * tones[6 + c] * shade + tones[9 + c];
     }
-    land.putImageData(frame, 0, 0);
+    context.putImageData(frame, 0, 0);
   }
 
-  function cloud(x, y, width) {
+  function cloud(x, y, width, brush = ctx) {
     x = Math.floor(x);
     y = Math.floor(y);
-    ctx.fillRect(x, y, width, 1);
-    ctx.fillRect(x + 3, y - 1, width - 6, 1);
-    ctx.fillRect(x + Math.floor(width * 0.35), y - 2, Math.floor(width * 0.36), 1);
+    brush.fillRect(x, y, width, 1);
+    brush.fillRect(x + 3, y - 1, width - 6, 1);
+    brush.fillRect(x + Math.floor(width * 0.35), y - 2, Math.floor(width * 0.36), 1);
   }
   function sky(t) {
     const { tones, dark, weather } = scene;
@@ -283,58 +401,121 @@ window.RaskellLandscape = function (room) {
     ctx.globalAlpha = 1;
   }
 
-  function swayGrass(t, tips, sourceY) {
+  function swayGrass(t, tips, sourceY, brush = ctx) {
     if (motion.matches) return;
     const speed = scene.weather === "Light rain" ? 1.4 : 0.85;
     for (const [x, y, width] of tips) {
       const gust = Math.sin(t * speed - x * 0.055) + 0.35 * Math.sin(t * 0.42 + y);
-      if (gust > 0.46) ctx.drawImage(terrain, x - 1, sourceY + y, width, 1, x, y, width, 1);
+      if (gust > 0.46) brush.drawImage(terrain, x - 1, sourceY + y, width, 1, x, y, width, 1);
     }
   }
   function foreground(t) {
     if (!ground) return;
-    const { left, width, top, pixel } = ground;
-    ctx.save();
-    ctx.translate(left, top);
-    ctx.scale(width / terrain.width, pixel);
-    ctx.drawImage(terrain, 0, 112, 200, groundHeight, 0, 0, 200, groundHeight);
-    swayGrass(t, vergeGrass, 112);
-    // Continue the near grass under the controls. Reflect each strip at its
-    // shared edge so stones and blades keep their size on tall screens.
+    const { x, y, den, chat } = ground;
+    const left = x - 100, top = y - pathRow;
+    front.clearRect(0, 0, near.width, near.height);
+    front.imageSmoothingEnabled = false;
+    // Repeat and reflect the grass beyond the original art on wider screens.
     const strip = 14;
-    const bottom = (canvas.height - top) / pixel;
-    for (let y = groundHeight, flip = true; y < bottom; y += strip, flip = !flip) {
-      ctx.save();
-      ctx.translate(0, flip ? y + strip : y);
-      ctx.scale(1, flip ? -1 : 1);
-      ctx.drawImage(terrain, 0, 112 + groundHeight - strip, 200, strip, 0, 0, 200, strip);
-      ctx.restore();
+    for (let side = Math.floor(-left / 200); left + side * 200 < near.width; side++) {
+      front.save();
+      const mirror = side % 2 !== 0;
+      front.translate(left + (side + Number(mirror)) * 200, top);
+      if (mirror) front.scale(-1, 1);
+      front.drawImage(terrain, 0, 112, 200, groundHeight, 0, 0, 200, groundHeight);
+      swayGrass(t, vergeGrass, 112, front);
+      for (let row = groundHeight, flip = true; top + row < near.height; row += strip, flip = !flip) {
+        front.save();
+        front.translate(0, flip ? row + strip : row);
+        front.scale(1, flip ? -1 : 1);
+        front.drawImage(terrain, 0, 112 + groundHeight - strip, 200, strip, 0, 0, 200, strip);
+        front.restore();
+      }
+      front.restore();
     }
-    ctx.restore();
+    if (!objects.naturalWidth) return;
+    const tile = (i, cx, foot, tip = 0) => {
+      const l = cx - 16, h = 23;
+      if (tip) {
+        front.drawImage(sprites, i * 32, 0, 32, h, l + tip, foot - 32, 32, h);
+        front.drawImage(sprites, i * 32, h, 32, 32 - h, l, foot - 32 + h, 32, 32 - h);
+      } else front.drawImage(sprites, i * 32, 0, 32, 32, l, foot - 32, 32, 32);
+    };
+    const shadow = (cx, foot, width) => {
+      front.fillStyle = "rgba(42,47,35,.21)";
+      front.fillRect(cx - Math.floor(width / 2), foot - 1, width, 1);
+      front.fillRect(cx - Math.floor(width / 2) + 2, foot, width - 4, 1);
+    };
+    const { bush, bed, fruit, leaf } = anchors();
+    // Low groups follow the back verge; taller stems frame the hollow at the right.
+    tile(14, x - den - 13, y - 9);
+    tile(1, x - den - 19, y - 8);
+    tile(14, x + den + 22, y - 14);
+    tile(1, x + den + 16, y - 11);
+    tile(1, bush[0] - 9, bush[1] - 1);
+    tile(2, bed[0] + 12, bed[1] - 4);
+    shadow(bush[0], bush[1], 19);
+    const rustle = !motion.matches && spots.bush.dataset.ready === "true" && t % 4.4 > 3.6;
+    tile(0, bush[0], bush[1], rustle ? Math.round(Math.sin(t * 21)) : 0);
+    shadow(bed[0], bed[1] - 1, 22);
+    tile(3, bed[0], bed[1]);
+    if (scene.weather === "Light rain") {
+      // A bead on the upper leaves and a little water caught in the straw.
+      front.fillStyle = "rgba(191,209,209,.48)";
+      front.fillRect(bush[0] - 2, bush[1] - 11, 2, 1);
+      front.fillRect(bed[0] - 3, bed[1] - 5, 4, 1);
+    }
+    if (room.dataset.activity === "care") {
+      for (const [el, pos] of [[spots.fruit, fruit], [spots.leaf, leaf]]) {
+        if (el.hidden || !Object.hasOwn(itemTiles, el.dataset.icon)) continue;
+        shadow(pos[0], pos[1], 6);
+        tile(itemTiles[el.dataset.icon], pos[0], pos[1]);
+        if (!motion.matches && (t + pos[0]) % 6 > 5.6) {
+          front.fillStyle = "#eedda5";
+          front.fillRect(pos[0] + 3, pos[1] - 8, 1, 1);
+        }
+      }
+    }
+    if (room.dataset.activity !== "visit") return;
+    const gx = x + chat - 1;
+    if (room.dataset.friend === "crabs") {
+      tile(13, gx + 6, y - 4);
+      shadow(gx - 4, y, 12);
+      tile(12, gx - 4, y);
+      tile(13, gx + 8, y + 2);
+    } else if (room.dataset.friend === "moth") {
+      shadow(gx, y, 11);
+      tile(10, gx, y - 7 - (motion.matches ? 0 : Math.round(Math.sin(t * 1.8))));
+    } else if (room.dataset.friend === "shisa") {
+      shadow(gx, y, 23);
+      const blinking = !motion.matches && t % 4.8 < .28;
+      tile(blinking ? 15 : 11, gx, y);
+    }
   }
-  function ridgePerspective() {
+  function ridgePerspective(brush = ctx) {
     if (ground) {
-      ctx.translate(ground.ridgeX, 0);
-      ctx.scale(ground.distance, ground.distance);
+      brush.translate(ground.ridgeX, 0);
+      brush.scale(ground.distance, ground.distance);
     }
   }
   function atmosphere(t) {
+    air.clearRect(0, 0, skyWeather.width, skyWeather.height);
     const { weather, period, season, dark } = scene;
     if (weather === "Mist" || (period === "Dawn" && weather === "Clear")) {
-      ctx.save();
-      ridgePerspective();
-      ctx.fillStyle = dark ? "#9aadc1" : "#e4e0c9";
+      air.save();
+      ridgePerspective(air);
+      air.fillStyle = dark ? "#9aadc1" : "#e4e0c9";
       for (let i = 0; i < 12; i++) {
-        ctx.globalAlpha = weather === "Mist" ? 0.17 : 0.085;
-        cloud(((i * 41 + t * (i % 2 ? 0.49 : 0.29)) % 285) - 77, 44 + ((i * 7) % 21), 35 + ((i * 21) % 46));
+        air.globalAlpha = weather === "Mist" ? 0.17 : 0.085;
+        cloud(((i * 41 + t * (i % 2 ? 0.49 : 0.29)) % 285) - 77, 44 + ((i * 7) % 21), 35 + ((i * 21) % 46), air);
       }
-      ctx.restore();
+      air.restore();
     }
     const flies = season === "Summer" && (dark || period === "Dusk" || period === "Evening");
     const drifting = season === "Spring" || season === "Autumn";
     const count = weather === "Snow" ? 45 : weather === "Light rain" ? 44 : flies ? 9 : drifting ? 7 : 0;
-    ctx.save();
-    if (flies && weather !== "Light rain") ridgePerspective();
+    air.save();
+    if (flies && weather !== "Light rain") ridgePerspective(air);
     for (let i = 0; i < count; i++) {
       const a = noise(i + scene.seed),
         b = noise(i * 7 + scene.seed + 73);
@@ -345,23 +526,23 @@ window.RaskellLandscape = function (room) {
         const x =
           ((((a * 204 + t * (rain ? -9 : 1.1) + (rain ? 0 : Math.sin(t * 0.7 + i) * 2)) % 204) + 204) % 204) -
           2;
-        ctx.globalAlpha = rain ? 0.35 : 0.48 + 0.25 * b;
-        ctx.fillStyle = rain ? "#bfced1" : "#e7e9de";
-        ctx.fillRect(Math.floor(x), Math.floor(y), 1, rain ? 3 : 1);
+        air.globalAlpha = rain ? 0.35 : 0.48 + 0.25 * b;
+        air.fillStyle = rain ? "#bfced1" : "#e7e9de";
+        air.fillRect(Math.floor(x), Math.floor(y), 1, rain ? 3 : 1);
       } else if (flies) {
-        ctx.globalAlpha = 0.14 + 0.68 * ((1 + Math.sin(t * 0.72 + i)) / 2);
-        ctx.fillStyle = "#e3d583";
-        ctx.fillRect(
+        air.globalAlpha = 0.14 + 0.68 * ((1 + Math.sin(t * 0.72 + i)) / 2);
+        air.fillStyle = "#e3d583";
+        air.fillRect(
           Math.floor(a * 200 + Math.sin(t * 0.4 + i) * 3),
           Math.floor(59 + b * 31 + Math.sin(t * 0.7 + i) * 2),
           1,
           1,
         );
       } else {
-        ctx.globalAlpha = 0.58;
-        ctx.fillStyle = season === "Spring" ? "#ecd0ce" : "#c18a51";
+        air.globalAlpha = 0.58;
+        air.fillStyle = season === "Spring" ? "#ecd0ce" : "#c18a51";
         const y = (b * 110 + t * (2 + a)) % 110;
-        ctx.fillRect(
+        air.fillRect(
           Math.floor((a * 208 + t * 1.6 + Math.sin(t + i) * 2) % 208) - 3,
           Math.floor(y),
           1 + (i % 3 === 0 ? 1 : 0),
@@ -369,7 +550,7 @@ window.RaskellLandscape = function (room) {
         );
       }
     }
-    ctx.restore();
+    air.restore();
   }
 
   function refresh() {
@@ -395,7 +576,7 @@ window.RaskellLandscape = function (room) {
       swayGrass(t, grass, 0);
       ctx.restore();
       foreground(t);
-      atmosphere(t);
+      if (ground) atmosphere(t);
     }
     timer = setTimeout(refresh, motion.matches ? 60000 - (now.getTime() % 60000) : 140);
   }
@@ -403,13 +584,17 @@ window.RaskellLandscape = function (room) {
     stamp = "";
     refresh();
   }
+  const fieldChanges = new MutationObserver(() => {
+    if (!active) return;
+    positionSpots();
+    refresh();
+  });
+  objects.addEventListener("load", invalidate);
   atlas.addEventListener("load", invalidate);
   panel.addEventListener("change", invalidate);
   panel.querySelector("[data-now]").addEventListener("click", () => {
     for (const select of controls) select.value = "Automatic";
     invalidate();
-    panel.open = false;
-    panel.querySelector("summary").focus();
   });
   document.addEventListener("visibilitychange", refresh);
   motion.addEventListener("change", refresh);
@@ -418,17 +603,23 @@ window.RaskellLandscape = function (room) {
     placeGround();
     refresh();
   });
+  this.conditions = () => scene;
   this.start = () => {
     active = true;
     for (const element of [canvas, stage, animal]) layout.observe(element);
+    fieldChanges.observe(stage.querySelector(".clearing__habitat"), { subtree: true, attributes: true, attributeFilter: ["hidden", "data-icon", "data-place", "data-ready"] });
+    fieldChanges.observe(room, { attributes: true, attributeFilter: ["data-activity", "data-friend"] });
     placeGround();
+    if (!objects.src) objects.src = canvas.dataset.objects;
     if (!atlas.src) atlas.src = canvas.dataset.terrain;
     invalidate();
   };
   this.stop = () => {
     active = false;
+    endDrag();
+    blockClick = false;
     layout.disconnect();
-    panel.open = false;
+    fieldChanges.disconnect();
     clearTimeout(timer);
   };
 };

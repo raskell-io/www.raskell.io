@@ -20,9 +20,16 @@ async function prepare({ resources, manifest }) {
   if (!response.ok) return;
   const data = await response.clone().json();
   const urls = new Set(resources);
+  urls.add(new URL("../fonts/fusion-pixel-clearing.woff2", assets).href);
   for (const name of [
     "berry.png",
     "forage.png",
+    "field-items.png",
+    "pouch.png",
+    "hearts.png",
+    "bubble-frame.png",
+    "bubble-tails.png",
+    "visitors.png",
     "ground-shadow.png",
     "clearing.png",
     "tanuki-still.png",

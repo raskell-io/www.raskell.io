@@ -30,7 +30,24 @@
     if (!a) return b;
     if (!b) return a;
     const latest = a.updated > b.updated ? a : b;
-    return { ...latest, found: [...new Set([...(a.found || []), ...(b.found || [])])] };
+    return { ...latest, found: [...new Set([...(a.found || []), ...(b.found || [])])], codex: album(a.codex, b.codex) };
+  }
+  // The album only grows: shelves are unions, and a sticker keeps the first day it was found.
+  function album(a, b) {
+    const result = {};
+    for (const shelf of ["items", "friends", "thoughts", "moods"]) {
+      const list = [a?.[shelf], b?.[shelf]].flatMap((v) => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []));
+      result[shelf] = [...new Set(list)];
+    }
+    result.stickers = {};
+    for (const source of [a?.stickers, b?.stickers]) {
+      if (!source || typeof source !== "object") continue;
+      for (const [id, day] of Object.entries(source)) {
+        if (typeof day !== "string") continue;
+        if (!result.stickers[id] || day < result.stickers[id]) result.stickers[id] = day;
+      }
+    }
+    return result;
   }
   function local() {
     try {
@@ -98,6 +115,7 @@
         ),
         ...performance.getEntriesByType("resource").map((entry) => entry.name),
         dialog.querySelector("[data-terrain]").dataset.terrain,
+        dialog.querySelector("[data-objects]").dataset.objects,
       ];
       const manifest = document.querySelector("script[data-sprites]").dataset.sprites;
       registration.active?.postMessage({ type: "prepare", resources, manifest });
