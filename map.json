@@ -2,12 +2,12 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-12T14:35:46+00:00",
+ "generated": "2026-12-12T15:03:05+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 745,
-  "links": 3534,
+  "nodes": 746,
+  "links": 3538,
   "kinds": {
    "article": 67,
    "note": 105,
@@ -18,13 +18,13 @@
    "category": 2,
    "project": 32,
    "work": 179,
-   "author": 76,
+   "author": 77,
    "photo": 19,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 2020,
+   "about": 2024,
    "broader": 321,
    "defined_in": 9,
    "first_used_in": 19,
@@ -2780,7 +2780,7 @@
    "description": "How a company's capabilities, applications, data and infrastructure fit together, who owns what, and how the landscape is changed on purpose.",
    "topic_kind": "domain",
    "pages": 13,
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "t:enterprise-context-platform",
@@ -3423,7 +3423,7 @@
    "description": "How models learn from data: the mathematics, the training methods, and what the results can and cannot do.",
    "topic_kind": "domain",
    "pages": 9,
-   "degree": 26
+   "degree": 27
   },
   {
    "id": "t:mathematics",
@@ -3791,7 +3791,7 @@
    "description": "The laws of matter, energy, space and time, and the people who found them, from Newton to the bomb to cosmology.",
    "topic_kind": "domain",
    "pages": 3,
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "t:pingora",
@@ -3901,7 +3901,7 @@
    "description": "How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.",
    "topic_kind": "domain",
    "pages": 6,
-   "degree": 24
+   "degree": 25
   },
   {
    "id": "t:reinforcement-learning",
@@ -8027,6 +8027,18 @@
    "meta": "Person",
    "works": 0,
    "degree": 1
+  },
+  {
+   "id": "u:ralfe-poisson",
+   "kind": "author",
+   "label": "Ralfe Poisson",
+   "url": "https://www.ralfepoisson.com/",
+   "meta": "Blog · ralfepoisson.com",
+   "description": "We have known each other for a while, and I have always found his opinions genuinely insightful. I admire how he thinks across disciplines.",
+   "works": 0,
+   "peer": true,
+   "feed": "https://www.ralfepoisson.com/index.php/feed/",
+   "degree": 4
   },
   {
    "id": "g:agentic-days-foyer",
@@ -20270,6 +20282,26 @@
    "source": "a:/data/ai-people/",
    "target": "u:boris-cherny",
    "rel": "names"
+  },
+  {
+   "source": "u:ralfe-poisson",
+   "target": "t:enterprise-architecture",
+   "rel": "about"
+  },
+  {
+   "source": "u:ralfe-poisson",
+   "target": "t:machine-learning",
+   "rel": "about"
+  },
+  {
+   "source": "u:ralfe-poisson",
+   "target": "t:psychology",
+   "rel": "about"
+  },
+  {
+   "source": "u:ralfe-poisson",
+   "target": "t:physics",
+   "rel": "about"
   },
   {
    "source": "w:the-rise-and-fall-of-the-dinosaurs",
