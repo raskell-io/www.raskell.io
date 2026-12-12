@@ -42,7 +42,8 @@
       this.render = this.render.bind(this);
       document.addEventListener("visibilitychange", this.render);
       motion.addEventListener("change", () => {
-        if (this.changing && (motion.matches || this.holdDisguise)) this.play("costume");
+        if (this.onEnd) this.render();
+        else if (this.changing && (motion.matches || this.holdDisguise)) this.play("costume");
         else if (this.asleep) this.play("sleep");
         else this.play("idle");
       });
@@ -85,16 +86,34 @@
 
     stop() {
       this.enabled = false;
+      this.pausedAt = null;
+      this.onEnd = this.onProgress = null;
       clearTimeout(this.timer);
+    }
+
+    pause() {
+      if (this.pausedAt != null) return;
+      this.pausedAt = performance.now();
+      clearTimeout(this.timer);
+    }
+
+    resume() {
+      if (this.pausedAt == null) return;
+      this.since += performance.now() - this.pausedAt;
+      this.lastActive = performance.now();
+      this.pausedAt = null;
+      this.render();
     }
 
     get asleep() { return this.mode === "doze" || this.mode === "sleep"; }
     get changing() { return ["into", "costume", "outof"].includes(this.mode); }
     get attentive() { return ["idle", "gaze", "look", "blink"].includes(this.mode); }
 
-    play(mode) {
+    play(mode, onEnd, onProgress) {
       this.mode = mode;
-      this.since = performance.now();
+      this.onEnd = onEnd;
+      this.onProgress = onProgress;
+      this.since = this.pausedAt ?? performance.now();
       this.render();
     }
 
@@ -127,7 +146,7 @@
     }
 
     follow(event) {
-      if (!this.enabled || !this.visible || !this.data || this.inConversation || document.hidden || motion.matches || event.pointerType === "touch") return;
+      if (!this.enabled || this.pausedAt != null || !this.visible || !this.data || this.inConversation || document.hidden || motion.matches || event.pointerType === "touch") return;
       const r = this.canvas.getBoundingClientRect();
       const dx = ((event.clientX - r.left) / r.width - 0.5) * (this.facingRight ? -1 : 1);
       const dy = (event.clientY - r.top) / r.height - 0.4;
@@ -161,12 +180,25 @@
 
     render() {
       clearTimeout(this.timer);
-      if (!this.enabled || !this.visible || document.hidden || !this.data) return;
+      if (!this.enabled || this.pausedAt != null || !this.visible || document.hidden || !this.data) return;
       const now = performance.now();
       const elapsed = now - this.since;
       const form = this.data.forms[this.formIndex];
       const name = this.changing ? this.mode + "-" + form : this.character + "-" + this.mode;
       const clip = this.data.clips[name];
+      const duration = clip?.ms.reduce((sum, ms) => sum + ms, 0);
+
+      // Scripted one-shots hand control back on their last frame, including a motion preference change.
+      if (this.onEnd) {
+        const finished = motion.matches || elapsed >= duration;
+        this.onProgress?.(finished ? 1 : elapsed / duration);
+        if (finished) {
+          const done = this.onEnd;
+          this.onEnd = this.onProgress = null;
+          done();
+          return;
+        }
+      }
 
       if (motion.matches && clip?.still === undefined) {
         const pose = this.data.clips[this.changing ? "costume-" + form : this.character + (this.asleep ? "-sleep" : "-idle")];
@@ -179,7 +211,10 @@
       }
 
       const bedtime = this.character === "tanuki" ? 20000 : 30000;
-      if (!this.inConversation && this.attentive && now - this.lastActive >= bedtime && now > this.talkUntil + 4000) return this.play("doze");
+      if (!this.inConversation && this.attentive && now - this.lastActive >= bedtime && now > this.talkUntil + 4000) {
+        if (!this.onBedtime) return this.play("doze");
+        if (this.onBedtime()) return;
+      }
       if (this.mode === "gaze") {
         if (now >= this.gazeUntil) return this.play("idle");
         const gaze = this.data.gaze[this.character];
@@ -203,7 +238,6 @@
       if (this.mode === "talk" && now >= this.talkUntil) return this.play("idle");
       if (this.mode === "costume" && !this.holdDisguise && elapsed >= 2800) return this.play("outof");
 
-      const duration = clip.ms.reduce((sum, ms) => sum + ms, 0);
       const loop = ["idle", "sleep", "talk", "costume"].includes(this.mode);
       if (!loop && elapsed >= duration) {
         if (this.mode === "into") return this.play("costume");
@@ -226,6 +260,7 @@
       if (clip.travel) this.onStride?.(clip.travel[index], clip.travel.at(-1));
       this.draw(clip.sheet, clip.frames[index]);
       let delay = clip.ms[index] - offset;
+      if (this.onProgress) delay = Math.min(delay, 90);
       if (this.mode === "costume" && !this.holdDisguise) delay = Math.min(delay, 2800 - elapsed);
       if (this.mode === "talk") delay = Math.min(delay, this.talkUntil - now);
       this.timer = setTimeout(this.render, Math.ceil(delay));

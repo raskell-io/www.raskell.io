@@ -83,6 +83,7 @@ window.RaskellLandscape = function (room) {
     stamp = "",
     ground,
     scene;
+  let verge = [];
   let camera, viewpoint = null, drag = null, blockClick = false;
 
   function showView(fraction) {
@@ -139,7 +140,7 @@ window.RaskellLandscape = function (room) {
   }, true);
   look.addEventListener("input", () => turnTo(look.valueAsNumber / 100));
 
-  function placeGround() {
+  const placeGround = () => {
     const view = canvas.getBoundingClientRect();
     if (!view.width || !view.height || !animal.offsetWidth) return;
     const stageBox = stage.getBoundingClientRect();
@@ -160,8 +161,6 @@ window.RaskellLandscape = function (room) {
     const y = Math.round((feet - originY) / unit);
     const den = Math.max(15, Math.min(46, Math.round(stageBox.width * .32 / unit), Math.floor(columns / 2) - 13));
     const chat = Math.min(22, Math.round(columns * .20));
-    stage.style.setProperty("--bed-x", den * unit + "px");
-    stage.style.setProperty("--social-x", -chat * unit + "px");
     const distance = Math.min(1, Math.max(view.width / (canvas.width * scale),
       (feet - pathRow * unit) / (67 * scale)));
     const ridgeX = (1 - distance) * canvas.width * home;
@@ -178,7 +177,8 @@ window.RaskellLandscape = function (room) {
       stageBottom: (stageBox.bottom - view.top - originY) / unit
     };
     positionSpots();
-  }
+    this.onLayout?.();
+  };
 
   function anchors() {
     const { x, y, den } = ground;
@@ -271,6 +271,13 @@ window.RaskellLandscape = function (room) {
     land.clearRect(0, 0, terrain.width, terrain.height);
     land.drawImage(atlas, 0, index * 112, 200, 112, 0, 0, 200, 112);
     land.drawImage(atlas, 0, seasons.length * 112 + index * groundHeight, 200, groundHeight, 0, 112, 200, groundHeight);
+    // Keep the walk over the ridge tied to the painted silhouette for this season.
+    const pixels = land.getImageData(0, 112, terrain.width, groundHeight).data;
+    verge = Array.from({ length: terrain.width }, (_, col) => {
+      let row = 0;
+      while (row < groundHeight && pixels[(row * terrain.width + col) * 4 + 3] === 0) row++;
+      return row;
+    });
     if (objects.naturalWidth) {
       if (sprites.width !== objects.naturalWidth) sprites.width = objects.naturalWidth;
       ink.clearRect(0, 0, sprites.width, sprites.height);
@@ -409,12 +416,109 @@ window.RaskellLandscape = function (room) {
       if (gust > 0.46) brush.drawImage(terrain, x - 1, sourceY + y, width, 1, x, y, width, 1);
     }
   }
-  function foreground(t) {
+  function tile(i, cx, foot, tip = 0) {
+    const l = cx - 16, h = 23;
+    if (tip) {
+      front.drawImage(sprites, i * 32, 0, 32, h, l + tip, foot - 32, 32, h);
+      front.drawImage(sprites, i * 32, h, 32, 32 - h, l, foot - 32 + h, 32, 32 - h);
+    } else front.drawImage(sprites, i * 32, 0, 32, 32, l, foot - 32, 32, 32);
+  }
+  function shadow(cx, foot, width) {
+    front.fillStyle = "rgba(42,47,35,.21)";
+    front.fillRect(cx - Math.floor(width / 2), foot - 1, width, 1);
+    front.fillRect(cx - Math.floor(width / 2) + 2, foot, width - 4, 1);
+  }
+
+  const between = (a, b, fraction) => Math.round(a + (b - a) * fraction);
+  const portion = value => Math.min(1, Math.max(0, value));
+
+  function visitorPosition(meetX, meetY, bush, progress, leaving, height, lane) {
+    const [bx, by] = bush;
+    if (!leaving) {
+      // Feet start inside the hollow. The head breaks through first, then the paws clear the leaves.
+      const stride = portion((progress - .24) / .76);
+      const depth = between(by - 6, meetY, stride);
+      const buried = between(height, 0, portion(progress / .55));
+      return { x: between(bx + lane, meetX, stride), depth, foot: depth + buried, emerging: buried > 0 };
+    }
+
+    // Pass the bush, step onto the lip, then follow the far slope down and out of sight.
+    const shoulder = bx + 3 + lane;
+    // On a narrow screen the bush borders the frame. Take the open bend on its right.
+    const right = bx < 48;
+    const crest = bx + (right ? 19 : -28) + lane;
+    const edge = ground.y - pathRow + verge[crest - (ground.x - 100)];
+    if (progress < .36) {
+      const leg = progress / .36;
+      const depth = between(meetY, Math.min(meetY, by - 3), leg);
+      return { x: between(meetX, shoulder, leg), depth, foot: depth };
+    }
+    if (progress < .62) {
+      const leg = (progress - .36) / .26;
+      const depth = between(Math.min(meetY, by - 3), edge, leg);
+      return { x: between(shoulder, crest, leg), depth, foot: depth, right };
+    }
+    const descent = (progress - .62) / .38;
+    return {
+      x: between(crest, crest + (right ? 9 : -9), descent), depth: edge,
+      foot: between(edge, edge + height + 8, descent * descent * (2 - descent)), behindVerge: true, right
+    };
+  }
+
+  function visitors(t, friend, arrival, leaving, bush) {
+    if (!friend || !arrival || !objects.naturalWidth) return [];
+    const { x, y, chat } = ground;
+    const moving = arrival < 1;
+    const elapsed = leaving ? 1 - arrival : arrival;
+    const step = Math.sin(elapsed * Math.PI * (leaving ? 12 : 6));
+    function pose(frame, dx, dy, lift, width, height, lane = 0, delay = 0) {
+      const progress = portion((elapsed - delay) / (1 - delay));
+      const point = visitorPosition(x - chat + 1 + dx, y + dy, bush, progress, leaving, height, lane);
+      const inLeaves = leaving ? portion(progress / .3) : portion((1 - progress) / .42);
+      const leaves = Math.round(inLeaves * Math.min(16, 2 * (bush[1] + 2 - point.depth)));
+      return { ...point, frame, lift, width, leaves, flip: friend === "crabs" || !leaving || point.right };
+    }
+    if (friend === "crabs") {
+      const sidestep = motion.matches ? 0 : Math.round(Math.sin(t * 1.6));
+      return [
+        pose(13, -11 - sidestep, -11, Number(moving && step > 0), 8, 12, -2, .08),
+        pose(!motion.matches && (moving ? step > 0 : t % 3.6 < .55) ? 16 : 12, 4, 0, 0, 16, 20),
+        pose(13, -10 + sidestep, 3, Number(moving && step < 0), 8, 12, 2, .17)
+      ];
+    }
+    if (friend === "moth") {
+      const flutter = motion.matches ? 0 : Math.round(moving ? 3 * step : Math.sin(t * 1.8));
+      return [pose(10, 0, 0, 7 + flutter, 11, 30)];
+    }
+    return [pose(!motion.matches && t % 4.8 < .28 ? 15 : 11, 0, 0,
+      moving ? Math.round(2 * Math.abs(step)) : 0, 23, 34)];
+  }
+
+  function drawVisitor(guest) {
+    front.save();
+    if (guest.emerging) {
+      front.beginPath();
+      front.rect(0, 0, near.width, guest.depth);
+      front.clip();
+    } else if (!guest.behindVerge) {
+      shadow(guest.x, guest.depth, guest.width);
+    }
+    if (guest.flip) {
+      front.translate(2 * guest.x, 0);
+      front.scale(-1, 1);
+    }
+    tile(guest.frame, guest.x, guest.foot - guest.lift);
+    front.restore();
+  }
+  const foreground = t => {
     if (!ground) return;
-    const { x, y, den, chat } = ground;
+    const { x, y, den } = ground;
     const left = x - 100, top = y - pathRow;
     front.clearRect(0, 0, near.width, near.height);
     front.imageSmoothingEnabled = false;
+    const { bush, bed, fruit, leaf } = anchors();
+    const guests = visitors(t, room.dataset.friend, this.guestProgress, this.guestLeaving, bush);
+    for (const guest of guests) if (guest.behindVerge) drawVisitor(guest);
     // Repeat and reflect the grass beyond the original art on wider screens.
     const strip = 14;
     for (let side = Math.floor(-left / 200); left + side * 200 < near.width; side++) {
@@ -434,19 +538,6 @@ window.RaskellLandscape = function (room) {
       front.restore();
     }
     if (!objects.naturalWidth) return;
-    const tile = (i, cx, foot, tip = 0) => {
-      const l = cx - 16, h = 23;
-      if (tip) {
-        front.drawImage(sprites, i * 32, 0, 32, h, l + tip, foot - 32, 32, h);
-        front.drawImage(sprites, i * 32, h, 32, 32 - h, l, foot - 32 + h, 32, 32 - h);
-      } else front.drawImage(sprites, i * 32, 0, 32, 32, l, foot - 32, 32, 32);
-    };
-    const shadow = (cx, foot, width) => {
-      front.fillStyle = "rgba(42,47,35,.21)";
-      front.fillRect(cx - Math.floor(width / 2), foot - 1, width, 1);
-      front.fillRect(cx - Math.floor(width / 2) + 2, foot, width - 4, 1);
-    };
-    const { bush, bed, fruit, leaf } = anchors();
     // Low groups follow the back verge; taller stems frame the hollow at the right.
     tile(14, x - den - 13, y - 9);
     tile(1, x - den - 19, y - 8);
@@ -455,8 +546,24 @@ window.RaskellLandscape = function (room) {
     tile(1, bush[0] - 9, bush[1] - 1);
     tile(2, bed[0] + 12, bed[1] - 4);
     shadow(bush[0], bush[1], 19);
-    const rustle = !motion.matches && spots.bush.dataset.ready === "true" && t % 4.4 > 3.6;
-    tile(0, bush[0], bush[1], rustle ? Math.round(Math.sin(t * 21)) : 0);
+    const inBush = this.guestProgress < 1 && guests.some(guest =>
+      !guest.behindVerge && Math.abs(guest.x - bush[0]) < 12 && guest.depth < bush[1] + 2);
+    const rustle = !motion.matches && (inBush || (spots.bush.dataset.ready === "true" && t % 4.4 > 3.6));
+    const tip = rustle ? Math.round(Math.sin(t * 21)) : 0;
+    tile(0, bush[0], bush[1], tip);
+    for (const guest of guests) {
+      if (guest.behindVerge) continue;
+      drawVisitor(guest);
+      // The front leaves still cover paws in the hollow, even once the head is in view.
+      if (guest.leaves > 0) {
+        front.save();
+        front.beginPath();
+        front.rect(bush[0] - 17, bush[1] - guest.leaves, 34, guest.leaves);
+        front.clip();
+        tile(0, bush[0], bush[1], tip);
+        front.restore();
+      }
+    }
     shadow(bed[0], bed[1] - 1, 22);
     tile(3, bed[0], bed[1]);
     if (scene.weather === "Light rain") {
@@ -476,26 +583,7 @@ window.RaskellLandscape = function (room) {
         }
       }
     }
-    if (room.dataset.activity !== "visit") return;
-    const gx = x + chat - 1;
-    if (room.dataset.friend === "crabs") {
-      const sidestep = motion.matches ? 0 : Math.round(Math.sin(t * 1.6));
-      const backCrab = gx + 11 + sidestep, nearCrab = gx + 10 - sidestep;
-      shadow(backCrab, y - 11, 8);
-      tile(13, backCrab, y - 11);
-      shadow(gx - 4, y, 16);
-      tile(!motion.matches && t % 3.6 < .55 ? 16 : 12, gx - 4, y);
-      shadow(nearCrab, y + 3, 8);
-      tile(13, nearCrab, y + 3);
-    } else if (room.dataset.friend === "moth") {
-      shadow(gx, y, 11);
-      tile(10, gx, y - 7 - (motion.matches ? 0 : Math.round(Math.sin(t * 1.8))));
-    } else if (room.dataset.friend === "shisa") {
-      shadow(gx, y, 23);
-      const blinking = !motion.matches && t % 4.8 < .28;
-      tile(blinking ? 15 : 11, gx, y);
-    }
-  }
+  };
   function ridgePerspective(brush = ctx) {
     if (ground) {
       brush.translate(ground.ridgeX, 0);
@@ -608,11 +696,12 @@ window.RaskellLandscape = function (room) {
     refresh();
   });
   this.conditions = () => scene;
+  this.trailAt = spot => spot === "bed" ? ground.den : ground.chat;
   this.start = () => {
     active = true;
     for (const element of [canvas, stage, animal]) layout.observe(element);
     fieldChanges.observe(stage.querySelector(".clearing__habitat"), { subtree: true, attributes: true, attributeFilter: ["hidden", "data-icon", "data-place", "data-ready"] });
-    fieldChanges.observe(room, { attributes: true, attributeFilter: ["data-activity", "data-friend"] });
+    fieldChanges.observe(room, { attributes: true, attributeFilter: ["data-activity", "data-friend", "data-chat"] });
     placeGround();
     if (!objects.src) objects.src = canvas.dataset.objects;
     if (!atlas.src) atlas.src = canvas.dataset.terrain;
