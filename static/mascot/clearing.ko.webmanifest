@@ -1,0 +1,65 @@
+{
+  "id": "/ko/mascot/",
+  "name": "너구리의 숲속 공터",
+  "short_name": "숲속 공터",
+  "description": "숲속 공터에서 raskell 너구리를 만나 보십시오. 산딸기, 나뭇잎, 둔갑, 그리고 오랜 친구들이 있습니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/ko/mascot/#play",
+  "scope": "/ko/mascot/",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#0b1412",
+  "theme_color": "#0b1412",
+  "categories": [
+    "games",
+    "kids",
+    "entertainment"
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "auto"
+    ]
+  },
+  "icons": [
+    {
+      "src": "/mascot/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/mascot/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/mascot/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/clearing-wide.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "너구리의 숲속 공터"
+    },
+    {
+      "src": "/screenshots/clearing-narrow.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "너구리의 숲속 공터"
+    }
+  ]
+}

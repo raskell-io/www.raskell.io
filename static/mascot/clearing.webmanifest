@@ -1,0 +1,65 @@
+{
+  "id": "/mascot/",
+  "name": "Tanuki clearing",
+  "short_name": "Clearing",
+  "description": "Visit the raskell tanuki in its clearing: berries, leaves, disguises, and old friends.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/mascot/#play",
+  "scope": "/mascot/",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#0b1412",
+  "theme_color": "#0b1412",
+  "categories": [
+    "games",
+    "kids",
+    "entertainment"
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "auto"
+    ]
+  },
+  "icons": [
+    {
+      "src": "/mascot/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/mascot/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/mascot/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/clearing-wide.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Tanuki clearing"
+    },
+    {
+      "src": "/screenshots/clearing-narrow.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Tanuki clearing"
+    }
+  ]
+}

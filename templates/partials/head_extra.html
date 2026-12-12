@@ -32,7 +32,14 @@
 <link rel="icon" href="{{ get_url(path='favicon.ico') | safe }}" sizes="32x32">
 <link rel="icon" href="{{ get_url(path='favicon.svg') | safe }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png') | safe }}">
+{#- The mascot page installs as its own app, the tanuki clearing (one manifest per language, since each has its own scope). #}
+{%- if page is defined and page.path is ending_with("/mascot/") %}
+{%- set clearing_lang = lang | default(value=config.default_language) %}{% set clearing_file = "mascot/clearing.webmanifest" %}
+{%- if clearing_lang != config.default_language %}{% set clearing_file = "mascot/clearing." ~ clearing_lang ~ ".webmanifest" %}{% endif %}
+<link rel="manifest" href="{{ get_url(path=clearing_file) | safe }}">
+{%- else %}
 <link rel="manifest" href="{{ get_url(path='site.webmanifest') | safe }}">
+{%- endif %}
 <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) | safe }}">
 {#- Agent-readable alternates (written by `mise run llms` and `mise run map-json`). #}
 <link rel="alternate" type="text/markdown" title="llms.txt" href="{{ get_url(path='llms.txt') | safe }}">
