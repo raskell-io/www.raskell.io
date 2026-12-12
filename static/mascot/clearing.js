@@ -48,6 +48,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let canStoreSupplies = true;
   let target = null, lastForm = null;
   let sleeping = false;
+  let napCreditAt = null;
+  const validEnergy = n => typeof n === "number" && Number.isInteger(n * 2) && n >= 0 && n <= capacity;
   let trail = 0, strideFrom = 0, strideTo = 0, nextStroll = 0;
   let landmark = null, homeTrail = 0, travelling = false;
   let turn = 0, visit = 0;
@@ -83,10 +85,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const field = new window.RaskellField(room, {
     T, remember, message: showMessage,
     round: beginRound, rest, feed, conditions: world.conditions,
-    currentForm: () => target || actor.data?.forms[actor.formIndex],
+    currentForm: () => actor.wornForm,
     whenAwake, meet, farewell, busy: () => travelling,
     berries: () => berries, addBerries(n) { berries += n; saveSupplies(); },
-    heard, collect, wander
+    heard, collect, wander, creditNap
   });
   const { names: itemNames, friends: guests, thoughts: musings, voices } = field.catalogue;
   const said = voice => [...voice.clues, ...voice.lines.map(([line]) => line)];
@@ -304,8 +306,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const saved = JSON.parse(localStorage.getItem(suppliesKey));
       if (!saved) return;
       const valid = value => Number.isInteger(value) && value >= 0 && value <= capacity;
-      energy = valid(saved?.energy) ? saved.energy : capacity;
+      energy = validEnergy(saved?.energy) ? saved.energy : capacity;
       berries = valid(saved?.berries) ? saved.berries : 1;
+      if (Object.hasOwn(saved, "napCreditAt")) napCreditAt = validNapTime(saved.napCreditAt);
     } catch { canStoreSupplies = false; }
   }
 
@@ -319,10 +322,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function saveSupplies() {
     if (canStoreSupplies) {
-      try { localStorage.setItem(suppliesKey, JSON.stringify({ energy, berries })); }
+      try { localStorage.setItem(suppliesKey, JSON.stringify({ energy, berries, napCreditAt })); }
       catch { canStoreSupplies = false; }
     }
     drawSupplies();
+  }
+
+  function validNapTime(time) {
+    return Number.isSafeInteger(time) && time > 0 ? Math.min(time, Date.now()) : null;
+  }
+
+  function creditNap() {
+    if (!sleeping || !napCreditAt) return;
+    readSupplies();
+    if (!napCreditAt) return;
+    const minutes = Math.floor((Date.now() - napCreditAt) / 60000);
+    if (minutes < 1) return;
+    energy = Math.min(capacity, energy + minutes / 2);
+    napCreditAt += minutes * 60000;
+    saveSupplies();
+    remember();
   }
 
   // Distances are sprite pixels. The paw touching the path determines when the body advances.
@@ -426,8 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sleeping = value;
     room.toggleAttribute("data-resting", value);
     field.resting(value);
-
-    animal.setAttribute("aria-label", T(value ? "Wake up" : "Greet the tanuki"));
+    field.draw();
   }
 
   function shuffled(items) {
@@ -439,23 +457,24 @@ document.addEventListener("DOMContentLoaded", () => {
     return result;
   }
 
-  function leaveActivity(text, focus) {
-    const transformed = actor.changing;
+  function leaveActivity(text, focus, keepForm = false) {
+    const discard = room.dataset.activity === "guess" && actor.wornForm && !keepForm;
+    if (discard) actor.wornForm = null;
     setActivity("care");
     actor.lastActive = performance.now();
-    actor.play(transformed && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "outof" : "idle");
+    if (!keepForm || actor.mode !== "into") actor.play(discard && !reducedMotion.matches ? "outof" : "idle");
     showMessage(text);
     focus.focus();
   }
 
   function putOn(id) {
-    target = id;
     setSleeping(false);
     actor.lastActive = performance.now();
-    actor.play("idle");
-    actor.disguise(actor.data.forms.indexOf(id), true);
+    actor.formIndex = actor.data.forms.indexOf(id);
+    actor.wornForm = id;
+    actor.play(restoring || reducedMotion.matches ? "idle" : "into");
     field.draw();
-    field.costume(id, room.dataset.activity, true);
+    if (room.dataset.activity === "guess") field.costume(id, "guess", true);
   }
 
   function answer(event) {
@@ -478,8 +497,7 @@ document.addEventListener("DOMContentLoaded", () => {
     saveSupplies();
     const description = isNew && found.size === Object.keys(forms).length ? T("You found all nine disguises!") :
       T(isNew ? "{name} joined your album." : "{name}! You guessed it.").replace("{name}", T(forms[id][0]));
-    leaveActivity(description, animal);
-    field.costume(id, "replay", true);
+    leaveActivity(description, animal, true);
   }
 
   async function loadDisguises(round) {
@@ -497,7 +515,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function beginRound(leaf) {
     readSupplies();
     drawSupplies();
-    if (!energy) {
+    if (energy < 1) {
       showMessage(T("A berry or a nap will give the tanuki energy to play."));
       room.querySelector('[data-spot="bed"]').focus();
       return;
@@ -579,9 +597,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function rise() {
-    setSleeping(false);
     readSupplies();
-    energy = capacity;
+    creditNap();
+    napCreditAt = null;
+    setSleeping(false);
     saveSupplies();
     remember();
     await playThrough("wake");
@@ -606,6 +625,11 @@ document.addEventListener("DOMContentLoaded", () => {
     return journey(async () => {
       homeTrail = trail;
       sleeping = true;
+      if (actor.wornForm) {
+        actor.wornForm = null;
+        remember();
+        await playThrough("outof");
+      }
       remember();
       await walkTo("bed");
       setSleeping(true);
@@ -613,6 +637,10 @@ document.addEventListener("DOMContentLoaded", () => {
       field.react("sleep");
       await playThrough("doze");
       actor.play("sleep");
+      readSupplies();
+      napCreditAt = Date.now();
+      saveSupplies();
+      remember();
     });
   }
   actor.onBedtime = () => {
@@ -696,7 +724,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const id = button => button.dataset.plant || button.dataset.form;
       window.RaskellClearingSave.save({
         field: field.snapshot(), energy, berries, found: [...found], activity, sleeping, homeTrail, lastForm,
-        form: target,
+        form: target || actor.wornForm || null, napCreditAt,
         items: items.map(id), missed: items.filter(b => b.disabled).map(id), hinted: hint.hidden,
         lang: document.documentElement.lang, messages: Array.from(messages.children, p => p.textContent),
         almanac: Array.from(almanac.querySelectorAll("select"), select => select.value),
@@ -723,18 +751,21 @@ document.addEventListener("DOMContentLoaded", () => {
       setActivity("forage");
       drawPatches(items, missed.filter(id => id !== "ripe"));
       caption = T("Find the ripe berries among the leaves.");
-    } else if (["visit", "debate"].includes(activity) && field.resumeVisit()) {
-      caption = T("The tanuki waves an old friend over.");
-    } else if (activity === "replay" && actor.data && found.has(saved.form)) {
-      setActivity("replay");
-      putOn(saved.form);
-      caption = T(forms[saved.form][1]);
     } else if (saved?.sleeping && activity === "care") {
       placeOnTrail("bed");
       face(true);
       setSleeping(true);
       actor.play("sleep");
+      if (!napCreditAt) {
+        napCreditAt = Date.now();
+        saveSupplies();
+      }
+      creditNap();
       caption = T("The tanuki curls up under its tail.");
+    } else {
+      if (actor.data && found.has(saved?.form) && Object.hasOwn(forms, saved.form)) putOn(saved.form);
+      if (["visit", "debate"].includes(activity) && field.resumeVisit()) caption = T("The tanuki waves an old friend over.");
+      else if (actor.wornForm) caption = T(forms[actor.wornForm][1]);
     }
     messages.replaceChildren();
     const history = saved?.lang === document.documentElement.lang && Array.isArray(saved.messages) && room.dataset.activity === activity
@@ -754,6 +785,8 @@ document.addEventListener("DOMContentLoaded", () => {
     dialog.querySelector(".clearing__controls").inert = true;
     dialog.querySelector(".clearing__scene").inert = true;
     setSleeping(false);
+    actor.wornForm = null;
+    napCreditAt = null;
     for (const panel of headerPanels) panel.open = false;
     closeMenu(false);
     travelling = false;
@@ -779,7 +812,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!dialog.open || currentVisit !== visit) return;
     if (saved) {
       const valid = n => Number.isInteger(n) && n >= 0 && n <= capacity;
-      if (valid(saved.energy)) energy = saved.energy;
+      if (validEnergy(saved.energy)) energy = saved.energy;
+      if (saved.sleeping) napCreditAt = validNapTime(Object.hasOwn(saved, "napCreditAt") ? saved.napCreditAt : saved.updated);
       if (valid(saved.berries)) berries = saved.berries;
       for (const id of saved.found || []) if (Object.hasOwn(forms,id)) found.add(id);
       lastForm = saved.lastForm;
@@ -860,9 +894,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const round = setActivity("replay");
         target = id;
         if (!actor.data && !await loadDisguises(round)) return;
+        setActivity("care");
         putOn(id);
         showMessage(T(forms[id][1]));
-        back.focus();
+        animal.focus();
       });
     } else if (button.dataset.detail) entry.textContent = button.dataset.detail;
   });
@@ -903,19 +938,49 @@ document.addEventListener("DOMContentLoaded", () => {
     event.preventDefault();
     if (!event.repeat) stroll(event.key === "ArrowRight", true);
   });
-  animal.addEventListener("click", () => {
+  const petHeart = animal.querySelector(".clearing__pet-heart");
+  function onHead(event) {
+    if (actor.wornForm) return true;
+    const rect = animal.getBoundingClientRect();
+    const x = actor.facingRight ? rect.right - event.clientX : event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    return x >= rect.width * .2 && x <= rect.width * .76 && y >= rect.height * .12 && y <= rect.height * .56;
+  }
+  function pet() {
+    if (travelling || sleeping || animal.disabled) return;
+    actor.lastActive = performance.now();
+    if (actor.mode !== "pet" && !actor.changing && !actor.mode.startsWith("feed")) actor.play("pet");
+    const frames = reducedMotion.matches ? [{ opacity: 1 }, { opacity: 1 }] :
+      [{ opacity: 1 }, { opacity: 0, transform: "translateY(-45%)" }];
+    for (const animation of petHeart.getAnimations()) animation.cancel();
+    petHeart.animate(frames, { duration: 900, easing: "ease-in" });
+  }
+  let stroke = null, stroked = false;
+  animal.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    stroked = false;
+    if (travelling || sleeping || field.hasOffer() ||
+        actor.wornForm === "robot" || !onHead(event)) return;
+    actor.lastActive = performance.now();
+    stroke = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    animal.setPointerCapture(event.pointerId);
+  });
+  animal.addEventListener("pointermove", event => {
+    if (stroke?.id !== event.pointerId || stroked || !onHead(event)) return;
+    if (Math.hypot(event.clientX - stroke.x, event.clientY - stroke.y) < animal.offsetWidth / 24) return;
+    stroked = true;
+    pet();
+  });
+  animal.addEventListener("lostpointercapture", event => { if (stroke?.id === event.pointerId) stroke = null; });
+  animal.addEventListener("click", event => {
     if (travelling) return;
     const mode = room.dataset.activity;
-    if (mode === "guess" || mode === "replay") {
-      field.costume(target || actor.data?.forms[actor.formIndex], mode);
-      return;
-    }
-    if (field.offer()) return;
+    if (mode === "care" && field.offer()) return;
     if (sleeping) return rest();
-    actor.lastActive = performance.now();
-    actor.play("wave");
-    field.greet();
-    showMessage(T("The tanuki raises a paw to greet you."));
+    if (actor.wornForm === "robot") {
+      actor.lastActive = performance.now();
+      field.costume("robot", mode);
+    } else if (!event.detail || (!stroked && onHead(event))) pet();
   });
   launch.hidden = false;
   launch.addEventListener("click", () => openRoom(true));

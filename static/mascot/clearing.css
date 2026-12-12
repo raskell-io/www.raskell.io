@@ -107,10 +107,15 @@ dialog.clearing {
 .clearing__scene[data-dragging], .clearing__scene[data-dragging] * { cursor: grabbing; user-select: none; }
 .clearing__animal {
   position: relative; isolation: isolate; width: var(--actor-size); aspect-ratio: 1;
-  padding: 0; border: 0; border-radius: .5rem; background: none; transform-origin: bottom center;
+  padding: 0; border: 0; border-radius: .5rem; background: none; transform-origin: bottom center; touch-action: none;
   transform: translateX(calc(var(--trail, 0) * var(--field-pixel)));
 }
 .clearing__animal:disabled { cursor: default; }
+.clearing__animal .clearing__pet-heart {
+  position: absolute; top: 4%; left: 27%; width: 22%; height: 22%; opacity: 0;
+  image-rendering: pixelated; pointer-events: none;
+}
+.clearing__animal[data-facing-right] .clearing__pet-heart { left: 51%; }
 .clearing__animal[data-facing-right] canvas { transform: scaleX(-1); }
 .clearing__room[data-activity="forage"] .clearing__animal { transform: translateY(clamp(-3rem, -4.5vh, -1.5rem)) scale(.72); }
 .clearing__animal::before {

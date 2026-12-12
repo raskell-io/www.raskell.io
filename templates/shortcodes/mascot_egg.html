@@ -29,7 +29,7 @@
       </div>
     </header>
     <div class="clearing__scene">
-      <button type="button" class="clearing__animal" aria-label="{{ i18n::t(text='Greet the tanuki', lang=locale, config=config) }}"><canvas width="48" height="48" aria-hidden="true" style="background-image:url('{{ get_url(path='mascot/tanuki-still.png', cachebust=true) | safe }}')"></canvas></button>
+      <button type="button" class="clearing__animal" aria-label="{{ i18n::t(text='Pet the tanuki', lang=locale, config=config) }}"><canvas width="48" height="48" aria-hidden="true" style="background-image:url('{{ get_url(path='mascot/tanuki-still.png', cachebust=true) | safe }}')"></canvas><i class="field-icon clearing__pet-heart" data-icon="heart" aria-hidden="true"></i></button>
       <div class="clearing__habitat" hidden>
         {% for spot in ["bush", "bed", "fruit", "leaf"] %}<span class="clearing__spot" role="button" tabindex="0" data-spot="{{ spot }}"></span>{% endfor %}
       </div>
@@ -98,11 +98,11 @@
             <h4 id="clearing-manual-title">{{ i18n::t(text="Manual", lang=locale, config=config) }}</h4>
             <h5>{{ i18n::t(text="The clearing", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="The tanuki lives in a hollow in the foothills. Its world keeps your time: the season, the hour and the weather are the real ones unless you change them in the almanac.", lang=locale, config=config) }}</p>
             <p>{{ i18n::t(text="Tap the path beside the tanuki to invite it a few steps closer. With the tanuki focused, use the left and right arrow keys.", lang=locale, config=config) }}</p>
-            <h5>{{ i18n::t(text="Energy", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="The hearts are the tanuki's energy. Every disguise costs one heart. A berry or a fruit gives one back, and a nap in the straw nest fills them all.", lang=locale, config=config) }}</p>
-            <h5>{{ i18n::t(text="Leaves and disguises", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Pick up a fallen leaf and touch the tanuki to offer it. A small leaf brings back a shape it knows; a broad leaf is for one you have never seen. Name the disguise and it joins your album.", lang=locale, config=config) }}</p>
+            <h5>{{ i18n::t(text="Energy", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Guessing a disguise costs one heart. Fruit restores one heart. Each full minute asleep restores half a heart, up to three hearts.", lang=locale, config=config) }}</p>
+            <h5>{{ i18n::t(text="Leaves and disguises", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Pick up a fallen leaf and touch the tanuki to offer it. A small leaf brings back a shape it knows; a broad leaf is for one you have never seen. Name the disguise and it joins your album. The tanuki keeps wearing it until it changes again or settles down to sleep.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Fruit and friends", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Fruit falls with the season: plums in spring, berries in summer, persimmons in autumn, yuzu in winter. Listen to the rustling bush and an old friend comes over to talk, and sometimes leaves a broad leaf in your pouch.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Stickers", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Stickers come with the real season, hour and weather, so leave the almanac on Automatic. Come back at dawn, in the rain, on a snowy day or under a bright moon to fill the page.", lang=locale, config=config) }}</p>
-            <h5>{{ i18n::t(text="Thoughts", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="The tanuki says what is on its mind, and each disguise has a voice of its own. Every thought you hear and every mood you see is kept in the album.", lang=locale, config=config) }}</p>
+            <h5>{{ i18n::t(text="Thoughts", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Tap or stroke the tanuki on the head. It shares thoughts in its own time. In the robot disguise it answers every tap. The album keeps the thoughts you hear and the moods you see.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Saving", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="The clearing saves itself on this device, and works offline once it has loaded. Press Escape or the menu button to pause; quit from this menu.", lang=locale, config=config) }}</p>
           </section>
         </div>

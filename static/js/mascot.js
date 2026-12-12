@@ -43,6 +43,7 @@
       document.addEventListener("visibilitychange", this.render);
       motion.addEventListener("change", () => {
         if (this.onEnd) this.render();
+        else if (this.wornForm) this.play("idle");
         else if (this.changing && (motion.matches || this.holdDisguise)) this.play("costume");
         else if (this.asleep) this.play("sleep");
         else this.play("idle");
@@ -153,7 +154,7 @@
       const now = performance.now();
       const near = this.character === "robot" ? 3 : 1;
       if (Math.abs(dx) < near && Math.abs(dy) < near) this.lastActive = now;
-      if (!this.attentive) return;
+      if (!this.attentive || this.wornForm) return;
       const x = dx < -0.25 ? 0 : dx > 0.25 ? 2 : 1;
       const y = dy < -0.3 ? 0 : dy > 0.45 ? 2 : 1;
       const direction = 3 * y + x;
@@ -185,7 +186,8 @@
       const elapsed = now - this.since;
       const form = this.data.forms[this.formIndex];
       const name = this.changing ? this.mode + "-" + form : this.character + "-" + this.mode;
-      const clip = this.data.clips[name];
+      const outfit = this.wornForm && !this.changing ? this.data.clips["costume-" + this.wornForm] : null;
+      const clip = outfit && this.mode === "idle" ? outfit : this.data.clips[name];
       const duration = clip?.ms.reduce((sum, ms) => sum + ms, 0);
 
       // Scripted one-shots hand control back on their last frame, including a motion preference change.
@@ -200,20 +202,19 @@
         }
       }
 
+      const bedtime = this.wornForm ? 120000 : this.character === "tanuki" ? 20000 : 30000;
+      if ((!motion.matches || this.onBedtime) && !this.inConversation && this.attentive && now - this.lastActive >= bedtime && now > this.talkUntil + 4000) {
+        if (!this.onBedtime) return this.play("doze");
+        if (this.onBedtime()) return;
+      }
       if (motion.matches && clip?.still === undefined) {
-        const pose = this.data.clips[this.changing ? "costume-" + form : this.character + (this.asleep ? "-sleep" : "-idle")];
+        const pose = outfit || this.data.clips[this.changing ? "costume-" + form : this.character + (this.asleep ? "-sleep" : "-idle")];
         this.draw(pose.sheet, pose.frames[0]);
         if (this.changing && !this.holdDisguise) {
           if (elapsed >= 2800) return this.play("idle");
           this.timer = setTimeout(this.render, 2800 - elapsed);
-        }
+        } else if (this.onBedtime && this.attentive) this.timer = setTimeout(this.render, Math.max(1000, bedtime - (now - this.lastActive)));
         return;
-      }
-
-      const bedtime = this.character === "tanuki" ? 20000 : 30000;
-      if (!this.inConversation && this.attentive && now - this.lastActive >= bedtime && now > this.talkUntil + 4000) {
-        if (!this.onBedtime) return this.play("doze");
-        if (this.onBedtime()) return;
       }
       if (this.mode === "gaze") {
         if (now >= this.gazeUntil) return this.play("idle");
@@ -224,7 +225,7 @@
         this.timer = setTimeout(this.render, leading ? gaze.leadMs - elapsed : this.gazeUntil - now);
         return;
       }
-      if (this.mode === "idle") {
+      if (this.mode === "idle" && !outfit) {
         if (now < this.talkUntil) return this.play("talk");
         if (!this.inConversation && now >= this.nextLook) {
           this.nextLook = now + 8000 + Math.random() * 4000;
@@ -240,13 +241,13 @@
 
       const loop = ["idle", "sleep", "talk", "costume"].includes(this.mode);
       if (!loop && elapsed >= duration) {
-        if (this.mode === "into") return this.play("costume");
+        if (this.mode === "into") return this.play(this.wornForm ? "idle" : "costume");
         if (this.mode === "doze") return this.play("sleep");
         return this.play("idle");
       }
       if (motion.matches) {
         // Hold the designated pose for this one-shot action, then return to idle on its normal deadline.
-        this.draw(clip.sheet, clip.frames[clip.still]);
+        this.draw(outfit?.sheet || clip.sheet, outfit ? outfit.frames[0] : clip.frames[clip.still]);
         this.timer = setTimeout(this.render, Math.ceil(duration - elapsed));
         return;
       }
@@ -258,7 +259,8 @@
       }
       this.head = clip.heads ? clip.heads[index] : 4;
       if (clip.travel) this.onStride?.(clip.travel[index], clip.travel.at(-1));
-      this.draw(clip.sheet, clip.frames[index]);
+      const pose = outfit || clip;
+      this.draw(pose.sheet, pose.frames[Math.floor(index * pose.frames.length / clip.frames.length)]);
       let delay = clip.ms[index] - offset;
       if (this.onProgress) delay = Math.min(delay, 90);
       if (this.mode === "costume" && !this.holdDisguise) delay = Math.min(delay, 2800 - elapsed);

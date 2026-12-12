@@ -242,11 +242,11 @@ window.RaskellField = function (room, game) {
     speechUntil = Date.now() + (note ? 20000 : line ? 10500 : 3800);
     nextThought = Date.now() + between(34000, 55000);
   }
-  function muse(ambient) {
-    if (ambient && Math.random() < 0.35) return say("heart");
+  function muse() {
+    if (Math.random() < 0.35) return say("heart");
     lastThought = (lastThought + between(1, thoughts.length - 1)) % thoughts.length;
     const [icon, line, note] = thoughts[lastThought];
-    say(icon, line, note, ambient);
+    say(icon, line, note, true);
   }
   function count(id) { return id === "berry" ? game.berries() : state.bag[id] || 0; }
   function change(id, n) {
@@ -287,8 +287,9 @@ window.RaskellField = function (room, game) {
       heldIcon.setAttribute("role", "img");
       heldIcon.setAttribute("aria-label", T("Offer {item}").replace("{item}", T(names[held])));
     }
-    animal.setAttribute("aria-label", ["guess", "replay"].includes(room.dataset.activity) ? T("Listen to the disguise") : held ? T("Offer {item}").replace("{item}", T(names[held])) :
-      T(room.hasAttribute("data-resting") ? "Wake up" : "Greet the tanuki"));
+    animal.setAttribute("aria-label", held ? T("Offer {item}").replace("{item}", T(names[held])) :
+      T(room.hasAttribute("data-resting") ? "Wake up" : room.dataset.activity === "guess" ? "Touch the disguise" :
+        game.currentForm() === "robot" ? "Talk to the robot" : "Pet the tanuki"));
   }
   function describe(el, label) {
     el.dataset.label = label;
@@ -316,6 +317,7 @@ window.RaskellField = function (room, game) {
   }
   function tick() {
     if (!active || document.hidden) return;
+    game.creditNap();
     const now = Date.now();
     let changed = false;
     if (!state.fruit && now >= state.fruitAt) {
@@ -335,8 +337,9 @@ window.RaskellField = function (room, game) {
     if (!speech.hidden && now >= speechUntil) speech.hidden = true;
     if (mode === "care" && !held && speech.hidden) game.wander();
     if (now >= nextThought && !held && !room.querySelector("details[open]") && !room.hasAttribute("data-menu") && !room.hasAttribute("data-resting")) {
-      if (mode === "care") muse(true);
-      else costume(game.currentForm(), mode);
+      const form = game.currentForm();
+      if (form) costume(form, mode);
+      else if (mode === "care") muse();
     }
   }
   function pick(slot) {
@@ -477,7 +480,7 @@ window.RaskellField = function (room, game) {
   this.costume = costume;
   // The album lists everything the field can show, in the order a player meets it.
   this.catalogue = { names, friends, thoughts, voices };
-  this.greet = () => muse(false);
+  this.hasOffer = () => !!held && count(held) > 0;
   this.react = say;
   this.leaveVisit = leaveVisit;
   this.draw = drawPouch;
