@@ -13,75 +13,202 @@ window.RaskellField = function (room, game) {
   const replies = chat.querySelector(".clearing__replies");
   const spots = Object.fromEntries(Array.from(habitat.children, el => [el.dataset.spot, el]));
   const names = { berry: "Berry", plum: "Plum", persimmon: "Persimmon", yuzu: "Yuzu", leaf: "Small leaf", broad: "Broad leaf" };
+  // Every page a line can point to: notes, articles, reviews, projects, and the site's own rooms.
+  // A path in `rooms` has a translation, so it keeps the reader's language.
   const notes = {
     gate: ["Standing at the Door", "https://learn-you-the-web.raskell.io/standing-at-the-door/"],
     busy: ["When Things Get Busy", "https://learn-you-the-web.raskell.io/when-things-get-busy/"],
+    web: ["Learn You the Web", "https://learn-you-the-web.raskell.io/"],
     notes: ["Notes are the smallest unit", "/notes/notes-are-the-smallest-unit/"],
     games: ["Board games already solved agent coordination", "/notes/board-games-already-solved-agent-coordination/"],
-    memory: ["Strategic forgetting", "/notes/strategic-forgetting/"]
+    memory: ["Strategic forgetting", "/notes/strategic-forgetting/"],
+    haskell: ["The H in raskell", "/notes/the-h-in-raskell/"],
+    lindy: ["Lindy for software", "/notes/lindy-for-software/"],
+    tools: ["What I use", "/notes/what-i-use/"],
+    languages: ["Seven languages, unevenly", "/notes/seven-languages-unevenly/"],
+    basel: ["Basel, at home on the Rhine", "/notes/basel/"],
+    home: ["Where I feel at home", "/notes/where-i-feel-at-home/"],
+    traveller: ["The traveller mode", "/notes/the-traveller-mode/"],
+    novels: ["My GOAT novels", "/notes/goat-novels/"],
+    goat: ["My GOAT games", "/notes/goat-games/"],
+    scripts: ["Scripts", "/notes/scripts/"],
+    typefaces: ["Typefaces I build with", "/notes/typefaces-i-build-with/"],
+    compression: ["Intelligence is compression", "/notes/intelligence-is-compression/"],
+    source: ["Own the source, rent the sinks", "/notes/own-the-source-rent-the-sinks/"],
+    zookeeper: ["The zookeeper", "/notes/the-zookeeper/"],
+    jest: ["Choose With Care", "/articles/review-infinite-jest/"],
+    skin: ["The Phrase That Stayed", "/articles/review-skin-in-the-game/"],
+    root: ["Your Agent Wants Root", "/articles/your-agent-wants-root/"],
+    readers: ["Agent Experience: The Third Reader of Everything You Build", "/articles/agent-experience/"],
+    sixteen: ["What Sixteen AI Agents Taught Me About Management", "/articles/what-sixteen-ai-agents-taught-me-about-management/"],
+    consuming: ["I Stopped Consuming", "/articles/i-stopped-consuming/"],
+    selfplay: ["The Engine Plays Itself", "/articles/the-engine-plays-itself/"],
+    mise: ["Mise ate my Makefile", "/articles/mise-ate-my-makefile/"],
+    mascot: ["The mascot", "/mascot/"],
+    reading: ["Reading", "/reading/"],
+    map: ["Map", "/map/"],
+    lexicon: ["Lexicon", "/lexicon/"],
+    radar: ["Raskell Radar", "/radar/"],
+    zentinel: ["Zentinel", "https://zentinelproxy.io"],
+    archipelag: ["Archipelag.io", "https://archipelag.io"],
+    sango: ["Sango", "https://sango.raskell.io"],
+    ushio: ["Ushio", "https://github.com/raskell-io/ushio"],
+    rainbow: ["Rainbow River", "https://rainbowriver.raskell.io"],
+    paw: ["Paw & Claw", "https://pawandclaw.raskell.io"],
+    kishi: ["Kishi", "https://kishi.raskell.io"],
+    hotaru: ["Hotaru", "https://hotaru.raskell.io"],
+    kurumi: ["Kurumi", "https://kurumi.raskell.io"],
+    manabi: ["Manabi", "https://manabi.raskell.io"],
+    peace: ["The Art of Peace", "https://artofpeace.raskell.io"]
   };
+  const rooms = new Set(["mascot", "reading", "map", "lexicon", "radar"]);
+  const language = location.pathname.match(/^\/(zh|ko)\//)?.[1];
   const thoughts = [
     ["spark", "One berry is a snack. Two berries and a line between them? Now you have a map.", "notes"],
     ["wonder", "If we both reach for the last plum, who gets the next turn?", "games"],
     ["spark", "I buried a note about where I buried my notes.", "memory"],
     ["heart", "Which two things did you notice today that belong on the same page?", "notes"],
     ["wonder", "If you remember every wrong turn, how do you choose the next one?", "memory"],
-    ["heart", "I would lend you my bookmark. Unfortunately, it is also my hat."]
+    ["heart", "I would lend you my bookmark. Unfortunately, it is also my hat."],
+    ["wink", "People call me a raccoon. I am a raccoon dog. The difference is about eight disguises.", "mascot"],
+    ["wink", "The little robot in the corner of every page is me. Please keep it quiet. The tail gives it away anyway.", "mascot"],
+    ["still", "Two cousins of mine stand outside a shop in Shigaraki, in clay, with a hat and a sake bottle. They never take a break.", "mascot"],
+    ["page", "Bashō heard a frog jump into an old pond and wrote three lines about it. I jumped in after the frog and wrote nothing.", "languages"],
+    ["still", "Once a year, at four in the morning, Basel turns off its lights and waits for the drums. I am a light sleeper.", "languages"],
+    ["breeze", "In Basel the river is the main street. Nobody has ever been stuck in traffic floating downstream.", "basel"],
+    ["wonder", "A town around a clock tower, getting ready for its carnival, with something enormous hanging over it. Basel, or Termina?", "basel"],
+    ["page", "Erasmus had his Greek New Testament printed in Basel in 1516. I left a pawprint on the paper mill wall. Less influential.", "basel"],
+    ["spark", "Nietzsche was a professor in Basel at twenty-four. At twenty-four days old I had only mastered the nap.", "basel"],
+    ["heart", "Ten ThinkPads on one shelf. I asked which is the favourite. The X220 pretended not to hear.", "tools"],
+    ["gear", "The Happy Hacking Keyboard has no arrow keys. I move around by thinking very hard about the direction.", "tools"],
+    ["spark", "The first Linux came on a CD a school friend burnt at home. Some of the best software arrives in a friend's handwriting.", "tools"],
+    ["page", "They say a monad is like a burrito. I checked my lunch. It is not a monad. It is a persimmon.", "haskell"],
+    ["still", "A show that has run a hundred days can expect a hundred more. I have napped in this clearing for a hundred days. Draw your own conclusions.", "lindy"],
+    ["spark", "A model that has to predict the world has to compress it. I compressed the whole autumn into one persimmon.", "compression"],
+    ["glow", "Own the source, rent the sinks. My source is the hollow under the roots. The sinks are wherever I leave footprints.", "source"],
+    ["breeze", "Mise ate the Makefile. For once, nobody suspected the tanuki.", "mise"],
+    ["sleep", "I stopped consuming and started building. Today I built a nap. It is in early access.", "consuming"],
+    ["wonder", "The radar has rings: rely on, build with, try, watch, let go. I would like the same rings for snacks.", "radar"],
+    ["page", "The lexicon says where each word came from and who said it first. My words came from the wind and my grandmother.", "lexicon"],
+    ["spark", "Every link on this site is a line on the map. I have been walking along lines all day and calling it a stroll.", "map"],
+    ["heart", "The reading log says reading, next, backlog. My pile says snack, nap, later.", "reading"],
+    ["wonder", "Kurumi means walnut. Somewhere a squirrel has a second brain, offline first, and I am a little jealous.", "kurumi"],
+    ["glow", "Hotaru means firefly. The ones in the browser are a dish of simulated neurons playing Pong. They beat me at dusk.", "hotaru"],
+    ["wink", "There is a war game where raccoons and badgers fight over thickets and creeks. My cousins asked me to be the spy. Naturally.", "paw"],
+    ["drop", "Rainbow River keeps a log of every fish you catch. I keep a log of every fish that got away. Mine is longer.", "rainbow"],
+    ["gear", "Kishi plays shogi on your own device, even offline. Good. I prefer to lose without witnesses.", "kishi"],
+    ["page", "Manabi trains reading, listening and recall separately. I train eating, napping and recalling where the berries are.", "manabi"],
+    ["heart", "The Art of Peace is a short book on living together without thinking alike. The fox and I are still on chapter one.", "peace"],
+    ["wonder", "Before any page loads, someone asks the way, someone shakes hands, and someone agrees to wait their turn. The web is good manners.", "web"]
   ];
-  // Each borrowed shape has a feeling, two oblique clues and a thought for its album visitor.
+  // Each borrowed shape has a feeling, two oblique clues for the guess, and thoughts for the album, each with a page.
   const voices = {
-    kettle: ["steam", "memory", "I was perfectly calm until someone put this problem on the boil.", "Give me another minute. My best arguments arrive in a cloud.", "I reheated yesterday’s argument. It still tastes like yesterday."],
-    lantern: ["glow", "notes", "I feel braver when I can see just the next step.", "Something in the dark has been reading over my shoulder.", "A good link lights one more step. Who needs to see the whole forest?"],
-    flask: ["drop", "games", "I feel lighter every time I have company.", "There is enough to go round if we settle whose turn it is.", "Pouring for everyone is easy. Deciding who pours next takes a whole board game."],
-    stone: ["still", "memory", "I have been considering your question since the path was a river.", "Silence is my favourite unit of time.", "I forgot the river. The river left its argument in my shape."],
-    hat: ["breeze", "notes", "I worry about the traveller who left me in the rain.", "I prefer a change of weather to a change of head.", "Take a thought for a walk. I will mind the rain."],
-    book: ["page", "notes", "I feel rather overlooked when everyone praises my cover.", "Someone folded my corner. I am trying to take it as affection.", "A margin is a fine place to introduce two ideas that have never met."],
-    daruma: ["heart", "games", "Gravity keeps proposing the same experiment. So do I.", "One more wobble. I have a very patient ambition.", "Failure is much easier to study when you get another turn."],
-    fox: ["wink", "memory", "Count my tails again. I enjoy a replication study.", "I promise everything except a reliable first impression.", "Two witnesses saw two different tails. Shall we compare their notes?"],
-    robot: ["gear", "games", "My ears passed inspection. The tail is still in review.", "I scheduled spontaneity for noon. I am nervous about being late.", "Two processes requested the last berry. My lock is a very small paw."]
+    kettle: { mood: "steam", clues: ["I was perfectly calm until someone put this problem on the boil.", "Give me another minute. My best arguments arrive in a cloud."], lines: [
+      ["I reheated yesterday’s argument. It still tastes like yesterday.", "memory"],
+      ["Four terminal panes, an agent in each. I whistle when one of them is done.", "zookeeper"],
+      ["Hot water, a few leaves, and patience. Most good protocols are tea.", "web"]] },
+    lantern: { mood: "glow", clues: ["I feel braver when I can see just the next step.", "Something in the dark has been reading over my shoulder."], lines: [
+      ["A good link lights one more step. Who needs to see the whole forest?", "notes"],
+      ["Stone lanterns by every creek, fireflies over the Katsura river. I have never felt so outnumbered.", "traveller"],
+      ["A lantern shows you the next step. The map shows you all of them. I am the modest option.", "map"]] },
+    flask: { mood: "drop", clues: ["I feel lighter every time I have company.", "There is enough to go round if we settle whose turn it is."], lines: [
+      ["Pouring for everyone is easy. Deciding who pours next takes a whole board game.", "games"],
+      ["In Osaka the shop says maido ōkini: thanks, as always. I say it at every refill.", "languages"],
+      ["Sixteen agents at one table and a single flask. Somebody has to be the manager.", "sixteen"]] },
+    stone: { mood: "still", clues: ["I have been considering your question since the path was a river.", "Silence is my favourite unit of time."], lines: [
+      ["I forgot the river. The river left its argument in my shape.", "memory"],
+      ["I have lasted a very long time, so I expect to last a very long time more. Ask Lindy.", "lindy"],
+      ["Before paper, people carved hieroglyphs into my cousins. Stones keep some of the oldest notes.", "scripts"]] },
+    hat: { mood: "breeze", clues: ["I worry about the traveller who left me in the rain.", "I prefer a change of weather to a change of head."], lines: [
+      ["Take a thought for a walk. I will mind the rain.", "notes"],
+      ["Hong Kong, San Francisco, Tel Aviv. Three cities that feel like home. A hat feels at home on any head.", "home"],
+      ["Under the Andes stands a temple with nine sides. Nine, like the disguises, if you count the robot.", "home"]] },
+    book: { mood: "page", clues: ["I feel rather overlooked when everyone praises my cover.", "Someone folded my corner. I am trying to take it as affection."], lines: [
+      ["A margin is a fine place to introduce two ideas that have never met.", "notes"],
+      ["Taleb gave the reader one phrase that stayed: skin in the game. I am a book. I have spine in the game.", "skin"],
+      ["There is a chart of the twenty greatest novels on this site. I am not on it. I am taking it calmly. Mostly.", "novels"]] },
+    daruma: { mood: "heart", clues: ["Gravity keeps proposing the same experiment. So do I.", "One more wobble. I have a very patient ambition."], lines: [
+      ["Failure is much easier to study when you get another turn.", "games"],
+      ["Fall down seven times, get up eight. One more than the fox, again.", "mascot"],
+      ["An engine that plays itself loses to itself over and over, and sits up a little wiser each time. I know the feeling.", "selfplay"]] },
+    fox: { mood: "wink", clues: ["Count my tails again. I enjoy a replication study.", "I promise everything except a reliable first impression."], lines: [
+      ["Two witnesses saw two different tails. Shall we compare their notes?", "memory"],
+      ["The saying gives me seven disguises and the tanuki eight. I have filed an appeal.", "mascot"],
+      ["The lexicon credits whoever named a word first. A trickster's worst enemy is a footnote.", "lexicon"]] },
+    robot: { mood: "gear", clues: ["My ears passed inspection. The tail is still in review.", "I scheduled spontaneity for noon. I am nervous about being late."], lines: [
+      ["Two processes requested the last berry. My lock is a very small paw.", "games"],
+      ["I am the companion in the corner of every page. Press the slash key and I search for you. Please do not poke the ears.", "mascot"],
+      ["An agent with a shell is code execution with a friendly face. That is my face. It is friendly.", "root"]] }
+  };
+  // Fruit has something to say too.
+  const tastes = {
+    berry: ["Peer review tastes better with a snack.", "Same colour, same taste, every time. Berries are content-addressed."],
+    plum: ["Peer review tastes better with a snack.", "Blossom in spring, plums by summer. Patience is a slow way of eating."],
+    persimmon: ["Peer review tastes better with a snack.", "A ripe persimmon is a lesson in waiting. An unripe one is a lesson in regret."],
+    yuzu: ["My hypothesis was sour. So was my evidence."]
   };
   let spokenForm = null, thoughtIndex = 0;
   function costume(id, mode, arriving = false) {
     const voice = voices[id];
     if (!voice) return;
-    if (arriving || spokenForm !== id) thoughtIndex = mode === "guess" ? 0 : 2;
-    else thoughtIndex = (thoughtIndex + 1) % (mode === "guess" ? 2 : 3);
+    // A guess cycles the two clues; a replay starts with the thoughts and then goes round everything.
+    const pool = mode === "guess" ? voice.clues.map(line => [line]) : [...voice.lines, ...voice.clues.map(line => [line])];
+    if (arriving || spokenForm !== id) thoughtIndex = 0;
+    else thoughtIndex = (thoughtIndex + 1) % pool.length;
     spokenForm = id;
-    say(voice[0], voice[2 + thoughtIndex], mode === "guess" ? null : voice[1]);
+    const [line, note] = pool[thoughtIndex];
+    say(voice.mood, line, mode === "guess" ? null : note || null);
   }
 
+  // A friend brings a few things to talk about. Each visit offers two the tanuki has not talked about yet,
+  // and the next visit opens with what came of the last one.
+  // A topic: [reply label, what the friend says, the page it links, how the friend greets you next time].
   const friends = {
     shisa: {
-      name: "Shisa", note: "gate",
+      name: "Shisa",
       hello: "Tanuki! There you are. Mind the snail on the threshold. I have been holding the gate for her since breakfast.",
-      again: ["Our snail made it through. I gave her the afternoon off.", "I tried your wave at the gate. Even the postman waved back."],
       topics: [
-        ["Sit with the snail", "She has moved the length of one whisker. Tea? We have time."],
-        ["Practice a welcome", "One paw up, one eyebrow down. There. A warm welcome with excellent security."]
+        ["Sit with the snail", "She has moved the length of one whisker. Tea? We have time.", "gate", "Our snail made it through. I gave her the afternoon off."],
+        ["Practice a welcome", "One paw up, one eyebrow down. There. A warm welcome with excellent security.", "gate", "I tried your wave at the gate. Even the postman waved back."],
+        ["Ask about Okinawa", "My family guards the roofs of Okinawa. The islands were a kingdom of their own until 1879, and between us, the roofs still are.", "home", "I told the roof shisa about you. They want to know if you can turn into a roof tile."],
+        ["Talk about proxies", "I stand between the road and the house and decide who comes in. Zentinel does the same for the web, with explicit rules instead of whiskers.", "zentinel", "I wrote my gate rules down, like Zentinel. No hidden defaults. The snail approves."],
+        ["Learn the handshake", "First you ask the way, then you shake hands, then you agree on a secret nobody else can hear. That is the web saying hello.", "web", "The postman and I now shake hands before every letter. It takes longer. It is much safer."],
+        ["Ask who knocks", "A person, a crawler, and an agent, all at the same door. Three kinds of reader. I give each of them the page they can read.", "readers", "The agent came back. It read everything, took nothing, and said thank you in JSON."],
+        ["Check the locks", "Somebody's agent asked me for root today. I gave it a sandbox, a snack, and a very small key.", "root", "The agent in the sandbox sent me a poem. It was a shell script. I did not run it."]
       ]
     },
     crabs: {
-      name: "Shore crabs", note: "busy",
+      name: "Shore crabs",
       hello: "Tanuki! We brought a picnic from the beach. Who has the blanket? Oh. We all brought spoons.",
-      again: ["We still set an extra place on the blanket for you.", "We tried your sideways parade on the beach. The gulls joined in."],
       topics: [
-        ["Spread out a leaf", "A table for six! Seven, if the smallest of us sits in the jam."],
-        ["Walk home sideways", "Left, left, left. We have been going in a circle. Lovely scenery, though."]
+        ["Spread out a leaf", "A table for six! Seven, if the smallest of us sits in the jam.", "busy", "We still set an extra place on the blanket for you."],
+        ["Walk home sideways", "Left, left, left. We have been going in a circle. Lovely scenery, though.", "busy", "We tried your sideways parade on the beach. The gulls joined in."],
+        ["Ask about the coral", "Sango means coral. A reef has a thousand doors, and someone has to check every one of them for a slow answer. Us, mostly.", "sango", "We checked the whole reef again. One door had a bad certificate. We gave it a stern look."],
+        ["Count the islands", "An archipelago is many small islands agreeing to be one place. Archipelag.io does it with computers. We do it with picnic blankets.", "archipelag", "We named our blankets after islands. Nobody can find the jam now, but the map is lovely."],
+        ["Watch the tide", "Ushio means tide. It comes back the same way every time, so you can replay it and see what it does to your sandcastle.", "ushio", "We replayed yesterday's tide. Same wave, same castle, same collapse. Very reassuring."],
+        ["Organise the picnic", "Sixteen of us, one blanket, no plan. We learned more about management in an afternoon than from any book.", "sixteen", "We tried having a manager this time. He walked sideways too, but with more authority."],
+        ["Go fishing", "There is a river with a log of every fish anyone has caught. We are not in it. We are crabs. We are filing a complaint.", "rainbow", "Still not in the fish log. We started a crab log. It has us in it."],
+        ["Float down the Rhine", "We heard of a city where everyone floats down the river in summer and climbs out on the steps of the old town. Sideways, we assume.", "basel", "We floated past the old town. Someone waved from a little bathhouse, so we waved every claw we have."]
       ]
     },
     moth: {
-      name: "Footnote moth", note: "notes",
+      name: "Footnote moth",
       hello: "I saw your lamp from the ridge, Tanuki. May I read over your shoulder again?",
-      again: ["I kept our place. Page nine still smells faintly of pear.", "I found two stars missing from our map. One turned out to be a firefly."],
       topics: [
-        ["Share a bookmark", "A pear leaf! Now even with the lamp out I can find our page by smell."],
-        ["Count stars together", "Let us draw the ones above this roof. Leave a little space for the fireflies."]
+        ["Share a bookmark", "A pear leaf! Now even with the lamp out I can find our page by smell.", "notes", "I kept our place. Page nine still smells faintly of pear."],
+        ["Count stars together", "Let us draw the ones above this roof. Leave a little space for the fireflies.", "notes", "I found two stars missing from our map. One turned out to be a firefly."],
+        ["Read the endnotes", "One novel, close to four hundred endnotes, and some of the best scenes are hiding at the back. So am I, usually.", "jest", "I reached the last endnote. It sent me back to the beginning. I was delighted."],
+        ["Browse the shelves", "Reading, next, backlog, set aside. My shelf has one more: nibbled. I keep that one private.", "reading", "I nibbled nothing on the shelves this time. Almost nothing. The margins were very tempting."],
+        ["Look up a word", "The lexicon says where each word came from and who named it first. I like a word that remembers its parents.", "lexicon", "I found a word two people named years apart. The lexicon calls it sharpened. I call it romance."],
+        ["Follow a light", "Fireflies over the Katsura river, stone lanterns by every creek. Some lights are for moths, and some are for remembering.", "traveller", "I met a firefly that plays Pong in a browser. Hotaru, it is called. It beat me twice."],
+        ["Visit the paper mill", "In Basel a canal was turned to papermaking in 1453. Every page I ever loved started as river water somewhere.", "basel", "I went back to the paper mill and watched a sheet being made. I did not eat it. Mostly."],
+        ["Talk about type", "Geist is German for ghost. I flew all over this site looking for it, and it was only the letters.", "typefaces", "I found the italics. Computer Modern, like old mathematics papers. I read them very slowly, out of respect."]
       ]
     }
   };
   const neighbours = Object.keys(friends);
   const between = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
-  const fresh = () => ({ bag: {}, fruit: null, leaf: "leaf", fruitAt: 0, leafAt: 0, fruitPlace: 1, leafPlace: 1, bushAt: 0, nextFriend: 0, memories: {}, visit: null });
+  const fresh = () => ({ bag: {}, fruit: null, leaf: "leaf", fruitAt: 0, leafAt: 0, fruitPlace: 1, leafPlace: 1, bushAt: 0, nextFriend: 0, memories: {}, talked: {}, visit: null });
   const quantity = (n, limit) => Number.isInteger(n) && n >= 0 && n <= limit;
   let state = fresh(), held = null, timer, active = false;
   let speechUntil = 0, nextThought = 0, lastThought = -1;
@@ -90,7 +217,7 @@ window.RaskellField = function (room, game) {
     link.hidden = !id;
     if (id) {
       const [title, path] = notes[id];
-      link.href = path;
+      link.href = language && rooms.has(id) ? "/" + language + path : path;
       link.target = "_blank";
       link.rel = "noopener";
       link.textContent = T(title);
@@ -239,12 +366,23 @@ window.RaskellField = function (room, game) {
     game.wake();
     const friend = neighbours[state.nextFriend];
     state.nextFriend = (state.nextFriend + 1) % neighbours.length;
-    state.visit = { friend, last: state.memories[friend] ?? null, reply: null };
+    state.visit = { friend, last: state.memories[friend] ?? null, reply: null, offer: offerFor(friend) };
     game.collect?.("friends", friend);
     game.activity("visit");
     message(T("The tanuki waves an old friend over."));
     paintVisit();
     replies.firstElementChild.focus();
+  }
+  // Two topics the tanuki has not talked about with this friend yet: the next one in order, and a surprise from
+  // the rest. Once all are done the friend starts over, without repeating the topic of the last visit.
+  function offerFor(friend) {
+    const all = friends[friend].topics.map((_, i) => i);
+    let talked = (state.talked[friend] || []).filter(i => all.includes(i));
+    if (all.length - talked.length < 2) talked = [];
+    state.talked[friend] = talked;
+    const open = all.filter(i => !talked.includes(i) && (talked.length || i !== state.memories[friend]));
+    const first = open[0], rest = open.slice(1);
+    return [first, rest[between(0, rest.length - 1)]];
   }
   function replyButton(label, value) {
     const button = document.createElement("button");
@@ -258,12 +396,12 @@ window.RaskellField = function (room, game) {
     const guest = friends[friend];
     room.dataset.friend = friend;
     chat.querySelector("strong").textContent = T(guest.name);
-    const greeting = last === null ? guest.hello : guest.again[last];
+    const greeting = last === null ? guest.hello : guest.topics[last][3];
     chat.querySelector(".clearing__dialogue").textContent = T(reply === null ? greeting : guest.topics[reply][1]);
     replies.replaceChildren();
-    if (reply === null) guest.topics.forEach(([label], index) => replyButton(label, index));
+    if (reply === null) for (const index of state.visit.offer) replyButton(guest.topics[index][0], index);
     replyButton("See you soon", "bye");
-    linkTo(chat.querySelector("a"), reply === null ? null : guest.note);
+    linkTo(chat.querySelector("a"), reply === null ? null : guest.topics[reply][2]);
   }
   function leaveVisit() {
     state.visit = null;
@@ -277,10 +415,11 @@ window.RaskellField = function (room, game) {
     if (!button || !visit || room.dataset.activity !== "visit") return;
     if (button.dataset.reply === "bye") return leaveVisit();
     const index = Number(button.dataset.reply);
-    if (visit.reply !== null || !quantity(index, 1)) return;
+    if (visit.reply !== null || !visit.offer.includes(index)) return;
     visit.reply = index;
     const first = Object.keys(state.memories).length === 0;
     state.memories[visit.friend] = index;
+    state.talked[visit.friend] = [...(state.talked[visit.friend] || []), index];
     const gift = first || between(1, 12) === 1 ? "broad" : null;
     if (gift && count(gift) < 9) {
       change(gift, 1);
@@ -327,7 +466,8 @@ window.RaskellField = function (room, game) {
     } else {
       this.spend(id);
       game.feed(id);
-      say("heart", id === "yuzu" ? "My hypothesis was sour. So was my evidence." : "Peer review tastes better with a snack.");
+      const lines = tastes[id] || tastes.berry;
+      say("heart", lines[between(0, lines.length - 1)]);
     }
     return true;
   };
@@ -364,14 +504,21 @@ window.RaskellField = function (room, game) {
       if (Object.hasOwn(names, saved.held) && count(saved.held)) held = saved.held;
       if (quantity(saved.nextFriend, neighbours.length - 1)) state.nextFriend = saved.nextFriend;
       for (const id of neighbours) {
-        if (quantity(saved.memories?.[id], 1)) state.memories[id] = saved.memories[id];
+        const limit = friends[id].topics.length - 1;
+        if (quantity(saved.memories?.[id], limit)) state.memories[id] = saved.memories[id];
+        const talked = Array.isArray(saved.talked?.[id]) ? saved.talked[id].filter(i => quantity(i, limit)) : [];
+        // A save from before the topic pool knew only the topic of the last visit.
+        state.talked[id] = talked.length || state.memories[id] === undefined ? [...new Set(talked)] : [state.memories[id]];
       }
       const v = saved.visit;
-      if (v && neighbours.includes(v.friend) && [null, 0, 1].includes(v.reply) && [null, 0, 1].includes(v.last)) {
-        state.visit = { friend: v.friend, reply: v.reply, last: v.last };
+      const topic = (id, n) => n === null || quantity(n, friends[id].topics.length - 1);
+      if (v && neighbours.includes(v.friend) && topic(v.friend, v.reply) && topic(v.friend, v.last)) {
+        // A visit saved before offers were kept was always offered the first two topics.
+        const offer = Array.isArray(v.offer) && v.offer.length === 2 && v.offer.every(n => n !== null && topic(v.friend, n)) ? v.offer : [0, 1];
+        if (v.reply === null || offer.includes(v.reply)) state.visit = { friend: v.friend, reply: v.reply, last: v.last, offer };
       } else if (saved.debate) {
         // A visitor already on the old path stays for a friendly conversation.
-        state.visit = { friend: "moth", reply: null, last: null };
+        state.visit = { friend: "moth", reply: null, last: null, offer: [0, 1] };
       }
     }
     active = true;

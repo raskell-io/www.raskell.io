@@ -88,7 +88,8 @@ document.addEventListener("DOMContentLoaded", () => {
     heard, collect, wander
   });
   const { names: itemNames, friends: guests, thoughts: musings, voices } = field.catalogue;
-  const sayings = new Set([...musings.map(m => m[1]), ...Object.values(voices).flatMap(v => v.slice(2))]);
+  const said = voice => [...voice.clues, ...voice.lines.map(([line]) => line)];
+  const sayings = new Set([...musings.map(m => m[1]), ...Object.values(voices).flatMap(said)]);
 
   function showMessage(text) {
     remember();
@@ -290,7 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       group(T("Musings"), musings.map(([mood, line]) => [mood, line]));
       for (const [id, voice] of Object.entries(voices))
-        group(found.has(id) ? T(forms[id][0]) : T("Undiscovered disguise"), voice.slice(2).map(line => [voice[0], line]));
+        group(found.has(id) ? T(forms[id][0]) : T("Undiscovered disguise"), said(voice).map(line => [voice.mood, line]));
       shelf.append(heading(T("Thoughts")), lines);
     }
     if (focused) shelf.querySelector(`[data-key="${focused}"]`)?.focus();
