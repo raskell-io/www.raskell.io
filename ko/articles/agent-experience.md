@@ -4,7 +4,7 @@ url: https://raskell.io/ko/articles/agent-experience/
 author: Raffael Schneider
 date: 2026-11-26
 description: "UX는 시스템을 쓰는 사람을, DX는 시스템을 만드는 사람을 위한 것입니다. 이제 에이전트가 두 일을 모두 하고, 에이전트가 얼마나 추측해야 하는지가 설계의 문제가 되었습니다."
-tags: [agent-experience, agents, ai-engineering, developer-tooling, context-engineering, legibility, interfaces]
+tags: [agent-experience, agents, ai-engineering, context-engineering, legibility-ladder, rewrite-threshold, cold-start-test]
 lang: ko
 translation_of: https://raskell.io/articles/agent-experience/
 ---

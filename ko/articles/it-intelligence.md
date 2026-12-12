@@ -4,7 +4,7 @@ url: https://raskell.io/ko/articles/it-intelligence/
 author: Raffael Schneider
 date: 2026-11-04
 description: "비즈니스 인텔리전스는 회사가 어떻게 팔고 있는지 알려 줍니다. 그러나 회사의 IT가 어떻게 맞물려 있는지는 아무것도 알려 주지 않습니다. 제가 엔터프라이즈 컨텍스트 플랫폼을 만들기 시작한 이유입니다."
-tags: [enterprise-architecture, context-engineering, legibility, knowledge-management, provenance, democratisation, oss, future-of-work]
+tags: [enterprise-architecture, context-engineering, legibility, knowledge-management, artifact-over-trust, democratisation, oss, future-of-work]
 lang: ko
 translation_of: https://raskell.io/articles/it-intelligence/
 ---

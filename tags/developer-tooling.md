@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/developer-tooling/
 graph_id: t:developer-tooling
 broader: [platform-automation]
-narrower: [agent-experience, arcanist, technology-radar]
+narrower: [agent-experience, arcanist, rewrite-threshold, technology-radar]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -22,12 +22,12 @@ Package managers, build tools, CLIs, and the daily toolchain an engineer actuall
 
 - [Agent experience](https://raskell.io/tags/agent-experience.md): How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.
 - [Arcanist](https://raskell.io/tags/arcanist.md): Haskell tooling for code that agents write: the hx package manager, the bhc compiler, and a registry that records what has been verified, at arcanist.sh.
+- [Rewrite threshold](https://raskell.io/tags/rewrite-threshold.md): The point at which rewriting a tool costs less than living with its premises; coding agents have pushed it down, so choosing an ecosystem now commits you to its premises more than to its code.
 - [Technology radar](https://raskell.io/tags/technology-radar.md): A dated map of tools, languages, and techniques, each placed in a ring that says how ready it is and how far its author would trust it.
 
 ## Articles
 
 - [Hire the Harness, Write the Job](https://raskell.io/articles/hire-the-harness-write-the-job.md) (2026-12-10): Coding agents have become general runtimes for work. A platform should rent the loop from one and build what the harness cannot: the record, the rules, the capacity.
-- [Agent Experience: The Third Reader of Everything You Build](https://raskell.io/articles/agent-experience.md) (2026-11-26): UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern.
 - [The Solo Stack: Elixir and Phoenix When the Site Has to Do Things](https://raskell.io/articles/the-solo-stack-elixir-and-phoenix.md) (2026-11-19): When a project outgrows the static web and there is still only one of me: Elixir, Phoenix and the BEAM doing the heavy lifting.
 - [Traffic Replay as a Security Primitive](https://raskell.io/articles/traffic-replay-as-a-security-primitive.md) (2026-04-27): WAF tuning is a guessing game because you cannot reproduce the traffic that triggered the rule. Deterministic replay changes that.
 - [Why We Built a Haskell Package Manager in Rust](https://raskell.io/articles/why-we-built-a-haskell-package-manager-in-rust.md) (2026-04-13): hx is a fast, opinionated Haskell toolchain built in Rust, following the playbook astral.sh used to modernize Python.

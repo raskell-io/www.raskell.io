@@ -11,7 +11,7 @@ license: https://creativecommons.org/licenses/by/4.0/
 
 # Isolation
 
-Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely.
+Keeping work apart so that one failure or one untrusted program cannot reach the rest: sandboxes, processes, and failure domains.
 
 ## Broader topics
 

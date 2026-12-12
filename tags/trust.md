@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/trust/
 graph_id: t:trust
 broader: [risk, economics]
+narrower: [artifact-over-trust]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,10 @@ Personal trust and system trust: why people rely on banks, procedures and softwa
 
 - [Risk](https://raskell.io/tags/risk.md): Uncertainty, fragility, and systems that fail in ways nobody planned for, from markets to theme parks to production.
 - [Economics](https://raskell.io/tags/economics.md): Cost, pricing, budgets, and the money side of infrastructure, inference, and innovation.
+
+## Narrower topics
+
+- [Artifact over-trust](https://raskell.io/tags/artifact-over-trust.md): Trusting a generated artifact because it reads well: a form of automation bias in which a fluent document, such as an AI-written business case, is wrong in a way only the team that owns the subject would spot.
 
 ## Articles
 

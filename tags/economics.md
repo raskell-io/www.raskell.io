@@ -4,7 +4,7 @@ kind: topic
 topic_kind: concept
 url: https://raskell.io/tags/economics/
 graph_id: t:economics
-narrower: [abundance, attention-economy, bureaucracy, commons, energy, entrepreneurship, finance, future-of-work, intellectual-property, money, risk, social-reform, trust]
+narrower: [abundance, attention-economy, bureaucracy, commons, energy, entrepreneurship, finance, future-of-work, inference-as-a-utility, intellectual-property, money, rewrite-threshold, risk, social-reform, trust]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -23,8 +23,10 @@ Cost, pricing, budgets, and the money side of infrastructure, inference, and inn
 - [Entrepreneurship](https://raskell.io/tags/entrepreneurship.md): Finding something worth building and building it: ventures, side projects, and what changes when anyone can spot an opportunity and operate a business with AI.
 - [Finance](https://raskell.io/tags/finance.md): Banks, insurers, money and credit: abstract businesses that sell kept promises, allocate a society's resources and turn trust into procedure.
 - [Future of work](https://raskell.io/tags/future-of-work.md): What AI does to jobs and livelihoods: the interval before any post-scarcity economy, basic income against basic access, and who gets through the middle.
+- [Inference as a utility](https://raskell.io/tags/inference-as-a-utility.md): Inference treated as a utility like electricity or water: consumed continuously, metered per unit, and backed by heavy physical infrastructure, so that its economics follow chips, energy, and supply chains more than software.
 - [Intellectual property](https://raskell.io/tags/intellectual-property.md): Patents, copyright, and licences: who owns an invention or a text, from the web given to the public domain to books scraped for training data.
 - [Money](https://raskell.io/tags/money.md): What money is and who creates it: debt and credit, banks that create money by lending, central banks, and attempts to do without them.
+- [Rewrite threshold](https://raskell.io/tags/rewrite-threshold.md): The point at which rewriting a tool costs less than living with its premises; coding agents have pushed it down, so choosing an ecosystem now commits you to its premises more than to its code.
 - [Risk](https://raskell.io/tags/risk.md): Uncertainty, fragility, and systems that fail in ways nobody planned for, from markets to theme parks to production.
 - [Social reform](https://raskell.io/tags/social-reform.md): Plans to redesign society or the economy, from nineteenth-century utopias to high-modernist states and basic income, and what happened when they met people.
 - [Trust](https://raskell.io/tags/trust.md): Personal trust and system trust: why people rely on banks, procedures and software they cannot inspect, and how that reliance is earned.
@@ -36,7 +38,6 @@ Cost, pricing, budgets, and the money side of infrastructure, inference, and inn
 - [The Model Is a Dependency](https://raskell.io/articles/the-model-is-a-dependency.md) (2026-07-09): Every layer of the harness has existed to put the right tokens in front of one hardcoded model string. This post pulls that string out and makes the model a dependency: why you route a cheap model for easy turns and a strong one for hard turns, what a fallback looks like when a provider is down, and why 'models are commodities' is a claim about your architecture before it is a claim about the market. Part seven of The Agent Platform Handbook.
 - [Context Is the Product](https://raskell.io/articles/context-is-the-product.md) (2026-06-13): Models are commodities. Context is not. The sources of context an agent draws on, why retrieval alone is not enough, and a minimal .AGENTS/ convention that loads context from disk into the same harness we have been building. Part four of The Agent Platform Handbook.
 - [Patents Per Capita Is a Vanity Metric](https://raskell.io/articles/patents-per-capita-is-a-vanity-metric.md) (2026-05-01): Switzerland tops the Global Innovation Index for the fifteenth year running. As an engineer, that should make you suspicious of the metric, not proud of the country.
-- [The Economics of Inference](https://raskell.io/articles/the-economics-of-inference.md) (2026-04-22): Inference tokens are not API calls. They are a metered resource that is consumed, generates value, and correlates with power draw. The economics of the post-AI world look less like software and more like water, electricity, and gas.
 - [What Sixteen AI Agents Taught Me About Management](https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management.md) (2026-04-16): What happens when you give sixteen AI agents an org chart, a reporting structure, and a token budget. A story about orchestration, management, and running out of runway.
 - [How AI Makes Bare Metal Viable Again](https://raskell.io/articles/how-ai-makes-bare-metal-viable-again.md) (2026-03-08): I migrated two production apps from Kubernetes to a single Hetzner box. The missing piece was not the hardware.
 

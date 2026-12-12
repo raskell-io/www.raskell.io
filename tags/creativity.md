@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/creativity/
 graph_id: t:creativity
 broader: [culture, psychology]
+narrower: [conquest-mode]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,10 @@ Making things instead of only consuming them: the imagination behind a work, and
 
 - [Culture](https://raskell.io/tags/culture.md): The stories, games, films, books, and images people live with, what they make of them, and what those make of people.
 - [Psychology](https://raskell.io/tags/psychology.md): How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.
+
+## Narrower topics
+
+- [Conquest mode](https://raskell.io/tags/conquest-mode.md): A stretch of intense and joyful work in which agents let ideas that waited for years finally get built: a conquest over inertia, backlog, and hesitation, not over other people. Familiar from video games as a name for a game mode, not in this sense.
 
 ## Articles
 

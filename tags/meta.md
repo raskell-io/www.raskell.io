@@ -4,7 +4,6 @@ kind: topic
 topic_kind: site
 url: https://raskell.io/tags/meta/
 graph_id: t:meta
-narrower: [self-portrait]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -12,10 +11,6 @@ license: https://creativecommons.org/licenses/by/4.0/
 # This site
 
 Posts about raskell.io itself: why it exists, how it is built, and where it is going.
-
-## Narrower topics
-
-- [Self-portrait](https://raskell.io/tags/self-portrait.md): Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others.
 
 ## Articles
 

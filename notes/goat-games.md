@@ -4,7 +4,8 @@ url: https://raskell.io/notes/goat-games/
 author: Raffael Schneider
 date: 2026-11-03
 description: "My twenty-five greatest games of all time as one chart, from Phantasy Star Online to Anno 1602."
-tags: [goat, games, strategy, culture, self-portrait]
+tags: [goat, games, strategy, culture]
+categories: [self-portrait]
 ---
 
 # My GOAT games

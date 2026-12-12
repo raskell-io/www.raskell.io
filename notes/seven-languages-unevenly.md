@@ -4,7 +4,8 @@ url: https://raskell.io/notes/seven-languages-unevenly/
 author: Raffael Schneider
 date: 2026-12-10
 description: "Baslerdüütsch first, then High German, French, Spanish, Japanese, Chinese, and Hebrew: how well I speak each, why, and a line in each one."
-tags: [self-portrait, languages, linguistics, basel, switzerland, east-asia, religion]
+tags: [languages, linguistics, basel, switzerland, east-asia, religion]
+categories: [self-portrait]
 ---
 
 # Seven languages, unevenly

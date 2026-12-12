@@ -4,17 +4,18 @@ kind: topic
 topic_kind: concept
 url: https://raskell.io/tags/knowledge-management/
 graph_id: t:knowledge-management
-narrower: [external-memory, technology-radar]
+narrower: [digital-garden, external-memory, technology-radar]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
 
 # Knowledge management
 
-Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.
+The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding.
 
 ## Narrower topics
 
+- [Digital garden](https://raskell.io/tags/digital-garden.md): A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten.
 - [External memory](https://raskell.io/tags/external-memory.md): Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.
 - [Technology radar](https://raskell.io/tags/technology-radar.md): A dated map of tools, languages, and techniques, each placed in a ring that says how ready it is and how far its author would trust it.
 
@@ -28,7 +29,6 @@ Second brains, knowledge graphs, and how notes, links, and memory turn into unde
 
 ## Notes
 
-- [Own the source, rent the sinks](https://raskell.io/notes/own-the-source-rent-the-sinks.md) (2026-12-11): My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered.
 - [Memory that dreams](https://raskell.io/notes/memory-that-dreams.md) (2026-11-15): A colleague showed me that agent memory should dream before Anthropic published on it. Replay the day, and check the notes against what happened.
 - [The annotations are the most valuable records](https://raskell.io/notes/the-annotations-are-the-most-valuable-records.md) (2026-10-26): Every ontology of a company is wrong where the company runs on informal knowledge. The records that say so are the best thing in it.
 - [Strategic forgetting](https://raskell.io/notes/strategic-forgetting.md) (2026-10-26): Breunig's prediction for the context problem of 2027: memories that accumulate for months stop helping. Old facts are not deleted, they are contradicted.

@@ -4,7 +4,7 @@ kind: topic
 topic_kind: domain
 url: https://raskell.io/tags/ai-engineering/
 graph_id: t:ai-engineering
-narrower: [augmentation]
+narrower: [augmentation, conquest-mode, rewrite-threshold]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -16,6 +16,8 @@ AI as an engineering tool: coding agents, AI-authored code, and what programming
 ## Narrower topics
 
 - [Augmentation](https://raskell.io/tags/augmentation.md): Computers that extend what people can do instead of replacing them: Licklider's symbiosis, Kasparov's centaur chess, and working alongside coding agents.
+- [Conquest mode](https://raskell.io/tags/conquest-mode.md): A stretch of intense and joyful work in which agents let ideas that waited for years finally get built: a conquest over inertia, backlog, and hesitation, not over other people. Familiar from video games as a name for a game mode, not in this sense.
+- [Rewrite threshold](https://raskell.io/tags/rewrite-threshold.md): The point at which rewriting a tool costs less than living with its premises; coding agents have pushed it down, so choosing an ecosystem now commits you to its premises more than to its code.
 
 ## Articles
 

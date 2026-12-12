@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/legibility/
 graph_id: t:legibility
 broader: [complex-systems, metrics, observability]
-narrower: [high-modernism]
+narrower: [high-modernism, legibility-ladder]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -23,10 +23,10 @@ Making a complex system readable from above: what the measure captures, what it 
 ## Narrower topics
 
 - [High modernism](https://raskell.io/tags/high-modernism.md): The confidence that society can be planned from above by experts: Le Corbusier's rational city, scientific forestry, and the schemes that failed when they met real life.
+- [Legibility ladder](https://raskell.io/tags/legibility-ladder.md): Interfaces ordered by how much an agent has to guess to use them, from compilers and schemas that leave nothing to guess down to HTML and screenshots that leave everything; errors and feedback are the rungs that matter most.
 
 ## Articles
 
-- [Agent Experience: The Third Reader of Everything You Build](https://raskell.io/articles/agent-experience.md) (2026-11-26): UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern.
 - [IT Intelligence: The Missing Data Layer of Enterprise IT](https://raskell.io/articles/it-intelligence.md) (2026-11-04): Business intelligence tells a company how it sells. Nothing tells it how its IT fits together. Why I started building an Enterprise Context Platform.
 - [The River and the Canal](https://raskell.io/articles/the-river-and-the-canal.md) (2026-10-31): Agents explore the rugged world; workflows are what exploration leaves behind. Chess, StarCraft, a factory under the sea, and why I build an engine.
 

@@ -14,6 +14,8 @@ no account, no API key, no registration, and no rate limit to negotiate.
 - The site graph: https://raskell.io/map.json (schema: https://raskell.io/map.schema.json)
 - The topics: https://raskell.io/tags.json, as SKOS https://raskell.io/tags.skos.jsonld, each as Markdown at
   https://raskell.io/tags/<slug>.md
+- The lexicon, terms with their history (coined here, sharpened here, or adopted, with credits and first uses):
+  https://raskell.io/lexicon/, as data in tags.json (`term`); the MCP tool define_term looks one up
 - The search index (articles, reviews, talks, books, projects, topics, cited links): https://raskell.io/garden.json
 - Every cited source: https://raskell.io/links.json; the reading log: https://raskell.io/reading.json; the gallery: https://raskell.io/gallery.json;
   the technology radar: https://raskell.io/radar.json

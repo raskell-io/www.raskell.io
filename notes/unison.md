@@ -4,7 +4,7 @@ url: https://raskell.io/notes/unison/
 author: Raffael Schneider
 date: 2026-12-11
 description: "Unison names every definition by the hash of its syntax tree. I liked the scale and ambition of that idea when I tried it, and I still do."
-tags: [content-addressing, programming-languages, haskell, distributed-systems, self-portrait]
+tags: [content-addressing, programming-languages, haskell, distributed-systems]
 ---
 
 # Unison, a language from the future

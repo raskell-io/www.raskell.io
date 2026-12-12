@@ -17,8 +17,8 @@ Security under production pressure: adversarial input, signal versus noise, and 
 
 - [Agent identity](https://raskell.io/tags/agent-identity.md): Agents as principals of their own: identities, entitlements, credentials, budgets and audit trails provisioned like an employee's, with a human sponsor, instead of borrowed rights.
 - [Cryptography](https://raskell.io/tags/cryptography.md): Codes and ciphers, from historical codebreaking to the mathematics that keeps secrets and money safe today.
-- [Isolation](https://raskell.io/tags/isolation.md): Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely.
-- [Privacy](https://raskell.io/tags/privacy.md): Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.
+- [Isolation](https://raskell.io/tags/isolation.md): Keeping work apart so that one failure or one untrusted program cannot reach the rest: sandboxes, processes, and failure domains.
+- [Privacy](https://raskell.io/tags/privacy.md): Control by a person over what others know about them: tracking, profiling, and consent on the web, and designs that avoid collecting the data at all.
 - [Provenance](https://raskell.io/tags/provenance.md): Where something came from and who vouches for it: signed media, rights-clear training data, and artifacts that carry their own history.
 - [WAF and traffic inspection](https://raskell.io/tags/waf.md): Web application firewalls, rule tuning, traffic replay, and inspecting requests without drowning operators.
 

@@ -4,7 +4,8 @@ url: https://raskell.io/notes/what-i-use/
 author: Raffael Schneider
 date: 2026-12-10
 description: "From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use."
-tags: [self-portrait, developer-tooling, programming-languages, oss, ai-engineering]
+tags: [developer-tooling, programming-languages, oss, ai-engineering]
+categories: [self-portrait]
 ---
 
 # What I use

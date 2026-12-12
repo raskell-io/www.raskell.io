@@ -16,7 +16,7 @@ Failure modes, operability, and keeping systems up when the inputs and the depen
 ## Narrower topics
 
 - [Determinism](https://raskell.io/tags/determinism.md): Machines and institutions that do the same thing every time, what that sameness is worth, and where it breaks against an open world.
-- [Isolation](https://raskell.io/tags/isolation.md): Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely.
+- [Isolation](https://raskell.io/tags/isolation.md): Keeping work apart so that one failure or one untrusted program cannot reach the rest: sandboxes, processes, and failure domains.
 - [Observability](https://raskell.io/tags/observability.md): Seeing what a running system does: traces, metering, glass-box infrastructure, and what not to log.
 - [Risk](https://raskell.io/tags/risk.md): Uncertainty, fragility, and systems that fail in ways nobody planned for, from markets to theme parks to production.
 

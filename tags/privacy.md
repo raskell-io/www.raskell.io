@@ -12,7 +12,7 @@ license: https://creativecommons.org/licenses/by/4.0/
 
 # Privacy
 
-Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.
+Control by a person over what others know about them: tracking, profiling, and consent on the web, and designs that avoid collecting the data at all.
 
 ## Broader topics
 

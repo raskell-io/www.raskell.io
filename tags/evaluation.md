@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/evaluation/
 graph_id: t:evaluation
 broader: [agents, metrics]
+narrower: [artifact-over-trust, cold-start-test]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,11 @@ Measuring whether an AI system does the right thing: golden sets, structural che
 
 - [Agents](https://raskell.io/tags/agents.md): LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.
 - [Metrics](https://raskell.io/tags/metrics.md): What to measure, leading versus lagging signals, and vanity numbers that look like insight.
+
+## Narrower topics
+
+- [Artifact over-trust](https://raskell.io/tags/artifact-over-trust.md): Trusting a generated artifact because it reads well: a form of automation bias in which a fluent document, such as an AI-written business case, is wrong in a way only the team that owns the subject would spot.
+- [Cold-start test](https://raskell.io/tags/cold-start-test.md): A test of agent experience: a fresh agent with no prior context gets a task in a system, and what is counted is how much it has to guess; the agent stays fixed and the system is what is measured.
 
 ## Articles
 

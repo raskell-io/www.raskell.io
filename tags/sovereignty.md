@@ -17,7 +17,7 @@ Who controls compute, data, and infrastructure, and in which jurisdiction; Europ
 
 - [Data sovereignty](https://raskell.io/tags/data-sovereignty.md): Control over one's own data: pods, portability, and the right to choose the software and the agent that reads it; the personal counterpart of national sovereignty.
 - [Europe](https://raskell.io/tags/europe.md): Europe's place in technology and history: where the web was invented, what it builds and gives away, and the data and capabilities it still holds.
-- [Privacy](https://raskell.io/tags/privacy.md): Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.
+- [Privacy](https://raskell.io/tags/privacy.md): Control by a person over what others know about them: tracking, profiling, and consent on the web, and designs that avoid collecting the data at all.
 - [Self-hosting](https://raskell.io/tags/self-hosting.md): Running your own infrastructure, from a single bare-metal box to community-operated compute.
 
 ## Articles

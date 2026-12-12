@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/hypertext/
 graph_id: t:hypertext
 broader: [open-web]
+narrower: [digital-garden]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -16,6 +17,10 @@ Links as the unit of the web: addresses that can point at anything, the read-wri
 ## Broader topics
 
 - [The open web](https://raskell.io/tags/open-web.md): The web as a commons: open protocols, small independent sites, and publishing outside the platforms.
+
+## Narrower topics
+
+- [Digital garden](https://raskell.io/tags/digital-garden.md): A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten.
 
 ## Articles
 

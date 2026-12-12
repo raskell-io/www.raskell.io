@@ -15,7 +15,7 @@ Watching people at scale, by states and by platforms: intelligence agencies, tra
 
 ## Broader topics
 
-- [Privacy](https://raskell.io/tags/privacy.md): Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.
+- [Privacy](https://raskell.io/tags/privacy.md): Control by a person over what others know about them: tracking, profiling, and consent on the web, and designs that avoid collecting the data at all.
 
 ## Articles
 

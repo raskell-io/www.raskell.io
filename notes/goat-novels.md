@@ -4,7 +4,8 @@ url: https://raskell.io/notes/goat-novels/
 author: Raffael Schneider
 date: 2026-12-11
 description: "My twenty greatest novels of all time as one chart, from The Brothers Karamazov to The Odyssey."
-tags: [goat, literature, science-fiction, philosophy, self-portrait]
+tags: [goat, literature, science-fiction, philosophy]
+categories: [self-portrait]
 ---
 
 # My GOAT novels

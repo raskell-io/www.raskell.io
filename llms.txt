@@ -9,7 +9,7 @@ raskell.io is the personal site of Raffael Schneider, a Group AI Solutions Archi
 - [About](https://raskell.io/about/): who Raffael is, what he works on, and how to reach him
 - [Start here](https://raskell.io/start-here/): curated reading tracks through the archive
 - [Map](https://raskell.io/map/): every article, note, topic, series, and project as one graph; machine-readable at [map.json](https://raskell.io/map.json) (typed, directed links; [schema](https://raskell.io/map.schema.json))
-- [MCP server](https://mcp.raskell.io/mcp): connect an agent (Streamable HTTP, read-only, no authentication); tools: search and fetch (for ChatGPT connectors and deep research), search_site, get_page_markdown, list_topics, get_topic, get_connections, find_path, list_reading, list_datasets, find_links, get_site_index
+- [MCP server](https://mcp.raskell.io/mcp): connect an agent (Streamable HTTP, read-only, no authentication); tools: search and fetch (for ChatGPT connectors and deep research), search_site, get_page_markdown, list_topics, get_topic, define_term, get_connections, find_path, list_reading, list_datasets, find_links, get_site_index
 - [Topics](https://raskell.io/tags/): the topic vocabulary; as data at [tags.json](https://raskell.io/tags.json) and SKOS [tags.skos.jsonld](https://raskell.io/tags.skos.jsonld); each topic as Markdown at https://raskell.io/tags/<slug>.md
 - [All writing in full](https://raskell.io/llms-full.txt): every article and note in one Markdown file, newest first
 - [Notes](https://raskell.io/notes/): short notes that sit between the articles
@@ -510,7 +510,7 @@ A technology radar at https://raskell.io/radar/ (as data: [radar.json](https://r
 
 ## Sources cited most
 
-External links cited on more than one page (all 1241 are searchable at https://raskell.io/search/?type=link and listed in [links.json](https://raskell.io/links.json)).
+External links cited on more than one page (all 1243 are searchable at https://raskell.io/search/?type=link and listed in [links.json](https://raskell.io/links.json)).
 
 - [Zentinel](https://zentinelproxy.io/): cited on 14 pages
 - [Archipelag.io](https://archipelag.io): cited on 10 pages
@@ -532,6 +532,28 @@ External links cited on more than one page (all 1241 are searchable at https://r
 - [Void Linux](https://voidlinux.org/): cited on 4 pages
 - [Zed](https://zed.dev/): cited on 4 pages
 - [DeltaDB](https://zed.dev/blog/introducing-deltadb): cited on 4 pages
+
+## Lexicon
+
+Terms used on this site, with where each comes from: coined here (no earlier use found when it was named), sharpened here (named by someone else, defined here in my own words), or adopted (used as its author meant it). The page: https://raskell.io/lexicon/
+
+### Coined here
+
+- [Artifact over-trust](https://raskell.io/tags/artifact-over-trust/): Trusting a generated artifact because it reads well: a form of automation bias in which a fluent document, such as an AI-written business case, is wrong in a way only the team that owns the subject would spot. First used here in [IT Intelligence: The Missing Data Layer of Enterprise IT](https://raskell.io/articles/it-intelligence.md) (2026-11-04).
+- [Conquest mode](https://raskell.io/tags/conquest-mode/): A stretch of intense and joyful work in which agents let ideas that waited for years finally get built: a conquest over inertia, backlog, and hesitation, not over other people. Familiar from video games as a name for a game mode, not in this sense. First used here in [How I Work These Days](https://raskell.io/articles/how-i-work-these-days.md) (2026-03-15).
+- [Rewrite threshold](https://raskell.io/tags/rewrite-threshold/): The point at which rewriting a tool costs less than living with its premises; coding agents have pushed it down, so choosing an ecosystem now commits you to its premises more than to its code. First used here in [Agent Experience: The Third Reader of Everything You Build](https://raskell.io/articles/agent-experience.md) (2026-11-26).
+
+### Sharpened here
+
+- [Agent experience](https://raskell.io/tags/agent-experience/) (also AX): How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context. Named by Mathias Biilmann (2025), https://biilmann.blog/articles/introducing-ax. First used here in [Agent Experience: The Third Reader of Everything You Build](https://raskell.io/articles/agent-experience.md) (2026-11-26). Explained in [Agent Experience: The Third Reader of Everything You Build](https://raskell.io/articles/agent-experience.md).
+- [Cold-start test](https://raskell.io/tags/cold-start-test/): A test of agent experience: a fresh agent with no prior context gets a task in a system, and what is counted is how much it has to guess; the agent stays fixed and the system is what is measured. Named by Danny Huang (2026), https://www.termdock.com/en/blog/claude-md-writing-guide. First used here in [Agent Experience: The Third Reader of Everything You Build](https://raskell.io/articles/agent-experience.md) (2026-11-26).
+- [Inference as a utility](https://raskell.io/tags/inference-as-a-utility/): Inference treated as a utility like electricity or water: consumed continuously, metered per unit, and backed by heavy physical infrastructure, so that its economics follow chips, energy, and supply chains more than software. Named by John McCarthy (1961), https://multicians.org/project-mac.html. First used here in [The Economics of Inference](https://raskell.io/articles/the-economics-of-inference.md) (2026-04-22).
+- [Legibility ladder](https://raskell.io/tags/legibility-ladder/): Interfaces ordered by how much an agent has to guess to use them, from compilers and schemas that leave nothing to guess down to HTML and screenshots that leave everything; errors and feedback are the rungs that matter most. Named by William Edward Hahn (2026), https://williamedwardhahn.substack.com/p/the-humility-gap. First used here in [Agent Experience: The Third Reader of Everything You Build](https://raskell.io/articles/agent-experience.md) (2026-11-26).
+- [Own the source, rent the sinks](https://raskell.io/tags/own-the-source-rent-the-sinks/): Keeping one's context in files one owns and publishes from, and treating social platforms as rented sinks that receive copies and point back home; a variant of POSSE, publish on your own site and syndicate elsewhere. Named by Nishar Diwan (2026), https://theindividualchef.com/writing/own-the-source-rent-the-convenience. First used here in [Own the source, rent the sinks](https://raskell.io/notes/own-the-source-rent-the-sinks.md) (2026-12-11). Explained in [Own the source, rent the sinks](https://raskell.io/notes/own-the-source-rent-the-sinks.md).
+
+### Adopted
+
+- [Digital garden](https://raskell.io/tags/digital-garden/): A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten. Named by Mark Bernstein (1998), https://www.eastgate.com/garden/. First used here in [This Site Is Becoming a Map](https://raskell.io/articles/this-site-is-becoming-a-map.md) (2026-10-15).
 
 ## Topics
 
@@ -600,9 +622,15 @@ The topic vocabulary every page is filed under, with broader topics in brackets.
 - Language (`language`) [within Linguistics, Intelligence]: Language as a faculty and a medium: how it carries thought and knowledge, and whether a machine that learns only text learns the world.
 - Agents (`agents`) [within AI platforms]: LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.
 - Agent experience (`agent-experience`) [within Agents, Developer tooling, Interfaces]: How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.
+- Cold-start test (`cold-start-test`) [within Agent experience, Evaluation]: A test of agent experience: a fresh agent with no prior context gets a task in a system, and what is counted is how much it has to guess; the agent stays fixed and the system is what is measured.
+- Legibility ladder (`legibility-ladder`) [within Legibility, Agent experience, Interfaces]: Interfaces ordered by how much an agent has to guess to use them, from compilers and schemas that leave nothing to guess down to HTML and screenshots that leave everything; errors and feedback are the rungs that matter most.
+- Rewrite threshold (`rewrite-threshold`) [within Developer tooling, AI-assisted engineering, Economics]: The point at which rewriting a tool costs less than living with its premises; coding agents have pushed it down, so choosing an ecosystem now commits you to its premises more than to its code.
+- Conquest mode (`conquest-mode`) [within AI-assisted engineering, Imagination and creativity, Augmentation]: A stretch of intense and joyful work in which agents let ideas that waited for years finally get built: a conquest over inertia, backlog, and hesitation, not over other people. Familiar from video games as a name for a game mode, not in this sense.
+- Artifact over-trust (`artifact-over-trust`) [within Trust, Provenance, Evaluation]: Trusting a generated artifact because it reads well: a form of automation bias in which a fluent document, such as an AI-written business case, is wrong in a way only the team that owns the subject would spot.
 - Context engineering (`context-engineering`) [within Agents]: Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.
 - Inference (`inference`) [within AI platforms]: Running models in production: routing, cost, hardware, and inference as a metered utility.
-- Isolation (`isolation`) [within Applied security, Reliability]: Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely.
+- Inference as a utility (`inference-as-a-utility`) [within Inference, Economics]: Inference treated as a utility like electricity or water: consumed continuously, metered per unit, and backed by heavy physical infrastructure, so that its economics follow chips, energy, and supply chains more than software.
+- Isolation (`isolation`) [within Applied security, Reliability]: Keeping work apart so that one failure or one untrusted program cannot reach the rest: sandboxes, processes, and failure domains.
 - WAF and traffic inspection (`waf`) [within Applied security, Edge systems]: Web application firewalls, rule tuning, traffic replay, and inspecting requests without drowning operators.
 - Observability (`observability`) [within Reliability]: Seeing what a running system does: traces, metering, glass-box infrastructure, and what not to log.
 - Economics (`economics`): Cost, pricing, budgets, and the money side of infrastructure, inference, and innovation.
@@ -620,14 +648,16 @@ The topic vocabulary every page is filed under, with broader topics in brackets.
 - History of science (`history-of-science`) [within History]: How discoveries were actually made: the people, instruments, dead ends, and institutions behind them.
 - History of technology (`history-of-technology`) [within History]: How tools, machines, and networks came to be built, and the choices that shaped them.
 - Local-first (`local-first`) [within Distributed systems]: Software that keeps data on your devices and syncs through CRDTs, with the network as an optimisation.
-- Knowledge management (`knowledge-management`): Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.
+- Knowledge management (`knowledge-management`): The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding.
+- Digital garden (`digital-garden`) [within Knowledge management, Hypertext, The open web]: A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten.
+- Own the source, rent the sinks (`own-the-source-rent-the-sinks`) [within Data sovereignty, The open web, Digital garden]: Keeping one's context in files one owns and publishes from, and treating social platforms as rented sinks that receive copies and point back home; a variant of POSSE, publish on your own site and syndicate elsewhere.
 - Open source (`oss`) [within The open web]: Open source as the point of the work, not just its licence.
 - Hypertext (`hypertext`) [within The open web]: Links as the unit of the web: addresses that can point at anything, the read-write web that was intended, and what a graph of documents can do that a tree cannot.
 - Open standards (`open-standards`) [within The open web]: Protocols and formats agreed in the open and free to implement: HTTP, HTML, TCP/IP, RSS, and the consortia and working groups that keep them so.
 - Decentralisation (`decentralisation`) [within The open web, Distributed systems]: Many small nodes and no central operator: the web's original shape, and the alternative to platforms that own the users and the data.
 - Open data (`open-data`) [within The open web, Policy]: Data published for anyone to use: government records, archives, and the five-star ladder from a file on the web to linked data with addresses.
 - Training data (`training-data`) [within Machine learning]: What models learn from: web crawls, books, and licensed or unlicensed corpora; who holds what has not been scraped yet, and on what terms.
-- Privacy (`privacy`) [within Applied security, Sovereignty]: Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.
+- Privacy (`privacy`) [within Applied security, Sovereignty]: Control by a person over what others know about them: tracking, profiling, and consent on the web, and designs that avoid collecting the data at all.
 - Data sovereignty (`data-sovereignty`) [within Sovereignty, Privacy]: Control over one's own data: pods, portability, and the right to choose the software and the agent that reads it; the personal counterpart of national sovereignty.
 - Attention economy (`attention-economy`) [within Economics, The open web]: Platforms that sell attention and optimise for engagement, what that does to the web and to discourse, and the intention economy proposed in its place.
 - Philosophy of science (`philosophy-of-science`) [within Philosophy, History of science]: How science produces knowledge, what counts as evidence, and where its methods and claims reach their limits.
@@ -745,7 +775,6 @@ The topic vocabulary every page is filed under, with broader topics in brackets.
 
 ### This site
 
-- Self-portrait (`self-portrait`) [within This site]: Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others.
 - This site (`meta`): Posts about raskell.io itself: why it exists, how it is built, and where it is going.
 
 ## Projects
@@ -821,6 +850,7 @@ The site is written in English. Some articles and pages are also translated; a t
 - [数据](https://raskell.io/zh/data/): translation of [Data](https://raskell.io/data/)
 - [相册](https://raskell.io/zh/gallery/): translation of [Gallery](https://raskell.io/gallery/)
 - [投资](https://raskell.io/zh/invest/): translation of [Invest](https://raskell.io/invest/)
+- [术语](https://raskell.io/zh/lexicon/): translation of [Lexicon](https://raskell.io/lexicon/)
 - [许可](https://raskell.io/zh/license/): translation of [Licence](https://raskell.io/license/)
 - [地图](https://raskell.io/zh/map/): translation of [Map](https://raskell.io/map/)
 - [吉祥物](https://raskell.io/zh/mascot/): translation of [The mascot](https://raskell.io/mascot/)
@@ -839,6 +869,7 @@ The site is written in English. Some articles and pages are also translated; a t
 - [从这里开始](https://raskell.io/zh/start-here/): translation of [Start Here](https://raskell.io/start-here/)
 - [演讲稿](https://raskell.io/zh/talks/): translation of [Talks](https://raskell.io/talks/)
 - [书评](https://raskell.io/zh/categories/reviews/): translation of [书评](https://raskell.io/categories/reviews/)
+- [自画像](https://raskell.io/zh/categories/self-portrait/): translation of [自画像](https://raskell.io/categories/self-portrait/)
 - [类别](https://raskell.io/zh/categories/): translation of [类别](https://raskell.io/categories/)
 - [Learning to Play](https://raskell.io/zh/series/learning-to-play/): translation of [Learning to Play](https://raskell.io/series/learning-to-play/)
 - [The Agent Platform Handbook](https://raskell.io/zh/series/the-agent-platform-handbook/): translation of [The Agent Platform Handbook](https://raskell.io/series/the-agent-platform-handbook/)
@@ -877,6 +908,7 @@ The site is written in English. Some articles and pages are also translated; a t
 - [데이터](https://raskell.io/ko/data/): translation of [Data](https://raskell.io/data/)
 - [갤러리](https://raskell.io/ko/gallery/): translation of [Gallery](https://raskell.io/gallery/)
 - [투자](https://raskell.io/ko/invest/): translation of [Invest](https://raskell.io/invest/)
+- [용어집](https://raskell.io/ko/lexicon/): translation of [Lexicon](https://raskell.io/lexicon/)
 - [라이선스](https://raskell.io/ko/license/): translation of [Licence](https://raskell.io/license/)
 - [지도](https://raskell.io/ko/map/): translation of [Map](https://raskell.io/map/)
 - [마스코트](https://raskell.io/ko/mascot/): translation of [The mascot](https://raskell.io/mascot/)
@@ -895,6 +927,7 @@ The site is written in English. Some articles and pages are also translated; a t
 - [여기서 시작](https://raskell.io/ko/start-here/): translation of [Start Here](https://raskell.io/start-here/)
 - [발표 자료](https://raskell.io/ko/talks/): translation of [Talks](https://raskell.io/talks/)
 - [서평](https://raskell.io/ko/categories/reviews/): translation of [서평](https://raskell.io/categories/reviews/)
+- [자화상](https://raskell.io/ko/categories/self-portrait/): translation of [자화상](https://raskell.io/categories/self-portrait/)
 - [분류](https://raskell.io/ko/categories/): translation of [분류](https://raskell.io/categories/)
 - [Learning to Play](https://raskell.io/ko/series/learning-to-play/): translation of [Learning to Play](https://raskell.io/series/learning-to-play/)
 - [The Agent Platform Handbook](https://raskell.io/ko/series/the-agent-platform-handbook/): translation of [The Agent Platform Handbook](https://raskell.io/series/the-agent-platform-handbook/)
@@ -903,12 +936,13 @@ The site is written in English. Some articles and pages are also translated; a t
 
 ## For agents
 
-- MCP server: https://mcp.raskell.io/mcp (Streamable HTTP, read-only, no authentication): search and fetch (the pair ChatGPT connectors and deep research use), search_site, get_page_markdown, list_topics, get_topic, get_connections, find_path, list_reading, list_datasets, find_links, get_site_index
+- MCP server: https://mcp.raskell.io/mcp (Streamable HTTP, read-only, no authentication): search and fetch (the pair ChatGPT connectors and deep research use), search_site, get_page_markdown, list_topics, get_topic, define_term, get_connections, find_path, list_reading, list_datasets, find_links, get_site_index
 - Each article and note as Markdown: its URL with `.md` instead of the trailing slash, e.g. https://raskell.io/articles/the-model-is-a-dependency.md
 - Each talk as Markdown too, e.g. https://raskell.io/talks/iat-13-basel.md
 - Each translated article as Markdown in its language, e.g. https://raskell.io/zh/articles/the-river-and-the-canal.md (see Translations)
 - [map.json](https://raskell.io/map.json): the site graph (articles, notes, talks, topics with definitions, series, categories, works from the reading log, projects, and their typed, directed links: about, broader, links_to, reviews, discusses, mentions, ...); schema at [map.schema.json](https://raskell.io/map.schema.json)
 - Each topic as Markdown: https://raskell.io/tags/<slug>.md (definition, broader and narrower topics, everything filed under it); the vocabulary as [tags.json](https://raskell.io/tags.json) and as SKOS JSON-LD, [tags.skos.jsonld](https://raskell.io/tags.skos.jsonld), with Chinese and Korean labels
+- The lexicon, https://raskell.io/lexicon/: the terms of the vocabulary with their history (coined here, sharpened here, or adopted, who named each, its first use here, and the page that explains it); the same in tags.json (`term`), in SKOS (skos:historyNote, skos:altLabel, dct:creator, rdfs:isDefinedBy), and under Lexicon above
 - [garden.json](https://raskell.io/garden.json): the search index as data: every article, review, note, talk, work, project, topic, and cited link, with kinds, topics, and dates
 - [links.json](https://raskell.io/links.json): every external link the writing cites, with the pages that cite it and whether it is a reference
 - [reading.json](https://raskell.io/reading.json): the reading log, with status, dates, ratings, and reviews
@@ -918,7 +952,7 @@ The site is written in English. Some articles and pages are also translated; a t
 - Search as a URL: https://raskell.io/search/?q={query}&type={article|review|note|talk|dataset|work|project|photo|radar|topic|link}
 - [api-catalog](https://raskell.io/.well-known/api-catalog): RFC 9727 discovery of the machine-readable files
 - Feeds: [RSS](https://raskell.io/rss.xml), [Atom](https://raskell.io/atom.xml), [articles](https://raskell.io/articles/rss.xml), [notes](https://raskell.io/notes/rss.xml), [reviews](https://raskell.io/categories/reviews/rss.xml), [talks](https://raskell.io/talks/rss.xml)
-- In the browser: WebMCP tools (search_site, list_reading, list_datasets, find_links, get_current_page, get_page_markdown, get_site_index, list_topics, get_connections, cite_current_page, open_page) register when an agent exposes `document.modelContext`.
+- In the browser: WebMCP tools (search_site, list_reading, list_datasets, find_links, get_current_page, get_page_markdown, get_site_index, list_topics, define_term, get_connections, cite_current_page, open_page) register when an agent exposes `document.modelContext`.
 - No authentication, no rate limits ([auth.md](https://raskell.io/.well-known/auth.md)). Crawling for search, answers, and training is welcome (robots.txt Content-Signal).
 
 ## Optional

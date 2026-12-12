@@ -4,7 +4,7 @@ url: https://raskell.io/zh/articles/agent-experience/
 author: Raffael Schneider
 date: 2026-11-26
 description: "UX 服务于使用系统的人，DX 服务于构建系统的人。如今智能体两件事都在做，而它们需要猜多少，已经成了一个设计问题。"
-tags: [agent-experience, agents, ai-engineering, developer-tooling, context-engineering, legibility, interfaces]
+tags: [agent-experience, agents, ai-engineering, context-engineering, legibility-ladder, rewrite-threshold, cold-start-test]
 lang: zh-Hans
 translation_of: https://raskell.io/articles/agent-experience/
 ---

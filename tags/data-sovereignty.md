@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/data-sovereignty/
 graph_id: t:data-sovereignty
 broader: [sovereignty, privacy]
+narrower: [own-the-source-rent-the-sinks]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -16,7 +17,11 @@ Control over one's own data: pods, portability, and the right to choose the soft
 ## Broader topics
 
 - [Sovereignty](https://raskell.io/tags/sovereignty.md): Who controls compute, data, and infrastructure, and in which jurisdiction; Europe's position in particular.
-- [Privacy](https://raskell.io/tags/privacy.md): Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.
+- [Privacy](https://raskell.io/tags/privacy.md): Control by a person over what others know about them: tracking, profiling, and consent on the web, and designs that avoid collecting the data at all.
+
+## Narrower topics
+
+- [Own the source, rent the sinks](https://raskell.io/tags/own-the-source-rent-the-sinks.md): Keeping one's context in files one owns and publishes from, and treating social platforms as rented sinks that receive copies and point back home; a variant of POSSE, publish on your own site and syndicate elsewhere.
 
 ## Articles
 

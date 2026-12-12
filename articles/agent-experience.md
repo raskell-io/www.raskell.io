@@ -4,7 +4,7 @@ url: https://raskell.io/articles/agent-experience/
 author: Raffael Schneider
 date: 2026-11-26
 description: "UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern."
-tags: [agent-experience, agents, ai-engineering, developer-tooling, context-engineering, legibility, interfaces]
+tags: [agent-experience, agents, ai-engineering, context-engineering, legibility-ladder, rewrite-threshold, cold-start-test]
 ---
 
 # Agent Experience: The Third Reader of Everything You Build

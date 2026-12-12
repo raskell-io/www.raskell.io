@@ -3,8 +3,9 @@ title: "Own the source, rent the sinks"
 url: https://raskell.io/notes/own-the-source-rent-the-sinks/
 author: Raffael Schneider
 date: 2026-12-11
+updated: 2026-12-12
 description: "My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered."
-tags: [knowledge-management, data-sovereignty, provenance, open-web, agent-protocols, legibility, self-portrait]
+tags: [own-the-source-rent-the-sinks, data-sovereignty, provenance, open-web, agent-protocols, legibility, digital-garden]
 ---
 
 # Own the source, rent the sinks
@@ -18,6 +19,8 @@ What I think has changed since then is the reader. More and more people will mee
 The contract that runs this site already uses the words I need. Every kind of content has one register, a source file where it is written down once, and many sinks it flows to: the page, the map, the search index, the feeds, the machine copies. Nothing in a sink is edited by hand.
 
 I now think of my whole web presence that way. Social media is not where my context lives. It is a sink, where context is pushed and laid on top of someone else's platform, rented space under someone else's rules. The source is in my hands: plain files in a repository I own, published from there. I still have to get better at pushing raskell.io onto every feed, but whatever goes out is a copy, and every copy points home.
+
+The idea is older than my name for it. The IndieWeb calls the practice POSSE, publish on your own site and syndicate elsewhere, which Tantek Çelik described in 2010 and named in 2012. And three months before this note, Nishar Diwan put the slogan almost in my words: *"own the source and rent the convenience."* Sinks is my word for the second half, borrowed from the contract that runs this site.
 
 ## Six planes {#planes}
 
@@ -74,5 +77,7 @@ Promotion is the weak part. The source is in good shape, but the echo plane stil
 - Mike Caulfield, [The Garden and the Stream: A Technopastoral](https://hapgood.us/2015/10/17/the-garden-and-the-stream-a-technopastoral/) (2015); Maggie Appleton, [A Brief History & Ethos of the Digital Garden](https://maggieappleton.com/garden-history).
 - Wikipedia, [Control plane](https://en.wikipedia.org/wiki/Control_plane): the control plane configures the data plane, which processes the requests.
 - David D. Clark, Craig Partridge, J. Christopher Ramming, and John T. Wroclawski, [A knowledge plane for the Internet](https://doi.org/10.1145/863955.863957), SIGCOMM 2003.
+- IndieWeb, [POSSE](https://indieweb.org/POSSE): Publish (on your) Own Site, Syndicate Elsewhere; described by Tantek Çelik in 2010, named in 2012.
+- Nishar Diwan, [Own the Source, Rent the Convenience](https://theindividualchef.com/writing/own-the-source-rent-the-convenience), 4 September 2026.
 - Jeremy Howard, [The /llms.txt file](https://llmstxt.org/), published 3 September 2024.
 - Wikipedia, [Model Context Protocol](https://en.wikipedia.org/wiki/Model_Context_Protocol): announced by Anthropic in November 2024.

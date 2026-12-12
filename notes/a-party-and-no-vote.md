@@ -4,7 +4,8 @@ url: https://raskell.io/notes/a-party-and-no-vote/
 author: Raffael Schneider
 date: 2026-12-10
 description: "I started a political movement and I do not vote. Why both are true, and what I would put in place of the left-right axis."
-tags: [self-portrait, political-philosophy, democracy, switzerland, bureaucracy, social-reform, abundance]
+tags: [political-philosophy, democracy, switzerland, bureaucracy, social-reform, abundance]
+categories: [self-portrait]
 ---
 
 # A party, and no vote

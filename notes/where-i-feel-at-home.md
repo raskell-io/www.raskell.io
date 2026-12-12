@@ -4,7 +4,8 @@ url: https://raskell.io/notes/where-i-feel-at-home/
 author: Raffael Schneider
 date: 2026-12-10
 description: "Three cities I feel at home in, four places close to my soul, the Rhine I come from, and a globe to turn them on."
-tags: [belonging, self-portrait, basel, europe, united-states, east-asia, middle-east]
+tags: [belonging, basel, europe, united-states, east-asia, middle-east]
+categories: [self-portrait]
 ---
 
 # Where I feel at home

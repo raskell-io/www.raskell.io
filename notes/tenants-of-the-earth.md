@@ -4,7 +4,7 @@ url: https://raskell.io/notes/tenants-of-the-earth/
 author: Raffael Schneider
 date: 2026-12-10
 description: "Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland."
-tags: [land, political-philosophy, commons, abundance, social-reform, utopias, self-portrait]
+tags: [land, political-philosophy, commons, abundance, social-reform, utopias]
 ---
 
 # Tenants of the Earth

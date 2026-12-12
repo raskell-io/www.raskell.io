@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/interfaces/
 graph_id: t:interfaces
 broader: [augmentation, language]
-narrower: [agent-experience, immersion, multiplayer-work]
+narrower: [agent-experience, immersion, legibility-ladder, multiplayer-work]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -23,11 +23,8 @@ Where people meet machines, from command lines to chat and voice, and the goal o
 
 - [Agent experience](https://raskell.io/tags/agent-experience.md): How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.
 - [Immersion](https://raskell.io/tags/immersion.md): Being inside a world rather than looking at it: atmosphere, presence, and the details that make a place feel real.
+- [Legibility ladder](https://raskell.io/tags/legibility-ladder.md): Interfaces ordered by how much an agent has to guess to use them, from compilers and schemas that leave nothing to guess down to HTML and screenshots that leave everything; errors and feedback are the rungs that matter most.
 - [Multiplayer work](https://raskell.io/tags/multiplayer-work.md): People and agents working in one shared, live space, where the conversation and the decisions and artifacts it produces live together.
-
-## Articles
-
-- [Agent Experience: The Third Reader of Everything You Build](https://raskell.io/articles/agent-experience.md) (2026-11-26): UX serves the people who use a system and DX the people who build it. Agents now do both, and how much they have to guess has become a design concern.
 
 ## Notes
 

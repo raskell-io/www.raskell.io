@@ -1,8 +1,8 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-12T07:34:01+00:00",
+ "generated": "2026-12-12T09:18:06+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
- "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. The same as SKOS: https://raskell.io/tags.skos.jsonld",
+ "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. A topic that is a term carries `term`: its origin (coined here, sharpened here, or adopted), who named it, other names, its first use on the site, and the page that explains it. The terms alone, with their history, are listed at https://raskell.io/lexicon/. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
   {
    "slug": "abstraction",
@@ -90,10 +90,29 @@
     "developer-tooling",
     "interfaces"
    ],
-   "narrower": [],
+   "narrower": [
+    "cold-start-test",
+    "legibility-ladder"
+   ],
    "filed": {
     "article": 2,
     "radar": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Mathias Biilmann",
+    "credit_title": "Introducing AX: Why Agent Experience Matters",
+    "credit_url": "https://biilmann.blog/articles/introducing-ax",
+    "credit_year": 2025,
+    "aliases": [
+     "AX"
+    ],
+    "page": "https://raskell.io/articles/agent-experience/",
+    "first_used": {
+     "url": "https://raskell.io/articles/agent-experience/",
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "date": "2026-11-26"
+    }
    }
   },
   {
@@ -246,7 +265,9 @@
    "markdown": "https://raskell.io/tags/ai-engineering.md",
    "broader": [],
    "narrower": [
-    "augmentation"
+    "augmentation",
+    "conquest-mode",
+    "rewrite-threshold"
    ],
    "filed": {
     "article": 13,
@@ -375,6 +396,32 @@
    }
   },
   {
+   "slug": "artifact-over-trust",
+   "id": "t:artifact-over-trust",
+   "name": "Artifact over-trust",
+   "kind": "concept",
+   "description": "Trusting a generated artifact because it reads well: a form of automation bias in which a fluent document, such as an AI-written business case, is wrong in a way only the team that owns the subject would spot.",
+   "url": "https://raskell.io/tags/artifact-over-trust/",
+   "markdown": "https://raskell.io/tags/artifact-over-trust.md",
+   "broader": [
+    "trust",
+    "provenance",
+    "evaluation"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "coined",
+    "first_used": {
+     "url": "https://raskell.io/articles/it-intelligence/",
+     "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
+     "date": "2026-11-04"
+    }
+   }
+  },
+  {
    "slug": "attention-economy",
    "id": "t:attention-economy",
    "name": "Attention economy",
@@ -409,6 +456,7 @@
     "intelligence"
    ],
    "narrower": [
+    "conquest-mode",
     "democratisation",
     "interfaces",
     "transhumanism"
@@ -630,6 +678,35 @@
    }
   },
   {
+   "slug": "cold-start-test",
+   "id": "t:cold-start-test",
+   "name": "Cold-start test",
+   "kind": "concept",
+   "description": "A test of agent experience: a fresh agent with no prior context gets a task in a system, and what is counted is how much it has to guess; the agent stays fixed and the system is what is measured.",
+   "url": "https://raskell.io/tags/cold-start-test/",
+   "markdown": "https://raskell.io/tags/cold-start-test.md",
+   "broader": [
+    "agent-experience",
+    "evaluation"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Danny Huang",
+    "credit_title": "CLAUDE.md Writing Guide (Termdock)",
+    "credit_url": "https://www.termdock.com/en/blog/claude-md-writing-guide",
+    "credit_year": 2026,
+    "first_used": {
+     "url": "https://raskell.io/articles/agent-experience/",
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "date": "2026-11-26"
+    }
+   }
+  },
+  {
    "slug": "compilers",
    "id": "t:compilers",
    "name": "Compilers",
@@ -676,6 +753,32 @@
     "article": 1,
     "project": 3,
     "work": 10
+   }
+  },
+  {
+   "slug": "conquest-mode",
+   "id": "t:conquest-mode",
+   "name": "Conquest mode",
+   "kind": "concept",
+   "description": "A stretch of intense and joyful work in which agents let ideas that waited for years finally get built: a conquest over inertia, backlog, and hesitation, not over other people. Familiar from video games as a name for a game mode, not in this sense.",
+   "url": "https://raskell.io/tags/conquest-mode/",
+   "markdown": "https://raskell.io/tags/conquest-mode.md",
+   "broader": [
+    "ai-engineering",
+    "creativity",
+    "augmentation"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "coined",
+    "first_used": {
+     "url": "https://raskell.io/articles/how-i-work-these-days/",
+     "title": "How I Work These Days",
+     "date": "2026-03-15"
+    }
    }
   },
   {
@@ -841,7 +944,9 @@
     "sovereignty",
     "privacy"
    ],
-   "narrower": [],
+   "narrower": [
+    "own-the-source-rent-the-sinks"
+   ],
    "filed": {
     "note": 3,
     "article": 1,
@@ -959,14 +1064,48 @@
    "narrower": [
     "agent-experience",
     "arcanist",
+    "rewrite-threshold",
     "technology-radar"
    ],
    "filed": {
-    "article": 8,
+    "article": 7,
     "note": 3,
     "project": 6,
     "photo": 2,
     "radar": 3
+   }
+  },
+  {
+   "slug": "digital-garden",
+   "id": "t:digital-garden",
+   "name": "Digital garden",
+   "kind": "concept",
+   "description": "A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten.",
+   "url": "https://raskell.io/tags/digital-garden/",
+   "markdown": "https://raskell.io/tags/digital-garden.md",
+   "broader": [
+    "knowledge-management",
+    "hypertext",
+    "open-web"
+   ],
+   "narrower": [
+    "own-the-source-rent-the-sinks"
+   ],
+   "filed": {
+    "note": 1,
+    "article": 1
+   },
+   "term": {
+    "origin": "adopted",
+    "credit": "Mark Bernstein",
+    "credit_title": "Hypertext Gardens: Delightful Vistas",
+    "credit_url": "https://www.eastgate.com/garden/",
+    "credit_year": 1998,
+    "first_used": {
+     "url": "https://raskell.io/articles/this-site-is-becoming-a-map/",
+     "title": "This Site Is Becoming a Map",
+     "date": "2026-10-15"
+    }
    }
   },
   {
@@ -1026,7 +1165,8 @@
    "narrower": [],
    "filed": {
     "note": 3,
-    "work": 1
+    "work": 1,
+    "photo": 1
    }
   },
   {
@@ -1047,15 +1187,17 @@
     "entrepreneurship",
     "finance",
     "future-of-work",
+    "inference-as-a-utility",
     "intellectual-property",
     "money",
+    "rewrite-threshold",
     "risk",
     "social-reform",
     "trust"
    ],
    "filed": {
     "note": 7,
-    "article": 8,
+    "article": 7,
     "work": 8
    }
   },
@@ -1247,7 +1389,10 @@
     "agents",
     "metrics"
    ],
-   "narrower": [],
+   "narrower": [
+    "artifact-over-trust",
+    "cold-start-test"
+   ],
    "filed": {
     "article": 2,
     "note": 4,
@@ -1829,7 +1974,9 @@
    "broader": [
     "open-web"
    ],
-   "narrower": [],
+   "narrower": [
+    "digital-garden"
+   ],
    "filed": {
     "dataset": 1,
     "note": 1,
@@ -1849,7 +1996,9 @@
     "culture",
     "psychology"
    ],
-   "narrower": [],
+   "narrower": [
+    "conquest-mode"
+   ],
    "filed": {
     "note": 1,
     "article": 2
@@ -1886,7 +2035,8 @@
     "ai-platforms"
    ],
    "narrower": [
-    "gpus"
+    "gpus",
+    "inference-as-a-utility"
    ],
    "filed": {
     "note": 4,
@@ -1894,6 +2044,35 @@
     "project": 2,
     "work": 1,
     "radar": 3
+   }
+  },
+  {
+   "slug": "inference-as-a-utility",
+   "id": "t:inference-as-a-utility",
+   "name": "Inference as a utility",
+   "kind": "concept",
+   "description": "Inference treated as a utility like electricity or water: consumed continuously, metered per unit, and backed by heavy physical infrastructure, so that its economics follow chips, energy, and supply chains more than software.",
+   "url": "https://raskell.io/tags/inference-as-a-utility/",
+   "markdown": "https://raskell.io/tags/inference-as-a-utility.md",
+   "broader": [
+    "inference",
+    "economics"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "John McCarthy",
+    "credit_title": "MIT centennial lecture: computing organised as a public utility",
+    "credit_url": "https://multicians.org/project-mac.html",
+    "credit_year": 1961,
+    "first_used": {
+     "url": "https://raskell.io/articles/the-economics-of-inference/",
+     "title": "The Economics of Inference",
+     "date": "2026-04-22"
+    }
    }
   },
   {
@@ -1971,10 +2150,10 @@
    "narrower": [
     "agent-experience",
     "immersion",
+    "legibility-ladder",
     "multiplayer-work"
    ],
    "filed": {
-    "article": 1,
     "note": 3,
     "photo": 1
    }
@@ -2003,7 +2182,7 @@
    "id": "t:isolation",
    "name": "Isolation",
    "kind": "concept",
-   "description": "Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely.",
+   "description": "Keeping work apart so that one failure or one untrusted program cannot reach the rest: sandboxes, processes, and failure domains.",
    "url": "https://raskell.io/tags/isolation/",
    "markdown": "https://raskell.io/tags/isolation.md",
    "broader": [
@@ -2023,17 +2202,18 @@
    "id": "t:knowledge-management",
    "name": "Knowledge management",
    "kind": "concept",
-   "description": "Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.",
+   "description": "The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding.",
    "url": "https://raskell.io/tags/knowledge-management/",
    "markdown": "https://raskell.io/tags/knowledge-management.md",
    "broader": [],
    "narrower": [
+    "digital-garden",
     "external-memory",
     "technology-radar"
    ],
    "filed": {
-    "note": 9,
     "article": 5,
+    "note": 8,
     "project": 3,
     "work": 1,
     "radar": 1
@@ -2145,13 +2325,44 @@
     "observability"
    ],
    "narrower": [
-    "high-modernism"
+    "high-modernism",
+    "legibility-ladder"
    ],
    "filed": {
     "note": 5,
-    "article": 3,
+    "article": 2,
     "project": 2,
     "work": 1
+   }
+  },
+  {
+   "slug": "legibility-ladder",
+   "id": "t:legibility-ladder",
+   "name": "Legibility ladder",
+   "kind": "concept",
+   "description": "Interfaces ordered by how much an agent has to guess to use them, from compilers and schemas that leave nothing to guess down to HTML and screenshots that leave everything; errors and feedback are the rungs that matter most.",
+   "url": "https://raskell.io/tags/legibility-ladder/",
+   "markdown": "https://raskell.io/tags/legibility-ladder.md",
+   "broader": [
+    "legibility",
+    "agent-experience",
+    "interfaces"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "William Edward Hahn",
+    "credit_title": "The Humility Gap",
+    "credit_url": "https://williamedwardhahn.substack.com/p/the-humility-gap",
+    "credit_year": 2026,
+    "first_used": {
+     "url": "https://raskell.io/articles/agent-experience/",
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "date": "2026-11-26"
+    }
    }
   },
   {
@@ -2721,6 +2932,37 @@
    }
   },
   {
+   "slug": "own-the-source-rent-the-sinks",
+   "id": "t:own-the-source-rent-the-sinks",
+   "name": "Own the source, rent the sinks",
+   "kind": "concept",
+   "description": "Keeping one's context in files one owns and publishes from, and treating social platforms as rented sinks that receive copies and point back home; a variant of POSSE, publish on your own site and syndicate elsewhere.",
+   "url": "https://raskell.io/tags/own-the-source-rent-the-sinks/",
+   "markdown": "https://raskell.io/tags/own-the-source-rent-the-sinks.md",
+   "broader": [
+    "data-sovereignty",
+    "open-web",
+    "digital-garden"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1
+   },
+   "term": {
+    "origin": "sharpened",
+    "credit": "Nishar Diwan",
+    "credit_title": "Own the Source, Rent the Convenience",
+    "credit_url": "https://theindividualchef.com/writing/own-the-source-rent-the-convenience",
+    "credit_year": 2026,
+    "page": "https://raskell.io/notes/own-the-source-rent-the-sinks/",
+    "first_used": {
+     "url": "https://raskell.io/notes/own-the-source-rent-the-sinks/",
+     "title": "Own the source, rent the sinks",
+     "date": "2026-12-11"
+    }
+   }
+  },
+  {
    "slug": "palaeontology",
    "id": "t:palaeontology",
    "name": "Palaeontology",
@@ -2947,7 +3189,7 @@
    "id": "t:privacy",
    "name": "Privacy",
    "kind": "concept",
-   "description": "Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.",
+   "description": "Control by a person over what others know about them: tracking, profiling, and consent on the web, and designs that avoid collecting the data at all.",
    "url": "https://raskell.io/tags/privacy/",
    "markdown": "https://raskell.io/tags/privacy.md",
    "broader": [
@@ -3026,11 +3268,12 @@
     "applied-security"
    ],
    "narrower": [
+    "artifact-over-trust",
     "content-addressing"
    ],
    "filed": {
     "note": 5,
-    "article": 5,
+    "article": 4,
     "project": 2,
     "work": 2
    }
@@ -3137,6 +3380,32 @@
     "article": 3,
     "dataset": 1,
     "work": 11
+   }
+  },
+  {
+   "slug": "rewrite-threshold",
+   "id": "t:rewrite-threshold",
+   "name": "Rewrite threshold",
+   "kind": "concept",
+   "description": "The point at which rewriting a tool costs less than living with its premises; coding agents have pushed it down, so choosing an ecosystem now commits you to its premises more than to its code.",
+   "url": "https://raskell.io/tags/rewrite-threshold/",
+   "markdown": "https://raskell.io/tags/rewrite-threshold.md",
+   "broader": [
+    "developer-tooling",
+    "ai-engineering",
+    "economics"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   },
+   "term": {
+    "origin": "coined",
+    "first_used": {
+     "url": "https://raskell.io/articles/agent-experience/",
+     "title": "Agent Experience: The Third Reader of Everything You Build",
+     "date": "2026-11-26"
+    }
    }
   },
   {
@@ -3274,23 +3543,6 @@
    "narrower": [],
    "filed": {
     "article": 1
-   }
-  },
-  {
-   "slug": "self-portrait",
-   "id": "t:self-portrait",
-   "name": "Self-portrait",
-   "kind": "site",
-   "description": "Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others.",
-   "url": "https://raskell.io/tags/self-portrait/",
-   "markdown": "https://raskell.io/tags/self-portrait.md",
-   "broader": [
-    "meta"
-   ],
-   "narrower": [],
-   "filed": {
-    "note": 18,
-    "photo": 2
    }
   },
   {
@@ -3626,12 +3878,14 @@
     "attention-economy",
     "commons",
     "decentralisation",
+    "digital-garden",
     "hypertext",
     "internet-culture",
     "networking",
     "open-data",
     "open-standards",
     "oss",
+    "own-the-source-rent-the-sinks",
     "webassembly",
     "zola"
    ],
@@ -3668,9 +3922,7 @@
    "url": "https://raskell.io/tags/meta/",
    "markdown": "https://raskell.io/tags/meta.md",
    "broader": [],
-   "narrower": [
-    "self-portrait"
-   ],
+   "narrower": [],
    "filed": {
     "note": 2,
     "article": 3
@@ -3742,7 +3994,9 @@
     "risk",
     "economics"
    ],
-   "narrower": [],
+   "narrower": [
+    "artifact-over-trust"
+   ],
    "filed": {
     "article": 6,
     "note": 7,

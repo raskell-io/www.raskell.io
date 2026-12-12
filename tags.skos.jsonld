@@ -1,7 +1,9 @@
 {
  "@context": {
   "skos": "http://www.w3.org/2004/02/skos/core#",
-  "dct": "http://purl.org/dc/terms/"
+  "dct": "http://purl.org/dc/terms/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "foaf": "http://xmlns.com/foaf/0.1/"
  },
  "@graph": [
   {
@@ -319,6 +321,26 @@
      "@language": "ko"
     }
    ],
+   "skos:altLabel": [
+    {
+     "@value": "AX",
+     "@language": "en"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Mathias Biilmann (2025), https://biilmann.blog/articles/introducing-ax; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"Agent Experience: The Third Reader of Everything You Build\" (2026-11-26).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Mathias Biilmann"
+   },
+   "dct:created": "2025",
+   "dct:source": {
+    "@id": "https://biilmann.blog/articles/introducing-ax"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "https://raskell.io/articles/agent-experience/"
+   },
    "skos:broader": [
     {
      "@id": "https://raskell.io/tags/agents/"
@@ -328,6 +350,14 @@
     },
     {
      "@id": "https://raskell.io/tags/interfaces/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/cold-start-test/"
+    },
+    {
+     "@id": "https://raskell.io/tags/legibility-ladder/"
     }
    ]
   },
@@ -695,6 +725,12 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/augmentation/"
+    },
+    {
+     "@id": "https://raskell.io/tags/conquest-mode/"
+    },
+    {
+     "@id": "https://raskell.io/tags/rewrite-threshold/"
     }
    ]
   },
@@ -987,6 +1023,61 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/artifact-over-trust/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Artifact over-trust",
+     "@language": "en"
+    },
+    {
+     "@value": "产物过度信任",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "산출물 과신",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "artifact-over-trust",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Trusting a generated artifact because it reads well: a form of automation bias in which a fluent document, such as an AI-written business case, is wrong in a way only the team that owns the subject would spot.",
+     "@language": "en"
+    },
+    {
+     "@value": "因为生成的产物读起来通顺就信任它：一种自动化偏差，例如一份由 AI 撰写的商业论证，错得只有负责该领域的团队才能看出来。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "생성된 산출물이 잘 읽힌다는 이유로 믿는 일입니다. 자동화 편향의 한 형태로, 예를 들어 AI가 쓴 사업 타당성 문서가 그 분야를 맡은 팀만 알아챌 수 있는 방식으로 틀린 경우입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Coined on raskell.io by Raffael Schneider. First used on raskell.io in \"IT Intelligence: The Missing Data Layer of Enterprise IT\" (2026-11-04).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "@id": "https://raskell.io/#person"
+   },
+   "dct:created": "2026-11-04",
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/trust/"
+    },
+    {
+     "@id": "https://raskell.io/tags/provenance/"
+    },
+    {
+     "@id": "https://raskell.io/tags/evaluation/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/attention-economy/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -1085,6 +1176,9 @@
     }
    ],
    "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/conquest-mode/"
+    },
     {
      "@id": "https://raskell.io/tags/democratisation/"
     },
@@ -1590,6 +1684,61 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/cold-start-test/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Cold-start test",
+     "@language": "en"
+    },
+    {
+     "@value": "冷启动测试",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "콜드 스타트 테스트",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "cold-start-test",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A test of agent experience: a fresh agent with no prior context gets a task in a system, and what is counted is how much it has to guess; the agent stays fixed and the system is what is measured.",
+     "@language": "en"
+    },
+    {
+     "@value": "一种衡量智能体体验的测试：让一个没有任何先前上下文的新智能体在系统中完成任务，统计它需要猜测多少；智能体保持不变，被衡量的是系统。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트 경험을 재는 테스트입니다. 이전 맥락이 전혀 없는 새 에이전트에게 시스템 안의 과제를 주고, 얼마나 추측해야 하는지를 셉니다. 에이전트는 그대로 두고 시스템을 측정합니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Danny Huang (2026), https://www.termdock.com/en/blog/claude-md-writing-guide; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"Agent Experience: The Third Reader of Everything You Build\" (2026-11-26).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Danny Huang"
+   },
+   "dct:created": "2026",
+   "dct:source": {
+    "@id": "https://www.termdock.com/en/blog/claude-md-writing-guide"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/agent-experience/"
+    },
+    {
+     "@id": "https://raskell.io/tags/evaluation/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/compilers/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -1697,6 +1846,61 @@
     },
     {
      "@id": "https://raskell.io/tags/simulation/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/conquest-mode/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Conquest mode",
+     "@language": "en"
+    },
+    {
+     "@value": "征服模式",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "정복 모드",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "conquest-mode",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A stretch of intense and joyful work in which agents let ideas that waited for years finally get built: a conquest over inertia, backlog, and hesitation, not over other people. Familiar from video games as a name for a game mode, not in this sense.",
+     "@language": "en"
+    },
+    {
+     "@value": "一段高强度而愉快的工作期，智能体让等待多年的想法终于得以实现：征服的是惰性、积压和犹豫，而不是别人。在电子游戏里它是一种游戏模式的名称，含义不同。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트 덕분에 몇 년씩 기다리던 아이디어가 마침내 만들어지는, 강도 높고 즐거운 작업 기간입니다. 정복하는 대상은 다른 사람이 아니라 관성, 밀린 일, 망설임입니다. 비디오 게임에서는 게임 모드의 이름으로 익숙하지만 뜻이 다릅니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Coined on raskell.io by Raffael Schneider. First used on raskell.io in \"How I Work These Days\" (2026-03-15).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "@id": "https://raskell.io/#person"
+   },
+   "dct:created": "2026-03-15",
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/ai-engineering/"
+    },
+    {
+     "@id": "https://raskell.io/tags/creativity/"
+    },
+    {
+     "@id": "https://raskell.io/tags/augmentation/"
     }
    ]
   },
@@ -2123,6 +2327,11 @@
     {
      "@id": "https://raskell.io/tags/privacy/"
     }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/own-the-source-rent-the-sinks/"
+    }
    ]
   },
   {
@@ -2397,7 +2606,73 @@
      "@id": "https://raskell.io/tags/arcanist/"
     },
     {
+     "@id": "https://raskell.io/tags/rewrite-threshold/"
+    },
+    {
      "@id": "https://raskell.io/tags/technology-radar/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/digital-garden/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Digital garden",
+     "@language": "en"
+    },
+    {
+     "@value": "数字花园",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "디지털 가든",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "digital-garden",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten.",
+     "@language": "en"
+    },
+    {
+     "@value": "像打理花园一样维护、而不是像信息流那样发布的个人网站：页面彼此链接、不断修订、任其生长，而不是写完即被遗忘的按日期排列的帖子。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "스트림처럼 발행하는 대신 정원처럼 가꾸는 개인 웹사이트입니다. 다 쓰고 나면 잊히는 날짜순 게시물이 아니라, 서로 연결되고 고쳐지며 자라도록 두는 페이지들입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "A term from Mark Bernstein (1998), https://www.eastgate.com/garden/, used on raskell.io as they meant it. First used on raskell.io in \"This Site Is Becoming a Map\" (2026-10-15).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Mark Bernstein"
+   },
+   "dct:created": "1998",
+   "dct:source": {
+    "@id": "https://www.eastgate.com/garden/"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/knowledge-management/"
+    },
+    {
+     "@id": "https://raskell.io/tags/hypertext/"
+    },
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/own-the-source-rent-the-sinks/"
     }
    ]
   },
@@ -2603,10 +2878,16 @@
      "@id": "https://raskell.io/tags/future-of-work/"
     },
     {
+     "@id": "https://raskell.io/tags/inference-as-a-utility/"
+    },
+    {
      "@id": "https://raskell.io/tags/intellectual-property/"
     },
     {
      "@id": "https://raskell.io/tags/money/"
+    },
+    {
+     "@id": "https://raskell.io/tags/rewrite-threshold/"
     },
     {
      "@id": "https://raskell.io/tags/risk/"
@@ -3059,6 +3340,14 @@
     },
     {
      "@id": "https://raskell.io/tags/metrics/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/artifact-over-trust/"
+    },
+    {
+     "@id": "https://raskell.io/tags/cold-start-test/"
     }
    ]
   },
@@ -4434,6 +4723,11 @@
     {
      "@id": "https://raskell.io/tags/open-web/"
     }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/digital-garden/"
+    }
    ]
   },
   {
@@ -4477,6 +4771,11 @@
     },
     {
      "@id": "https://raskell.io/tags/psychology/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/conquest-mode/"
     }
    ]
   },
@@ -4567,6 +4866,64 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/gpus/"
+    },
+    {
+     "@id": "https://raskell.io/tags/inference-as-a-utility/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/inference-as-a-utility/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Inference as a utility",
+     "@language": "en"
+    },
+    {
+     "@value": "推理即公用事业",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "공공재로서의 추론",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "inference-as-a-utility",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Inference treated as a utility like electricity or water: consumed continuously, metered per unit, and backed by heavy physical infrastructure, so that its economics follow chips, energy, and supply chains more than software.",
+     "@language": "en"
+    },
+    {
+     "@value": "把推理当作像电或水一样的公用事业：持续消耗、按单位计量、依靠庞大的实体基础设施，因此它的经济规律更多取决于芯片、能源和供应链，而不是软件。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "추론을 전기나 물 같은 공공 서비스로 보는 관점입니다. 끊임없이 소비되고, 단위로 계량되며, 무거운 물리적 인프라에 기대기 때문에 그 경제는 소프트웨어보다 칩, 에너지, 공급망을 따릅니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by John McCarthy (1961), https://multicians.org/project-mac.html; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"The Economics of Inference\" (2026-04-22).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "John McCarthy"
+   },
+   "dct:created": "1961",
+   "dct:source": {
+    "@id": "https://multicians.org/project-mac.html"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/inference/"
+    },
+    {
+     "@id": "https://raskell.io/tags/economics/"
     }
    ]
   },
@@ -4761,6 +5118,9 @@
      "@id": "https://raskell.io/tags/immersion/"
     },
     {
+     "@id": "https://raskell.io/tags/legibility-ladder/"
+    },
+    {
      "@id": "https://raskell.io/tags/multiplayer-work/"
     }
    ]
@@ -4832,15 +5192,15 @@
    },
    "skos:definition": [
     {
-     "@value": "Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely.",
+     "@value": "Keeping work apart so that one failure or one untrusted program cannot reach the rest: sandboxes, processes, and failure domains.",
      "@language": "en"
     },
     {
-     "@value": "沙箱、进程隔离与故障域隔离，以及安全地运行不受信任或可能出错的工作。",
+     "@value": "让各项工作彼此隔开，使一次故障或一个不受信任的程序无法波及其余部分：沙箱、进程与故障域。",
      "@language": "zh-Hans"
     },
     {
-     "@value": "샌드박스, 프로세스 및 장애 도메인 격리, 그리고 신뢰할 수 없거나 실패할 수 있는 작업을 안전하게 실행하는 일.",
+     "@value": "하나의 장애나 신뢰할 수 없는 프로그램이 나머지에 닿지 못하도록 작업을 서로 떼어 놓는 일입니다. 샌드박스, 프로세스, 장애 도메인이 여기에 속합니다.",
      "@language": "ko"
     }
    ],
@@ -4876,15 +5236,15 @@
    },
    "skos:definition": [
     {
-     "@value": "Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.",
+     "@value": "The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding.",
      "@language": "en"
     },
     {
-     "@value": "第二大脑、知识图谱，以及笔记、链接和记忆如何转化为理解。",
+     "@value": "保存所学，使其能被找到、链接并再次使用的实践：第二大脑、知识图谱，以及笔记如何转化为理解。",
      "@language": "zh-Hans"
     },
     {
-     "@value": "세컨드 브레인, 지식 그래프, 그리고 노트와 링크와 기억이 어떻게 이해로 바뀌는가.",
+     "@value": "배운 것을 다시 찾고 연결하고 쓸 수 있도록 간직하는 실천입니다. 세컨드 브레인, 지식 그래프, 그리고 노트가 어떻게 이해로 바뀌는지를 다룹니다.",
      "@language": "ko"
     }
    ],
@@ -4892,6 +5252,9 @@
     "@id": "https://raskell.io/tags/"
    },
    "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/digital-garden/"
+    },
     {
      "@id": "https://raskell.io/tags/external-memory/"
     },
@@ -5170,6 +5533,67 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/high-modernism/"
+    },
+    {
+     "@id": "https://raskell.io/tags/legibility-ladder/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/legibility-ladder/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Legibility ladder",
+     "@language": "en"
+    },
+    {
+     "@value": "可读性阶梯",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "판독성 사다리",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "legibility-ladder",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Interfaces ordered by how much an agent has to guess to use them, from compilers and schemas that leave nothing to guess down to HTML and screenshots that leave everything; errors and feedback are the rungs that matter most.",
+     "@language": "en"
+    },
+    {
+     "@value": "按智能体使用时需要猜测的多少来排列的接口：从什么都不必猜的编译器和模式，到什么都得猜的 HTML 和截图；其中最重要的是错误信息和反馈。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "에이전트가 쓸 때 얼마나 추측해야 하는지에 따라 늘어놓은 인터페이스입니다. 추측할 것이 없는 컴파일러와 스키마에서 모든 것을 추측해야 하는 HTML과 스크린샷까지 이어지며, 가장 중요한 단은 오류와 피드백입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by William Edward Hahn (2026), https://williamedwardhahn.substack.com/p/the-humility-gap; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"Agent Experience: The Third Reader of Everything You Build\" (2026-11-26).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "William Edward Hahn"
+   },
+   "dct:created": "2026",
+   "dct:source": {
+    "@id": "https://williamedwardhahn.substack.com/p/the-humility-gap"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/legibility/"
+    },
+    {
+     "@id": "https://raskell.io/tags/agent-experience/"
+    },
+    {
+     "@id": "https://raskell.io/tags/interfaces/"
     }
    ]
   },
@@ -6533,6 +6957,67 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/own-the-source-rent-the-sinks/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Own the source, rent the sinks",
+     "@language": "en"
+    },
+    {
+     "@value": "拥有源头，租用出口",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "원천은 소유하고, 출구는 빌린다",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "own-the-source-rent-the-sinks",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Keeping one's context in files one owns and publishes from, and treating social platforms as rented sinks that receive copies and point back home; a variant of POSSE, publish on your own site and syndicate elsewhere.",
+     "@language": "en"
+    },
+    {
+     "@value": "把自己的上下文保存在自己拥有并从中发布的文件里，把社交平台当作租来的出口，只接收副本并指回源头；是 POSSE（在自己的网站发布，再同步到别处）的一种变体。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "자신의 맥락을 스스로 소유하고 발행하는 파일에 두고, 소셜 플랫폼은 사본을 받아 원천으로 되돌려 보내는 빌린 출구로 다루는 일입니다. POSSE(자기 사이트에 발행하고 다른 곳에 배포한다)의 한 변형입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Named by Nishar Diwan (2026), https://theindividualchef.com/writing/own-the-source-rent-the-convenience; defined on raskell.io in Raffael Schneider's own words. First used on raskell.io in \"Own the source, rent the sinks\" (2026-12-11).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "foaf:name": "Nishar Diwan"
+   },
+   "dct:created": "2026",
+   "dct:source": {
+    "@id": "https://theindividualchef.com/writing/own-the-source-rent-the-convenience"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "https://raskell.io/notes/own-the-source-rent-the-sinks/"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/data-sovereignty/"
+    },
+    {
+     "@id": "https://raskell.io/tags/open-web/"
+    },
+    {
+     "@id": "https://raskell.io/tags/digital-garden/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/palaeontology/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -7095,15 +7580,15 @@
    },
    "skos:definition": [
     {
-     "@value": "Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.",
+     "@value": "Control by a person over what others know about them: tracking, profiling, and consent on the web, and designs that avoid collecting the data at all.",
      "@language": "en"
     },
     {
-     "@value": "网络上的追踪、用户画像与同意，以及从一开始就避免收集数据的设计。",
+     "@value": "一个人对他人知道自己什么的掌控：网络上的追踪、用户画像与同意，以及根本不收集数据的设计。",
      "@language": "zh-Hans"
     },
     {
-     "@value": "웹에서의 추적, 프로파일링, 동의, 그리고 애초에 데이터를 수집하지 않는 설계.",
+     "@value": "다른 사람이 자신에 대해 무엇을 아는지를 스스로 통제하는 일입니다. 웹에서의 추적, 프로파일링, 동의, 그리고 애초에 데이터를 수집하지 않는 설계를 다룹니다.",
      "@language": "ko"
     }
    ],
@@ -7285,6 +7770,9 @@
     }
    ],
    "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/artifact-over-trust/"
+    },
     {
      "@id": "https://raskell.io/tags/content-addressing/"
     }
@@ -7538,6 +8026,61 @@
     },
     {
      "@id": "https://raskell.io/tags/history-of-technology/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/rewrite-threshold/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Rewrite threshold",
+     "@language": "en"
+    },
+    {
+     "@value": "重写阈值",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "재작성 임계점",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "rewrite-threshold",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The point at which rewriting a tool costs less than living with its premises; coding agents have pushed it down, so choosing an ecosystem now commits you to its premises more than to its code.",
+     "@language": "en"
+    },
+    {
+     "@value": "重写一个工具的成本低于继续忍受其前提的那个临界点；编码智能体把它大大压低了，因此如今选择一个生态，更多是承诺于它的设计前提，而不是它的代码。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "도구를 다시 쓰는 비용이 그 전제를 안고 사는 비용보다 낮아지는 지점입니다. 코딩 에이전트가 이 지점을 크게 낮추었기 때문에, 이제 생태계를 고르는 일은 코드보다 그 설계 전제에 묶이는 일입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Coined on raskell.io by Raffael Schneider. First used on raskell.io in \"Agent Experience: The Third Reader of Everything You Build\" (2026-11-26).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "@id": "https://raskell.io/#person"
+   },
+   "dct:created": "2026-11-26",
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/developer-tooling/"
+    },
+    {
+     "@id": "https://raskell.io/tags/ai-engineering/"
+    },
+    {
+     "@id": "https://raskell.io/tags/economics/"
     }
    ]
   },
@@ -7865,47 +8408,6 @@
     },
     {
      "@id": "https://raskell.io/tags/game-ai/"
-    }
-   ]
-  },
-  {
-   "@id": "https://raskell.io/tags/self-portrait/",
-   "@type": "skos:Concept",
-   "skos:prefLabel": [
-    {
-     "@value": "Self-portrait",
-     "@language": "en"
-    },
-    {
-     "@value": "自画像",
-     "@language": "zh-Hans"
-    },
-    {
-     "@value": "자화상",
-     "@language": "ko"
-    }
-   ],
-   "skos:notation": "self-portrait",
-   "skos:inScheme": {
-    "@id": "https://raskell.io/tags/"
-   },
-   "skos:definition": [
-    {
-     "@value": "Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others.",
-     "@language": "en"
-    },
-    {
-     "@value": "描写我自己而非我的工作的笔记：我在哪里感到如家，我在各种人格模型中是什么类型，以及我评价最高的游戏和电影。",
-     "@language": "zh-Hans"
-    },
-    {
-     "@value": "제 일보다 저 자신을 묘사하는 노트입니다: 제가 집처럼 느끼는 곳, 여러 성격 모델에서 제가 어떤 유형인지, 그리고 제가 무엇보다 높이 평가하는 게임과 영화입니다.",
-     "@language": "ko"
-    }
-   ],
-   "skos:broader": [
-    {
-     "@id": "https://raskell.io/tags/meta/"
     }
    ]
   },
@@ -8706,6 +9208,9 @@
      "@id": "https://raskell.io/tags/decentralisation/"
     },
     {
+     "@id": "https://raskell.io/tags/digital-garden/"
+    },
+    {
      "@id": "https://raskell.io/tags/hypertext/"
     },
     {
@@ -8722,6 +9227,9 @@
     },
     {
      "@id": "https://raskell.io/tags/oss/"
+    },
+    {
+     "@id": "https://raskell.io/tags/own-the-source-rent-the-sinks/"
     },
     {
      "@id": "https://raskell.io/tags/webassembly/"
@@ -8812,12 +9320,7 @@
    ],
    "skos:topConceptOf": {
     "@id": "https://raskell.io/tags/"
-   },
-   "skos:narrower": [
-    {
-     "@id": "https://raskell.io/tags/self-portrait/"
-    }
-   ]
+   }
   },
   {
    "@id": "https://raskell.io/tags/training-data/",
@@ -8991,6 +9494,11 @@
     },
     {
      "@id": "https://raskell.io/tags/economics/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/artifact-over-trust/"
     }
    ]
   },

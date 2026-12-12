@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/inference/
 graph_id: t:inference
 broader: [ai-platforms]
-narrower: [gpus]
+narrower: [gpus, inference-as-a-utility]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -21,6 +21,7 @@ Running models in production: routing, cost, hardware, and inference as a metere
 ## Narrower topics
 
 - [GPUs](https://raskell.io/tags/gpus.md): GPUs as the computer: memory shape, partitioning, and the hardware under inference.
+- [Inference as a utility](https://raskell.io/tags/inference-as-a-utility.md): Inference treated as a utility like electricity or water: consumed continuously, metered per unit, and backed by heavy physical infrastructure, so that its economics follow chips, energy, and supply chains more than software.
 
 ## Articles
 

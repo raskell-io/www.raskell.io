@@ -7,7 +7,7 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://raskell.io/tags/open-web/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0000</lastBuildDate>
       <item>
           <title>Own the source, rent the sinks</title>
           <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
@@ -19,6 +19,7 @@
 &lt;h2 id=&quot;source-and-sinks&quot;&gt;Source and sinks&lt;&#x2F;h2&gt;
 &lt;p&gt;The contract that runs this site already uses the words I need. Every kind of content has one register, a source file where it is written down once, and many sinks it flows to: the page, the map, the search index, the feeds, the machine copies. Nothing in a sink is edited by hand.&lt;&#x2F;p&gt;
 &lt;p&gt;I now think of my whole web presence that way. Social media is not where my context lives. It is a sink, where context is pushed and laid on top of someone else’s platform, rented space under someone else’s rules. The source is in my hands: plain files in a repository I own, published from there. I still have to get better at pushing raskell.io onto every feed, but whatever goes out is a copy, and every copy points home.&lt;&#x2F;p&gt;
+&lt;p&gt;The idea is older than my name for it. The IndieWeb calls the practice POSSE, publish on your own site and syndicate elsewhere, which Tantek Çelik described in 2010 and named in 2012. And three months before this note, Nishar Diwan put the slogan almost in my words: &lt;em&gt;“own the source and rent the convenience.”&lt;&#x2F;em&gt; Sinks is my word for the second half, borrowed from the contract that runs this site.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;planes&quot;&gt;Six planes&lt;&#x2F;h2&gt;
 &lt;p&gt;Networking has a vocabulary for this kind of split. In a router, the control plane is the part that configures the data plane, and the data plane is the part that processes the traffic. In 2003, David Clark and colleagues proposed a third, a &lt;em&gt;knowledge plane&lt;&#x2F;em&gt; for the Internet, a layer that would know what the network is for and reason about it. I find the planes useful for a person’s web presence too, with two of my own added at the edges:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo diagram&quot;&gt;&lt;code data-lang=&quot;diagram&quot; data-title=&quot;Where my context lives and how it travels&quot;&gt;  plane       holds                                 on raskell.io
@@ -55,6 +56,8 @@
 &lt;li&gt;Mike Caulfield, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;hapgood.us&#x2F;2015&#x2F;10&#x2F;17&#x2F;the-garden-and-the-stream-a-technopastoral&#x2F;&quot;&gt;The Garden and the Stream: A Technopastoral&lt;&#x2F;a&gt; (2015); Maggie Appleton, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;maggieappleton.com&#x2F;garden-history&quot;&gt;A Brief History &amp;amp; Ethos of the Digital Garden&lt;&#x2F;a&gt;.&lt;&#x2F;li&gt;
 &lt;li&gt;Wikipedia, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Control_plane&quot;&gt;Control plane&lt;&#x2F;a&gt;: the control plane configures the data plane, which processes the requests.&lt;&#x2F;li&gt;
 &lt;li&gt;David D. Clark, Craig Partridge, J. Christopher Ramming, and John T. Wroclawski, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;doi.org&#x2F;10.1145&#x2F;863955.863957&quot;&gt;A knowledge plane for the Internet&lt;&#x2F;a&gt;, SIGCOMM 2003.&lt;&#x2F;li&gt;
+&lt;li&gt;IndieWeb, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;indieweb.org&#x2F;POSSE&quot;&gt;POSSE&lt;&#x2F;a&gt;: Publish (on your) Own Site, Syndicate Elsewhere; described by Tantek Çelik in 2010, named in 2012.&lt;&#x2F;li&gt;
+&lt;li&gt;Nishar Diwan, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;theindividualchef.com&#x2F;writing&#x2F;own-the-source-rent-the-convenience&quot;&gt;Own the Source, Rent the Convenience&lt;&#x2F;a&gt;, 4 September 2026.&lt;&#x2F;li&gt;
 &lt;li&gt;Jeremy Howard, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;llmstxt.org&#x2F;&quot;&gt;The &#x2F;llms.txt file&lt;&#x2F;a&gt;, published 3 September 2024.&lt;&#x2F;li&gt;
 &lt;li&gt;Wikipedia, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Model_Context_Protocol&quot;&gt;Model Context Protocol&lt;&#x2F;a&gt;: announced by Anthropic in November 2024.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;

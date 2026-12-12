@@ -15,7 +15,7 @@ Notes, links, and stores that remember for us: second brains, the web as a share
 
 ## Broader topics
 
-- [Knowledge management](https://raskell.io/tags/knowledge-management.md): Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.
+- [Knowledge management](https://raskell.io/tags/knowledge-management.md): The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding.
 - [Context engineering](https://raskell.io/tags/context-engineering.md): Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.
 
 ## Articles

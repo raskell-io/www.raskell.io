@@ -4,7 +4,8 @@ url: https://raskell.io/notes/people-who-shaped-how-i-think/
 author: Raffael Schneider
 date: 2026-12-11
 description: "With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others."
-tags: [self-portrait, philosophy, psychology, literature, basel, risk, research-labs]
+tags: [philosophy, psychology, literature, basel, risk, research-labs]
+categories: [self-portrait]
 ---
 
 # People who shaped how I think

@@ -270,7 +270,7 @@ function mount(fig, data, opts) {
   // book to its topics) stay faint.
   function restStroke(l) {
     if (l.rel === "broader" || (l.a.kind === "tag" && l.b.kind === "tag")) { return "rgba(114, 215, 220, 0.24)"; }
-    if (l.rel === "links_to" || l.rel === "reviews" || l.rel === "discusses" || l.rel === "mentions" || l.rel === "names") { return "rgba(244, 240, 223, 0.17)"; }
+    if (l.rel === "links_to" || l.rel === "reviews" || l.rel === "discusses" || l.rel === "mentions" || l.rel === "names" || l.rel === "defined_in" || l.rel === "first_used_in") { return "rgba(244, 240, 223, 0.17)"; }
     return "rgba(244, 240, 223, 0.065)";
   }
   function lit(n) { return !sel || n === sel || sel.nb.indexOf(n) >= 0; }
@@ -363,10 +363,10 @@ function mount(fig, data, opts) {
     part_of: ["Series", "Parts"], in_category: ["Category", "Entries"], mentions: ["Projects it mentions", "Mentioned in"],
     in_group: ["Group", "Projects"], related: ["Related projects", "Related projects"], reviews: ["Reviews", "Reviewed in"],
     discusses: ["Discusses", "Discussed in"], cites: ["Cites", "Cited in"], by: ["By", "Works"],
-    names: ["People", "Named in"]
+    names: ["People", "Named in"], defined_in: ["Explained in", "Explains"], first_used_in: ["First used in", "First use of"]
   };
   var KIND_GROUP = { article: "Articles", note: "Notes", talk: "Talks", dataset: "Datasets", project: "Projects", work: "Reading", tag: "Topics", author: "Authors" };
-  var REL_ORDER = ["By", "Works", "Broader topics", "Narrower topics", "Topics", "Series", "Parts", "Category", "Group", "Reviews", "Reviewed in", "Discusses", "Discussed in", "Links to", "Linked from", "Articles", "Notes", "Talks", "Datasets", "Projects", "Projects it mentions", "Mentioned in", "Related projects", "Reading", "Cites", "Cited in", "Entries"];
+  var REL_ORDER = ["By", "Works", "Broader topics", "Narrower topics", "Topics", "Series", "Parts", "Category", "Group", "Reviews", "Reviewed in", "Discusses", "Discussed in", "Explained in", "Explains", "First used in", "First use of", "Links to", "Linked from", "Articles", "Notes", "Talks", "Datasets", "Projects", "Projects it mentions", "Mentioned in", "Related projects", "Reading", "Cites", "Cited in", "Entries"];
   function neighbourGroups(n) {
     var groups = {};
     links.forEach(function (l) {

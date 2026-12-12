@@ -2,20 +2,20 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-12T07:34:01+00:00",
+ "generated": "2026-12-12T09:18:06+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 694,
-  "links": 3409,
+  "nodes": 702,
+  "links": 3437,
   "kinds": {
    "article": 67,
    "note": 102,
    "talk": 1,
    "dataset": 2,
-   "tag": 199,
+   "tag": 206,
    "series": 2,
-   "category": 1,
+   "category": 2,
    "project": 32,
    "work": 179,
    "author": 46,
@@ -24,10 +24,12 @@
    "hub": 6
   },
   "relations": {
-   "about": 2020,
-   "broader": 275,
+   "about": 2004,
+   "broader": 296,
+   "defined_in": 2,
+   "first_used_in": 9,
    "part_of": 15,
-   "in_category": 9,
+   "in_category": 21,
    "links_to": 539,
    "mentions": 165,
    "in_group": 35,
@@ -53,6 +55,8 @@
   "related": "a project is related to another project",
   "reviews": "a page reviews a work from the reading log",
   "discusses": "a page discusses a work without reviewing it",
+  "defined_in": "a term (a concept with a history) is explained in full on a page",
+  "first_used_in": "a term was first used on this site on a page (coined, sharpened, or adopted; see the topic's origin)",
   "cites": "a page links to a work's own URL",
   "by": "a work from the reading log is by an author (authors with two or more works in the log, or named by a page)",
   "names": "a page names a person (extra.people), who appears as an author node",
@@ -486,7 +490,7 @@
    "date": "2026-10-15",
    "minutes": 9,
    "markdown": "https://raskell.io/articles/this-site-is-becoming-a-map.md",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "a:/articles/the-bill-is-part-of-the-loop/",
@@ -775,7 +779,7 @@
    "updated": "2026-03-15",
    "minutes": 10,
    "markdown": "https://raskell.io/articles/how-i-work-these-days.md",
-   "degree": 25
+   "degree": 26
   },
   {
    "id": "a:/articles/archipelag-io-distributed-compute-from-mining-rigs-to-open-beta/",
@@ -924,7 +928,7 @@
    "description": "Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/language-as-a-lens.md",
-   "degree": 20
+   "degree": 19
   },
   {
    "id": "a:/notes/own-the-source-rent-the-sinks/",
@@ -934,6 +938,7 @@
    "meta": "2026-12-11",
    "description": "My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered.",
    "date": "2026-12-11",
+   "updated": "2026-12-12",
    "markdown": "https://raskell.io/notes/own-the-source-rent-the-sinks.md",
    "degree": 17
   },
@@ -957,7 +962,7 @@
    "description": "Python and Ruby wrote code for people, Haskell and Elixir said more with less, and a terminal full of monospaced symbols has always looked beautiful to me.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/programming-languages-are-languages.md",
-   "degree": 17
+   "degree": 16
   },
   {
    "id": "a:/notes/scripts/",
@@ -968,7 +973,7 @@
    "description": "Writing systems as some of the finest things people have made: cuneiform, hieroglyphs, oracle bones, Hangul, Mongolian, and the Voynich manuscript.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/scripts.md",
-   "degree": 12
+   "degree": 11
   },
   {
    "id": "a:/notes/typefaces-i-build-with/",
@@ -990,7 +995,7 @@
    "description": "Unison names every definition by the hash of its syntax tree. I liked the scale and ambition of that idea when I tried it, and I still do.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/unison.md",
-   "degree": 12
+   "degree": 11
   },
   {
    "id": "a:/notes/a-map-of-maps-of-people/",
@@ -1056,7 +1061,7 @@
    "description": "Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/tenants-of-the-earth.md",
-   "degree": 10
+   "degree": 9
   },
   {
    "id": "a:/notes/what-i-use/",
@@ -2106,7 +2111,8 @@
    "description": "How much an agent has to guess to do the right thing in a system: its tools, errors, docs and sources of context.",
    "topic_kind": "concept",
    "pages": 2,
-   "degree": 6
+   "origin": "sharpened",
+   "degree": 8
   },
   {
    "id": "t:agent-harness",
@@ -2172,7 +2178,7 @@
    "description": "AI as an engineering tool: coding agents, AI-authored code, and what programming becomes when models write most of it.",
    "topic_kind": "domain",
    "pages": 21,
-   "degree": 34
+   "degree": 36
   },
   {
    "id": "t:ai-for-ops",
@@ -2241,6 +2247,18 @@
    "degree": 6
   },
   {
+   "id": "t:artifact-over-trust",
+   "kind": "tag",
+   "label": "Artifact over-trust",
+   "url": "https://raskell.io/tags/artifact-over-trust/",
+   "meta": "Concept · 1 page",
+   "description": "Trusting a generated artifact because it reads well: a form of automation bias in which a fluent document, such as an AI-written business case, is wrong in a way only the team that owns the subject would spot.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "coined",
+   "degree": 4
+  },
+  {
    "id": "t:attention-economy",
    "kind": "tag",
    "label": "Attention economy",
@@ -2260,7 +2278,7 @@
    "description": "Computers that extend what people can do instead of replacing them: Licklider's symbiosis, Kasparov's centaur chess, and working alongside coding agents.",
    "topic_kind": "concept",
    "pages": 11,
-   "degree": 21
+   "degree": 22
   },
   {
    "id": "t:basel",
@@ -2384,6 +2402,18 @@
    "degree": 14
   },
   {
+   "id": "t:cold-start-test",
+   "kind": "tag",
+   "label": "Cold-start test",
+   "url": "https://raskell.io/tags/cold-start-test/",
+   "meta": "Concept · 1 page",
+   "description": "A test of agent experience: a fresh agent with no prior context gets a task in a system, and what is counted is how much it has to guess; the agent stays fixed and the system is what is measured.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 3
+  },
+  {
    "id": "t:commons",
    "kind": "tag",
    "label": "The commons",
@@ -2415,6 +2445,18 @@
    "topic_kind": "concept",
    "pages": 3,
    "degree": 24
+  },
+  {
+   "id": "t:conquest-mode",
+   "kind": "tag",
+   "label": "Conquest mode",
+   "url": "https://raskell.io/tags/conquest-mode/",
+   "meta": "Concept · 1 page",
+   "description": "A stretch of intense and joyful work in which agents let ideas that waited for years finally get built: a conquest over inertia, backlog, and hesitation, not over other people. Familiar from video games as a name for a game mode, not in this sense.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "coined",
+   "degree": 4
   },
   {
    "id": "t:constructed-languages",
@@ -2458,7 +2500,7 @@
    "description": "Making things instead of only consuming them: the imagination behind a work, and what changes when making becomes cheap.",
    "topic_kind": "concept",
    "pages": 3,
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "t:cryptocurrency",
@@ -2502,7 +2544,7 @@
    "description": "Control over one's own data: pods, portability, and the right to choose the software and the agent that reads it; the personal counterpart of national sovereignty.",
    "topic_kind": "concept",
    "pages": 4,
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "t:decentralisation",
@@ -2564,11 +2606,23 @@
    "kind": "tag",
    "label": "Developer tooling",
    "url": "https://raskell.io/tags/developer-tooling/",
-   "meta": "Concept · 11 pages",
+   "meta": "Concept · 10 pages",
    "description": "Package managers, build tools, CLIs, and the daily toolchain an engineer actually touches.",
    "topic_kind": "concept",
-   "pages": 11,
+   "pages": 10,
    "degree": 26
+  },
+  {
+   "id": "t:digital-garden",
+   "kind": "tag",
+   "label": "Digital garden",
+   "url": "https://raskell.io/tags/digital-garden/",
+   "meta": "Concept · 2 pages",
+   "description": "A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten.",
+   "topic_kind": "concept",
+   "pages": 2,
+   "origin": "adopted",
+   "degree": 6
   },
   {
    "id": "t:distributed-systems",
@@ -2601,18 +2655,18 @@
    "description": "Japan, Korea, Taiwan, Hong Kong, and the wider region: how its cities live, build, and solve problems so that everyone benefits.",
    "topic_kind": "concept",
    "pages": 3,
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "t:economics",
    "kind": "tag",
    "label": "Economics",
    "url": "https://raskell.io/tags/economics/",
-   "meta": "Concept · 15 pages",
+   "meta": "Concept · 14 pages",
    "description": "Cost, pricing, budgets, and the money side of infrastructure, inference, and innovation.",
    "topic_kind": "concept",
-   "pages": 15,
-   "degree": 36
+   "pages": 14,
+   "degree": 37
   },
   {
    "id": "t:edge-systems",
@@ -2722,7 +2776,7 @@
    "description": "Measuring whether an AI system does the right thing: golden sets, structural checks, LLM-as-judge, and regression suites.",
    "topic_kind": "concept",
    "pages": 6,
-   "degree": 12
+   "degree": 14
   },
   {
    "id": "t:evolution",
@@ -3008,7 +3062,7 @@
    "description": "Links as the unit of the web: addresses that can point at anything, the read-write web that was intended, and what a graph of documents can do that a tree cannot.",
    "topic_kind": "concept",
    "pages": 4,
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "t:immersion",
@@ -3030,7 +3084,19 @@
    "description": "Running models in production: routing, cost, hardware, and inference as a metered utility.",
    "topic_kind": "concept",
    "pages": 10,
-   "degree": 18
+   "degree": 19
+  },
+  {
+   "id": "t:inference-as-a-utility",
+   "kind": "tag",
+   "label": "Inference as a utility",
+   "url": "https://raskell.io/tags/inference-as-a-utility/",
+   "meta": "Concept · 1 page",
+   "description": "Inference treated as a utility like electricity or water: consumed continuously, metered per unit, and backed by heavy physical infrastructure, so that its economics follow chips, energy, and supply chains more than software.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 3
   },
   {
    "id": "t:insurance",
@@ -3070,10 +3136,10 @@
    "kind": "tag",
    "label": "Interfaces",
    "url": "https://raskell.io/tags/interfaces/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 3 pages",
    "description": "Where people meet machines, from command lines to chat and voice, and the goal of an interface so natural that it disappears.",
    "topic_kind": "concept",
-   "pages": 4,
+   "pages": 3,
    "degree": 10
   },
   {
@@ -3093,7 +3159,7 @@
    "label": "Isolation",
    "url": "https://raskell.io/tags/isolation/",
    "meta": "Concept · 6 pages",
-   "description": "Sandboxes, process and failure-domain isolation, and running untrusted or fallible work safely.",
+   "description": "Keeping work apart so that one failure or one untrusted program cannot reach the rest: sandboxes, processes, and failure domains.",
    "topic_kind": "concept",
    "pages": 6,
    "degree": 15
@@ -3103,10 +3169,10 @@
    "kind": "tag",
    "label": "Knowledge management",
    "url": "https://raskell.io/tags/knowledge-management/",
-   "meta": "Concept · 14 pages",
-   "description": "Second brains, knowledge graphs, and how notes, links, and memory turn into understanding.",
+   "meta": "Concept · 13 pages",
+   "description": "The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding.",
    "topic_kind": "concept",
-   "pages": 14,
+   "pages": 13,
    "degree": 21
   },
   {
@@ -3169,11 +3235,23 @@
    "kind": "tag",
    "label": "Legibility",
    "url": "https://raskell.io/tags/legibility/",
-   "meta": "Concept · 8 pages",
+   "meta": "Concept · 7 pages",
    "description": "Making a complex system readable from above: what the measure captures, what it erases, and what breaks when the map replaces the territory.",
    "topic_kind": "concept",
-   "pages": 8,
+   "pages": 7,
    "degree": 15
+  },
+  {
+   "id": "t:legibility-ladder",
+   "kind": "tag",
+   "label": "Legibility ladder",
+   "url": "https://raskell.io/tags/legibility-ladder/",
+   "meta": "Concept · 1 page",
+   "description": "Interfaces ordered by how much an agent has to guess to use them, from compilers and schemas that leave nothing to guess down to HTML and screenshots that leave everything; errors and feedback are the rungs that matter most.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 4
   },
   {
    "id": "t:life-sciences",
@@ -3272,7 +3350,7 @@
    "description": "Posts about raskell.io itself: why it exists, how it is built, and where it is going.",
    "topic_kind": "site",
    "pages": 5,
-   "degree": 6
+   "degree": 5
   },
   {
    "id": "t:metrics",
@@ -3426,7 +3504,7 @@
    "description": "The web as a commons: open protocols, small independent sites, and publishing outside the platforms.",
    "topic_kind": "domain",
    "pages": 4,
-   "degree": 18
+   "degree": 20
   },
   {
    "id": "t:openbsd",
@@ -3482,6 +3560,18 @@
    "topic_kind": "concept",
    "pages": 7,
    "degree": 14
+  },
+  {
+   "id": "t:own-the-source-rent-the-sinks",
+   "kind": "tag",
+   "label": "Own the source, rent the sinks",
+   "url": "https://raskell.io/tags/own-the-source-rent-the-sinks/",
+   "meta": "Concept · 1 page",
+   "description": "Keeping one's context in files one owns and publishes from, and treating social platforms as rented sinks that receive copies and point back home; a variant of POSSE, publish on your own site and syndicate elsewhere.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "sharpened",
+   "degree": 4
   },
   {
    "id": "t:palaeontology",
@@ -3599,7 +3689,7 @@
    "label": "Privacy",
    "url": "https://raskell.io/tags/privacy/",
    "meta": "Concept · 1 page",
-   "description": "Tracking, profiling, and consent on the web, and designs that avoid collecting the data in the first place.",
+   "description": "Control by a person over what others know about them: tracking, profiling, and consent on the web, and designs that avoid collecting the data at all.",
    "topic_kind": "concept",
    "pages": 1,
    "degree": 6
@@ -3631,10 +3721,10 @@
    "kind": "tag",
    "label": "Provenance",
    "url": "https://raskell.io/tags/provenance/",
-   "meta": "Concept · 10 pages",
+   "meta": "Concept · 9 pages",
    "description": "Where something came from and who vouches for it: signed media, rights-clear training data, and artifacts that carry their own history.",
    "topic_kind": "concept",
-   "pages": 10,
+   "pages": 9,
    "degree": 17
   },
   {
@@ -3691,6 +3781,18 @@
    "topic_kind": "concept",
    "pages": 15,
    "degree": 28
+  },
+  {
+   "id": "t:rewrite-threshold",
+   "kind": "tag",
+   "label": "Rewrite threshold",
+   "url": "https://raskell.io/tags/rewrite-threshold/",
+   "meta": "Concept · 1 page",
+   "description": "The point at which rewriting a tool costs less than living with its premises; coding agents have pushed it down, so choosing an ecosystem now commits you to its premises more than to its code.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "origin": "coined",
+   "degree": 4
   },
   {
    "id": "t:risk",
@@ -3768,17 +3870,6 @@
    "topic_kind": "concept",
    "pages": 1,
    "degree": 3
-  },
-  {
-   "id": "t:self-portrait",
-   "kind": "tag",
-   "label": "Self-portrait",
-   "url": "https://raskell.io/tags/self-portrait/",
-   "meta": "Site · 18 pages",
-   "description": "Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others.",
-   "topic_kind": "site",
-   "pages": 18,
-   "degree": 21
   },
   {
    "id": "t:semiconductors",
@@ -3976,7 +4067,7 @@
    "description": "Personal trust and system trust: why people rely on banks, procedures and software they cannot inspect, and how that reliance is earned.",
    "topic_kind": "concept",
    "pages": 13,
-   "degree": 19
+   "degree": 20
   },
   {
    "id": "t:type-systems",
@@ -4266,6 +4357,15 @@
    "meta": "9 entries",
    "description": "Reviews of books, papers, and long articles from the reading log: what the work argues, where I was persuaded, and what I made of it.",
    "degree": 9
+  },
+  {
+   "id": "c:self-portrait",
+   "kind": "category",
+   "label": "Self-portrait",
+   "url": "https://raskell.io/categories/self-portrait/",
+   "meta": "12 entries",
+   "description": "Pages in which I describe myself rather than my work: where I feel at home, what I use, the people and languages that shaped me, the games, films, and novels I rate above all others. Unlike other notes, I keep them up to date.",
+   "degree": 12
   },
   {
    "id": "p:archipelag-io",
@@ -7727,7 +7827,7 @@
    "image": "https://raskell.io/rsac-2026-grand-canyon.avif",
    "taken": "2026-04",
    "place": "Grand Canyon",
-   "degree": 3
+   "degree": 2
   },
   {
    "id": "r:claude-code",
@@ -8932,6 +9032,26 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/it-intelligence/",
+   "target": "t:artifact-over-trust",
+   "rel": "about"
+  },
+  {
+   "source": "t:artifact-over-trust",
+   "target": "t:trust",
+   "rel": "broader"
+  },
+  {
+   "source": "t:artifact-over-trust",
+   "target": "t:provenance",
+   "rel": "broader"
+  },
+  {
+   "source": "t:artifact-over-trust",
+   "target": "t:evaluation",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/review-infinite-jest/",
    "target": "t:attention-economy",
    "rel": "about"
@@ -9297,6 +9417,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/agent-experience/",
+   "target": "t:cold-start-test",
+   "rel": "about"
+  },
+  {
+   "source": "t:cold-start-test",
+   "target": "t:agent-experience",
+   "rel": "broader"
+  },
+  {
+   "source": "t:cold-start-test",
+   "target": "t:evaluation",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/tenants-of-the-earth/",
    "target": "t:commons",
    "rel": "about"
@@ -9380,6 +9515,26 @@
    "source": "a:/articles/review-how-life-works/",
    "target": "t:complex-systems",
    "rel": "about"
+  },
+  {
+   "source": "a:/articles/how-i-work-these-days/",
+   "target": "t:conquest-mode",
+   "rel": "about"
+  },
+  {
+   "source": "t:conquest-mode",
+   "target": "t:ai-engineering",
+   "rel": "broader"
+  },
+  {
+   "source": "t:conquest-mode",
+   "target": "t:creativity",
+   "rel": "broader"
+  },
+  {
+   "source": "t:conquest-mode",
+   "target": "t:augmentation",
+   "rel": "broader"
   },
   {
    "source": "a:/notes/programming-languages-are-languages/",
@@ -9802,11 +9957,6 @@
    "rel": "about"
   },
   {
-   "source": "a:/articles/agent-experience/",
-   "target": "t:developer-tooling",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/lindy-for-software/",
    "target": "t:developer-tooling",
    "rel": "about"
@@ -9849,6 +9999,31 @@
   {
    "source": "t:developer-tooling",
    "target": "t:platform-automation",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/notes/own-the-source-rent-the-sinks/",
+   "target": "t:digital-garden",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/this-site-is-becoming-a-map/",
+   "target": "t:digital-garden",
+   "rel": "about"
+  },
+  {
+   "source": "t:digital-garden",
+   "target": "t:knowledge-management",
+   "rel": "broader"
+  },
+  {
+   "source": "t:digital-garden",
+   "target": "t:hypertext",
+   "rel": "broader"
+  },
+  {
+   "source": "t:digital-garden",
+   "target": "t:open-web",
    "rel": "broader"
   },
   {
@@ -10008,11 +10183,6 @@
   },
   {
    "source": "a:/articles/patents-per-capita-is-a-vanity-metric/",
-   "target": "t:economics",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/the-economics-of-inference/",
    "target": "t:economics",
    "rel": "about"
   },
@@ -11397,6 +11567,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/the-economics-of-inference/",
+   "target": "t:inference-as-a-utility",
+   "rel": "about"
+  },
+  {
+   "source": "t:inference-as-a-utility",
+   "target": "t:inference",
+   "rel": "broader"
+  },
+  {
+   "source": "t:inference-as-a-utility",
+   "target": "t:economics",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/the-model-goes-to-whoever-sees-the-road/",
    "target": "t:insurance",
    "rel": "about"
@@ -11522,11 +11707,6 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/agent-experience/",
-   "target": "t:interfaces",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/the-most-intolerant-wins/",
    "target": "t:interfaces",
    "rel": "about"
@@ -11615,11 +11795,6 @@
    "source": "t:isolation",
    "target": "t:reliability",
    "rel": "broader"
-  },
-  {
-   "source": "a:/notes/own-the-source-rent-the-sinks/",
-   "target": "t:knowledge-management",
-   "rel": "about"
   },
   {
    "source": "a:/articles/context-is-king/",
@@ -11782,11 +11957,6 @@
    "rel": "about"
   },
   {
-   "source": "a:/articles/agent-experience/",
-   "target": "t:legibility",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/in-vivo-not-in-vitro/",
    "target": "t:legibility",
    "rel": "about"
@@ -11829,6 +11999,26 @@
   {
    "source": "t:legibility",
    "target": "t:observability",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/articles/agent-experience/",
+   "target": "t:legibility-ladder",
+   "rel": "about"
+  },
+  {
+   "source": "t:legibility-ladder",
+   "target": "t:legibility",
+   "rel": "broader"
+  },
+  {
+   "source": "t:legibility-ladder",
+   "target": "t:agent-experience",
+   "rel": "broader"
+  },
+  {
+   "source": "t:legibility-ladder",
+   "target": "t:interfaces",
    "rel": "broader"
   },
   {
@@ -12467,6 +12657,26 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/own-the-source-rent-the-sinks/",
+   "target": "t:own-the-source-rent-the-sinks",
+   "rel": "about"
+  },
+  {
+   "source": "t:own-the-source-rent-the-sinks",
+   "target": "t:data-sovereignty",
+   "rel": "broader"
+  },
+  {
+   "source": "t:own-the-source-rent-the-sinks",
+   "target": "t:open-web",
+   "rel": "broader"
+  },
+  {
+   "source": "t:own-the-source-rent-the-sinks",
+   "target": "t:digital-garden",
+   "rel": "broader"
+  },
+  {
    "source": "a:/articles/review-the-rise-and-fall-of-the-dinosaurs/",
    "target": "t:palaeontology",
    "rel": "about"
@@ -12837,11 +13047,6 @@
    "rel": "about"
   },
   {
-   "source": "a:/articles/it-intelligence/",
-   "target": "t:provenance",
-   "rel": "about"
-  },
-  {
    "source": "a:/notes/the-enterprise-context-warehouse/",
    "target": "t:provenance",
    "rel": "about"
@@ -13064,6 +13269,26 @@
   {
    "source": "t:research-labs",
    "target": "t:history-of-technology",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/articles/agent-experience/",
+   "target": "t:rewrite-threshold",
+   "rel": "about"
+  },
+  {
+   "source": "t:rewrite-threshold",
+   "target": "t:developer-tooling",
+   "rel": "broader"
+  },
+  {
+   "source": "t:rewrite-threshold",
+   "target": "t:ai-engineering",
+   "rel": "broader"
+  },
+  {
+   "source": "t:rewrite-threshold",
+   "target": "t:economics",
    "rel": "broader"
   },
   {
@@ -13314,101 +13539,6 @@
   {
    "source": "t:self-play",
    "target": "t:game-ai",
-   "rel": "broader"
-  },
-  {
-   "source": "a:/notes/basel/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/goat-novels/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/language-as-a-lens/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/own-the-source-rent-the-sinks/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/people-who-shaped-how-i-think/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/programming-languages-are-languages/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/scripts/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/typefaces-i-build-with/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/unison/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/a-map-of-maps-of-people/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/a-party-and-no-vote/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/eight-functions-and-a-car/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/seven-languages-unevenly/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/tenants-of-the-earth/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/what-i-use/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/where-i-feel-at-home/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/goat-films/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "a:/notes/goat-games/",
-   "target": "t:self-portrait",
-   "rel": "about"
-  },
-  {
-   "source": "t:self-portrait",
-   "target": "t:meta",
    "rel": "broader"
   },
   {
@@ -14312,6 +14442,61 @@
    "rel": "broader"
   },
   {
+   "source": "t:agent-experience",
+   "target": "a:/articles/agent-experience/",
+   "rel": "defined_in"
+  },
+  {
+   "source": "t:agent-experience",
+   "target": "a:/articles/agent-experience/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:artifact-over-trust",
+   "target": "a:/articles/it-intelligence/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:cold-start-test",
+   "target": "a:/articles/agent-experience/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:conquest-mode",
+   "target": "a:/articles/how-i-work-these-days/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:digital-garden",
+   "target": "a:/articles/this-site-is-becoming-a-map/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:inference-as-a-utility",
+   "target": "a:/articles/the-economics-of-inference/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:legibility-ladder",
+   "target": "a:/articles/agent-experience/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:own-the-source-rent-the-sinks",
+   "target": "a:/notes/own-the-source-rent-the-sinks/",
+   "rel": "defined_in"
+  },
+  {
+   "source": "t:own-the-source-rent-the-sinks",
+   "target": "a:/notes/own-the-source-rent-the-sinks/",
+   "rel": "first_used_in"
+  },
+  {
+   "source": "t:rewrite-threshold",
+   "target": "a:/articles/agent-experience/",
+   "rel": "first_used_in"
+  },
+  {
    "source": "a:/articles/three-parts-and-no-brain/",
    "target": "s:learning-to-play",
    "rel": "part_of"
@@ -14429,6 +14614,66 @@
   {
    "source": "a:/articles/the-web-was-the-training-set/",
    "target": "c:reviews",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/basel/",
+   "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/goat-novels/",
+   "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/people-who-shaped-how-i-think/",
+   "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/typefaces-i-build-with/",
+   "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/a-map-of-maps-of-people/",
+   "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/a-party-and-no-vote/",
+   "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/eight-functions-and-a-car/",
+   "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/seven-languages-unevenly/",
+   "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/what-i-use/",
+   "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/where-i-feel-at-home/",
+   "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/goat-films/",
+   "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/goat-games/",
+   "target": "c:self-portrait",
    "rel": "in_category"
   },
   {
@@ -24373,7 +24618,7 @@
   },
   {
    "source": "g:what-i-use-ha-giang",
-   "target": "t:self-portrait",
+   "target": "t:east-asia",
    "rel": "about"
   },
   {
@@ -24455,11 +24700,6 @@
    "source": "g:rsac-2026-colorado-river",
    "target": "a:/articles/notes-from-rsac-2026/",
    "rel": "illustrates"
-  },
-  {
-   "source": "g:rsac-2026-grand-canyon",
-   "target": "t:self-portrait",
-   "rel": "about"
   },
   {
    "source": "g:rsac-2026-grand-canyon",

@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/augmentation/
 graph_id: t:augmentation
 broader: [ai-engineering, intelligence]
-narrower: [democratisation, interfaces, transhumanism]
+narrower: [conquest-mode, democratisation, interfaces, transhumanism]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -21,6 +21,7 @@ Computers that extend what people can do instead of replacing them: Licklider's 
 
 ## Narrower topics
 
+- [Conquest mode](https://raskell.io/tags/conquest-mode.md): A stretch of intense and joyful work in which agents let ideas that waited for years finally get built: a conquest over inertia, backlog, and hesitation, not over other people. Familiar from video games as a name for a game mode, not in this sense.
 - [Democratisation](https://raskell.io/tags/democratisation.md): A capability that needed money, a team, or years of training becoming available to anyone: printing, the web, and now building software by describing it.
 - [Interfaces](https://raskell.io/tags/interfaces.md): Where people meet machines, from command lines to chat and voice, and the goal of an interface so natural that it disappears.
 - [Transhumanism](https://raskell.io/tags/transhumanism.md): The hope of outgrowing the human body and mind through technology: the singularity, mind uploading, ending death, and the critics of all three.

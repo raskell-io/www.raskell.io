@@ -227,6 +227,22 @@
       }
     },
     {
+      name: "define_term",
+      title: "Define a term",
+      description: "What a term means on this site and where it comes from: its definition, other names, whether it was coined here, sharpened here (named by someone else, defined here), or adopted, who named it, its first use here, and the page that explains it. Pass a name ('digital garden'), an abbreviation ('AX'), or a slug. All terms: " + ORIGIN + "/lexicon/",
+      inputSchema: { type: "object", properties: { term: { type: "string", description: "A term, abbreviation, or topic slug" } }, required: ["term"], additionalProperties: false },
+      annotations: { readOnlyHint: true },
+      execute: function (input) {
+        var q = String((input && input.term) || "").trim().toLowerCase();
+        return fetch(ORIGIN + "/tags.json").then(function (r) { return r.json(); }).then(function (t) {
+          function names(x) { return [x.slug, x.name.toLowerCase()].concat(((x.term && x.term.aliases) || []).map(function (s) { return s.toLowerCase(); })); }
+          var hit = t.topics.filter(function (x) { return names(x).indexOf(q) >= 0 || x.slug === q.replace(/\s+/g, "-"); })[0];
+          if (!hit) { return { error: "No term or topic '" + q + "'.", lexicon: ORIGIN + "/lexicon/" }; }
+          return { name: hit.name, definition: hit.description, kind: hit.kind, term: hit.term || null, url: hit.url, markdown: hit.markdown };
+        });
+      }
+    },
+    {
       name: "get_connections",
       title: "Show what a page or topic connects to",
       description: "The neighbourhood of one node in the site graph: an article, note, talk, topic, series, category, book from the reading log, or project, and everything linked to it, each with the relation (about, broader, links_to, reviews, discusses, mentions, ...) and its direction. Pass a URL (e.g. the current page) or a graph id like 't:agents', 'p:zentinel', 'w:this-is-for-everyone', or 'c:reviews'.",
