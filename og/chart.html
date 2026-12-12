@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- A chart drawn for a post on X, Bluesky, or LinkedIn. `mise run post-image` fills __W__ and __H__ (the canvas in
+     CSS pixels), __THEME__ (light or dark), __FONTS__ and __SITEFONTS__ (file URLs of the theme's and the site's
+     fonts), __MARK__ (the tanuki SVG) and __PS__ (the scale of the words inside a chart on two axes), __BODY__ (the
+     chart, built from the same data file the shortcodes tier_list and quadrant read), then screenshots it. The chart shrinks its type until it fits the canvas. -->
+<html lang="en" class="__THEME__" style="--fs: __FS__px">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Post Sans"; src: url("__FONTS__/geist-regular.woff2") format("woff2"); font-weight: 400 500; }
+  @font-face { font-family: "Post Sans"; src: url("__FONTS__/geist-medium.woff2") format("woff2"); font-weight: 600 900; }
+  @font-face { font-family: "Post Mono"; src: url("__FONTS__/ibm-plex-mono-regular.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Post Mono"; src: url("__FONTS__/ibm-plex-mono-medium.woff2") format("woff2"); font-weight: 500 700; }
+  @font-face { font-family: "Post Wordmark"; src: url("__SITEFONTS__/unbounded-wordmark.woff2") format("woff2"); font-weight: 600; }
+  :root {
+    --paper: #f6f5f2; --panel: rgba(0, 0, 0, 0.04); --tile: #fff; --ink: #000; --muted: #626260; --line: rgba(0, 0, 0, 0.14);
+    --line-strong: rgba(0, 0, 0, 0.32); --dot: #39bfc8; --dot-ring: #086b73;
+    --glow-a: rgba(240, 196, 150, 0.40); --glow-b: rgba(150, 206, 200, 0.38);
+    --tl-1: #e8a497; --tl-2: #eec18c; --tl-3: #e9da93; --tl-4: #b6d5a6; --tl-5: #a6cfd7; --tl-6: #c3b7de; --tl-7: #dbb3c8; --tl-8: #c9c9c3;
+    --hit: #2f7d58; --miss: #b0473a; --partial: #9a7400;
+  }
+  :root.dark {
+    --paper: #111312; --panel: rgba(255, 255, 255, 0.04); --tile: #1a1d1c; --ink: #f6f5f2; --muted: #aaa9a5; --line: rgba(255, 255, 255, 0.16);
+    --line-strong: rgba(255, 255, 255, 0.34); --dot: #72d7dc; --dot-ring: #a9e8e9;
+    --glow-a: rgba(207, 155, 82, 0.16); --glow-b: rgba(47, 155, 158, 0.20);
+    --hit: #5aaf88; --miss: #e07a6a; --partial: #d8ad2c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: __W__px; height: __H__px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(60% 40% at 0% 0%, var(--glow-a), transparent 70%),
+      radial-gradient(60% 40% at 100% 0%, var(--glow-b), transparent 70%),
+      var(--paper);
+    color: var(--ink); font-family: "Post Sans", system-ui, sans-serif;
+    font-size: var(--fs, 20px);
+    display: flex; flex-direction: column; gap: 1.1em; padding: 2.6em 2.8em 2em;
+  }
+  header { display: flex; flex-direction: column; gap: 0.35em; }
+  h1 { font-weight: 500; font-size: 2.2em; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+  .sub { color: var(--muted); font-size: 1.05em; line-height: 1.35; text-wrap: pretty; }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  footer { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-family: "Post Mono", monospace; font-size: 0.8em; }
+  .brand { display: flex; align-items: center; gap: 0.45em; color: var(--ink); }
+  .brand svg { width: 1.6em; height: 1.6em; }
+  .brand span { font-family: "Post Wordmark", "Post Sans", sans-serif; font-weight: 600; font-size: 1.2em; letter-spacing: -0.035em; }
+
+  /* Tier list */
+  .board { flex: none; border: 1px solid var(--line); border-radius: 0.8em; overflow: hidden; background: var(--panel); }
+  .tier { display: grid; grid-template-columns: 9em minmax(0, 1fr); }
+  .tier + .tier { border-top: 1px solid var(--line); }
+  .label { display: grid; place-items: center; padding: 0.6em 0.5em; background: var(--tl-color); color: #141414; font-weight: 600; font-size: 0.95em; line-height: 1.12; text-align: center; text-wrap: balance; }
+  .tiles { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.45em; padding: 0.5em; list-style: none; min-height: 3.6em; }
+  .tile { display: flex; flex-direction: column; justify-content: center; gap: 0.25em; width: 7.6em; padding: 0.5em 0.55em; border: 1px solid var(--line); border-radius: 0.5em; background: var(--tile); font-size: 0.82em; line-height: 1.18; text-wrap: balance; }
+  .tile img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0.3em; }
+  .meta { display: flex; gap: 0.35em; align-items: baseline; color: var(--muted); font-family: "Post Mono", monospace; font-size: 0.78em; }
+  .st { font-size: 1.1em; line-height: 1; }
+  .is-hit .st { color: var(--hit); } .is-miss .st { color: var(--miss); } .is-partial .st { color: var(--partial); }
+
+  /* Chart on two axes */
+  .qframe { flex: 1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0.5em; }
+  .aname { color: var(--muted); font-family: "Post Mono", monospace; font-size: 0.72em; letter-spacing: 0.06em; text-transform: uppercase; }
+  .aname.y { grid-row: 1; grid-column: 1; align-self: center; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .aname.x { grid-row: 2; grid-column: 2; justify-self: center; }
+  /* The scale on .plot: on a wide, low canvas the words inside the plot get smaller, so ten points still find room. */
+  .plot { position: relative; grid-row: 1; grid-column: 2; border: 1px solid var(--line); border-radius: 0.8em; background: var(--panel); font-size: calc(1em * __PS__); }
+  .axis { position: absolute; background: var(--line-strong); }
+  .axis.x { left: 0; right: 0; top: 50%; height: 1px; } .axis.y { top: 0; bottom: 0; left: 50%; width: 1px; }
+  .end, .tick { position: absolute; font-family: "Post Mono", monospace; font-size: 0.68em; line-height: 1.2; white-space: nowrap; }
+  .end { color: var(--ink); } .tick { color: var(--muted); }
+  /* A halo in the paper colour keeps words readable where they cross an axis or each other, without a box. */
+  .end, .tick, .plabel { text-shadow: 0 0 0.12em var(--paper), 0 0 0.12em var(--paper), 0 0 0.25em var(--paper), 0 0 0.25em var(--paper); }
+  .end.top { top: 0.6em; left: 50%; transform: translateX(0.6em); }
+  .end.bottom { bottom: 0.6em; left: 50%; transform: translateX(0.6em); }
+  .end.left { top: 50%; left: 0.7em; transform: translateY(0.45em); }
+  .end.right { top: 50%; right: 0.7em; transform: translateY(0.45em); }
+  .tick.x { top: 50%; transform: translate(-50%, 0.45em); } .tick.y { left: 50%; transform: translate(0.6em, 50%); }
+  .point { position: absolute; display: flex; align-items: center; gap: 0.35em; transform: translate(-0.3em, 50%); font-size: 0.8em; line-height: 1.15; }
+  .point.flip { flex-direction: row-reverse; transform: translate(calc(-100% + 0.3em), 50%); }
+  .point.img { transform: translate(-0.8em, 50%); } .point.flip.img { transform: translate(calc(-100% + 0.8em), 50%); }
+  .dot { flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 0.12em var(--paper), 0 0 0 0.2em var(--dot-ring); }
+  .point img { flex: none; width: 1.6em; height: 1.6em; border-radius: 50%; object-fit: cover; }
+  .plabel { width: max-content; max-width: 11em; text-wrap: balance; }
+  .point.flip .plabel { text-align: right; }
+</style>
+</head>
+<body>
+__BODY__
+<script>
+  // Shrink the type until nothing overflows (the page is the canvas, nothing may be cut off), then move labels of a
+  // chart on two axes up or down where they would cover another label, a dot, or the words of an axis.
+  (function () {
+    var main = document.querySelector("main"), fs = __FS__;
+    function over() { return document.body.scrollHeight > __H__ + 1 || main.scrollHeight > main.clientHeight + 1; }
+    function hits(r, q) { return !(r.right <= q.left || r.left >= q.right || r.bottom <= q.top || r.top >= q.bottom); }
+    function untangle() {
+      // Each label tries its own side a little lower and higher, then the other side, and takes the first place
+      // inside the plot where it covers nothing, or else the place where it covers the least.
+      var plot = document.querySelector(".plot");
+      if (!plot) return;
+      var box = plot.getBoundingClientRect();
+      var obstacles = [].slice.call(document.querySelectorAll(".end, .tick, .dot, .point img")).map(function (e) { return e.getBoundingClientRect(); });
+      var points = [].slice.call(document.querySelectorAll(".point"));
+      points.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+      points.forEach(function (pt) {
+        var lab = pt.querySelector(".plabel"), side = pt.classList.contains("flip");
+        var h = lab.getBoundingClientRect().height * 0.6, best = null;
+        [[side, 0], [side, h], [side, -h], [!side, 0], [!side, h], [!side, -h]].some(function (c) {
+          pt.classList.toggle("flip", c[0]);
+          lab.style.transform = c[1] ? "translateY(" + c[1] + "px)" : "";
+          var r = lab.getBoundingClientRect(), cost = 0;
+          obstacles.forEach(function (q) { if (hits(r, q)) cost += (Math.min(r.right, q.right) - Math.max(r.left, q.left)) * (Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top)); });
+          if (r.left < box.left + 4 || r.right > box.right - 4 || r.top < box.top + 4 || r.bottom > box.bottom - 4) cost += 1e6;
+          if (!best || cost < best.cost) best = { cost: cost, c: c };
+          return cost === 0;
+        });
+        // No free place: the one that covers the least.
+        pt.classList.toggle("flip", best.c[0]);
+        lab.style.transform = best.c[1] ? "translateY(" + best.c[1] + "px)" : "";
+        obstacles.push(lab.getBoundingClientRect());
+      });
+    }
+    document.fonts.ready.then(function () {
+      while (over() && fs > 9) { fs -= 0.5; document.documentElement.style.setProperty("--fs", fs + "px"); }
+      untangle();
+      document.body.setAttribute("data-fit", fs);
+    });
+  })();
+</script>
+</body>
+</html>

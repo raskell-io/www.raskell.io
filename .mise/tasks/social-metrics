@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+#MISE description="Fetch the numbers of what was posted into the context repository: mise run social-metrics [--x --yes] [--days N]"
+"""
+Reads data/social.toml and appends one row per post to analytics/social-metrics.csv in the context repository:
+when it was fetched, the channel, when it was posted, its URL, page and take, and its counts. For a thread the
+first post is counted.
+
+    mise run social-metrics                 Bluesky only (free: the public AppView, no sign-in)
+    mise run social-metrics --x             also X: shows what it would cost and stops
+    mise run social-metrics --x --yes       also X, spending the money
+    mise run social-metrics --days 30       only posts from the last 30 days (default 90)
+
+Bluesky: app.bsky.feed.getPosts on BSKY_APPVIEW (default https://public.api.bsky.app), at most 25 URIs a call
+(lexicon app.bsky.feed.getPosts, read 2026-12-12): likeCount, repostCount, replyCount, quoteCount, bookmarkCount,
+viewCount when there is one.
+
+X: GET /2/tweets?ids=...&tweet.fields=public_metrics, at most 100 ids a call, with the same OAuth 1.0a credentials
+as x-post. public_metrics holds retweet_count, reply_count, like_count, quote_count, bookmark_count, and
+impression_count. Pay-per-use price on 2026-12-12: $0.005 per post read, a post read again within the same UTC day
+not charged twice (docs.x.com/x-api/getting-started/pricing and /x-api/fundamentals/metrics). With X Premium the
+same numbers are in Creator Studio for free, so the weekly workflow leaves X off unless the repository variable
+X_METRICS is "true".
+"""
+import csv
+import datetime
+import importlib.machinery
+import importlib.util
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def load(name, file):
+    loader = importlib.machinery.SourceFileLoader(name, os.path.join(HERE, file))
+    spec = importlib.util.spec_from_loader(name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+social = load("social_check", "social-check")
+APPVIEW = os.environ.get("BSKY_APPVIEW", "https://public.api.bsky.app").rstrip("/")
+OUT = os.path.join(social.SOCIAL_DIR, "analytics", "social-metrics.csv")
+FIELDS = ["fetched", "channel", "posted", "url", "page", "take", "posts", "likes", "reposts", "replies", "quotes",
+          "bookmarks", "views"]
+X_PRICE_READ = 0.005
+
+
+def get_json(url, headers=None):
+    req = urllib.request.Request(url, headers=dict({"User-Agent": "social-metrics"}, **(headers or {})))
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("%s answered %d: %s" % (url.split("?")[0], e.code, e.read().decode(errors="replace")[:400]))
+
+
+def bluesky(entries):
+    rows = {}
+    uris = [e["ids"][0] for e in entries if e["ids"]]
+    for i in range(0, len(uris), 25):
+        params = urllib.parse.urlencode({"uris": uris[i:i + 25]}, doseq=True)
+        for p in get_json("%s/xrpc/app.bsky.feed.getPosts?%s" % (APPVIEW, params)).get("posts", []):
+            rows[p["uri"]] = {"likes": p.get("likeCount", ""), "reposts": p.get("repostCount", ""),
+                              "replies": p.get("replyCount", ""), "quotes": p.get("quoteCount", ""),
+                              "bookmarks": p.get("bookmarkCount", ""), "views": p.get("viewCount", "")}
+    return rows
+
+
+def x(entries):
+    xpost = load("x_post", "x-post")
+    keys = {k: os.environ.get(k, "") for k in xpost.KEYS}
+    missing = [k for k in xpost.KEYS if not keys[k]]
+    if missing:
+        raise RuntimeError("%s not in the environment" % ", ".join(missing))
+    rows = {}
+    ids = [e["ids"][0] for e in entries if e["ids"]]
+    for i in range(0, len(ids), 100):
+        url = xpost.API + "/2/tweets"
+        params = {"ids": ",".join(ids[i:i + 100]), "tweet.fields": "public_metrics"}
+        auth = xpost.oauth_header("GET", url, keys, extra=params)
+        data = get_json(url + "?" + urllib.parse.urlencode(params), {"Authorization": auth})
+        for t in data.get("data", []):
+            m = t.get("public_metrics", {})
+            rows[t["id"]] = {"likes": m.get("like_count", ""), "reposts": m.get("retweet_count", ""),
+                             "replies": m.get("reply_count", ""), "quotes": m.get("quote_count", ""),
+                             "bookmarks": m.get("bookmark_count", ""), "views": m.get("impression_count", "")}
+    return rows
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a]
+    days = int(args[args.index("--days") + 1]) if "--days" in args else 90
+    since = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+    entries = [e for e in social.log_entries() if e.get("date", "") >= since and e.get("ids")]
+    today = datetime.date.today().isoformat()
+    out = []
+
+    sky = [e for e in entries if e.get("channel") == "bluesky"]
+    if sky:
+        got = bluesky(sky)
+        out += [(e, got.get(e["ids"][0])) for e in sky]
+    tw = [e for e in entries if e.get("channel") == "x"]
+    if "--x" in args and tw:
+        print("X: %d posts, about $%.3f" % (len(tw), len(tw) * X_PRICE_READ))
+        if "--yes" not in args:
+            print("Nothing fetched from X. Add --yes to spend it.")
+        else:
+            got = x(tw)
+            out += [(e, got.get(e["ids"][0])) for e in tw]
+
+    rows = [dict({"fetched": today, "channel": e["channel"], "posted": e.get("date", ""), "url": e.get("url", ""),
+                  "page": e.get("page", ""), "take": e.get("take", ""), "posts": len(e["ids"])}, **m)
+            for e, m in out if m]
+    if not rows:
+        print("social-metrics: nothing to record")
+        return
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    new = not os.path.exists(OUT)
+    with open(OUT, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        if new:
+            w.writeheader()
+        w.writerows(rows)
+    for r in rows:
+        print("%-8s %s  likes %s, reposts %s, replies %s, views %s" % (r["channel"], r["url"], r["likes"], r["reposts"],
+                                                                        r["replies"], r["views"] or "?"))
+    print("social-metrics: %d rows appended to %s" % (len(rows), os.path.relpath(OUT, social.SOCIAL_DIR)))
+
+
+if __name__ == "__main__":
+    main()

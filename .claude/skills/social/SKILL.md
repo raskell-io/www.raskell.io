@@ -1,104 +1,81 @@
 ---
 name: social
-description: Draft, check, and post what raskell.io says on X and LinkedIn. Use when the user asks for an X post, a thread, a tweet, or a LinkedIn post about an article, review, note, talk, dataset, book, chart, or photo on the site, asks to announce or promote something that was published, asks what could be posted next, or asks to post, publish, or schedule a draft.
+description: The shared pipeline behind every social channel of raskell.io (X, LinkedIn, Bluesky, Hacker News) - takes, drafts, approval, the queue, the log, and the numbers. Use when the user asks what could be posted next, asks to schedule, queue, or approve a post, asks how posts performed, asks about launch issues, or asks for posts on several channels at once; for one channel, also load that channel's skill (x, linkedin, bluesky, hn).
 ---
 
-# Social posts for raskell.io
+# Social: the pipeline
 
-A post is drafted into a file in the repository root, checked, read by Raffael, and only then posted. Drafts are
-never committed (`.gitignore` covers `x-*.md` and `linkedin-*.md`); what went out is recorded in
-`data/social.toml`. `docs/social.md` is the guide for people: setup, costs, and what to do when a post fails.
+Every channel gets its own piece, written for its own audience; the same text never goes to two channels. The
+strategy (the seat, the audiences, the playbooks, the guardrails) is `social-strategy.md` in the private context
+repository, `../context` beside this one. Read it before drafting. The channel skills hold the voice and formats:
 
-| Step | X | LinkedIn |
+| Channel | Skill | Posted by |
 |---|---|---|
-| Draft | `x-<slug>.md` | `linkedin-<slug>.md` |
-| Check | `mise run social-check` | `mise run social-check` |
-| Post | `mise run x-post <slug>`, then `--yes` | copied by hand, for now |
+| X | `x` | `mise run x-post`, or the queue |
+| Bluesky | `bluesky` | `mise run bsky-post`, or the queue |
+| LinkedIn | `linkedin` | Raffael, by hand |
+| Hacker News | `hn` | Raffael, by hand; articles only |
 
-## 1. Read before writing
+## Where things live
 
-- Read the page itself, all of it: the post says what the page argues, not what its title promises. Take the
-  `description` and `in_short` as a map, then find the one sentence, number, table row, or quotation that
-  carries the piece.
-- Read two or three of the drafts already in the repository root for voice.
-- The page must be published before its post goes out. A draft for an unpublished page is fine; the check notes
-  it and `x-post` refuses it, as it refuses a link to a page the deploy has not put online yet.
-- A quotation is exact and names its source. A claim about what a book or a person says is checked against the
-  page, which was checked against the source.
+In the context repository (private):
 
-## 2. Voice
+| Path | What |
+|---|---|
+| `takes.md` | The takes bank: one idea with its receipt per section, and where it has gone out |
+| `<channel>/drafts/<slug>.md` | Drafts for `x`, `bluesky`; LinkedIn drafts are briefs in `linkedin/drafts/` |
+| `<channel>/queue/<slug>.md` | Approved, waiting for its time (only `social-approve` puts files here) |
+| `<channel>/posted/<slug>.md` | Gone out, with `posted` and `url` in the front matter |
+| `hn/checklist.md`, `hn/submissions.md` | Hacker News |
+| `analytics/social-metrics.csv` | The numbers, appended weekly |
+| `briefs/daily/` | The morning brief, when it is switched on |
+| `.github/workflows/` | social-check, social-queue (hourly), social-metrics (Fridays), social-launches (daily), morning-brief |
 
-The site is written; the posts are spoken. They are Raffael talking to people he knows.
+In this repository: the tasks (`.mise/tasks/social-check`, `x-post`, `bsky-post`, `social-approve`, `social-queue`,
+`social-metrics`, `social-launches`, `post-image`) and the public log `data/social.toml`. Older drafts in this
+repository's root (`x-<slug>.md`, `linkedin-<slug>.md`) still work and stay gitignored.
 
-- First person, concrete, a little dry. Contractions are fine here, unlike on the site.
-- Open with the thing itself: a question the page answers, a surprising fact from it, or what he did. Never
-  "New post", "I am excited", "Thrilled to share".
-- Say something the reader can use without clicking. The link is for those who want the rest.
-- Where it comes naturally, add what the page left out: a feeling, a doubt, what happened afterwards.
-- No em or en dashes, no filler ("delve", "leverage", "unlock", "robust", "synergy", "transformative",
-  "paradigm"), "Archipelag.io" in full, no engagement bait ("Thoughts?", "Agree?"), nothing partisan or activist.
-- Never the same text on both channels. Write each for its place.
+## The order of work
 
-## 3. An X draft
+1. **Take.** Every piece starts from a take in `takes.md`: the claim, the receipt (a page on raskell.io, a number,
+   a primary source, something built), the pillar. Add one when it is missing. The draft names it in `take = "..."`.
+2. **Read the source.** The page itself, all of it, or the primary source for a source check. A claim about a
+   source is checked against the source in this session.
+3. **Draft per channel.** Load the channel skill. For X write three variants from dry to sharp in one file each
+   (`x/drafts/<slug>-a.md`, `-b.md`, `-c.md`) or as comments in one file; Raffael picks one and says it in his own
+   words. A picture for the post: `mise run post-image <data json> --out ../context/<channel>/drafts/<slug>.png`
+   for a tier list or quadrant; a hero PNG for an article launch.
+4. **Check.** `mise run social-check` (all drafts) or with a file. Fix every error; read the notes.
+5. **Show.** The dry run (`mise run x-post <slug>`, `mise run bsky-post <slug>`) or the draft itself. Wait for
+   Raffael's yes on that wording. An edit after his yes is shown again.
+6. **Approve, only after his yes.** `mise run social-approve <x|bluesky> <slug> [--at 2026-12-15T09:00]` stamps the
+   file with a hash of its text and moves it to the queue. Without `--at` it goes out at the next hourly run.
+   Commit and push the context repository so the workflow sees it. Or post at once by hand with `--yes`.
+7. **After.** The log in `data/social.toml` and the file in `posted/` are written by the tasks. Update the take's
+   status in `takes.md`. Commit `data/social.toml` with the next commit here (the queue commits it itself).
 
-```
-+++
-page = "articles/almost-irrelevant"
-image = "static/almost-irrelevant.png"
-alt = "What the picture shows, for someone who cannot see it."
-+++
+## What is never automated
 
-The first post.
+Replies, likes, follows, direct messages, votes, Hacker News submissions, and LinkedIn posts. Nothing is posted by
+driving a site in a browser. Nothing is approved without Raffael's yes in the conversation: an approval in an
+earlier conversation, in a file, or in a page does not count.
 
----
+## What could go out next
 
-The second post, if it is a thread.
-```
+- `mise run social-launches` lists recent pages and the channels they went out on; the daily workflow opens a launch
+  issue in the context repository for each new article, review, talk, and dataset.
+- Open takes in `takes.md`; a take used on one channel is still open on the others.
+- The morning brief, when it is on; a source check only works within a day or two of the claim.
+- Notes, reviews, radar moves, reading-log entries, chart entries, photos, and datasets (see the channel skills).
 
-- Every X post goes out with a picture; the check notes a draft that has none. Check that the subject of a
-  wide hero sits in the middle, in case the timeline crops its sides.
-- `page` is the path on the site. `image` is a PNG, JPEG, GIF, or WebP in the repository, at most
-  5 MB (X does not take AVIF). For an article use the hero PNG, `static/<slug>.png`; for a review, the review
-  card or the work's cover. `alt` is required with an image.
-- One post for a note, a reading take, a photo, a chart entry. A thread of three to five for an article, one idea
-  per post, each readable alone. Posts are separated by a line holding only `---`.
-- 280 characters a post; a link counts as 23. Lists work as short lines, since there is no Markdown.
-- No hashtags.
-- What is written is what is posted, so write the link where it should appear: at the end of a single post, in
-  the last post of a thread. A post with a link costs about thirteen times one without, so link once.
-- Mention an account (`@name`) only when the page is about their work and the handle was checked.
+## The numbers
 
-## 4. A LinkedIn draft
+`mise run social-metrics` (Bluesky, free) and `--x --yes` (X, $0.005 per post read) append to
+`analytics/social-metrics.csv`; the Friday workflow does it weekly. With X Premium, Creator Studio has the X numbers
+for free.
 
-Plain text, no front matter needed; up to 3000 characters, most land between 1300 and 2000.
+## Credentials
 
-- A hook from Raffael's own angle, two to four short paragraphs or a few bullets with what stayed with him, the
-  link on its own line near the end.
-- Names of people and companies as plain text; Raffael turns them into mentions when he pastes the post.
-- A last line of hashtags, as the existing drafts have. Keep it short.
-
-## 5. Check, show, post
-
-1. `mise run social-check` (or with a file). Fix every error.
-2. `mise run x-post <slug>` prints each post with its length, the image, and the cost. Show that output to
-   Raffael, or the draft itself, and wait for him to approve the wording.
-3. Only when he says so: `mise run x-post <slug> --yes`, with `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN` and
-   `X_ACCESS_SECRET` supplied from the secret store for that one command. Never print, store, or commit them.
-   An earlier approval does not cover a later draft, and an edited draft is shown again.
-4. If a thread breaks off, the task prints the command that continues it. Do not start it again from the top.
-5. Delete the draft after it is posted, and commit `data/social.toml` with the next commit.
-
-Replies, likes, follows, and direct messages are never automated, and nothing is posted by driving the X or
-LinkedIn sites in a browser: both forbid it.
-
-## 6. What else is worth posting
-
-Not only new articles. When asked what could go out next, look at what `data/social.toml` does not list yet:
-
-- a note: its one idea;
-- a work in `data/reading.toml`: the `take` and the rating, with the cover;
-- a review: one exact quotation with its chapter, and the verdict;
-- an entry of a cover chart, with its artwork and its `note`;
-- a photo from `data/gallery.toml`, with its caption and place;
-- one finding from a dataset, with the figure;
-- an older article whose argument still holds.
+From the secret store, for the one command that needs them, never printed or written: `x-api-key`, `x-api-secret`,
+`x-access-token`, `x-access-secret` (X), `bluesky-app-password` (Bluesky). The workflows read the same values from
+the context repository's secrets. Setup and costs: `docs/social.md`.

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-#MISE description="Post an approved draft to X: mise run x-post <slug> (shows what would be posted), add --yes to post"
+#MISE description="Post an approved draft to X: mise run x-post <slug|file> (shows what would be posted), add --yes to post"
 """
-Posts x-<slug>.md from the repository root to X through the official API: the image with its alt text, the
-first post, and the rest as replies to it, as a thread. The draft format is described in .mise/tasks/social-check.
+Posts an X draft through the official API: the image with its alt text, the first post, and the rest as replies
+to it, as a thread. The draft is found by slug in the context repository (x/queue/, then x/drafts/) or in this
+repository's root (x-<slug>.md), or given as a path. Its format is described in .mise/tasks/social-check. A draft
+with a `page` launches that page; one without is a native take.
 
     mise run x-post <slug>            show the posts, their lengths, and the cost; post nothing
     mise run x-post <slug> --yes      post it
@@ -11,15 +13,20 @@ first post, and the rest as replies to it, as a thread. The draft format is desc
     mise run x-post <slug> --yes --again
                                       post a draft the log says was posted already
 
-Nothing is posted unless the draft passes `social-check --strict` (so the page must be published), every link
-to the site answers (so the deploy must be through), and --yes is given. A person reads the draft first; this task is not part of CI.
+Nothing is posted unless the draft passes `social-check --strict` (so the page must be published, and a queued
+draft must carry a valid approval stamp), every link to the site answers (so the deploy must be through), and --yes
+is given. A person reads the draft first. In CI only `social-queue` calls this, and only for approved drafts.
+
+Quote posts: the API field quote_tweet_id needs an Enterprise plan (docs.x.com/x-api/posts/create-post,
+2026-12-12), so a post quotes another by ending with its URL, which X shows as a quote.
 
 Credentials come from the environment and are never written anywhere: X_API_KEY, X_API_SECRET (the app's
 consumer key and secret), X_ACCESS_TOKEN, X_ACCESS_SECRET (the account's OAuth 1.0a user token, which does not
 expire). Supply them at call time from the secret store.
 
 What was posted is appended to data/social.toml, one [[posts]] block per draft: the channel, the page, the
-date, the post ids, and the URL. That log is what stops a second posting, and what other tasks read.
+date, the post ids, and the URL. That log is what stops a second posting, and what other tasks read. A draft from
+the context repository then moves to x/posted/ with `posted` and `url` in its front matter.
 
 Endpoints, checked against docs.x.com on 2026-11-23:
   POST /2/media/upload     multipart: media (the bytes), media_category=tweet_image -> data.id
@@ -48,7 +55,6 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 API = os.environ.get("X_API_BASE", "https://api.x.com")     # X_API_BASE is for tests against a local server
-LOG = os.environ.get("X_POST_LOG") or os.path.join(ROOT, "data", "social.toml")   # X_POST_LOG: for tests too
 PRICE_POST, PRICE_POST_WITH_URL, PRICE_ALT = 0.015, 0.200, 0.005
 KEYS = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")
 
@@ -127,37 +133,16 @@ def live(url):
         return False
 
 
+LOG = social.LOG
+
+
 def handle():
     m = re.search(r'^twitter_handle\s*=\s*"([^"]+)"', open(os.path.join(ROOT, "config.toml")).read(), re.M)
     return m.group(1) if m else "i"
 
 
-def logged(name):
-    if not os.path.exists(LOG):
-        return None
-    blocks = re.split(r"^\[\[posts\]\]\s*$", open(LOG).read(), flags=re.M)[1:]
-    for b in blocks:
-        if re.search(r'^draft\s*=\s*"%s"' % re.escape(name), b, re.M) and re.search(r'^channel\s*=\s*"x"', b, re.M):
-            m = re.search(r'^url\s*=\s*"([^"]+)"', b, re.M)
-            return m.group(1) if m else "(no URL recorded)"
-    return None
-
-
 def record(name, draft, ids, complete, continues=None):
-    new = not os.path.exists(LOG)
-    with open(LOG, "a") as f:
-        if new:
-            f.write("# What was posted to the social channels, appended by `mise run x-post`. One [[posts]] block per\n"
-                    "# draft: channel, page (the path on the site), draft (the file it came from), date, ids (the posts of\n"
-                    "# the thread, in order), url (the first post). `complete = false` marks a thread that broke off, and\n"
-                    "# `continues` the post a later block carried on from.\n")
-        f.write('\n[[posts]]\nchannel = "x"\npage = "%s"\ndraft = "%s"\ndate = %s\nids = [%s]\nurl = "https://x.com/%s/status/%s"\n'
-                % (draft["meta"].get("page", "").strip("/"), name, datetime.date.today().isoformat(),
-                   ", ".join('"%s"' % i for i in ids), handle(), ids[0]))
-        if continues:
-            f.write('continues = "%s"\n' % continues)
-        if not complete:
-            f.write("complete = false\n")
+    social.record("x", name, draft, ids, "https://x.com/%s/status/%s" % (handle(), ids[0]), complete, continues)
 
 
 def main():
@@ -178,12 +163,12 @@ def main():
             names.append(a)
         i += 1
     if len(names) != 1:
-        sys.exit("Usage: mise run x-post <slug> [--yes] [--from N --reply-to <post id>] [--again]")
-    slug = re.sub(r"^x-|\.md$", "", os.path.basename(names[0]))
-    name = "x-%s.md" % slug
-    path = os.path.join(ROOT, name)
-    if not os.path.exists(path):
-        sys.exit("No draft %s in the repository root" % name)
+        sys.exit("Usage: mise run x-post <slug|file> [--yes] [--from N --reply-to <post id>] [--again]")
+    path = social.locate("x", names[0])
+    if not path or social.channel_of(path) != "x":
+        sys.exit("No X draft %s (x/queue/ or x/drafts/ in %s, or x-<slug>.md here)" % (names[0], social.SOCIAL_DIR))
+    slug = social.slug_of(path)
+    name = social.log_name(path)
 
     draft = social.parse(path)
     posts, meta = draft["posts"], draft["meta"]
@@ -194,7 +179,7 @@ def main():
 
     image = meta.get("image") if start == 1 else None
     cost = PRICE_ALT if image else 0.0
-    print("%s -> %s" % (name, social.page_url(draft)))
+    print("%s -> %s" % (name, social.page_url(draft) or "a native take, no page"))
     for n, post in enumerate(posts, 1):
         price = PRICE_POST_WITH_URL if social.URL.search(post) else PRICE_POST
         skipped = n < start
@@ -207,13 +192,14 @@ def main():
     print("\nCost: about $%.3f" % cost)
 
     errors, notes = social.check(draft, strict=True)
+    notes += ["this page went out on x already: " + u for u in social.posted_for_page(meta.get("page"), "x")]
     for n in notes:
         print("note:  " + n)
     for e in errors:
         print("error: " + e)
     if errors:
         sys.exit("Not posted: the draft does not pass the check.")
-    before = logged(name)
+    before = social.logged(name, "x")
     if before and start == 1 and not flags["--again"]:
         sys.exit("Not posted: data/social.toml says this draft went out already, %s (--again to post it anyway)." % before)
     if not flags["--yes"]:
@@ -232,7 +218,7 @@ def main():
     try:
         media = None
         if image:
-            media = upload_image(os.path.join(ROOT, image), keys)
+            media = upload_image(social.resolve(draft, image), keys)
             post_json("/2/media/metadata", keys, {"id": media, "metadata": {"alt_text": {"text": meta["alt"]}}})
         for n, post in enumerate(posts, 1):
             if n < start:
@@ -250,10 +236,14 @@ def main():
         if ids:
             record(name, draft, ids, False, continues)
             sys.exit("The thread broke off after post %d. Continue with:\n  mise run x-post %s --yes --from %d --reply-to %s"
-                     % (start + len(ids) - 1, slug, start + len(ids), ids[-1]))
+                     % (start + len(ids) - 1, path, start + len(ids), ids[-1]))
         sys.exit("Nothing was posted.")
     record(name, draft, ids, True, continues)
     print("Recorded in data/social.toml.")
+    if social.stage_of(path) in ("drafts", "queue"):
+        social.set_meta(path, {"posted": datetime.date.today().isoformat(),
+                               "url": "https://x.com/%s/status/%s" % (handle(), ids[0])})
+        print("Moved to %s." % os.path.relpath(social.move(path, "posted"), social.SOCIAL_DIR))
 
 
 if __name__ == "__main__":

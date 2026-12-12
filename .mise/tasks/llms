@@ -184,6 +184,37 @@ def figure_shortcodes(body):
                     title = "[%s](%s)" % (e["title"], e["url"]) if e.get("url") else e["title"]
                     out.append("| %s | %s |" % (title, " | ".join(str(e.get(k, "")) for k in keys)))
             return "\n".join(out) + "\n\nAs data: %s/%s" % (BASE, data.group(1))
+        if m.group(1) in ("tier_list", "quadrant") and data and os.path.exists("static/" + data.group(1)):
+            # A tier list and a chart on two axes are their tiles and points: the copy carries the table the page
+            # shows under the chart, with the title over it and, for the axes, what each end means.
+            chart = json.load(open("static/" + data.group(1)))
+            cell = lambda v: str(v).replace("|", "\\|")
+            link = lambda e, k: "[%s](%s)" % (cell(e[k]), e["url"]) if e.get("url") else cell(e[k])
+            out = ["**%s**" % chart.get("title", ""), ""] + ([chart["subtitle"], ""] if chart.get("subtitle") else [])
+            if m.group(1) == "tier_list":
+                tiles = [t for tier in chart["tiers"] for t in tier.get("tiles", [])]
+                marks = {"open": "\u25cb Pending", "hit": "\u2713 Hit", "miss": "\u2717 Miss", "partial": "\u25d0 Partly"}
+                cols = [k for k in ("year", "status", "note") if any(t.get(k) for t in tiles)]
+                out += ["| %s |" % " | ".join(["Tier", "Title"] + [{"note": "Comment"}.get(k, k.capitalize()) for k in cols]), "|---|---|%s" % ("---|" * len(cols))]
+                for tier in chart["tiers"]:
+                    for t in tier.get("tiles", []):
+                        vals = [marks.get(t.get(k), "") if k == "status" else cell(t.get(k, "")) for k in cols]
+                        out.append("| %s |" % " | ".join([cell(tier["label"]), link(t, "title")] + vals))
+            else:
+                def place(axis, v):
+                    # The nearest tick, as the page shows it; the number itself when the axis has no ticks.
+                    ticks = axis.get("ticks") or []
+                    if not ticks:
+                        return str(v)
+                    i = int((float(v) + 1) / 2 * (len(ticks) - 1) + 0.5)
+                    return cell(ticks[max(0, min(i, len(ticks) - 1))])
+                x, y = chart["x"], chart["y"]
+                out += ["Across: %s, from %s to %s. Up: %s, from %s to %s." % (x["label"], x["low"], x["high"], y["label"], y["low"], y["high"]), ""]
+                notes = any(p.get("note") for p in chart["points"])
+                out += ["| Point | %s | %s |%s" % (cell(x["label"]), cell(y["label"]), " Comment |" if notes else ""), "|---|---|---|%s" % ("---|" if notes else "")]
+                for p in chart["points"]:
+                    out.append("| %s | %s | %s |%s" % (link(p, "label"), place(x, p["x"]), place(y, p["y"]), " %s |" % cell(p.get("note", "")) if notes else ""))
+            return "\n".join(out) + "\n\nAs data: %s/%s" % (BASE, data.group(1))
         if m.group(1) == "type_specimens" and data and os.path.exists("static/" + data.group(1)):
             # Type specimens are their faces: the copy lists them, since it cannot set them.
             out = ["| Typeface | Designer | Used in | Licence |", "|---|---|---|---|"]

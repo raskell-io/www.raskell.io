@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+#MISE description="Draw a tier list or a chart on two axes as a PNG for a post: mise run post-image <data json> [--size x|square|portrait|linkedin] [--theme light|dark] [--out path]"
+"""
+The shortcodes tier_list and quadrant draw a chart on a page from a data file in static/data/. This draws the same
+file as a picture for a post on X, Bluesky, or LinkedIn: the title and subtitle on top, the chart, and the raskell
+mark with raskell.io at the bottom. It fills og/chart.html and screenshots it with headless Chrome, like
+`mise run og`; it needs no build, since the template carries its own styles and loads the fonts from the theme.
+
+    mise run post-image static/data/agent-breakthroughs.json                 1080x1350, light
+    mise run post-image static/data/agent-breakthroughs.json --size x        1200x675, for X
+    mise run post-image static/data/rumours.json --size square --theme dark  1080x1080, dark
+    mise run post-image static/data/rumours.json --out ~/Desktop/r.png
+
+Sizes (CSS pixels): x 1200x675, square 1080x1080, portrait 1080x1350 (the default), linkedin 1200x1500. The PNG is
+drawn at twice that density for sharp type on phones, and drawn again at a lower density when the file would be
+over 976 KB (Bluesky's limit for an image; X takes 5 MB, LinkedIn more). The type shrinks until the chart fits the
+canvas, so a long tier list gets smaller type rather than being cut off; past a point, use a taller size. On a chart
+on two axes each label then tries the other side of its point, and a little higher or lower, to stay clear of the
+other labels and the words of the axes; when no place is free it takes the one that covers least, so look at the PNG.
+
+Which chart a file holds is read from it: `tiers` makes a tier list, `x`, `y` and `points` a chart on two axes.
+The formats are in the headers of themes/seijaku/templates/shortcodes/tier_list.html and quadrant.html.
+Output goes to social-images/<name>-<size>.png (with -dark before .png for the dark theme) in the repository root unless --out names a file (the folder is
+gitignored: the pictures are made for one post and attached there). Needs Chrome or Chromium; set CHROME to its path
+if it is not found.
+"""
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+SIZES = {"x": (1200, 675), "square": (1080, 1080), "portrait": (1080, 1350), "linkedin": (1200, 1500)}
+LIMIT = 976 * 1024          # Bluesky's image limit, 1,000,000 bytes, with a little room
+MARKS = {"open": "○", "hit": "✓", "miss": "✗", "partial": "◐"}
+
+
+def find_chrome():
+    candidates = [os.environ.get("CHROME"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                  shutil.which("google-chrome"), shutil.which("google-chrome-stable"), shutil.which("chromium"),
+                  shutil.which("chromium-browser")]
+    for c in candidates:
+        if c and os.path.exists(c):
+            return c
+    sys.exit("post-image: no Chrome found; set CHROME")
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def static_url(path):
+    """A picture named in the data file, as the shortcodes take it: a path under static/."""
+    f = os.path.join(ROOT, "static", path.lstrip("/"))
+    if not os.path.exists(f):
+        sys.exit("post-image: no file static/%s" % path.lstrip("/"))
+    return "file://" + f
+
+
+def tier_list(d):
+    rows = []
+    for i, t in enumerate(d.get("tiers", [])):
+        color = t.get("color") or "var(--tl-%d)" % (i % 8 + 1)
+        tiles = []
+        for g in t.get("tiles", []):
+            st = g.get("status") if g.get("status") in MARKS else ""
+            img = '<img src="%s" alt="">' % esc(static_url(g["image"])) if g.get("image") else ""
+            meta = ""
+            if g.get("year") or st:
+                meta = '<span class="meta">%s%s</span>' % (esc(g.get("year", "")),
+                                                          ' <span class="st">%s</span>' % MARKS[st] if st else "")
+            tiles.append('<li class="tile%s">%s<span>%s</span>%s</li>' % (" is-" + st if st else "", img, esc(g["title"]), meta))
+        rows.append('<div class="tier" style="--tl-color: %s"><div class="label">%s</div><ul class="tiles">%s</ul></div>'
+                    % (esc(color), esc(t.get("label", "")), "".join(tiles)))
+    return '<div class="board">%s</div>' % "".join(rows)
+
+
+def quadrant(d):
+    x, y = d["x"], d["y"]
+    parts = ['<span class="axis x"></span><span class="axis y"></span>',
+             '<span class="end top">%s</span><span class="end bottom">%s</span>' % (esc(y.get("high", "")), esc(y.get("low", ""))),
+             '<span class="end left">%s</span><span class="end right">%s</span>' % (esc(x.get("low", "")), esc(x.get("high", "")))]
+    for axis, ticks in (("x", x.get("ticks") or []), ("y", y.get("ticks") or [])):
+        n = len(ticks) - 1
+        for i, t in enumerate(ticks[1:-1], 1):
+            where = "left" if axis == "x" else "bottom"
+            parts.append('<span class="tick %s" style="%s: %.2f%%">%s</span>' % (axis, where, i / n * 100, esc(t)))
+    for p in d.get("points", []):
+        px, py = float(p["x"]), float(p["y"])
+        cls = "point" + (" flip" if px > 0.45 else "") + (" img" if p.get("image") else "")
+        mark = '<img src="%s" alt="">' % esc(static_url(p["image"])) if p.get("image") else '<span class="dot"></span>'
+        parts.append('<span class="%s" style="left: %.2f%%; bottom: %.2f%%">%s<span class="plabel">%s</span></span>'
+                     % (cls, (px + 1) * 50, (py + 1) * 50, mark, esc(p["label"])))
+    return ('<div class="qframe"><span class="aname y">%s</span><div class="plot">%s</div><span class="aname x">%s</span></div>'
+            % (esc(y.get("label", "")), "".join(parts), esc(x.get("label", ""))))
+
+
+def page(d, width, height, theme):
+    if "tiers" in d:
+        chart = tier_list(d)
+    elif all(k in d for k in ("x", "y", "points")):
+        chart = quadrant(d)
+    else:
+        sys.exit("post-image: the file holds neither `tiers` (a tier list) nor `x`, `y` and `points` (a chart on two axes)")
+    mark = open(os.path.join(ROOT, "static", "images", "raskell-mark.svg"), encoding="utf-8").read().replace("__id__", "post-mark")
+    head = "<h1>%s</h1>" % esc(d.get("title", "")) if d.get("title") else ""
+    if d.get("subtitle"):
+        head += '<p class="sub">%s</p>' % esc(d["subtitle"])
+    body = ('<header>%s</header><main>%s</main><footer><span class="brand">%s<span>raskell</span></span><span>raskell.io</span></footer>'
+            % (head, chart, mark))
+    template = open(os.path.join(ROOT, "og", "chart.html"), encoding="utf-8").read()
+    # The starting type size; the page shrinks it until the chart fits. A tier list starts large so a short one fills
+    # the canvas; the labels of a chart on two axes stay small enough not to crowd each other.
+    fs = round(width / 1080 * (30 if "tiers" in d else 22), 1)
+    return (template.replace("__BODY__", body).replace("__THEME__", theme).replace("__W__", str(width))
+            .replace("__H__", str(height)).replace("__FS__", str(fs))
+            .replace("__PS__", "%.2f" % min(1.0, height / width * 1.25))
+            .replace("__FONTS__", "file://" + os.path.join(ROOT, "themes", "seijaku", "static", "fonts"))
+            .replace("__SITEFONTS__", "file://" + os.path.join(ROOT, "static", "fonts")))
+
+
+def shoot(chrome, src, dest, width, height, scale, work):
+    profile = tempfile.mkdtemp(dir=work)
+    sandbox = ["--no-sandbox"] if sys.platform.startswith("linux") else []
+    subprocess.run([chrome, *sandbox, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
+                    "--allow-file-access-from-files", "--force-device-scale-factor=%s" % scale,
+                    "--user-data-dir=" + profile, "--window-size=%d,%d" % (width, height), "--virtual-time-budget=5000",
+                    "--screenshot=" + dest, "file://" + src],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90)
+
+
+def main():
+    args = sys.argv[1:]
+    opts = {"--size": "portrait", "--theme": "light", "--out": None}
+    files, i = [], 0
+    while i < len(args):
+        if args[i] in opts and i + 1 < len(args):
+            opts[args[i]] = args[i + 1]
+            i += 2
+        elif args[i].startswith("--"):
+            sys.exit("post-image: unknown option %s" % args[i])
+        else:
+            files.append(args[i])
+            i += 1
+    if len(files) != 1:
+        sys.exit("Usage: mise run post-image <data json> [--size x|square|portrait|linkedin] [--theme light|dark] [--out path]")
+    if opts["--size"] not in SIZES:
+        sys.exit("post-image: --size is one of %s" % ", ".join(SIZES))
+    if opts["--theme"] not in ("light", "dark"):
+        sys.exit("post-image: --theme is light or dark")
+    data = files[0] if os.path.isabs(files[0]) or os.path.exists(files[0]) else os.path.join(ROOT, files[0])
+    if not os.path.exists(data):
+        sys.exit("post-image: no file %s" % files[0])
+    d = json.load(open(data, encoding="utf-8"))
+    width, height = SIZES[opts["--size"]]
+    name = re.sub(r"\.json$", "", os.path.basename(data))
+    dest = os.path.abspath(os.path.expanduser(opts["--out"])) if opts["--out"] else \
+        os.path.join(ROOT, "social-images", "%s-%s%s.png" % (name, opts["--size"], "-dark" if opts["--theme"] == "dark" else ""))
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+
+    chrome = find_chrome()
+    work = tempfile.mkdtemp(prefix="post-image-")
+    src = os.path.join(work, "chart.html")
+    open(src, "w", encoding="utf-8").write(page(d, width, height, opts["--theme"]))
+    try:
+        for scale in (2, 1.5, 1):
+            shoot(chrome, src, dest, width, height, scale, work)
+            if os.path.getsize(dest) <= LIMIT:
+                break
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    size = os.path.getsize(dest)
+    print("post-image: %s (%dx%d at %sx, %d KB%s)" % (os.path.relpath(dest, ROOT) if dest.startswith(ROOT) else dest,
+                                                        width, height, scale, size // 1024,
+                                                        ", over Bluesky's limit" if size > LIMIT else ""))
+
+
+if __name__ == "__main__":
+    main()

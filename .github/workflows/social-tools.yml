@@ -1,0 +1,39 @@
+# Tests the social tooling end to end against local mock servers for X and Bluesky (tests/social_e2e.py):
+# approval stamps, the queue, posting threads with images, quotes and link cards, moving files, the log, and the
+# metrics. Posts nothing anywhere. The posting itself runs from the private context repository's queue workflow.
+name: Social tools
+
+on:
+  push:
+    paths:
+      - ".mise/tasks/social-*"
+      - ".mise/tasks/x-post"
+      - ".mise/tasks/bsky-post"
+      - "tests/social_e2e.py"
+      - ".github/workflows/social-tools.yml"
+  pull_request:
+    paths:
+      - ".mise/tasks/social-*"
+      - ".mise/tasks/x-post"
+      - ".mise/tasks/bsky-post"
+      - "tests/social_e2e.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: End-to-end test against mock servers
+        run: python3 tests/social_e2e.py

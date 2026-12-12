@@ -12,9 +12,10 @@
   (`mise run hero`), review cards, photos in articles and in the gallery, covers, and the media kit.
 - The `chatgpt-image` skill (`.claude/skills/chatgpt-image/`) generates a hero, review card, or post picture in ChatGPT
   through the Chrome extension, with an existing hero uploaded as the style reference; it lists the site's aesthetics.
-- The `social` skill (`.claude/skills/social/`) drafts, checks, and posts what the site says on X and LinkedIn:
-  `x-<slug>.md` and `linkedin-<slug>.md` in the repo root, `mise run social-check`, `mise run x-post`. Nothing is
-  posted before the author has read the draft and said so.
+- The `social` skill (`.claude/skills/social/`) is the pipeline behind every channel (takes, drafts in the private
+  context repository, approval, the queue, the log, the numbers); `x`, `linkedin`, `bluesky`, and `hn` hold each
+  channel's voice and formats. Tasks: `social-check`, `x-post`, `bsky-post`, `social-approve`, `social-queue`,
+  `social-metrics`, `social-launches`. Nothing is posted or queued before the author has read the draft and said so.
 - `docs/` holds the guides for people (authoring, development, tasks, social). They follow `AGENTS.md`; when a
   register, a sink, a task, or the pipeline changes, update the guide that describes it.
 - Verify visually before reporting done: screenshots with headless Chrome via playwright-core in the

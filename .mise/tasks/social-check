@@ -1,76 +1,204 @@
 #!/usr/bin/env python3
-#MISE description="Check the social drafts in the repo root (x-*.md, linkedin-*.md): mise run social-check [file ...] [--strict]"
+#MISE description="Check social drafts for X, Bluesky, and LinkedIn: mise run social-check [file ...] [--strict] [--channel x|bluesky|linkedin]"
 """
-Social drafts live in the repository root and are never committed: x-<slug>.md for X, linkedin-<slug>.md for
-LinkedIn. This checks them before they are posted. `mise run x-post` loads this file for its parser and runs
-the same checks with --strict.
+Checks the drafts for every channel before they are posted, and holds what the posting tasks share (the parser,
+the checks, the approval stamp, the queue, the log). `x-post`, `bsky-post`, `social-approve`, `social-queue`, and
+`social-metrics` load this file as a module.
 
-A draft may start with a front matter block between two `+++` lines (required for X, optional for LinkedIn):
+Where drafts live. In the private context repository (SOCIAL_DIR, by default ../context beside this repository):
+
+    <channel>/drafts/<slug>.md     being written
+    <channel>/queue/<slug>.md      approved by Raffael (stamped by `mise run social-approve`), waiting for its time
+    <channel>/posted/<slug>.md     gone out; the front matter gains `posted` and `url`
+
+for the channels x, bluesky, and linkedin (LinkedIn is pasted by hand; its drafts are briefs in which the post is
+the first ```text block). Older drafts in this repository's root, x-<slug>.md and linkedin-<slug>.md, still work.
+Without file arguments the check reads every draft and queued file it finds.
+
+A draft may start with a front matter block between two `+++` lines:
 
     +++
-    page = "articles/almost-irrelevant"      # the page on the site, without slashes around it
-    image = "static/almost-irrelevant.png"   # optional, a path in the repository; PNG, JPEG, GIF or WebP
-    alt = "What the picture shows."          # required when there is an image
+    page = "articles/almost-irrelevant"      # the page on the site it is about; leave out for a native take
+    image = "x/drafts/almost-irrelevant.png" # optional: PNG, JPEG, GIF or WebP; relative to the draft, the context
+                                             #   repository, or this repository, in that order
+    alt = "What the picture shows."          # required with an image
+    take = "harness-is-the-employee"         # optional: the take in takes.md this piece comes from
+    quote = "https://bsky.app/profile/..."   # Bluesky only: the post to quote
+    lang = "en"                              # Bluesky only: the language tag, en by default
+    at = "2026-12-15T09:00:00+01:00"         # optional: when the queue posts it (ISO 8601 with an offset)
+    approved = "..."                         # written by social-approve, never by hand
     +++
 
-The body of an X draft is one post, or a thread: posts separated by a line holding only `---`. What is written
-is what is posted, the link included. The body of a LinkedIn draft is one post. `<!-- comments -->` are dropped.
+The body of an X or Bluesky draft is one post, or a thread: posts separated by a line holding only `---`. What is
+written is what is posted, links included. `<!-- comments -->` are dropped.
 
 Errors (exit status 1):
-  - an em or en dash, a filler word from AGENTS.md, "Archipelag" without ".io";
-  - a link to a page of this site that does not exist; with --strict, also a page that is still a draft;
-  - X: no front matter or no `page`, an empty post, a post over 280 characters (a link counts as 23), a hashtag,
-    an image that is missing, in a format X does not take, over 5 MB, or without alt text; alt text over 1000;
+  - every channel: an em or en dash, a filler word from AGENTS.md, "Archipelag" without ".io", engagement bait
+    ("Thoughts?", "Agree?"), a link to a page of this site that does not exist (with --strict, also a page that is
+    still a draft), an `at` that is not a date with an offset, a queued file whose text changed after approval;
+  - X: an empty post, a post over 280 characters (a link counts as 23), a hashtag, a `quote` field, an image that
+    is missing, in a format X does not take, over 5 MB, or without alt text; alt text over 1000 characters;
+    the aura rules: phrases that read as LinkedIn on X (see CRINGE);
+  - Bluesky: an empty post, a post over 300 graphemes or 3000 bytes, an image over 2 MB or without alt text, a
+    `quote` that is not a bsky.app post URL, the same aura rules;
   - LinkedIn: a post over 3000 characters.
-Notes (no error): a page that is still a draft, an X draft that never links its page, an X draft without a
-picture.
+Notes (no error): a page that is still a draft, a launch draft that never links its page, a draft without a picture,
+corporate vocabulary or brainrot used straight on X, a link in the first post of a native take on X, LinkedIn
+first lines over 200 characters and hashtags anywhere but the last line.
 
-Contractions are allowed: the social posts are written the way Raffael talks, not the way the site is written.
+Contractions are allowed: the posts are spoken, not written like the site.
 """
+import datetime
 import glob
+import hashlib
 import os
 import re
 import sys
+import unicodedata
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+SOCIAL_DIR = os.path.normpath(os.environ.get("SOCIAL_DIR") or os.path.join(ROOT, "..", "context"))
+LOG = os.environ.get("SOCIAL_LOG") or os.environ.get("X_POST_LOG") or os.path.join(ROOT, "data", "social.toml")
 SITE = "https://raskell.io"
+CHANNELS = ("x", "bluesky", "linkedin")
+STAGES = ("drafts", "queue", "posted")
+
 X_LIMIT = 280
 X_URL_LENGTH = 23          # every link is wrapped by t.co and counts as 23, whatever its length
 X_IMAGE_TYPES = (".png", ".jpg", ".jpeg", ".gif", ".webp")   # docs.x.com/x-api/media/upload-media, 2026-11-23
 X_IMAGE_BYTES = 5 * 1024 * 1024
 X_ALT_LIMIT = 1000         # docs.x.com/x-api/media/create-media-metadata, 2026-11-23
+# Bluesky limits from the lexicons in github.com/bluesky-social/bsky (lexicons/app/bsky/...), read 2026-12-12:
+# app.bsky.feed.post text maxGraphemes 300 and maxLength 3000 (bytes); app.bsky.embed.images image maxSize 2000000.
+BSKY_GRAPHEMES = 300
+BSKY_BYTES = 3000
+BSKY_IMAGE_BYTES = 2000000
+BSKY_IMAGE_TYPES = (".png", ".jpg", ".jpeg", ".gif", ".webp")
 LINKEDIN_LIMIT = 3000
+
 FILLER = r"\b(delv(?:e|es|ed|ing)|leverag(?:e|es|ed|ing)|unlock(?:s|ed|ing)?|robust(?:ly|ness)?|synerg(?:y|ies)|transformative|paradigms?)\b"
 URL = re.compile(r"https?://[^\s<>\"')\]]+")
 GENERATED = ("tags/", "categories/", "series/", "og/")   # built by Zola or a task, no content file to look for
+BAIT = r"(?im)(^|\s)(thoughts|agree|what do you think|who else|am i wrong)\?\s*$"
 
+# The aura rules for X and Bluesky: what reads as a LinkedIn post or a growth hack in the AI scene. Errors.
+CRINGE = [
+    (r"\b(excited|thrilled|delighted|happy|proud|humbled) to (share|announce|present|introduce)\b", "an announcement voice"),
+    (r"\bkey takeaways?\b", "a teaching format"),
+    (r"\bcheat ?sheet\b", "a teaching format"),
+    (r"\b(here'?s|here is) (why|how|what|the thing)\b", "a tour-guide phrase"),
+    (r"\blet that sink in\b", "a drumroll"),
+    (r"\bgame[- ]?changer\b", "hype"),
+    (r"\b(always|happy to be) up for\b", "networking talk"),
+    (r"\bwar stories\b", "networking talk"),
+    (r"\b(hot take|unpopular opinion)\s*:", "an announced opinion"),
+    (r"\b(a thread|thread below|in this thread)\b", "a thread announcement"),
+    (r"\bbuckle up\b", "a drumroll"),
+    (r"\b(follow me|like and (share|retweet|repost)|drop a comment|(retweet|repost) if)\b", "engagement bait"),
+    (r"\bin today'?s (fast[- ]paced )?(world|landscape)\b", "filler"),
+    (r"(🧵|👇|🚀|💡|🔥|✅)", "an emoji from the growth playbook"),
+]
+# Notes on X: corporate vocabulary (fine on LinkedIn, a uniform on X), credentials, and brainrot used straight.
+CORPORATE = r"\b(operating model|guardrails|auditability|stakeholders?|best practices|at scale|learnings|empower(?:s|ing)?|seamless(?:ly)?|cutting[- ]edge|innovative|deep dive|ecosystem|journey)\b"
+CREDENTIAL = r"\b((?i:as an? [a-z ]{0,30}(architect|speaker|founder|engineer))|[A-Z]{2,6} 20\d\d speaker)\b"
+BRAINROT = r"\b(aura|mogg?(?:er|ing|s)?|cooked|unc|npc|rizz|no cap|fr fr)\b"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Finding and reading drafts
 
 def channel_of(path):
     name = os.path.basename(path)
-    return "x" if name.startswith("x-") else "linkedin" if name.startswith("linkedin-") else None
+    for ch in CHANNELS:
+        if name.startswith(ch + "-"):
+            return ch
+    parts = os.path.normpath(os.path.abspath(path)).split(os.sep)
+    if len(parts) >= 3 and parts[-2] in STAGES and parts[-3] in CHANNELS:
+        return parts[-3]
+    return None
+
+
+def stage_of(path):
+    parts = os.path.normpath(os.path.abspath(path)).split(os.sep)
+    return parts[-2] if len(parts) >= 2 and parts[-2] in STAGES else None
+
+
+def slug_of(path):
+    name = re.sub(r"\.md$", "", os.path.basename(path))
+    return re.sub(r"^(x|bluesky|linkedin)-", "", name)
+
+
+def log_name(path):
+    """The name a draft is logged under: stable while it moves from drafts to queue to posted."""
+    if stage_of(path) and channel_of(path):
+        return "%s/%s.md" % (channel_of(path), slug_of(path))
+    return os.path.basename(path)
+
+
+def find_drafts(channels=CHANNELS, stages=("drafts", "queue")):
+    files = []
+    for ch in channels:
+        if ch in ("x", "linkedin"):
+            files += glob.glob(os.path.join(ROOT, "%s-*.md" % ch))
+        for st in stages:
+            files += glob.glob(os.path.join(SOCIAL_DIR, ch, st, "*.md"))
+    return sorted(f for f in files if not os.path.basename(f).startswith(("README", "_")))
+
+
+def locate(channel, name, stages=("queue", "drafts")):
+    """A draft by path or slug: the context repository's queue, then its drafts, then this repository's root."""
+    if os.path.exists(name):
+        return os.path.abspath(name)
+    slug = slug_of(name)
+    for st in stages:
+        f = os.path.join(SOCIAL_DIR, channel, st, slug + ".md")
+        if os.path.exists(f):
+            return f
+    f = os.path.join(ROOT, "%s-%s.md" % (channel, slug))
+    return f if os.path.exists(f) else None
+
+
+FRONT = re.compile(r"\s*\+\+\+\n(.*?)\n\+\+\+\n?", re.S)
+KV = re.compile(r'^([a-z_]+)\s*=\s*"((?:[^"\\]|\\.)*)"\s*(?:#.*)?$')
 
 
 def parse(path):
     """Returns {"path", "channel", "meta": {key: value}, "posts": [text, ...]}."""
     text = open(path, encoding="utf-8").read()
     meta = {}
-    m = re.match(r"\s*\+\+\+\n(.*?)\n\+\+\+\n?", text, re.S)
+    m = FRONT.match(text)
     if m:
         for line in m.group(1).splitlines():
-            kv = re.match(r'^([a-z_]+)\s*=\s*"((?:[^"\\]|\\.)*)"\s*(?:#.*)?$', line.strip())
+            kv = KV.match(line.strip())
             if kv:
                 meta[kv.group(1)] = kv.group(2).replace('\\"', '"')
         text = text[m.end():]
-    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     channel = channel_of(path)
-    parts = re.split(r"^---[ \t]*$", text, flags=re.M) if channel == "x" else [text]
+    if channel == "linkedin":
+        block = re.search(r"```text\n(.*?)\n```", text, re.S)   # a brief from the context repository
+        if block:
+            text = block.group(1)
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    parts = re.split(r"^---[ \t]*$", text, flags=re.M) if channel in ("x", "bluesky") else [text]
     return {"path": path, "channel": channel, "meta": meta, "posts": [p.strip() for p in parts]}
+
+
+def resolve(draft, rel):
+    """A file the draft names: relative to the draft, to the context repository, or to this repository."""
+    for base in (os.path.dirname(draft["path"]), SOCIAL_DIR, ROOT):
+        f = os.path.normpath(os.path.join(base, rel))
+        if os.path.exists(f):
+            return f
+    return None
 
 
 def page_url(draft):
     page = draft["meta"].get("page", "").strip("/")
-    return "%s/%s/" % (SITE, page) if page else SITE + "/"
+    return "%s/%s/" % (SITE, page) if page else None
 
+
+# ---------------------------------------------------------------------------------------------------------------
+# Lengths
 
 def x_length(text):
     """The length X counts: a link is 23, and a character outside the ranges below counts double (CJK, emoji)."""
@@ -83,6 +211,44 @@ def x_length(text):
         n += 1 if (c <= 4351 or 8192 <= c <= 8205 or 8208 <= c <= 8223 or 8242 <= c <= 8247) else 2
     return n
 
+
+def graphemes(text):
+    """Grapheme clusters, close enough for a limit check without a library: combining marks, variation selectors,
+    skin tones, tag characters, and whatever follows a zero-width joiner join the cluster before them; two regional
+    indicators make one flag."""
+    n, joined, ri = 0, False, 0
+    for ch in text:
+        c = ord(ch)
+        if c == 0x200D:
+            joined = True
+            continue
+        if unicodedata.combining(ch) or 0xFE00 <= c <= 0xFE0F or 0x1F3FB <= c <= 0x1F3FF or 0xE0020 <= c <= 0xE007F:
+            continue
+        if joined:
+            joined = False
+            continue
+        if 0x1F1E6 <= c <= 0x1F1FF:
+            ri += 1
+            if ri % 2 == 0:
+                continue
+        n += 1
+    return n
+
+
+def link_facets(text):
+    """Bluesky link facets: the server does not detect links, the client marks them with UTF-8 byte offsets
+    (app.bsky.richtext.facet, byteSlice)."""
+    facets = []
+    for m in URL.finditer(text):
+        url = m.group(0).rstrip(".,;:!?")
+        start = len(text[:m.start()].encode("utf-8"))
+        facets.append({"index": {"byteStart": start, "byteEnd": start + len(url.encode("utf-8"))},
+                       "features": [{"$type": "app.bsky.richtext.facet#link", "uri": url}]})
+    return facets
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Pages of the site
 
 def content_file(url):
     """The content file behind a link to this site; None when there is none; "" when it cannot be told."""
@@ -105,6 +271,143 @@ def content_file(url):
     return None
 
 
+def page_meta(page):
+    """Title and description of a page, from its front matter, for a link card."""
+    f = content_file("%s/%s/" % (SITE, page.strip("/")))
+    if not f:
+        return {}
+    text = open(f, encoding="utf-8").read()
+    out = {}
+    for key in ("title", "description"):
+        m = re.search(r'^%s\s*=\s*"((?:[^"\\]|\\.)*)"' % key, text, re.M)
+        if m:
+            out[key] = m.group(1).replace('\\"', '"')
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Approval and time
+
+def stamp(path):
+    """The approval stamp: a hash of the file without the lines that may change after approval."""
+    text = open(path, encoding="utf-8").read()
+    text = re.sub(r'(?m)^(approved|at|posted|url|ids)\s*=.*\n', "", text)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def parse_at(value):
+    try:
+        t = datetime.datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else None
+
+
+def due(draft, now=None):
+    at = draft["meta"].get("at")
+    if not at:
+        return True
+    t = parse_at(at)
+    return bool(t) and t <= (now or datetime.datetime.now(datetime.timezone.utc))
+
+
+def set_meta(path, values):
+    """Writes key = "value" lines into the front matter (adding one if there is none), replacing existing keys."""
+    text = open(path, encoding="utf-8").read()
+    m = FRONT.match(text)
+    lines = m.group(1).splitlines() if m else []
+    body = text[m.end():] if m else text
+    for key, value in values.items():
+        line = '%s = "%s"' % (key, str(value).replace('"', '\\"'))
+        for i, old in enumerate(lines):
+            if re.match(r"^%s\s*=" % key, old.strip()):
+                lines[i] = line
+                break
+        else:
+            lines.append(line)
+    open(path, "w", encoding="utf-8").write("+++\n%s\n+++\n%s" % ("\n".join(lines), body if body.startswith("\n") else "\n" + body))
+
+
+def move(path, stage):
+    """Moves a context draft to another stage of its channel and returns the new path."""
+    ch = channel_of(path)
+    dest_dir = os.path.join(SOCIAL_DIR, ch, stage)
+    os.makedirs(dest_dir, exist_ok=True)
+    image = parse(path)["meta"].get("image", "")
+    if image and "/" not in image:   # a picture beside the draft travels with it
+        src = os.path.join(os.path.dirname(path), image)
+        if os.path.exists(src):
+            os.replace(src, os.path.join(dest_dir, image))
+    dest = os.path.join(dest_dir, slug_of(path) + ".md")
+    os.replace(path, dest)
+    return dest
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The log of what went out: data/social.toml
+
+def logged(name, channel):
+    """The URL a draft was posted at, if the log has it."""
+    if not os.path.exists(LOG):
+        return None
+    for b in re.split(r"^\[\[posts\]\]\s*$", open(LOG).read(), flags=re.M)[1:]:
+        if re.search(r'^draft\s*=\s*"%s"' % re.escape(name), b, re.M) and re.search(r'^channel\s*=\s*"%s"' % channel, b, re.M):
+            m = re.search(r'^url\s*=\s*"([^"]+)"', b, re.M)
+            return m.group(1) if m else "(no URL recorded)"
+    return None
+
+
+def record(channel, name, draft, ids, url, complete=True, continues=None):
+    new = not os.path.exists(LOG)
+    with open(LOG, "a") as f:
+        if new:
+            f.write("# What was posted to the social channels, appended by the posting tasks (x-post, bsky-post). One\n"
+                    "# [[posts]] block per draft: channel, page (the path on the site, when the post is about one), draft\n"
+                    "# (the file it came from), date, ids (the posts of the thread, in order), url (the first post).\n"
+                    "# `complete = false` marks a thread that broke off, and `continues` the post a later block carried on from.\n")
+        f.write("\n[[posts]]\nchannel = \"%s\"\n" % channel)
+        page = draft["meta"].get("page", "").strip("/")
+        if page:
+            f.write('page = "%s"\n' % page)
+        if draft["meta"].get("take"):
+            f.write('take = "%s"\n' % draft["meta"]["take"])
+        f.write('draft = "%s"\ndate = %s\nids = [%s]\nurl = "%s"\n'
+                % (name, datetime.date.today().isoformat(), ", ".join('"%s"' % i for i in ids), url))
+        if continues:
+            f.write('continues = "%s"\n' % continues)
+        if not complete:
+            f.write("complete = false\n")
+
+
+def posted_for_page(page, channel):
+    """URLs of earlier posts about the same page on the same channel."""
+    page = (page or "").strip("/")
+    return [e.get("url", "") for e in log_entries() if page and e.get("page") == page and e.get("channel") == channel]
+
+
+def log_entries():
+    """Every [[posts]] block of the log as a dict of its string values and its ids."""
+    if not os.path.exists(LOG):
+        return []
+    out = []
+    for b in re.split(r"^\[\[posts\]\]\s*$", open(LOG).read(), flags=re.M)[1:]:
+        e = {k: v for k, v in re.findall(r'^([a-z_]+)\s*=\s*"([^"]*)"', b, re.M)}
+        d = re.search(r"^date\s*=\s*(\S+)", b, re.M)
+        e["date"] = d.group(1) if d else ""
+        ids = re.search(r"^ids\s*=\s*\[(.*?)\]", b, re.M | re.S)
+        e["ids"] = re.findall(r'"([^"]+)"', ids.group(1)) if ids else []
+        out.append(e)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The check
+
+def unquoted(text):
+    """The text without passages in quotation marks: a word quoted is not a word used."""
+    return re.sub(r'"[^"\n]*"|“[^”\n]*”|\'[^\'\n]{2,}\'', " ", text)
+
+
 def check(draft, strict=False):
     """Returns (errors, notes), each a list of lines."""
     errors, notes = [], []
@@ -122,6 +425,8 @@ def check(draft, strict=False):
             errors.append('%sfiller word "%s"' % (where(i), w))
         if re.search(r"Archipelag(?!\.io)", post):
             errors.append('%s"Archipelag" without ".io"' % where(i))
+        if re.search(BAIT, post):
+            errors.append("%sengagement bait at the end (a question asking for replies)" % where(i))
         for url in URL.findall(post):
             url = url.rstrip(".,;:!?")
             if not re.match(r"https?://(www\.)?raskell\.io(/|$)", url):
@@ -131,69 +436,131 @@ def check(draft, strict=False):
                 errors.append("%sno page behind %s" % (where(i), url))
             elif f and re.search(r"^draft\s*=\s*true", open(f).read(), re.M):
                 (errors if strict else notes).append("%s%s is still a draft" % (where(i), url))
+        if ch in ("x", "bluesky"):
+            plain = unquoted(post)
+            for pattern, why in CRINGE:
+                hit = re.search(pattern, plain, flags=re.I)
+                if hit:
+                    errors.append('%saura: "%s" is %s' % (where(i), hit.group(0), why))
+        if ch == "x":
+            plain = unquoted(post)
+            for w in sorted(set(x.lower() for x in re.findall(CORPORATE, plain, flags=re.I))):
+                notes.append('%s"%s" is LinkedIn vocabulary; on X say what it means' % (where(i), w))
+            if re.search(CREDENTIAL, plain):
+                notes.append("%sa credential; on X the work speaks, not the title" % where(i))
+            for w in sorted(set(x.lower() for x in re.findall(BRAINROT, plain, flags=re.I))):
+                notes.append('%s"%s" used straight; quote it, do not speak it' % (where(i), w))
+
+    page = meta.get("page")
+    if page and content_file(page_url(draft)) is None:
+        errors.append("no page behind %s" % page_url(draft))
+    at = meta.get("at")
+    if at and not parse_at(at):
+        errors.append('at = "%s" is not a date and time with an offset (2026-12-15T09:00:00+01:00)' % at)
+    if stage_of(draft["path"]) == "queue":
+        if not meta.get("approved"):
+            errors.append("queued without approval: run `mise run social-approve` once Raffael has read it")
+        elif meta["approved"] != stamp(draft["path"]):
+            errors.append("changed after approval: show it to Raffael again and run social-approve")
+
+    if ch in ("x", "bluesky"):
+        for i, post in enumerate(posts):
+            if not post and not (i == 0 and meta.get("image")):
+                errors.append("%sempty" % (where(i) or "the post is "))
+        if page and not any(page_url(draft).rstrip("/") in p for p in posts):
+            notes.append("no post links %s" % page_url(draft))
+        image, alt = meta.get("image"), meta.get("alt", "")
+        types, limit = (X_IMAGE_TYPES, X_IMAGE_BYTES) if ch == "x" else (BSKY_IMAGE_TYPES, BSKY_IMAGE_BYTES)
+        if image:
+            f = resolve(draft, image)
+            if not f:
+                errors.append("image %s does not exist" % image)
+            else:
+                if not image.lower().endswith(types):
+                    errors.append("image %s: PNG, JPEG, GIF and WebP only" % image)
+                if os.path.getsize(f) > limit:
+                    errors.append("image %s is %.1f MB, over %.0f MB" % (image, os.path.getsize(f) / 1048576.0, limit / 1e6))
+            if not alt.strip():
+                errors.append("image without alt text")
+            elif ch == "x" and len(alt) > X_ALT_LIMIT:
+                errors.append("alt text is %d characters, over %d" % (len(alt), X_ALT_LIMIT))
+        elif ch == "x":
+            notes.append("no picture: add `image` and `alt` to the front matter")
 
     if ch == "x":
-        if not meta.get("page"):
-            errors.append('no `page = "..."` in the front matter')
-        elif content_file(page_url(draft)) is None:
-            errors.append("no page behind %s" % page_url(draft))
         for i, post in enumerate(posts):
             n = x_length(post)
-            if not post:
-                errors.append("%sempty" % (where(i) or "the post is "))
             if n > X_LIMIT:
                 errors.append("%s%d characters, %d over" % (where(i), n, n - X_LIMIT))
             tags = re.findall(r"(?<![\w/&])#[A-Za-z_]\w*", post)
             if tags:
                 errors.append("%shashtags on X: %s" % (where(i), " ".join(tags)))
-        if meta.get("page") and not any(page_url(draft).rstrip("/") in p for p in posts):
-            notes.append("no post links %s" % page_url(draft))
-        image, alt = meta.get("image"), meta.get("alt", "")
-        if image:
-            f = os.path.join(ROOT, image)
-            if not os.path.exists(f):
-                errors.append("image %s does not exist" % image)
-            else:
-                if not image.lower().endswith(X_IMAGE_TYPES):
-                    errors.append("image %s: X takes PNG, JPEG, GIF and WebP" % image)
-                if os.path.getsize(f) > X_IMAGE_BYTES:
-                    errors.append("image %s is %.1f MB, over 5 MB" % (image, os.path.getsize(f) / 1048576.0))
-            if not alt.strip():
-                errors.append("image without alt text")
-            elif len(alt) > X_ALT_LIMIT:
-                errors.append("alt text is %d characters, over %d" % (len(alt), X_ALT_LIMIT))
-        else:
-            notes.append("no picture: add `image` and `alt` to the front matter")
+            if re.search(r"https?://(x|twitter)\.com/\w+/status/\d+", post):
+                notes.append("%squotes a post (its URL); costs as a post with a link" % where(i))
+        if meta.get("quote"):
+            errors.append("`quote` is for Bluesky: quote posts through the X API need an Enterprise plan "
+                          "(docs.x.com, 2026-12-12); write the post's URL at the end of the text instead")
+        if not page and posts and URL.search(posts[0]) and not re.search(r"https?://(x|twitter)\.com/\w+/status/", posts[0]):
+            notes.append("a native take with a link in its first post: put the link in a reply")
+    elif ch == "bluesky":
+        for i, post in enumerate(posts):
+            n, b = graphemes(post), len(post.encode("utf-8"))
+            if n > BSKY_GRAPHEMES:
+                errors.append("%s%d graphemes, %d over" % (where(i), n, n - BSKY_GRAPHEMES))
+            if b > BSKY_BYTES:
+                errors.append("%s%d bytes, over %d" % (where(i), b, BSKY_BYTES))
+        q = meta.get("quote")
+        if q and not re.match(r"^https://bsky\.app/profile/[^/]+/post/[a-z0-9]+$", q):
+            errors.append("quote = \"%s\" is not a bsky.app post URL" % q)
     elif ch == "linkedin":
-        n = len(posts[0])
+        text = posts[0]
+        n = len(text)
         if n > LINKEDIN_LIMIT:
             errors.append("%d characters, %d over" % (n, n - LINKEDIN_LIMIT))
+        lines = [l for l in text.splitlines() if l.strip()]
+        if lines and len(lines[0]) > 200:
+            notes.append("first line is %d characters; what shows before \"see more\" should stand alone" % len(lines[0]))
+        body_tags = [l for l in lines[:-1] if re.search(r"(?<![\w/&])#[A-Za-z_]\w*", l)]
+        if body_tags:
+            notes.append("hashtags in the body; keep them on the last line")
+        if lines and len(re.findall(r"(?<![\w/&])#[A-Za-z_]\w*", lines[-1])) > 5:
+            notes.append("more than five hashtags")
     return errors, notes
+
+
+def describe(draft):
+    ch, posts = draft["channel"], draft["posts"]
+    count = "%d post%s" % (len(posts), "" if len(posts) == 1 else "s")
+    if ch == "x":
+        return "%s (%s of %d)" % (count, ", ".join(str(x_length(p)) for p in posts), X_LIMIT)
+    if ch == "bluesky":
+        return "%s (%s of %d graphemes)" % (count, ", ".join(str(graphemes(p)) for p in posts), BSKY_GRAPHEMES)
+    return "%d of %d characters" % (len(posts[0]), LINKEDIN_LIMIT)
 
 
 def main():
     args = [a for a in sys.argv[1:] if a]
     strict = "--strict" in args
+    only = None
+    if "--channel" in args:
+        i = args.index("--channel")
+        only = args[i + 1] if i + 1 < len(args) else None
+        del args[i:i + 2]
     files = [a for a in args if not a.startswith("--")]
     if not files:
-        files = sorted(glob.glob(os.path.join(ROOT, "x-*.md")) + glob.glob(os.path.join(ROOT, "linkedin-*.md")))
+        files = find_drafts((only,) if only else CHANNELS)
     failed = 0
     for path in files:
         if not os.path.exists(path):
             path = os.path.join(ROOT, path)
-        name = os.path.relpath(path, ROOT)
+        name = os.path.relpath(path, SOCIAL_DIR if path.startswith(SOCIAL_DIR) else ROOT)
         if channel_of(path) is None or not os.path.exists(path):
-            print("%s: not a draft (x-<slug>.md or linkedin-<slug>.md in the repo root)" % name)
+            print("%s: not a draft (<channel>/drafts/<slug>.md in the context repository, or x-<slug>.md here)" % name)
             failed += 1
             continue
         draft = parse(path)
         errors, notes = check(draft, strict)
-        if draft["channel"] == "x":
-            size = ", ".join(str(x_length(p)) for p in draft["posts"])
-            what = "%d post%s (%s of %d)" % (len(draft["posts"]), "" if len(draft["posts"]) == 1 else "s", size, X_LIMIT)
-        else:
-            what = "%d of %d characters" % (len(draft["posts"][0]), LINKEDIN_LIMIT)
-        print("%s: %s%s" % (name, what, "" if errors else ", ok"))
+        print("%s: %s%s" % (name, describe(draft), "" if errors else ", ok"))
         for e in errors:
             print("  error: " + e)
         for n in notes:

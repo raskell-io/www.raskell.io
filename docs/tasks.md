@@ -25,6 +25,7 @@ for which. `mise tasks` lists them all.
 | Task | What it does | Needs |
 |---|---|---|
 | `hero <slug> <picture>` | Makes an article's hero from one picture: crops to 3:1, adds the badge, writes the PNG, the AVIF, and the on-page cover, and sets `image`, `cover`, and `hero` in the front matter | ImageMagick 7 |
+| `post-image <file>` | Draws a tier list or a chart on two axes from its data file as a PNG for a post: `--size x` (1200x675), `square` (1080x1080), `portrait` (1080x1350, the default) or `linkedin` (1200x1500), `--theme light\|dark`, `--out <path>`. Writes `social-images/<name>-<size>.png` (gitignored), at twice the density, or lower when the file would pass about 1 MB. Look at the PNG before attaching it | Chrome or Chromium |
 | `photo <picture> <name>` | Prepares a photo for an article: crops to 2:1 (`--ratio`), scales to 1600 px (`--width`), tones it in the theme's tritone (`--no-grade` keeps the colour), strips the metadata, writes `static/<name>.avif`, and prints the `<figure>` and the `[[photos]]` block | ImageMagick 7 |
 | `covers [slug ...]` | Crops the on-page cover out of an older 960x300 hero. Skips articles with `hero = "bleed"` | ImageMagick 7 |
 | `reading-covers [id]` | Fetches book covers from Open Library into `static/covers/reading/`. Run locally and commit; CI does not fetch | ImageMagick, network |
@@ -57,8 +58,13 @@ These read `public/`, so they need a build first.
 
 | Task | What it does |
 |---|---|
-| `social-check [file ...]` | Checks the X and LinkedIn drafts in the repository root |
+| `social-check [file ...]` | Checks the drafts for X, Bluesky, and LinkedIn in the context repository (and any in the repository root): lengths, writing and aura rules, links, approval stamps |
 | `x-post <slug>` | Shows what an X draft would post and what it costs; with `--yes` it posts. See [social.md](social.md) |
+| `bsky-post <slug>` | Shows what a Bluesky draft would post; with `--yes` it posts (images, quotes, link cards, threads) |
+| `social-approve <x\|bluesky> <slug> [--at TIME]` | Stamps a draft the author approved and moves it to the queue; `--back` takes it out again |
+| `social-queue` | Lists the queue; with `--yes` posts what is due (the hourly workflow in the context repository runs it) |
+| `social-metrics` | Appends the numbers of recent posts to the context repository's `analytics/social-metrics.csv`; Bluesky free, `--x --yes` for X |
+| `social-launches` | Recent articles, notes, talks, and datasets, and the channels each went out on; `--json` for the launch workflow |
 
 ## Older tasks
 

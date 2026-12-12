@@ -181,6 +181,25 @@ A chart of covers, such as the games on `/notes/goat-games/`, is one data file a
    and the table; a click on a cover opens the overlay, and `#<chart>-<title-slug>` links to an entry. The Markdown
    copy of the note carries the table. Say in the note where the facts come from.
 
+### A tier list or a chart on two axes
+A tier list (rows of tiles under coloured labels) or a chart on two axes (points on two crossing axes) is one data
+file and one line in a page.
+1. Write `static/data/<chart>.json`. A tier list: `title`, optionally `subtitle`, and `tiers`, each
+   `{ "label", "color" (optional), "tiles" }`; a tile is `{ "title", "image", "url", "year", "status", "note" }`, all
+   but the title optional, and `status` is `open`, `hit`, `miss`, or `partial`, so a list of forecasts can be scored
+   when the year comes. A chart on two axes: `title`, optionally `subtitle`, `x` and `y`, each
+   `{ "label", "low", "high", "ticks" (optional) }`, and `points`, each `{ "label", "x", "y", "url", "note", "image" }`
+   with `x` and `y` from -1 to 1. The formats are in the theme's `docs/shortcodes.md`.
+2. Put `{{ tier_list(data="static/data/<chart>.json") }}` or `{{ quadrant(data="static/data/<chart>.json") }}` on a
+   line of its own. It draws the chart without JavaScript and the same entries in a table under it;
+   `#<chart>-<title-slug>` links to an entry. The Markdown copy carries the table and a link to the file. Say in the
+   page where the placements come from and that they are opinion.
+3. The page does not move labels apart: when two collide, move a point a little or shorten a label, and look at the
+   page at phone width.
+4. For a post: `mise run post-image static/data/<chart>.json --size x` (or `square`, `portrait`, `linkedin`, and
+   `--theme dark`) writes `social-images/<chart>-<size>.png`, which is gitignored. Look at the PNG before attaching it.
+5. When a forecast comes due, change its `status`, and set `updated` on the page that shows it.
+
 ### Type specimens
 `{{ type_specimens(data="static/data/typefaces.json") }}` on a line of its own sets each typeface in itself, with its
 designer, where it is used, and its licence (on `/notes/typefaces-i-build-with/`). A face is one entry in `faces`; one the site does not
@@ -226,19 +245,25 @@ naming the author as `https://raskell.io/#person` (put that JSON-LD's own `@id` 
 quiet `rel="author"` link back to https://raskell.io/.
 
 ### A social post
-The full guide, with the one-time setup, the costs, and what to do when a post fails, is `docs/social.md`.
-X and LinkedIn posts are drafted into the repo root, `x-<slug>.md` and `linkedin-<slug>.md`, and never committed.
-An X draft starts with a front matter block between `+++` lines (`page`, the path on the site; optionally `image`,
-a PNG, JPEG, GIF, or WebP in the repository, with `alt`), followed by one post or a thread, posts separated by a
-line holding only `---`. A LinkedIn draft is plain text.
-1. `mise run social-check` checks every draft: length (280 a post on X with a link counted as 23, 3000 on
-   LinkedIn), no em or en dashes, no filler words, "Archipelag.io" in full, links to pages that exist, and on X
-   no hashtags and an image X accepts with alt text. Contractions are allowed in posts.
-2. `mise run x-post <slug>` shows what would be posted and what it costs. With `--yes`, and only after the author
-   approved the wording, it posts through the X API with credentials from the environment (`X_API_KEY`,
-   `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET`) and refuses a page that is still a draft or not online yet. Not part of CI.
-3. What was posted is appended to `data/social.toml` (channel, page, date, post ids, URL); commit it. Delete the
-   draft afterwards. LinkedIn posts are still pasted by hand.
+The full guide, with the setup, the costs, and what to do when a post fails, is `docs/social.md`; the strategy is
+`social-strategy.md` in the private context repository (`../context`). Four channels, each with its own skill and its
+own piece: X (`x`), LinkedIn (`linkedin`), Bluesky (`bluesky`), Hacker News (`hn`); `social` is the shared pipeline.
+The same text never goes to two channels.
+1. Every post starts from a take in the context repository's `takes.md`: a claim and its receipt on the site.
+2. Drafts go into the context repository, `<channel>/drafts/<slug>.md` (LinkedIn: briefs in `linkedin/drafts/`).
+   A draft starts with a front matter block between `+++` lines (`page` when it is about a page, `image` and `alt`,
+   `take`; Bluesky also `quote` and `lang`), then one post or a thread, posts separated by a line holding only
+   `---`. Drafts in this repository's root (`x-<slug>.md`, `linkedin-<slug>.md`) still work and are never committed.
+3. `mise run social-check` checks every draft: lengths (280 on X with a link as 23, 300 graphemes on Bluesky, 3000
+   on LinkedIn), no em or en dashes, no filler words, "Archipelag.io" in full, no engagement bait, links to pages
+   that exist, images with alt text, and on X and Bluesky the aura rules (no announcement voice, teaching formats,
+   or growth-playbook emoji). Contractions are allowed in posts.
+4. `mise run x-post <slug>` and `mise run bsky-post <slug>` show what would be posted. Only after the author approved
+   the wording: `--yes` posts at once, or `mise run social-approve <x|bluesky> <slug> [--at TIME]` stamps it and
+   queues it for the hourly workflow in the context repository. A file edited after approval is not posted.
+5. What was posted is appended to `data/social.toml` (channel, page, take, date, post ids, URL) and the draft moves to
+   `<channel>/posted/`; commit the log. LinkedIn and Hacker News are posted by hand. `mise run social-metrics`
+   fetches the numbers; `mise run social-launches` shows which recent pages went out where.
 
 ### A new term
 A term is a concept topic with a history: a word or phrase I coined, one someone else named that I use with my own

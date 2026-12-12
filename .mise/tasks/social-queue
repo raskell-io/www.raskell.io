@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+#MISE description="Post the approved drafts that are due: mise run social-queue (lists them), add --yes to post"
+"""
+Goes through x/queue/ and bluesky/queue/ in the context repository and posts every file that is due (its `at` has
+passed, or it has none) and carries a valid approval stamp, through `x-post` and `bsky-post`. Posted files move to
+<channel>/posted/ and are recorded in data/social.toml, as when the tasks run by hand.
+
+    mise run social-queue              list what is queued and what is due; post nothing
+    mise run social-queue --yes        post what is due
+    mise run social-queue --yes --max 2
+                                       at most two posts a channel in this run (default 3)
+
+The hourly workflow in the context repository (.github/workflows/social-queue.yml) runs this with --yes, with the
+credentials from the repository's secrets. A file whose text changed after approval, or that fails the check, is
+left in the queue and reported, and the run exits with status 1 so the workflow shows it.
+"""
+import datetime
+import glob
+import importlib.machinery
+import importlib.util
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_loader = importlib.machinery.SourceFileLoader("social_check", os.path.join(HERE, "social-check"))
+_spec = importlib.util.spec_from_loader("social_check", _loader)
+social = importlib.util.module_from_spec(_spec)
+_loader.exec_module(social)
+
+TASKS = {"x": "x-post", "bluesky": "bsky-post"}
+
+
+def summary(lines):
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a") as f:
+            f.write("\n".join(lines) + "\n")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a]
+    yes = "--yes" in args
+    limit = 3
+    if "--max" in args:
+        limit = int(args[args.index("--max") + 1])
+    now = datetime.datetime.now(datetime.timezone.utc)
+    report, failed, posted = ["## Social queue, %s" % now.strftime("%Y-%m-%d %H:%M UTC")], 0, 0
+
+    for channel, task in TASKS.items():
+        files = sorted(glob.glob(os.path.join(social.SOCIAL_DIR, channel, "queue", "*.md")))
+        drafts = [social.parse(f) for f in files]
+        drafts.sort(key=lambda d: social.parse_at(d["meta"].get("at", "")) or now)
+        done = 0
+        for d in drafts:
+            name = os.path.relpath(d["path"], social.SOCIAL_DIR)
+            at = d["meta"].get("at", "now")
+            if not social.due(d, now):
+                print("%s: waiting until %s" % (name, at))
+                report.append("- %s: waiting until %s" % (name, at))
+                continue
+            errors, _ = social.check(d, strict=True)
+            if errors:
+                failed += 1
+                print("%s: due, but not posted:\n  %s" % (name, "\n  ".join(errors)))
+                report.append("- %s: **not posted**: %s" % (name, "; ".join(errors)))
+                continue
+            if social.logged(social.log_name(d["path"]), channel):
+                failed += 1
+                print("%s: due, but the log says it went out already; move it out of the queue" % name)
+                report.append("- %s: **already in the log**, left in the queue" % name)
+                continue
+            if done >= limit:
+                print("%s: due, left for the next run (at most %d a channel per run)" % (name, limit))
+                continue
+            if not yes:
+                print("%s: due (%s); --yes posts it" % (name, at))
+                continue
+            print("%s: posting" % name)
+            run = subprocess.run([sys.executable, os.path.join(HERE, task), d["path"], "--yes"],
+                                 capture_output=True, text=True)
+            print(run.stdout + run.stderr)
+            if run.returncode == 0:
+                done += 1
+                posted += 1
+                url = [l for l in run.stdout.splitlines() if "Recorded" in l or "posted 1 of" in l]
+                report.append("- %s: posted. %s" % (name, url[-1] if url else ""))
+            else:
+                failed += 1
+                report.append("- %s: **failed**: %s" % (name, (run.stderr or run.stdout).strip().splitlines()[-1:]))
+    if len(report) == 1:
+        report.append("Nothing queued.")
+    summary(report)
+    print("social-queue: %d posted, %d with problems" % (posted, failed))
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+#MISE description="Stamp a draft Raffael approved and queue it: mise run social-approve <x|bluesky> <slug|file> [--at 2026-12-15T09:00]"
+"""
+Moves an X or Bluesky draft from <channel>/drafts/ to <channel>/queue/ in the context repository, after the
+strict check, with an approval stamp (`approved`, a hash of the text) and optionally the time to post it (`at`).
+The queue (`mise run social-queue`, and the hourly workflow in the context repository) posts only stamped files
+whose text still matches the stamp, so an edit after approval stops the post until it is approved again.
+
+Run it only after Raffael has read the draft and said to post it. Approving is his decision; the stamp records it.
+
+    mise run social-approve x harness-is-the-employee
+    mise run social-approve bluesky harness-is-the-employee --at 2026-12-15T09:00      # Swiss time without an offset
+    mise run social-approve x harness-is-the-employee --at 2026-12-15T08:00:00+00:00
+    mise run social-approve x harness-is-the-employee --back                           # out of the queue again
+
+Without --at the draft is due at once: the next run of the queue posts it.
+LinkedIn is posted by hand, so it has no queue.
+"""
+import datetime
+import importlib.machinery
+import importlib.util
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_loader = importlib.machinery.SourceFileLoader("social_check", os.path.join(HERE, "social-check"))
+_spec = importlib.util.spec_from_loader("social_check", _loader)
+social = importlib.util.module_from_spec(_spec)
+_loader.exec_module(social)
+
+try:
+    from zoneinfo import ZoneInfo
+    LOCAL = ZoneInfo("Europe/Zurich")
+except Exception:   # no time zone database: an offset is then required
+    LOCAL = None
+
+
+def parse_time(value):
+    try:
+        t = datetime.datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        sys.exit("--at %s is not a date and time (2026-12-15T09:00)" % value)
+    if not t.tzinfo:
+        if not LOCAL:
+            sys.exit("--at needs an offset here (2026-12-15T09:00:00+01:00)")
+        t = t.replace(tzinfo=LOCAL)
+    return t.isoformat()
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a]
+    at = None
+    if "--at" in args:
+        i = args.index("--at")
+        if i + 1 >= len(args):
+            sys.exit("--at needs a time")
+        at = parse_time(args[i + 1])
+        del args[i:i + 2]
+    back = "--back" in args
+    rest = [a for a in args if not a.startswith("--")]
+    if len(rest) != 2 or rest[0] not in ("x", "bluesky"):
+        sys.exit("Usage: mise run social-approve <x|bluesky> <slug|file> [--at TIME] [--back]")
+    channel, name = rest
+    path = social.locate(channel, name, stages=("queue",) if back else ("drafts", "queue"))
+    if not path or social.stage_of(path) not in ("drafts", "queue"):
+        sys.exit("No %s draft %s in %s/%s/drafts or queue" % (channel, name, social.SOCIAL_DIR, channel))
+
+    if back:
+        text = open(path, encoding="utf-8").read()
+        open(path, "w", encoding="utf-8").write(
+            "".join(l for l in text.splitlines(True) if not l.startswith(("approved =", "approved="))))
+        print("Back in %s, approval removed." % os.path.relpath(social.move(path, "drafts"), social.SOCIAL_DIR))
+        return
+
+    draft = social.parse(path)
+    errors, notes = social.check(draft, strict=True)
+    errors = [e for e in errors if not e.startswith(("queued without approval", "changed after approval"))]
+    for n in notes:
+        print("note:  " + n)
+    for e in errors:
+        print("error: " + e)
+    if errors:
+        sys.exit("Not approved: the draft does not pass the check.")
+    if social.logged(social.log_name(path), channel):
+        sys.exit("Not approved: data/social.toml says this draft went out already.")
+    values = {"at": at} if at else {}
+    if values:
+        social.set_meta(path, values)
+    social.set_meta(path, {"approved": social.stamp(path)})
+    if social.stage_of(path) == "drafts":
+        path = social.move(path, "queue")
+    when = at or "at the next run of the queue"
+    print("Queued %s, to go out %s." % (os.path.relpath(path, social.SOCIAL_DIR), when))
+    print("Commit and push the context repository so the workflow sees it.")
+
+
+if __name__ == "__main__":
+    main()

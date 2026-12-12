@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+#MISE description="Post an approved draft to Bluesky: mise run bsky-post <slug|file> (shows what would be posted), add --yes to post"
+"""
+Posts a Bluesky draft through the AT Protocol: the first post (with its image, its quote, or a link card), and the
+rest as replies to it, as a thread. The draft is found by slug in the context repository (bluesky/queue/, then
+bluesky/drafts/) or given as a path. Its format is described in .mise/tasks/social-check.
+
+    mise run bsky-post <slug>            show the posts, their lengths, and what is embedded; post nothing
+    mise run bsky-post <slug> --yes      post it
+    mise run bsky-post <slug> --yes --again
+                                         post a draft the log says was posted already
+
+What goes into a post:
+  - links in the text become link facets (Bluesky does not detect links on its own);
+  - the first post carries the image (`image`, `alt`), or quotes a post (`quote`, a bsky.app post URL), or both;
+  - a post that links the draft's `page` and has nothing else embedded gets a link card: the page's title and
+    description, and its social card from the live site as the thumbnail when it is under 1 MB;
+  - `lang` (default "en") goes into `langs`.
+
+Nothing is posted unless the draft passes `social-check --strict`, every link to the site answers, and --yes is
+given. A person reads the draft first; in CI only `social-queue` calls this, for approved drafts.
+
+Credentials from the environment, never written anywhere: BSKY_HANDLE (or `bluesky_handle` in config.toml) and
+BSKY_APP_PASSWORD, an app password made under Settings, Privacy and security, App passwords. Supply the password
+from the secret store (`bluesky-app-password`). BSKY_PDS (default https://bsky.social) and BSKY_APPVIEW (default
+https://public.api.bsky.app) are for an account on another server, and for tests against a local server.
+
+What was posted is appended to data/social.toml (channel "bluesky", the at:// URIs as ids, the bsky.app URL), and a
+draft from the context repository moves to bluesky/posted/.
+
+Record shapes from the lexicons in github.com/bluesky-social/bsky (app.bsky.feed.post, app.bsky.richtext.facet,
+app.bsky.embed.images, .external, .record, .recordWithMedia) and github.com/bluesky-social/atproto
+(com.atproto.server.createSession, com.atproto.repo.uploadBlob, com.atproto.repo.createRecord,
+com.atproto.identity.resolveHandle), read 2026-12-12.
+"""
+import datetime
+import importlib.machinery
+import importlib.util
+import json
+import mimetypes
+import os
+import re
+import struct
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+PDS = os.environ.get("BSKY_PDS", "https://bsky.social").rstrip("/")
+APPVIEW = os.environ.get("BSKY_APPVIEW", "https://public.api.bsky.app").rstrip("/")
+THUMB_BYTES = 1000000      # app.bsky.embed.external thumb maxSize
+
+_loader = importlib.machinery.SourceFileLoader("social_check", os.path.join(HERE, "social-check"))
+_spec = importlib.util.spec_from_loader("social_check", _loader)
+social = importlib.util.module_from_spec(_spec)
+_loader.exec_module(social)
+
+
+def xrpc(method, name, token=None, body=None, content_type="application/json", host=None, params=None):
+    url = "%s/xrpc/%s" % (host or PDS, name)
+    if params:
+        url += "?" + urllib.parse.urlencode(params, doseq=True)
+    headers = {"User-Agent": "bsky-post"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    if body is not None:
+        headers["Content-Type"] = content_type
+        if content_type == "application/json":
+            body = json.dumps(body).encode()
+    req = urllib.request.Request(url, data=body, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read().decode() or "{}")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("%s answered %d: %s" % (name, e.code, e.read().decode(errors="replace")[:600]))
+    except urllib.error.URLError as e:
+        raise RuntimeError("%s: %s" % (name, e.reason))
+
+
+def handle():
+    if os.environ.get("BSKY_HANDLE"):
+        return os.environ["BSKY_HANDLE"].lstrip("@")
+    m = re.search(r'^bluesky_handle\s*=\s*"([^"]+)"', open(os.path.join(ROOT, "config.toml")).read(), re.M)
+    return m.group(1).lstrip("@") if m else ""
+
+
+def image_size(path):
+    """(width, height) of a PNG or JPEG, for aspectRatio; None for anything else."""
+    data = open(path, "rb").read(64 * 1024)
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker, length = data[i + 1], struct.unpack(">H", data[i + 2:i + 4])[0]
+            if marker in (0xC0, 0xC1, 0xC2):
+                h, w = struct.unpack(">HH", data[i + 5:i + 9])
+                return w, h
+            i += 2 + length
+    return None
+
+
+def upload(path_or_bytes, kind, token):
+    data = open(path_or_bytes, "rb").read() if isinstance(path_or_bytes, str) else path_or_bytes
+    return xrpc("POST", "com.atproto.repo.uploadBlob", token, data, kind)["blob"]
+
+
+def fetch(url, limit):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "bsky-post"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = r.read(limit + 1)
+            return data if r.status == 200 and len(data) <= limit else None
+    except (urllib.error.URLError, OSError):
+        return None
+
+
+def live(url):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "bsky-post"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status == 200
+    except (urllib.error.URLError, OSError):
+        return False
+
+
+def resolve_quote(url):
+    """A bsky.app post URL as a strong ref {uri, cid}."""
+    m = re.match(r"^https://bsky\.app/profile/([^/]+)/post/([a-z0-9]+)$", url)
+    actor, rkey = m.group(1), m.group(2)
+    did = actor if actor.startswith("did:") else xrpc("GET", "com.atproto.identity.resolveHandle", params={"handle": actor})["did"]
+    uri = "at://%s/app.bsky.feed.post/%s" % (did, rkey)
+    posts = xrpc("GET", "app.bsky.feed.getPosts", host=APPVIEW, params={"uris": [uri]}).get("posts", [])
+    if not posts:
+        raise RuntimeError("the quoted post %s was not found" % url)
+    return {"uri": posts[0]["uri"], "cid": posts[0]["cid"]}
+
+
+def plan(draft):
+    """What each post embeds, for the dry run and for posting: a list of (text, kinds)."""
+    meta, page = draft["meta"], social.page_url(draft)
+    out = []
+    for n, post in enumerate(draft["posts"], 1):
+        kinds = []
+        if n == 1 and meta.get("image"):
+            kinds.append("image")
+        if n == 1 and meta.get("quote"):
+            kinds.append("quote")
+        if not kinds and page and page.rstrip("/") in post:
+            kinds.append("card")
+        out.append((post, kinds))
+    return out
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a]
+    yes, again = "--yes" in args, "--again" in args
+    names = [a for a in args if not a.startswith("--")]
+    unknown = [a for a in args if a.startswith("--") and a not in ("--yes", "--again")]
+    if unknown or len(names) != 1:
+        sys.exit("Usage: mise run bsky-post <slug|file> [--yes] [--again]")
+    path = social.locate("bluesky", names[0])
+    if not path or social.channel_of(path) != "bluesky":
+        sys.exit("No Bluesky draft %s (bluesky/queue/ or bluesky/drafts/ in %s)" % (names[0], social.SOCIAL_DIR))
+    name = social.log_name(path)
+    draft = social.parse(path)
+    meta = draft["meta"]
+    steps = plan(draft)
+
+    print("%s -> %s" % (name, social.page_url(draft) or "a native take, no page"))
+    for n, (post, kinds) in enumerate(steps, 1):
+        print("\n--- post %d of %d, %d of %d graphemes%s ---" % (
+            n, len(steps), social.graphemes(post), social.BSKY_GRAPHEMES, (", with " + " and ".join(kinds)) if kinds else ""))
+        print(post)
+        if "image" in kinds:
+            print("[image] %s\n[alt]   %s" % (meta["image"], meta.get("alt", "")))
+        if "quote" in kinds:
+            print("[quote] %s" % meta["quote"])
+        if "card" in kinds:
+            pm = social.page_meta(meta["page"])
+            print("[card]  %s: %s" % (pm.get("title", "?"), pm.get("description", "")))
+    print("\nCost: nothing; Bluesky does not charge for posting.")
+
+    errors, notes = social.check(draft, strict=True)
+    notes += ["this page went out on bluesky already: " + u for u in social.posted_for_page(meta.get("page"), "bluesky")]
+    for n in notes:
+        print("note:  " + n)
+    for e in errors:
+        print("error: " + e)
+    if errors:
+        sys.exit("Not posted: the draft does not pass the check.")
+    before = social.logged(name, "bluesky")
+    if before and not again:
+        sys.exit("Not posted: data/social.toml says this draft went out already, %s (--again to post it anyway)." % before)
+    if not yes:
+        print("Nothing posted. Add --yes to post it.")
+        return
+    who, password = handle(), os.environ.get("BSKY_APP_PASSWORD", "")
+    if not who or not password:
+        sys.exit("Not posted: BSKY_HANDLE (or bluesky_handle in config.toml) and BSKY_APP_PASSWORD are needed.")
+    for url in sorted(set(u.rstrip(".,;:!?") for post in draft["posts"] for u in social.URL.findall(post))):
+        if url.startswith(social.SITE) and not live(url):
+            sys.exit("Not posted: %s does not answer yet. Wait for the deploy, then run this again." % url)
+
+    uris, root, parent = [], None, None
+    try:
+        session = xrpc("POST", "com.atproto.server.createSession", body={"identifier": who, "password": password})
+        token, did = session["accessJwt"], session["did"]
+        for n, (post, kinds) in enumerate(steps, 1):
+            record = {"$type": "app.bsky.feed.post", "text": post,
+                      "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+                      "langs": [meta.get("lang", "en")]}
+            facets = social.link_facets(post)
+            if facets:
+                record["facets"] = facets
+            media = quoted = None
+            if "image" in kinds:
+                f = social.resolve(draft, meta["image"])
+                image = {"image": upload(f, mimetypes.guess_type(f)[0] or "image/png", token), "alt": meta["alt"]}
+                size = image_size(f)
+                if size:
+                    image["aspectRatio"] = {"width": size[0], "height": size[1]}
+                media = {"$type": "app.bsky.embed.images", "images": [image]}
+            if "quote" in kinds:
+                quoted = {"$type": "app.bsky.embed.record", "record": resolve_quote(meta["quote"])}
+            if media and quoted:
+                record["embed"] = {"$type": "app.bsky.embed.recordWithMedia", "record": quoted, "media": media}
+            elif media or quoted:
+                record["embed"] = media or quoted
+            elif "card" in kinds:
+                pm = social.page_meta(meta["page"])
+                card = {"uri": social.page_url(draft), "title": pm.get("title", ""), "description": pm.get("description", "")}
+                thumb = fetch("%s/og/%s.png" % (social.SITE, meta["page"].strip("/")), THUMB_BYTES)
+                if thumb:
+                    card["thumb"] = upload(thumb, "image/png", token)
+                record["embed"] = {"$type": "app.bsky.embed.external", "external": card}
+            if parent:
+                record["reply"] = {"root": root, "parent": parent}
+            made = xrpc("POST", "com.atproto.repo.createRecord", token,
+                        {"repo": did, "collection": "app.bsky.feed.post", "record": record})
+            ref = {"uri": made["uri"], "cid": made["cid"]}
+            root, parent = root or ref, ref
+            uris.append(made["uri"])
+            print("posted %d of %d: %s" % (n, len(steps), made["uri"]))
+    except (RuntimeError, KeyError) as e:
+        print("FAILED: %s" % e)
+        if uris:
+            social.record("bluesky", name, draft, uris, web_url(who, uris[0]), complete=False)
+            sys.exit("The thread broke off after post %d; the log records what went out. Post the rest by hand as "
+                     "replies, or edit the draft down to the missing posts and post it with --again." % len(uris))
+        sys.exit("Nothing was posted.")
+    url = web_url(who, uris[0])
+    social.record("bluesky", name, draft, uris, url)
+    print("Recorded in data/social.toml: %s" % url)
+    if social.stage_of(path) in ("drafts", "queue"):
+        social.set_meta(path, {"posted": datetime.date.today().isoformat(), "url": url})
+        print("Moved to %s." % os.path.relpath(social.move(path, "posted"), social.SOCIAL_DIR))
+
+
+def web_url(who, uri):
+    return "https://bsky.app/profile/%s/post/%s" % (who, uri.rsplit("/", 1)[-1])
+
+
+if __name__ == "__main__":
+    main()

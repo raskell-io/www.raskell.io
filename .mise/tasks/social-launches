@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+#MISE description="Published pages and where they were posted: mise run social-launches [--days N] [--json]"
+"""
+Lists the articles, notes, talks, and datasets published in the last N days (default 14), with the channels
+data/social.toml says each went out on. The daily workflow in the context repository reads --json and opens a
+launch issue there for each new page, with a checklist per channel; this is the same view by hand.
+
+    mise run social-launches
+    mise run social-launches --days 60
+    mise run social-launches --json
+"""
+import datetime
+import glob
+import importlib.machinery
+import importlib.util
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_loader = importlib.machinery.SourceFileLoader("social_check", os.path.join(HERE, "social-check"))
+_spec = importlib.util.spec_from_loader("social_check", _loader)
+social = importlib.util.module_from_spec(_spec)
+_loader.exec_module(social)
+
+SECTIONS = {"articles": "article", "notes": "note", "talks": "talk", "data": "dataset"}
+
+
+def pages(since):
+    out = []
+    for section, kind in SECTIONS.items():
+        for f in glob.glob(os.path.join(social.ROOT, "content", section, "*.md")):
+            name = os.path.basename(f)
+            if name.startswith("_") or re.search(r"\.[a-z]{2}\.md$", name):
+                continue
+            text = open(f, encoding="utf-8").read()
+            if re.search(r"^draft\s*=\s*true", text, re.M):
+                continue
+            d = re.search(r"^date\s*=\s*(\d{4}-\d{2}-\d{2})", text, re.M)
+            if not d or d.group(1) < since:
+                continue
+            title = re.search(r'^title\s*=\s*"((?:[^"\\]|\\.)*)"', text, re.M)
+            page = "%s/%s" % (section, name[:-3])
+            review = bool(re.search(r'^review\s*=\s*"', text, re.M))
+            out.append({"page": page, "kind": "review" if review else kind, "date": d.group(1),
+                        "title": title.group(1).replace('\\"', '"') if title else page,
+                        "url": "%s/%s/" % (social.SITE, page)})
+    return sorted(out, key=lambda p: p["date"])
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a]
+    days = int(args[args.index("--days") + 1]) if "--days" in args else 14
+    since = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+    posted = {}
+    for e in social.log_entries():
+        if e.get("page"):
+            posted.setdefault(e["page"], {})[e["channel"]] = e.get("url", "")
+    found = pages(since)
+    for p in found:
+        p["posted"] = {ch: posted.get(p["page"], {}).get(ch) for ch in ("x", "bluesky", "linkedin")}
+    if "--json" in args:
+        print(json.dumps(found, indent=2, ensure_ascii=False))
+        return
+    for p in found:
+        marks = " ".join("%s:%s" % (ch, "yes" if url else "-") for ch, url in p["posted"].items())
+        print("%s  %-8s %-55s %s" % (p["date"], p["kind"], p["page"][:55], marks))
+    print("social-launches: %d pages since %s (LinkedIn is logged by hand, so it shows '-' unless recorded)" % (len(found), since))
+
+
+if __name__ == "__main__":
+    main()
