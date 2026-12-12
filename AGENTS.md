@@ -433,6 +433,12 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - A post on X goes in `{% x_post(name="...", handle="...", url="...", date="YYYY-MM-DDTHH:MM:00", views="...") %} ... {% end %}`,
   its text copied exactly: drawn as X shows it, nothing loaded from X. `more = true` for a post quoted in part. Say in the
   prose what the post is (a rumour, a claim, an announcement); quoting it is not vouching for it.
+- Pictures that should show their colours on request: `{% graded_figure(src="a.avif, b.avif", alt="A | B", grid=true) %}caption{% end %}`
+  (paths under `static/`; `grid` lays them out three across, each cropped to 4:3; `narrow` keeps one tall picture small). Each
+  picture sits in a grade and shows its own colours on hover. The grade is the theme's tritone, or the page's own with
+  `grade = "aqua"` under `[extra]` (`templates/partials/grades/`, one branch per grade in `body_end.html`). Colour
+  swatches after a name: `{{ palette(name="Y2K", colors="#c8d0d8 #8fb3d9") }}`. The Markdown copy turns the figure into
+  images and its caption, and writes the palette's codes out.
 - A small round portrait in front of a person's name: `{{ portrait(name="C. G. Jung") }}**C. G. Jung.**`. The picture is
   `static/images/people/<slug of the name>.avif` (80x80, cropped to the face, no metadata; the folder is `portraits`
   under `[extra.seijaku]`); without one the circle carries the initials. It sits in the tritone and shows its colours

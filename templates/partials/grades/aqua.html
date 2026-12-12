@@ -1,0 +1,13 @@
+{#- The aqua grade (#page-grade), for pages that set grade = "aqua" under [extra]: a tritone from deep sea navy
+    through sea blue and aqua to pearl white, after the Dreamcast and GameCube sea and Frutiger Aero. Same build as
+    the theme's #seijaku-grade: Rec. 709 luma, then each channel through a four-stop table. -#}
+<svg class="pagehead__cover-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="page-grade" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues=".024 .122 .498 .957"/>
+      <feFuncG type="table" tableValues=".141 .498 .839 .984"/>
+      <feFuncB type="table" tableValues=".227 .659 .878 .992"/>
+    </feComponentTransfer>
+  </filter>
+</svg>

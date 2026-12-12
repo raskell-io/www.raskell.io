@@ -5,6 +5,9 @@
 {%- if section is defined and (section.path == "/" or section.path == lang_home) %}
 <script src="{{ get_url(path='js/split-flap.js', cachebust=true) | safe }}" defer></script>
 {%- endif %}
+{#- A page may set its own picture grade: grade = "aqua" under [extra] includes partials/grades/aqua.html (one branch per grade, since Tera includes take a fixed path), the
+    filter #page-grade that graded figures on that page use instead of the theme's tritone. -#}
+{%- if page is defined and page.extra.grade is defined and page.extra.grade == "aqua" %}{% include "partials/grades/aqua.html" %}{% endif %}
 {#- WebMCP tools for in-browser agents; the bundle loads only when a model context exists. -#}
 <script>(function(){if(!(document.modelContext||navigator.modelContext)){return}var s=document.createElement("script");s.src={{ get_url(path='js/webmcp.js', cachebust=true) | json_encode | safe }};s.async=true;document.head.appendChild(s)})();</script>
 {#- The companion: the tanuki in its robot disguise, bottom right on every page (static/js/companion.js). It comes out

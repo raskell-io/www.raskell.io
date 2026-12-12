@@ -5,13 +5,13 @@ description = "I was raised to become an artist and became a computer person ins
 draft = true
 
 [taxonomies]
-tags = ["design", "typography", "art-history", "architecture", "game-design", "basel", "knowledge-management"]
+tags = ["design", "typography", "art-history", "architecture", "game-design", "soundscapes", "basel", "knowledge-management"]
 categories = ["self-portrait"]
 
 [extra]
 author = "Raffael"
 reads = ["die-geschichte-der-kunst"]
-people = ["E. H. Gombrich", "Albrecht Dürer"]
+people = ["E. H. Gombrich", "Albrecht Dürer", "M. C. Escher"]
 
 [[extra.revisions]]
 date = 2026-12-12
@@ -20,15 +20,13 @@ note = "Written: the artist I was expected to become, what the talent turned int
 
 Most people who meet me now see someone sociable, introspective, analytical, and a computer person through and through. As a child I was the one everyone expected to become an artist. I think in space, and I had a knack for putting ideas and stories on paper with care for how they look. Paint, pencil, chalk, watercolour: whatever I was handed, I was good with it. The talent never left. It went quiet, and it still hums under everything else I do.
 
-<!-- TODO (Raffael): who expected you to become an artist, and at what age? Was there a moment you chose computers, or did it drift? -->
+It started with my aunt. She is an artist, one who has sold her work and lived from it, and she has run her own art school for many years. She believed in me early, and every birthday and every Christmas brought something from her to draw or paint with. She also gave me *The Magic of M. C. Escher*, and that book stayed with me more than almost any other: the tessellations, the staircase that climbs forever, the two hands drawing each other. Later the belief spread to my mother and my siblings, to every art teacher I had at school, and to my friends there.
 
 ## What it turned into {#design}
 
 My curiosity for art moved towards practical use, into what people now call design. I care about web design and typography, and I draw: charts, diagrams, the shape of an idea. In a meeting on a shared screen I open Excalidraw, in a room I go to the whiteboard, and within a few minutes there is a picture everyone can point at. I can get an idea down on paper faster by drawing it than by writing it, and in every team I have worked in, that is what I became known for.
 
-On the side there is music. I produce as an amateur in Ableton, mostly ambient and downtempo techno, which is design too: space, texture, and restraint, arranged in time instead of on a page.
-
-<!-- TODO (Raffael): one track, a link, or a line on what you listen to while you make it? -->
+On the side there is music, though I do not think I am musically gifted. As a teenager music was part of who I was. Now what I love is soundscapes: ambient, downtempo, dub techno, music made in the aesthetic of a video game or a scene, and recordings of nothing but nature. I want music that takes me to another place, another time, or another reality, and I will admit that it is a kind of escapism. Most of it comes from independent artists on YouTube, SoundCloud, Mixcloud, and Bandcamp, and much of it travels with a whole aesthetic of its own, pictures and moods that belong to the sound. Now and then I make some myself, as an amateur in Ableton, which is design too: space, texture, and restraint, arranged in time instead of on a page.
 
 ## Gombrich {#gombrich}
 
@@ -83,8 +81,6 @@ I see art as the highest expression of human genius. Everything humans make is a
 </figure>
 
 I also think art will be the last occupation of our species. Once AI and robots take over the mundane and tedious labour, and with it much of the supervising and the engineering, what remains for people is to make things for each other. Art is what connects us to other people: cooking a good meal, decorating a home, wearing a scent someone will remember, sculpting shapes and beings that inspire, and bringing new beings into the world, by birth or by engineering. None of that becomes less human when machines do the rest. I think it becomes the point.
-
-<!-- TODO (Raffael): a closing line of your own, and, if you like, one of your drawings or paintings for the page. -->
 
 ## References
 
