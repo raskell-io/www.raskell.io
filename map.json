@@ -2,12 +2,12 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-12T15:25:32+00:00",
+ "generated": "2026-12-12T15:41:04+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 746,
-  "links": 3538,
+  "nodes": 748,
+  "links": 3540,
   "kinds": {
    "article": 67,
    "note": 105,
@@ -18,7 +18,7 @@
    "category": 2,
    "project": 32,
    "work": 179,
-   "author": 77,
+   "author": 79,
    "photo": 19,
    "radar": 38,
    "hub": 6
@@ -30,6 +30,8 @@
    "first_used_in": 19,
    "part_of": 15,
    "in_category": 21,
+   "portrays": 1,
+   "mascot_of": 1,
    "links_to": 546,
    "mentions": 165,
    "in_group": 35,
@@ -62,7 +64,9 @@
   "names": "a page names a person (extra.people), who appears as an author node",
   "illustrates": "a photo from the gallery illustrates a page",
   "evidence": "an entry of the technology radar rests on a page",
-  "depicts": "a photo from the gallery shows a work from the reading log"
+  "depicts": "a photo from the gallery shows a work from the reading log",
+  "portrays": "a category of pages portrays a person (the self-portrait notes, the author)",
+  "mascot_of": "a mascot belongs to a person or a site"
  },
  "nodes": [
   {
@@ -4521,7 +4525,8 @@
    "url": "https://raskell.io/categories/self-portrait/",
    "meta": "12 entries",
    "description": "Pages in which I describe myself rather than my work: where I feel at home, what I use, the people and languages that shaped me, the games, films, and novels I rate above all others. Unlike other notes, I keep them up to date.",
-   "degree": 12
+   "image": "https://raskell.io/images/raskell-icon.avif",
+   "degree": 13
   },
   {
    "id": "p:archipelag-io",
@@ -8040,6 +8045,35 @@
    "peer": true,
    "feed": "https://www.ralfepoisson.com/index.php/feed/",
    "degree": 4
+  },
+  {
+   "id": "u:raffael-schneider",
+   "kind": "author",
+   "label": "Raffael Schneider",
+   "url": "https://raskell.io/about/",
+   "meta": "The author of Raskell",
+   "description": "I write Raskell (raskell.io), this site: an AI Architect in Basel who builds automation-first platforms, edge systems, and developer tooling, and reads widely outside them.",
+   "works": 0,
+   "image": "https://raskell.io/images/people/raffael-schneider.avif",
+   "role": "Author",
+   "aliases": [
+    "Raskell",
+    "raskell.io",
+    "Raffael"
+   ],
+   "degree": 2
+  },
+  {
+   "id": "u:raskell-tanuki",
+   "kind": "author",
+   "label": "The tanuki",
+   "url": "https://raskell.io/mascot/",
+   "meta": "The rascal in raskell",
+   "description": "A tanuki, the Japanese raccoon dog: a shapeshifter and trickster in folklore, and the face in this site's mark.",
+   "works": 0,
+   "image": "https://raskell.io/images/people/raskell-tanuki.avif",
+   "role": "Mascot",
+   "degree": 1
   },
   {
    "id": "g:agentic-days-foyer",
@@ -15403,6 +15437,16 @@
    "source": "a:/notes/goat-games/",
    "target": "c:self-portrait",
    "rel": "in_category"
+  },
+  {
+   "source": "c:self-portrait",
+   "target": "u:raffael-schneider",
+   "rel": "portrays"
+  },
+  {
+   "source": "u:raskell-tanuki",
+   "target": "u:raffael-schneider",
+   "rel": "mascot_of"
   },
   {
    "source": "a:/articles/hire-the-harness-write-the-job/",

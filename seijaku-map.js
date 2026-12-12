@@ -120,7 +120,7 @@ function mount(fig, data, opts) {
     while (stack.length) { var id = stack.pop(); (up[id] || []).forEach(function (p) { if (!held[p]) { held[p] = true; stack.push(p); } }); }
     allNodes.forEach(function (n) { if (n.kind === "tag") { n.core = !!held[n.id]; } });
     // A person shows with the writing when one of their works does, or when a page names them (extra.people).
-    allNodes.forEach(function (n) { if (n.kind === "author") { n.core = !!n.peer || (nb[n.id] || []).some(function (m) { return (m.kind === "work" && m.core) || page(m); }); } });
+    allNodes.forEach(function (n) { if (n.kind === "author") { n.core = !!n.peer || !!n.role || (nb[n.id] || []).some(function (m) { return (m.kind === "work" && m.core) || page(m); }); } });
   })();
   // Domains pull their own: each node has a home among the root topics (a topic: the roots above it; anything else:
   // the roots most of its topics sit under), and every home with a few nodes gets an anchor on a ring. Neighbouring
@@ -422,7 +422,7 @@ function mount(fig, data, opts) {
     if (how !== "pop") { remember(n); }
     if (!card) { draw(); return; }
     if (!n) { card.hidden = true; draw(); return; }
-    card.querySelector(".map__card-kind").textContent = (n.kind === "hub" && n.of === "work" ? T("Shelf") : n.peer ? T("Peer") : KIND_NAME[n.kind]) + (n.meta && n.kind !== "project" && n.kind !== "hub" ? " · " + n.meta : "") + " · " + fill(n.deg === 1 ? "{n} link" : "{n} links", { n: n.deg });
+    card.querySelector(".map__card-kind").textContent = (n.kind === "hub" && n.of === "work" ? T("Shelf") : n.role ? T(n.role) : n.peer ? T("Peer") : KIND_NAME[n.kind]) + (n.meta && n.kind !== "project" && n.kind !== "hub" ? " · " + n.meta : "") + " · " + fill(n.deg === 1 ? "{n} link" : "{n} links", { n: n.deg });
     card.querySelector(".map__card-title").textContent = n.label;
     var desc = card.querySelector(".map__card-desc");
     desc.textContent = n.desc || ""; desc.hidden = !n.desc;
@@ -636,7 +636,7 @@ function mount(fig, data, opts) {
         li.id = "map-find-" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", i === cur ? "true" : "false");
         li.setAttribute("data-k", n.kind);
         var t = document.createElement("span"); t.textContent = n.label;
-        var k = document.createElement("small"); k.textContent = (n.peer ? T("Peer") : KIND_NAME[n.kind]) || "";
+        var k = document.createElement("small"); k.textContent = (n.role ? T(n.role) : n.peer ? T("Peer") : KIND_NAME[n.kind]) || "";
         li.appendChild(t); li.appendChild(k);
         li.addEventListener("mousedown", function (e) { e.preventDefault(); pick(i); });
         list.appendChild(li);
@@ -654,8 +654,10 @@ function mount(fig, data, opts) {
       var q = norm(input.value.trim()); cur = -1;
       if (!q) { hits = []; show(); return; }
       var word = new RegExp("(^|[\\s\\-(:\"'·,./])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-      hits = allNodes.filter(function (n) { return n.kind !== "hub" && norm(n.label).indexOf(q) >= 0; })
-        .map(function (n) { var l = norm(n.label); return { n: n, s: (l.indexOf(q) === 0 ? 3 : word.test(l) ? 2 : 1) * 1000 + Math.min(n.deg || 0, 999) }; })
+      // A node matches by its label, or by one of its aliases (a name it also goes by), which ranks just below.
+      var names = function (n) { return [n.label].concat(n.aliases || []).map(norm); };
+      hits = allNodes.filter(function (n) { return n.kind !== "hub" && names(n).some(function (l) { return l.indexOf(q) >= 0; }); })
+        .map(function (n) { var best = 0; names(n).forEach(function (l, i) { var s = l.indexOf(q) === 0 ? 3 : word.test(l) ? 2 : l.indexOf(q) >= 0 ? 1 : 0; if (i > 0 && s) { s -= 0.5; } if (s > best) { best = s; } }); return { n: n, s: best * 1000 + Math.min(n.deg || 0, 999) }; })
         .sort(function (a, b) { return b.s - a.s; }).slice(0, 8).map(function (x) { return x.n; });
       show();
     });
