@@ -104,7 +104,8 @@ window.RaskellLandscape = function (room) {
   stage.addEventListener("pointerdown", event => {
     if (!event.isPrimary) { endDrag(); return; }
     blockClick = false;
-    if (!active || !camera?.travel || event.button !== 0 || event.target.closest(".clearing__speech")) return;
+    if (!active || !camera?.travel || event.button !== 0 || animal.hasPointerCapture(event.pointerId) ||
+        event.target.closest(".clearing__speech")) return;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, moving: false };
   });
   stage.addEventListener("pointermove", event => {
