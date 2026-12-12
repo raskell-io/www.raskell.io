@@ -11,7 +11,7 @@ The topic vocabulary in data/tags.toml is the source of truth for tags. This rep
     metadata, or an unknown topic, page, or work (an error).
   - the radar (data/radar.toml): fields, sectors, rings, topics, evidence, and moves (an error); once its page is
     published also a missing take or evidence, an open question, or more than ten blips in a sector.
-  - peers (data/peers.toml): id, name, url (https), kind (garden, blog, site), topics from the vocabulary, a note,
+  - peers (data/peers.toml): id, name, url (https), kind (garden, blog, site), topics from the vocabulary,
     known XFN values, a unique id (an error); a note still starting with TODO on an entry that is not a draft
     (an error).
 Exit status 1 when there is an error, so CI or a pre-commit hook can use it.
@@ -184,7 +184,7 @@ if os.path.exists("data/peers.toml"):
         m = re.search(r"^topics\s*=\s*\[(.*?)\]", block, re.M)
         for tg in re.findall(r'"([^"]+)"', m.group(1)) if m else []:
             used.setdefault(tg, []).append("data/peers.toml (%s)" % qid)
-        problems = ["missing %s" % k for k in ("id", "name", "url", "kind", "note") if not field(k)]
+        problems = ["missing %s" % k for k in ("id", "name", "url", "kind") if not field(k)]
         if not m:
             problems.append("missing topics")
         if field("url") and not field("url").startswith("https://"):
