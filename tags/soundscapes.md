@@ -1,0 +1,19 @@
+---
+title: "Soundscapes"
+kind: topic
+topic_kind: concept
+url: https://raskell.io/tags#soundscapes
+graph_id: t:soundscapes
+broader: [aesthetics, escapism]
+source: https://raskell.io/map.json
+license: https://creativecommons.org/licenses/by/4.0/
+---
+
+# Soundscapes
+
+Music and sound made to put the listener in a place: ambient, downtempo, and game soundtracks, often over a looping scene from a game or an imagined landscape.
+
+## Broader topics
+
+- [Aesthetics](https://raskell.io/tags/aesthetics.md): A named look and mood shared by a community: colours, materials, places, music, and the feeling they add up to, as the internet catalogues them, from Y2K and Frutiger Aero to Solarpunk.
+- [Escapism](https://raskell.io/tags/escapism.md): Stepping out of your own days into another world, as rest that sends you back renewed or as a way never to come back.

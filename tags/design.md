@@ -5,7 +5,7 @@ topic_kind: domain
 url: https://raskell.io/tags/design/
 graph_id: t:design
 broader: [culture]
-narrower: [typography]
+narrower: [aesthetics, typography]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -20,6 +20,7 @@ How things are shaped for people: visual and interface design, layout, colour an
 
 ## Narrower topics
 
+- [Aesthetics](https://raskell.io/tags/aesthetics.md): A named look and mood shared by a community: colours, materials, places, music, and the feeling they add up to, as the internet catalogues them, from Y2K and Frutiger Aero to Solarpunk.
 - [Typography](https://raskell.io/tags/typography.md): Letters set for reading: typefaces and their history, type design, and how a page, a terminal, or an interface is set.
 
 ## Notes

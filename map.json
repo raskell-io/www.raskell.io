@@ -2,18 +2,18 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-12T19:07:01+00:00",
+ "generated": "2026-12-12T19:13:19+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 750,
-  "links": 3545,
+  "nodes": 752,
+  "links": 3549,
   "kinds": {
    "article": 67,
    "note": 105,
    "talk": 1,
    "dataset": 2,
-   "tag": 218,
+   "tag": 220,
    "series": 2,
    "category": 2,
    "project": 32,
@@ -25,7 +25,7 @@
   },
   "relations": {
    "about": 2025,
-   "broader": 325,
+   "broader": 329,
    "defined_in": 9,
    "first_used_in": 19,
    "part_of": 15,
@@ -2663,7 +2663,7 @@
    "description": "How things are shaped for people: visual and interface design, layout, colour and form, and the decisions behind a page, a product, or a mark.",
    "topic_kind": "domain",
    "pages": 1,
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "t:determinism",
@@ -2842,7 +2842,7 @@
    "description": "Stepping out of your own days into another world, as rest that sends you back renewed or as a way never to come back.",
    "topic_kind": "concept",
    "pages": 1,
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "t:ethics",
@@ -3261,7 +3261,7 @@
    "description": "What people make of the internet among themselves: forums and imageboards, memes, anonymous storytelling, and the subcultures that grow in them.",
    "topic_kind": "concept",
    "pages": 4,
-   "degree": 8
+   "degree": 9
   },
   {
    "id": "t:isolation",
@@ -4384,6 +4384,17 @@
    "degree": 6
   },
   {
+   "id": "t:aesthetics",
+   "kind": "tag",
+   "label": "Aesthetics",
+   "url": "https://raskell.io/tags#aesthetics",
+   "meta": "Concept · no pages yet",
+   "description": "A named look and mood shared by a community: colours, materials, places, music, and the feeling they add up to, as the internet catalogues them, from Y2K and Frutiger Aero to Solarpunk.",
+   "topic_kind": "concept",
+   "pages": 0,
+   "degree": 3
+  },
+  {
    "id": "t:anarchism",
    "kind": "tag",
    "label": "Anarchism",
@@ -4481,6 +4492,17 @@
    "topic_kind": "concept",
    "pages": 0,
    "degree": 6
+  },
+  {
+   "id": "t:soundscapes",
+   "kind": "tag",
+   "label": "Soundscapes",
+   "url": "https://raskell.io/tags#soundscapes",
+   "meta": "Concept · no pages yet",
+   "description": "Music and sound made to put the listener in a place: ambient, downtempo, and game soundtracks, often over a looping scene from a game or an imagined landscape.",
+   "topic_kind": "concept",
+   "pages": 0,
+   "degree": 2
   },
   {
    "id": "t:theology",
@@ -15066,6 +15088,16 @@
    "rel": "broader"
   },
   {
+   "source": "t:aesthetics",
+   "target": "t:design",
+   "rel": "broader"
+  },
+  {
+   "source": "t:aesthetics",
+   "target": "t:internet-culture",
+   "rel": "broader"
+  },
+  {
    "source": "t:anarchism",
    "target": "t:social-reform",
    "rel": "broader"
@@ -15133,6 +15165,16 @@
   {
    "source": "t:pandemics",
    "target": "t:risk",
+   "rel": "broader"
+  },
+  {
+   "source": "t:soundscapes",
+   "target": "t:aesthetics",
+   "rel": "broader"
+  },
+  {
+   "source": "t:soundscapes",
+   "target": "t:escapism",
    "rel": "broader"
   },
   {

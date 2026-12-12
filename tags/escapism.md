@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/escapism/
 graph_id: t:escapism
 broader: [psychology, attention-economy]
+narrower: [soundscapes]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,10 @@ Stepping out of your own days into another world, as rest that sends you back re
 
 - [Psychology](https://raskell.io/tags/psychology.md): How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.
 - [Attention economy](https://raskell.io/tags/attention-economy.md): Platforms that sell attention and optimise for engagement, what that does to the web and to discourse, and the intention economy proposed in its place.
+
+## Narrower topics
+
+- [Soundscapes](https://raskell.io/tags/soundscapes.md): Music and sound made to put the listener in a place: ambient, downtempo, and game soundtracks, often over a looping scene from a game or an imagined landscape.
 
 ## Articles
 

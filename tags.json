@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-12T19:07:01+00:00",
+ "generated": "2026-12-12T19:13:19+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. A topic that is a term carries `term`: its origin (coined here, sharpened here, or adopted), who named it, other names, its first use on the site, and the page that explains it. The terms alone, with their history, are listed at https://raskell.io/lexicon/. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -78,6 +78,23 @@
     "article": 1,
     "work": 2
    }
+  },
+  {
+   "slug": "aesthetics",
+   "id": "t:aesthetics",
+   "name": "Aesthetics",
+   "kind": "concept",
+   "description": "A named look and mood shared by a community: colours, materials, places, music, and the feeling they add up to, as the internet catalogues them, from Y2K and Frutiger Aero to Solarpunk.",
+   "url": "https://raskell.io/tags#aesthetics",
+   "markdown": "https://raskell.io/tags/aesthetics.md",
+   "broader": [
+    "design",
+    "internet-culture"
+   ],
+   "narrower": [
+    "soundscapes"
+   ],
+   "filed": {}
   },
   {
    "slug": "agent-experience",
@@ -1134,6 +1151,7 @@
     "culture"
    ],
    "narrower": [
+    "aesthetics",
     "typography"
    ],
    "filed": {
@@ -1505,7 +1523,9 @@
     "psychology",
     "attention-economy"
    ],
-   "narrower": [],
+   "narrower": [
+    "soundscapes"
+   ],
    "filed": {
     "article": 1,
     "work": 1
@@ -2356,7 +2376,9 @@
     "open-web",
     "culture"
    ],
-   "narrower": [],
+   "narrower": [
+    "aesthetics"
+   ],
    "filed": {
     "note": 3,
     "article": 1,
@@ -4034,6 +4056,21 @@
     "project": 1,
     "work": 8
    }
+  },
+  {
+   "slug": "soundscapes",
+   "id": "t:soundscapes",
+   "name": "Soundscapes",
+   "kind": "concept",
+   "description": "Music and sound made to put the listener in a place: ambient, downtempo, and game soundtracks, often over a looping scene from a game or an imagined landscape.",
+   "url": "https://raskell.io/tags#soundscapes",
+   "markdown": "https://raskell.io/tags/soundscapes.md",
+   "broader": [
+    "aesthetics",
+    "escapism"
+   ],
+   "narrower": [],
+   "filed": {}
   },
   {
    "slug": "sovereignty",

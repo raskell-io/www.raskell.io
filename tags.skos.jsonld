@@ -292,6 +292,55 @@
    }
   },
   {
+   "@id": "https://raskell.io/tags#aesthetics",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Aesthetics",
+     "@language": "en"
+    },
+    {
+     "@value": "美学风格",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "미학 스타일",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "aesthetics",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A named look and mood shared by a community: colours, materials, places, music, and the feeling they add up to, as the internet catalogues them, from Y2K and Frutiger Aero to Solarpunk.",
+     "@language": "en"
+    },
+    {
+     "@value": "一个社群共有的、有名字的外观与氛围：颜色、材质、地点、音乐，以及它们合起来的感觉，正如互联网对它们的编目，从 Y2K、Frutiger Aero 到 Solarpunk。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "한 공동체가 함께 쓰는, 이름이 붙은 외양과 분위기입니다. 색, 재질, 장소, 음악, 그리고 그것들이 모여 만드는 느낌을 인터넷이 정리한 대로 다루며, Y2K와 Frutiger Aero부터 Solarpunk까지 포함합니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/design/"
+    },
+    {
+     "@id": "https://raskell.io/tags/internet-culture/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/soundscapes/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/agent-experience/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -2754,6 +2803,9 @@
    ],
    "skos:narrower": [
     {
+     "@id": "https://raskell.io/tags/aesthetics/"
+    },
+    {
      "@id": "https://raskell.io/tags/typography/"
     }
    ]
@@ -3578,6 +3630,11 @@
     },
     {
      "@id": "https://raskell.io/tags/attention-economy/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/soundscapes/"
     }
    ]
   },
@@ -5569,6 +5626,11 @@
     },
     {
      "@id": "https://raskell.io/tags/culture/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/aesthetics/"
     }
    ]
   },
@@ -9445,6 +9507,50 @@
     },
     {
      "@id": "https://raskell.io/tags/utopias/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#soundscapes",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Soundscapes",
+     "@language": "en"
+    },
+    {
+     "@value": "声景",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사운드스케이프",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "soundscapes",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Music and sound made to put the listener in a place: ambient, downtempo, and game soundtracks, often over a looping scene from a game or an imagined landscape.",
+     "@language": "en"
+    },
+    {
+     "@value": "为了把听者放进某个地方而做的音乐与声音：氛围音乐、缓拍电子乐和游戏原声，常常配上一段来自游戏或想象中风景的循环画面。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "듣는 사람을 어떤 장소에 데려다 놓기 위해 만든 음악과 소리입니다. 앰비언트, 다운템포, 게임 사운드트랙을 다루며, 흔히 게임이나 상상 속 풍경의 반복되는 장면과 함께 나옵니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/aesthetics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/escapism/"
     }
    ]
   },

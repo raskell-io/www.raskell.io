@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/internet-culture/
 graph_id: t:internet-culture
 broader: [open-web, culture]
+narrower: [aesthetics]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,10 @@ What people make of the internet among themselves: forums and imageboards, memes
 
 - [The open web](https://raskell.io/tags/open-web.md): The web as a commons: open protocols, small independent sites, and publishing outside the platforms.
 - [Culture](https://raskell.io/tags/culture.md): The stories, games, films, books, and images people live with, what they make of them, and what those make of people.
+
+## Narrower topics
+
+- [Aesthetics](https://raskell.io/tags/aesthetics.md): A named look and mood shared by a community: colours, materials, places, music, and the feeling they add up to, as the internet catalogues them, from Y2K and Frutiger Aero to Solarpunk.
 
 ## Articles
 
