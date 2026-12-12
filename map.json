@@ -2,12 +2,12 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-11T20:26:05+00:00",
+ "generated": "2026-12-12T07:34:01+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 688,
-  "links": 3394,
+  "nodes": 694,
+  "links": 3409,
   "kinds": {
    "article": 67,
    "note": 102,
@@ -19,12 +19,12 @@
    "project": 32,
    "work": 179,
    "author": 46,
-   "photo": 13,
+   "photo": 19,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 2011,
+   "about": 2020,
    "broader": 275,
    "part_of": 15,
    "in_category": 9,
@@ -37,7 +37,7 @@
    "reviews": 9,
    "discusses": 148,
    "cites": 5,
-   "illustrates": 13,
+   "illustrates": 19,
    "depicts": 2,
    "evidence": 45
   }
@@ -745,12 +745,12 @@
    "kind": "article",
    "label": "Notes from RSAC 2026",
    "url": "https://raskell.io/articles/notes-from-rsac-2026/",
-   "meta": "2026-04-09 · 23 min",
+   "meta": "2026-04-09 · 24 min",
    "description": "Third time at RSA Conference, first time as a speaker. What I saw, what I heard, and what I am still processing.",
    "date": "2026-04-09",
-   "minutes": 23,
+   "minutes": 24,
    "markdown": "https://raskell.io/articles/notes-from-rsac-2026.md",
-   "degree": 17
+   "degree": 23
   },
   {
    "id": "a:/articles/what-zentinel-is-really-optimizing-for/",
@@ -2216,7 +2216,7 @@
    "description": "Security under production pressure: adversarial input, signal versus noise, and controls that operators can live with.",
    "topic_kind": "domain",
    "pages": 10,
-   "degree": 24
+   "degree": 26
   },
   {
    "id": "t:arcanist",
@@ -2381,7 +2381,7 @@
    "description": "How cities are planned and how they actually grow: Jerusalem over three thousand years, Brasilia drawn on paper, and the rational city the web was designed against.",
    "topic_kind": "concept",
    "pages": 2,
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "t:commons",
@@ -3778,7 +3778,7 @@
    "description": "Notes in which I describe myself rather than my work: where I feel at home, what I am in the models of personality, and the games and films I rate above all others.",
    "topic_kind": "site",
    "pages": 18,
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "t:semiconductors",
@@ -4020,7 +4020,7 @@
    "description": "America's place in technology and power: where the frontier labs and chips are, its founding ideas, and its race with China.",
    "topic_kind": "concept",
    "pages": 4,
-   "degree": 16
+   "degree": 20
   },
   {
    "id": "t:utopias",
@@ -4042,7 +4042,7 @@
    "description": "Web application firewalls, rule tuning, traffic replay, and inspecting requests without drowning operators.",
    "topic_kind": "concept",
    "pages": 4,
-   "degree": 8
+   "degree": 9
   },
   {
    "id": "t:webassembly",
@@ -7655,6 +7655,78 @@
    "image": "https://raskell.io/basel-rhine-morning.avif",
    "taken": "2026-11",
    "place": "Basel",
+   "degree": 3
+  },
+  {
+   "id": "g:rsac-2026-talk",
+   "kind": "photo",
+   "label": "Milan Duric and me with our RSAC speaker badges, in front of a screen …",
+   "url": "https://raskell.io/gallery/#rsac-2026-talk",
+   "meta": "San Francisco · March 2026",
+   "description": "Milan Duric and me, both with speaker badges, at RSAC 2026, where we presented a self-learning WAF on Wednesday morning, 25 March.",
+   "image": "https://raskell.io/rsac-2026-talk.avif",
+   "taken": "2026-03",
+   "place": "San Francisco",
+   "degree": 3
+  },
+  {
+   "id": "g:rsac-2026-keynote",
+   "kind": "photo",
+   "label": "The main stage of RSAC 2026 with five empty armchairs and a moderator …",
+   "url": "https://raskell.io/gallery/#rsac-2026-keynote",
+   "meta": "San Francisco · March 2026",
+   "description": "The stage set for “The Five Most Dangerous New Attacks” at RSAC 2026: five chairs and one moderator.",
+   "image": "https://raskell.io/rsac-2026-keynote.avif",
+   "taken": "2026-03",
+   "place": "San Francisco",
+   "degree": 2
+  },
+  {
+   "id": "g:rsac-2026-bay-ferry",
+   "kind": "photo",
+   "label": "The stern of a ferry on San Francisco Bay, an American flag in the win…",
+   "url": "https://raskell.io/gallery/#rsac-2026-bay-ferry",
+   "meta": "San Francisco · March 2026",
+   "description": "On the ferry across San Francisco Bay, the week of RSAC.",
+   "image": "https://raskell.io/gallery/rsac-2026-bay-ferry.avif",
+   "taken": "2026-03",
+   "place": "San Francisco",
+   "degree": 2
+  },
+  {
+   "id": "g:rsac-2026-strip",
+   "kind": "photo",
+   "label": "The Las Vegas Strip at night, lit hotel fronts and screens above six l…",
+   "url": "https://raskell.io/gallery/#rsac-2026-strip",
+   "meta": "Las Vegas · April 2026",
+   "description": "The Strip on Easter weekend, with New York-New York on the left: the decompression after the conference.",
+   "image": "https://raskell.io/rsac-2026-strip.avif",
+   "taken": "2026-04",
+   "place": "Las Vegas",
+   "degree": 3
+  },
+  {
+   "id": "g:rsac-2026-colorado-river",
+   "kind": "photo",
+   "label": "The Grand Canyon from its rim, layered cliffs falling to the Colorado …",
+   "url": "https://raskell.io/gallery/#rsac-2026-colorado-river",
+   "meta": "Grand Canyon · April 2026",
+   "description": "The Colorado River, far below the rim of the Grand Canyon.",
+   "image": "https://raskell.io/gallery/rsac-2026-colorado-river.avif",
+   "taken": "2026-04",
+   "place": "Grand Canyon",
+   "degree": 2
+  },
+  {
+   "id": "g:rsac-2026-grand-canyon",
+   "kind": "photo",
+   "label": "Me at a glass railing on the edge of the Grand Canyon, one hand on my …",
+   "url": "https://raskell.io/gallery/#rsac-2026-grand-canyon",
+   "meta": "Grand Canyon · April 2026",
+   "description": "At the Grand Canyon, holding on to my hat.",
+   "image": "https://raskell.io/rsac-2026-grand-canyon.avif",
+   "taken": "2026-04",
+   "place": "Grand Canyon",
    "degree": 3
   },
   {
@@ -24322,6 +24394,81 @@
   {
    "source": "g:basel-rhine-morning",
    "target": "a:/notes/basel/",
+   "rel": "illustrates"
+  },
+  {
+   "source": "g:rsac-2026-talk",
+   "target": "t:applied-security",
+   "rel": "about"
+  },
+  {
+   "source": "g:rsac-2026-talk",
+   "target": "t:waf",
+   "rel": "about"
+  },
+  {
+   "source": "g:rsac-2026-talk",
+   "target": "a:/articles/notes-from-rsac-2026/",
+   "rel": "illustrates"
+  },
+  {
+   "source": "g:rsac-2026-keynote",
+   "target": "t:applied-security",
+   "rel": "about"
+  },
+  {
+   "source": "g:rsac-2026-keynote",
+   "target": "a:/articles/notes-from-rsac-2026/",
+   "rel": "illustrates"
+  },
+  {
+   "source": "g:rsac-2026-bay-ferry",
+   "target": "t:united-states",
+   "rel": "about"
+  },
+  {
+   "source": "g:rsac-2026-bay-ferry",
+   "target": "a:/articles/notes-from-rsac-2026/",
+   "rel": "illustrates"
+  },
+  {
+   "source": "g:rsac-2026-strip",
+   "target": "t:united-states",
+   "rel": "about"
+  },
+  {
+   "source": "g:rsac-2026-strip",
+   "target": "t:cities",
+   "rel": "about"
+  },
+  {
+   "source": "g:rsac-2026-strip",
+   "target": "a:/articles/notes-from-rsac-2026/",
+   "rel": "illustrates"
+  },
+  {
+   "source": "g:rsac-2026-colorado-river",
+   "target": "t:united-states",
+   "rel": "about"
+  },
+  {
+   "source": "g:rsac-2026-colorado-river",
+   "target": "a:/articles/notes-from-rsac-2026/",
+   "rel": "illustrates"
+  },
+  {
+   "source": "g:rsac-2026-grand-canyon",
+   "target": "t:self-portrait",
+   "rel": "about"
+  },
+  {
+   "source": "g:rsac-2026-grand-canyon",
+   "target": "t:united-states",
+   "rel": "about"
+  },
+  {
+   "source": "g:rsac-2026-grand-canyon",
+   "target": "a:/articles/notes-from-rsac-2026/",
    "rel": "illustrates"
   },
   {
