@@ -2,7 +2,6 @@
 title = "Digital garden"
 date = 2026-12-12
 description = "What a digital garden is, where the idea comes from, how this site practises it, and why gardens matter more once agents do the reading."
-draft = true
 
 [taxonomies]
 tags = ["digital-garden", "knowledge-management", "hypertext", "open-web", "external-memory", "meta"]
@@ -31,15 +30,21 @@ Reading those sources next to my own experience, I think four things separate a 
 
 On raskell.io the garden and the stream share one source. Every kind of content is written down once, in a register, and flows from there to its sinks: the page, the [map](@/map.md), the search index, the feeds, and the copies for machines. That is the principle in [Own the source, rent the sinks](@/notes/own-the-source-rent-the-sinks.md).
 
-The articles are the stream: finished pieces, each launched with a picture and a post. Everything else is the garden. [Notes](@/notes/notes-are-the-smallest-unit.md) are the smallest unit, from a paragraph to a page; reviews, the reading log, projects, photos, and datasets sit beside them. Topics are the paths between them, and every in-text link is an edge on the map. Some pages promise to stay current, and say when they last changed. The terms I use have their own page, the lexicon, where each one says whether I coined it, sharpened it, or, like this one, adopted it.
+The articles are the stream: finished pieces, each launched with a picture and a post. Everything else is the garden. [Notes](@/notes/notes-are-the-smallest-unit.md) are the smallest unit, from a paragraph to a page; reviews, the reading log, projects, photos, and datasets sit beside them. Every in-text link is an edge on the map.
+
+Three layers keep the garden in order, and each answers one question. The kind of a page (article, note, talk, dataset) is its shape: its template, its address, its feed. A category is its form of writing: [reviews](/categories/reviews/), and [self-portrait](/categories/self-portrait/), the pages in which I describe myself rather than my work. A topic is its subject, and topics are the paths through the garden. A form never becomes a topic: a topic that joins pages by how they are written rather than by what they discuss has drifted into a category.
+
+The self-portrait pages make a promise the others do not. They describe me as I am now, not as I was on the day they went up, so each one says when I last read it again, and a check on every build reminds me when one has gone a year without. The terms I use have their own page, the lexicon, where each one says whether I coined it, sharpened it, or, like this one, adopted it.
 
 ## Why it matters more now {#agents}
 
 When Caulfield gave his keynote, the reader of a garden was a person with a browser. Today more and more people meet a site through an assistant that reads it on their behalf, and an assistant reads a garden better than a stream. It does not scroll a feed; it follows links, reads definitions, and checks dates. A garden written for people turns out to be most of what an agent needs, if it adds three things: a definition that stands on its own, a date that says how current a page is, and a source for every fact. That is why the topics here are published as a vocabulary, why every page has a Markdown copy, and why the map is a file an agent can download.
 
+It is also why the garden exists at all. More people will meet my work through an assistant than on this site, and the assistant will say something about me either way. I would rather it say what I would say, from a source I keep: the argument of [Own the source, rent the sinks](@/notes/own-the-source-rent-the-sinks.md#vetted). That asks one more thing of the writing. Sourced facts and my opinions stay apart in the prose, so that a sentence lifted out by a machine cannot turn a thought of mine into a claim about the world.
+
 ## Where it falls short {#limits}
 
-A garden can go to seed. A page that promises to stay current and is not becomes worse than a dated post, because it carries the authority of being tended. The vocabulary drifts, too: a topic meant for an idea slowly turns into a bucket for pages written in the same mood. And the garden does not distribute itself. People still find new things in streams, which is why the articles here are launched and the notes are not.
+A garden can go to seed. A page that promises to stay current and is not becomes worse than a dated post, because it carries the authority of being tended. The vocabulary drifts, too: a topic meant for an idea slowly turns into a bucket for pages written in the same mood. A garden about a person is also a profile waiting to be assembled. The more these pages say about me, the easier it is for anyone, or any agent, to put the pieces together. That is partly the point, since I would rather the profile be assembled from what I wrote than guessed. But it means that what goes public is decided page by page, as a choice and not a habit. And the garden does not distribute itself. People still find new things in streams, which is why the articles here are launched and the notes are not.
 
 I do not have a cure for any of these. What I have is a few checks that run on every build, and the habit of reading old pages again.
 
