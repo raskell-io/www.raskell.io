@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+#MISE description="Cut the tanuki clearing's pixel font to the characters it shows in English, Chinese, and Korean"
+"""
+mise run clearing-font
+
+The clearing on /mascot/ sets its speech, pouch, and menu in Fusion Pixel (12 px, proportional, the zh-Hans build,
+which also carries Hangul), by TakWolf, under the SIL Open Font License (static/fonts/FusionPixel-LICENSE.txt).
+The whole font is about 4 MB; the site serves a cut of it, static/fonts/fusion-pixel-clearing.woff2, that holds
+only the characters the clearing can show.
+
+This task collects them: every quoted string in the clearing's scripts (static/mascot/*.js, static/js/mascot.js)
+and in its shortcode (templates/shortcodes/mascot_egg.html), each string's Chinese and Korean labels from
+config.toml, and printable ASCII. Run it after adding or changing text in the clearing, and commit the font.
+The source release is downloaded once into ~/.cache/raskell/fonts/.
+"""
+import io
+import pathlib
+import re
+import sys
+import urllib.request
+import zipfile
+
+from fontTools import subset
+from fontTools.ttLib import TTFont
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+VERSION = "2026.11.10"
+ASSET = f"fusion-pixel-font-12px-proportional-ttf.woff2-v{VERSION}.zip"
+URL = f"https://github.com/TakWolf/fusion-pixel-font/releases/download/{VERSION}/{ASSET}"
+MEMBER = "fusion-pixel-12px-proportional-zh_hans.ttf.woff2"
+CACHE = pathlib.Path.home() / ".cache" / "raskell" / "fonts" / f"fusion-pixel-{VERSION}-{MEMBER}"
+OUT = ROOT / "static" / "fonts" / "fusion-pixel-clearing.woff2"
+SOURCES = sorted((ROOT / "static" / "mascot").glob("*.js")) + [
+    ROOT / "static" / "js" / "mascot.js",
+    ROOT / "templates" / "shortcodes" / "mascot_egg.html",
+]
+# Drawn by the menu and the pouch, not typed in a string: the cursor, the count sign, ellipsis, quotes.
+EXTRA = "▶×…·’‘“”「」：；，。！？（）、"
+
+
+def source_font():
+    if not CACHE.exists():
+        print(f"Downloading {ASSET}")
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(URL) as response:
+            archive = zipfile.ZipFile(io.BytesIO(response.read()))
+        CACHE.write_bytes(archive.read(MEMBER))
+    return CACHE
+
+
+def labels():
+    """English string -> [Chinese, Korean] from the label tables in config.toml."""
+    table, found = None, {}
+    for line in (ROOT / "config.toml").read_text().splitlines():
+        header = re.match(r"^\[extra\.seijaku\.i18n\.(zh|ko)\.labels\]$", line)
+        if header:
+            table = header.group(1)
+            continue
+        if line.startswith("["):
+            table = None
+            continue
+        pair = re.match(r'^"((?:[^"\\]|\\.)*)" = "((?:[^"\\]|\\.)*)"$', line)
+        if table and pair:
+            found.setdefault(pair.group(1).replace('\\"', '"'), []).append(pair.group(2).replace('\\"', '"'))
+    return found
+
+
+def strings():
+    seen = set()
+    for path in SOURCES:
+        text = path.read_text()
+        for match in re.finditer(r'"((?:[^"\\\n]|\\.)*)"|\'((?:[^\'\\\n]|\\.)*)\'', text):
+            seen.add((match.group(1) or match.group(2) or "").replace('\\"', '"'))
+    return seen
+
+
+def main():
+    translations = labels()
+    text = {chr(c) for c in range(0x20, 0x7F)} | set(EXTRA)
+    used = 0
+    for string in strings():
+        text |= set(string)
+        for translated in translations.get(string, []):
+            text |= set(translated)
+            used += 1
+    font = TTFont(source_font())
+    cmap = font.getBestCmap()
+    missing = sorted(c for c in text if ord(c) not in cmap and not c.isspace())
+    options = subset.Options()
+    options.flavor = "woff2"
+    options.layout_features = ["*"]
+    options.name_IDs = ["*"]
+    options.notdef_outline = True
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(unicodes=[ord(c) for c in text if ord(c) in cmap])
+    subsetter.subset(font)
+    before = TTFont(OUT).getBestCmap() if OUT.exists() else {}
+    font.flavor = "woff2"
+    font.save(OUT)
+    after = TTFont(OUT).getBestCmap()
+    dropped = sorted(chr(c) for c in before if c not in after)
+    print(f"{OUT.relative_to(ROOT)}: {len(after)} characters ({len(after) - len(before):+d}), "
+          f"{OUT.stat().st_size // 1024} KB, from {used} translated labels")
+    if dropped:
+        print("No longer used: " + "".join(dropped))
+    if missing:
+        print("Not in the font (shown in the fallback): " + "".join(missing), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

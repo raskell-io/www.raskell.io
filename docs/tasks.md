@@ -30,6 +30,7 @@ for which. `mise tasks` lists them all.
 | `reading-covers [id]` | Fetches book covers from Open Library into `static/covers/reading/`. Run locally and commit; CI does not fetch | ImageMagick, network |
 | `chart-art <file>` | Fills a cover chart's data file from Wikipedia and Wikidata: artwork and makers. Check every result by hand | network |
 | `brand-kit` | Writes the media kit in `static/brand/` from the mark, the wordmark font, the favicon, the mascot, and the portrait | ImageMagick, `fonttools`, `brotli` |
+| `clearing-font` | Cuts the tanuki clearing's pixel font (Fusion Pixel, OFL) to the characters the clearing shows in English, Chinese, and Korean: the strings in `static/mascot/*.js` and its shortcode, and their labels in config.toml. Run it after changing text in the clearing and commit `static/fonts/fusion-pixel-clearing.woff2` | `fonttools`, `brotli` |
 
 ## Generated before the build
 

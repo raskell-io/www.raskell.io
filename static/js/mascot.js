@@ -35,6 +35,7 @@
       this.formIndex = -1;
       this.visible = true;
       this.enabled = false;
+      this.inConversation = false;
       this.sheet = {};
       this.waveAt = -Infinity;
       this.mode = "idle";
@@ -126,7 +127,7 @@
     }
 
     follow(event) {
-      if (!this.enabled || !this.visible || !this.data || document.hidden || motion.matches || event.pointerType === "touch") return;
+      if (!this.enabled || !this.visible || !this.data || this.inConversation || document.hidden || motion.matches || event.pointerType === "touch") return;
       const r = this.canvas.getBoundingClientRect();
       const dx = (event.clientX - r.left) / r.width - 0.5;
       const dy = (event.clientY - r.top) / r.height - 0.4;
@@ -178,7 +179,7 @@
       }
 
       const bedtime = this.character === "tanuki" ? 20000 : 30000;
-      if (this.attentive && now - this.lastActive >= bedtime && now > this.talkUntil + 4000) return this.play("doze");
+      if (!this.inConversation && this.attentive && now - this.lastActive >= bedtime && now > this.talkUntil + 4000) return this.play("doze");
       if (this.mode === "gaze") {
         if (now >= this.gazeUntil) return this.play("idle");
         const gaze = this.data.gaze[this.character];
@@ -190,7 +191,7 @@
       }
       if (this.mode === "idle") {
         if (now < this.talkUntil) return this.play("talk");
-        if (now >= this.nextLook) {
+        if (!this.inConversation && now >= this.nextLook) {
           this.nextLook = now + 8000 + Math.random() * 4000;
           return this.play("look");
         }
