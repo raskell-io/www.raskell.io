@@ -189,7 +189,8 @@ footer_groups = [
   ] },
 ]
 # The footer's link groups, column by column (each inner list is one column, top to bottom). The site's own
-# pages first, then the work, then the doors out: three columns of two groups, about ten links each.
+# pages first (writing, and the ways to find things), then the work and what is collected, then the doors out:
+# three columns, a dozen to sixteen links each.
 footer_columns = [
   [
     { title = "Writing", items = [
@@ -206,12 +207,6 @@ footer_columns = [
       { name = "Topics", url = "/tags" },
       { name = "Lexicon", url = "@/lexicon.md" },
       { name = "Series", url = "/series" },
-      { name = "Reading", url = "@/reading.md" },
-      { name = "Gallery", url = "@/gallery.md" },
-      { name = "Radar", url = "@/radar.md" },
-      { name = "Peers", url = "@/peers.md" },
-      { name = "Bookmarks", url = "@/bookmarks.md" },
-      { name = "Data", url = "@/data/_index.md" },
       { name = "Search", url = "@/search.md" },
     ] },
   ],
@@ -224,6 +219,16 @@ footer_columns = [
       { name = "Invest", url = "@/invest.md" },
       { name = "Brand", url = "@/brand.md" },
     ] },
+    { title = "Collections", items = [
+      { name = "Reading", url = "@/reading.md" },
+      { name = "Gallery", url = "@/gallery.md" },
+      { name = "Radar", url = "@/radar.md" },
+      { name = "Peers", url = "@/peers.md" },
+      { name = "Bookmarks", url = "@/bookmarks.md" },
+      { name = "Data", url = "@/data/_index.md" },
+    ] },
+  ],
+  [
     { title = "Building", items = [
       { name = "Zentinel", url = "https://zentinelproxy.io" },
       { name = "Archipelag.io", url = "https://archipelag.io" },
@@ -231,8 +236,6 @@ footer_columns = [
       { name = "Cyanea", url = "https://cyanea.bio" },
       { name = "Shiioo", url = "https://shiioo.raskell.io" },
     ] },
-  ],
-  [
     { title = "For machines", items = [
       { name = "RSS feed", url = "/rss.xml" },
       { name = "Atom feed", url = "/atom.xml" },
@@ -288,6 +291,21 @@ Raskell 是我在网络上的一角，也是通往我所构建的一切的入口
 """
 
 [extra.seijaku.i18n.zh.labels]
+"Collections" = "收藏"
+"Fewer" = "收起"
+"Kind" = "类型"
+"Relation" = "关系"
+"Friend" = "朋友"
+"Colleague" = "同事"
+"Acquaintance" = "相识"
+"Met in person" = "见过面"
+"Find" = "查找"
+"Name, topic, or address" = "名称、主题或网址"
+"Nothing matches." = "没有匹配的结果。"
+"Sort" = "排序"
+"Recently added" = "最近添加"
+"A to Z" = "按字母"
+"Surprise me" = "随便看看"
 "1 peer" = "1 位同道"
 "{n} peers" = "{n} 位同道"
 "Subscribe to all (OPML)" = "全部订阅（OPML）"
@@ -1278,6 +1296,21 @@ Raskell은 웹 위의 제 작은 공간이자, 제가 만드는 모든 것으로
 """
 
 [extra.seijaku.i18n.ko.labels]
+"Collections" = "컬렉션"
+"Fewer" = "접기"
+"Kind" = "종류"
+"Relation" = "관계"
+"Friend" = "친구"
+"Colleague" = "동료"
+"Acquaintance" = "지인"
+"Met in person" = "직접 만남"
+"Find" = "찾기"
+"Name, topic, or address" = "이름, 주제 또는 주소"
+"Nothing matches." = "일치하는 항목이 없습니다."
+"Sort" = "정렬"
+"Recently added" = "최근 추가"
+"A to Z" = "가나다순"
+"Surprise me" = "아무거나 열기"
 "1 peer" = "동료 1명"
 "{n} peers" = "동료 {n}명"
 "Subscribe to all (OPML)" = "모두 구독(OPML)"
