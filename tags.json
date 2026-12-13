@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-13T08:36:06+00:00",
+ "generated": "2026-12-13T08:53:57+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. A topic that is a term carries `term`: its origin (coined here, sharpened here, or adopted), who named it, other names, its first use on the site, and the page that explains it. The terms alone, with their history, are listed at https://raskell.io/lexicon/. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -92,10 +92,14 @@
     "internet-culture"
    ],
    "narrower": [
-    "soundscapes"
+    "cyberparadism",
+    "frutiger-aero",
+    "solarpunk",
+    "soundscapes",
+    "y2k"
    ],
    "filed": {
-    "note": 2
+    "note": 1
    }
   },
   {
@@ -1028,6 +1032,23 @@
    }
   },
   {
+   "slug": "cyberparadism",
+   "id": "t:cyberparadism",
+   "name": "Cyberparadism",
+   "kind": "concept",
+   "description": "What comes after cyberpunk when the future turns out well: a world in which technology made a paradise, a Garden of Eden rather than a sprawl.",
+   "url": "https://raskell.io/tags/cyberparadism/",
+   "markdown": "https://raskell.io/tags/cyberparadism.md",
+   "broader": [
+    "aesthetics",
+    "utopias"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1
+   }
+  },
+  {
    "slug": "data-fusion",
    "id": "t:data-fusion",
    "name": "Data fusion",
@@ -1158,7 +1179,8 @@
     "typography"
    ],
    "filed": {
-    "note": 2
+    "note": 2,
+    "author": 1
    }
   },
   {
@@ -1225,7 +1247,8 @@
    ],
    "filed": {
     "note": 2,
-    "article": 1
+    "article": 1,
+    "author": 1
    },
    "term": {
     "origin": "adopted",
@@ -1408,6 +1431,7 @@
    "filed": {
     "note": 2,
     "article": 2,
+    "author": 1,
     "work": 1
    }
   },
@@ -1793,6 +1817,22 @@
    }
   },
   {
+   "slug": "frutiger-aero",
+   "id": "t:frutiger-aero",
+   "name": "Frutiger Aero",
+   "kind": "concept",
+   "description": "The look of roughly 2005 to 2013, named after the fact: glossy and glassy interfaces, bokeh, aurora, water and grass, and technology in harmony with nature.",
+   "url": "https://raskell.io/tags/frutiger-aero/",
+   "markdown": "https://raskell.io/tags/frutiger-aero.md",
+   "broader": [
+    "aesthetics"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1
+   }
+  },
+  {
    "slug": "future-of-work",
    "id": "t:future-of-work",
    "name": "Future of work",
@@ -2149,6 +2189,7 @@
     "note": 12,
     "dataset": 2,
     "article": 4,
+    "author": 1,
     "work": 17
    }
   },
@@ -2384,7 +2425,7 @@
     "aesthetics"
    ],
    "filed": {
-    "note": 4,
+    "note": 3,
     "article": 1,
     "work": 2
    }
@@ -2674,7 +2715,8 @@
    "narrower": [],
    "filed": {
     "article": 2,
-    "project": 1
+    "project": 1,
+    "author": 1
    }
   },
   {
@@ -3384,6 +3426,7 @@
    "narrower": [],
    "filed": {
     "note": 3,
+    "author": 1,
     "work": 2
    }
   },
@@ -3576,6 +3619,7 @@
    ],
    "filed": {
     "note": 1,
+    "author": 1,
     "work": 1
    }
   },
@@ -3672,7 +3716,7 @@
    "filed": {
     "note": 5,
     "article": 1,
-    "author": 1,
+    "author": 2,
     "work": 13
    }
   },
@@ -4062,6 +4106,24 @@
    }
   },
   {
+   "slug": "solarpunk",
+   "id": "t:solarpunk",
+   "name": "Solarpunk",
+   "kind": "concept",
+   "description": "Speculative art and fiction centred on ecologically sustainable futures, and the look that goes with it: green cities, solar glass, and gardens on roofs.",
+   "url": "https://raskell.io/tags/solarpunk/",
+   "markdown": "https://raskell.io/tags/solarpunk.md",
+   "broader": [
+    "aesthetics",
+    "utopias"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1,
+    "author": 1
+   }
+  },
+  {
    "slug": "soundscapes",
    "id": "t:soundscapes",
    "name": "Soundscapes",
@@ -4191,6 +4253,7 @@
    "narrower": [],
    "filed": {
     "article": 2,
+    "author": 1,
     "work": 2
    }
   },
@@ -4321,6 +4384,7 @@
    "filed": {
     "note": 2,
     "article": 3,
+    "author": 2,
     "work": 2,
     "radar": 1
    }
@@ -4525,9 +4589,12 @@
     "social-reform",
     "philosophy"
    ],
-   "narrower": [],
+   "narrower": [
+    "cyberparadism",
+    "solarpunk"
+   ],
    "filed": {
-    "note": 2,
+    "note": 1,
     "work": 13
    }
   },
@@ -4637,6 +4704,22 @@
     "calligraphy",
     "typography"
    ],
+   "filed": {
+    "note": 1
+   }
+  },
+  {
+   "slug": "y2k",
+   "id": "t:y2k",
+   "name": "Y2K",
+   "kind": "concept",
+   "description": "The look of the late 1990s and early 2000s as the internet remembers it: chrome, translucent plastic, silver and icy blue, and a future that was going to be fun.",
+   "url": "https://raskell.io/tags/y2k/",
+   "markdown": "https://raskell.io/tags/y2k.md",
+   "broader": [
+    "aesthetics"
+   ],
+   "narrower": [],
    "filed": {
     "note": 1
    }

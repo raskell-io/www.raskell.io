@@ -12,7 +12,7 @@ revisions:
   - date: 2026-12-12
     note: "Written: the aesthetics I like, the Dreamcast and GameCube sea, Frutiger Aero and the Wii, three films, and what ties them together."
 description: "The internet names aesthetics. Mine are Y2K, Solarpunk, and Cyberparadism, and under them the sea and sky of the Dreamcast and GameCube."
-tags: [aesthetics, games, films, escapism, immersion, internet-culture, utopias]
+tags: [y2k, solarpunk, cyberparadism, frutiger-aero, games, films, escapism, immersion]
 categories: [self-portrait]
 ---
 

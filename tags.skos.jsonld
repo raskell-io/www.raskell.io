@@ -336,7 +336,19 @@
    ],
    "skos:narrower": [
     {
+     "@id": "https://raskell.io/tags/cyberparadism/"
+    },
+    {
+     "@id": "https://raskell.io/tags/frutiger-aero/"
+    },
+    {
+     "@id": "https://raskell.io/tags/solarpunk/"
+    },
+    {
      "@id": "https://raskell.io/tags/soundscapes/"
+    },
+    {
+     "@id": "https://raskell.io/tags/y2k/"
     }
    ]
   },
@@ -2488,6 +2500,50 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/cyberparadism/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Cyberparadism",
+     "@language": "en"
+    },
+    {
+     "@value": "Cyberparadism",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Cyberparadism",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "cyberparadism",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "What comes after cyberpunk when the future turns out well: a world in which technology made a paradise, a Garden of Eden rather than a sprawl.",
+     "@language": "en"
+    },
+    {
+     "@value": "未来结局美好时赛博朋克之后的东西：一个由技术造就乐园的世界，是伊甸园而不是无序蔓延的城市。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "미래가 좋게 풀렸을 때 사이버펑크 다음에 오는 것입니다. 기술이 무질서한 도시가 아니라 에덴동산 같은 낙원을 만든 세계입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/aesthetics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/utopias/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/data-fusion/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -4231,6 +4287,47 @@
     },
     {
      "@id": "https://raskell.io/tags/chaos-theory/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/frutiger-aero/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Frutiger Aero",
+     "@language": "en"
+    },
+    {
+     "@value": "Frutiger Aero",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Frutiger Aero",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "frutiger-aero",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The look of roughly 2005 to 2013, named after the fact: glossy and glassy interfaces, bokeh, aurora, water and grass, and technology in harmony with nature.",
+     "@language": "en"
+    },
+    {
+     "@value": "大约 2005 年到 2013 年的外观，事后才得名：光亮如玻璃的界面、散景、极光、水与草，以及与自然和谐的技术。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "대략 2005년부터 2013년까지의 외양으로, 나중에 이름이 붙었습니다. 반짝이는 유리 같은 인터페이스, 보케, 오로라, 물과 풀, 그리고 자연과 조화를 이루는 기술입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/aesthetics/"
     }
    ]
   },
@@ -9511,6 +9608,50 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/solarpunk/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Solarpunk",
+     "@language": "en"
+    },
+    {
+     "@value": "Solarpunk",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Solarpunk",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "solarpunk",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Speculative art and fiction centred on ecologically sustainable futures, and the look that goes with it: green cities, solar glass, and gardens on roofs.",
+     "@language": "en"
+    },
+    {
+     "@value": "以生态上可持续的未来为中心的推想艺术与小说，以及与之相配的外观：绿色城市、太阳能玻璃、屋顶花园。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "생태적으로 지속 가능한 미래를 중심에 둔 사변적 예술과 소설, 그리고 그에 어울리는 외양입니다. 녹색 도시, 태양광 유리, 옥상 정원입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/aesthetics/"
+    },
+    {
+     "@id": "https://raskell.io/tags/utopias/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/soundscapes/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -10626,6 +10767,14 @@
     {
      "@id": "https://raskell.io/tags/philosophy/"
     }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/cyberparadism/"
+    },
+    {
+     "@id": "https://raskell.io/tags/solarpunk/"
+    }
    ]
   },
   {
@@ -10894,6 +11043,47 @@
     },
     {
      "@id": "https://raskell.io/tags/typography/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/y2k/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Y2K",
+     "@language": "en"
+    },
+    {
+     "@value": "Y2K",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Y2K",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "y2k",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The look of the late 1990s and early 2000s as the internet remembers it: chrome, translucent plastic, silver and icy blue, and a future that was going to be fun.",
+     "@language": "en"
+    },
+    {
+     "@value": "互联网记忆中的二十世纪九十年代末与二十一世纪初的外观：镀铬、半透明塑料、银色与冰蓝，以及一个本该很有趣的未来。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "인터넷이 기억하는 1990년대 말과 2000년대 초의 외양입니다. 크롬, 반투명 플라스틱, 은색과 얼음빛 파랑, 그리고 즐거울 것만 같던 미래입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/aesthetics/"
     }
    ]
   },
