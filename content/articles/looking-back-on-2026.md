@@ -53,12 +53,12 @@ The count, for the record:
 
 | On this site in 2026 | |
 |---|---|
-| Articles | 57, of which 11 belong to the handbook |
-| Notes | 82, all since October |
+| Articles | 61, of which 11 belong to the handbook |
+| Notes | 108, all since October |
 | Articles in January, August and September | none |
 | Articles in November | 17 |
 
-> **TODO:** counted on 3 December; recount on the 31st.
+> **TODO:** recounted on 13 December (English articles dated 2026 and not drafts, notes likewise; the same method gives 57 and 82 for 3 December). Recount on the 31st: the seven December drafts, this piece included, would make it 68 articles if all of them go out.
 
 Seventeen articles in a month is too many, and I know how it was possible. Agents helped with the research, the checking and the building, and I rewrote until it sounded like me. I have tried to be strict about sources because of it. If a machine makes it cheap to say things, the obligation to say only what holds goes up.
 
