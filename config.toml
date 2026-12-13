@@ -244,9 +244,10 @@ footer_columns = [
       { name = "map.json", url = "/map.json" },
       { name = "Sitemap", url = "/sitemap.xml" },
     ] },
-    { title = "Elsewhere", social = true },
   ],
 ]
+# The social profiles sit under the footer's introduction as round icons rather than as a fourth group.
+footer_social = "brand"
 social = [
   { name = "GitHub", url = "https://github.com/raffaelschneider" },
   { name = "X", url = "https://x.com/raskelll", handle = "@raskelll" },
