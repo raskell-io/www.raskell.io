@@ -5,7 +5,7 @@ updated = 2026-12-13
 description = "The internet names aesthetics. Mine are Y2K, Solarpunk, and Cyberparadism, and under them the sea and sky of the Dreamcast and GameCube."
 
 [taxonomies]
-tags = ["aesthetics", "games", "films", "escapism", "immersion", "internet-culture", "utopias"]
+tags = ["y2k", "solarpunk", "cyberparadism", "frutiger-aero", "games", "films", "escapism", "immersion"]
 categories = ["self-portrait"]
 
 [extra]

@@ -14,6 +14,7 @@ This writes, from content/ and data/:
   static/reading.json          the reading log as data: every work, its status, dates, rating, and review
   static/gallery.json          the gallery as data: every photo, its image file, caption, place, month, and topics
   static/peers.opml            the peers (data/peers.toml) as an OPML subscription list of their feeds, once content/peers.md is published
+  static/bookmarks.opml        the bookmarks (data/bookmarks.toml) the same way, once content/bookmarks.md is published
   static/<lang>/llms.txt       per translation language: a short index, in that language, of the translated
                                articles and pages
   static/<lang>/llms-full.txt  per translation language: every translated article in full, in that language
@@ -622,13 +623,13 @@ if photos:
 
 # Peers (data/peers.toml): a section in llms.txt and static/peers.opml, once content/peers.md is published; entries
 # with draft = true stay out (both come in with --drafts).
-def parse_peers():
-    if not os.path.exists("data/peers.toml") or not os.path.exists("content/peers.md"):
+def parse_peers(key="peers"):
+    if not os.path.exists("data/%s.toml" % key) or not os.path.exists("content/%s.md" % key):
         return []
-    if re.search(r"^draft\s*=\s*true", open("content/peers.md").read(), re.M) and not DRAFTS:
+    if re.search(r"^draft\s*=\s*true", open("content/%s.md" % key).read(), re.M) and not DRAFTS:
         return []
     out = []
-    for block in re.split(r"^\[\[peers\]\]\s*$", open("data/peers.toml").read(), flags=re.M)[1:]:
+    for block in re.split(r"^\[\[%s\]\]\s*$" % key, open("data/%s.toml" % key).read(), flags=re.M)[1:]:
         if re.search(r"^draft\s*=\s*true", block, re.M) and not DRAFTS:
             continue
         q = {k: fm_str(block, k) for k in ("id", "name", "url", "feed", "kind", "note", "xfn")}
@@ -637,31 +638,48 @@ def parse_peers():
     return out
 
 
-peers = parse_peers()
-if peers:
-    lines += ["## Peers", "", "People with a site of their own whom %s reads, listed at %s/peers/ (their feeds as OPML: [peers.opml](%s/peers.opml)). "
-              "A listing says who he reads, not that he vouches for every claim on their sites." % (AUTHOR, BASE, BASE), ""]
-    for q in peers:
-        bits = [q["kind"] or "site"] + (["topics: " + ", ".join(q["topics"])] if q["topics"] else [])
-        lines.append("- [%s](%s) (%s)%s" % (q["name"], q["url"], "; ".join(bits), (": " + q["note"]) if q["note"] and not q["note"].startswith("TODO") else ""))
-    lines.append("")
+def write_opml(path, title, entries):
     esc = lambda t: html.escape(t, quote=True)
     opml = ['<?xml version="1.0" encoding="UTF-8"?>', '<opml version="2.0">', "  <head>",
-            "    <title>Peers of raskell.io</title>",
+            "    <title>%s</title>" % esc(title),
             "    <ownerName>%s</ownerName>" % esc(AUTHOR), "    <ownerId>%s/</ownerId>" % BASE,
             "    <docs>https://opml.org/spec2.opml</docs>",
             "    <dateCreated>%s</dateCreated>" % datetime.datetime.now(datetime.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S GMT"),
             "  </head>", "  <body>"]
-    for q in peers:
+    for q in entries:
         attrs = 'text="%s" title="%s" htmlUrl="%s"' % (esc(q["name"]), esc(q["name"]), esc(q["url"]))
         if q["feed"]:
             attrs = 'type="rss" ' + attrs + ' xmlUrl="%s"' % esc(q["feed"])
         opml.append("    <outline %s/>" % attrs)
     opml += ["  </body>", "</opml>", ""]
-    with open("static/peers.opml", "w") as f:
+    with open(path, "w") as f:
         f.write("\n".join(opml))
+
+
+def peer_line(q):
+    bits = [q["kind"] or "site"] + (["topics: " + ", ".join(q["topics"])] if q["topics"] else [])
+    return "- [%s](%s) (%s)%s" % (q["name"], q["url"], "; ".join(bits), (": " + q["note"]) if q["note"] and not q["note"].startswith("TODO") else "")
+
+
+peers = parse_peers()
+if peers:
+    lines += ["## Peers", "", "People with a site of their own whom %s reads, listed at %s/peers/ (their feeds as OPML: [peers.opml](%s/peers.opml)). "
+              "A listing says who he reads, not that he vouches for every claim on their sites." % (AUTHOR, BASE, BASE), ""]
+    lines += [peer_line(q) for q in peers] + [""]
+    write_opml("static/peers.opml", "Peers of raskell.io", peers)
 elif os.path.exists("static/peers.opml"):
     os.remove("static/peers.opml")
+
+# Bookmarks (data/bookmarks.toml): sites he reads without knowing the people behind them, listed at /bookmarks/;
+# a section in llms.txt and static/bookmarks.opml, once content/bookmarks.md is published.
+bookmarks = parse_peers("bookmarks")
+if bookmarks:
+    lines += ["## Bookmarks", "", "Sites %s reads without knowing the people behind them, listed at %s/bookmarks/ (their feeds as OPML: "
+              "[bookmarks.opml](%s/bookmarks.opml)). A bookmark says what he reads, not that he knows or vouches for its authors." % (AUTHOR, BASE, BASE), ""]
+    lines += [peer_line(q) for q in bookmarks] + [""]
+    write_opml("static/bookmarks.opml", "Bookmarks of raskell.io", bookmarks)
+elif os.path.exists("static/bookmarks.opml"):
+    os.remove("static/bookmarks.opml")
 
 # The radar (data/radar.toml): a section in llms.txt and static/radar.json, only once content/radar.md is published.
 def parse_radar():
@@ -906,6 +924,7 @@ lines += ["## For agents", "",
           "- [reading.json](%s/reading.json): the reading log, with status, dates, ratings, and reviews" % BASE,
           *(["- [gallery.json](%s/gallery.json): the gallery, every photo with its image file, caption, place, month, and topics" % BASE] if photos else []),
           *(["- [peers.opml](%s/peers.opml): the feeds of the peers listed at %s/peers/, as an OPML subscription list" % (BASE, BASE)] if peers else []),
+          *(["- [bookmarks.opml](%s/bookmarks.opml): the feeds of the sites bookmarked at %s/bookmarks/, as an OPML subscription list" % (BASE, BASE)] if bookmarks else []),
           *(["- [radar.json](%s/radar.json): the Raskell Radar, a technology radar: every entry with its ring, who it fits, security, evidence, and moves" % BASE] if radar else []),
           "- Datasets at %s/data/: each one a JSON file at %s/data/<slug>.json beside its page %s/data/<slug>/ (Markdown: %s/data/<slug>.md); see Data above" % (BASE, BASE, BASE, BASE),
           "- Search as a URL: %s/search/?q={query}&type={article|review|note|talk|dataset|work|project|photo|radar|topic|link}" % BASE,

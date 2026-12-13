@@ -35,6 +35,7 @@ Every kind of content has exactly one source of truth.
 | Photo | `data/gallery.toml`, one `[[photos]]` block, beside its file under `static/` (new ones in `static/gallery/`) | id, file, width, height, alt, caption, taken, topics | `place` (a city or a region, written by hand), `page` (the page it illustrates), `work` (a work it shows), `graded = true` when the file already carries the tritone; AVIF, at most 2400 px wide, no EXIF or XMP (`tags-check` rejects a file that still has any) |
 | Radar entry | `data/radar.toml`, one `[[blips]]` block | id, name, sector, ring, fits, security, topics, moves, reviewed; `take` (the opinion) is optional; evidence for rely-on and let-go | fields at the top of the file; rings rest on personal projects and public sources, never on what an employer runs; `disclosure` for a conflict of interest; at most fifteen per sector |
 | Peer | `data/peers.toml`, one `[[peers]]` block | id, name, url, kind (garden, blog, site), topics | someone with a site of their own whom I read; `note` (one line on why I read them), `feed`, `xfn` (the XFN relation; friend, acquaintance, colleague, or met also makes them `knows` in the JSON-LD), `since`, `draft`; fields at the top of the file; ask the person before the entry goes public |
+| Bookmark | `data/bookmarks.toml`, one `[[bookmarks]]` block | id, name, url, kind (garden, blog, site), topics | a site I read without knowing the people behind it; the fields of a peer except `xfn`, plus `icon` (its own icon, saved under `static/images/bookmarks/`); nobody to ask first; listed on `/bookmarks/` |
 | Project or app | `data/projects/<slug>.toml` | title, description, status, links, topics | listed by adding the slug to a tier in `content/projects/_index.md` or `content/apps/_index.md`; `schema_type` (default SoftwareApplication; VideoGame, Book, ResearchProject, Project) and `app_category` (default DeveloperApplication) set its JSON-LD; `entity_id` is the `@id` the project's own site uses for itself in its JSON-LD, added to `sameAs` |
 | Topic | `data/tags.toml` | name, kind (domain, concept, technology, site), description | `broader` links it into the graph; define it before using it; translate it in `data/tags.<code>.toml`. A concept's description is a definition first. A concept with a history is a term: `origin` (coined, sharpened, adopted), `first_used`, `credit`, `credit_year`, `credit_title`, `credit_url`, `aliases`, and `page` (the page that explains it), documented at the top of the file |
 | Category | `config.toml`, `extra.seijaku.categories_descriptions` | a one-line description | a form of writing, not a subject: `reviews`, `self-portrait` |
@@ -62,7 +63,7 @@ Once registered, content reaches all of these without further work, unless the t
 | Pages, section lists, topic pages, category pages, series pages | Zola | content files, taxonomies |
 | `/reading/` (shelves, covers, ratings, review links) | theme `reading.html` | `data/reading.toml`, reviews |
 | `/gallery/` (the stream, filters by topic, place, and year), the photo strip on topic pages, `/gallery.json` | theme `gallery.html` and `partials/photo_strip.html`; `mise run llms` writes the JSON file | `data/gallery.toml` |
-| `/peers/`, `/peers.opml`, Peers in llms.txt, person nodes on the map, `knows` on the Person in the JSON-LD | theme `peers.html` and `partials/graph_data.html`; `mise run llms` writes the OPML file; `head_extra.html` | `data/peers.toml`, once `content/peers.md` is published (entries with `draft = true` stay out) |
+| `/peers/` and `/bookmarks/`, `/peers.opml` and `/bookmarks.opml`, Peers and Bookmarks in llms.txt, person nodes on the map, `knows` on the Person in the JSON-LD | theme `peers.html` and `partials/graph_data.html`; `mise run llms` writes the OPML file; `head_extra.html` | `data/peers.toml` and `data/bookmarks.toml`, once `content/peers.md` and `content/bookmarks.md` are published (entries with `draft = true` stay out) |
 | `/radar/` (the technology radar), `/radar.json`, MCP `list_radar`, `get_blip`, `radar_changes` | theme `radar.html`; `mise run llms` writes the JSON file | `data/radar.toml` |
 | The map `/map/` and `/map.json` | theme `partials/graph_data.html` (links as `[subject, object, relation]`); `mise run map-json` after the build (version 2, schema in `static/map.schema.json`) | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works and their authors (a node for anyone with two or more works in `data/reading.toml`, or named by a page in `extra.people`), projects, photos (to their topics, the page they illustrate, and the work they show), every in-text link between pages |
 | `/tags.json`, `/tags.skos.jsonld`, topic Markdown copies `/tags/<slug>.md` | `mise run map-json` after the build, from the same graph | `data/tags.toml` and its translations (SKOS labels), everything filed under each topic; for terms `term` in tags.json, and skos:altLabel, skos:historyNote, dct:creator, dct:created, rdfs:isDefinedBy in SKOS |
@@ -256,6 +257,14 @@ Covers are fetched once and committed; CI does not fetch them.
 4. It reaches `/peers/` (the link carries the XFN relation), the map as a person node joined to its topics, the
    Peers section in llms.txt, `/peers.opml`, and, with a known relation, `knows` on the Person in the JSON-LD. A
    listing is not an endorsement; the page says so.
+
+### A new bookmark
+A site I read without knowing the people behind it (a magazine, someone's blog I will not write to) is a
+`[[bookmarks]]` block in `data/bookmarks.toml`: the address, the feed, the kind, the topics it writes about, and
+optionally a line on why I read it, and `icon`, the site's own icon saved under `static/images/bookmarks/` (never
+hotlinked), which the card shows in a round badge. No asking first, and no `xfn`, which `tags-check` rejects on a bookmark. It is
+listed on `/bookmarks/` (the theme's `peers.html` with `list = "bookmarks"`), is a node on the map joined to its topics
+(its card says Bookmark), has a Bookmarks section in llms.txt, and its feed goes into `/bookmarks.opml`.
 
 ### A new project or app
 Add `data/projects/<slug>.toml`, then add the slug to a tier in `content/projects/_index.md` or

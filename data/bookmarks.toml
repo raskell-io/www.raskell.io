@@ -1,0 +1,54 @@
+# Bookmarks: sites I read without knowing the people behind them, a magazine or a blog I will not write to. Shown on
+# /bookmarks/ (theme `peers.html` with list = "bookmarks"), as nodes on the map joined to their topics, in llms.txt,
+# and as an OPML subscription list at /bookmarks.opml. People I know, or would ask, are peers (data/peers.toml).
+#
+# One [[bookmarks]] block per site:
+#   id        slug, unique
+#   name      as the site writes it
+#   url       its address
+#   feed      its RSS or Atom feed, if it has one (goes into /bookmarks.opml)
+#   kind      "garden", "blog", or "site", in its own terms
+#   topics    from data/tags.toml: what it writes about
+#   icon      optional, the site's own icon (its favicon or mark), a path under static/: images/bookmarks/<id>.svg (or
+#             .png, .avif), saved here so a reader's browser never loads anything from the site; shown in the round badge
+#   note      optional, one line in my words: why I read it
+#   since     optional, the year I started reading it
+#   draft     optional, true keeps the entry off every page and file (the local preview shows it, marked as a draft)
+#
+# No xfn: a bookmark says what I read, not whom I know. Nobody needs to be asked first.
+
+[[bookmarks]]
+id = "low-tech-magazine"
+name = "Low-tech Magazine"
+url = "https://solar.lowtechmagazine.com/"
+feed = "https://solar.lowtechmagazine.com/index.xml"
+kind = "site"
+icon = "images/bookmarks/low-tech-magazine.svg"
+topics = ["solarpunk", "energy", "history-of-technology"]
+
+[[bookmarks]]
+id = "henry-from-online"
+name = "Henry from Online"
+url = "https://henry.codes/"
+feed = "https://henry.codes/rss/writing.xml"
+kind = "garden"
+icon = "images/bookmarks/henry-from-online.png"
+topics = ["design", "open-web", "digital-garden"]
+
+[[bookmarks]]
+id = "marius"
+name = "マリウス"
+url = "https://マリウス.com/"
+feed = "https://xn--gckvb8fzb.com/index.xml"
+kind = "site"
+icon = "images/bookmarks/marius.png"
+topics = ["privacy", "surveillance", "linux", "open-web"]
+
+[[bookmarks]]
+id = "personality-hacker"
+name = "Personality Hacker"
+url = "https://personalityhacker.com/"
+feed = "https://personalityhacker.com/blogs/podcasts.atom"
+kind = "site"
+icon = "images/bookmarks/personality-hacker.png"
+topics = ["personality-types", "psychology"]
