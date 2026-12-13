@@ -6,6 +6,8 @@ date: 2026-12-12
 updated: 2026-12-13
 revisions:
   - date: 2026-12-13
+    note: "Mood boards for the three aesthetics and for the sea."
+  - date: 2026-12-13
     note: "Cyberparadism added to the aesthetics I like, with the Eden Project as its picture."
   - date: 2026-12-12
     note: "Written: the aesthetics I like, the Dreamcast and GameCube sea, Frutiger Aero and the Wii, three films, and what ties them together."
@@ -33,6 +35,12 @@ All three are optimistic, and all three put the future outdoors, under a blue sk
 ![Large geodesic domes of glass hexagons set into a green hillside](https://raskell.io/bwwp-eden.avif)
 
 *Translucent plastic on an iMac G3 in Bondi Blue; the Supertree Grove at Gardens by the Bay in Singapore; the biomes of the Eden Project in Cornwall.*
+
+![A mood board in silver, icy blue, and lilac: a flip phone and a disc player in frosted plastic, a chrome blob, a chrome sphere over a grid, an inflatable chair, a bubble chair, holographic foil, and translucent blue electronics](https://raskell.io/bwwp-board-y2k.avif)
+![A mood board in greens and sun yellow: a street overgrown with gardens, leaf-shaped solar panels, a rooftop garden, a tram running through grass, wind turbines, hands planting a seedling, and a canal lined with plants](https://raskell.io/bwwp-board-solarpunk.avif)
+![A mood board in white, aqua, and green: white villas over a lagoon, waterfalls past white towers, a jungle under a glass dome, a small white robot among flowers, a monorail over a valley, and floating garden platforms](https://raskell.io/bwwp-board-cyberparadism.avif)
+
+*The three as mood boards: Y2K, Solarpunk, and Cyberparadism. Generated with ChatGPT for this page, in the palettes above.*
 
 ## The sea of the Dreamcast and the GameCube {#sea}
 
@@ -68,6 +76,10 @@ The aesthetic that formed me has no settled name that I know of. It is the ocean
 
 Further out I would put *Final Fantasy VIII* (PlayStation, 1999) and *Final Fantasy X* (PlayStation 2, 2001), which washes its hero up on the tropical island of Besaid. I am sure there are more.
 
+![A mood board of a sunny game world by the sea: a white harbour town with a lighthouse, a jet ski on blue water, a palm beach, floating platforms over a lagoon, a pier at sunset, dolphins beside a ferry, a seaside plaza with a fountain, and a moonlit sea](https://raskell.io/bwwp-board-sea.avif)
+
+*The sea as a mood board, of places from no game in particular. Generated with ChatGPT for this page.*
+
 ## Frutiger Aero and the Wii {#aero}
 
 A few years later the same water and sky came indoors. Frutiger Aero is the name CARI gave in 2018, after the fact, to the look of roughly 2005 to 2013: glossy, glassy, and transparent interfaces, skeuomorphic buttons, bokeh, aurora, and close-ups of grass, with *"optimistic themes of technology in harmony with nature"*, as Wikipedia puts it. The Wii belongs to it, with its white plastic and its clean menus. I count it as the same aesthetic, grown up and moved onto the desktop. (palette: #1a73c8, #59b8ec, #b8e6f7, #7ccf54, #f5fbff)
@@ -96,5 +108,6 @@ The same pull is behind the music I listen to, which is in [Soundscapes](https:/
 - Games, consoles, and first release years from Wikipedia: [Sonic Adventure](https://en.wikipedia.org/wiki/Sonic_Adventure), [Shenmue](https://en.wikipedia.org/wiki/Shenmue_(video_game)), [Phantasy Star Online](https://en.wikipedia.org/wiki/Phantasy_Star_Online) (Ragol, Pioneer 2, and Episode I & II), [Pikmin](https://en.wikipedia.org/wiki/Pikmin_(video_game)), [Wave Race: Blue Storm](https://en.wikipedia.org/wiki/Wave_Race:_Blue_Storm), [Super Monkey Ball](https://en.wikipedia.org/wiki/Super_Monkey_Ball_(video_game)) (in arcades as *Monkey Ball* earlier in 2001), [Super Mario Sunshine](https://en.wikipedia.org/wiki/Super_Mario_Sunshine) (Isle Delfino), [The Wind Waker](https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_The_Wind_Waker) (the Great Sea over a submerged Hyrule), [Final Fantasy VIII](https://en.wikipedia.org/wiki/Final_Fantasy_VIII), [Final Fantasy X](https://en.wikipedia.org/wiki/Final_Fantasy_X) (Besaid).
 - Pictures: Evan-Amos, [Dreamcast console set](https://commons.wikimedia.org/wiki/File:Dreamcast-Console-Set.png), CC BY-SA 3.0, toned for this page (the toned copy under the same licence); Evan-Amos, [GameCube set](https://commons.wikimedia.org/wiki/File:GameCube-Set.jpg) and [Wii console](https://commons.wikimedia.org/wiki/File:Wii-Console.png), public domain; Stephen Hackett, [iMac G3 Bondi Blue top case detail](https://commons.wikimedia.org/wiki/File:Imac_G3_Bondi_Blue_top_case_detail.jpg), CC BY-SA 4.0; Mustang Joe, [Supertree Grove, Gardens by the Bay](https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore1.jpg), CC0; Jürgen Matern, [Eden Project geodesic domes panorama](https://commons.wikimedia.org/wiki/File:Eden_Project_geodesic_domes_panorama.jpg), CC BY-SA 2.5, toned for this page (the toned copy under the same licence). All via Wikimedia Commons.
 - Game screenshots from the European releases, via the [libretro thumbnails](https://github.com/libretro-thumbnails) collection; the games are © Sega and Nintendo, shown here as quotation.
+- The four mood boards were generated with ChatGPT for this page, from prompts written around each palette; they show no real place, product, or game.
 - The palettes are my own reading of each aesthetic, not taken from a source.
 - Films from Wikipedia: [The Island](https://en.wikipedia.org/wiki/The_Island_(2005_film)), [Oblivion](https://en.wikipedia.org/wiki/Oblivion_(2013_film)), [Jurassic World](https://en.wikipedia.org/wiki/Jurassic_World).
