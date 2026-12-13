@@ -28,5 +28,5 @@ Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what the
 
 ## Notes
 
-- [Blue water, white plastic](https://raskell.io/notes/blue-water-white-plastic.md) (2026-12-12): The internet names aesthetics. Mine are Y2K and Solarpunk, and under them the sea and sky of the Dreamcast and GameCube.
+- [Blue water, white plastic](https://raskell.io/notes/blue-water-white-plastic.md) (2026-12-12): The internet names aesthetics. Mine are Y2K, Solarpunk, and Cyberparadism, and under them the sea and sky of the Dreamcast and GameCube.
 - [My GOAT films](https://raskell.io/notes/goat-films.md) (2026-11-23): My twenty-five greatest films of all time as one chart, from Eyes Wide Shut to Lost in Translation.

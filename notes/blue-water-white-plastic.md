@@ -3,10 +3,13 @@ title: "Blue water, white plastic"
 url: https://raskell.io/notes/blue-water-white-plastic/
 author: Raffael Schneider
 date: 2026-12-12
+updated: 2026-12-13
 revisions:
+  - date: 2026-12-13
+    note: "Cyberparadism added to the aesthetics I like, with the Eden Project as its picture."
   - date: 2026-12-12
     note: "Written: the aesthetics I like, the Dreamcast and GameCube sea, Frutiger Aero and the Wii, three films, and what ties them together."
-description: "The internet names aesthetics. Mine are Y2K and Solarpunk, and under them the sea and sky of the Dreamcast and GameCube."
+description: "The internet names aesthetics. Mine are Y2K, Solarpunk, and Cyberparadism, and under them the sea and sky of the Dreamcast and GameCube."
 tags: [aesthetics, games, films, escapism, immersion, internet-culture, utopias]
 categories: [self-portrait]
 ---
@@ -17,17 +20,19 @@ The internet has a habit I love: it gives a mood a name. A set of colours, mater
 
 I no longer go to the wiki. Aesthetics Wiki has catalogued aesthetics since 2018 and lives on Fandom, and in my opinion the whole of Fandom has become close to unusable, and the community around that wiki has turned unhealthy. The subculture itself is doing well. It moved to X and YouTube, where people post the pictures, the edits, and the music instead of arguing over the pages.
 
-## The two I like {#two}
+## The three I like {#three}
 
 - **Y2K.** (palette: #c8d0d8, #8fb3d9, #3d7fd1, #e6e9ef, #b9a7e0) The products, styles, and fashion of the late 1990s and early 2000s: chrome, translucent plastic, silver and icy blue, and a future that was going to be fun. Evan Collins began collecting it in 2014, for the period of roughly 1996 to 2003, in the project that became the Consumer Aesthetics Research Institute (CARI).
 - **Solarpunk.** (palette: #3f7d3a, #8cc152, #f2c94c, #e8f1e4, #2f6f8f) In Wikipedia's words, *"a genre of speculative art and fiction which centers on depictions of ecologically sustainable futures"*: green cities, solar glass, gardens on roofs. The word goes back to a blog post of April 2008, *From Steampunk to Solarpunk*.
+- **Cyberparadism.** (palette: #f7fbfc, #9ed9e6, #3fb3a8, #2e8b57, #f4e3b5) What comes after cyberpunk when the future turns out well: a world in which technology made a paradise, a Garden of Eden rather than a sprawl. The name comes from Aesthetics Wiki, and I have found little written about it anywhere else.
 
-Both are optimistic, and both put the future outdoors, under a blue sky.
+All three are optimistic, and all three put the future outdoors, under a blue sky.
 
 ![The top of a Bondi Blue iMac G3, its translucent blue and white plastic showing the parts inside](https://raskell.io/bwwp-imac.avif)
 ![Tall steel supertrees covered in plants, rising out of a garden in Singapore](https://raskell.io/bwwp-supertrees.avif)
+![Large geodesic domes of glass hexagons set into a green hillside](https://raskell.io/bwwp-eden.avif)
 
-*Translucent plastic on an iMac G3 in Bondi Blue, and the Supertree Grove at Gardens by the Bay in Singapore.*
+*Translucent plastic on an iMac G3 in Bondi Blue; the Supertree Grove at Gardens by the Bay in Singapore; the biomes of the Eden Project in Cornwall.*
 
 ## The sea of the Dreamcast and the GameCube {#sea}
 
@@ -86,9 +91,10 @@ The same pull is behind the music I listen to, which is in [Soundscapes](https:/
 - Consumer Aesthetics Research Institute, [History](https://www.cari.institute/history): Evan Collins's first Y2K album in October 2014 (*"the period approx. 1996-03"*), and the name Frutiger Aero, proposed by Sofi Xian and Froyo Tam in January 2018; [Frutiger Aero](https://cari.institute/aesthetics/frutiger-aero): mid-2000s to early 2010s, roughly 2005 to 2013, and its motifs.
 - Wikipedia, [Y2K aesthetic](https://en.wikipedia.org/wiki/Y2K_aesthetic), [Frutiger Aero](https://en.wikipedia.org/wiki/Frutiger_Aero) (the Wii among the consoles in the style), and [Solarpunk](https://en.wikipedia.org/wiki/Solarpunk).
 - Republic of the Bees, [From Steampunk to Solarpunk](https://republicofthebees.blogspot.com/2008/04/from-steampunk-to-solarpunk.html), 30 April 2008.
+- Aesthetics Wiki, [Cyberparadism](https://aesthetics.fandom.com/wiki/Cyberparadism); described in Cannon Leitz, [Opposite Upcycle Aesthetic: Cyberparadism](https://www.aesdes.org/2024/02/16/opposite-upcycle-aesthetic-cyberparadism/), 16 February 2024.
 - Emilie Friedlander, [The Year in Aesthetics](https://www.vice.com/en/article/m7vbma/the-year-in-aesthetics-from-dark-academia-to-mcbling), Vice, 28 December 2021: Aesthetics Wiki on Fandom, catalogued by volunteers since 2018.
 - Games, consoles, and first release years from Wikipedia: [Sonic Adventure](https://en.wikipedia.org/wiki/Sonic_Adventure), [Shenmue](https://en.wikipedia.org/wiki/Shenmue_(video_game)), [Phantasy Star Online](https://en.wikipedia.org/wiki/Phantasy_Star_Online) (Ragol, Pioneer 2, and Episode I & II), [Pikmin](https://en.wikipedia.org/wiki/Pikmin_(video_game)), [Wave Race: Blue Storm](https://en.wikipedia.org/wiki/Wave_Race:_Blue_Storm), [Super Monkey Ball](https://en.wikipedia.org/wiki/Super_Monkey_Ball_(video_game)) (in arcades as *Monkey Ball* earlier in 2001), [Super Mario Sunshine](https://en.wikipedia.org/wiki/Super_Mario_Sunshine) (Isle Delfino), [The Wind Waker](https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_The_Wind_Waker) (the Great Sea over a submerged Hyrule), [Final Fantasy VIII](https://en.wikipedia.org/wiki/Final_Fantasy_VIII), [Final Fantasy X](https://en.wikipedia.org/wiki/Final_Fantasy_X) (Besaid).
-- Pictures: Evan-Amos, [Dreamcast console set](https://commons.wikimedia.org/wiki/File:Dreamcast-Console-Set.png), CC BY-SA 3.0, toned for this page (the toned copy under the same licence); Evan-Amos, [GameCube set](https://commons.wikimedia.org/wiki/File:GameCube-Set.jpg) and [Wii console](https://commons.wikimedia.org/wiki/File:Wii-Console.png), public domain; Stephen Hackett, [iMac G3 Bondi Blue top case detail](https://commons.wikimedia.org/wiki/File:Imac_G3_Bondi_Blue_top_case_detail.jpg), CC BY-SA 4.0; Mustang Joe, [Supertree Grove, Gardens by the Bay](https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore1.jpg), CC0. All via Wikimedia Commons.
+- Pictures: Evan-Amos, [Dreamcast console set](https://commons.wikimedia.org/wiki/File:Dreamcast-Console-Set.png), CC BY-SA 3.0, toned for this page (the toned copy under the same licence); Evan-Amos, [GameCube set](https://commons.wikimedia.org/wiki/File:GameCube-Set.jpg) and [Wii console](https://commons.wikimedia.org/wiki/File:Wii-Console.png), public domain; Stephen Hackett, [iMac G3 Bondi Blue top case detail](https://commons.wikimedia.org/wiki/File:Imac_G3_Bondi_Blue_top_case_detail.jpg), CC BY-SA 4.0; Mustang Joe, [Supertree Grove, Gardens by the Bay](https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore1.jpg), CC0; Jürgen Matern, [Eden Project geodesic domes panorama](https://commons.wikimedia.org/wiki/File:Eden_Project_geodesic_domes_panorama.jpg), CC BY-SA 2.5, toned for this page (the toned copy under the same licence). All via Wikimedia Commons.
 - Game screenshots from the European releases, via the [libretro thumbnails](https://github.com/libretro-thumbnails) collection; the games are © Sega and Nintendo, shown here as quotation.
 - The palettes are my own reading of each aesthetic, not taken from a source.
 - Films from Wikipedia: [The Island](https://en.wikipedia.org/wiki/The_Island_(2005_film)), [Oblivion](https://en.wikipedia.org/wiki/Oblivion_(2013_film)), [Jurassic World](https://en.wikipedia.org/wiki/Jurassic_World).

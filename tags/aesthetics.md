@@ -26,4 +26,4 @@ A named look and mood shared by a community: colours, materials, places, music, 
 ## Notes
 
 - [Soundscapes](https://raskell.io/notes/soundscapes.md) (2026-12-12): Ambient and game-inspired downtempo over a looping scene from a game or a distant place: the music I listen to most, and why it works on me.
-- [Blue water, white plastic](https://raskell.io/notes/blue-water-white-plastic.md) (2026-12-12): The internet names aesthetics. Mine are Y2K and Solarpunk, and under them the sea and sky of the Dreamcast and GameCube.
+- [Blue water, white plastic](https://raskell.io/notes/blue-water-white-plastic.md) (2026-12-12): The internet names aesthetics. Mine are Y2K, Solarpunk, and Cyberparadism, and under them the sea and sky of the Dreamcast and GameCube.

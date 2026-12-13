@@ -20,7 +20,7 @@ Designs for a better society, imagined or attempted: colonies, planned economies
 
 ## Notes
 
-- [Blue water, white plastic](https://raskell.io/notes/blue-water-white-plastic.md) (2026-12-12): The internet names aesthetics. Mine are Y2K and Solarpunk, and under them the sea and sky of the Dreamcast and GameCube.
+- [Blue water, white plastic](https://raskell.io/notes/blue-water-white-plastic.md) (2026-12-12): The internet names aesthetics. Mine are Y2K, Solarpunk, and Cyberparadism, and under them the sea and sky of the Dreamcast and GameCube.
 - [Tenants of the Earth](https://raskell.io/notes/tenants-of-the-earth.md) (2026-12-10): Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.
 
 ## Reading

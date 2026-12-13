@@ -25,7 +25,7 @@ Being inside a world rather than looking at it: atmosphere, presence, and the de
 ## Notes
 
 - [Soundscapes](https://raskell.io/notes/soundscapes.md) (2026-12-12): Ambient and game-inspired downtempo over a looping scene from a game or a distant place: the music I listen to most, and why it works on me.
-- [Blue water, white plastic](https://raskell.io/notes/blue-water-white-plastic.md) (2026-12-12): The internet names aesthetics. Mine are Y2K and Solarpunk, and under them the sea and sky of the Dreamcast and GameCube.
+- [Blue water, white plastic](https://raskell.io/notes/blue-water-white-plastic.md) (2026-12-12): The internet names aesthetics. Mine are Y2K, Solarpunk, and Cyberparadism, and under them the sea and sky of the Dreamcast and GameCube.
 - [The traveller mode](https://raskell.io/notes/the-traveller-mode.md) (2026-12-07): Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.
 
 ## Reading
