@@ -19,7 +19,7 @@ This note shows the typefaces I chose, each set in itself, rather than describin
 | Typeface | Designer | Used in | Licence |
 |---|---|---|---|
 | [Geist](https://vercel.com/font) | Vercel (Andrés Briganti, Mateo Zaragoza, Guillermo Rauch, Evil Rabbit, José Rago, Facundo Santana) | [raskell.io, body text](https://raskell.io/), [Kurumi](https://kurumi.raskell.io), [Sango](https://sango.raskell.io) | OFL 1.1 |
-| [Computer Modern Italic](https://en.wikipedia.org/wiki/Computer_Modern) | Donald Knuth, with Metafont; set here as CMU Serif | [raskell.io, italics and quotations](https://raskell.io/) | OFL 1.1 (CMU Serif) |
+| [Computer Modern Italic](https://en.wikipedia.org/wiki/Computer_Modern) | Donald Knuth, with Metafont; set here as Seijaku Serif, my extension of CMU Serif | [raskell.io, italics and quotations](https://raskell.io/) | OFL 1.1 (Seijaku Serif, from CMU Serif) |
 | [IBM Plex Mono](https://github.com/IBM/plex) | Mike Abbink with Bold Monday, for IBM | [raskell.io, code and dates](https://raskell.io/), [Refrakt](https://refrakt.raskell.io) | OFL 1.1 |
 | [Unbounded](https://fonts.google.com/specimen/Unbounded) | NaN | [raskell.io, the wordmark](https://raskell.io/brand/) | OFL 1.1 |
 | [iA Writer Quattro S](https://github.com/iaolo/iA-Fonts) | Information Architects, based on IBM Plex | [Kurumi, the editor](https://kurumi.raskell.io) | OFL 1.1 |
