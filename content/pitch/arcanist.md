@@ -98,7 +98,7 @@ hx, bhc, and the registry are free and stay free. Today they are funded through 
 - **221 / 221** Pandoc modules that bhc type-checks and compiles.
 {% end %}
 
-The registry is live in preview with its first verified package, and the scheduled verifier signs its results. hx was presented at ZuriHac 2026. There are no paying customers yet: this is an early ticket into tooling that already ships every few weeks.
+The registry is live in preview with its first verified package, and the scheduled verifier signs its results. hx was pitched to the ZuriHac 2026 community in the event's Discord, where it was well received. There are no paying customers yet: this is an early ticket into tooling that already ships every few weeks.
 
 ## Risks
 
