@@ -2,30 +2,13 @@
 // anything a second site could use belongs in the theme instead.
 
 // Italics in Computer Modern, the LaTeX look: scientific names (binomials, taxa), and every italic in
-// prose (foreign words, titles, in-text quotes), set against the sans body. Both webfonts are OFL, see
-// fonts/CMUSerif-OFL-LICENSE.txt. The italic is subsetted (no hinting) from CMU Serif 0.7.0 to Latin-1, Latin
-// Extended-A, dashes, curly quotes and guillemets, so German, French and the like keep their accents; text
-// outside that range (Chinese, Korean) falls through to the prose font.
-@font-face {
-  font-family: "CMU Serif";
-  src: url("fonts/CMUSerif-Italic.woff2?v=2") format("woff2");
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  unicode-range: U+0020-007E, U+00A0-017F, U+2013-2014, U+2018-201E, U+2026, U+2039-203A;
-}
-
-// Upright Computer Modern for math operators and equation numbers; subsetted to Basic Latin plus ×, ·, −.
-@font-face {
-  font-family: "CMU Serif";
-  src: url("fonts/CMUSerif-Roman.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
+// prose (foreign words, titles, in-text quotes), set against the sans body. The face is the theme's Seijaku Serif
+// (CMU Serif extended with the letters transliteration needs, so a quoted Kishōtenketsu or ʿAlī stays in one
+// typeface); its upright sets math operators and equation numbers. Text outside its Latin ranges (Chinese, Korean)
+// falls through to the prose font.
 
 .binomial {
-  font-family: "CMU Serif", "Latin Modern Roman", Georgia, serif;
+  font-family: "Seijaku Serif", "Latin Modern Roman", Georgia, serif;
   font-style: italic;
   font-size: 1.06em;
   letter-spacing: 0.01em;
@@ -35,7 +18,7 @@
 // (written in Markdown as *"..."*). A touch larger so its x-height meets Geist's; bold italics keep the sans,
 // since Computer Modern has no bold italic here.
 .prose :is(em, i, cite, q):not(strong *, b *, code *) {
-  font-family: "CMU Serif", "Latin Modern Roman", var(--font-prose);
+  font-family: "Seijaku Serif", "Latin Modern Roman", var(--font-prose);
   font-style: italic;
   font-size: 1.06em;
   letter-spacing: 0;
@@ -48,7 +31,7 @@
 // A quotation set apart (shortcode quote) takes the same Computer Modern italic as a quote in the text, at the
 // size of a block quote; its source stays in the sans.
 .prose figure.quote blockquote {
-  font-family: "CMU Serif", "Latin Modern Roman", var(--font-prose);
+  font-family: "Seijaku Serif", "Latin Modern Roman", var(--font-prose);
   letter-spacing: 0;
   word-spacing: -0.09em;
   line-height: 1.35;
@@ -76,11 +59,11 @@
   position: absolute;
   top: 0.3em;
   right: 0;
-  font-family: "CMU Serif", "Latin Modern Roman", "Times New Roman", serif;
+  font-family: "Seijaku Serif", "Latin Modern Roman", "Times New Roman", serif;
   font-style: normal;
   font-size: 0.8em;
 }
-.math, .math-text { font-family: "CMU Serif", "Latin Modern Roman", "Latin Modern Math", "STIX Two Math", "Cambria Math", "Times New Roman", serif; }
+.math, .math-text { font-family: "Seijaku Serif", "Latin Modern Roman", "Latin Modern Math", "STIX Two Math", "Cambria Math", "Times New Roman", serif; }
 .math var, .math-text { font-style: italic; }
 .math-text { flex-basis: 100%; font-size: 0.72em; color: var(--muted); text-align: center; }   // its own line under the equation
 .math .mrel, .math .mbin { font-style: normal; }
