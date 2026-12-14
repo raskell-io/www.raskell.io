@@ -2,7 +2,7 @@
 title = "Worlds That Talk Back"
 date = 2026-12-19
 draft = true
-description = "The worlds, games and simulations I have not built yet: what they are, how I think they could be built, and where each of them is likely to fail."
+description = "Worlds I want to build, where AI, simulation, economics and history meet: what they are, how they could be built, and where each is likely to fail."
 
 [taxonomies]
 tags = ["simulation", "game-design", "games", "emergence", "agents", "world-building", "world-engines"]
@@ -12,6 +12,7 @@ hero = "bleed"
 cover = "covers/worlds-that-talk-back.avif"
 image = "worlds-that-talk-back.avif"
 author = "Raffael"
+reads = ["seeing-like-a-state", "a-city-on-mars"]
 in_short = [
   "In 2026 I started building my own entertainment; the part I want to go on with is worlds that run without me and surprise me.",
   "City builders, god games and immersive sims all have inhabitants that want things; none has inhabitants you can really talk to, and language models change that.",
@@ -19,13 +20,14 @@ in_short = [
   "Four worlds are described here: a city whose people answer, a chronicle written by its own inhabitants, a duel in a city of machines, and a colony too far away for help.",
   "The arithmetic decides a lot: at local speeds a town can afford a few hundred spoken sentences per game day, so a world has to choose who gets to think.",
   "They are entertainment and an escape, they taught me economics and history as a child, and they are also how I think: the Human Macroscope asks how people add up, I understand what I can rebuild, and robots learn in simulation before the real world.",
+  "On the surface it is about games; underneath it joins machine learning, robotics, simulation, economics, politics, geopolitics, anthropology and history in one kind of model.",
   "None of these exists. The smallest first step for each is at the end.",
 ]
 +++
 
 In *Anno 1602*, the people of my island could tell me exactly four or five things: that they wanted cloth, or spices, or a chapel, or that the taxes were too high. I was happy to spend whole evenings on it. What I wondered was what they said to each other when I was looking at another island.
 
-This piece is about that question, and about the worlds I would like to build to answer it. [I Stopped Consuming](/articles/i-stopped-consuming/) was about the year I began building my own entertainment, and it ended with a direction: I want to build worlds. What follows is the longer version: where my love of these games comes from, what they never managed to do, and four worlds I have not built yet, with my best guess at how each could be built and where it would fail. I am writing them down because [ideas have stopped waiting](/notes/ideas-stop-waiting/), and an idea that is written down is most of the way to a first prompt.
+This piece is about that question, and about the worlds I would like to build to answer it. On the surface it is about games. To me it is the one place where a dozen things I have carried around in my head for years meet: machine learning and robotics, simulation and game engines, economics small and large, how power and politics work in a town and between towns, anthropology and history, and the plain wish to be somewhere else for an evening. [I Stopped Consuming](/articles/i-stopped-consuming/) was about the year I began building my own entertainment, and it ended with a direction: I want to build worlds. What follows is the longer version: where my love of these games comes from, what they never managed to do, and four worlds I have not built yet, with my best guess at how each could be built and where it would fail. I am writing them down because [ideas have stopped waiting](/notes/ideas-stop-waiting/), and an idea that is written down is most of the way to a first prompt.
 
 ## Games about running a place
 
@@ -138,39 +140,93 @@ So a world like this has to choose who thinks and when. My answer is four levels
 
 People move between the levels. The woman who sells fish is crowd until you ask her about her brother, and from then on she is somebody. That happens to be how attention works in a real town, too. I like that the budget and the fiction want the same thing.
 
+The four worlds below use this design and these levels in different proportions. Each starts with an evening in it, then names what already exists, how it would work, what I would find out by building it, and where it would fail.
+
 ## World one: a city whose people answer
 
-A city builder on an island, in the tradition of *Anno*, in which you never see a satisfaction meter or an adviser's message box. If you want to know how the dockers are doing, you go down to the dock and ask one. He tells you what he believes, coloured by his mood and by what his cousin said. Ask the foreman and you get a different city. Petitions arrive in the handwriting of people who can exaggerate. You have to govern on testimony.
+It is the third autumn on the island, and the tobacco is late. The ledger says the plantation on the north shore is fine. The harbour master says it is not: a sloop came in yesterday, its captain was drinking in the tavern by the quay, and he swears the planters up north are holding back their leaves until you lower the export duty. You walk down to the warehouse and ask the clerk. He has heard nothing of the kind, but he did see two planters arguing with your tax collector last week, and he would not trust that tax collector with a goat. By the evening you have four stories, two of them flattering to whoever is telling them, and a decision to make about the duty that one of them will hold against you.
 
-**How.** The economy is classic and fully simulated. The people are the four levels above. Rumours are objects: a claim, where it came from, and how much it has drifted on the way. Testimony is generated from a person's beliefs and never from the true state, so being misled is a rule of the game and not a hallucination.
+That is the whole idea: a city builder on an island, in the tradition of *Anno*, in which you never see a satisfaction meter or an adviser's message box. If you want to know how the dockers are doing, you go down to the dock and ask one. He tells you what he believes, coloured by his mood and by what his cousin said. Ask the foreman and you get a different city. Petitions arrive in the handwriting of people who can exaggerate. You have to govern on testimony.
 
-**Where it fails.** Reading. A city that talks is a city that produces text, and text is work. I think it needs few words, well chosen, and a way to play a whole evening on glances and tone.
+**What already exists.** The genre has always told you how people feel through instruments. *Frostpunk* (11 bit studios, 2018) is the boldest recent case: a city in an endless winter, with a hope meter and a discontent meter at the top of the screen, and laws that move them, until the people revolt if you let them fall too far. The meters are honest, which is exactly what real towns are not. The *Generative Agents* paper showed the other half: in a small town of twenty-five agents, one agent was given the wish to throw a Valentine's Day party, and over the next two days the others spread the invitations, asked each other out, and turned up together at the right time. News travelled from person to person without anyone writing the route. Put the two together and the meter turns into a crowd of people, each of whom knows a little and gets some of it wrong.
+
+**How.** The economy is classic and fully simulated: production chains, warehouses, ships, the usual. The people sit on the four levels from above, so the dockers you will never meet are numbers, and the harbour master is a character with a memory. Rumours are objects, and their shape is what makes the game:
+
+```rust
+/// A claim about the world, as one person holds it.
+struct Rumour {
+    claim: Fact,            // "the planters hold back tobacco"
+    heard_from: PersonId,   // who told me
+    hops: u8,               // how many mouths it passed through
+    drift: f32,             // how far the claim has moved from what happened
+    flatters: Option<PersonId>, // whom the telling makes look good
+}
+```
+
+Testimony is generated from a person's beliefs and never from the true state, so being misled is a rule of the game and not a hallucination. Each retelling may add drift, and people repeat more readily what flatters their friends. The world keeps the true event in its log, so at the end of a year the game can show you, if you want, which of your decisions rested on things that never happened.
+
+**What I would find out.** How much a ruler can know. James C. Scott's *Seeing Like a State* (1998), which is still on my reading list, is about grand plans that fail because a state can only govern what it has made legible, and ignores what it cannot see. A city builder hands you perfect measurement for free; this one takes it away and asks what governing feels like without it. My guess is that you would start to value the people who tell you bad news, and that the game would teach that faster than any book.
+
+**Where it fails.** Reading. A city that talks is a city that produces text, and text is work. An evening of *Anno* is mostly looking, and a game that turns it into an evening of reading has lost what it was copying. I think it needs few words, well chosen: most testimony as a line or a glance, a sour face at the market, a song the dockers stop singing when you arrive, and long conversations only with the handful of people you have chosen to know.
 
 ## World two: the chronicle
 
-Generate a small valley with four or five villages, and let a hundred years pass. Nobody plays. At the end you receive a book: the history of the valley as its own people wrote it, with the village scribes contradicting each other. You can then walk into the last year and find out which of them lied.
+You open a book. It is the history of a valley, written by its own people over a hundred years, and it begins with the founding of the mill in the village by the river. The scribe of the upper village records that the mill was built with stone from their quarry and never paid for. The scribe of the river village, three entries later, records that the upper village offered the stone as a gift at a wedding. Forty years on, a third scribe repeats the first version as plain fact, because her teacher had copied it. In the year the river floods, every scribe blames someone else. You read to the end, and then you do what the book cannot: you walk into the last year of the valley, find the oldest woman in the upper village, and ask her about the stone.
 
-**How.** The event log is the truth and is never shown. Each village has a scribe with loyalties and a limited view, who writes one entry a year, and later scribes read earlier ones and copy their mistakes. It is my historical atlas [Chronicle of Earth](https://chronicle-of-earth.github.io/), in which disagreement between sources is preserved rather than settled, turned into a game. It can run overnight, since nobody is waiting, which makes it the cheapest of the four and probably the first I would build.
+Nobody plays this world while it runs. You generate a valley with four or five villages, let a hundred years pass overnight, and receive the book in the morning. The game starts when you begin to doubt it.
 
-**Where it fails.** Sameness. First Winter was dull after three days, and a hundred years of reasonable people would be a dull book. Scarcity, inheritance, weather and grudges have to be in the rules, so that the scribes have something real to disagree about.
+**What already exists.** *Dwarf Fortress* generates a world's history before you play and keeps all of it in its Legends mode, a record of every civilisation, site and figure that ever lived; one of its two makers, Zach Adams, studied ancient history, and the writings of Assyrian kings and Suetonius's *The Twelve Caesars* shaped it. *Caves of Qud* goes a step further: each game invents five ancient rulers, the Sultans, and the player learns about them from word of mouth and old texts, which the game lets be biased and contradict each other. Both write the bias themselves, from rules and templates. What a language model adds is scribes who are biased in their own words, for their own reasons, and who read each other.
+
+There is an old experiment behind this as well. In *Remembering* (1932), the psychologist Frederic Bartlett gave English readers a Native American folk tale, *The War of the Ghosts*, and asked them to recall it later. What did not fit their own expectations dropped out, or turned into something more familiar. A chain of scribes is that experiment, run for a century, with a village's pride added. Akira Kurosawa's *Rashomon* (1950) gave the result a name: one event, several witnesses, and no telling that agrees.
+
+**How.** The event log is the truth and is never shown. Each village has a scribe with loyalties, a temperament and a limited view, who writes one entry a year from what reached them. Later scribes read the earlier entries and inherit their mistakes along with their facts. The book is assembled from the entries as they stand, so a scribe can be wrong for sixty pages before anyone notices:
+
+```text
+Year 31, upper village (Ida, miller's daughter)
+  The river people opened the sluice in the night, and our meadow drowned.
+
+Year 31, river village (Tomas, priest)
+  The rain came for six days. God spared the church and took the low meadows.
+
+Event log, year 31 (never shown)
+  Rain, six days. Sluice opened by a river villager to save the mill. Upper meadow flooded.
+```
+
+It is my historical atlas [Chronicle of Earth](https://chronicle-of-earth.github.io/), in which disagreement between sources is preserved rather than settled, turned into a game. It can run overnight, since nobody is waiting, which makes it the cheapest of the four, and probably the first I would build.
+
+**What I would find out.** Two things. Whether a model can keep a point of view for a hundred years, which is a harder test than keeping one for a conversation. And, with the same seed run twice, how much of a valley's history is fate and how much is chance; that is the question of [Humanity as a person](@/notes/humanity-as-a-person.md), whether humanity started again would grow into the same personality, small enough to run on a desk.
+
+**Where it fails.** Sameness. First Winter was dull after three days, and a hundred years of reasonable people would be a dull book. Scarcity, inheritance, weather and grudges have to be in the rules, so that the scribes have something real to disagree about. A chronicle of a valley where nothing happened is accurate and unreadable.
 
 ## World three: a duel in a city of machines
 
-I wrote about this one in [a note on Future Cop](/notes/a-duel-between-genres/): one against one, a ruined city, and a single transforming unit per player that is both hero and commander. Everything you own can be taken, and the only way to protect a place is to be there.
+Two minutes in, you have taken the factory by the river and lost the radar hill. Your tanks are rolling toward the enemy gate on their own, slowly, and you know that his helicopters will reach them before they arrive, unless you go with them. Going with them means leaving the factory, and the factory is the only thing paying for the next wave. So you ride with the tanks, in the hover form, fast and thin-skinned, and you hear the factory fall behind you.
 
-It needs no language model at all. I include it because a world can also be interesting through tension, and because it raises a problem I do know something about. A duel needs an opponent, and the opponent has to be built.
+I wrote about this one in [a note on Future Cop](/notes/a-duel-between-genres/): one against one, a ruined city, and a single transforming unit per player that is both hero and commander. Everything you own can be taken, and the only way to protect a place is to be there. *Future Cop: L.A.P.D.* had it in 1998 as a side mode called Precinct Assault, and *Herzog Zwei* had something close on the Mega Drive in 1989. Nobody has built the version I want since.
 
-**How.** A deterministic simulation that can run much faster than real time without graphics, and an opponent trained by self-play, as with the engines in [Learning to Play](/articles/learning-to-play/). Real time, hidden information and continuous movement make it a great deal harder than chess, so I would start on one small arena with five turrets and two tanks.
+It needs no language model at all. I include it because a world can be interesting through tension as well as through talk, and because it raises a problem I do know something about. A duel needs an opponent, and the opponent has to be built.
 
-**Where it fails.** An opponent trained to win is not trained to be fun. That needs a second goal, such as staying close to the player's strength, and I do not know yet how to write that goal down.
+**What already exists.** AlphaZero learned Go, chess and shogi from self-play alone, and I trained small engines of my own that way in [Learning to Play](/articles/learning-to-play/). Real-time strategy is harder: in the history I reviewed in [Win Everything, Control No One](@/articles/win-everything-control-no-one.md), DeepMind's AlphaStar ended up beating 99.8 percent of ranked human players at StarCraft II, while a purely self-taught StarCraft agent never got off the ground. On the side of fun, Valve's *Left 4 Dead* (2008) has a Director, a system that watches how each player is doing and places enemies and supplies to keep the tension up. Nobody wins against the Director; it is there to make a good evening. The opponent I want is a little of both.
+
+**How.** A deterministic simulation that can run much faster than real time without graphics, and an opponent trained by self-play on it. Hidden information, real time and continuous movement make it far harder than chess, so I would start on one small arena with five turrets and two tanks, and grow the map only when the opponent stops being stupid on the small one.
+
+**What I would find out.** Whether a learned opponent can be taught to be a good sparring partner rather than a wall. That is the same question as an agent that should help a person rather than beat a benchmark, in a form where the answer shows on a scoreboard in twenty minutes.
+
+**Where it fails.** An opponent trained to win is not trained to be fun. That needs a second goal, such as staying close to the player's strength the way the Director does, without the player noticing the hand on the scale. I do not know yet how to write that goal down.
 
 ## World four: too far for help
 
-A colony somewhere that a message takes twenty minutes to reach. You are mission control. You never act, you only write, and by the time your advice arrives the situation has changed and the people there have already decided something. Terrarium has a Mars scenario and a space station among its settings; this would make the distance the game.
+The message from the colony arrives at 9:14 in the evening. It was sent at 8:52. Ana, the engineer, writes that the second greenhouse has a crack along its seal, that Joon wants to patch it tonight and Mirela wants to wait for daylight, and that they would like your opinion. You write back that they should wait. The answer will reach them at 9:36. You make tea. At 10:01 the next message comes in: they did not wait, the patch held for now, Joon is fine, and Mirela has not spoken to him since. Ana adds, at the end, that they read your message after it was done.
 
-**How.** Your messages enter the world as letters. Each colonist reads them with their own opinion of you, which grows or wears out with how well your last advice turned out. Over months you find out whether they still listen. [Waterfront](@/notes/orders-for-the-week.md), my successor to *Gangsters*, has the same rhythm at a weekly scale: plan, let go, live with the result.
+A colony on Mars, and you are mission control on Earth. You never act, you only write, and every message takes between three and twenty-two minutes to arrive, depending on where the two planets stand. By the time your advice lands, the situation has moved and the people there have decided something. Terrarium already has a Mars scenario and a space station among its settings; this would make the distance the game.
 
-**Where it fails.** Trust has to be earned and lost by rules the player can feel, or it becomes a mood that the model improvises.
+**What already exists.** *Lifeline* (Three Minute Games, 2015) is the nearest thing I know: you text with Taylor, a student stranded on a moon, and Taylor answers in real time, so that *"[Taylor is busy]"* can mean an hour of waiting, and a wrong suggestion can get Taylor killed. It is a written story with branches, though, and Taylor never stops listening to you. The delay itself is real: one way, a signal from Earth to Mars takes about three minutes at the closest and about twenty-two at the farthest. *A City on Mars* by Kelly and Zach Weinersmith, which is waiting on my reading list, promises that the hard part of living there is mostly not the rockets, and that is the part this world is about.
+
+**How.** Your messages enter the world as letters, delivered late. Each colonist reads them with their own opinion of you, and that opinion is state in the world, not a mood the model improvises: it rises when your last advice turned out well, falls when it did not, and falls further when you were right and rude about it. The colonists talk among themselves about you, as the dockers of world one talk about their governor. Over months you find out whether they still listen. [Waterfront](@/notes/orders-for-the-week.md), my successor to *Gangsters*, has the same rhythm at the scale of a week: plan, let go, and live with the result, which wargamers call WEGO and which I wrote about in [Plan, then let go](/notes/plan-then-execute/).
+
+**What I would find out.** What authority is when you cannot enforce anything. Mission control has no hands; it only has advice, and a record of how good that advice has been. That is also the position of anyone who runs agents they cannot watch in real time, and I would like to feel it from the other side.
+
+**Where it fails.** Trust has to be earned and lost by rules the player can feel, or it becomes a mood that the model improvises. And waiting is only suspense while you care: if the six people up there stay names, twenty minutes is just a loading screen.
 
 ## Worlds nobody writes
 
@@ -179,6 +235,23 @@ Simulated worlds for agents are older than language models. Hassabis went from t
 ## Why worlds
 
 Playing these games needs no reason beyond the evening it fills. Building them is another matter, and my reasons for it go past entertainment.
+
+A world that runs is the one kind of model in which all the things I think about have to work together, because none of them can be left out without the town falling over. This is where each of them shows up in the four worlds:
+
+| Field | Where it lives in these worlds |
+|---|---|
+| Machine learning and AI | the voices, the scribes, the opponent trained by self-play |
+| Robotics and physical AI | the habit of learning in a world that is cheap to reset before trusting the real one |
+| Simulation and game engines | the world layer: deterministic rules, saved state, a clock that can run faster than real time |
+| Graphics and virtual worlds | what the player sees and walks through, and the question of whether a model should draw the world or only remember it |
+| Microeconomics | production chains, a baker who counts his flour, a price that moves with a rumour |
+| Macroeconomics | duties, taxes and trade between islands, and what a whole economy does when one of them changes |
+| Politics and society | governing on testimony, whose story is believed, when people stop listening to you |
+| Geopolitics | villages and islands with their own interests, who trades with whom, who controls the passage |
+| Anthropology and history | how a culture comes out of its people, and how its history gets written, wrongly, by them |
+| Entertainment and escape | the evening in it, which has to be worth having or none of the rest matters |
+
+None of these is new to me; I have been reading and building around each of them for years. What is new is a place where they stop being separate subjects.
 
 The first is scale. I think a lot about how people add up: how traits, roles and relations combine into a town, a culture and a history. That question is the [Human Macroscope](https://human-macroscope.github.io/), a research project of mine that looks at people at every distance, from one person to a civilisation; I wrote about where it began in [Humanity as a person](@/notes/humanity-as-a-person.md). A simulation at the level of a civilisation is the same question turned into a machine. Instead of describing how a town comes out of its people, you let the people run and see whether a town comes out.
 
@@ -213,6 +286,10 @@ The worry in the last row is the measure for all of them. I do not need the peop
 - [Anno 1503](https://en.wikipedia.org/wiki/Anno_1503) (on Max Design as an Austrian studio, and Anno 1602 as the most commercially successful German video game by 2002), [Anno 1404](https://en.wikipedia.org/wiki/Anno_1404) (Related Designs and Blue Byte, 2009) and [Anno 1800](https://en.wikipedia.org/wiki/Anno_1800) (Ubisoft Blue Byte, 2019), Wikipedia, read 14 December 2026.
 - Ubisoft newsroom: [Anno History Collection ab dem 25. Juni verfügbar](https://newsroom.ubisoft-press.com/anno-history-collectionab-dem-25-juni-verfugbar), 26 May 2020 (the Anno 1602 screenshot), [Anno 1800 mit dem Season 3 Pass zurück in die Alte Welt](https://newsroom.ubisoft-press.com/anno-1800-mit-dem-season-3-pass-zuruck-in-die-alte-welt), 9 February 2021 (the press screenshot), and [Anno 1800: Das Brettspiel ab sofort erhältlich](https://newsroom.ubisoft-press.com/anno-1800-das-brettspiel-ab-sofort-erhaltlich), 21 October 2020, both in German.
 - Richard Feynman's blackboard at the time of his death, February 1988, [Caltech Archives](https://digital.archives.caltech.edu/collections/Images/1.10-29/), quoted via [Wikiquote](https://en.wikiquote.org/wiki/Richard_Feynman).
+- Games behind the four worlds: [Frostpunk](https://en.wikipedia.org/wiki/Frostpunk) (11 bit studios, 2018), [Caves of Qud](https://en.wikipedia.org/wiki/Caves_of_Qud) (Freehold Games), [Left 4 Dead](https://en.wikipedia.org/wiki/Left_4_Dead) (Valve, 2008) and its AI Director, [Lifeline](https://en.wikipedia.org/wiki/Lifeline_(2015_video_game)) (Three Minute Games, 2015, written by Dave Justus), [Future Cop: LAPD](https://en.wikipedia.org/wiki/Future_Cop:_LAPD) (EA Redwood Shores, 1998) and [Herzog Zwei](https://en.wikipedia.org/wiki/Herzog_Zwei) (Technosoft, 1989), Wikipedia, read 14 December 2026.
+- Frederic Bartlett, *Remembering: A Study in Experimental and Social Psychology*, Cambridge University Press, 1932, and its *War of the Ghosts* experiment, summarised in [Frederic Bartlett](https://en.wikipedia.org/wiki/Frederic_Bartlett), Wikipedia; [Rashomon effect](https://en.wikipedia.org/wiki/Rashomon_effect), after Akira Kurosawa's *Rashomon* (1950) and Ryūnosuke Akutagawa's story *In a Grove*.
+- [Colonization of Mars](https://en.wikipedia.org/wiki/Colonization_of_Mars), Wikipedia, for the one-way signal delay of about 3 to 22 minutes; Kelly and Zach Weinersmith, *A City on Mars*, 2023.
+- James C. Scott, *Seeing Like a State: How Certain Schemes to Improve the Human Condition Have Failed*, Yale University Press, 1998.
 - Google DeepMind, [Genie 3: A new frontier for world models](https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/), 5 August 2025.
 - [Anno 1602](https://en.wikipedia.org/wiki/Anno_1602) (Max Design, 1998), [Black & White](https://en.wikipedia.org/wiki/Black_%26_White_(video_game)) (Lionhead Studios, 2001) and [Dwarf Fortress](https://en.wikipedia.org/wiki/Dwarf_Fortress) (Bay 12 Games, first alpha 2006), Wikipedia.
 - [The Patrician](https://en.wikipedia.org/wiki/The_Patrician_(video_game)) (Ascaron, 1992), [The Settlers](https://en.wikipedia.org/wiki/The_Settlers_(1993_video_game)) (Blue Byte, 1993), [Die Völker](https://de.wikipedia.org/wiki/Die_V%C3%B6lker) (Neo Software and JoWooD, 1999, in German), [Europa 1400: The Guild](https://en.wikipedia.org/wiki/Europa_1400:_The_Guild) (4HEAD Studios, 2002) and [Eurogame](https://en.wikipedia.org/wiki/Eurogame), Wikipedia, read 14 December 2026.
