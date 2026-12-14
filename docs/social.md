@@ -86,6 +86,8 @@ The second post, if it is a thread.
 - Posts are separated by a line holding only `---`. What is written is what is posted; the tasks add nothing.
 - X: 280 characters a post, a link counts as 23; PNG, JPEG, GIF, or WebP up to 5 MB; no hashtags. Quote posts end
   with the quoted post's URL (the API's `quote_tweet_id` needs an Enterprise plan).
+  A link to an outside page goes only in the last post, a reply of its own, never in the first post or the middle
+  of a thread: X, like LinkedIn, shows posts with outside links to fewer people (`social-check` errors otherwise).
 - Bluesky: 300 graphemes and 3,000 bytes a post; one image up to 2 MB; `quote = "<bsky.app post URL>"` quotes a
   post; a post that links the draft's `page` gets a link card with the page's social card.
 - LinkedIn: a brief with the post in its first ```text block, or plain text; up to 3,000 characters, no links. The

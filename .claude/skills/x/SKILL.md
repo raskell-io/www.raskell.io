@@ -45,8 +45,10 @@ brainrot used straight, a link in the first post of a native take).
 - Pictures: real artifacts (a terminal, a diff, a chart, a table, a screenshot of a primary document), PNG, JPEG,
   GIF, or WebP under 5 MB, always with `alt`. The raskell badge belongs on article heroes only, not on native takes.
   Other people's charts are quoted with a link and faces pixelated.
-- Links cost: a post with a link is $0.20, one without $0.015 (pay-per-use, 2026-11-23). In a native take the link
-  goes in a reply, the second post.
+- Links go in a comment, as on LinkedIn: X shows posts with an outside link to fewer people. A link to an outside
+  page appears only in the last post, a reply of its own (in a native take the second post, in a launch thread the
+  last), never in the first post or the middle of a thread. `social-check` makes anything else an error.
+- Links cost too: a post with a link is $0.20, one without $0.015 (pay-per-use, 2026-11-23).
 - Quote posts: the API's `quote_tweet_id` needs an Enterprise plan (docs.x.com, 2026-12-12). End the text with the
   quoted post's URL instead.
 - Mention an account only when the post is about their work and the handle was checked (`x/accounts.md` in the

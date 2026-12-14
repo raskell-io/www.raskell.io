@@ -38,12 +38,13 @@ Errors (exit status 1):
     still a draft), an `at` that is not a date with an offset, a queued file whose text changed after approval;
   - X: an empty post, a post over 280 characters (a link counts as 23), a hashtag, a `quote` field, an image that
     is missing, in a format X does not take, over 5 MB, or without alt text; alt text over 1000 characters;
-    the aura rules: phrases that read as LinkedIn on X (see CRINGE);
+    the aura rules: phrases that read as LinkedIn on X (see CRINGE); a link to an outside page anywhere but
+    in the last post of a thread (the link goes in a reply of its own, as on LinkedIn in the first comment);
   - Bluesky: an empty post, a post over 300 graphemes or 3000 bytes, an image over 2 MB or without alt text, a
     `quote` that is not a bsky.app post URL, the same aura rules;
   - LinkedIn: a post over 3000 characters, a link in the post (links go in the first comment).
 Notes (no error): a page that is still a draft, a launch draft that never links its page, a draft without a picture,
-corporate vocabulary or brainrot used straight on X, a link in the first post of a native take on X, LinkedIn
+corporate vocabulary or brainrot used straight on X, LinkedIn
 first lines over 200 characters and hashtags anywhere but the last line.
 
 Contractions are allowed: the posts are spoken, not written like the site.
@@ -500,8 +501,15 @@ def check(draft, strict=False):
         if meta.get("quote"):
             errors.append("`quote` is for Bluesky: quote posts through the X API need an Enterprise plan "
                           "(docs.x.com, 2026-12-12); write the post's URL at the end of the text instead")
-        if not page and posts and URL.search(posts[0]) and not re.search(r"https?://(x|twitter)\.com/\w+/status/", posts[0]):
-            notes.append("a native take with a link in its first post: put the link in a reply")
+        # X shows posts with an outside link to fewer people, like LinkedIn: the link goes in a reply of its own,
+        # the last post of the thread, never in the first post or in the middle of a thread.
+        def outside_link(post):
+            return any(not re.match(r"https?://(x|twitter)\.com/\w+/status/", u) for u in URL.findall(post))
+        if len(posts) == 1 and outside_link(posts[0]):
+            errors.append("a link in the only post: put the link in a reply (a second post) of its own")
+        for i, post in enumerate(posts[:-1]):
+            if outside_link(post):
+                errors.append("%sa link before the last post: on X the link goes only in the last reply" % where(i))
     elif ch == "bluesky":
         for i, post in enumerate(posts):
             n, b = graphemes(post), len(post.encode("utf-8"))
