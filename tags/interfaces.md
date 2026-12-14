@@ -26,6 +26,10 @@ Where people meet machines, from command lines to chat and voice, and the goal o
 - [Legibility ladder](https://raskell.io/tags/legibility-ladder.md): Interfaces ordered by how much an agent has to guess to use them, from compilers and schemas that leave nothing to guess down to HTML and screenshots that leave everything; errors and feedback are the rungs that matter most.
 - [Multiplayer work](https://raskell.io/tags/multiplayer-work.md): People and agents working in one shared, live space, where the conversation and the decisions and artifacts it produces live together.
 
+## Articles
+
+- [Solved Enough](https://raskell.io/articles/solved-enough.md) (2026-12-14): In 2026 I came to think that software engineering is largely solved. What I mean by that, where the interesting work goes next, and how I could be wrong.
+
 ## Notes
 
 - [The most intolerant wins](https://raskell.io/notes/the-most-intolerant-wins.md) (2026-11-21): Taleb's minority rule: a strict few win when the flexible many do not mind. It is how formats, standards, and this site's files for agents spread.

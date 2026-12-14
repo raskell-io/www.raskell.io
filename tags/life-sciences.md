@@ -26,6 +26,7 @@ Biology and medicine: how living systems work, and how we learn to measure, mode
 
 ## Articles
 
+- [Solved Enough](https://raskell.io/articles/solved-enough.md) (2026-12-14): In 2026 I came to think that software engineering is largely solved. What I mean by that, where the interesting work goes next, and how I could be wrong.
 - [Its Own Metaphor](https://raskell.io/articles/review-how-life-works.md) (2026-11-14): Philip Ball's How Life Works is the popular science book I wish every other one were: deep, clear, and honest about how we came to know what we know.
 
 ## Notes

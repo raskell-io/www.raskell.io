@@ -18,6 +18,10 @@ Machines that sense and act in the physical world, from industrial arms to physi
 - [Machine learning](https://raskell.io/tags/machine-learning.md): How models learn from data: the mathematics, the training methods, and what the results can and cannot do.
 - [Factories](https://raskell.io/tags/factories.md): Machines that make machines: the factory pattern in code, real plants, universal constructors, and purpose-built things made on demand.
 
+## Articles
+
+- [Solved Enough](https://raskell.io/articles/solved-enough.md) (2026-12-14): In 2026 I came to think that software engineering is largely solved. What I mean by that, where the interesting work goes next, and how I could be wrong.
+
 ## Notes
 
 - [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.
