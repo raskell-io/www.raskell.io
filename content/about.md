@@ -1,6 +1,6 @@
 +++
 title = "About"
-description = "Raffael is an AI architect in Basel, working on enterprise AI and agent platforms, edge systems, and applied security."
+description = "Raffael is an Applied AI Architect in Basel, working on enterprise AI and agent platforms, edge systems, and applied security."
 
 [extra]
 headline = 'Turning <span class="iridescent">intelligence</span><br>into <span class="accent">real-world</span> capability.'
@@ -14,7 +14,7 @@ portrait = "images/raffael.webp"
 portrait_alt = "Raffael"
 +++
 
-Hi, I am Raffael. I live in Basel and work as an AI architect.
+Hi, I am Raffael. I live in Basel and work as an Applied AI Architect.
 
 By day I am Group AI Solutions Architect for AI Platforms and Agentic AI at Helvetia Baloise Group. I shape the architecture and evolution of shared AI capabilities across the Group: a common foundation for the secure, governed use of foundation models, agents, and AI-assisted engineering across market units with different technology strategies. I got there in two steps in 2026: first as a platform engineer on secure web delivery and edge infrastructure, where a colleague and I built an LLM-assisted workflow that turns noisy ModSecurity alerts into review items an operator can act on, then, from June to November, as Enterprise Solution Architect for the same field.
 

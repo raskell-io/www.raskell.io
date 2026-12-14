@@ -135,6 +135,9 @@
       {%- if config.extra.job_title %}
       "jobTitle": {{ config.extra.job_title | json_encode | safe }},
       {%- endif %}
+      {%- if config.extra.occupation %}
+      "hasOccupation": { "@type": "Occupation", "name": {{ config.extra.occupation | json_encode | safe }} },
+      {%- endif %}
       "url": {{ base | json_encode | safe }},
       {#- knows: peers from data/peers.toml whose xfn says I know them (friend, acquaintance, contact, colleague,
           co-worker, met); not while the peers page or the entry is a draft, except under `zola serve`. #}

@@ -46,7 +46,7 @@ Geist sets the text and the headings. IBM Plex Mono sets dates, labels, and code
 
 Short:
 
-> Raffael Schneider is an AI architect in Basel, working on enterprise AI and agent platforms, edge systems, and applied security.
+> Raffael Schneider is an Applied AI Architect in Basel, working on enterprise AI and agent platforms, edge systems, and applied security.
 
 Longer:
 

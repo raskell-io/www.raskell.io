@@ -1,6 +1,6 @@
 +++
 title = "关于"
-description = "Raffael 是巴塞尔的一名 AI 架构师，从事企业 AI 与智能体平台、边缘系统和应用安全方面的工作。"
+description = "Raffael 是巴塞尔的一名应用 AI 架构师，从事企业 AI 与智能体平台、边缘系统和应用安全方面的工作。"
 
 [extra]
 headline = '把<span class="iridescent">智能</span><br>变成<span class="accent">真实世界</span>的能力。'
@@ -14,7 +14,7 @@ portrait = "images/raffael.webp"
 portrait_alt = "Raffael"
 +++
 
-你好，我是 Raffael。我住在巴塞尔，是一名 AI 架构师。
+你好，我是 Raffael。我住在巴塞尔，是一名应用 AI 架构师。
 
 白天，我在 Helvetia Baloise Group 担任集团 AI 解决方案架构师，负责 AI 平台与智能体 AI。我参与塑造整个集团共享 AI 能力的架构与演进：一个共同的基础，让技术战略各不相同的各个市场单元，都能安全、合规地使用基础模型、智能体和 AI 辅助工程。这个角色是在 2026 年分两步走来的：先是做平台工程师，负责安全的 Web 交付和边缘基础设施，期间我和一位同事搭建了一套由 LLM 辅助的工作流，把嘈杂的 ModSecurity 告警变成运维人员可以直接处理的审查条目；随后从 6 月到 11 月，担任同一领域的企业解决方案架构师。
 

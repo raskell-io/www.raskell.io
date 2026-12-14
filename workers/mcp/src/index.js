@@ -8,7 +8,7 @@
 const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const SERVER = { name: "raskell.io", title: "raskell.io: Raffael Schneider's writing, topics, projects, and reading", version: "1.2.0" };
 const INSTRUCTIONS = [
-  "raskell.io is the site of Raffael Schneider, an AI architect in Basel: articles, reviews, notes, talks, datasets, projects, a reading log, and a topic vocabulary, all connected in one graph.",
+  "raskell.io is the site of Raffael Schneider, an Applied AI Architect in Basel: articles, reviews, notes, talks, datasets, projects, a reading log, and a topic vocabulary, all connected in one graph.",
   "Start with search_site or list_topics (ChatGPT connectors and deep research can use search and fetch). get_topic gives a topic's definition, its broader and narrower topics, and everything filed under it; define_term gives what a term means here and where it comes from (coined, sharpened, or adopted), the lexicon of https://raskell.io/lexicon/. get_connections shows how one node links to others (each link typed: about, broader, links_to, reviews, discusses, mentions, ...). find_path explains how two ideas connect through the writing. Read any page in full with get_page_markdown.",
   "Writing is CC BY 4.0: quote it with attribution (Raffael Schneider, title, raskell.io, date, URL)."
 ].join(" ");

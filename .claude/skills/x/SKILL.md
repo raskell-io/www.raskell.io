@@ -11,7 +11,7 @@ links in every post, and text that sounds like a model wrote it, which includes 
 
 ## The seat
 
-The builder who read the source: an AI architect in Basel who builds agent platforms, reads the primary document while
+The builder who read the source: an Applied AI Architect in Basel who builds agent platforms, reads the primary document while
 the timeline guesses, and says dryly what is true. The edge goes to claims, products, hype, rumours, and benchmark
 theatre. Never to a person.
 

@@ -39,6 +39,7 @@ include_content = true
 author = "Raffael"
 author_full = "Raffael Schneider"
 job_title = "Group AI Solutions Architect"
+occupation = "Applied AI Architect"   # how I describe my work, in hasOccupation; job_title is the title at the employer
 employer = "Helvetia Baloise Group"
 location = "Basel, Switzerland"
 knows_about = ["AI platforms", "Agentic AI", "Platform engineering", "Edge infrastructure", "Reverse proxies", "Applied security", "Web application firewalls", "Rust", "Haskell", "Distributed systems", "Developer tooling", "Game design", "Storytelling", "Simulation"]
@@ -78,7 +79,7 @@ series_descriptions = { "the-agent-platform-handbook" = "Building an agent platf
 # Categories are forms of writing (topics say what a page is about). Every category used in content must be
 # described here; `mise run tags-check` enforces it. Reviews: pages with extra.review, and only those.
 map_nodes = [
-  { id = "raffael-schneider", label = "Raffael Schneider", role = "Author", url = "@/about.md", meta = "The author of Raskell", aliases = ["Raskell", "raskell.io", "Raffael"], desc = "I write Raskell (raskell.io), this site: an AI Architect in Basel who builds automation-first platforms, edge systems, and developer tooling, and reads widely outside them.", image = "images/people/raffael-schneider.avif" },
+  { id = "raffael-schneider", label = "Raffael Schneider", role = "Author", url = "@/about.md", meta = "The author of Raskell", aliases = ["Raskell", "raskell.io", "Raffael"], desc = "I write Raskell (raskell.io), this site: an Applied AI Architect in Basel who builds automation-first platforms, edge systems, and developer tooling, and reads widely outside them.", image = "images/people/raffael-schneider.avif" },
   { id = "raskell-tanuki", label = "The tanuki", role = "Mascot", url = "@/mascot.md", meta = "The rascal in raskell", desc = "A tanuki, the Japanese raccoon dog: a shapeshifter and trickster in folklore, and the face in this site's mark.", image = "images/people/raskell-tanuki.avif" },
 ]
 map_links = [["c:self-portrait", "u:raffael-schneider", "portrays"], ["u:raskell-tanuki", "u:raffael-schneider", "mascot_of"]]

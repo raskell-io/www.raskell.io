@@ -46,7 +46,7 @@ raskell.io 是个人网站，不是公司。请把文字署名为 Raffael Schnei
 
 简短版：
 
-> Raffael Schneider 是巴塞尔的一名 AI 架构师，从事企业 AI 与智能体平台、边缘系统和应用安全方面的工作。
+> Raffael Schneider 是巴塞尔的一名应用 AI 架构师，从事企业 AI 与智能体平台、边缘系统和应用安全方面的工作。
 
 较长版：
 
