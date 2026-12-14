@@ -2,12 +2,12 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-14T09:51:20+00:00",
+ "generated": "2026-12-14T10:12:40+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 774,
-  "links": 3669,
+  "nodes": 778,
+  "links": 3685,
   "kinds": {
    "article": 68,
    "note": 110,
@@ -17,14 +17,14 @@
    "series": 2,
    "category": 2,
    "project": 32,
-   "work": 179,
+   "work": 183,
    "author": 91,
    "photo": 19,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 2095,
+   "about": 2111,
    "broader": 335,
    "defined_in": 9,
    "first_used_in": 19,
@@ -2553,7 +2553,7 @@
    "description": "How cities are planned and how they actually grow: Jerusalem over three thousand years, Brasilia drawn on paper, and the rational city the web was designed against.",
    "topic_kind": "concept",
    "pages": 2,
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "t:cold-start-test",
@@ -2598,7 +2598,7 @@
    "description": "Emergence and collective dynamics: how simple agents, roles, and rules add up to markets, institutions, and societies.",
    "topic_kind": "concept",
    "pages": 3,
-   "degree": 24
+   "degree": 26
   },
   {
    "id": "t:compression",
@@ -2853,7 +2853,7 @@
    "description": "Cost, pricing, budgets, and the money side of infrastructure, inference, and innovation.",
    "topic_kind": "concept",
    "pages": 14,
-   "degree": 38
+   "degree": 40
   },
   {
    "id": "t:edge-systems",
@@ -2886,7 +2886,7 @@
    "description": "Order nobody designed: reefs, the early web, neuron cultures, and simulated worlds where simple rules add up to behaviour no single part has.",
    "topic_kind": "concept",
    "pages": 9,
-   "degree": 18
+   "degree": 22
   },
   {
    "id": "t:energy",
@@ -3130,7 +3130,7 @@
    "description": "Making games: rules that are fun to play, worlds that reward attention, and games that model something larger than themselves.",
    "topic_kind": "concept",
    "pages": 7,
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "t:game-theory",
@@ -3141,7 +3141,7 @@
    "description": "The mathematics of decisions that depend on other people's decisions: deterrence, incentives, payoffs, and who carries the risk.",
    "topic_kind": "concept",
    "pages": 2,
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "t:games",
@@ -4229,7 +4229,7 @@
    "description": "Interactive worlds that mimic real ones: societies, economies, neuron cultures, and agents left to evolve on their own.",
    "topic_kind": "domain",
    "pages": 5,
-   "degree": 15
+   "degree": 17
   },
   {
    "id": "t:social-reform",
@@ -4306,7 +4306,7 @@
    "description": "How stories are built and what moves them forward: conflict, the turn, accumulation, and the frames they leave in the people who hear them.",
    "topic_kind": "concept",
    "pages": 3,
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "t:strategy",
@@ -4416,7 +4416,7 @@
    "description": "Personal trust and system trust: why people rely on banks, procedures and software they cannot inspect, and how that reliance is earned.",
    "topic_kind": "concept",
    "pages": 13,
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "t:type-systems",
@@ -4504,7 +4504,7 @@
    "description": "Invented and rebuilt worlds in novels, films, and games: their rules, their history, and what it takes to make one feel inhabited.",
    "topic_kind": "concept",
    "pages": 1,
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "t:world-history",
@@ -7250,6 +7250,58 @@
    "work_kind": "book",
    "year": 2025,
    "degree": 5
+  },
+  {
+   "id": "w:growing-artificial-societies",
+   "kind": "work",
+   "label": "Growing Artificial Societies",
+   "url": "https://raskell.io/reading/#growing-artificial-societies",
+   "meta": "Book · Joshua M. Epstein and Robert Axtell · in the backlog",
+   "description": "The founding text for the worlds I want to build, and small enough to rebuild in an evening.",
+   "status": "backlog",
+   "author": "Joshua M. Epstein and Robert Axtell",
+   "work_kind": "book",
+   "year": 1996,
+   "degree": 4
+  },
+  {
+   "id": "w:procedural-storytelling-in-game-design",
+   "kind": "work",
+   "label": "Procedural Storytelling in Game Design",
+   "url": "https://raskell.io/reading/#procedural-storytelling-in-game-design",
+   "meta": "Book · Tanya X. Short and Tarn Adams · in the backlog",
+   "description": "The craft of getting stories nobody wrote out of rules, from the people who do it.",
+   "status": "backlog",
+   "author": "Tanya X. Short and Tarn Adams",
+   "work_kind": "book",
+   "year": 2019,
+   "degree": 4
+  },
+  {
+   "id": "w:the-evolution-of-cooperation",
+   "kind": "work",
+   "label": "The Evolution of Cooperation",
+   "url": "https://raskell.io/reading/#the-evolution-of-cooperation",
+   "meta": "Book · Robert Axelrod · in the backlog",
+   "description": "Trust and grudges as rules you can run, which is what a simulated town needs.",
+   "status": "backlog",
+   "author": "Robert Axelrod",
+   "work_kind": "book",
+   "year": 1984,
+   "degree": 4
+  },
+  {
+   "id": "w:micromotives-and-macrobehavior",
+   "kind": "work",
+   "label": "Micromotives and Macrobehavior",
+   "url": "https://raskell.io/reading/#micromotives-and-macrobehavior",
+   "meta": "Book · Thomas C. Schelling · in the backlog",
+   "description": "How a town comes out of its people, by the economist who first showed it on a board.",
+   "status": "backlog",
+   "author": "Thomas C. Schelling",
+   "work_kind": "book",
+   "year": 1978,
+   "degree": 4
   },
   {
    "id": "w:sicp",
@@ -25875,6 +25927,86 @@
   {
    "source": "w:the-technological-republic",
    "target": "t:entrepreneurship",
+   "rel": "about"
+  },
+  {
+   "source": "w:growing-artificial-societies",
+   "target": "t:simulation",
+   "rel": "about"
+  },
+  {
+   "source": "w:growing-artificial-societies",
+   "target": "t:emergence",
+   "rel": "about"
+  },
+  {
+   "source": "w:growing-artificial-societies",
+   "target": "t:complex-systems",
+   "rel": "about"
+  },
+  {
+   "source": "w:growing-artificial-societies",
+   "target": "t:economics",
+   "rel": "about"
+  },
+  {
+   "source": "w:procedural-storytelling-in-game-design",
+   "target": "t:game-design",
+   "rel": "about"
+  },
+  {
+   "source": "w:procedural-storytelling-in-game-design",
+   "target": "t:storytelling",
+   "rel": "about"
+  },
+  {
+   "source": "w:procedural-storytelling-in-game-design",
+   "target": "t:world-building",
+   "rel": "about"
+  },
+  {
+   "source": "w:procedural-storytelling-in-game-design",
+   "target": "t:emergence",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-evolution-of-cooperation",
+   "target": "t:game-theory",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-evolution-of-cooperation",
+   "target": "t:trust",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-evolution-of-cooperation",
+   "target": "t:emergence",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-evolution-of-cooperation",
+   "target": "t:simulation",
+   "rel": "about"
+  },
+  {
+   "source": "w:micromotives-and-macrobehavior",
+   "target": "t:economics",
+   "rel": "about"
+  },
+  {
+   "source": "w:micromotives-and-macrobehavior",
+   "target": "t:emergence",
+   "rel": "about"
+  },
+  {
+   "source": "w:micromotives-and-macrobehavior",
+   "target": "t:complex-systems",
+   "rel": "about"
+  },
+  {
+   "source": "w:micromotives-and-macrobehavior",
+   "target": "t:cities",
    "rel": "about"
   },
   {

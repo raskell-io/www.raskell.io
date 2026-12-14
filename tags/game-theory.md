@@ -26,5 +26,6 @@ The mathematics of decisions that depend on other people's decisions: deterrence
 ## Reading
 
 - [Strategy](https://raskell.io/reading/#strategy-a-history) (Lawrence Freedman, backlog): Strategy from the Bible and the Greeks to military, revolutionary, and business strategy today.
+- [The Evolution of Cooperation](https://raskell.io/reading/#the-evolution-of-cooperation) (Robert Axelrod, backlog): Trust and grudges as rules you can run, which is what a simulated town needs.
 - [Skin in the Game](https://raskell.io/articles/review-skin-in-the-game.md) (Nassim Nicholas Taleb, read, rated 8.5/10): Why whoever takes risks for others should carry the consequences, from Hammurabi's builders to bankers and insurers.
 - [Nuclear War: A Scenario](https://raskell.io/reading/#nuclear-war-a-scenario) (Annie Jacobsen, read): A minute-by-minute account of how a nuclear exchange would unfold, built on interviews with the people who plan for one.

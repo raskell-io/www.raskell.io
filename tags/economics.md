@@ -55,6 +55,8 @@ Cost, pricing, budgets, and the money side of infrastructure, inference, and inn
 
 - [Abundance](https://raskell.io/reading/#abundance) (Ezra Klein and Derek Thompson, backlog): Why rich countries fail to build the housing, energy, and infrastructure they can afford, and how to change that.
 - [Economic Possibilities for our Grandchildren](https://raskell.io/reading/#economic-possibilities-for-our-grandchildren) (John Maynard Keynes, backlog): Keynes's 1930 prediction that a century of growth would solve the economic problem and leave us with leisure.
+- [Growing Artificial Societies](https://raskell.io/reading/#growing-artificial-societies) (Joshua M. Epstein and Robert Axtell, backlog): The founding text for the worlds I want to build, and small enough to rebuild in an evening.
+- [Micromotives and Macrobehavior](https://raskell.io/reading/#micromotives-and-macrobehavior) (Thomas C. Schelling, backlog): How a town comes out of its people, by the economist who first showed it on a board.
 - [Palo Alto](https://raskell.io/reading/#palo-alto) (Malcolm Harris, backlog): The history of Silicon Valley as a history of capitalism, from railroads and eugenics to the tech industry.
 - [Slouching Towards Utopia](https://raskell.io/reading/#slouching-towards-utopia) (J. Bradford DeLong, backlog): The economic history of 1870 to 2010, when humanity first escaped scarcity and still did not reach utopia.
 - [The Age of Em](https://raskell.io/reading/#the-age-of-em) (Robin Hanson, backlog): An economist works out what a world run by emulated human brains would look like, in detail.

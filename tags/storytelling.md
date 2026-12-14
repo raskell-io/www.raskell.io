@@ -34,6 +34,7 @@ How stories are built and what moves them forward: conflict, the turn, accumulat
 
 ## Reading
 
+- [Procedural Storytelling in Game Design](https://raskell.io/reading/#procedural-storytelling-in-game-design) (Tanya X. Short and Tarn Adams, backlog): The craft of getting stories nobody wrote out of rules, from the people who do it.
 - [Cloud Atlas](https://raskell.io/reading/#cloud-atlas) (David Mitchell, read): Six stories nested inside each other, from a nineteenth-century Pacific voyage to a far future after the fall.
 - [Foucault's Pendulum](https://raskell.io/reading/#foucaults-pendulum) (Umberto Eco, read): Three Milan editors invent a secret history of the world as a game, and others begin to take it seriously.
 - [Maps of Meaning](https://raskell.io/reading/#maps-of-meaning) (Jordan B. Peterson, read): Myths as maps for action, between order and chaos, the dense groundwork for his later books.

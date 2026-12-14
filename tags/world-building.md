@@ -24,4 +24,5 @@ Invented and rebuilt worlds in novels, films, and games: their rules, their hist
 
 ## Reading
 
+- [Procedural Storytelling in Game Design](https://raskell.io/reading/#procedural-storytelling-in-game-design) (Tanya X. Short and Tarn Adams, backlog): The craft of getting stories nobody wrote out of rules, from the people who do it.
 - [Infinite Jest](https://raskell.io/articles/review-infinite-jest.md) (David Foster Wallace, read, rated 9.5/10): A tennis academy, a halfway house, and a film so entertaining it kills, in a near-future North America.

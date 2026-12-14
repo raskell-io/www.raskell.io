@@ -44,4 +44,5 @@ Making games: rules that are fun to play, worlds that reward attention, and game
 ## Reading
 
 - [Das Glasperlenspiel](https://raskell.io/reading/#das-glasperlenspiel) (Hermann Hesse, backlog): A game that connects every field of knowledge, and the man who masters it and then leaves.
+- [Procedural Storytelling in Game Design](https://raskell.io/reading/#procedural-storytelling-in-game-design) (Tanya X. Short and Tarn Adams, backlog): The craft of getting stories nobody wrote out of rules, from the people who do it.
 - [The Player of Games](https://raskell.io/reading/#the-player-of-games) (Iain M. Banks, backlog): A game player from the Culture, a post-scarcity civilisation, is sent to play for an empire's throne.

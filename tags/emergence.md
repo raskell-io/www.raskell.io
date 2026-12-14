@@ -41,7 +41,11 @@ Order nobody designed: reefs, the early web, neuron cultures, and simulated worl
 ## Reading
 
 - [Chaos](https://raskell.io/reading/#chaos-making-a-new-science) (James Gleick, backlog): The scientists who found order in turbulence, weather, and dripping taps, and founded the science of chaos.
+- [Growing Artificial Societies](https://raskell.io/reading/#growing-artificial-societies) (Joshua M. Epstein and Robert Axtell, backlog): The founding text for the worlds I want to build, and small enough to rebuild in an evening.
 - [Gödel, Escher, Bach](https://raskell.io/reading/#godel-escher-bach) (Douglas R. Hofstadter, backlog): How meaning and a self can arise from meaningless symbols, through Gödel's incompleteness, Escher's drawings, and Bach's fugues.
+- [Micromotives and Macrobehavior](https://raskell.io/reading/#micromotives-and-macrobehavior) (Thomas C. Schelling, backlog): How a town comes out of its people, by the economist who first showed it on a board.
+- [Procedural Storytelling in Game Design](https://raskell.io/reading/#procedural-storytelling-in-game-design) (Tanya X. Short and Tarn Adams, backlog): The craft of getting stories nobody wrote out of rules, from the people who do it.
+- [The Evolution of Cooperation](https://raskell.io/reading/#the-evolution-of-cooperation) (Robert Axelrod, backlog): Trust and grudges as rules you can run, which is what a simulated town needs.
 - [How Life Works](https://raskell.io/articles/review-how-life-works.md) (Philip Ball, read, rated 9/10): Why the genome is not a blueprint, and how life works across many levels at once.
 - [Jurassic Park](https://raskell.io/reading/#jurassic-park) (Michael Crichton, read): A park of cloned dinosaurs, and a mathematician who uses chaos theory to explain why it cannot stay under control.
 - [This Is for Everyone](https://raskell.io/articles/the-web-was-the-training-set.md) (Tim Berners-Lee, read, rated 8/10): Read on the shores of Okinawa: the web as a commons, how far what we built drifted from it, and why the models exist at all.

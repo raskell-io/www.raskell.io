@@ -42,6 +42,8 @@ Interactive worlds that mimic real ones: societies, economies, neuron cultures, 
 
 ## Reading
 
+- [Growing Artificial Societies](https://raskell.io/reading/#growing-artificial-societies) (Joshua M. Epstein and Robert Axtell, backlog): The founding text for the worlds I want to build, and small enough to rebuild in an evening.
 - [The Age of Em](https://raskell.io/reading/#the-age-of-em) (Robin Hanson, backlog): An economist works out what a world run by emulated human brains would look like, in detail.
+- [The Evolution of Cooperation](https://raskell.io/reading/#the-evolution-of-cooperation) (Robert Axelrod, backlog): Trust and grudges as rules you can run, which is what a simulated town needs.
 - [From Worm to Human: Scaling Brain Emulation](https://raskell.io/reading/#from-worm-to-human) (Isaak Freeman, read): A thesis that treats brain emulation as an engineering programme, and whose numbers read like a capacity plan.
 - [State of Brain Emulation Report 2025](https://raskell.io/reading/#state-of-brain-emulation-2025) (Zanichelli, Schons, Freeman, Shiu, and Arkhipov, read): The field's own survey of where connectomics, recording, and modelling stand, and how far apart they still are.

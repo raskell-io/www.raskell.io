@@ -48,5 +48,6 @@ Personal trust and system trust: why people rely on banks, procedures and softwa
 
 ## Reading
 
+- [The Evolution of Cooperation](https://raskell.io/reading/#the-evolution-of-cooperation) (Robert Axelrod, backlog): Trust and grudges as rules you can run, which is what a simulated town needs.
 - [Debt](https://raskell.io/reading/#debt) (David Graeber, read): Credit came before coins: five thousand years of debt, and why money was a record of trust long before it was metal.
 - [Skin in the Game](https://raskell.io/articles/review-skin-in-the-game.md) (Nassim Nicholas Taleb, read, rated 8.5/10): Why whoever takes risks for others should carry the consequences, from Hammurabi's builders to bankers and insurers.
