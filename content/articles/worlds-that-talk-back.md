@@ -119,7 +119,7 @@ It is the same separation I care about at work, where a model proposes and somet
 
 ## Who gets to think
 
-A town of five hundred people sounds modest until everyone has to think with a language model. In [the article on my home lab](/articles/shiioo-reimagined-and-a-home-ai-lab/) I worked out a ceiling of about 34 tokens per second for a dense 70-billion-parameter model at 4-bit precision on my Mac Studio. Take that ceiling, allow sixty tokens for a sentence and an action, and ignore the time to read the prompt:
+A town of five hundred people sounds modest until everyone has to think with a language model. In [the article on my home lab](/articles/shiioo-reimagined-and-a-home-ai-lab/) I worked out a ceiling of about 34 tokens per second for a dense 70-billion-parameter model at 4-bit precision on the Mac Studio I am still waiting for. Take that ceiling, allow sixty tokens for a sentence and an action, and ignore the time to read the prompt:
 
 ```text
 one utterance             60 tokens / 34 tokens per second   ≈  1.8 seconds
