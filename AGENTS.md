@@ -115,7 +115,8 @@ external memory, legibility). Ideas are what make the map interesting.
    under `[extra]`.
    If it is about people, name them in `people = ["Name", ...]` under `[extra]`, spelled as in the reading log's
    `author` field: each becomes a person node on the map, joined to the page ("names") and to their works ("by").
-5. Hero image (also the article's thumbnail in post lists and on the home page cards): `mise run hero <slug> <picture>` takes one picture (3:1, at least 1440 px wide; anything else is
+5. Hero image: pick an art style from `.claude/skills/images/styles.md` when the draft is outlined (one preset per series).
+   The hero is also the article's thumbnail in post lists and on the home page cards: `mise run hero <slug> <picture>` takes one picture (3:1, at least 1440 px wide; anything else is
    cropped to 3:1 around `--focus`) and writes `static/<slug>.png` and `.avif` at 1440x480 with the raskell badge
    in a corner, the on-page cover `static/covers/<slug>.avif` without the badge, and `image`, `cover`, and
    `hero = "bleed"` in the front matter of the article and its translations. The badge goes where it suits the

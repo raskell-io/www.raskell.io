@@ -19,6 +19,9 @@ user's Chrome, and bringing the file back. Read `images` first if the picture's 
 
 ## 2. Pick an aesthetic, and its reference
 
+The full catalog, with paste-ready STYLE paragraphs and a table for choosing, is `../images/styles.md`; the table
+below is the short version. Keep the two in step.
+
 The site has several looks. Choose by the piece's mood, not by habit, and say which one you chose and why. Upload the
 reference so ChatGPT matches its palette and hand; one picture is usually enough, two when the style alone is not
 clear (for example one for the drawing style and one for the scene type).
@@ -31,6 +34,8 @@ clear (for example one for the drawing style and one for the scene type).
 | Mid-century cartoon (rubber-hose, flat colour) | `static/agent-experience.png` | playful explainers, developer experience |
 | Dark painterly fantasy, a meme restaged | `static/the-spec-the-agent-does-not-write.png` | one sharp joke with a caption |
 | Cinematic painted still, 1990s thriller lighting | `hero-prompt-review-the-code-breaker.md` (prompt only) | science and history reviews |
+| Shan shui ink landscape meeting white modern architecture | `static/the-river-and-the-canal.png` | long essays, forecasts, infrastructure; wild and built meeting |
+| A meme or game scene restaged, our mascot in the main role | `static/the-spec-the-agent-does-not-write.png` | one sharp joke; silly, never stale |
 
 Look at the reference before uploading it. A new aesthetic is fine when the piece asks for it; add it to this table
 afterwards.

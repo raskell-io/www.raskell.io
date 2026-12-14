@@ -34,6 +34,10 @@ recipes; this skill is the order of work and the judgement the commands cannot m
 
 ## 3. An article hero
 
+Start from a preset in [styles.md](styles.md): the catalog of the site's art styles, each with its reference picture,
+a STYLE paragraph to paste, and the kinds of piece it suits, including the silly register (memes and games, restaged
+with our own mascots). Pick the style when the draft is outlined, and add a new look there once it has worked.
+
 1. **The prompt, when the user asks for one.** Write `hero-prompt-<slug>.md` in the repo root (never
    committed). Ask for an ultra-wide picture, aspect ratio 3:1, with the subject clear of the edges. Give the
    style, the scene read from left to right, and the composition: one corner calm (about 15% of the width and
