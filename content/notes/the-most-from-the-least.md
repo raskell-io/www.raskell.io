@@ -1,8 +1,7 @@
 +++
 title = "The most from the least"
-date = 2026-12-12
+date = 2026-12-14
 description = "The demoscene taught me my first C: plasma effects, fractals, and the art of the biggest picture from the fewest bytes, a thread that runs on to compression and ML."
-draft = true
 
 [taxonomies]
 tags = ["demoscene", "fractals", "compression", "creativity", "machine-learning", "internet-culture"]
@@ -11,7 +10,7 @@ tags = ["demoscene", "fractals", "compression", "creativity", "machine-learning"
 author = "Raffael"
 
 [[extra.revisions]]
-date = 2026-12-12
+date = 2026-12-14
 note = "Written: the demoscene, the plasma effect and the plasma fractal, size-limited intros, and the line to compression and machine learning."
 +++
 

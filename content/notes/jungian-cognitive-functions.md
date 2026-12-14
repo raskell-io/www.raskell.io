@@ -1,8 +1,7 @@
 +++
 title = "Jungian cognitive functions"
-date = 2026-12-12
+date = 2026-12-14
 description = "Jung's eight cognitive functions under their Personality Hacker names, each described in full, what a feed and an AI do to it, and how a stack grows up."
-draft = true
 
 [taxonomies]
 tags = ["personality-types", "psychology", "internet-culture"]
@@ -13,7 +12,7 @@ reads = ["psychological-types"]
 people = ["C. G. Jung"]
 
 [[extra.revisions]]
-date = 2026-12-12
+date = 2026-12-14
 note = "Written: the eight functions in full, each with a symbol, what the present does to them, and developing the inferior function."
 +++
 
