@@ -29,6 +29,8 @@ What people make of the internet among themselves: forums and imageboards, memes
 
 ## Notes
 
+- [The most from the least](https://raskell.io/notes/the-most-from-the-least.md) (2026-12-14): The demoscene taught me my first C: plasma effects, fractals, and the art of the biggest picture from the fewest bytes, a thread that runs on to compression and ML.
+- [Jungian cognitive functions](https://raskell.io/notes/jungian-cognitive-functions.md) (2026-12-14): Jung's eight cognitive functions under their Personality Hacker names, each described in full, what a feed and an AI do to it, and how a stack grows up.
 - [The charts AI Twitter ranks itself with](https://raskell.io/notes/the-charts-ai-twitter-ranks-itself-with.md) (2026-12-12): Aura charts and tier lists put the AI scene on invented scales. Why they travel, what they really measure, and what benchmarks share with them.
 - [Eight functions and a car](https://raskell.io/notes/eight-functions-and-a-car.md) (2026-12-10): Jung's eight cognitive functions, the plain names Personality Hacker gave them, and their car model: an INFJ with Perspectives at the wheel.
 - [A map of maps of people](https://raskell.io/notes/a-map-of-maps-of-people.md) (2026-12-10): INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them.

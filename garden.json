@@ -1,12 +1,12 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-14T06:58:09+00:00",
+ "generated": "2026-12-14T08:24:53+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
   "article": 59,
   "review": 9,
-  "note": 108,
+  "note": 110,
   "talk": 1,
   "dataset": 2,
   "work": 179,
@@ -14,7 +14,7 @@
   "photo": 19,
   "radar": 38,
   "topic": 224,
-  "link": 1374
+  "link": 1387
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -1185,6 +1185,33 @@
     "open-web"
    ],
    "meta": "1 min"
+  },
+  {
+   "kind": "note",
+   "title": "Jungian cognitive functions",
+   "url": "https://raskell.io/notes/jungian-cognitive-functions/",
+   "description": "Jung's eight cognitive functions under their Personality Hacker names, each described in full, what a feed and an AI do to it, and how a stack grows up.",
+   "date": "2026-12-14",
+   "topics": [
+    "personality-types",
+    "psychology",
+    "internet-culture"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "The most from the least",
+   "url": "https://raskell.io/notes/the-most-from-the-least/",
+   "description": "The demoscene taught me my first C: plasma effects, fractals, and the art of the biggest picture from the fewest bytes, a thread that runs on to compression and ML.",
+   "date": "2026-12-14",
+   "topics": [
+    "demoscene",
+    "fractals",
+    "compression",
+    "creativity",
+    "machine-learning",
+    "internet-culture"
+   ]
   },
   {
    "kind": "note",
@@ -6828,7 +6855,7 @@
   {
    "kind": "topic",
    "title": "Demoscene",
-   "url": "https://raskell.io/tags#demoscene",
+   "url": "https://raskell.io/tags/demoscene/",
    "description": "The computer art subculture that makes demos, real-time audiovisual pieces run by code, often under strict size limits; grown from the crack intros of the 1980s and met at demoparties.",
    "meta": "Domain"
   },
@@ -8117,6 +8144,51 @@
   },
   {
    "kind": "link",
+   "title": "arcanist.sh",
+   "url": "https://arcanist.sh/",
+   "domain": "arcanist.sh",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The River and the Canal",
+     "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    },
+    {
+     "title": "After PHP Gate: A Blueprint for the Static Web",
+     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
+    },
+    {
+     "title": "The Field Exists Now",
+     "url": "https://raskell.io/articles/the-field-exists-now/"
+    },
+    {
+     "title": "Why We Built a Haskell Package Manager in Rust",
+     "url": "https://raskell.io/articles/why-we-built-a-haskell-package-manager-in-rust/"
+    },
+    {
+     "title": "The Last Programming Language Might Not Be for Humans",
+     "url": "https://raskell.io/articles/what-programming-languages-become-when-ai-writes-the-code/"
+    },
+    {
+     "title": "The most from the least",
+     "url": "https://raskell.io/notes/the-most-from-the-least/"
+    },
+    {
+     "title": "The H in raskell",
+     "url": "https://raskell.io/notes/the-h-in-raskell/"
+    },
+    {
+     "title": "Trust is earned by sameness",
+     "url": "https://raskell.io/notes/trust-is-earned-by-sameness/"
+    },
+    {
+     "title": "I Stopped Writing Most of My Code",
+     "url": "https://raskell.io/talks/iat-13-basel/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "cyanea.bio",
    "url": "https://cyanea.bio",
    "domain": "cyanea.bio",
@@ -8153,47 +8225,6 @@
     {
      "title": "Mise ate my Makefile",
      "url": "https://raskell.io/articles/mise-ate-my-makefile/"
-    },
-    {
-     "title": "I Stopped Writing Most of My Code",
-     "url": "https://raskell.io/talks/iat-13-basel/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "arcanist.sh",
-   "url": "https://arcanist.sh/",
-   "domain": "arcanist.sh",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The River and the Canal",
-     "url": "https://raskell.io/articles/the-river-and-the-canal/"
-    },
-    {
-     "title": "After PHP Gate: A Blueprint for the Static Web",
-     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
-    },
-    {
-     "title": "The Field Exists Now",
-     "url": "https://raskell.io/articles/the-field-exists-now/"
-    },
-    {
-     "title": "Why We Built a Haskell Package Manager in Rust",
-     "url": "https://raskell.io/articles/why-we-built-a-haskell-package-manager-in-rust/"
-    },
-    {
-     "title": "The Last Programming Language Might Not Be for Humans",
-     "url": "https://raskell.io/articles/what-programming-languages-become-when-ai-writes-the-code/"
-    },
-    {
-     "title": "The H in raskell",
-     "url": "https://raskell.io/notes/the-h-in-raskell/"
-    },
-    {
-     "title": "Trust is earned by sameness",
-     "url": "https://raskell.io/notes/trust-is-earned-by-sameness/"
     },
     {
      "title": "I Stopped Writing Most of My Code",
@@ -10435,6 +10466,23 @@
     {
      "title": "This Site Is Becoming a Map",
      "url": "https://raskell.io/articles/this-site-is-becoming-a-map/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Personality Development Tools: The Car Model",
+   "url": "https://personalityhacker.com/blogs/articles/personality-development-tools-the-car-model",
+   "domain": "personalityhacker.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Jungian cognitive functions",
+     "url": "https://raskell.io/notes/jungian-cognitive-functions/"
+    },
+    {
+     "title": "Eight functions and a car",
+     "url": "https://raskell.io/notes/eight-functions-and-a-car/"
     }
    ]
   },
@@ -15595,6 +15643,19 @@
   },
   {
    "kind": "link",
+   "title": ".kkrieger",
+   "url": "https://en.wikipedia.org/wiki/.kkrieger",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The most from the least",
+     "url": "https://raskell.io/notes/the-most-from-the-least/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "2001: A Space Odyssey",
    "url": "https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey",
    "domain": "en.wikipedia.org",
@@ -15616,6 +15677,19 @@
     {
      "title": "A party, and no vote",
      "url": "https://raskell.io/notes/a-party-and-no-vote/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "64k intro",
+   "url": "https://en.wikipedia.org/wiki/64k_intro",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The most from the least",
+     "url": "https://raskell.io/notes/the-most-from-the-least/"
     }
    ]
   },
@@ -16349,6 +16423,19 @@
   },
   {
    "kind": "link",
+   "title": "Crack intro",
+   "url": "https://en.wikipedia.org/wiki/Crack_intro",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The most from the least",
+     "url": "https://raskell.io/notes/the-most-from-the-least/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Crime and Punishment",
    "url": "https://en.wikipedia.org/wiki/Crime_and_Punishment",
    "domain": "en.wikipedia.org",
@@ -16492,6 +16579,19 @@
   },
   {
    "kind": "link",
+   "title": "Demoscene",
+   "url": "https://en.wikipedia.org/wiki/Demoscene",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The most from the least",
+     "url": "https://raskell.io/notes/the-most-from-the-least/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Deus Ex",
    "url": "https://en.wikipedia.org/wiki/Deus_Ex",
    "domain": "en.wikipedia.org",
@@ -16513,6 +16613,19 @@
     {
      "title": "My GOAT games",
      "url": "https://raskell.io/notes/goat-games/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Diamond-square algorithm",
+   "url": "https://en.wikipedia.org/wiki/Diamond-square_algorithm",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The most from the least",
+     "url": "https://raskell.io/notes/the-most-from-the-least/"
     }
    ]
   },
@@ -17176,6 +17289,19 @@
     {
      "title": "Humanity as a person",
      "url": "https://raskell.io/notes/humanity-as-a-person/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Hutter Prize",
+   "url": "https://en.wikipedia.org/wiki/Hutter_Prize",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The most from the least",
+     "url": "https://raskell.io/notes/the-most-from-the-least/"
     }
    ]
   },
@@ -17969,6 +18095,19 @@
     {
      "title": "Blue water, white plastic",
      "url": "https://raskell.io/notes/blue-water-white-plastic/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Plasma effect",
+   "url": "https://en.wikipedia.org/wiki/Plasma_effect",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The most from the least",
+     "url": "https://raskell.io/notes/the-most-from-the-least/"
     }
    ]
   },
@@ -22303,14 +22442,27 @@
   },
   {
    "kind": "link",
-   "title": "Personality Development Tools: The Car Model",
-   "url": "https://personalityhacker.com/blogs/articles/personality-development-tools-the-car-model",
+   "title": "Is My 3-Year-Old Inferior Cognitive Function Really A Blind Spot?",
+   "url": "https://personalityhacker.com/blogs/articles/is-my-3-year-old-inferior-cognitive-function-really-a-blind-spot",
    "domain": "personalityhacker.com",
    "reference": true,
    "cited_in": [
     {
-     "title": "Eight functions and a car",
-     "url": "https://raskell.io/notes/eight-functions-and-a-car/"
+     "title": "Jungian cognitive functions",
+     "url": "https://raskell.io/notes/jungian-cognitive-functions/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Teaching Your 3-Year-Old Function to Help Out",
+   "url": "https://personalityhacker.com/blogs/articles/teaching-your-3-year-old-function-to-help-out",
+   "domain": "personalityhacker.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Jungian cognitive functions",
+     "url": "https://raskell.io/notes/jungian-cognitive-functions/"
     }
    ]
   },
@@ -22493,6 +22645,19 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "General Description of the Types",
+   "url": "https://psychclassics.yorku.ca/Jung/types.htm",
+   "domain": "psychclassics.yorku.ca",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Jungian cognitive functions",
+     "url": "https://raskell.io/notes/jungian-cognitive-functions/"
     }
    ]
   },
@@ -25189,6 +25354,19 @@
   },
   {
    "kind": "link",
+   "title": "Interview: Frugal Fragging with .kkrieger",
+   "url": "https://www.gamedeveloper.com/design/interview-frugal-fragging-with-i-kkrieger-i-",
+   "domain": "gamedeveloper.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The most from the least",
+     "url": "https://raskell.io/notes/the-most-from-the-least/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "BioShock creator Ken Levine on violence in games",
    "url": "https://www.gamespot.com/articles/bioshock-creator-ken-levine-on-violence-in-games/1100-6420817/",
    "domain": "gamespot.com",
@@ -25431,6 +25609,32 @@
     {
      "title": "How AI Makes Bare Metal Viable Again",
      "url": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "FAQ",
+   "url": "https://www.hutter1.net/prize/hfaq.htm",
+   "domain": "hutter1.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The most from the least",
+     "url": "https://raskell.io/notes/the-most-from-the-least/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "500’000€ Prize for Compressing Human Knowledge",
+   "url": "https://www.hutter1.net/prize/index.htm",
+   "domain": "hutter1.net",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The most from the least",
+     "url": "https://raskell.io/notes/the-most-from-the-least/"
     }
    ]
   },

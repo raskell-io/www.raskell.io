@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-14T06:58:09+00:00",
+ "generated": "2026-12-14T08:24:53+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 772,
-  "links": 3653,
+  "nodes": 774,
+  "links": 3669,
   "kinds": {
    "article": 68,
-   "note": 108,
+   "note": 110,
    "talk": 1,
    "dataset": 2,
    "tag": 224,
@@ -24,7 +24,7 @@
    "hub": 6
   },
   "relations": {
-   "about": 2086,
+   "about": 2095,
    "broader": 335,
    "defined_in": 9,
    "first_used_in": 19,
@@ -32,14 +32,14 @@
    "in_category": 24,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 573,
-   "mentions": 166,
+   "links_to": 577,
+   "mentions": 167,
    "in_group": 35,
    "related": 8,
-   "names": 67,
+   "names": 68,
    "by": 82,
    "reviews": 9,
-   "discusses": 152,
+   "discusses": 153,
    "cites": 5,
    "illustrates": 19,
    "depicts": 2,
@@ -916,6 +916,28 @@
    "degree": 4
   },
   {
+   "id": "a:/notes/jungian-cognitive-functions/",
+   "kind": "note",
+   "label": "Jungian cognitive functions",
+   "url": "https://raskell.io/notes/jungian-cognitive-functions/",
+   "meta": "2026-12-14",
+   "description": "Jung's eight cognitive functions under their Personality Hacker names, each described in full, what a feed and an AI do to it, and how a stack grows up.",
+   "date": "2026-12-14",
+   "markdown": "https://raskell.io/notes/jungian-cognitive-functions.md",
+   "degree": 7
+  },
+  {
+   "id": "a:/notes/the-most-from-the-least/",
+   "kind": "note",
+   "label": "The most from the least",
+   "url": "https://raskell.io/notes/the-most-from-the-least/",
+   "meta": "2026-12-14",
+   "description": "The demoscene taught me my first C: plasma effects, fractals, and the art of the biggest picture from the fewest bytes, a thread that runs on to compression and ML.",
+   "date": "2026-12-14",
+   "markdown": "https://raskell.io/notes/the-most-from-the-least.md",
+   "degree": 9
+  },
+  {
    "id": "a:/notes/about-art-and-skill/",
    "kind": "note",
    "label": "About Art and Skill",
@@ -924,7 +946,7 @@
    "description": "I was raised to become an artist and became a computer person instead. The talent turned into design, and art is still what I think humans are for.",
    "date": "2026-12-12",
    "markdown": "https://raskell.io/notes/about-art-and-skill.md",
-   "degree": 19
+   "degree": 20
   },
   {
    "id": "a:/notes/blue-water-white-plastic/",
@@ -1114,7 +1136,7 @@
    "description": "Jung's eight cognitive functions, the plain names Personality Hacker gave them, and their car model: an INFJ with Perspectives at the wheel.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/eight-functions-and-a-car.md",
-   "degree": 6
+   "degree": 7
   },
   {
    "id": "a:/notes/humanity-as-a-person/",
@@ -1499,7 +1521,7 @@
    "description": "Ilya Sutskever's internal slogan at OpenAI: a model that must predict the world has to compress it. I think it is the most useful definition we have.",
    "date": "2026-11-14",
    "markdown": "https://raskell.io/notes/intelligence-is-compression.md",
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "a:/notes/its-magic-crumbles-away/",
@@ -1752,7 +1774,7 @@
    "description": "The idea I have carried longest: the same patterns recur at every scale. When something holds at three scales, it is usually something real about the world.",
    "date": "2026-10-31",
    "markdown": "https://raskell.io/notes/everything-is-a-fractal.md",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "a:/notes/a-different-spin/",
@@ -2583,11 +2605,11 @@
    "kind": "tag",
    "label": "Compression",
    "url": "https://raskell.io/tags/compression/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 2 pages",
    "description": "Saying the same thing in fewer bits: lossless and lossy data compression, and the idea that to compress something well is to have understood it.",
    "topic_kind": "concept",
-   "pages": 1,
-   "degree": 3
+   "pages": 2,
+   "degree": 4
   },
   {
    "id": "t:conquest-mode",
@@ -2639,11 +2661,11 @@
    "kind": "tag",
    "label": "Imagination and creativity",
    "url": "https://raskell.io/tags/creativity/",
-   "meta": "Concept · 3 pages",
+   "meta": "Concept · 4 pages",
    "description": "Making things instead of only consuming them: the imagination behind a work, and what changes when making becomes cheap.",
    "topic_kind": "concept",
-   "pages": 3,
-   "degree": 7
+   "pages": 4,
+   "degree": 8
   },
   {
    "id": "t:cryptocurrency",
@@ -2732,6 +2754,17 @@
    "topic_kind": "concept",
    "pages": 7,
    "degree": 12
+  },
+  {
+   "id": "t:demoscene",
+   "kind": "tag",
+   "label": "Demoscene",
+   "url": "https://raskell.io/tags/demoscene/",
+   "meta": "Domain · 1 page",
+   "description": "The computer art subculture that makes demos, real-time audiovisual pieces run by code, often under strict size limits; grown from the crack intros of the 1980s and met at demoparties.",
+   "topic_kind": "domain",
+   "pages": 1,
+   "degree": 3
   },
   {
    "id": "t:design",
@@ -3049,11 +3082,11 @@
    "kind": "tag",
    "label": "Fractals",
    "url": "https://raskell.io/tags/fractals/",
-   "meta": "Concept · 8 pages",
+   "meta": "Concept · 9 pages",
    "description": "Self-similar patterns that repeat at every scale, from rivers and coastlines to software, organisations and ideas; the lens behind much of this site.",
    "topic_kind": "concept",
-   "pages": 8,
-   "degree": 13
+   "pages": 9,
+   "degree": 14
   },
   {
    "id": "t:frutiger-aero",
@@ -3347,11 +3380,11 @@
    "kind": "tag",
    "label": "Internet culture",
    "url": "https://raskell.io/tags/internet-culture/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 6 pages",
    "description": "What people make of the internet among themselves: forums and imageboards, memes, anonymous storytelling, and the subcultures that grow in them.",
    "topic_kind": "concept",
-   "pages": 4,
-   "degree": 9
+   "pages": 6,
+   "degree": 11
   },
   {
    "id": "t:isolation",
@@ -3525,11 +3558,11 @@
    "kind": "tag",
    "label": "Machine learning",
    "url": "https://raskell.io/tags/machine-learning/",
-   "meta": "Domain · 10 pages",
+   "meta": "Domain · 11 pages",
    "description": "How models learn from data: the mathematics, the training methods, and what the results can and cannot do.",
    "topic_kind": "domain",
-   "pages": 10,
-   "degree": 29
+   "pages": 11,
+   "degree": 30
   },
   {
    "id": "t:mathematics",
@@ -3860,11 +3893,11 @@
    "kind": "tag",
    "label": "Personality types",
    "url": "https://raskell.io/tags/personality-types/",
-   "meta": "Concept · 3 pages",
+   "meta": "Concept · 4 pages",
    "description": "Typologies of character: Jung's types and cognitive functions, MBTI, the Enneagram, astrology, and what such maps capture and miss.",
    "topic_kind": "concept",
-   "pages": 3,
-   "degree": 7
+   "pages": 4,
+   "degree": 8
   },
   {
    "id": "t:philosophy",
@@ -4003,11 +4036,11 @@
    "kind": "tag",
    "label": "Psychology",
    "url": "https://raskell.io/tags/psychology/",
-   "meta": "Domain · 6 pages",
+   "meta": "Domain · 7 pages",
    "description": "How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.",
    "topic_kind": "domain",
-   "pages": 6,
-   "degree": 27
+   "pages": 7,
+   "degree": 28
   },
   {
    "id": "t:reinforcement-learning",
@@ -4551,17 +4584,6 @@
    "degree": 5
   },
   {
-   "id": "t:demoscene",
-   "kind": "tag",
-   "label": "Demoscene",
-   "url": "https://raskell.io/tags#demoscene",
-   "meta": "Domain · no pages yet",
-   "description": "The computer art subculture that makes demos, real-time audiovisual pieces run by code, often under strict size limits; grown from the crack intros of the 1980s and met at demoparties.",
-   "topic_kind": "domain",
-   "pages": 0,
-   "degree": 2
-  },
-  {
    "id": "t:geography",
    "kind": "tag",
    "label": "Geography",
@@ -4704,7 +4726,7 @@
    "description": "Haskell tooling for the age of AI-authored code. hx is a fast package and project manager written in Rust, and bhc is a compiler built to check everything it can. With a registry t…",
    "slug": "arcanist",
    "status": "shipping",
-   "degree": 23
+   "degree": 24
   },
   {
    "id": "p:zentinel",
@@ -6288,7 +6310,7 @@
    "work_kind": "book",
    "year": 1921,
    "finished": "2010",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "w:the-library-a-fragile-history",
@@ -7640,7 +7662,7 @@
    "meta": "2 works in the reading log",
    "works": 2,
    "image": "https://raskell.io/images/people/c-g-jung.avif",
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "u:graham-hancock",
@@ -10331,6 +10353,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/the-most-from-the-least/",
+   "target": "t:compression",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/intelligence-is-compression/",
    "target": "t:compression",
    "rel": "about"
@@ -10484,6 +10511,11 @@
    "source": "t:context-engineering",
    "target": "t:agents",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-most-from-the-least/",
+   "target": "t:creativity",
+   "rel": "about"
   },
   {
    "source": "a:/notes/when-work-is-no-longer-forced/",
@@ -10693,6 +10725,21 @@
   {
    "source": "t:democratisation",
    "target": "t:commons",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-most-from-the-least/",
+   "target": "t:demoscene",
+   "rel": "about"
+  },
+  {
+   "source": "t:demoscene",
+   "target": "t:creativity",
+   "rel": "broader"
+  },
+  {
+   "source": "t:demoscene",
+   "target": "t:history-of-technology",
    "rel": "broader"
   },
   {
@@ -11726,6 +11773,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/the-most-from-the-least/",
+   "target": "t:fractals",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/a-map-of-maps-of-people/",
    "target": "t:fractals",
    "rel": "about"
@@ -12691,6 +12743,16 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/jungian-cognitive-functions/",
+   "target": "t:internet-culture",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/the-most-from-the-least/",
+   "target": "t:internet-culture",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-charts-ai-twitter-ranks-itself-with/",
    "target": "t:internet-culture",
    "rel": "about"
@@ -13132,6 +13194,11 @@
   },
   {
    "source": "a:/articles/solved-enough/",
+   "target": "t:machine-learning",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/the-most-from-the-least/",
    "target": "t:machine-learning",
    "rel": "about"
   },
@@ -13796,6 +13863,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/jungian-cognitive-functions/",
+   "target": "t:personality-types",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/a-map-of-maps-of-people/",
    "target": "t:personality-types",
    "rel": "about"
@@ -14169,6 +14241,11 @@
    "source": "t:provenance",
    "target": "t:applied-security",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/jungian-cognitive-functions/",
+   "target": "t:psychology",
+   "rel": "about"
   },
   {
    "source": "a:/notes/language-as-a-lens/",
@@ -15542,16 +15619,6 @@
   },
   {
    "source": "t:cybernetics",
-   "target": "t:history-of-technology",
-   "rel": "broader"
-  },
-  {
-   "source": "t:demoscene",
-   "target": "t:creativity",
-   "rel": "broader"
-  },
-  {
-   "source": "t:demoscene",
    "target": "t:history-of-technology",
    "rel": "broader"
   },
@@ -17416,6 +17483,26 @@
    "rel": "links_to"
   },
   {
+   "source": "a:/notes/jungian-cognitive-functions/",
+   "target": "a:/notes/about-art-and-skill/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/jungian-cognitive-functions/",
+   "target": "a:/notes/eight-functions-and-a-car/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-most-from-the-least/",
+   "target": "a:/notes/intelligence-is-compression/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-most-from-the-least/",
+   "target": "a:/notes/everything-is-a-fractal/",
+   "rel": "links_to"
+  },
+  {
    "source": "a:/notes/about-art-and-skill/",
    "target": "a:/notes/digital-garden/",
    "rel": "links_to"
@@ -18992,6 +19079,11 @@
   },
   {
    "source": "a:/articles/how-i-work-these-days/",
+   "target": "p:arcanist",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/notes/the-most-from-the-least/",
    "target": "p:arcanist",
    "rel": "mentions"
   },
@@ -20644,6 +20736,11 @@
    "source": "p:hotaru",
    "target": "h:apps-play",
    "rel": "in_group"
+  },
+  {
+   "source": "a:/notes/jungian-cognitive-functions/",
+   "target": "u:c-g-jung",
+   "rel": "names"
   },
   {
    "source": "a:/notes/about-art-and-skill/",
@@ -23984,6 +24081,11 @@
    "source": "w:psychological-types",
    "target": "u:c-g-jung",
    "rel": "by"
+  },
+  {
+   "source": "a:/notes/jungian-cognitive-functions/",
+   "target": "w:psychological-types",
+   "rel": "discusses"
   },
   {
    "source": "a:/notes/people-who-shaped-how-i-think/",

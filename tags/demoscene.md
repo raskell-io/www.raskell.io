@@ -2,7 +2,7 @@
 title: "Demoscene"
 kind: topic
 topic_kind: domain
-url: https://raskell.io/tags#demoscene
+url: https://raskell.io/tags/demoscene/
 graph_id: t:demoscene
 broader: [creativity, history-of-technology]
 source: https://raskell.io/map.json
@@ -17,3 +17,7 @@ The computer art subculture that makes demos, real-time audiovisual pieces run b
 
 - [Imagination and creativity](https://raskell.io/tags/creativity.md): Making things instead of only consuming them: the imagination behind a work, and what changes when making becomes cheap.
 - [History of technology](https://raskell.io/tags/history-of-technology.md): How tools, machines, and networks came to be built, and the choices that shaped them.
+
+## Notes
+
+- [The most from the least](https://raskell.io/notes/the-most-from-the-least.md) (2026-12-14): The demoscene taught me my first C: plasma effects, fractals, and the art of the biggest picture from the fewest bytes, a thread that runs on to compression and ML.

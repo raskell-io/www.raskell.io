@@ -31,4 +31,5 @@ Making things instead of only consuming them: the imagination behind a work, and
 
 ## Notes
 
+- [The most from the least](https://raskell.io/notes/the-most-from-the-least.md) (2026-12-14): The demoscene taught me my first C: plasma effects, fractals, and the art of the biggest picture from the fewest bytes, a thread that runs on to compression and ML.
 - [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.

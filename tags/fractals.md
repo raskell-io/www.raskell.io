@@ -27,6 +27,7 @@ Self-similar patterns that repeat at every scale, from rivers and coastlines to 
 
 ## Notes
 
+- [The most from the least](https://raskell.io/notes/the-most-from-the-least.md) (2026-12-14): The demoscene taught me my first C: plasma effects, fractals, and the art of the biggest picture from the fewest bytes, a thread that runs on to compression and ML.
 - [Humanity as a person](https://raskell.io/notes/humanity-as-a-person.md) (2026-12-10): If a person has a personality and grows up, perhaps humanity does too. The questions that follow from taking that idea seriously.
 - [A map of maps of people](https://raskell.io/notes/a-map-of-maps-of-people.md) (2026-12-10): INFJ, Ni-Fe, NF, a Nine, a Pisces, and yellow: my types worn like medals, and the forum, the meetup, and the project that came out of them.
 - [Allocation is the same act at every scale](https://raskell.io/notes/allocation-is-the-same-act-at-every-scale.md) (2026-11-16): A person spending their time, a family choosing a school, a bank choosing a borrower: the same act of betting on the future with limited resources.
