@@ -8,6 +8,9 @@ description = "The worlds, games and simulations I have not built yet: what they
 tags = ["simulation", "game-design", "games", "emergence", "agents", "world-building", "world-engines"]
 
 [extra]
+hero = "bleed"
+cover = "covers/worlds-that-talk-back.avif"
+image = "worlds-that-talk-back.avif"
 author = "Raffael"
 in_short = [
   "In 2026 I started building my own entertainment; the part I want to go on with is worlds that run without me and surprise me.",
@@ -24,13 +27,33 @@ In *Anno 1602*, the people of my island could tell me exactly four or five thing
 
 ## What was missing
 
-The games I have in mind are the ones where you set something going and watch. The people in *Anno* have needs. In *Black & White*, the creature learned from what you did: according to the [Wikipedia article](https://en.wikipedia.org/wiki/Black_%26_White_(video_game)), it was taught with a reinforcement learning system of slaps and strokes, on top of a model of beliefs, desires and intentions. *Dwarf Fortress*, in alpha since 2006, generates a world and then [lets its history develop](https://en.wikipedia.org/wiki/Dwarf_Fortress) for as many years as you choose before you arrive.
+The games I have in mind belong to a family with two names. The larger one is the [construction and management simulation](https://en.wikipedia.org/wiki/Construction_and_management_simulation), with the city builder as its best-known kind: you look down on a town from above, decide where its buildings go and what its taxes and work priorities are, and the town grows by rules you can learn but not command. Wikipedia draws the line against the strategy game well: the goal is *"not to defeat an enemy, but to build something within the context of an ongoing process."* *SimCity*, from 1989, is the early classic. The other name is the [god game](https://en.wikipedia.org/wiki/God_game), which *Populous* began in the same year. There you are a deity, or simply a great leader, in charge of characters who act on their own, and you can guard and influence them but never steer them.
 
-All three have inhabitants that want things. None of them has inhabitants you can talk to, because there was no way to make that. Then, in April 2023, Joon Sung Park and others put twenty-five language model agents into a small town. They told one of them that she wanted to throw a Valentine's Day party. Over the next two days of game time the agents spread the invitations, made new acquaintances, asked each other out, and coordinated to arrive together ([Generative Agents](https://arxiv.org/abs/2304.03442)). What they needed for it was a way to observe, to plan, and to reflect on what they remembered.
+What the family shares is that you govern rather than act. You never carry a brick. You set conditions, the people decide what to do with them, and you watch what comes of it. The town answers through meters, charts and an adviser's message box, and that is the only voice it has.
+
+{% graded_figure(src="worlds-that-talk-back-micropolis.avif", alt="A large city in Micropolis seen from above, with zones, roads, rail and a burnt district, and a message box listing pollution, traffic and crime") %}
+*Micropolis*, the freed source code of the original *SimCity*. The whole city speaks through the box at the top left: *"Pollution very high. Heavy Traffic reported. Crime very high."* Screenshot by Tomhannen and bayo, GPLv3, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Micropolis_-_big_city.png).
+{% end %}
+
+Three games from this family made me want what follows. *Anno 1602* (1998) is a colony sim on an archipelago: you sail out, settle islands, and everything you do follows from the needs of the settlers, which grow as they prosper. In *Black & White*, a god game, the creature learned from what you did: according to the [Wikipedia article](https://en.wikipedia.org/wiki/Black_%26_White_(video_game)), it was taught with a reinforcement learning system of slaps and strokes, on top of a model of beliefs, desires and intentions. *Dwarf Fortress*, in alpha since 2006, generates a world and then [lets its history develop](https://en.wikipedia.org/wiki/Dwarf_Fortress) for as many years as you choose before you arrive; Wikipedia files it as a management simulation and a roguelike at once.
+
+*Anno* had company. In the 1990s and early 2000s the German-speaking world made a whole shelf of these games: *Der Patrizier* (1992), in which a merchant with one ship and a trading office in a Hanseatic town is elected first mayor and then head of the League; *Die Siedler* (1993), whose carriers walk every log and sack of grain along the roads you build; *Die Völker* (1999), from the Viennese studio Neo Software; and *Die Gilde* (2002), in which you guide a family through generations to wealth and political office. They grew up next to the German board games, the *Autorenspiele* I wrote about in [Board games already solved agent coordination](@/notes/board-games-already-solved-agent-coordination.md), and they kept the rule usually given for that form: players compete for the same resources, interact indirectly, and nobody is eliminated. At a table, the other players make that interesting. On a PC the town had to be the other player, and it could only speak in numbers.
+
+A second family tries the same thing from the ground. The [immersive sim](https://en.wikipedia.org/wiki/Immersive_sim) puts you inside the world, in the first person, among systems that respond to what you do, so that a problem can be solved in ways nobody designed: *System Shock* (1994) on a space station run by a hostile AI, *Deus Ex* (2000) across a cyberpunk 2052 in which most missions can be talked, sneaked or shot through. *Shenmue* (1999) is not usually counted among them, but it went furthest with the town itself. In its 1980s Yokosuka, shops open and close, buses run to timetables, and the people keep daily routines by the game's clock; during development, Wikipedia records, several of them walked into the convenience store as part of their routine and got trapped there. Where the management games show you the whole town and let you hear nobody, these put you in front of one person at a time. Even there, the person answers from a script: a few lines, the same ones on the second visit, and a dialogue tree that ends where the writers stopped.
+
+{% graded_figure(src="worlds-that-talk-back-unknown-horizons.avif", alt="An isometric island town with red-roofed houses, a lighthouse, a market square and three sailing ships offshore") %}
+*Unknown Horizons*, an open-source city builder inspired by the *Anno* series, in its 2011.3 release: an island, a harbour, ships, and a town that needs things. Screenshot by the Unknown Horizons team, CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Unknown_horizons_3176.PNG), cropped.
+{% end %}
+
+{% graded_figure(src="worlds-that-talk-back-dwarf-fortress.avif", alt="Part of a Dwarf Fortress world map drawn in coloured text characters: grey mountains, green forests, blue sea and rivers") %}
+Part of a world generated by *Dwarf Fortress*, every mountain, forest and river a character on the screen. Map by Aaron A. Reed for *50 Years of Text Games*, PNG version by Dabmasterars, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Drawf_Fortress_-_Aaron_A._Reed_world_map.png), cropped.
+{% end %}
+
+All of these have inhabitants that want things. None of them has inhabitants you can really talk to, because there was no way to make that. Then, in April 2023, Joon Sung Park and others put twenty-five language model agents into a small town. They told one of them that she wanted to throw a Valentine's Day party. Over the next two days of game time the agents spread the invitations, made new acquaintances, asked each other out, and coordinated to arrive together ([Generative Agents](https://arxiv.org/abs/2304.03442)). What they needed for it was a way to observe, to plan, and to reflect on what they remembered.
 
 That paper answered whether it can be done. It left open whether it can be a game: something with stakes and rules that hold, running on a machine I own, and interesting in the third hour. My own first try was [Terrarium](https://terrarium.raskell.io), a small society of language model agents with personalities, needs, memories, and beliefs that can be wrong.
 
-> **TODO (Raffael):** what did Terrarium actually do that surprised or disappointed you? One concrete scene from a run (the chronicle in `terrarium/output/chronicle.md` would be the place to look) belongs here.
+The first run was called First Winter: ten people on a ten-by-ten map, for three days. I had given them personalities, aspirations, and food, and what they did with it was pass the food around. Faye gave Hana a ration, Hana gave one back, and they kept that up every day for three days; Bria and Petra did the same. Half the town did nothing the chronicle could record. Garen, whose aspiration was to become powerful and influential, ended the run with the most food of anyone, without having done anything. Nobody went hungry, nobody died, and nothing happened. It was the most polite society I have seen and the dullest, and it taught me what the rest of this piece rests on: left alone, a model is agreeable, so the conflict has to come from the rules.
 
 ## One design under all of them
 
@@ -70,7 +93,7 @@ fn step(world: &mut World, who: PersonId, intent: Intent) -> Result<Event, Refus
 
 A baker can promise you a hundred loaves. The promise is real, because he said it and you will remember it, and the loaves are not, because `check` counts the flour. That gap is where the stories come from. A model that could write to the world directly would simply have the loaves appear, and by the second evening nothing in the place would mean anything.
 
-It is the same separation I care about at work, where a model proposes and something stricter than a model decides. In [Plan, then let go](/notes/plan-then-execute/) I enjoyed finding one idea in a game and in an agent harness. Here is a second one.
+It is the same separation I care about at work, where a model proposes and something stricter than a model decides. In [Plan, then let go](/notes/plan-then-execute/) I enjoyed finding one idea in a game and in an agent harness, and this is a second.
 
 ## Who gets to think
 
@@ -107,15 +130,13 @@ Generate a small valley with four or five villages, and let a hundred years pass
 
 **How.** The event log is the truth and is never shown. Each village has a scribe with loyalties and a limited view, who writes one entry a year, and later scribes read earlier ones and copy their mistakes. It can run overnight, since nobody is waiting, which makes it the cheapest of the four and probably the first I would build.
 
-**Where it fails.** Sameness. Language models drift towards a pleasant average, and a hundred years of reasonable people is a dull book. The conflict has to come from the rules, from scarcity, inheritance, weather and grudges, so that the scribes have something real to disagree about.
+**Where it fails.** Sameness. First Winter was dull after three days, and a hundred years of reasonable people would be a dull book. Scarcity, inheritance, weather and grudges have to be in the rules, so that the scribes have something real to disagree about.
 
 ## World three: a duel in a city of machines
 
 I wrote about this one in [a note on Future Cop](/notes/a-duel-between-genres/): one against one, a ruined city, and a single transforming unit per player that is both hero and commander. Everything you own can be taken, and the only way to protect a place is to be there.
 
-It needs no language model at all. I include it because a world can also be interesting through tension, and because it raises a problem I do know something about. A duel needs an opponent, and I have one friend who would play it at eleven at night.
-
-> **TODO (Raffael):** is the line about the friend true? Otherwise cut it.
+It needs no language model at all. I include it because a world can also be interesting through tension, and because it raises a problem I do know something about. A duel needs an opponent, and the opponent has to be built.
 
 **How.** A deterministic simulation that can run much faster than real time without graphics, and an opponent trained by self-play, as with the engines in [Learning to Play](/articles/learning-to-play/). Real time, hidden information and continuous movement make it a great deal harder than chess, so I would start on one small arena with five turrets and two tanks.
 
@@ -128,8 +149,6 @@ A colony somewhere that a message takes twenty minutes to reach. You are mission
 **How.** Your messages enter the world as letters. Each colonist reads them with their own opinion of you, which grows or wears out with how well your last advice turned out. Over months you find out whether they still listen. Waterfront, my successor to *Gangsters*, has the same rhythm at a weekly scale: plan, let go, live with the result.
 
 **Where it fails.** Trust has to be earned and lost by rules the player can feel, or it becomes a mood that the model improvises.
-
-> **TODO (Raffael):** these four come from what you have written so far. World two and world four are my extrapolations from *Dwarf Fortress*, Terrarium and the space shelf of your reading log. Which do you really carry in your head, which are missing (smell? biology? a harbour that is not Waterfront?), and which should go?
 
 ## Worlds nobody writes
 
@@ -159,3 +178,7 @@ The worry in the last row is the measure for all of them. I do not need the peop
 - Joon Sung Park, Joseph C. O'Brien, Carrie J. Cai, Meredith Ringel Morris, Percy Liang and Michael S. Bernstein, [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442), arXiv:2304.03442, 2023.
 - Google DeepMind, [Genie 3: A new frontier for world models](https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/), 5 August 2025.
 - [Anno 1602](https://en.wikipedia.org/wiki/Anno_1602) (Max Design, 1998), [Black & White](https://en.wikipedia.org/wiki/Black_%26_White_(video_game)) (Lionhead Studios, 2001) and [Dwarf Fortress](https://en.wikipedia.org/wiki/Dwarf_Fortress) (Bay 12 Games, first alpha 2006), Wikipedia.
+- [The Patrician](https://en.wikipedia.org/wiki/The_Patrician_(video_game)) (Ascaron, 1992), [The Settlers](https://en.wikipedia.org/wiki/The_Settlers_(1993_video_game)) (Blue Byte, 1993), [Die Völker](https://de.wikipedia.org/wiki/Die_V%C3%B6lker) (Neo Software and JoWooD, 1999, in German), [Europa 1400: The Guild](https://en.wikipedia.org/wiki/Europa_1400:_The_Guild) (4HEAD Studios, 2002) and [Eurogame](https://en.wikipedia.org/wiki/Eurogame), Wikipedia, read 14 December 2026.
+- [Immersive sim](https://en.wikipedia.org/wiki/Immersive_sim), [System Shock](https://en.wikipedia.org/wiki/System_Shock) (Looking Glass Technologies, 1994), [Deus Ex](https://en.wikipedia.org/wiki/Deus_Ex_(video_game)) (Ion Storm, 2000) and [Shenmue](https://en.wikipedia.org/wiki/Shenmue_(video_game)) (Sega AM2, 1999), Wikipedia, read 14 December 2026.
+- [Construction and management simulation](https://en.wikipedia.org/wiki/Construction_and_management_simulation), [God game](https://en.wikipedia.org/wiki/God_game), [SimCity](https://en.wikipedia.org/wiki/SimCity_(1989_video_game)) (Will Wright, Maxis, 1989), [Populous](https://en.wikipedia.org/wiki/Populous_(video_game)) (Bullfrog Productions, 1989) and [Unknown Horizons](https://en.wikipedia.org/wiki/Unknown_Horizons), Wikipedia, read 14 December 2026.
+- Screenshots and map from Wikimedia Commons: [Micropolis, big city](https://commons.wikimedia.org/wiki/File:Micropolis_-_big_city.png) (GPLv3), [Unknown Horizons 2011.3](https://commons.wikimedia.org/wiki/File:Unknown_horizons_3176.PNG) (CC BY-SA 3.0), and Aaron A. Reed's [Dwarf Fortress world map](https://commons.wikimedia.org/wiki/File:Drawf_Fortress_-_Aaron_A._Reed_world_map.png) (CC BY 4.0).
