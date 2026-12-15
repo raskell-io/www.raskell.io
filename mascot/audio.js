@@ -19,6 +19,21 @@ window.RaskellClearingAudio = function (dialog) {
 
   // Pitch, rhythm and timbre form a small signature for each visitor.
   const greetings = {
+    dragonfly: ["sine", [88, 95, 91], .07, .12],
+    sparrow: ["triangle", [84, 88, 86], .085, .12],
+    shiba: ["triangle", [60, 67, 64], .14, .18],
+    kite: ["sine", [74, 81, 86], .18, .26],
+    sealion: ["triangle", [53, 53, 60], .16, .19],
+    swan: ["sine", [65, 69, 72], .24, .35],
+    hoopoe: ["sine", [65, 65, 65], .17, .13],
+    jackal: ["triangle", [57, 64, 69], .21, .27],
+    degu: ["triangle", [78, 85, 80], .085, .13],
+    thrush: ["sine", [74, 79, 83, 79], .12, .22],
+    owl: ["sine", [62, 57], .28, .33],
+    lizard: ["triangle", [87, 82], .09, .13],
+    heron: ["sine", [62, 69, 76], .23, .32],
+    gecko: ["triangle", [83, 76, 83], .075, .10],
+    cat:   ["triangle", [64, 67, 62], .19, .32],
     shisa:  ["triangle", [55, 62], .19, .34],
     crabs:  ["triangle", [74, 74, 81, 81], .085, .09],
     moth:   ["sine", [88, 83, 90], .17, .48],
@@ -31,7 +46,8 @@ window.RaskellClearingAudio = function (dialog) {
     tux:    ["triangle", [57, 57, 64, 62], .16, .19]
   };
   let context, controller, mix, tracks, paw, conditions, active = false;
-  let nextPaw = false;
+  const recordings = new Map(Array.from(panel.querySelectorAll("[data-acoustics]"), el => [el.dataset.acoustics, el.dataset]));
+  let local = null, requested = null, nextPaw = false;
   function controls() {
     panel.querySelector("fieldset").disabled = !toggle.checked;
     startButton.hidden = !toggle.checked || (!!context && context.state === "running" && error.hidden);
@@ -39,7 +55,7 @@ window.RaskellClearingAudio = function (dialog) {
   function stop() {
     controller?.abort();
     if (context) context.close().catch(() => {});
-    context = controller = mix = tracks = paw = null;
+    context = controller = mix = tracks = paw = local = requested = null;
     error.hidden = true;
     controls();
   }
@@ -50,18 +66,65 @@ window.RaskellClearingAudio = function (dialog) {
     if (!mix) return;
     volumes.forEach((slider, i) => level(mix[i], slider.valueAsNumber / 100));
     if (!tracks) return;
-    const { season, period, dark, weather } = conditions || {};
+    const { place = "home", season, period, dark, weather } = conditions || {};
     const evening = dark || period === "Dusk" || period === "Evening";
-    level(tracks.wind, weather === "Light rain" ? .94 : .68, .6);
-    const insects = season === "Winter" ? .08 : evening ? 1 : .37;
-    level(tracks.crickets, insects * (weather === "Light rain" ? .45 : .86), .6);
-    level(tracks.fireflies, season === "Summer" && evening && weather !== "Light rain" ? .16 : 0, .6);
+    const rain = weather === "Light rain" || weather === "Sunshower";
+    const forest = !local, countryside = ["lake", "terraces", "bus"].includes(place);
+    level(tracks.score.gain, forest ? .82 : 0, .45);
+    level(tracks.wind.gain, (weather === "Breezy" ? 1.12 : rain ? .94 : .68) * (forest ? 1 : countryside ? .31 : .16), .6);
+    const insects = (season === "Winter" ? .08 : evening ? 1 : .37) * (rain ? .45 : .86);
+    level(tracks.crickets.gain, insects * (forest ? 1 : countryside ? .57 : place === "shore" ? .18 : .04), .6);
+    level(tracks.fireflies.gain, (forest || countryside) && season === "Summer" && evening && !rain ? .16 : 0, .6);
+    if (local) {
+      level(local.music.gain, evening ? .77 : .86, .48);
+      level(local.ambience.gain, weather === "Breezy" ? 1.02 : weather === "Snow" ? .72 : .92, .65);
+    }
   }
-  this.conditions = value => { conditions = value; updateMix(); };
+  this.conditions = value => { conditions = value; selectPlace(); updateMix(); };
 
-  // Audio is optional offline content. Cache only after opt-in, including a first visit
-  // before the clearing's service worker takes control.
-  async function recording(ctx, url, signal) {
+  function loop(ctx, buffer, bus) {
+    const source = ctx.createBufferSource(), gain = ctx.createGain();
+    source.buffer = buffer;
+    source.loop = true;
+    source.connect(gain).connect(bus);
+    gain.gain.value = 0;
+    source.start();
+    return { source, gain };
+  }
+  function retire(stems) {
+    if (!stems) return;
+    for (const stem of [stems.music, stems.ambience]) {
+      level(stem.gain, 0, .38);
+      stem.source.onended = () => { stem.source.disconnect(); stem.gain.disconnect(); };
+      stem.source.stop(context.currentTime + 2.4);
+    }
+  }
+  async function selectPlace() {
+    if (!tracks) return;
+    const place = conditions?.place || "home";
+    if (requested === place) return;
+    requested = place;
+    if (place === "home") {
+      retire(local); local = null; updateMix();
+      return;
+    }
+    if (local?.place === place) return;
+    const ctx = context, urls = recordings.get(place);
+    if (!urls) return;
+    try {
+      const [music, ambience] = await Promise.all([urls.music, urls.ambience].map(url => recording(ctx, url, controller.signal)));
+      if (ctx !== context || requested !== place || local?.place === place) return;
+      retire(local);
+      local = { place, music: loop(ctx, music, mix[0]), ambience: loop(ctx, ambience, mix[1]) };
+      updateMix();
+    } catch {
+      if (ctx !== context || requested !== place) return;
+      retire(local); local = null; updateMix();
+    }
+  }
+
+  // Only enabling sound prepares the recordings for offline play.
+  async function file(url, signal) {
     let cache, response;
     try {
       cache = await caches.open("tanuki-audio-v1");
@@ -72,14 +135,26 @@ window.RaskellClearingAudio = function (dialog) {
       if (!response.ok) throw new Error("Missing clearing audio");
       if (cache) {
         const copy = response.clone();
-        cache.put(url, copy).then(async () => {
-          for (const request of await cache.keys()) {
-            if (request.url !== url && new URL(request.url).pathname === new URL(url).pathname) await cache.delete(request);
-          }
-        }).catch(() => {});
+        await cache.put(url, copy).catch(() => {});
       }
     }
-    return ctx.decodeAudioData(await response.arrayBuffer());
+    return response;
+  }
+  async function recording(ctx, url, signal) {
+    return ctx.decodeAudioData(await (await file(url, signal)).arrayBuffer());
+  }
+  async function prepareTrips(signal) {
+    if (!window.caches) return;
+    const cache = await caches.open("tanuki-audio-v1");
+    for (const { music, ambience } of recordings.values()) {
+      for (const url of [music, ambience]) {
+        if (signal.aborted) return;
+        if (!(await cache.match(url))) await file(url, signal);
+      }
+    }
+    const current = new Set([...recordings.values()].flatMap(item => [item.music, item.ambience])
+      .concat(["score","wind","crickets","paw"].map(id => panel.dataset[id])));
+    for (const item of await cache.keys()) if (!current.has(item.url) && !signal.aborted) await cache.delete(item);
   }
   // A quiet, pitched glint accompanies the summer fireflies.
   function fireflies(ctx) {
@@ -117,19 +192,13 @@ window.RaskellClearingAudio = function (dialog) {
       const [, score, wind, crickets, step] = await Promise.all([resumed,
         ...["score", "wind", "crickets", "paw"].map(id => recording(ctx, panel.dataset[id], signal))]);
       if (ctx !== context) return;
-      const loop = (buffer, bus) => {
-        const source = ctx.createBufferSource(), gain = ctx.createGain();
-        source.buffer = buffer;
-        source.loop = true;
-        source.connect(gain).connect(bus);
-        gain.gain.value = 0;
-        source.start();
-        return gain;
-      };
-      tracks = { score: loop(score, mix[0]), wind: loop(wind, mix[1]), crickets: loop(crickets, mix[1]), fireflies: loop(fireflies(ctx), mix[1]) };
+      tracks = { score: loop(ctx, score, mix[0]), wind: loop(ctx, wind, mix[1]),
+        crickets: loop(ctx, crickets, mix[1]), fireflies: loop(ctx, fireflies(ctx), mix[1]) };
       paw = step;
-      level(tracks.score, .82, .45);
       updateMix();
+      await selectPlace();
+      if (ctx !== context) return;
+      prepareTrips(signal).catch(() => {});
       controls();
     } catch {
       if (ctx !== context && ctx) return;
@@ -144,13 +213,29 @@ window.RaskellClearingAudio = function (dialog) {
     const source = context.createBufferSource();
     source.buffer = paw;
     nextPaw = !nextPaw;
-    source.playbackRate.value = nextPaw ? 1.08 : .93;
-    source.connect(mix[2]);
+    const place = conditions?.place || "home";
+    const stone = ["town", "bus", "hongkong", "sf", "basel", "corfu"].includes(place);
+    const sand = ["shore", "telaviv"].includes(place);
+    source.playbackRate.value = (nextPaw ? 1.04 : .96) * (stone ? 1.16 : sand ? .90 : 1);
+    const surface = context.createBiquadFilter();
+    surface.type = "lowpass";
+    surface.frequency.value = stone ? 7800 : sand ? 1600 : place === "terraces" ? 2100 : 4400;
+    surface.Q.value = .65;
+    source.connect(surface).connect(mix[2]);
+    source.onended = () => { source.disconnect(); surface.disconnect(); };
     source.start();
   };
-  this.greet = id => {
-    if (!audible() || !Object.hasOwn(greetings, id)) return;
-    const [type, notes, gap, decay] = greetings[id];
+  const landmarks = {
+    santiago: ["sine", [74, 81, 86], .13, .27], corfu: ["triangle", [71, 76], .18, .24],
+    sf: ["sine", [83, 83], .23, .72], bus: ["triangle", [76, 83], .16, .31],
+    hongkong: ["triangle", [71], .1, .09], basel: ["sine", [59, 66], .24, .38],
+    terraces: ["sine", [81, 76, 69], .11, .16], telaviv: ["triangle", [68, 71], .26, .09]
+  };
+  this.greet = id => chime(greetings[id]);
+  this.landmark = id => chime(landmarks[id]);
+  function chime(signature) {
+    if (!audible() || !signature) return;
+    const [type, notes, gap, decay] = signature;
     notes.forEach((note, i) => {
       const at = context.currentTime + .015 + i * gap;
       const osc = context.createOscillator(), env = context.createGain();
@@ -163,7 +248,8 @@ window.RaskellClearingAudio = function (dialog) {
       osc.start(at);
       osc.stop(at + decay);
     });
-  };
+  }
+  window.addEventListener("online", () => { requested = null; selectPlace(); });
   toggle.addEventListener("change", () => {
     remember();
     if (toggle.checked) start(); else stop();

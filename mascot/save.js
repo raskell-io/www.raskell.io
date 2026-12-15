@@ -35,7 +35,7 @@
   // The album only grows: shelves are unions, and a sticker keeps the first day it was found.
   function album(a, b) {
     const result = {};
-    for (const shelf of ["items", "friends", "thoughts", "moods", "postcards"]) {
+    for (const shelf of ["items", "friends", "thoughts", "moods", "postcards", "outings"]) {
       const list = [a?.[shelf], b?.[shelf]].flatMap((v) => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []));
       result[shelf] = [...new Set(list)];
     }
@@ -122,6 +122,8 @@
         ),
         dialog.querySelector("[data-terrain]").dataset.terrain,
         dialog.querySelector("[data-objects]").dataset.objects,
+        dialog.querySelector("[data-paths]").dataset.paths,
+        dialog.querySelector("[data-trail-sprites]").dataset.trailSprites,
       ];
       const resources = performance.getEntriesByType("resource").map((entry) => entry.name);
       const manifest = document.querySelector("script[data-sprites]").dataset.sprites;

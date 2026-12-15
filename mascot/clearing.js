@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const room = dialog.querySelector(".clearing__room");
   const world = new window.RaskellLandscape(room);
   const sound = new window.RaskellClearingAudio(dialog);
-  world.onConditions = sound.conditions;
+  const { places } = window.RaskellTrails;
   const almanac = room.querySelector(".clearing__almanac");
   const animal = dialog.querySelector(".clearing__animal");
   const scene = animal.parentElement;
@@ -31,7 +31,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const hint = control("hint"), back = control("back");
   const menu = room.querySelector(".clearing__menu");
   const menuButton = room.querySelector(".clearing__menu-button");
-  let menuOpener = menuButton;
+  const map = room.querySelector("#clearing-map");
+  let menuOpener = menuButton, mapOpener;
   const news = menuButton.querySelector(".clearing__news");
   const shelfTabs = Array.from(menu.querySelectorAll("[data-shelf]"));
   const shelf = menu.querySelector(".clearing__shelf");
@@ -53,19 +54,29 @@ document.addEventListener("DOMContentLoaded", () => {
   let sleeping = false;
   let napCreditAt = null;
   const validEnergy = n => typeof n === "number" && Number.isInteger(n * 2) && n >= 0 && n <= capacity;
-  let trail = 0, strideFrom = 0, strideTo = 0, nextStroll = 0;
+  let trail = 0, walkGoal = 0, walked = 0, walkDone, nextStroll = 0;
+  const stepLength = 4.5, walkingSpeed = 15;
   let landmark = null, homeTrail = 0, travelling = false;
   let turn = 0, visit = 0;
   let ownsFullscreen = false, restoring = false, saveQueued = false;
   let currentShelf = "disguises", watch = 0;
   // The album: what was found, heard and seen. It only grows, and it is kept in the visit save.
-  const codex = { items: new Set(), friends: new Set(), thoughts: new Set(), moods: new Set(), postcards: new Set(), stickers: {} };
+  const codex = { items: new Set(), friends: new Set(), thoughts: new Set(), moods: new Set(), postcards: new Set(), outings: new Set(), stickers: {} };
+  const outingMemories = {
+    ferry: ["Leaf ferry", "leaf"], picnic: ["A picnic for two", "broad"], button: ["The missing button", "button"],
+    tracks: ["Three-toed tracks", "snow"], glass: ["Sea glass", "drop"], rainbow: ["A rainbow in the pool", "spark"],
+    roast: ["A warm parcel", "roast"],
+    ...Object.fromEntries(Object.entries(places).filter(([, place]) => place.feature)
+      .map(([id, place]) => [id, [place.feature.memory, place.feature.icon]]))
+  };
   const moods = {
     heart: "Fond", spark: "Inspired", wonder: "Curious", sleep: "Sleepy", steam: "Simmering", glow: "Brave",
     drop: "Sociable", still: "Patient", breeze: "Restless", page: "Bookish", wink: "Sly", gear: "Methodical"
   };
   // A sticker comes only with the real conditions: every almanac setting on Automatic.
   const stickers = [
+    { id: "windfall", name: "Windfall", icon: "leaf", hint: "Comes when the wind picks up.", weather: "Breezy" },
+    { id: "sunshower", name: "Rain in the sunshine", icon: "drop", hint: "Comes when sunlight catches the rain.", weather: "Sunshower" },
     { id: "spring", name: "Plum blossom", icon: "plum", hint: "Comes in spring.", season: "Spring" },
     { id: "summer", name: "Summer berries", icon: "berry", hint: "Comes in summer.", season: "Summer" },
     { id: "autumn", name: "Ripe persimmon", icon: "persimmon", hint: "Comes in autumn.", season: "Autumn" },
@@ -89,9 +100,13 @@ document.addEventListener("DOMContentLoaded", () => {
     T, remember, message: showMessage,
     round: beginRound, rest, feed, conditions: world.conditions,
     currentForm: () => actor.wornForm,
-    whenAwake, meet, farewell, busy: () => travelling,
+    whenAwake, meet, farewell, busy: () => travelling || !map.hidden,
     berries: () => berries, addBerries(n) { berries += n; saveSupplies(); },
     heard, collect, wander, creditNap,
+    setPlace: world.setPlace, sail: world.sail, sailing: world.sailing,
+    openPaths: approachMap,
+    inspectPlace(id) { world.inspect(); sound.landmark(id); },
+    hasOuting: id => codex.outings.has(id),
     hasPostcard: friend => codex.postcards.has(friend),
     readPostcard(friend, opener) {
       currentShelf = "postcards";
@@ -99,6 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
       shelf.querySelector(`[data-key="${friend}"]`).focus();
     }
   });
+  world.onConditions = conditions => { sound.conditions(conditions); field.conditionsChanged(); };
   const { names: itemNames, friends: guests, thoughts: musings, voices } = field.catalogue;
   const said = voice => [...voice.clues, ...voice.lines.map(([line]) => line)];
   const sayings = new Set([...musings.map(m => m[1]), ...Object.values(voices).flatMap(said)]);
@@ -223,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
     postcards: () => [codex.postcards.size, Object.keys(guests).length],
     disguises: () => [found.size, Object.keys(forms).length],
     stickers: () => [Object.keys(codex.stickers).filter(id => stickers.some(s => s.id === id)).length, stickers.length],
-    finds: () => [codex.items.size + codex.friends.size, Object.keys(itemNames).length + Object.keys(guests).length],
+    finds: () => [codex.items.size + codex.friends.size + codex.outings.size, Object.keys(itemNames).length + Object.keys(guests).length + Object.keys(outingMemories).length],
     thoughts: () => [codex.thoughts.size + codex.moods.size, sayings.size + Object.keys(moods).length]
   };
 
@@ -297,10 +313,20 @@ document.addEventListener("DOMContentLoaded", () => {
         signature.textContent = T(name);
         field.linkTo(link, postcard.note);
         card.append(stamp, title, body, signature, link);
+        const destination = Object.keys(places).find(key => places[key].locals.includes(id));
+        if (destination) {
+          const guide = document.createElement("button");
+          guide.type = "button";
+          guide.dataset.guideDestination = destination;
+          guide.textContent = T("View {place} in Footpaths").replace("{place}", T(places[destination].name));
+          card.append(guide);
+        }
         shelf.append(card);
       }
     } else if (name === "finds") {
-      shelfNote.textContent = T("Food and leaves you picked up, and friends who came to visit.");
+      shelfNote.textContent = T("Picnics, ferry crossings and other things you did together.");
+      shelf.append(heading(T("Outing memories")), list(Object.entries(outingMemories).map(([id, [name, image]]) =>
+        slot(codex.outings.has(id), T(name), codex.outings.has(id) ? T(name) : T("Something to discover along the footpaths."), icon(image), { key: "outing-" + id }))));
       shelf.append(heading(T("Pouch finds")), list(Object.entries(itemNames).map(([id, label]) =>
         slot(codex.items.has(id), T(label), codex.items.has(id) ? T(label) : T("Something to pick up in the clearing."), icon(id), { key: id }))));
       shelf.append(heading(T("Friends")), list(Object.entries(guests).map(([id, guest]) => {
@@ -384,12 +410,6 @@ document.addEventListener("DOMContentLoaded", () => {
     scene.style.setProperty("--trail", trail);
   }
   world.onLayout = () => { if (landmark) placeOnTrail(landmark); };
-  actor.onStride = (distance, length) => {
-    const position = strideFrom + Math.round((strideTo - strideFrom) * distance / length);
-    if (position !== trail && (distance === 3 || distance === 7)) sound.step();
-    placeOnTrail(position);
-  };
-
   function face(right) {
     actor.facingRight = right;
     animal.toggleAttribute("data-facing-right", right);
@@ -400,21 +420,36 @@ document.addEventListener("DOMContentLoaded", () => {
     return new Promise(done => actor.play(mode, done, progress));
   }
 
-  function stride(to, right = to > trail) {
-    face(right);
-    strideFrom = trail;
-    strideTo = to;
-  }
-
-  async function walkTo(destination) {
-    const target = () => typeof destination === "string" ? world.trailAt(destination) : destination;
-    while (trail !== target() && actor.data && !reducedMotion.matches) {
-      const remaining = target() - trail;
-      stride(trail + Math.sign(remaining) * Math.min(9, Math.abs(remaining)));
-      await playThrough("walk");
-      placeOnTrail(strideTo);
+  actor.advanceWalk = (elapsedMs, immediate) => {
+    const goal = typeof walkGoal === "string" ? world.trailAt(walkGoal) : walkGoal;
+    const remaining = goal - trail;
+    const advance = Math.min(Math.abs(remaining), walkingSpeed * elapsedMs / 1000);
+    if (remaining) face(remaining > 0);
+    const lastStep = Math.floor(walked / stepLength);
+    walked += advance;
+    if (!immediate && Math.floor(walked / stepLength) > lastStep) sound.step();
+    if (immediate || advance >= Math.abs(remaining)) {
+      placeOnTrail(walkGoal);
+      walkDone?.();
+      walkDone = null;
+      return null;
     }
-    placeOnTrail(destination);
+    placeOnTrail(trail + Math.sign(remaining) * advance);
+    return (walked % (stepLength * 2)) / (stepLength * 2);
+  };
+
+  function walkTo(destination, wait = true) {
+    if (!actor.data || reducedMotion.matches) {
+      placeOnTrail(destination);
+      return;
+    }
+    walkGoal = destination;
+    const arrival = wait ? new Promise(done => { walkDone = done; }) : undefined;
+    if (actor.mode !== "walk") {
+      walked = stepLength / 2;
+      actor.play("walk");
+    }
+    return arrival;
   }
 
   async function journey(action) {
@@ -445,12 +480,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!actor.data) return;
     if (!actor.attentive && !(invited && actor.mode === "walk")) return;
     if (invited) actor.lastActive = performance.now();
-    stride(Math.max(-12, Math.min(12, trail + (right ? 9 : -9))), right);
+    const edge = Math.min(18, Math.abs(world.trailAt("bed")));
+    const goal = invited ? Math.max(-edge, Math.min(edge, trail + (right ? 9 : -9))) : (right ? edge : -edge);
     nextStroll = performance.now() + 9000 + Math.random() * 4500;
-    if (reducedMotion.matches || strideFrom === strideTo) {
-      placeOnTrail(strideTo);
-      actor.play("idle");
-    } else actor.play("walk");
+    walkTo(goal, false);
   }
   function wander() {
     if (performance.now() < nextStroll || reducedMotion.matches || scene.hasAttribute("data-dragging") ||
@@ -767,13 +800,14 @@ document.addEventListener("DOMContentLoaded", () => {
         items: items.map(id), missed: items.filter(b => b.disabled).map(id), hinted: hint.hidden,
         lang: document.documentElement.lang, messages: Array.from(messages.children, p => p.textContent),
         almanac: Array.from(almanac.querySelectorAll("select"), select => select.value),
-        codex: { items: [...codex.items], friends: [...codex.friends], thoughts: [...codex.thoughts], moods: [...codex.moods], postcards: [...codex.postcards], stickers: { ...codex.stickers } }
+        codex: { items: [...codex.items], friends: [...codex.friends], thoughts: [...codex.thoughts], moods: [...codex.moods], postcards: [...codex.postcards], outings: [...codex.outings], stickers: { ...codex.stickers } }
       });
     });
   }
 
   function resume(saved) {
-    homeTrail = Number.isInteger(saved?.homeTrail) && Math.abs(saved.homeTrail) <= 12 ? saved.homeTrail : 0;
+    const edge = world.trailAt("bed");
+    homeTrail = Number.isFinite(saved?.homeTrail) ? Math.max(-edge, Math.min(edge, saved.homeTrail)) : 0;
     const activity = saved?.activity;
     const items = Array.isArray(saved?.items) ? saved.items : [];
     const missed = Array.isArray(saved?.missed) ? saved.missed : [];
@@ -858,6 +892,8 @@ document.addEventListener("DOMContentLoaded", () => {
       for (const id of saved.found || []) if (Object.hasOwn(forms,id)) found.add(id);
       lastForm = saved.lastForm;
       const shelves = saved.codex || {};
+      for (const id of Array.isArray(shelves.outings) ? shelves.outings : [])
+        if (Object.hasOwn(outingMemories, id)) codex.outings.add(id);
       for (const id of Array.isArray(shelves.postcards) ? shelves.postcards : [])
         if (Object.hasOwn(guests, id)) codex.postcards.add(id);
       for (const kind of ["items", "friends", "thoughts", "moods"])
@@ -890,7 +926,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // The paused menu: resume, the album, the almanac, the manual, and the only way out of the game.
   function openMenu(page = "album", opener = menuButton) {
-    if (!menu.hidden || !dialog.open) return;
+    if (!menu.hidden || !map.hidden || !dialog.open) return;
     actor.pause();
     menuOpener = opener;
     for (const panel of headerPanels) panel.open = false;
@@ -912,11 +948,65 @@ document.addEventListener("DOMContentLoaded", () => {
     actor.resume();
     if (focus) menuOpener.focus();
   }
-  function showPage(page) {
+  function showPage(page, destination) {
     for (const section of menu.querySelectorAll(".clearing__page")) section.hidden = section.dataset.page !== page;
     for (const button of menu.querySelectorAll(".clearing__menu-nav [data-page]"))
       button.setAttribute("aria-current", String(button.dataset.page === page));
     if (page === "album") drawShelf();
+    if (page === "paths") {
+      const guide = menu.querySelector(".footpath-guide");
+      foldout.guide(guide, room.dataset.place, destination);
+      if (destination) guide.querySelector("details[open] summary").focus();
+    }
+  }
+  function routeAccess(id) {
+    const connection = places[id].connection;
+    if (!connection) return { open: true, needs: [] };
+    const needs = [["bus", "Pick up a day pass at the Konbini Bus Stop."], connection]
+      .map(([memory, label]) => ({ label, done: codex.outings.has(memory) }));
+    return { open: needs.every(task => task.done), needs };
+  }
+  const foldout = new window.RaskellFootpaths(map, { T, places, guests, itemNames, travel, fold: closeMap,
+    routeAccess });
+
+  async function approachMap(opener) {
+    if (travelling || restoring || !menu.hidden || !map.hidden || room.dataset.activity !== "care") return;
+    for (const panel of headerPanels) panel.open = false;
+    const currentVisit = visit;
+    await journey(async () => {
+      if (sleeping) await rise();
+      const spot = opener.dataset.spot === "landmark" ? "landmark" : "sign";
+      if (landmark !== spot) await walkTo(spot);
+    });
+    if (currentVisit !== visit || !dialog.open) return;
+    mapOpener = opener;
+    actor.pause();
+    map.hidden = false;
+    room.toggleAttribute("data-map-open", true);
+    for (const el of behind) el.inert = true;
+    foldout.open(room.dataset.place);
+  }
+  function closeMap(focus = true) {
+    if (map.hidden) return;
+    map.hidden = true;
+    room.removeAttribute("data-map-open");
+    for (const el of behind) el.inert = false;
+    actor.resume();
+    if (focus) mapOpener.focus({ preventScroll: true });
+  }
+  function travel(id) {
+    if (map.hidden || !menu.hidden || !Object.hasOwn(places, id) || !routeAccess(id).open ||
+        id === room.dataset.place || travelling || restoring || room.dataset.activity !== "care") return;
+    closeMap(false);
+    journey(async () => {
+      field.moveTo(id);
+      homeTrail = 0;
+      showMessage(T("The path opens onto {place}.").replace("{place}", T(places[id].name)));
+      await walkTo(homeTrail);
+      actor.play("idle");
+      notice();
+      animal.focus({ preventScroll: true });
+    });
   }
 
   almanac.addEventListener("change", () => { remember(); notice(); });
@@ -928,6 +1018,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!button || !menu.contains(button)) return;
     if (button.hasAttribute("data-resume")) closeMenu();
     else if (button.hasAttribute("data-quit")) dialog.close();
+    else if (button.dataset.guideDestination) showPage("paths", button.dataset.guideDestination);
     else if (button.dataset.page && button.closest(".clearing__menu-nav")) showPage(button.dataset.page);
     else if (button.dataset.shelf) { drawShelf(button.dataset.shelf); button.focus(); }
     else if (button.dataset.replay && !button.disabled) {
@@ -979,7 +1070,7 @@ document.addEventListener("DOMContentLoaded", () => {
   animal.addEventListener("keydown", event => {
     if (room.dataset.activity !== "care" || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
-    if (!event.repeat) stroll(event.key === "ArrowRight", true);
+    stroll(event.key === "ArrowRight", true);
   });
   const petHeart = animal.querySelector(".clearing__pet-heart");
   function onHead(event) {
@@ -1040,7 +1131,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (panel) {
       panel.open = false;
       panel.querySelector("summary").focus();
-    } else if (!menu.hidden) closeMenu();
+    } else if (!map.hidden) closeMap();
+    else if (!menu.hidden) closeMenu();
     else if (room.dataset.activity !== "care" && !travelling) back.click();
     else openMenu();
   }
@@ -1059,6 +1151,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ++visit;
     ++turn;
     clearInterval(watch);
+    walkDone = null;
+    closeMap(false);
     actor.stop();
     closeMenu(false);
     world.stop();
