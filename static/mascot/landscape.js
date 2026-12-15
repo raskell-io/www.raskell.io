@@ -13,6 +13,7 @@ window.RaskellLandscape = function (room) {
   const paths = new Image(), trailSprites = new Image();
   const { places } = window.RaskellTrails;
   let place = "home", crossing = null, inspectedAt = 0;
+  let shookUntil = 0, wasRustling = false;
   const sprites = document.createElement("canvas");
   sprites.height = 32;
   const ink = sprites.getContext("2d", { willReadFrequently: true });
@@ -610,11 +611,17 @@ window.RaskellLandscape = function (room) {
     }
     front.restore();
   }
-  function drawPickup(el, [x, y], bush, t, now) {
+  const contactAt = { tumble: .76, drop: .61, roll: .85, sprout: .36, drift: .95 };
+  const lastContact = new WeakMap();
+  const drawPickup = (el, [x, y], bush, t, now) => {
     const { icon, arrival, landsAt, duration } = el.dataset;
     if (!Object.hasOwn(itemTiles, icon)) return false;
     const sprite = itemTiles[icon];
     const p = motion.matches ? 1 : portion(1 - (Number(landsAt) - now) / Number(duration));
+    if (p < 1 && p >= contactAt[arrival] && lastContact.get(el) !== landsAt) {
+      lastContact.set(el, landsAt);
+      this.onContact?.(arrival);
+    }
     if (p === 1) {
       shadow(x, y, 6);
       tile(sprite, x, y);
@@ -677,7 +684,7 @@ window.RaskellLandscape = function (room) {
     }
     front.restore();
     return true;
-  }
+  };
   function drawLandmark(lx, ly, now, t) {
     tile(places[place].feature?.tile ?? ({ lake: 72, shore: 73, town: 74, home: 75 })[place], lx, ly);
     front.save();
@@ -780,7 +787,10 @@ window.RaskellLandscape = function (room) {
     shadow(bush[0], bush[1], 19);
     const inBush = this.guestProgress < 1 && guests.some(guest =>
       !guest.behindVerge && Math.abs(guest.x - bush[0]) < 12 && guest.depth < bush[1] + 2);
-    const rustle = !motion.matches && (inBush || (spots.bush.dataset.ready === "true" && t % 4.4 > 3.6));
+    const touched = now < shookUntil;
+    const rustle = !motion.matches && (touched || inBush || (spots.bush.dataset.ready === "true" && t % 4.4 > 3.6));
+    if (rustle && !wasRustling && !touched) this.onRustle?.();
+    wasRustling = rustle;
     const tip = rustle ? Math.round(Math.sin(t * 21)) : 0;
     tile(0, bush[0], bush[1], tip);
     for (const guest of guests) {
@@ -949,10 +959,13 @@ window.RaskellLandscape = function (room) {
     room.dataset.place = id;
     crossing = null;
     inspectedAt = 0;
+    shookUntil = 0;
+    wasRustling = false;
     viewpoint = null;
     placeGround();
     invalidate();
   };
+  this.shakeBush = () => { shookUntil = Date.now() + 550; refresh(); };
   this.inspect = () => { inspectedAt = Date.now(); refresh(); };
   this.sail = back => { crossing = motion.matches ? null : { start: Date.now(), back }; refresh(); };
   this.sailing = () => crossing && Date.now() - crossing.start < 2300;

@@ -510,6 +510,7 @@ window.RaskellField = function (room, game) {
       message(T("There is plenty in your pouch. Offer some to the tanuki."));
       return;
     }
+    game.effect(slot === "leaf" ? "leaf" : "pick");
     change(id, 1);
     game.collect?.("items", id);
     state[slot] = null;
@@ -532,13 +533,16 @@ window.RaskellField = function (room, game) {
       game.inspectPlace(state.place);
       if (state.place === "bus" && returning) game.openPaths(spots.landmark);
     } else if (state.place === "home") {
+      game.inspectPlace("home");
       if (game.hasOuting("tracks")) message(T("The crow left the nest warm and dry."));
       else keepsake("tracks", "The prints lead to the nest. Someone tucked dry straw under the rim. A black feather gives the crow away.");
     } else if (state.place === "shore") {
+      game.inspectPlace("shore");
       if (game.conditions().weather === "Sunshower") keepsake("rainbow", "Sunlit drops make a tiny rainbow over the pool. You can see the hermit crab through its seven colours.");
       else if (!game.hasOuting("glass")) keepsake("glass", "A hermit crab tries on a striped shell and marches off in it. A piece of sea glass lies underneath.");
       else message(T("The gecko points out the little claw marks where the shell used to be."));
     } else if (state.place === "town") {
+      game.inspectPlace("town");
       if (!count("potato")) return message(T("The coals are ready. Look for a sweet potato on the market lane and bring it here."));
       if (count("roast") >= 9) return message(T("Make room in your pouch first."));
       change("potato", -1); change("roast", 1); held = "roast";
@@ -546,6 +550,7 @@ window.RaskellField = function (room, game) {
       keepsake("roast", "The cat rolls your sweet potato through the coals. The skin splits and golden steam curls out.");
     } else if (state.place === "lake") {
       if (game.sailing()) return;
+      game.inspectPlace("lake");
       if (state.ferry === "across") return message(T("The ant is packing a picnic on the far bank. Visit the lake again for the return crossing."));
       if (state.ferry === "waiting") {
         if (count("crumb") >= 9) return message(T("Make room in your pouch first."));
@@ -566,6 +571,8 @@ window.RaskellField = function (room, game) {
     remember();
   }
   function encounter() {
+    game.effect("bush");
+    game.shakeBush();
     if (state.postcard) {
       const sender = state.postcard;
       state.postcard = null;
@@ -645,6 +652,7 @@ window.RaskellField = function (room, game) {
     if (game.busy() || !state.visit) return;
     const { friend, reply } = state.visit;
     if (reply !== null && !game.hasPostcard(friend)) state.postcard = friend;
+    game.replySound(friend);
     state.visit = null;
     delete room.dataset.picnic;
     state.bushAt = Date.now() + between(32, 54) * 1000;
@@ -672,11 +680,13 @@ window.RaskellField = function (room, game) {
         change(id, -1); visit.snack = id; visit.show = "snack";
         game.collect("outings", "picnic");
       } else return;
+      game.effect(choice === "button" ? "button" : choice.startsWith("eat-") ? "bite" : "leaf");
       drawPouch(); paintVisit(); replies.firstElementChild.focus(); remember();
       return;
     }
     const index = Number(choice);
     if (visit.reply !== null || !visit.offer.includes(index)) return;
+    game.replySound(visit.friend);
     visit.reply = index;
     visit.show = null;
     const first = Object.keys(state.memories).length === 0;
@@ -711,6 +721,7 @@ window.RaskellField = function (room, game) {
   slots.addEventListener("click", event => {
     const id = event.target.closest("[data-item]")?.dataset.item;
     if (!id || game.busy() || room.dataset.activity !== "care" || !count(id)) return;
+    game.effect("pouch");
     held = held === id ? null : id;
     remember();
     drawPouch();
