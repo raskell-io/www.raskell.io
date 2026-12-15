@@ -20,14 +20,16 @@ theatre. Never to a person.
 | Format | Shape |
 |---|---|
 | Source check | The viral claim's URL at the end (X shows it as a quote), the primary source, one dry line. Within a day or two of the claim, or not at all |
-| Builder receipt | A number and a self-own: "wrote 44,000 lines of rust in january so agents had a place to work. deleted half of it in october. the harness was the employee all along." |
+| Builder receipt | A number and a self-own: "Wrote 44,000 lines of Rust in January so agents had a place to work. Deleted half of it in October. The harness was the employee all along." |
 | One-liner thesis | A take from `takes.md`, said the way he would at a bar to another builder |
 | Chart | A tier list or two-axis chart of claims, tools, or predictions, rendered with `mise run post-image`, scored later |
 | Launch thread | For an article: the take and the picture in the first post, one idea per post, the link in the last |
 
 ## Voice
 
-- One or two sentences. Lowercase is allowed. No explanation of the joke, no question at the end.
+- One or two sentences. No explanation of the joke, no question at the end.
+- Sentences start with a capital letter, and "I" is upper case. The all-lowercase style is common in the AI scene and
+  is not Raffael's voice; `social-check` rejects it.
 - Specific: a number, a name of a tool, a date, a line from a primary source.
 - Contractions are fine. No hashtags. No em or en dashes. No filler words.
 - Brainrot words (aura, mogger, cooked, unc, NPC) are quoted, never spoken.
@@ -61,11 +63,11 @@ image = "harness-diff.png"
 alt = "What the picture shows, for someone who cannot see it."
 +++
 
-wrote 44,000 lines of rust in january so agents had a place to work. deleted half of it in october.
+Wrote 44,000 lines of Rust in January so agents had a place to work. Deleted half of it in October.
 
 ---
 
-the decision record, if you want the long version: https://raskell.io/articles/hire-the-harness-write-the-job/
+The decision record, if you want the long version: https://raskell.io/articles/hire-the-harness-write-the-job/
 ```
 
 ## Posting

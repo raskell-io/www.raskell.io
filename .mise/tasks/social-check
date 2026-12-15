@@ -443,6 +443,15 @@ def check(draft, strict=False):
                 hit = re.search(pattern, plain, flags=re.I)
                 if hit:
                     errors.append('%saura: "%s" is %s' % (where(i), hit.group(0), why))
+            # Sentences start with a capital letter, and "I" is upper case: the all-lowercase style is
+            # not Raffael's voice (his call, 2026-12-15). Links and quoted text are left alone.
+            text = URL.sub(" ", plain)
+            low = [m.group(1) for m in re.finditer(r"(?:^|[.!?]\s+)([a-z]\w*)", text, flags=re.M)]
+            if low:
+                errors.append('%sa sentence starts in lowercase ("%s"); start sentences with a capital'
+                              % (where(i), '", "'.join(low[:3])))
+            if re.search(r"(?<![\w.])i(?=[\s,;:!?']|$)", text, flags=re.M):
+                errors.append('%s"i" in lowercase; write "I"' % where(i))
         if ch == "x":
             plain = unquoted(post)
             for w in sorted(set(x.lower() for x in re.findall(CORPORATE, plain, flags=re.I))):
