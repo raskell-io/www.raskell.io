@@ -31,6 +31,9 @@
     <div class="clearing__scene">
       <button type="button" class="clearing__animal" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp" aria-label="{{ i18n::t(text='Pet the tanuki', lang=locale, config=config) }}"><canvas width="48" height="48" aria-hidden="true" style="background-image:url('{{ get_url(path='mascot/tanuki-still.png', cachebust=true) | safe }}')"></canvas><i class="field-icon clearing__pet-heart" data-icon="heart" aria-hidden="true"></i></button>
       <div class="clearing__habitat" hidden>
+        {% for spot in ["scenery", "counter"] %}
+        <button type="button" class="clearing__spot clearing__scenery" data-spot="{{ spot }}"><span class="clearing__prop" aria-hidden="true"></span>{% if spot == "counter" %}<i class="field-icon" aria-hidden="true"></i>{% endif %}</button>
+        {% endfor %}
         {% for spot in ["bush", "bed", "sign", "landmark", "fruit", "leaf"] %}<span class="clearing__spot" role="button" tabindex="0" data-spot="{{ spot }}"{% if spot in ["fruit", "leaf", "landmark"] %} hidden{% endif %}></span>{% endfor %}
       </div>
       <div class="clearing__balloons">
@@ -152,6 +155,7 @@
             <h5>{{ i18n::t(text="Foraging and friends", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Watch for falling fruit and drifting leaves. Chestnuts roll in, bamboo shoots break through the soil in spring, and little mushrooms come up in autumn. Once a find settles, you can pick it up. Listen to the rustling bush for a friend who might bring you a broad leaf.", lang=locale, config=config) }}</p>
             <p>{{ i18n::t(text="Most rustles come from the crow, tree frog, field mouse or moth. Once in a while a visitor comes from farther away.", lang=locale, config=config) }}</p>
             <p>{{ i18n::t(text="After a chat, look in the bush for a postcard from your friend.", lang=locale, config=config) }}</p>
+            <p>{{ i18n::t(text="Touch the scenery beyond the path. Local friends leave clues to special foods on their postcards.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Stickers", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Stickers come with the real season, hour and weather, so leave the almanac on Automatic. Come back at dawn, in the rain, on a snowy day or under a bright moon to fill the page.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Thoughts", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Tap or stroke the tanuki on the head. Tap its belly to hop, or focus it and press the Up arrow. It shares thoughts in its own time. In the robot disguise it answers every tap. The album keeps the thoughts you hear and the moods you see.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Saving", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="The clearing saves itself on this device, and works offline once it has loaded. Press Escape or the menu button to pause; quit from this menu.", lang=locale, config=config) }}</p>

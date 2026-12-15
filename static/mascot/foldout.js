@@ -120,7 +120,8 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, travel,
       about.textContent = T(place.description);
       body.append(about);
       const info = document.createElement("dl");
-      for (const [label, text] of [["Friends", localFriends(place)], ["Local tastes", localFoods(place)]]) {
+      const specialty = window.RaskellTrails.discoveries[id];
+      for (const [label, text] of [["Friends", localFriends(place)], ["Local tastes", localFoods(place)], ["Regional specialty", T(itemNames[specialty.food])]]) {
         const title = document.createElement("dt"), value = document.createElement("dd");
         title.textContent = T(label); value.textContent = text;
         info.append(title, value);

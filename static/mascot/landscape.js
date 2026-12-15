@@ -22,7 +22,11 @@ window.RaskellLandscape = function (room) {
     apple: 45, pear: 46, chestnut: 47, bamboo: 48, mushroom: 49,
     loquat: 62, lotus: 63, lime: 64, pineapple: 65, cracker: 66, potato: 67, roast: 68, crumb: 69,
     onigiri: 131, edamame: 132, sandwich: 133, pudding: 134, eggtart: 135, pinebun: 136, sourdough: 137, fortune: 138,
-    laeckerli: 139, weggli: 140, jaffa: 141, boureka: 142, marraqueta: 143, mote: 144, kumquat: 145, pasteli: 146 };
+    laeckerli: 139, weggli: 140, jaffa: 141, boureka: 142, marraqueta: 143, mote: 144, kumquat: 145, pasteli: 146,
+    dango: 149, hoshigaki: 150, pickle: 151, lotusjelly: 152, seagrapes: 153, satandagi: 154,
+    taiyaki: 155, roastnuts: 156, yakionigiri: 157, mochi: 158, melonpan: 159, nikuman: 160,
+    eggwaffle: 161, sesamesoup: 162, burrito: 163, berrypie: 164, pretzel: 165, cherrytart: 166,
+    sabich: 167, malabi: 168, sopaipilla: 169, chirimoya: 170, olivebread: 171, nougat: 172 };
   // Four consecutive poses per animal, starting with the resting portrait.
   const visitorSprites = {
     dragonfly: { first: 83, shadow: 10, height: 14, strides: 6, hop: 3, idle: 3 },
@@ -122,6 +126,7 @@ window.RaskellLandscape = function (room) {
   function showView(fraction) {
     // The ridge may occupy only part of the canvas. Stop at its painted edges.
     const crop = camera.left + fraction * camera.travel;
+    stage.style.setProperty("--scenery-pan", (camera.travel ? (camera.home - fraction) * 9 : 0) + "%");
     canvas.parentElement.style.setProperty("--camera-x", (camera.overflow ? 100 * crop / camera.overflow : 50) + "%");
     look.value = Math.round(100 * fraction);
   }

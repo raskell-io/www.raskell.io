@@ -215,6 +215,21 @@ dialog.clearing {
   border-radius: .35rem; -webkit-tap-highlight-color: transparent;
 }
 .clearing__spot:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+.clearing__scenery {
+  --prop-size: clamp(44px, min(19vw, 19vh), 104px);
+  width: var(--prop-size); height: var(--prop-size);
+  left: calc(30% + var(--scenery-pan, 0%)); bottom: min(calc(100% - var(--prop-size)), calc(var(--floor) + var(--actor-size) * .78));
+  border: 0; padding: 0; background: transparent;
+}
+.clearing__scenery[data-spot="counter"] { left: calc(70% + var(--scenery-pan, 0%)); }
+.clearing__prop {
+  display: block; width: 100%; height: 100%; image-rendering: pixelated;
+  background: url("scenery.png") 0 0 / 400% 2400% no-repeat;
+  transition-property: none;
+  filter: brightness(var(--daylight, 1));
+}
+.clearing__scenery .field-icon { display: none; }
+.clearing__scenery[data-ready-to-pick] .field-icon { display: block; position: absolute; width: 40%; height: 40%; right: 2%; bottom: 10%; pointer-events: none; }
 .clearing__room:not([data-friend]) [data-postcard]::before {
   --u: var(--field-pixel);
   content: ""; position: absolute; bottom: calc(5 * var(--u)); width: calc(12 * var(--u)); height: calc(8 * var(--u));
@@ -251,14 +266,17 @@ dialog.clearing {
 }
 .clearing__balloons {
   --lift: calc(var(--floor) + var(--actor-size) * .89 + 4 * var(--field-pixel));
+  --speaker-x: calc(var(--trail, 0) * var(--field-pixel));
   position: absolute; z-index: 2; inset: var(--field-pixel) 0 var(--lift);
+  container-type: inline-size;
   display: flex; flex-direction: column; align-items: center; justify-content: safe flex-end; pointer-events: none;
-  padding-inline: max(0px, calc(2 * var(--trail, 0) * var(--field-pixel))) max(0px, calc(-2 * var(--trail, 0) * var(--field-pixel)));
 }
 .clearing__speech {
   position: relative; flex: none; pointer-events: auto; margin: 0;
   display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center;
   width: max-content; max-width: min(calc(98 * var(--px)), 100%);
+  /* Follow the speaker until the near edge of the bubble reaches the scene gutter. */
+  translate: clamp(calc(50% - 50cqi), var(--speaker-x), calc(50cqi - 50%)) 0;
   column-gap: calc(2 * var(--px)); padding: var(--px) calc(2 * var(--px));
 }
 .clearing__speech::after, .clearing__chat::before {
@@ -266,13 +284,19 @@ dialog.clearing {
   width: calc(8 * var(--px)); height: calc(8 * var(--px));
   background: url("bubble-tails.png") left top / 200% 100% no-repeat;
 }
-.clearing__speech::after { top: calc(100% + var(--px)); left: calc(50% - 4 * var(--px)); }
+.clearing__speech::after {
+  /* Here 50% measures the padding box. Include the border to recover the body's travel. */
+  --travel-room: calc(50cqi - 50% - 3 * var(--px));
+  --body-shift: clamp(calc(-1 * var(--travel-room)), var(--speaker-x), var(--travel-room));
+  top: calc(100% + var(--px));
+  left: clamp(0px, calc(50% - 4 * var(--px) + var(--speaker-x) - var(--body-shift)), calc(100% - 8 * var(--px)));
+}
 .clearing__speech[data-kind="thought"]::after { background-position: right top; top: calc(100% + 3 * var(--px)); }
 .clearing__speech .field-icon {
   grid-column: 1; grid-row: 1 / 3; align-self: start;
   width: calc(16 * var(--px)); height: calc(16 * var(--px)); margin: calc(-3 * var(--px));
 }
-.clearing__speech:not([hidden]):has(span:empty) { display: block; line-height: 0; padding: 0; }
+.clearing__balloons:not([data-has-text]) .clearing__speech:not([hidden]) { display: block; line-height: 0; padding: 0; }
 .clearing__speech span:empty { display: none; }
 .clearing__speech span, .clearing__speech a { grid-column: 2; overflow-wrap: anywhere; }
 .clearing__speech a, .clearing__reading {
@@ -314,9 +338,9 @@ dialog.clearing {
 .clearing__chat button:focus-visible { outline-color: #466348; }
 @media (max-width: 42rem) {
   .clearing__room { --dialogue-size: 1.5rem; --dialogue-small: 1.25rem; }
-  .clearing__speech:not([hidden]) { display: flow-root; max-width: calc(100vw - 4 * var(--px)); }
+  .clearing__speech:not([hidden]) { display: flow-root; max-width: 100%; }
   .clearing__speech .field-icon { float: left; margin-right: 0; }
-  .clearing__speech:has(span:empty) .field-icon { float: none; margin-right: calc(-3 * var(--px)); }
+  .clearing__balloons:not([data-has-text]) .field-icon { float: none; margin-right: calc(-3 * var(--px)); }
   .clearing__speech a { clear: both; }
   .clearing__messages { --oldest-row: 0px; --past-row: 1.4rem; }
   .clearing__messages:not(:has(p:nth-child(2))) { grid-template-rows: auto; mask-image: none; }
@@ -339,12 +363,23 @@ dialog.clearing {
 }
 @media (max-height: 33rem) and (min-aspect-ratio: 4/3) {
   .clearing__room { --dialogue-size: 1.5rem; --dialogue-small: 1.125rem; }
-  .clearing__balloons:has(.clearing__speech span:not(:empty)) {
-    inset-inline: 0 calc(50% + var(--actor-size) * .46); bottom: calc(var(--floor) + 4 * var(--field-pixel)); align-items: flex-end;
+  .clearing__balloons[data-has-text] {
+    --speaker-gap: calc(var(--actor-size) * .36);
+    inset-inline: 0 calc(50% - var(--speaker-x) + var(--speaker-gap));
+    bottom: calc(var(--floor) + 4 * var(--field-pixel)); align-items: flex-end;
   }
-  .clearing__balloons .clearing__speech { max-width: 100%; }
-  .clearing__speech:has(span:not(:empty))::after {
+  .clearing__scene[data-trail-left] .clearing__balloons[data-has-text] {
+    inset-inline: calc(50% + var(--speaker-x) + var(--speaker-gap)) 0; align-items: flex-start;
+  }
+  .clearing__balloons[data-has-text] .clearing__speech {
+    --dialogue-size: clamp(1.125rem, 5dvh, 1.5rem);
+    max-width: 100%; translate: none;
+  }
+  .clearing__balloons[data-has-text] .clearing__speech::after {
     left: calc(100% + var(--px)); top: 40%; transform: rotate(-90deg); transform-origin: 50% 50%;
+  }
+  .clearing__scene[data-trail-left] .clearing__balloons[data-has-text] .clearing__speech::after {
+    left: auto; right: calc(100% + var(--px)); transform: rotate(90deg);
   }
   .clearing__chat { padding-block: 0; }
   .clearing .clearing__dialogue { margin: .12em 0; }
@@ -537,7 +572,7 @@ dialog.clearing {
   .foldout__paper::before, .foldout__paper::after { width: 4.5rem; }
 }
 .clearing__friend:is([data-friend="heron"], [data-friend="gecko"], [data-friend="cat"], [data-friend="dragonfly"], [data-friend="sparrow"], [data-friend="shiba"], [data-friend="kite"], [data-friend="sealion"], [data-friend="swan"], [data-friend="hoopoe"], [data-friend="jackal"], [data-friend="degu"], [data-friend="thrush"], [data-friend="owl"], [data-friend="lizard"]) {
-  --columns: 99; background-image: url("trail-sprites.png"); background-size: 9900% 100%;
+  --columns: 123; background-image: url("trail-sprites.png"); background-size: 12300% 100%;
 }
 .clearing__friend[data-friend="heron"] { --portrait: 0; }
 .clearing__friend[data-friend="gecko"] { --portrait: 4; }
@@ -554,8 +589,12 @@ dialog.clearing {
 .clearing__friend[data-friend="thrush"] { --portrait: 69; }
 .clearing__friend[data-friend="owl"] { --portrait: 73; }
 .clearing__friend[data-friend="lizard"] { --portrait: 77; }
-.field-icon:is([data-icon="loquat"], [data-icon="lotus"], [data-icon="lime"], [data-icon="pineapple"], [data-icon="cracker"], [data-icon="potato"], [data-icon="roast"], [data-icon="crumb"], [data-icon="button"], [data-icon="onigiri"], [data-icon="edamame"], [data-icon="sandwich"], [data-icon="pudding"], [data-icon="eggtart"], [data-icon="pinebun"], [data-icon="sourdough"], [data-icon="fortune"], [data-icon="laeckerli"], [data-icon="weggli"], [data-icon="jaffa"], [data-icon="boureka"], [data-icon="marraqueta"], [data-icon="mote"], [data-icon="kumquat"], [data-icon="pasteli"]) {
-  background: url("trail-food.png") calc(var(--trail-item) * 100% / 24) center / 2500% 100% no-repeat;
+.field-icon:is([data-icon="loquat"], [data-icon="lotus"], [data-icon="lime"], [data-icon="pineapple"], [data-icon="cracker"], [data-icon="potato"], [data-icon="roast"], [data-icon="crumb"], [data-icon="button"], [data-icon="onigiri"], [data-icon="edamame"], [data-icon="sandwich"], [data-icon="pudding"], [data-icon="eggtart"], [data-icon="pinebun"], [data-icon="sourdough"], [data-icon="fortune"], [data-icon="laeckerli"], [data-icon="weggli"], [data-icon="jaffa"], [data-icon="boureka"], [data-icon="marraqueta"], [data-icon="mote"], [data-icon="kumquat"], [data-icon="pasteli"],
+  [data-icon="dango"], [data-icon="hoshigaki"], [data-icon="pickle"], [data-icon="lotusjelly"], [data-icon="seagrapes"], [data-icon="satandagi"],
+  [data-icon="taiyaki"], [data-icon="roastnuts"], [data-icon="yakionigiri"], [data-icon="mochi"], [data-icon="melonpan"], [data-icon="nikuman"],
+  [data-icon="eggwaffle"], [data-icon="sesamesoup"], [data-icon="burrito"], [data-icon="berrypie"], [data-icon="pretzel"], [data-icon="cherrytart"],
+  [data-icon="sabich"], [data-icon="malabi"], [data-icon="sopaipilla"], [data-icon="chirimoya"], [data-icon="olivebread"], [data-icon="nougat"]) {
+  background: url("trail-food.png") calc(var(--trail-item) * 100% / 48) center / 4900% 100% no-repeat;
 }
 .field-icon[data-icon="loquat"] { --trail-item: 0; }
 .field-icon[data-icon="lotus"] { --trail-item: 1; }
@@ -582,6 +621,31 @@ dialog.clearing {
 .field-icon[data-icon="mote"] { --trail-item: 22; }
 .field-icon[data-icon="kumquat"] { --trail-item: 23; }
 .field-icon[data-icon="pasteli"] { --trail-item: 24; }
+
+.field-icon[data-icon="dango"] { --trail-item: 25; }
+.field-icon[data-icon="hoshigaki"] { --trail-item: 26; }
+.field-icon[data-icon="pickle"] { --trail-item: 27; }
+.field-icon[data-icon="lotusjelly"] { --trail-item: 28; }
+.field-icon[data-icon="seagrapes"] { --trail-item: 29; }
+.field-icon[data-icon="satandagi"] { --trail-item: 30; }
+.field-icon[data-icon="taiyaki"] { --trail-item: 31; }
+.field-icon[data-icon="roastnuts"] { --trail-item: 32; }
+.field-icon[data-icon="yakionigiri"] { --trail-item: 33; }
+.field-icon[data-icon="mochi"] { --trail-item: 34; }
+.field-icon[data-icon="melonpan"] { --trail-item: 35; }
+.field-icon[data-icon="nikuman"] { --trail-item: 36; }
+.field-icon[data-icon="eggwaffle"] { --trail-item: 37; }
+.field-icon[data-icon="sesamesoup"] { --trail-item: 38; }
+.field-icon[data-icon="burrito"] { --trail-item: 39; }
+.field-icon[data-icon="berrypie"] { --trail-item: 40; }
+.field-icon[data-icon="pretzel"] { --trail-item: 41; }
+.field-icon[data-icon="cherrytart"] { --trail-item: 42; }
+.field-icon[data-icon="sabich"] { --trail-item: 43; }
+.field-icon[data-icon="malabi"] { --trail-item: 44; }
+.field-icon[data-icon="sopaipilla"] { --trail-item: 45; }
+.field-icon[data-icon="chirimoya"] { --trail-item: 46; }
+.field-icon[data-icon="olivebread"] { --trail-item: 47; }
+.field-icon[data-icon="nougat"] { --trail-item: 48; }
 
 .clearing__shelf[data-shelf="postcards"] { display: grid; gap: .7rem; }
 .clearing__postcard {
