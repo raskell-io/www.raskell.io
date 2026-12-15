@@ -187,6 +187,8 @@ window.RaskellField = function (room, game) {
   // A topic: [reply label, what the friend says, the page it links, how the friend greets you next time].
   const friends = {
     shisa: {
+      postcard: { place: "The gate at closing time", note: "gate",
+        text: "The snail came back for her umbrella. I had been standing under it all afternoon. Next time you visit, duck under the mushroom by the latch." },
       name: "Shisa",
       hello: "Tanuki! There you are. Mind the snail on the threshold. I have been holding the gate for her since breakfast.",
       topics: [
@@ -200,6 +202,8 @@ window.RaskellField = function (room, game) {
       ]
     },
     crabs: {
+      postcard: { place: "Low tide picnic", note: "rainbow",
+        text: "Tanuki, we drew the fish for our river log. By the time we found a pencil for its tail, the tide had given us an entirely different fish. Both are on the back." },
       name: "Shore crabs",
       hello: "Tanuki! We brought a picnic from the beach. Who has the blanket? Oh. We all brought spoons.",
       topics: [
@@ -214,6 +218,8 @@ window.RaskellField = function (room, game) {
       ]
     },
     moth: {
+      postcard: { place: "The paper mill", note: "basel",
+        text: "This card came from the mill in Basel. Hold it up to the lamp and you can see where my wing rested while the sheet was wet. That corner is especially soft." },
       name: "Footnote moth",
       hello: "I saw your lamp from the ridge, Tanuki. May I read over your shoulder again?",
       topics: [
@@ -228,6 +234,8 @@ window.RaskellField = function (room, game) {
       ]
     },
     gopher: {
+      postcard: { place: "Under the fork in the path", note: "map",
+        text: "I dug a tunnel to the little dot on my map. The dot was a crumb. I ate it and drew the tunnel in its place. Come by for lunch and bring another landmark." },
       name: "Go Gopher",
       hello: "Tanuki! I dug a shortcut to your clearing. It comes out under this very bush. I owe the bush an apology.",
       topics: [
@@ -240,6 +248,8 @@ window.RaskellField = function (room, game) {
       ]
     },
     crow: {
+      postcard: { place: "The top of the pine", note: "map",
+        text: "From this branch I can see the bend in the path, your straw nest and one orange ear. I marked all three on the map. Please keep that ear still until the ink dries." },
       name: "Hill crow",
       hello: "Hold out your paw, Tanuki. I brought you something shiny. Careful, it still thinks it's a snail.",
       topics: [
@@ -250,6 +260,8 @@ window.RaskellField = function (room, game) {
       ]
     },
     frog: {
+      postcard: { place: "The reed landing", note: "rainbow",
+        text: "My leaf ferry has a timetable now. One trip when the big drop falls, another when the reed springs back. The ants are always early. I saved you the broadest leaf." },
       name: "Tree frog",
       hello: "Tanuki, would you listen to this puddle? The big drops go plonk and the little ones go pip.",
       topics: [
@@ -260,6 +272,8 @@ window.RaskellField = function (room, game) {
       ]
     },
     mouse: {
+      postcard: { place: "The pantry shelf", note: "kurumi",
+        text: "I wrote down every place I hid a seed this winter. Under the last jar I found a much older list, in my own handwriting, and one perfectly good sunflower seed. Tea tomorrow?" },
       name: "Field mouse",
       hello: "Is there a dry corner under your pack? I have a crumb here I'd rather keep crisp.",
       topics: [
@@ -270,6 +284,8 @@ window.RaskellField = function (room, game) {
       ]
     },
     python: {
+      postcard: { place: "One long line", note: "scripts",
+        text: "I practised writing my name in the soft mud. The first letter went beautifully. To see the rest I had to turn around, and now it says S twice." },
       name: "Python",
       hello: "Morning, Tanuki. Mind the blue loop by your foot. That's still me.",
       topics: [
@@ -280,6 +296,8 @@ window.RaskellField = function (room, game) {
       ]
     },
     puffy: {
+      postcard: { place: "The shell bandstand", note: "bsdSongs",
+        text: "The clams shut on the downbeat. I come in a beat later, once the bubbles reach the surface. If you listen from the bank we sound exactly on time." },
       name: "Puffy",
       hello: "Puffy from OpenBSD, arriving by bubble. May I moor at that blade of grass?",
       topics: [
@@ -290,6 +308,8 @@ window.RaskellField = function (room, game) {
       ]
     },
     tux: {
+      postcard: { place: "A seat on the ice", note: "reading",
+        text: "I took the reading pile out on the ice. The wind turned the pages faster than I could read, so I sat on the index. There is room beside me if you bring a cushion." },
       name: "Tux",
       hello: "Tux here. I followed the Linux penguin tracks on your sign. Halfway up the hill I realised they were mine.",
       topics: [
@@ -416,7 +436,8 @@ window.RaskellField = function (room, game) {
     if (active && Number.isFinite(nextLanding)) landingTimer = setTimeout(drawField, nextLanding - now);
     const ready = state.bushAt <= Date.now();
     spots.bush.dataset.ready = String(ready);
-    describe(spots.bush, T(ready ? "Investigate the rustling bush" : "Listen to the bush"));
+    spots.bush.toggleAttribute("data-postcard", !!state.postcard);
+    describe(spots.bush, T(state.postcard ? "Read the postcard in the bush" : ready ? "Investigate the rustling bush" : "Listen to the bush"));
     describe(spots.bed, T(room.hasAttribute("data-resting") ? "Wake up" : "Rest in the straw nest"));
     drawPouch();
   }
@@ -480,6 +501,14 @@ window.RaskellField = function (room, game) {
   }
 
   function encounter() {
+    if (state.postcard) {
+      const sender = state.postcard;
+      state.postcard = null;
+      game.collect("postcards", sender);
+      drawField();
+      game.readPostcard(sender, spots.bush);
+      return;
+    }
     if (Date.now() < state.bushAt) {
       message(T("A few leaves stir. Your friends are out on the path."));
       return;
@@ -522,9 +551,11 @@ window.RaskellField = function (room, game) {
   }
   function leaveVisit() {
     if (game.busy() || !state.visit) return;
+    const { friend, reply } = state.visit;
+    if (reply !== null && !game.hasPostcard(friend)) state.postcard = friend;
     state.visit = null;
     state.bushAt = Date.now() + between(32, 54) * 1000;
-    game.farewell(spots.bush);
+    game.farewell(spots.bush, !!state.postcard);
     drawField();
   }
   replies.addEventListener("click", event => {
@@ -597,6 +628,7 @@ window.RaskellField = function (room, game) {
   this.costume = costume;
   // The album lists everything the field can show, in the order a player meets it.
   this.catalogue = { names, friends, thoughts, voices };
+  this.linkTo = linkTo;
   this.hasOffer = () => !!held && count(held) > 0;
   this.react = say;
   this.leaveVisit = leaveVisit;
@@ -612,6 +644,7 @@ window.RaskellField = function (room, game) {
   this.open = saved => {
     state = fresh(); held = null;
     if (saved) {
+      if (neighbours.includes(saved.postcard) && !game.hasPostcard(saved.postcard)) state.postcard = saved.postcard;
       for (const id of Object.keys(names)) if (id !== "berry" && quantity(saved.bag?.[id],9)) state.bag[id] = saved.bag[id];
       for (const key of ["fruitAt","leafAt","bushAt"]) if (Number.isSafeInteger(saved[key]) && saved[key]>=0) state[key]=saved[key];
       state.fruit = Object.hasOwn(tastes, saved.fruit) ? saved.fruit : null;

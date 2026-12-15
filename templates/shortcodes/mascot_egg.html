@@ -66,6 +66,7 @@
           <button type="button" data-resume>{{ i18n::t(text="Resume", lang=locale, config=config) }}</button>
           <button type="button" data-page="album" aria-controls="clearing-page-album">{{ i18n::t(text="Album", lang=locale, config=config) }}</button>
           <button type="button" data-page="almanac" aria-controls="clearing-page-almanac">{{ i18n::t(text="Almanac", lang=locale, config=config) }}</button>
+          <button type="button" data-page="sound" aria-controls="clearing-page-sound">{{ i18n::t(text="Sound", lang=locale, config=config) }}</button>
           <button type="button" data-page="manual" aria-controls="clearing-page-manual">{{ i18n::t(text="Manual", lang=locale, config=config) }}</button>
           <button type="button" data-quit>{{ i18n::t(text="Quit game", lang=locale, config=config) }}</button>
         </nav>
@@ -73,7 +74,7 @@
           <section class="clearing__page clearing__codex" id="clearing-page-album" data-page="album" aria-labelledby="clearing-album-title">
             <h4 id="clearing-album-title" class="clearing__sr">{{ i18n::t(text="Album", lang=locale, config=config) }}</h4>
             <div class="clearing__shelves" role="tablist" aria-label="{{ i18n::t(text="Album", lang=locale, config=config) }}">
-              {% for shelf in ["Disguises", "Stickers", "Finds", "Thoughts"] %}<button type="button" role="tab" data-shelf="{{ shelf | lower }}" aria-selected="false">{{ i18n::t(text=shelf, lang=locale, config=config) }}<small></small></button>{% endfor %}
+              {% for shelf in ["Disguises", "Stickers", "Finds", "Thoughts", "Postcards"] %}<button type="button" role="tab" data-shelf="{{ shelf | lower }}" aria-selected="false">{{ i18n::t(text=shelf, lang=locale, config=config) }}<small></small></button>{% endfor %}
             </div>
             <p class="clearing__shelf-note"></p>
             <div class="clearing__shelf" role="tabpanel"></div>
@@ -94,6 +95,20 @@
             <label hidden>{{ i18n::t(text="Look around", lang=locale, config=config) }}<input type="range" min="0" max="100" data-look></label>
             <button type="button" data-now>{{ i18n::t(text="Return to now", lang=locale, config=config) }}</button>
           </section>
+          <section class="clearing__page clearing__sound" id="clearing-page-sound" data-page="sound" aria-labelledby="clearing-sound-title" hidden
+            data-score="{{ get_url(path='mascot/audio/straw-nest.mp3', cachebust=true) | safe }}"
+            data-wind="{{ get_url(path='mascot/audio/cedars.mp3', cachebust=true) | safe }}"
+            data-crickets="{{ get_url(path='mascot/audio/bell-crickets.mp3', cachebust=true) | safe }}"
+            data-paw="{{ get_url(path='mascot/audio/paw.wav', cachebust=true) | safe }}">
+            <h4 id="clearing-sound-title">{{ i18n::t(text="Sound", lang=locale, config=config) }}</h4>
+            <label><input type="checkbox" data-audio-enabled autocomplete="off"> {{ i18n::t(text="Clearing audio", lang=locale, config=config) }}</label>
+            <p class="clearing__page-note">{{ i18n::t(text="The music and woodland sounds loop while the clearing is open.", lang=locale, config=config) }}</p>
+            <fieldset disabled>
+              {% for label in ["Music", "Nature", "Footsteps and greetings"] %}<label>{{ i18n::t(text=label, lang=locale, config=config) }}<input type="range" min="0" max="100" data-volume="{{ loop.index0 }}"></label>{% endfor %}
+            </fieldset>
+            <p role="status" data-audio-error hidden>{{ i18n::t(text="Audio could not load. Try again.", lang=locale, config=config) }}</p>
+            <button type="button" data-audio-start hidden>{{ i18n::t(text="Tap to start audio", lang=locale, config=config) }}</button>
+          </section>
           <section class="clearing__page clearing__manual" id="clearing-page-manual" data-page="manual" aria-labelledby="clearing-manual-title" hidden>
             <h4 id="clearing-manual-title">{{ i18n::t(text="Manual", lang=locale, config=config) }}</h4>
             <h5>{{ i18n::t(text="The clearing", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="The tanuki lives in a hollow in the foothills. Its world keeps your time: the season, the hour and the weather are the real ones unless you change them in the almanac.", lang=locale, config=config) }}</p>
@@ -102,6 +117,7 @@
             <h5>{{ i18n::t(text="Leaves and disguises", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Pick up a fallen leaf and touch the tanuki to offer it. A small leaf brings back a shape it knows; a broad leaf is for one you have never seen. Name the disguise and it joins your album. The tanuki keeps wearing it until it changes again or settles down to sleep.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Foraging and friends", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Watch for falling fruit and drifting leaves. Chestnuts roll in, bamboo shoots break through the soil in spring, and little mushrooms come up in autumn. Once a find settles, you can pick it up. Listen to the rustling bush for a friend who might bring you a broad leaf.", lang=locale, config=config) }}</p>
             <p>{{ i18n::t(text="Most rustles come from the crow, tree frog, field mouse or moth. Once in a while a visitor comes from farther away.", lang=locale, config=config) }}</p>
+            <p>{{ i18n::t(text="After a chat, look in the bush for a postcard from your friend.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Stickers", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Stickers come with the real season, hour and weather, so leave the almanac on Automatic. Come back at dawn, in the rain, on a snowy day or under a bright moon to fill the page.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Thoughts", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Tap or stroke the tanuki on the head. It shares thoughts in its own time. In the robot disguise it answers every tap. The album keeps the thoughts you hear and the moods you see.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Saving", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="The clearing saves itself on this device, and works offline once it has loaded. Press Escape or the menu button to pause; quit from this menu.", lang=locale, config=config) }}</p>
@@ -121,4 +137,5 @@
 <script src="{{ get_url(path='mascot/landscape.js', cachebust=true) | safe }}" defer></script>
 <script src="{{ get_url(path='mascot/save.js', cachebust=true) | safe }}" defer></script>
 <script src="{{ get_url(path='mascot/field.js', cachebust=true) | safe }}" defer></script>
+<script src="{{ get_url(path='mascot/audio.js', cachebust=true) | safe }}" defer></script>
 <script src="{{ get_url(path='mascot/clearing.js', cachebust=true) | safe }}" defer></script>

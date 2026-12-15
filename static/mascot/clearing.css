@@ -215,6 +215,14 @@ dialog.clearing {
   border-radius: .35rem; -webkit-tap-highlight-color: transparent;
 }
 .clearing__spot:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+.clearing__room:not([data-friend]) [data-postcard]::before {
+  --u: var(--field-pixel);
+  content: ""; position: absolute; bottom: calc(5 * var(--u)); width: calc(12 * var(--u)); height: calc(8 * var(--u));
+  background: linear-gradient(#b26042 0 0) 90% 20% / 25% 35%, linear-gradient(#858369 0 0) 23% 53% / 36% 12.5%,
+    linear-gradient(#858369 0 0) 20% 76% / 28% 12.5%, #fff2ce;
+  background-repeat: no-repeat; box-shadow: var(--u) var(--u) #605641;
+  filter: brightness(var(--daylight, 1)); pointer-events: none;
+}
 
 .clearing__spot::after {
   content: attr(data-label); position: absolute; bottom: calc(100% + .25rem); width: max-content;
@@ -272,7 +280,7 @@ dialog.clearing {
   text-underline-offset: .14em; font: 400 var(--dialogue-small)/1.15 var(--dialogue-type);
 }
 /* Offline, only the clearing works: the links to other pages are hidden until the connection is back. */
-.clearing[data-offline] .clearing__speech a, .clearing[data-offline] .clearing__reading { display: none; }
+.clearing[data-offline] :is(.clearing__speech a, .clearing__reading, .clearing__postcard a) { display: none; }
 .clearing a[target="_blank"]::after {
   content: "\00a0↗" / "";
   font: bold .9em/1 system-ui, sans-serif;
@@ -446,6 +454,25 @@ dialog.clearing {
 .clearing__friend[data-friend="python"] { --portrait: 33; }
 .clearing__friend[data-friend="puffy"] { --portrait: 37; }
 .clearing__friend[data-friend="tux"] { --portrait: 41; }
+.clearing__shelf[data-shelf="postcards"] { display: grid; gap: .7rem; }
+.clearing__postcard {
+  padding: .75rem 1rem; color: #423e33; background: #fff8df;
+  border: 2px solid #c5b998; border-inline-start: 5px solid #6d8777; box-shadow: 2px 2px #dcd1b8;
+  overflow-wrap: anywhere;
+}
+.clearing__postcard .clearing__friend { float: right; margin: 0 0 .4rem .65rem; background-color: #d6dfc8; border: 3px dashed #fff8df; }
+.clearing .clearing__postcard h5 { margin: 0 0 .45rem; color: #425b4c; }
+.clearing__postcard p { font: 400 1.25rem/1.25 var(--dialogue-type); }
+.clearing .clearing__signature { margin-block: .55rem .25rem; }
+.clearing__postcard a { color: #395c4e; font-size: 1.1rem; text-decoration: underline; }
+.clearing__sound fieldset { display: grid; gap: .3rem; margin: 0; padding: 0; border: 0; }
+.clearing__sound fieldset:disabled { opacity: .55; }
+.clearing__sound label { display: flex; align-items: center; gap: .65rem; min-height: 44px; }
+.clearing__sound fieldset label { justify-content: space-between; }
+.clearing__sound input { accent-color: #49634b; }
+.clearing__sound input[type="range"] { width: 42%; }
+.clearing__sound input[type="checkbox"] { width: 1.3rem; height: 1.3rem; }
+.clearing .clearing__sound button { align-self: start; color: var(--ink); background: var(--slot); }
 /* A die-cut sticker: stepped corners, a white margin, and the colour of the moment it remembers. */
 .clearing__sticker {
   display: grid; place-items: center; width: 3.25rem; height: 3.25rem; box-sizing: border-box;

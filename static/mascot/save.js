@@ -35,7 +35,7 @@
   // The album only grows: shelves are unions, and a sticker keeps the first day it was found.
   function album(a, b) {
     const result = {};
-    for (const shelf of ["items", "friends", "thoughts", "moods"]) {
+    for (const shelf of ["items", "friends", "thoughts", "moods", "postcards"]) {
       const list = [a?.[shelf], b?.[shelf]].flatMap((v) => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []));
       result[shelf] = [...new Set(list)];
     }
