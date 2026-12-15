@@ -211,7 +211,7 @@ window.RaskellLandscape = function (room) {
     }
   }
 
-  function prepare(now) {
+  const prepare = now => {
     const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
     const hour = now.getHours() + now.getMinutes() / 60;
     const yearDay = day - Date.UTC(now.getFullYear(), 0, 1) / 86400000;
@@ -277,6 +277,7 @@ window.RaskellLandscape = function (room) {
       sunset,
     };
     room.querySelector(".clearing__conditions").textContent = [season, period, weather].map(T).join(" · ");
+    this.onConditions?.(scene);
     room.style.setProperty("--daylight", Math.min(1, 0.69 + 0.34 * tones[7]).toFixed(2));
     if (!atlas.naturalWidth || !land) return;
     land.clearRect(0, 0, terrain.width, terrain.height);
@@ -296,7 +297,7 @@ window.RaskellLandscape = function (room) {
     }
     grade(land, tones, weather);
     if (objects.naturalWidth) grade(ink, tones, weather);
-  }
+  };
   function grade(context, tones, weather) {
     const frame = context.getImageData(0, 0, context.canvas.width, context.canvas.height);
     const shade = weather === "Light rain" ? 0.86 : weather === "Mist" ? 0.92 : 1;

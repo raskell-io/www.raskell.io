@@ -18,6 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const room = dialog.querySelector(".clearing__room");
   const world = new window.RaskellLandscape(room);
+  const sound = new window.RaskellClearingAudio(dialog);
+  world.onConditions = sound.conditions;
   const almanac = room.querySelector(".clearing__almanac");
   const animal = dialog.querySelector(".clearing__animal");
   const scene = animal.parentElement;
@@ -29,6 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const hint = control("hint"), back = control("back");
   const menu = room.querySelector(".clearing__menu");
   const menuButton = room.querySelector(".clearing__menu-button");
+  let menuOpener = menuButton;
   const news = menuButton.querySelector(".clearing__news");
   const shelfTabs = Array.from(menu.querySelectorAll("[data-shelf]"));
   const shelf = menu.querySelector(".clearing__shelf");
@@ -56,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let ownsFullscreen = false, restoring = false, saveQueued = false;
   let currentShelf = "disguises", watch = 0;
   // The album: what was found, heard and seen. It only grows, and it is kept in the visit save.
-  const codex = { items: new Set(), friends: new Set(), thoughts: new Set(), moods: new Set(), stickers: {} };
+  const codex = { items: new Set(), friends: new Set(), thoughts: new Set(), moods: new Set(), postcards: new Set(), stickers: {} };
   const moods = {
     heart: "Fond", spark: "Inspired", wonder: "Curious", sleep: "Sleepy", steam: "Simmering", glow: "Brave",
     drop: "Sociable", still: "Patient", breeze: "Restless", page: "Bookish", wink: "Sly", gear: "Methodical"
@@ -88,7 +91,13 @@ document.addEventListener("DOMContentLoaded", () => {
     currentForm: () => actor.wornForm,
     whenAwake, meet, farewell, busy: () => travelling,
     berries: () => berries, addBerries(n) { berries += n; saveSupplies(); },
-    heard, collect, wander, creditNap
+    heard, collect, wander, creditNap,
+    hasPostcard: friend => codex.postcards.has(friend),
+    readPostcard(friend, opener) {
+      currentShelf = "postcards";
+      openMenu("album", opener);
+      shelf.querySelector(`[data-key="${friend}"]`).focus();
+    }
   });
   const { names: itemNames, friends: guests, thoughts: musings, voices } = field.catalogue;
   const said = voice => [...voice.clues, ...voice.lines.map(([line]) => line)];
@@ -211,6 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const totals = {
+    postcards: () => [codex.postcards.size, Object.keys(guests).length],
     disguises: () => [found.size, Object.keys(forms).length],
     stickers: () => [Object.keys(codex.stickers).filter(id => stickers.some(s => s.id === id)).length, stickers.length],
     finds: () => [codex.items.size + codex.friends.size, Object.keys(itemNames).length + Object.keys(guests).length],
@@ -266,6 +276,29 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         return slot(!!day, T(s.name), day ? T("Found on {date}").replace("{date}", longDate(day)) : T(s.hint), picture, { key: s.id });
       }), "clearing__grid--stickers"));
+    } else if (name === "postcards") {
+      shelfNote.textContent = T(codex.postcards.size ? "For Tanuki, at the straw nest" : "After a chat, look in the bush for a postcard from your friend.");
+      for (const id of [...codex.postcards].reverse()) {
+        const { name, postcard } = guests[id];
+        const card = document.createElement("article");
+        card.className = "clearing__postcard";
+        card.tabIndex = -1;
+        card.dataset.key = id;
+        const stamp = document.createElement("i");
+        stamp.className = "clearing__friend";
+        stamp.dataset.friend = id;
+        stamp.setAttribute("aria-hidden", "true");
+        const title = heading(T(postcard.place)), body = document.createElement("p");
+        title.id = "postcard-" + id;
+        card.setAttribute("aria-labelledby", title.id);
+        body.textContent = T(postcard.text);
+        const signature = document.createElement("p"), link = document.createElement("a");
+        signature.className = "clearing__signature";
+        signature.textContent = T(name);
+        field.linkTo(link, postcard.note);
+        card.append(stamp, title, body, signature, link);
+        shelf.append(card);
+      }
     } else if (name === "finds") {
       shelfNote.textContent = T("Food and leaves you picked up, and friends who came to visit.");
       shelf.append(heading(T("Pouch finds")), list(Object.entries(itemNames).map(([id, label]) =>
@@ -351,7 +384,11 @@ document.addEventListener("DOMContentLoaded", () => {
     scene.style.setProperty("--trail", trail);
   }
   world.onLayout = () => { if (landmark) placeOnTrail(landmark); };
-  actor.onStride = (distance, length) => placeOnTrail(strideFrom + Math.round((strideTo - strideFrom) * distance / length));
+  actor.onStride = (distance, length) => {
+    const position = strideFrom + Math.round((strideTo - strideFrom) * distance / length);
+    if (position !== trail && (distance === 3 || distance === 7)) sound.step();
+    placeOnTrail(position);
+  };
 
   function face(right) {
     actor.facingRight = right;
@@ -689,10 +726,11 @@ document.addEventListener("DOMContentLoaded", () => {
       greet();
       showChat(true);
       room.querySelector("[data-reply]").focus({ preventScroll: true });
+      sound.greet(friend);
     });
   }
 
-  function farewell(focus) {
+  function farewell(focus, postcard) {
     journey(async () => {
       showChat(false);
       setActivity("care");
@@ -708,6 +746,7 @@ document.addEventListener("DOMContentLoaded", () => {
       await walkTo(homeTrail);
       actor.lastActive = performance.now();
       actor.play("idle");
+      if (postcard) showMessage(T("Your friend left a postcard in the bush."));
       focus.focus({ preventScroll: true });
     });
   }
@@ -728,7 +767,7 @@ document.addEventListener("DOMContentLoaded", () => {
         items: items.map(id), missed: items.filter(b => b.disabled).map(id), hinted: hint.hidden,
         lang: document.documentElement.lang, messages: Array.from(messages.children, p => p.textContent),
         almanac: Array.from(almanac.querySelectorAll("select"), select => select.value),
-        codex: { items: [...codex.items], friends: [...codex.friends], thoughts: [...codex.thoughts], moods: [...codex.moods], stickers: { ...codex.stickers } }
+        codex: { items: [...codex.items], friends: [...codex.friends], thoughts: [...codex.thoughts], moods: [...codex.moods], postcards: [...codex.postcards], stickers: { ...codex.stickers } }
       });
     });
   }
@@ -798,6 +837,7 @@ document.addEventListener("DOMContentLoaded", () => {
     face(false);
     setActivity("care");
     dialog.showModal();
+    sound.open(native);
     document.documentElement.classList.add("clearing-open");
     if (native && !document.fullscreenElement && document.documentElement.requestFullscreen) {
       document.documentElement.requestFullscreen().then(() => {
@@ -818,6 +858,8 @@ document.addEventListener("DOMContentLoaded", () => {
       for (const id of saved.found || []) if (Object.hasOwn(forms,id)) found.add(id);
       lastForm = saved.lastForm;
       const shelves = saved.codex || {};
+      for (const id of Array.isArray(shelves.postcards) ? shelves.postcards : [])
+        if (Object.hasOwn(guests, id)) codex.postcards.add(id);
       for (const kind of ["items", "friends", "thoughts", "moods"])
         for (const id of Array.isArray(shelves[kind]) ? shelves[kind] : []) if (typeof id === "string") codex[kind].add(id);
       for (const [id, day] of Object.entries(shelves.stickers || {}))
@@ -847,9 +889,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // The paused menu: resume, the album, the almanac, the manual, and the only way out of the game.
-  function openMenu(page = "album") {
+  function openMenu(page = "album", opener = menuButton) {
     if (!menu.hidden || !dialog.open) return;
     actor.pause();
+    menuOpener = opener;
     for (const panel of headerPanels) panel.open = false;
     menu.hidden = false;
     room.toggleAttribute("data-menu", true);
@@ -867,7 +910,7 @@ document.addEventListener("DOMContentLoaded", () => {
     menuButton.setAttribute("aria-expanded", "false");
     for (const el of behind) el.inert = restoring && el.matches(".clearing__scene, .clearing__controls");
     actor.resume();
-    if (focus) menuButton.focus();
+    if (focus) menuOpener.focus();
   }
   function showPage(page) {
     for (const section of menu.querySelectorAll(".clearing__page")) section.hidden = section.dataset.page !== page;
@@ -1019,6 +1062,7 @@ document.addEventListener("DOMContentLoaded", () => {
     actor.stop();
     closeMenu(false);
     world.stop();
+    sound.close();
     field.close();
     document.documentElement.classList.remove("clearing-open");
     if (ownsFullscreen) leaveNative();
