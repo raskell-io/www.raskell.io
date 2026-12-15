@@ -38,6 +38,7 @@ async function prepare({ resources = [], required = [], manifest }) {
     "forage.png",
     "field-items.png",
     "trail-food.png",
+    "scenery.png",
     "trail-sprites.png",
     "paths.png",
     "foldout-paper.png",

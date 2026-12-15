@@ -12,7 +12,7 @@ window.RaskellField = function (room, game) {
   const chat = room.querySelector(".clearing__chat");
   const replies = chat.querySelector(".clearing__replies");
   const spots = Object.fromEntries(Array.from(habitat.children, el => [el.dataset.spot, el]));
-  const { places, foods } = window.RaskellTrails;
+  const { places, foods, discoveries } = window.RaskellTrails;
   const names = {
     berry: "Berry", plum: "Plum", persimmon: "Persimmon", yuzu: "Yuzu",
     apple: "Apple", pear: "Pear", chestnut: "Chestnut", bamboo: "Bamboo shoot", mushroom: "Forest mushroom",
@@ -332,7 +332,8 @@ window.RaskellField = function (room, game) {
     const choices = pool.filter(id => id !== previous);
     return choices[between(0, choices.length - 1)];
   }
-  const emptyGround = { fruit: null, leaf: null, fruitAt: 0, leafAt: 0, fruitLandsAt: 0, leafLandsAt: 0, fruitPlace: 1, leafPlace: 1, bushAt: 0, nextFriend: null, postcard: null };
+  const emptyGround = { fruit: null, leaf: null, fruitAt: 0, leafAt: 0, fruitLandsAt: 0, leafLandsAt: 0, fruitPlace: 1, leafPlace: 1, bushAt: 0, nextFriend: null, postcard: null,
+    specialtyReady: false, refillAt: 0, wetUntil: 0 };
   const fresh = () => ({ ...emptyGround, place: "home", grounds: {}, bag: {}, memories: {}, talked: {}, visit: null, ferry: "home", button: null, lastFriend: null });
   const quantity = (n, limit) => Number.isInteger(n) && n >= 0 && n <= limit;
   let state = fresh(), held = null, timer, landingTimer, active = false;
@@ -357,6 +358,7 @@ window.RaskellField = function (room, game) {
     mark.setAttribute("aria-hidden", String(Boolean(line)));
     if (!line) mark.setAttribute("aria-label", T(icon === "sleep" ? "Sleepy" : "Contented"));
     speech.querySelector("span").textContent = line ? T(line) : "";
+    speech.parentElement.toggleAttribute("data-has-text", Boolean(line));
     linkTo(speech.querySelector("a"), note);
     speech.dataset.kind = thinking || !line ? "thought" : "speech";
     speech.hidden = false;
@@ -447,6 +449,15 @@ window.RaskellField = function (room, game) {
     describe(spots.bush, T(state.postcard ? "Read the postcard in the bush" : ready ? "Investigate the rustling bush" : "Listen to the bush"));
     describe(spots.bed, T(room.hasAttribute("data-resting") ? "Wake up" : "Rest in the straw nest"));
     describe(spots.sign, T("Follow the signpost"));
+    const local = discoveries[state.place];
+    // Set the position on the painted element so a restored visit draws the right frame immediately.
+    for (const [i, slot] of ["scenery", "counter"].entries()) {
+      spots[slot].querySelector(".clearing__prop").style.backgroundPositionY = ((2 * local.row + i) * 100 / 23) + "%";
+    }
+    describe(spots.scenery, T(local.play));
+    describe(spots.counter, state.specialtyReady ? T("Pick up {item}").replace("{item}", T(names[local.food])) : T(local.inspect));
+    spots.counter.toggleAttribute("data-ready-to-pick", state.specialtyReady);
+    spots.counter.querySelector("i").dataset.icon = local.food;
     drawLandmark();
     drawPouch();
   }
@@ -461,6 +472,7 @@ window.RaskellField = function (room, game) {
   function foodInSeason() {
     const { season, weather, dark } = game.conditions();
     const [first, second] = places[state.place].harvest;
+    if (Math.random() < .28) return places[state.place].harvest.at(-1);
     if (state.place === "lake") return weather === "Light rain" || weather === "Sunshower" || Math.random() < .38 ? first : second;
     if (state.place === "shore") return weather === "Breezy" || Math.random() < .55 ? first : second;
     if (state.place === "town") return weather === "Snow" || Math.random() < .55 ? first : second;
@@ -570,6 +582,38 @@ window.RaskellField = function (room, game) {
     drawField();
     remember();
   }
+  function touchScenery(slot) {
+    const local = discoveries[state.place], now = Date.now(), playing = slot === "scenery";
+    const prop = spots[slot].querySelector(".clearing__prop");
+    for (const previous of prop.getAnimations()) previous.cancel();
+    // Four hand-drawn poses share a row. Reduced motion holds the changed pose briefly.
+    const poses = (reducedMotion.matches ? [3, 3] : [0, 1, 2, 3, 2, 1, 0])
+      .map(frame => ({ backgroundPositionX: (frame * 100 / 3) + "%", easing: "steps(1, end)" }));
+    prop.animate(poses, { duration: reducedMotion.matches ? 550 : 1450 });
+    game.effect(local.sounds[playing ? 0 : 1]);
+    if (playing) {
+      const sky = game.conditions();
+      const rainy = ["Light rain", "Sunshower"].includes(sky.weather);
+      if (now >= state.refillAt && (!local.outing || game.hasOuting(local.outing)) &&
+          (!local.periods || local.periods.includes(sky.period)) && (!local.afterRain || rainy || now < state.wetUntil)) {
+        state.specialtyReady = true;
+      }
+      message(T(local.response));
+    } else if (state.specialtyReady) {
+      if (count(local.food) >= 9) return message(T("Make room in your pouch first."));
+      change(local.food, 1);
+      held = local.food;
+      game.collect("items", held);
+      state.specialtyReady = false;
+      state.refillAt = now + 120000;
+      message(T("Picked up {item}. Touch the tanuki to offer it.").replace("{item}", T(names[held])));
+      animal.focus({ preventScroll: true });
+    } else {
+      message(T(now < state.refillAt ? "Another helping will be ready in a little while." : local.clue));
+    }
+    drawField();
+    remember();
+  }
   function encounter() {
     game.effect("bush");
     game.shakeBush();
@@ -628,7 +672,8 @@ window.RaskellField = function (room, game) {
       gecko: "The gecko eats upside down. Every crumb lands neatly on the picnic leaf.",
       cat: "The cat nudges the bigger piece toward you with one paw."
     };
-    const specials = { menu: "Choose a snack to put on the leaf.", snack: picnicLines[friend] || "Your friend breaks the snack in two and leaves you the piece with the best crunch.",
+    const local = discoveries[state.place];
+    const specials = { clue: local.clue, menu: "Choose a snack to put on the leaf.", snack: picnicLines[friend] || "Your friend breaks the snack in two and leaves you the piece with the best crunch.",
       carried: "The crow drops a brass button into your paw. A loop of grey thread still hangs from it.",
       returned: "The mouse slips the button through its coat. The blade of grass holding it shut can go back to being a belt." };
     chat.querySelector(".clearing__dialogue").textContent = T(specials[visit.show] || (reply === null ? greeting : guest.topics[reply][1]));
@@ -639,6 +684,7 @@ window.RaskellField = function (room, game) {
       replyButton("Fold the picnic leaf", "fold");
     } else {
       if (reply === null) for (const index of visit.offer) replyButton(guest.topics[index][0], index);
+      if (friend === local.friend && visit.show !== "clue") replyButton("Ask about the local specialty", "clue");
       if (!visit.snack && Object.keys(tastes).some(id => count(id))) replyButton("Spread a picnic leaf", "picnic");
       if (friend === "crow" && !state.button) replyButton("Take the brass button", "button");
       if (friend === "mouse" && state.button === "carried") replyButton("Return the brass button", "button");
@@ -651,7 +697,7 @@ window.RaskellField = function (room, game) {
   function leaveVisit() {
     if (game.busy() || !state.visit) return;
     const { friend, reply } = state.visit;
-    if (reply !== null && !game.hasPostcard(friend)) state.postcard = friend;
+    if ((reply !== null || state.visit.heardClue) && !game.hasPostcard(friend)) state.postcard = friend;
     game.replySound(friend);
     state.visit = null;
     delete room.dataset.picnic;
@@ -665,6 +711,12 @@ window.RaskellField = function (room, game) {
     if (!button || !visit || game.busy() || room.dataset.activity !== "visit") return;
     const choice = button.dataset.reply;
     if (choice === "bye") return leaveVisit();
+    if (choice === "clue" && visit.friend === discoveries[state.place].friend) {
+      visit.show = "clue"; visit.heardClue = true;
+      game.replySound(visit.friend);
+      paintVisit(); replies.firstElementChild.focus(); remember();
+      return;
+    }
     if (["picnic", "fold", "button"].includes(choice) || choice.startsWith("eat-")) {
       if (choice === "picnic" && !visit.snack) visit.show = "menu";
       else if (choice === "fold") visit.show = null;
@@ -707,6 +759,7 @@ window.RaskellField = function (room, game) {
     const slot = event.target.closest("[data-spot]")?.dataset.spot;
     if (!slot || game.busy() || room.dataset.activity !== "care") return;
     if (slot === "sign") game.openPaths(spots.sign);
+    else if (slot === "scenery" || slot === "counter") touchScenery(slot);
     else if (slot === "landmark") inspectLandmark();
     else if (slot === "bush") encounter();
     else if (slot === "bed") { held = null; game.rest(); drawField(); }
@@ -766,8 +819,15 @@ window.RaskellField = function (room, game) {
     if (mode !== "care") held = null;
     drawPouch();
   };
-  this.conditionsChanged = drawLandmark;
+  this.conditionsChanged = () => {
+    if (active && state.place === "bus" && ["Light rain", "Sunshower"].includes(game.conditions().weather)) {
+      state.wetUntil = Date.now() + 180000;
+      remember();
+    }
+    drawLandmark();
+  };
   this.moveTo = place => {
+    for (const prop of habitat.querySelectorAll(".clearing__prop")) for (const anim of prop.getAnimations()) anim.cancel();
     state.grounds[state.place] = Object.fromEntries(Object.keys(emptyGround).map(k => [k, state[k]]));
     Object.assign(state, state.grounds[place] || emptyGround);
     delete state.grounds[place];
@@ -787,7 +847,8 @@ window.RaskellField = function (room, game) {
     const ground = { ...emptyGround };
     if (!saved) return ground;
     if (neighbours.includes(saved.postcard) && !game.hasPostcard(saved.postcard)) ground.postcard = saved.postcard;
-    for (const key of ["fruitAt", "leafAt", "bushAt"])
+    ground.specialtyReady = saved.specialtyReady === true;
+    for (const key of ["fruitAt", "leafAt", "bushAt", "refillAt", "wetUntil"])
       if (Number.isSafeInteger(saved[key]) && saved[key] >= 0) ground[key] = saved[key];
     ground.fruit = places[place].harvest.includes(saved.fruit) ? saved.fruit : null;
     if (saved.fruit && !ground.fruit) ground.fruitAt = 0;
@@ -831,7 +892,7 @@ window.RaskellField = function (room, game) {
         const offer = Array.isArray(v.offer) && v.offer.length === 2 && v.offer.every(n => n !== null && topic(v.friend, n)) ? v.offer : [0, 1];
         if (v.reply === null || offer.includes(v.reply)) state.visit = { friend: v.friend, reply: v.reply, last: v.last, offer,
           snack: Object.hasOwn(tastes, v.snack) ? v.snack : null,
-          show: ["carried", "returned", "snack", "menu"].includes(v.show) ? v.show : null };
+          heardClue: v.heardClue === true, show: ["carried", "returned", "snack", "menu", "clue"].includes(v.show) ? v.show : null };
       } else if (saved.debate) {
         // A visitor already on the old path stays for a friendly conversation.
         state.visit = { friend: "moth", reply: null, last: null, offer: [0, 1] };
@@ -843,6 +904,7 @@ window.RaskellField = function (room, game) {
     game.setPlace(state.place);
     if (!state.nextFriend || state.nextFriend === state.visit?.friend) state.nextFriend = drawFriend(state.visit?.friend);
     active = true;
+    this.conditionsChanged();
     speech.hidden = true;
     nextThought = Date.now() + 18000;
     drawField();

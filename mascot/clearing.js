@@ -321,6 +321,12 @@ document.addEventListener("DOMContentLoaded", () => {
         card.append(stamp, title, body, signature, link);
         const destination = Object.keys(places).find(key => places[key].locals.includes(id));
         if (destination) {
+          const local = window.RaskellTrails.discoveries[destination];
+          if (local.friend === id) {
+            const clue = document.createElement("p");
+            clue.textContent = T(local.clue);
+            signature.before(clue);
+          }
           const guide = document.createElement("button");
           guide.type = "button";
           guide.dataset.guideDestination = destination;
@@ -414,6 +420,7 @@ document.addEventListener("DOMContentLoaded", () => {
     landmark = typeof position === "string" ? position : null;
     trail = landmark ? world.trailAt(landmark) : position;
     scene.style.setProperty("--trail", trail);
+    scene.toggleAttribute("data-trail-left", trail < 0);
   }
   world.onLayout = () => { if (landmark) placeOnTrail(landmark); };
   function face(right) {
@@ -669,7 +676,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function feed(id) {
     setSleeping(false);
     actor.lastActive = performance.now();
-    sound.effect(["mote", "pudding", "kumquat"].includes(id) ? "sip" : "bite");
+    sound.effect(["mote", "pudding", "kumquat", "lotusjelly", "sesamesoup", "malabi", "chirimoya"].includes(id) ? "sip" : "bite");
     actor.play(id === "berry" ? "feed" : "feed-" + id);
     if (!actor.data) actor.load();
     energy = Math.min(capacity, energy + 1);
