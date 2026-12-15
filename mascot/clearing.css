@@ -705,3 +705,21 @@ dialog.clearing {
   .clearing__menu-window { min-height: 0; height: 100%; }
   .clearing__menu-head { padding-block: 0 .3rem; }
 }
+@media (max-width: 42rem), (max-height: 30rem) and (orientation: landscape) {
+  .footpath-guide { --card-gap: .45rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); }
+  .footpath-guide details { border: 0; overflow-wrap: anywhere; }
+  .footpath-guide summary {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; align-items: start; gap: .2rem;
+    padding: .35rem; border: 2px solid var(--slot-edge); background: var(--slot); font: inherit; line-height: 1.1;
+  }
+  .footpath-guide summary i { height: auto; }
+  .footpath-guide details[open] > summary { border-color: #6f8a63; }
+  .footpath-guide dl { grid-template-columns: minmax(0, 1fr); }
+  /* In browsers that can lay out the contents of details, both cards share one row above the open description. */
+  @supports (grid-template-rows: subgrid) and selector(::details-content) {
+    .footpath-guide details { display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+    .footpath-guide details > div { margin-inline-end: calc(-100% - var(--card-gap)); }
+    .footpath-guide details:nth-child(even) > div { margin-inline: calc(-100% - var(--card-gap)) 0; }
+    .footpath-guide dl { grid-template-columns: fit-content(40%) minmax(0, 1fr); }
+  }
+}
