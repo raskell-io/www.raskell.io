@@ -59,6 +59,9 @@
     if (D.menu) { var h = document.createElement("p"); h.className = "companion__menu-head"; h.textContent = D.menu; menu.appendChild(h); }
     (D.tips || []).forEach(function (t) { menu.appendChild(item(t.k, t.t, t.href)); });
     var play = item("play", root.dataset.playLabel, root.dataset.playUrl);
+    play.insertAdjacentHTML("afterbegin", '<svg class="kicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M7 6h10c2 0 3.3 1.4 3.7 3.6l1.2 6.2c.5 2.8-2 4-4 2l-2.4-2.4h-7l-2.4 2.4c-2 2-4.5.8-4-2l1.2-6.2C3.7 7.4 5 6 7 6Z" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+      '<path d="M7.5 9v4m-2-2h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><circle cx="15.5" cy="12" r="1.1"/><circle cx="18" cy="9.5" r="1.1"/></g></svg>');
     play.addEventListener("click", close);
     menu.appendChild(play);
     var s = item("search", D.search || "Search", btn.getAttribute("href"));
