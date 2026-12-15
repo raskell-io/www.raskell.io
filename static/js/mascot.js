@@ -42,7 +42,7 @@
       this.render = this.render.bind(this);
       document.addEventListener("visibilitychange", this.render);
       motion.addEventListener("change", () => {
-        if (this.onEnd) this.render();
+        if (this.onEnd || this.mode === "walk") this.render();
         else if (this.wornForm) this.play("idle");
         else if (this.changing && (motion.matches || this.holdDisguise)) this.play("costume");
         else if (this.asleep) this.play("sleep");
@@ -90,12 +90,15 @@
       this.pausedAt = null;
       this.onEnd = this.onProgress = null;
       clearTimeout(this.timer);
+      cancelAnimationFrame(this.walkFrame);
     }
 
     pause() {
       if (this.pausedAt != null) return;
       this.pausedAt = performance.now();
+      this.walkAt = null;
       clearTimeout(this.timer);
+      cancelAnimationFrame(this.walkFrame);
     }
 
     resume() {
@@ -112,6 +115,7 @@
 
     play(mode, onEnd, onProgress) {
       this.mode = mode;
+      this.walkAt = null;
       this.onEnd = onEnd;
       this.onProgress = onProgress;
       this.since = this.pausedAt ?? performance.now();
@@ -181,7 +185,11 @@
 
     render() {
       clearTimeout(this.timer);
-      if (!this.enabled || this.pausedAt != null || !this.visible || document.hidden || !this.data) return;
+      cancelAnimationFrame(this.walkFrame);
+      if (!this.enabled || this.pausedAt != null || !this.visible || document.hidden || !this.data) {
+        this.walkAt = null;
+        return;
+      }
       const now = performance.now();
       const elapsed = now - this.since;
       const form = this.data.forms[this.formIndex];
@@ -189,6 +197,18 @@
       const outfit = this.wornForm && !this.changing ? this.data.clips["costume-" + this.wornForm] : null;
       const clip = outfit && this.mode === "idle" ? outfit : this.data.clips[name];
       const duration = clip?.ms.reduce((sum, ms) => sum + ms, 0);
+
+      // Move between sprite poses on the display clock. Distance also determines which paw is planted.
+      if (this.mode === "walk" && this.advanceWalk) {
+        const elapsedMs = this.walkAt == null ? 0 : Math.min(now - this.walkAt, 64);
+        this.walkAt = now;
+        const phase = this.advanceWalk(elapsedMs, motion.matches);
+        if (phase == null) return this.play("idle");
+        const pose = outfit || clip;
+        this.draw(pose.sheet, pose.frames[Math.floor(phase * pose.frames.length)]);
+        this.walkFrame = requestAnimationFrame(this.render);
+        return;
+      }
 
       // Scripted one-shots hand control back on their last frame, including a motion preference change.
       if (this.onEnd) {
@@ -258,7 +278,6 @@
         index++;
       }
       this.head = clip.heads ? clip.heads[index] : 4;
-      if (clip.travel) this.onStride?.(clip.travel[index], clip.travel.at(-1));
       const pose = outfit || clip;
       this.draw(pose.sheet, pose.frames[Math.floor(index * pose.frames.length / clip.frames.length)]);
       let delay = clip.ms[index] - offset;
