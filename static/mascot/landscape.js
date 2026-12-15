@@ -11,6 +11,7 @@ window.RaskellLandscape = function (room) {
   const air = skyWeather.getContext("2d");
   const objects = new Image();
   const paths = new Image(), trailSprites = new Image();
+  const detailAtlas = new Image();
   const { places } = window.RaskellTrails;
   let place = "home", crossing = null, inspectedAt = 0;
   let shookUntil = 0, wasRustling = false;
@@ -18,6 +19,7 @@ window.RaskellLandscape = function (room) {
   sprites.height = 32;
   const ink = sprites.getContext("2d", { willReadFrequently: true });
   const spots = Object.fromEntries(Array.from(stage.querySelectorAll("[data-spot]"), el => [el.dataset.spot, el]));
+  const scenery = new window.RaskellScenery(detailAtlas, spots, grade);
   const itemTiles = { berry: 4, plum: 5, persimmon: 6, yuzu: 7, leaf: 8, broad: 9,
     apple: 45, pear: 46, chestnut: 47, bamboo: 48, mushroom: 49,
     loquat: 62, lotus: 63, lime: 64, pineapple: 65, cracker: 66, potato: 67, roast: 68, crumb: 69,
@@ -126,10 +128,23 @@ window.RaskellLandscape = function (room) {
   function showView(fraction) {
     // The ridge may occupy only part of the canvas. Stop at its painted edges.
     const crop = camera.left + fraction * camera.travel;
-    stage.style.setProperty("--scenery-pan", (camera.travel ? (camera.home - fraction) * 9 : 0) + "%");
     canvas.parentElement.style.setProperty("--camera-x", (camera.overflow ? 100 * crop / camera.overflow : 50) + "%");
     look.value = Math.round(100 * fraction);
+    // The touch targets follow the same crop and perspective as the painted detail.
+    scenery.layout(place).forEach(([x, y, w, h], i) => {
+      const el = i === 0 ? spots.scenery : spots.counter;
+      const cx = camera.originX + x * camera.pixel - crop;
+      Object.assign(el.style, { left: cx + "px", top: camera.originY + y * camera.pixel + "px",
+        width: Math.max(44, w * camera.pixel) + "px", height: Math.max(44, h * camera.pixel) + "px" });
+    });
   }
+  stage.addEventListener("focusin", event => {
+    const i = [spots.scenery, spots.counter].indexOf(event.target);
+    if (i < 0 || !camera?.travel || !event.target.matches(":focus-visible")) return;
+    const x = camera.originX + scenery.layout(place)[i][0] * camera.pixel - camera.left;
+    const onScreen = x - (viewpoint ?? camera.home) * camera.travel;
+    if (onScreen < 22 || onScreen > camera.width - 22) turnTo((x - camera.width / 2) / camera.travel);
+  });
   function turnTo(fraction) {
     viewpoint = Math.max(0, Math.min(1, fraction));
     showView(viewpoint);
@@ -204,15 +219,26 @@ window.RaskellLandscape = function (room) {
       (feet - pathRow * unit) / (67 * scale)));
     const ridgeX = (1 - distance) * canvas.width * home;
     const overflow = Math.max(0, canvas.width * scale - view.width);
-    const travel = canvas.width * scale * distance - view.width;
-    camera = { home, left: ridgeX * scale, overflow, travel: travel > 1 ? travel : 0 };
+    const perspective = place === "home" ? distance : 1;
+    const left = place === "home" ? ridgeX * scale : 0;
+    const travel = Math.max(0, canvas.width * scale * perspective - view.width);
+    const backdropTop = Math.round((feet - (pathRow - 7) * unit + .54 * (canvas.height * scale - view.height)) / scale) - 84;
+    const pixel = perspective * scale;
+    const originXInStage = view.left - stageBox.left + left;
+    const detailOriginY = view.top - stageBox.top - .54 * (canvas.height * scale - view.height) +
+      (place === "home" ? 0 : backdropTop * scale);
+    // Keep both interactions in the opening view on narrow screens, whenever they fit.
+    const targets = scenery.layout(place).map(([cx]) => cx * pixel);
+    const travelHome = travel > 1 ? Math.max(0, Math.min(1, (Math.min(...targets) + Math.max(...targets) - view.width) / (2 * travel))) : home;
+    camera = { home: travelHome, left, overflow, travel: travel > 1 ? travel : 0, width: stageBox.width,
+      pixel, originX: originXInStage, originY: detailOriginY };
     look.parentElement.hidden = !camera.travel;
     stage.toggleAttribute("data-can-pan", Boolean(camera.travel));
     if (!camera.travel) endDrag();
-    showView(viewpoint ?? home);
+    showView(viewpoint ?? camera.home);
     ground = {
       x, y, den, chat, unit, distance, ridgeX,
-      backdropTop: Math.round((feet - (pathRow - 7) * unit + .54 * (canvas.height * scale - view.height)) / scale) - 84,
+      backdropTop,
       stageX: (stageBox.left - view.left - originX) / unit,
       stageBottom: (stageBox.bottom - view.top - originY) / unit
     };
@@ -346,6 +372,7 @@ window.RaskellLandscape = function (room) {
       if (trailSprites.naturalWidth) ink.drawImage(trailSprites, objects.naturalWidth, 0);
     }
     grade(land, tones, weather);
+    scenery.prepare(place, tones, weather);
     if (objects.naturalWidth) grade(ink, tones, weather);
   };
   function grade(context, tones, weather) {
@@ -927,11 +954,12 @@ window.RaskellLandscape = function (room) {
         farmhouse(t);
         swayGrass(t, grass, 0);
       }
+      moving = scenery.draw(ctx, place, top);
       ctx.restore();
-      moving = foreground(t, Date.now());
+      moving = foreground(t, Date.now()) || moving;
       if (ground) atmosphere(t);
     }
-    timer = setTimeout(refresh, motion.matches ? 60000 - (now.getTime() % 60000) : moving ? 40 : 140);
+    timer = setTimeout(refresh, motion.matches ? moving ? 500 : 60000 - (now.getTime() % 60000) : moving ? 40 : 140);
   }
   function invalidate() {
     stamp = "";
@@ -945,6 +973,7 @@ window.RaskellLandscape = function (room) {
   objects.addEventListener("load", invalidate);
   paths.addEventListener("load", invalidate);
   trailSprites.addEventListener("load", invalidate);
+  detailAtlas.addEventListener("load", invalidate);
   atlas.addEventListener("load", invalidate);
   panel.addEventListener("change", invalidate);
   panel.querySelector("[data-now]").addEventListener("click", () => {
@@ -961,6 +990,7 @@ window.RaskellLandscape = function (room) {
   this.conditions = () => scene;
   this.setPlace = id => {
     place = id;
+    scenery.reset();
     room.dataset.place = id;
     crossing = null;
     inspectedAt = 0;
@@ -972,16 +1002,18 @@ window.RaskellLandscape = function (room) {
   };
   this.shakeBush = () => { shookUntil = Date.now() + 550; refresh(); };
   this.inspect = () => { inspectedAt = Date.now(); refresh(); };
+  this.touchScenery = slot => { scenery.react(slot); refresh(); };
   this.sail = back => { crossing = motion.matches ? null : { start: Date.now(), back }; refresh(); };
   this.sailing = () => crossing && Date.now() - crossing.start < 2300;
   this.trailAt = spot => (spot === "bed" || spot === "landmark") ? ground.den : spot === "sign" ? -ground.den : ground.chat;
   this.start = () => {
     active = true;
     for (const element of [canvas, stage, animal]) layout.observe(element);
-    fieldChanges.observe(stage.querySelector(".clearing__habitat"), { subtree: true, attributes: true, attributeFilter: ["hidden", "data-icon", "data-place", "data-ready"] });
+    fieldChanges.observe(stage.querySelector(".clearing__habitat"), { subtree: true, attributes: true, attributeFilter: ["hidden", "data-icon", "data-place", "data-ready", "data-ready-to-pick"] });
     fieldChanges.observe(room, { attributes: true, attributeFilter: ["data-activity", "data-friend", "data-chat", "data-sea-glass", "data-crow-straw", "data-picnic", "data-ferry", "data-button"] });
     placeGround();
     if (!objects.src) objects.src = canvas.dataset.objects;
+    if (!detailAtlas.src) detailAtlas.src = canvas.dataset.scenery;
     if (!paths.src) paths.src = canvas.dataset.paths;
     if (!trailSprites.src) trailSprites.src = canvas.dataset.trailSprites;
     if (!atlas.src) atlas.src = canvas.dataset.terrain;

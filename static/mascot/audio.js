@@ -46,6 +46,17 @@ window.RaskellClearingAudio = function (dialog) {
     tux:    ["triangle", [57, 57, 64, 62], .16, .19]
   };
   let context, controller, mix, tracks, paw, foley, conditions, active = false;
+  let previousSessionType;
+  let background, arrivingFriend;
+  // Wind, insects, running water, surf, birds and hanging chimes at each soundstage.
+  const surroundings = {
+    home: [0.78, .86, 0, 0, .45, .28], lake: [.25, .68, .15, 0, .36, 0],
+    shore: [.37, .13, 0, .88, 0, .13], town: [.09, .08, 0, 0, .19, .25],
+    terraces: [.34, .71, .77, 0, .46, 0], bus: [.14, .42, 0, 0, .14, .12],
+    hongkong: [.11, 0, 0, .27, 0, 0], sf: [.53, 0, 0, .12, .08, 0],
+    basel: [.10, .05, .67, 0, .20, 0], telaviv: [.30, .09, 0, .61, .09, 0],
+    santiago: [.23, .06, .78, 0, .38, 0], corfu: [.17, .59, 0, .42, .23, 0]
+  };
   const sampleURLs = new Map(Array.from(panel.querySelectorAll("[data-sample]"), el => [el.dataset.sample, el.dataset.src]));
   const layers = new Map();
   const recordings = new Map(Array.from(panel.querySelectorAll("[data-acoustics]"), el => [el.dataset.acoustics, el.dataset]));
@@ -57,7 +68,14 @@ window.RaskellClearingAudio = function (dialog) {
   function stop() {
     controller?.abort();
     if (context) context.close().catch(() => {});
+    if (previousSessionType !== undefined) {
+      try {
+        if (navigator.audioSession.type === "playback") navigator.audioSession.type = previousSessionType;
+      } catch {}
+      previousSessionType = undefined;
+    }
     layers.clear();
+    background = arrivingFriend = null;
     context = controller = mix = tracks = paw = foley = local = requested = null;
     error.hidden = true;
     controls();
@@ -68,26 +86,20 @@ window.RaskellClearingAudio = function (dialog) {
   function updateMix() {
     if (!mix) return;
     volumes.forEach((slider, i) => level(mix[i], slider.valueAsNumber / 100));
-    if (!tracks) return;
     const { place = "home", season, period, dark, weather } = conditions || {};
     const evening = dark || period === "Dusk" || period === "Evening";
     const rain = weather === "Light rain" || weather === "Sunshower";
-    const forest = !local, countryside = ["lake", "terraces", "bus"].includes(place);
-    level(tracks.score.gain, forest ? .82 : 0, .45);
-    level(tracks.wind.gain, (weather === "Breezy" ? 1.12 : rain ? .94 : .68) * (forest ? 1 : countryside ? .31 : .16), .6);
-    const insects = (season === "Winter" ? .08 : evening ? 1 : .37) * (rain ? .45 : .86);
-    level(tracks.crickets.gain, insects * (forest ? 1 : countryside ? .57 : place === "shore" ? .18 : .04), .6);
-    level(tracks.fireflies.gain, (forest || countryside) && season === "Summer" && evening && !rain ? .16 : 0, .6);
-    const coast = { shore: .50, telaviv: .40, corfu: .32, hongkong: .14, sf: .21 };
-    const stream = { terraces: .49, basel: .42, santiago: .33, lake: .16 };
-    const garden = place === "home" || countryside || place === "town";
-    const birds = !evening && !rain && season !== "Winter" && garden;
-    const chimes = ["home", "bus", "town", "shore"].includes(place) && weather !== "Snow";
+    const [wind, insects, river, surf, birds, chimes] = surroundings[place];
+    if (tracks) {
+      level(tracks.score.gain, place === "home" ? .82 : 0, .35);
+      level(tracks.wind.gain, wind * (weather === "Breezy" ? 1.45 : rain ? 1.17 : .88), .5);
+      level(tracks.crickets.gain, insects * (season === "Winter" ? .08 : evening ? 1 : .37) * (rain ? .45 : 1), .5);
+      level(tracks.fireflies.gain, insects > .4 && season === "Summer" && evening && !rain ? .16 : 0, .6);
+    }
     const nature = {
-      surf: (coast[place] || 0) * (weather === "Breezy" ? 1.17 : 1),
-      river: (stream[place] || 0) * (rain ? 1.16 : 1),
-      bird: birds ? (period === "Dawn" || period === "Morning" ? .46 : .26) : 0,
-      chime: chimes ? (weather === "Breezy" ? .43 : .14) : 0
+      surf: surf * (weather === "Breezy" ? 1.17 : 1), river: river * (rain ? 1.16 : 1),
+      bird: evening || rain || season === "Winter" ? 0 : birds * (period === "Dawn" || period === "Morning" ? 1.25 : .8),
+      chime: weather === "Snow" ? 0 : chimes * (weather === "Breezy" ? 1.45 : .8)
     };
     for (const [id, gain] of layers) level(gain, nature[id], .55);
     if (local) {
@@ -115,26 +127,24 @@ window.RaskellClearingAudio = function (dialog) {
     }
   }
   async function selectPlace() {
-    if (!tracks) return;
+    if (!mix) return;
     const place = conditions?.place || "home";
     if (requested === place) return;
     requested = place;
-    if (place === "home") {
-      retire(local); local = null; updateMix();
-      return;
-    }
     if (local?.place === place) return;
+    retire(local); local = null; updateMix();
+    error.hidden = true; controls();
+    if (place === "home") return;
     const ctx = context, urls = recordings.get(place);
     if (!urls) return;
     try {
       const [music, ambience] = await Promise.all([urls.music, urls.ambience].map(url => recording(ctx, url, controller.signal)));
       if (ctx !== context || requested !== place || local?.place === place) return;
-      retire(local);
       local = { place, music: loop(ctx, music, mix[0]), ambience: loop(ctx, ambience, mix[1]) };
       updateMix();
     } catch {
       if (ctx !== context || requested !== place) return;
-      retire(local); local = null; updateMix();
+      error.hidden = false; controls();
     }
   }
 
@@ -213,37 +223,55 @@ window.RaskellClearingAudio = function (dialog) {
     }
     return buffer;
   }
+  function resume() {
+    if (context && context.state !== "running") context.resume().then(controls, controls);
+  }
   async function start() {
     if (!active || !toggle.checked) return;
+    if (context?.state === "closed") stop();
     if (context) {
-      if (context.state !== "running") context.resume().then(controls).catch(controls);
+      resume();
+      if (!error.hidden) { requested = null; selectPlace(); }
       return;
     }
     let ctx;
     try {
+      // Route the opted-in soundscape as media on iPhone, including in Silent Mode.
+      try {
+        const session = navigator.audioSession;
+        if (session && session.type !== "playback") {
+          previousSessionType = session.type;
+          session.type = "playback";
+        }
+      } catch {}
       ctx = new AudioContext();
       context = ctx;
       controller = new AbortController();
       const signal = controller.signal;
-      ctx.onstatechange = controls;
+      ctx.onstatechange = () => { controls(); playArrival(); };
       error.hidden = true;
-      const resumed = ctx.resume();
-      mix = volumes.map(() => {
+      resume();
+      background = ctx.createGain();
+      background.connect(ctx.destination);
+      mix = volumes.map((_, i) => {
         const gain = ctx.createGain();
         gain.gain.value = 0;
-        gain.connect(ctx.destination);
+        gain.connect(i === 2 ? ctx.destination : background);
         return gain;
       });
+      updateMix();
       foley = new window.RaskellFoley(ctx, mix[2]);
+      playArrival();
+      const placeReady = selectPlace();
       for (const [id, url] of sampleURLs) loadSample(ctx, id, url, signal).catch(() => {});
-      const [, score, wind, crickets, step] = await Promise.all([resumed,
-        ...["score", "wind", "crickets", "paw"].map(id => recording(ctx, panel.dataset[id], signal))]);
+      const [score, wind, crickets, step] = await Promise.all(
+        ["score", "wind", "crickets", "paw"].map(id => recording(ctx, panel.dataset[id], signal)));
       if (ctx !== context) return;
       tracks = { score: loop(ctx, score, mix[0]), wind: loop(ctx, wind, mix[1]),
         crickets: loop(ctx, crickets, mix[1]), fireflies: loop(ctx, fireflies(ctx), mix[1]) };
       paw = step;
       updateMix();
-      await selectPlace();
+      await placeReady;
       if (ctx !== context) return;
       prepareTrips(signal).catch(() => {});
       controls();
@@ -257,7 +285,7 @@ window.RaskellClearingAudio = function (dialog) {
   const ready = () => active && dialog.open && context?.state === "running" && foley && !document.hidden;
   const audible = () => ready() && !dialog.querySelector("[data-menu]");
   this.effect = id => { if (audible()) foley.play(id); };
-  this.page = () => { if (ready()) foley.play("page"); };
+  this.page = () => { if (ready()) { foley.play("page"); playArrival(); } };
   this.step = (landing = false) => {
     if (!audible() || !paw) return;
     const source = context.createBufferSource();
@@ -288,7 +316,23 @@ window.RaskellClearingAudio = function (dialog) {
     hongkong: ["triangle", [71], .1, .09], basel: ["sine", [59, 66], .24, .38],
     terraces: ["sine", [81, 76, 69], .11, .16], telaviv: ["triangle", [68, 71], .26, .09]
   };
-  this.greet = id => chime(greetings[id]);
+  function playArrival() {
+    if (!arrivingFriend || !audible()) return;
+    const id = arrivingFriend;
+    arrivingFriend = null;
+    if (dialog.querySelector(".clearing__room").dataset.friend !== id || !volumes[2].valueAsNumber) return;
+    const signature = greetings[id], at = context.currentTime;
+    const [, notes, gap, decay] = signature;
+    background.gain.cancelScheduledValues(at);
+    background.gain.setTargetAtTime(.56, at, .035);
+    background.gain.setTargetAtTime(1, at + gap * (notes.length - 1) + decay, .24);
+    chime(signature, .20);
+  }
+  this.greet = id => {
+    if (!toggle.checked || !greetings[id]) return;
+    arrivingFriend = id;
+    playArrival();
+  };
   const materials = { home: "nest", lake: "water", shore: "water", town: "embers", terraces: "water",
     bus: "timetable", hongkong: "ticket", sf: "bell", basel: "paddle", telaviv: "sign", santiago: "kite", corfu: "rubbing" };
   this.landmark = id => {
@@ -306,6 +350,7 @@ window.RaskellClearingAudio = function (dialog) {
       osc.frequency.value = 440 * 2 ** ((note - 69) / 12);
       env.gain.setValueAtTime(0, at);
       env.gain.linearRampToValueAtTime(volume, at + .015);
+      env.gain.exponentialRampToValueAtTime(volume * .55, at + decay * .46);
       env.gain.exponentialRampToValueAtTime(.0001, at + decay);
       osc.connect(env).connect(mix[2]);
       osc.onended = () => { osc.disconnect(); env.disconnect(); };
@@ -314,7 +359,7 @@ window.RaskellClearingAudio = function (dialog) {
     });
   }
   window.addEventListener("online", () => { requested = null; selectPlace(); });
-  toggle.addEventListener("change", () => {
+  toggle.addEventListener("click", () => {
     remember();
     if (toggle.checked) start(); else stop();
     controls();
@@ -324,13 +369,18 @@ window.RaskellClearingAudio = function (dialog) {
   });
   startButton.addEventListener("click", start);
   function unlock(event) {
-    if (event.isTrusted && !event.target.closest(".clearing__sound") && error.hidden && context?.state !== "running") start();
+    if (event.isTrusted && event.target !== startButton && event.target !== toggle &&
+        event.target.closest("label")?.control !== toggle && error.hidden && context?.state !== "running") start();
   }
+  dialog.addEventListener("pointerup", unlock);
   dialog.addEventListener("click", unlock);
   dialog.addEventListener("keydown", unlock);
   this.open = gesture => { active = true; controls(); if (gesture || navigator.userActivation?.isActive) start(); };
   this.close = () => { active = false; stop(); };
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && active && toggle.checked) resume();
+  });
   window.addEventListener("pagehide", this.close);
-  window.addEventListener("pageshow", event => { if (event.persisted && dialog.open) this.open(false); });
+  window.addEventListener("pageshow", event => { if (event.persisted && dialog.open) this.open(true); });
   controls();
 };

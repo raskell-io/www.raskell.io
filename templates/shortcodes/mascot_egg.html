@@ -10,7 +10,7 @@
 </div>
 <dialog class="clearing" id="tanuki-clearing" aria-labelledby="clearing-title" data-worker="{{ get_url(path='clearing-sw.js') | safe }}">
   <div class="clearing__room">
-    <div class="clearing__landscape" aria-hidden="true"><canvas width="200" height="112" data-objects="{{ get_url(path='mascot/visitors.png', cachebust=true) | safe }}" data-terrain="{{ get_url(path='mascot/satoyama.png', cachebust=true) | safe }}" data-paths="{{ get_url(path='mascot/paths.png', cachebust=true) | safe }}" data-trail-sprites="{{ get_url(path='mascot/trail-sprites.png', cachebust=true) | safe }}"></canvas><canvas class="clearing__near"></canvas><canvas class="clearing__weather" width="200" height="112"></canvas></div>
+    <div class="clearing__landscape" aria-hidden="true"><canvas width="200" height="112" data-scenery="{{ get_url(path='mascot/scenery.png', cachebust=true) | safe }}" data-objects="{{ get_url(path='mascot/visitors.png', cachebust=true) | safe }}" data-terrain="{{ get_url(path='mascot/satoyama.png', cachebust=true) | safe }}" data-paths="{{ get_url(path='mascot/paths.png', cachebust=true) | safe }}" data-trail-sprites="{{ get_url(path='mascot/trail-sprites.png', cachebust=true) | safe }}"></canvas><canvas class="clearing__near"></canvas><canvas class="clearing__weather" width="200" height="112"></canvas></div>
     <header class="clearing__header">
       <h2 id="clearing-title" class="clearing__sr">{{ i18n::t(text="Tanuki clearing", lang=locale, config=config) }}</h2>
       <div class="clearing__supplies">
@@ -32,7 +32,7 @@
       <button type="button" class="clearing__animal" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp" aria-label="{{ i18n::t(text='Pet the tanuki', lang=locale, config=config) }}"><canvas width="48" height="48" aria-hidden="true" style="background-image:url('{{ get_url(path='mascot/tanuki-still.png', cachebust=true) | safe }}')"></canvas><i class="field-icon clearing__pet-heart" data-icon="heart" aria-hidden="true"></i></button>
       <div class="clearing__habitat" hidden>
         {% for spot in ["scenery", "counter"] %}
-        <button type="button" class="clearing__spot clearing__scenery" data-spot="{{ spot }}"><span class="clearing__prop" aria-hidden="true"></span>{% if spot == "counter" %}<i class="field-icon" aria-hidden="true"></i>{% endif %}</button>
+        <button type="button" class="clearing__spot clearing__scenery" data-spot="{{ spot }}"></button>
         {% endfor %}
         {% for spot in ["bush", "bed", "sign", "landmark", "fruit", "leaf"] %}<span class="clearing__spot" role="button" tabindex="0" data-spot="{{ spot }}"{% if spot in ["fruit", "leaf", "landmark"] %} hidden{% endif %}></span>{% endfor %}
       </div>
@@ -173,6 +173,7 @@
   </div>
 </dialog>
 <script src="{{ get_url(path='mascot/trails.js', cachebust=true) | safe }}" defer></script>
+<script src="{{ get_url(path='mascot/scenery.js', cachebust=true) | safe }}" defer></script>
 <script src="{{ get_url(path='mascot/landscape.js', cachebust=true) | safe }}" defer></script>
 <script src="{{ get_url(path='mascot/save.js', cachebust=true) | safe }}" defer></script>
 <script src="{{ get_url(path='mascot/field.js', cachebust=true) | safe }}" defer></script>
