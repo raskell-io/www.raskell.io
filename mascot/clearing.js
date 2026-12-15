@@ -98,6 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const field = new window.RaskellField(room, {
     T, remember, message: showMessage,
+    effect: id => sound.effect(id), replySound: id => sound.reply(id),
     round: beginRound, rest, feed, conditions: world.conditions,
     currentForm: () => actor.wornForm,
     whenAwake, meet, farewell, busy: () => travelling || !map.hidden,
@@ -105,6 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
     heard, collect, wander, creditNap,
     setPlace: world.setPlace, sail: world.sail, sailing: world.sailing,
     openPaths: approachMap,
+    shakeBush: world.shakeBush,
     inspectPlace(id) { world.inspect(); sound.landmark(id); },
     hasOuting: id => codex.outings.has(id),
     hasPostcard: friend => codex.postcards.has(friend),
@@ -114,6 +116,10 @@ document.addEventListener("DOMContentLoaded", () => {
       shelf.querySelector(`[data-key="${friend}"]`).focus();
     }
   });
+  world.onContact = arrival => {
+    if (map.hidden && !restoring) sound.effect(arrival === "drift" || arrival === "sprout" ? "settle" : "windfall");
+  };
+  world.onRustle = () => { if (map.hidden && !restoring) sound.effect("rustle"); };
   world.onConditions = conditions => { sound.conditions(conditions); field.conditionsChanged(); };
   const { names: itemNames, friends: guests, thoughts: musings, voices } = field.catalogue;
   const said = voice => [...voice.clues, ...voice.lines.map(([line]) => line)];
@@ -543,6 +549,7 @@ document.addEventListener("DOMContentLoaded", () => {
     actor.formIndex = actor.data.forms.indexOf(id);
     actor.wornForm = id;
     actor.play(restoring || reducedMotion.matches ? "idle" : "into");
+    if (!restoring) sound.effect("disguise");
     field.draw();
     if (room.dataset.activity === "guess") field.costume(id, "guess", true);
   }
@@ -551,6 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const button = event.target.closest("button[data-form]");
     if (!button || !target) return;
     if (button.dataset.form !== target) {
+      sound.effect("tap");
       showMessage(T("Look again.") + " " + T(forms[target][1]));
       button.disabled = true;
       hint.hidden = true;
@@ -558,6 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     const id = target, isNew = !found.has(id);
+    sound.effect("found");
     found.add(id);
     try { localStorage.setItem(storageKey + id, "1"); } catch {}
     if (isNew) markNew();
@@ -639,6 +648,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function harvest(event) {
     const button = event.target.closest("button[data-plant]");
     if (!button || room.dataset.activity !== "forage") return;
+    sound.effect(button.dataset.plant === "ripe" ? "pick" : "leaf");
     if (button.dataset.plant !== "ripe") {
       showMessage(T(button.dataset.plant === "flowers" ? "Flowers first. Berries come later." : "Just leaves on this one. Keep looking."));
       button.disabled = true;
@@ -659,6 +669,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function feed(id) {
     setSleeping(false);
     actor.lastActive = performance.now();
+    sound.effect(["mote", "pudding", "kumquat"].includes(id) ? "sip" : "bite");
     actor.play(id === "berry" ? "feed" : "feed-" + id);
     if (!actor.data) actor.load();
     energy = Math.min(capacity, energy + 1);
@@ -673,6 +684,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setSleeping(false);
     saveSupplies();
     remember();
+    sound.effect("nest");
     await playThrough("wake");
   }
 
@@ -705,6 +717,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setSleeping(true);
       showMessage(T("The tanuki curls up under its tail."));
       field.react("sleep");
+      sound.effect("nest");
       await playThrough("doze");
       actor.play("sleep");
       readSupplies();
@@ -925,8 +938,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // The paused menu: resume, the album, the almanac, the manual, and the only way out of the game.
+  let hopAnimation;
   function openMenu(page = "album", opener = menuButton) {
     if (!menu.hidden || !map.hidden || !dialog.open) return;
+    sound.page();
+    hopAnimation?.pause();
     actor.pause();
     menuOpener = opener;
     for (const panel of headerPanels) panel.open = false;
@@ -946,7 +962,8 @@ document.addEventListener("DOMContentLoaded", () => {
     menuButton.setAttribute("aria-expanded", "false");
     for (const el of behind) el.inert = restoring && el.matches(".clearing__scene, .clearing__controls");
     actor.resume();
-    if (focus) menuOpener.focus();
+    hopAnimation?.play();
+    if (focus) { sound.page(); menuOpener.focus(); }
   }
   function showPage(page, destination) {
     for (const section of menu.querySelectorAll(".clearing__page")) section.hidden = section.dataset.page !== page;
@@ -967,11 +984,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return { open: needs.every(task => task.done), needs };
   }
   const foldout = new window.RaskellFootpaths(map, { T, places, guests, itemNames, travel, fold: closeMap,
-    routeAccess });
+    routeAccess, turnPage: () => sound.page() });
 
   async function approachMap(opener) {
     if (travelling || restoring || !menu.hidden || !map.hidden || room.dataset.activity !== "care") return;
     for (const panel of headerPanels) panel.open = false;
+    sound.effect(room.dataset.place === "bus" ? "timetable" : "sign");
     const currentVisit = visit;
     await journey(async () => {
       if (sleeping) await rise();
@@ -985,9 +1003,11 @@ document.addEventListener("DOMContentLoaded", () => {
     room.toggleAttribute("data-map-open", true);
     for (const el of behind) el.inert = true;
     foldout.open(room.dataset.place);
+    sound.effect("unfold");
   }
   function closeMap(focus = true) {
     if (map.hidden) return;
+    sound.effect("fold");
     map.hidden = true;
     room.removeAttribute("data-map-open");
     for (const el of behind) el.inert = false;
@@ -1009,10 +1029,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  almanac.addEventListener("change", () => { remember(); notice(); });
-  almanac.querySelector("[data-now]").addEventListener("click", () => { remember(); notice(); });
+  almanac.addEventListener("change", () => { sound.page(); remember(); notice(); });
+  almanac.querySelector("[data-now]").addEventListener("click", () => { sound.page(); remember(); notice(); });
+  room.querySelector(".clearing__pouch summary").addEventListener("click", () => sound.effect("pouch"));
   menuButton.addEventListener("click", () => openMenu());
   menu.addEventListener("click", event => {
+    if (event.target.closest(".footpath-guide summary, [data-detail], [data-shelf], .clearing__menu-nav button, [data-guide-destination]")) sound.page();
     if (event.target === menu) return closeMenu();
     const button = event.target.closest("button");
     if (!button || !menu.contains(button)) return;
@@ -1046,6 +1068,7 @@ document.addEventListener("DOMContentLoaded", () => {
     event.preventDefault();
     const i = shelfTabs.findIndex(tab => tab.dataset.shelf === currentShelf);
     const next = shelfTabs[(i + step + shelfTabs.length) % shelfTabs.length];
+    sound.page();
     drawShelf(next.dataset.shelf);
     next.focus();
   });
@@ -1053,6 +1076,7 @@ document.addEventListener("DOMContentLoaded", () => {
   patches.addEventListener("click", harvest);
   hint.addEventListener("click", () => {
     if (!target) return;
+    sound.effect("leaf");
     showMessage(T(forms[target][1]));
     hint.hidden = true;
     choices.querySelector("button:enabled").focus();
@@ -1060,6 +1084,7 @@ document.addEventListener("DOMContentLoaded", () => {
   back.addEventListener("click", () => {
     const activity = room.dataset.activity;
     if (activity === "visit") return field.leaveVisit();
+    sound.effect("leaf");
     leaveActivity(T("The tanuki peeks out of the grass."), activity === "replay" ? menuButton : animal);
   });
   scene.addEventListener("click", event => {
@@ -1067,7 +1092,32 @@ document.addEventListener("DOMContentLoaded", () => {
     const body = animal.getBoundingClientRect();
     if (event.clientY >= body.top + body.height * .56) stroll(event.clientX > body.left + body.width / 2, true);
   });
+  function hop() {
+    if (room.dataset.activity !== "care" || travelling || restoring || sleeping || !map.hidden || !menu.hidden) return;
+    journey(async () => {
+      actor.lastActive = performance.now();
+      actor.play("idle");
+      const currentVisit = visit;
+      sound.effect("lift");
+      if (!reducedMotion.matches) {
+        const jump = animal.querySelector("canvas").animate([
+          { translate: "0 0", easing: "ease-out" },
+          { translate: "0 -15%", offset: .44, easing: "ease-in" },
+          { translate: "0 0" }
+        ], { duration: 430 });
+        hopAnimation = jump;
+        try { await jump.finished; } catch { return; }
+        finally { if (hopAnimation === jump) hopAnimation = null; }
+      }
+      if (currentVisit === visit && dialog.open) sound.step(true);
+    });
+  }
   animal.addEventListener("keydown", event => {
+    if (event.key === "ArrowUp" && room.dataset.activity === "care") {
+      event.preventDefault();
+      if (!event.repeat) hop();
+      return;
+    }
     if (room.dataset.activity !== "care" || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
     stroll(event.key === "ArrowRight", true);
@@ -1083,6 +1133,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function pet() {
     if (travelling || sleeping || animal.disabled) return;
     actor.lastActive = performance.now();
+    sound.effect("pet");
     if (actor.mode !== "pet" && !actor.changing && !actor.mode.startsWith("feed")) actor.play("pet");
     const frames = reducedMotion.matches ? [{ opacity: 1 }, { opacity: 1 }] :
       [{ opacity: 1 }, { opacity: 0, transform: "translateY(-45%)" }];
@@ -1113,8 +1164,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sleeping) return rest();
     if (actor.wornForm === "robot") {
       actor.lastActive = performance.now();
+      sound.effect("tap");
       field.costume("robot", mode);
     } else if (!event.detail || (!stroked && onHead(event))) pet();
+    else if (!stroked && mode === "care") hop();
   });
   launch.hidden = false;
   launch.addEventListener("click", () => openRoom(true));
@@ -1152,6 +1205,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ++turn;
     clearInterval(watch);
     walkDone = null;
+    hopAnimation?.cancel();
+    hopAnimation = null;
     closeMap(false);
     actor.stop();
     closeMenu(false);

@@ -1,5 +1,5 @@
 // A fold-out field map. Browsing a panel never takes the tanuki away from its signpost.
-window.RaskellFootpaths = function (map, { T, places, guests, itemNames, travel, fold, routeAccess }) {
+window.RaskellFootpaths = function (map, { T, places, guests, itemNames, travel, fold, routeAccess, turnPage }) {
   const track = map.querySelector(".foldout__track"), stops = map.querySelector(".foldout__stops");
   const go = map.querySelector("[data-map-go]"), prev = map.querySelector("[data-map-prev]"), next = map.querySelector("[data-map-next]");
   const ids = Object.keys(places), atlasHeight = (ids.length - 1) * 156;
@@ -58,7 +58,9 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, travel,
     }
   }
   function turnTo(i, animate = true) {
-    index = Math.max(0, Math.min(ids.length - 1, i));
+    const nextIndex = Math.max(0, Math.min(ids.length - 1, i));
+    if (animate && nextIndex !== index) turnPage();
+    index = nextIndex;
     describe();
     aiming = true;
     track.scrollTo({ left: index * track.clientWidth, behavior: animate && !reduced.matches ? "smooth" : "instant" });
@@ -68,7 +70,7 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, travel,
     const page = track.scrollLeft / track.clientWidth;
     if (aiming && Math.abs(page - index) < .015) aiming = false;
     const nearest = Math.max(0, Math.min(ids.length - 1, Math.round(page)));
-    if (!aiming && nearest !== index) { index = nearest; describe(); }
+    if (!aiming && nearest !== index) { index = nearest; turnPage(); describe(); }
   }, { passive: true });
   track.addEventListener("wheel", () => { aiming = false; }, { passive: true });
   track.addEventListener("pointerdown", event => {

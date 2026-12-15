@@ -45,7 +45,9 @@ window.RaskellClearingAudio = function (dialog) {
     puffy:  ["sine", [71, 78, 83], .145, .24],
     tux:    ["triangle", [57, 57, 64, 62], .16, .19]
   };
-  let context, controller, mix, tracks, paw, conditions, active = false;
+  let context, controller, mix, tracks, paw, foley, conditions, active = false;
+  const sampleURLs = new Map(Array.from(panel.querySelectorAll("[data-sample]"), el => [el.dataset.sample, el.dataset.src]));
+  const layers = new Map();
   const recordings = new Map(Array.from(panel.querySelectorAll("[data-acoustics]"), el => [el.dataset.acoustics, el.dataset]));
   let local = null, requested = null, nextPaw = false;
   function controls() {
@@ -55,7 +57,8 @@ window.RaskellClearingAudio = function (dialog) {
   function stop() {
     controller?.abort();
     if (context) context.close().catch(() => {});
-    context = controller = mix = tracks = paw = local = requested = null;
+    layers.clear();
+    context = controller = mix = tracks = paw = foley = local = requested = null;
     error.hidden = true;
     controls();
   }
@@ -75,6 +78,18 @@ window.RaskellClearingAudio = function (dialog) {
     const insects = (season === "Winter" ? .08 : evening ? 1 : .37) * (rain ? .45 : .86);
     level(tracks.crickets.gain, insects * (forest ? 1 : countryside ? .57 : place === "shore" ? .18 : .04), .6);
     level(tracks.fireflies.gain, (forest || countryside) && season === "Summer" && evening && !rain ? .16 : 0, .6);
+    const coast = { shore: .50, telaviv: .40, corfu: .32, hongkong: .14, sf: .21 };
+    const stream = { terraces: .49, basel: .42, santiago: .33, lake: .16 };
+    const garden = place === "home" || countryside || place === "town";
+    const birds = !evening && !rain && season !== "Winter" && garden;
+    const chimes = ["home", "bus", "town", "shore"].includes(place) && weather !== "Snow";
+    const nature = {
+      surf: (coast[place] || 0) * (weather === "Breezy" ? 1.17 : 1),
+      river: (stream[place] || 0) * (rain ? 1.16 : 1),
+      bird: birds ? (period === "Dawn" || period === "Morning" ? .46 : .26) : 0,
+      chime: chimes ? (weather === "Breezy" ? .43 : .14) : 0
+    };
+    for (const [id, gain] of layers) level(gain, nature[id], .55);
     if (local) {
       level(local.music.gain, evening ? .77 : .86, .48);
       level(local.ambience.gain, weather === "Breezy" ? 1.02 : weather === "Snow" ? .72 : .92, .65);
@@ -123,6 +138,36 @@ window.RaskellClearingAudio = function (dialog) {
     }
   }
 
+  // Schedule the next call on the audio clock with a long rest between phrases.
+  // Continuous water stays on native loops even if the page's timers are throttled.
+  function spaced(ctx, buffer, id) {
+    const gain = ctx.createGain();
+    gain.gain.value = 0;
+    gain.connect(mix[1]);
+    function next(first) {
+      if (ctx !== context) return;
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.playbackRate.value = .92 + Math.random() * .14;
+      source.connect(gain);
+      source.onended = () => { source.disconnect(); next(false); };
+      const gap = id === "bird" ? 13 : 21;
+      source.start(ctx.currentTime + (first ? 2 + Math.random() * 4 : gap * (1 + Math.random())));
+    }
+    next(true);
+    return gain;
+  }
+  async function loadSample(ctx, id, url, signal) {
+    const buffer = await recording(ctx, url, signal);
+    if (ctx !== context) return;
+    if (id === "leaves" || id === "paper") foley.recording(id, buffer);
+    else {
+      const gain = id === "bird" || id === "chime" ? spaced(ctx, buffer, id) : loop(ctx, buffer, mix[1]).gain;
+      layers.set(id, gain);
+      updateMix();
+    }
+  }
+
   // Only enabling sound prepares the recordings for offline play.
   async function file(url, signal) {
     let cache, response;
@@ -153,7 +198,7 @@ window.RaskellClearingAudio = function (dialog) {
       }
     }
     const current = new Set([...recordings.values()].flatMap(item => [item.music, item.ambience])
-      .concat(["score","wind","crickets","paw"].map(id => panel.dataset[id])));
+      .concat([...sampleURLs.values()], ["score","wind","crickets","paw"].map(id => panel.dataset[id])));
     for (const item of await cache.keys()) if (!current.has(item.url) && !signal.aborted) await cache.delete(item);
   }
   // A quiet, pitched glint accompanies the summer fireflies.
@@ -189,6 +234,8 @@ window.RaskellClearingAudio = function (dialog) {
         gain.connect(ctx.destination);
         return gain;
       });
+      foley = new window.RaskellFoley(ctx, mix[2]);
+      for (const [id, url] of sampleURLs) loadSample(ctx, id, url, signal).catch(() => {});
       const [, score, wind, crickets, step] = await Promise.all([resumed,
         ...["score", "wind", "crickets", "paw"].map(id => recording(ctx, panel.dataset[id], signal))]);
       if (ctx !== context) return;
@@ -207,33 +254,49 @@ window.RaskellClearingAudio = function (dialog) {
       controls();
     }
   }
-  const audible = () => active && context?.state === "running" && tracks && !document.hidden && !dialog.querySelector("[data-menu]");
-  this.step = () => {
-    if (!audible()) return;
+  const ready = () => active && dialog.open && context?.state === "running" && foley && !document.hidden;
+  const audible = () => ready() && !dialog.querySelector("[data-menu]");
+  this.effect = id => { if (audible()) foley.play(id); };
+  this.page = () => { if (ready()) foley.play("page"); };
+  this.step = (landing = false) => {
+    if (!audible() || !paw) return;
     const source = context.createBufferSource();
     source.buffer = paw;
     nextPaw = !nextPaw;
     const place = conditions?.place || "home";
     const stone = ["town", "bus", "hongkong", "sf", "basel", "corfu"].includes(place);
     const sand = ["shore", "telaviv"].includes(place);
-    source.playbackRate.value = (nextPaw ? 1.04 : .96) * (stone ? 1.16 : sand ? .90 : 1);
+    const snow = conditions?.weather === "Snow";
+    const damp = ["Light rain", "Sunshower"].includes(conditions?.weather) || place === "terraces";
+    source.playbackRate.value = (nextPaw ? 1.04 : .96) * (.96 + Math.random() * .08) *
+      (landing ? .84 : 1) * (stone ? 1.16 : sand ? .90 : 1);
     const surface = context.createBiquadFilter();
     surface.type = "lowpass";
-    surface.frequency.value = stone ? 7800 : sand ? 1600 : place === "terraces" ? 2100 : 4400;
+    surface.frequency.value = snow ? 1380 : sand ? 1750 : damp ? 2600 : stone ? 5900 : 4100;
     surface.Q.value = .65;
-    source.connect(surface).connect(mix[2]);
-    source.onended = () => { source.disconnect(); surface.disconnect(); };
+    const pan = context.createStereoPanner(), gain = context.createGain();
+    pan.pan.value = nextPaw ? .12 : -.12;
+    gain.gain.value = (landing ? 1.04 : .80) * (.90 + Math.random() * .1);
+    source.connect(surface).connect(pan).connect(gain).connect(mix[2]);
+    source.onended = () => { source.disconnect(); surface.disconnect(); pan.disconnect(); gain.disconnect(); };
     source.start();
+    foley.scuff(snow ? "snow" : damp ? "damp" : sand ? "sand" : stone ? "stone" : "earth", landing);
+    if (landing) foley.play("land");
   };
   const landmarks = {
     santiago: ["sine", [74, 81, 86], .13, .27], corfu: ["triangle", [71, 76], .18, .24],
-    sf: ["sine", [83, 83], .23, .72], bus: ["triangle", [76, 83], .16, .31],
     hongkong: ["triangle", [71], .1, .09], basel: ["sine", [59, 66], .24, .38],
     terraces: ["sine", [81, 76, 69], .11, .16], telaviv: ["triangle", [68, 71], .26, .09]
   };
   this.greet = id => chime(greetings[id]);
-  this.landmark = id => chime(landmarks[id]);
-  function chime(signature) {
+  const materials = { home: "nest", lake: "water", shore: "water", town: "embers", terraces: "water",
+    bus: "timetable", hongkong: "ticket", sf: "bell", basel: "paddle", telaviv: "sign", santiago: "kite", corfu: "rubbing" };
+  this.landmark = id => {
+    this.effect(materials[id]);
+    chime(landmarks[id]);
+  };
+  this.reply = id => { if (greetings[id]) chime([greetings[id][0], greetings[id][1].slice(-1), 0, .14], .045); };
+  function chime(signature, volume = .075) {
     if (!audible() || !signature) return;
     const [type, notes, gap, decay] = signature;
     notes.forEach((note, i) => {
@@ -242,9 +305,10 @@ window.RaskellClearingAudio = function (dialog) {
       osc.type = type;
       osc.frequency.value = 440 * 2 ** ((note - 69) / 12);
       env.gain.setValueAtTime(0, at);
-      env.gain.linearRampToValueAtTime(.085, at + .015);
+      env.gain.linearRampToValueAtTime(volume, at + .015);
       env.gain.exponentialRampToValueAtTime(.0001, at + decay);
       osc.connect(env).connect(mix[2]);
+      osc.onended = () => { osc.disconnect(); env.disconnect(); };
       osc.start(at);
       osc.stop(at + decay);
     });
