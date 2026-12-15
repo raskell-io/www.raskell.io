@@ -7,19 +7,19 @@ reading = true
 text = "읽고 있는 책, 읽은 책, 읽을 책은 모두 독서 기록에 있습니다."
 
 [[extra.now]]
-name = "The Agent Platform Handbook"
-text = "에이전트 플랫폼을 첫 원리부터 만들어 가는 연재입니다. 아홉 편이 나왔고, 에이전트 실행 평가를 다루는 열 번째 편을 쓰고 있습니다."
-url = "/series/the-agent-platform-handbook/"
+name = "Shiioo"
+text = "Mac에서 돌아가고 휴대폰으로 운영하는 AI 에이전트들의 가상 회사입니다. Claude Code, Codex, 로컬 모델이 각자의 브랜치에서 일하고, 규칙 파일이 혼자 해도 되는 일을 정하며, 나머지는 Telegram으로 질문이 되어 도착합니다."
+url = "https://shiioo.raskell.io"
 
 [[extra.now]]
-name = "Arcanist.sh"
-text = "Rust로 만든 Haskell 도구입니다. 빠른 패키지 관리자 hx와, GC 없는 런타임 프로필을 갖춘 컴파일러 bhc가 있습니다."
-url = "https://arcanist.sh"
+name = "Chronicle of Earth"
+text = "근거에 연결된 역사 지도책으로, 1900년부터 2026년까지에서 시작합니다. 장소와 날짜를 고르면 무엇이 바뀌었는지 보고, 모든 주장 뒤에 있는 근거를 확인할 수 있습니다. 출처 사이의 견해 차이는 그대로 보존하고, 공백은 공백으로 보여 줍니다."
+url = "https://chronicle-of-earth.github.io/"
 
 [[extra.now]]
-name = "WASM-AD"
-text = "카트리지가 WebAssembly 모듈인 판타지 콘솔입니다. 첫 번째 카트리지는 낚시 게임 Rainbow River입니다."
-url = "https://wasmad.raskell.io"
+name = "너구리의 숲속 공터"
+text = "이 사이트에 사는 작은 다마고치입니다. 숲속 공터에서 raskell 너구리를 만나 산딸기와 나뭇잎을 가져다주고, 둔갑을 하나씩 해 보는 모습을 지켜보십시오."
+url = "/ko/mascot/#play"
 
 +++
 

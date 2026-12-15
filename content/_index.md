@@ -24,14 +24,14 @@ text = "A virtual company of AI agents on your Mac, run from your phone. Claude 
 url = "https://shiioo.raskell.io"
 
 [[extra.now]]
-name = "Arcanist.sh"
-text = "Haskell tooling in Rust: hx, a fast package manager, and bhc, a compiler with GC-free runtime profiles."
-url = "https://arcanist.sh"
+name = "Chronicle of Earth"
+text = "An evidence-linked historical atlas, starting with 1900 to 2026: pick a place and a date, see what changed, and check the evidence behind every claim. Disagreement between sources is kept, and gaps are shown as gaps."
+url = "https://chronicle-of-earth.github.io/"
 
 [[extra.now]]
-name = "Archipelag.io"
-text = "Decentralised AI compute on community-operated GPU hosts, in free open beta. Jobs prefer nearby hosts and a chosen region, and every job records where it ran."
-url = "https://archipelag.io"
+name = "Tanuki clearing"
+text = "A small tamagotchi living on this site: visit the raskell tanuki in its clearing, bring it berries and leaves, and watch it try on its disguises."
+url = "/mascot/#play"
 
 +++
 

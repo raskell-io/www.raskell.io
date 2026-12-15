@@ -12,14 +12,14 @@ text = "一家由 AI 智能体组成的虚拟公司，运行在你的 Mac 上，
 url = "https://shiioo.raskell.io"
 
 [[extra.now]]
-name = "Arcanist.sh"
-text = "用 Rust 写的 Haskell 工具：hx，一个快速的包管理器；bhc，一个带无 GC 运行时配置的编译器。"
-url = "https://arcanist.sh"
+name = "Chronicle of Earth"
+text = "一部以证据为基础的历史地图集，从 1900 年到 2026 年开始：选择一个地点和一个日期，看看发生了什么变化，并查看每一项论断背后的证据。来源之间的分歧被保留下来，空白就以空白呈现。"
+url = "https://chronicle-of-earth.github.io/"
 
 [[extra.now]]
-name = "Archipelag.io"
-text = "去中心化的 AI 算力：任务运行在由社区运营的 GPU 主机网络上，目前为免费公开测试。任务优先选择就近的主机和首选地区，每个任务都会记录它在哪里运行。"
-url = "https://archipelag.io"
+name = "狸猫的林间空地"
+text = "住在本站里的一只小小电子宠物：去林间空地看看 raskell 的狸猫，给它带浆果和落叶，看它一个个试穿自己的变身。"
+url = "/zh/mascot/#play"
 
 +++
 
