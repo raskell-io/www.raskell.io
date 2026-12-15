@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
     heard, collect, wander, creditNap,
     setPlace: world.setPlace, sail: world.sail, sailing: world.sailing,
     openPaths: approachMap,
-    shakeBush: world.shakeBush,
+    shakeBush: world.shakeBush, touchScenery: world.touchScenery,
     inspectPlace(id) { world.inspect(); sound.landmark(id); },
     hasOuting: id => codex.outings.has(id),
     hasPostcard: friend => codex.postcards.has(friend),
@@ -759,11 +759,13 @@ document.addEventListener("DOMContentLoaded", () => {
   function meet(friend, greet) {
     setActivity("visit");
     world.guestLeaving = false;
+    world.guestProgress = 0;
     room.dataset.friend = friend;
     if (restoring) {
       placeOnTrail("meeting");
       face(false);
       world.guestProgress = 1;
+      sound.greet(friend);
       greet();
       showChat(true);
       return;
@@ -774,12 +776,14 @@ document.addEventListener("DOMContentLoaded", () => {
       await walkTo("meeting");
       face(false);
       showMessage(T("The tanuki waves an old friend over."));
-      await playThrough("wave", progress => { world.guestProgress = progress; });
+      await playThrough("wave", progress => {
+        if (progress > 0 && !world.guestProgress) sound.greet(friend);
+        world.guestProgress = progress;
+      });
       actor.play("idle");
       greet();
       showChat(true);
       room.querySelector("[data-reply]").focus({ preventScroll: true });
-      sound.greet(friend);
     });
   }
 

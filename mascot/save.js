@@ -124,6 +124,7 @@
         dialog.querySelector("[data-objects]").dataset.objects,
         dialog.querySelector("[data-paths]").dataset.paths,
         dialog.querySelector("[data-trail-sprites]").dataset.trailSprites,
+        dialog.querySelector("[data-scenery]").dataset.scenery,
       ];
       const resources = performance.getEntriesByType("resource").map((entry) => entry.name);
       const manifest = document.querySelector("script[data-sprites]").dataset.sprites;

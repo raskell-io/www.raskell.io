@@ -29,7 +29,7 @@ dialog.clearing {
   --pad-start: max(var(--gutter), env(safe-area-inset-left));
   --pad-end: max(var(--gutter), env(safe-area-inset-right));
   --pad-bottom: max(clamp(1rem, 5vh, 3.25rem), env(safe-area-inset-bottom));
-  position: relative; isolation: isolate; box-sizing: border-box; min-height: 100%;
+  position: relative; isolation: isolate; box-sizing: border-box; min-height: 100%; overflow-x: clip;
   display: grid; grid-template-rows: auto minmax(10rem, 1fr) auto;
   padding: max(1rem, env(safe-area-inset-top)) var(--pad-end) var(--pad-bottom) var(--pad-start);
 }
@@ -216,20 +216,8 @@ dialog.clearing {
 }
 .clearing__spot:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
 .clearing__scenery {
-  --prop-size: clamp(44px, min(19vw, 19vh), 104px);
-  width: var(--prop-size); height: var(--prop-size);
-  left: calc(30% + var(--scenery-pan, 0%)); bottom: min(calc(100% - var(--prop-size)), calc(var(--floor) + var(--actor-size) * .78));
-  border: 0; padding: 0; background: transparent;
+  transform: translate(-50%, -50%); border: 0; padding: 0; background: transparent;
 }
-.clearing__scenery[data-spot="counter"] { left: calc(70% + var(--scenery-pan, 0%)); }
-.clearing__prop {
-  display: block; width: 100%; height: 100%; image-rendering: pixelated;
-  background: url("scenery.png") 0 0 / 400% 2400% no-repeat;
-  transition-property: none;
-  filter: brightness(var(--daylight, 1));
-}
-.clearing__scenery .field-icon { display: none; }
-.clearing__scenery[data-ready-to-pick] .field-icon { display: block; position: absolute; width: 40%; height: 40%; right: 2%; bottom: 10%; pointer-events: none; }
 .clearing__room:not([data-friend]) [data-postcard]::before {
   --u: var(--field-pixel);
   content: ""; position: absolute; bottom: calc(5 * var(--u)); width: calc(12 * var(--u)); height: calc(8 * var(--u));
@@ -272,7 +260,7 @@ dialog.clearing {
   display: flex; flex-direction: column; align-items: center; justify-content: safe flex-end; pointer-events: none;
 }
 .clearing__speech {
-  position: relative; flex: none; pointer-events: auto; margin: 0;
+  position: relative; flex: none; pointer-events: none; margin: 0;
   display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center;
   width: max-content; max-width: min(calc(98 * var(--px)), 100%);
   /* Follow the speaker until the near edge of the bubble reaches the scene gutter. */
@@ -298,6 +286,7 @@ dialog.clearing {
 }
 .clearing__balloons:not([data-has-text]) .clearing__speech:not([hidden]) { display: block; line-height: 0; padding: 0; }
 .clearing__speech span:empty { display: none; }
+.clearing__speech a { pointer-events: auto; }
 .clearing__speech span, .clearing__speech a { grid-column: 2; overflow-wrap: anywhere; }
 .clearing__speech a, .clearing__reading {
   display: block; position: relative; margin-top: var(--px); color: #395c4e; text-decoration: underline;

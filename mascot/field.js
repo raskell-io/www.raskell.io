@@ -338,6 +338,17 @@ window.RaskellField = function (room, game) {
   const quantity = (n, limit) => Number.isInteger(n) && n >= 0 && n <= limit;
   let state = fresh(), held = null, timer, landingTimer, active = false;
   let speechUntil = 0, nextThought = 0, lastThought = -1;
+  // Let the reader linger over a bubble while its unlinked text passes clicks through.
+  let mouse;
+  room.addEventListener("pointermove", event => {
+    mouse = event.pointerType === "mouse" ? { x: event.clientX, y: event.clientY } : null;
+  });
+  room.addEventListener("pointerleave", () => { mouse = null; });
+  function readingBubble() {
+    if (speech.hidden || !mouse) return false;
+    const box = speech.getBoundingClientRect();
+    return mouse.x >= box.left && mouse.x <= box.right && mouse.y >= box.top && mouse.y <= box.bottom;
+  }
 
   function linkTo(link, id) {
     link.hidden = !id;
@@ -450,14 +461,9 @@ window.RaskellField = function (room, game) {
     describe(spots.bed, T(room.hasAttribute("data-resting") ? "Wake up" : "Rest in the straw nest"));
     describe(spots.sign, T("Follow the signpost"));
     const local = discoveries[state.place];
-    // Set the position on the painted element so a restored visit draws the right frame immediately.
-    for (const [i, slot] of ["scenery", "counter"].entries()) {
-      spots[slot].querySelector(".clearing__prop").style.backgroundPositionY = ((2 * local.row + i) * 100 / 23) + "%";
-    }
     describe(spots.scenery, T(local.play));
     describe(spots.counter, state.specialtyReady ? T("Pick up {item}").replace("{item}", T(names[local.food])) : T(local.inspect));
     spots.counter.toggleAttribute("data-ready-to-pick", state.specialtyReady);
-    spots.counter.querySelector("i").dataset.icon = local.food;
     drawLandmark();
     drawPouch();
   }
@@ -506,7 +512,7 @@ window.RaskellField = function (room, game) {
       remember();
     }
     const mode = room.dataset.activity;
-    if (game.busy() || !["care","guess","replay"].includes(mode) || speech.contains(document.activeElement) || speech.matches(":hover")) return;
+    if (game.busy() || !["care","guess","replay"].includes(mode) || speech.contains(document.activeElement) || readingBubble()) return;
     if (!speech.hidden && now >= speechUntil) speech.hidden = true;
     if (mode === "care" && !held && speech.hidden) game.wander();
     if (now >= nextThought && !held && !room.querySelector("details[open]") && !room.hasAttribute("data-menu") && !room.hasAttribute("data-resting")) {
@@ -584,12 +590,8 @@ window.RaskellField = function (room, game) {
   }
   function touchScenery(slot) {
     const local = discoveries[state.place], now = Date.now(), playing = slot === "scenery";
-    const prop = spots[slot].querySelector(".clearing__prop");
-    for (const previous of prop.getAnimations()) previous.cancel();
-    // Four hand-drawn poses share a row. Reduced motion holds the changed pose briefly.
-    const poses = (reducedMotion.matches ? [3, 3] : [0, 1, 2, 3, 2, 1, 0])
-      .map(frame => ({ backgroundPositionX: (frame * 100 / 3) + "%", easing: "steps(1, end)" }));
-    prop.animate(poses, { duration: reducedMotion.matches ? 550 : 1450 });
+    speech.hidden = true;
+    game.touchScenery(slot);
     game.effect(local.sounds[playing ? 0 : 1]);
     if (playing) {
       const sky = game.conditions();
@@ -827,7 +829,6 @@ window.RaskellField = function (room, game) {
     drawLandmark();
   };
   this.moveTo = place => {
-    for (const prop of habitat.querySelectorAll(".clearing__prop")) for (const anim of prop.getAnimations()) anim.cancel();
     state.grounds[state.place] = Object.fromEntries(Object.keys(emptyGround).map(k => [k, state[k]]));
     Object.assign(state, state.grounds[place] || emptyGround);
     delete state.grounds[place];
