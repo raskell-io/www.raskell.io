@@ -4,7 +4,6 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
   const go = map.querySelector("[data-map-go]"), prev = map.querySelector("[data-map-prev]"), next = map.querySelector("[data-map-next]");
   const ids = Object.keys(places), atlasHeight = (ids.length - 1) * 156;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const join = new Intl.ListFormat(document.documentElement.lang || "en", { style: "short", type: "conjunction" });
   const back = map.querySelector("[data-map-back]"), sky = map.querySelector("[data-map-forecast]");
   let index = 0, origin, returnTo, aiming = false, drag = null;
 
@@ -52,7 +51,6 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
       list.append(item);
     }
   }
-  const localFriends = place => join.format(place.locals.map(friend => T(guests[friend].name)));
   function discoveryRow(info, label, entries, known, name, seenLabel, missingLabel) {
     const title = document.createElement("dt"), value = document.createElement("dd"), list = document.createElement("ul");
     title.textContent = T(label);
@@ -71,6 +69,12 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
     value.append(list);
     info.append(title, value);
   }
+  function localDiscoveries(info, id) {
+    const place = places[id], specialty = window.RaskellTrails.discoveries[id];
+    discoveryRow(info, "Friends", place.locals, codex.friends, key => guests[key].name, "Met in person", "Still to meet");
+    discoveryRow(info, "Local tastes", place.harvest, codex.items, key => itemNames[key], "Found", "Still to find");
+    discoveryRow(info, "Regional specialty", [specialty.food], codex.items, key => itemNames[key], "Found", "Still to find");
+  }
   for (const [i, id] of ids.entries()) {
     const place = places[id], slide = document.createElement("div");
     slide.className = "foldout__slide"; slide.setAttribute("aria-hidden", "true");
@@ -88,8 +92,9 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
     back.hidden = !returnTo;
     if (returnTo) back.textContent = backLabel(returnTo);
     map.querySelector("[data-map-description]").textContent = T(place.description);
-    map.querySelector("[data-map-friends]").textContent = localFriends(place);
-    map.querySelector("[data-map-food]").textContent = join.format(place.harvest.slice(0, 2).map(item => T(itemNames[item])));
+    const discoveries = map.querySelector(".foldout__discoveries");
+    discoveries.replaceChildren();
+    localDiscoveries(discoveries, id);
     go.dataset.destination = id;
     const access = routeAccess(id);
     checklist(map.querySelector("[data-map-needs]"), access.open ? [] : access.needs);
@@ -204,9 +209,7 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
       updateForecast(weather, id);
       info.append(label, weather);
       const specialty = window.RaskellTrails.discoveries[id];
-      discoveryRow(info, "Friends", place.locals, codex.friends, key => guests[key].name, "Met in person", "Still to meet");
-      discoveryRow(info, "Local tastes", place.harvest, codex.items, key => itemNames[key], "Found", "Still to find");
-      discoveryRow(info, "Regional specialty", [specialty.food], codex.items, key => itemNames[key], "Found", "Still to find");
+      localDiscoveries(info, id);
       body.append(info);
       if (codex.postcards.has(specialty.friend)) {
         const note = document.createElement("figure"), quote = document.createElement("blockquote"), credit = document.createElement("figcaption");

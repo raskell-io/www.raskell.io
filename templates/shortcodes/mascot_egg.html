@@ -14,10 +14,21 @@
     <header class="clearing__header">
       <h2 id="clearing-title" class="clearing__sr">{{ i18n::t(text="Tanuki clearing", lang=locale, config=config) }}</h2>
       <div class="clearing__supplies">
-        <div class="clearing__energy" title="{{ i18n::t(text='Energy', lang=locale, config=config) }}">
-          <meter min="0" max="3" value="3" aria-label="{{ i18n::t(text='Energy', lang=locale, config=config) }}"></meter>
-          <span class="clearing__hearts" aria-hidden="true"></span>
-        </div>
+        <details class="clearing__energy">
+          <summary>
+            <span class="clearing__hearts" aria-hidden="true"></span>
+            <span class="clearing__sr" data-energy-label></span>
+          </summary>
+          <div class="clearing__inventory clearing__rest">
+            <strong aria-live="polite"></strong>
+            <p data-rest-note></p>
+            <progress max="60" hidden aria-label="{{ i18n::t(text='Next half heart', lang=locale, config=config) }}"></progress>
+            <div data-rest-actions>
+              <button type="button" data-nest></button>
+              <button type="button" data-snacks>{{ i18n::t(text="Choose a snack", lang=locale, config=config) }}</button>
+            </div>
+          </div>
+        </details>
         <details class="clearing__nearby">
           <summary>{{ i18n::t(text="Nearby", lang=locale, config=config) }}</summary>
           <div class="clearing__inventory clearing__nearby-list"><strong></strong><div data-nearby-actions></div></div>
@@ -32,6 +43,12 @@
         </details>
       </div>
     </header>
+    <div class="clearing__arrival" hidden aria-hidden="true"><strong></strong><small></small></div>
+    <div class="clearing__watch-tools" hidden>
+      <button type="button" data-pan aria-pressed="false" hidden>{{ i18n::t(text="Slow pan", lang=locale, config=config) }}</button>
+      <button type="button" data-watch-sound>{{ i18n::t(text="Sound", lang=locale, config=config) }}</button>
+      <button type="button" class="clearing__show-controls">{{ i18n::t(text="Show controls", lang=locale, config=config) }}</button>
+    </div>
     <div class="clearing__scene">
       <button type="button" class="clearing__animal" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp" aria-label="{{ i18n::t(text='Pet the tanuki', lang=locale, config=config) }}"><canvas width="48" height="48" aria-hidden="true" style="background-image:url('{{ get_url(path='mascot/tanuki-still.png', cachebust=true) | safe }}')"></canvas><i class="field-icon clearing__pet-heart" data-icon="heart" aria-hidden="true"></i></button>
       <div class="clearing__habitat" hidden>
@@ -50,7 +67,10 @@
       <div class="clearing__controls">
         <div class="clearing__messages" role="log" aria-label="{{ i18n::t(text='Clearing messages', lang=locale, config=config) }}" aria-relevant="additions"></div>
         <section class="clearing__chat" aria-labelledby="clearing-friend" hidden>
-          <strong id="clearing-friend"></strong>
+          <div class="clearing__speaker"><strong id="clearing-friend"></strong>
+            <button type="button" data-visit-card hidden>{{ i18n::t(text="Read postcard", lang=locale, config=config) }}</button>
+          </div>
+          <p class="clearing__shared-snack" hidden><i class="field-icon" aria-hidden="true"></i><span></span></p>
           <p class="clearing__dialogue" aria-live="polite" aria-atomic="true"></p>
           <div class="clearing__replies"></div><a class="clearing__reading" hidden></a>
         </section>
@@ -81,8 +101,7 @@
           </div>
           <ul class="route-needs" data-map-needs hidden></ul>
           <dl><div class="foldout__forecast"><dt>{{ i18n::t(text="Local forecast", lang=locale, config=config) }}</dt><dd data-map-forecast></dd></div>
-          <div><dt>{{ i18n::t(text="Friends", lang=locale, config=config) }}</dt><dd data-map-friends></dd></div>
-          <div><dt>{{ i18n::t(text="Local tastes", lang=locale, config=config) }}</dt><dd data-map-food></dd></div></dl>
+          </dl><dl class="foldout__discoveries"></dl>
         </div>
         <div class="foldout__stops" aria-label="{{ i18n::t(text='Destinations', lang=locale, config=config) }}" role="group"></div>
         <button type="button" class="foldout__go" data-map-go></button>
@@ -102,6 +121,7 @@
           <button type="button" data-page="almanac" aria-controls="clearing-page-almanac">{{ i18n::t(text="Almanac", lang=locale, config=config) }}</button>
           <button type="button" data-page="sound" aria-controls="clearing-page-sound">{{ i18n::t(text="Sound", lang=locale, config=config) }}</button>
           <button type="button" data-page="manual" aria-controls="clearing-page-manual">{{ i18n::t(text="Manual", lang=locale, config=config) }}</button>
+          <button type="button" data-watch>{{ i18n::t(text="Watch the scenery", lang=locale, config=config) }}</button>
           <button type="button" data-quit>{{ i18n::t(text="Quit game", lang=locale, config=config) }}</button>
         </nav>
         <div class="clearing__menu-pages">
@@ -158,7 +178,7 @@
             <label><input type="checkbox" data-audio-enabled autocomplete="off"> {{ i18n::t(text="Clearing audio", lang=locale, config=config) }}</label>
             <p class="clearing__page-note">{{ i18n::t(text="Each place has its own music and sounds. They loop while the clearing is open.", lang=locale, config=config) }}</p>
             <fieldset disabled>
-              {% for label in ["Music", "Ambience", "Interaction sounds"] %}<label>{{ i18n::t(text=label, lang=locale, config=config) }}<input type="range" min="0" max="100" data-volume="{{ loop.index0 }}"></label>{% endfor %}
+              {% for label in ["Music", "Ambience", "Interaction sounds"] %}<label>{{ i18n::t(text=label, lang=locale, config=config) }}<input type="range" min="0" max="100" data-volume="{{ loop.index0 }}"><span data-level aria-hidden="true"></span></label>{% endfor %}
             </fieldset>
             <p role="status" data-audio-error hidden>{{ i18n::t(text="Audio could not load. Try again.", lang=locale, config=config) }}</p>
             <button type="button" data-audio-start hidden>{{ i18n::t(text="Tap to start audio", lang=locale, config=config) }}</button>

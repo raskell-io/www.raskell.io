@@ -11,6 +11,10 @@ window.RaskellField = function (room, game) {
   const speech = room.querySelector(".clearing__speech");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const chat = room.querySelector(".clearing__chat");
+  const visitCard = chat.querySelector("[data-visit-card]");
+  visitCard.addEventListener("click", () => {
+    if (state.visit && game.hasPostcard(state.visit.friend)) game.readPostcard(state.visit.friend, visitCard);
+  });
   const replies = chat.querySelector(".clearing__replies");
   const spots = Object.fromEntries(Array.from(habitat.children, el => [el.dataset.spot, el]));
   const { places, foods, discoveries } = window.RaskellTrails;
@@ -21,9 +25,20 @@ window.RaskellField = function (room, game) {
     button.dataset.nearby = key;
     nearbyActions.append(button);
   }
+  const forage = document.createElement("button");
+  forage.type = "button";
+  forage.dataset.forage = "";
+  forage.textContent = T("Forage for berries");
+  nearbyActions.append(forage);
+  forage.addEventListener("click", () => {
+    if (state.place !== "home" || habitat.hidden || game.busy()) return;
+    nearby.open = false;
+    game.whenAwake(game.forage);
+  });
   function updateNearby() {
     nearby.querySelector("strong").textContent = T(places[state.place].name);
-    for (const button of nearbyActions.children) {
+    forage.hidden = state.place !== "home";
+    for (const button of nearbyActions.querySelectorAll("[data-nearby]")) {
       const spot = spots[button.dataset.nearby];
       button.hidden = spot.hidden;
       if (spot.hidden) continue;
@@ -252,15 +267,16 @@ window.RaskellField = function (room, game) {
     bamboo: ["Yesterday that was a bump in the path. Today, lunch."],
     mushroom: ["It grew its own little hat. I like that in a snack."]
   };
-  let spokenForm = null, thoughtIndex = 0;
+  let spokenForm = null, guessing = false, thoughtIndex = 0;
   function costume(id, mode, arriving = false) {
     const voice = voices[id];
     if (!voice) return;
     // A guess cycles the two clues; a replay starts with the thoughts and then goes round everything.
     const pool = mode === "guess" ? voice.clues.map(line => [line]) : [...voice.lines, ...voice.clues.map(line => [line])];
-    if (arriving || spokenForm !== id) thoughtIndex = 0;
+    if (arriving || spokenForm !== id || guessing !== (mode === "guess")) thoughtIndex = 0;
     else thoughtIndex = (thoughtIndex + 1) % pool.length;
     spokenForm = id;
+    guessing = mode === "guess";
     const [line, note] = pool[thoughtIndex];
     say(voice.mood, line, mode === "guess" ? null : note || null);
   }
@@ -521,7 +537,7 @@ window.RaskellField = function (room, game) {
     }
     animal.setAttribute("aria-label", held ? T("Offer {item}").replace("{item}", T(names[held])) :
       T(room.hasAttribute("data-resting") ? "Wake up" : room.dataset.activity === "guess" ? "Touch the disguise" :
-        game.currentForm() === "robot" ? "Talk to the robot" : "Pet the tanuki"));
+        game.currentForm() === "robot" ? "Talk to the robot" : game.currentForm() ? "Touch the disguise" : "Pet the tanuki"));
   }
   function describe(el, label) {
     el.dataset.label = label;
@@ -607,7 +623,7 @@ window.RaskellField = function (room, game) {
     if (game.busy() || !["care","guess","replay"].includes(mode) || speech.contains(document.activeElement) || readingBubble()) return;
     if (!speech.hidden && now >= speechUntil) speech.hidden = true;
     if (mode === "care" && !held && speech.hidden) game.wander();
-    if (now >= nextThought && !held && !pouch.open && !nearby.open && !room.hasAttribute("data-menu") && !room.hasAttribute("data-resting")) {
+    if (!room.hasAttribute("data-watching") && now >= nextThought && !held && !pouch.open && !nearby.open && !room.hasAttribute("data-menu") && !room.hasAttribute("data-resting")) {
       const form = game.currentForm();
       if (form) costume(form, mode);
       else if (mode === "care") muse();
@@ -621,6 +637,7 @@ window.RaskellField = function (room, game) {
       return;
     }
     game.effect(slot === "leaf" ? "leaf" : "pick");
+    game.pocketItem(id, spots[slot]);
     change(id, 1);
     game.collect?.("items", id);
     state[slot] = null;
@@ -695,6 +712,7 @@ window.RaskellField = function (room, game) {
       message(T(local.response));
     } else if (state.specialtyReady) {
       if (count(local.food) >= 9) return message(T("Make room in your pouch first."));
+      game.pocketItem(local.food, spots.counter);
       change(local.food, 1);
       held = local.food;
       game.collect("items", held);
@@ -732,16 +750,16 @@ window.RaskellField = function (room, game) {
     game.meet(friend, paintVisit);
     remember();
   }
-  // Two topics the tanuki has not talked about with this friend yet: the next one in order, and a surprise from
-  // the rest. Once all are done the friend starts over, without repeating the topic of the last visit.
+  // Offer an unheard topic first. When one remains in the cycle, pair it with an older story.
   function offerFor(friend) {
     const all = friends[friend].topics.map((_, i) => i);
     if (all.length === 2) return state.memories[friend] === 0 ? [1, 0] : all;
     let talked = (state.talked[friend] || []).filter(i => all.includes(i));
-    if (all.length - talked.length < 2) talked = [];
+    if (all.every(i => talked.includes(i))) talked = [];
     state.talked[friend] = talked;
     const open = all.filter(i => !talked.includes(i) && (talked.length || i !== state.memories[friend]));
-    const first = open[0], rest = open.slice(1);
+    const first = open[0];
+    const rest = open.length > 1 ? open.slice(1) : all.filter(i => i !== first && i !== state.memories[friend]);
     return [first, rest[between(0, rest.length - 1)]];
   }
   function replyButton(label, value, parent = replies) {
@@ -755,7 +773,9 @@ window.RaskellField = function (room, game) {
   function paintVisit() {
     const { friend, last, reply } = state.visit;
     const guest = friends[friend];
-    chat.querySelector("strong").textContent = T(guest.name);
+    const speaker = chat.querySelector("strong");
+    speaker.replaceChildren(game.friendPortrait(friend), T(guest.name));
+    visitCard.hidden = !game.hasPostcard(friend);
     const greeting = friend === "mouse" && state.button === "carried"
       ? "This grass belt keeps slipping. I think my coat used to have a button here."
       : last === null ? guest.hello : guest.topics[last][3];
@@ -765,6 +785,12 @@ window.RaskellField = function (room, game) {
       carried: "The crow drops a brass button into your paw. A loop of grey thread still hangs from it.",
       returned: "The mouse slips the button through its coat. The blade of grass holding it shut can go back to being a belt." };
     chat.querySelector(".clearing__dialogue").textContent = T(specials[visit.show] || (reply === null ? greeting : guest.topics[reply][1]));
+    const shared = chat.querySelector(".clearing__shared-snack");
+    shared.hidden = !visit.snack;
+    if (visit.snack) {
+      shared.querySelector("i").dataset.icon = visit.snack;
+      shared.querySelector("span").textContent = T("Shared on the leaf · {item}").replace("{item}", T(names[visit.snack]));
+    }
     replies.replaceChildren();
     if (visit.show === "menu") {
       const tray = document.createElement("div"), foods = document.createElement("div");
@@ -783,12 +809,16 @@ window.RaskellField = function (room, game) {
         quantity.textContent = "×" + count(id);
         choice.append(quantity);
         let label = T("Share {item} ({count} in pouch)").replace("{item}", T(names[id])).replace("{count}", count(id));
-        if (id === visit.packed) {
-          const packed = document.createElement("span");
-          packed.className = "clearing__packed-label";
-          packed.textContent = T("Brought along");
-          choice.append(packed);
-          label += ". " + packed.textContent;
+        const familiar = game.sharedBefore(friend, id);
+        if (id === visit.packed || familiar) {
+          const caption = document.createElement("span");
+          caption.className = "clearing__packed-label";
+          const labels = [];
+          if (id === visit.packed) labels.push(T("Brought along"));
+          if (familiar) labels.push(T("Shared before"));
+          caption.textContent = labels.join(" · ");
+          choice.append(caption);
+          label += ". " + caption.textContent;
         }
         choice.setAttribute("aria-label", label);
         const icon = document.createElement("i");
@@ -820,7 +850,7 @@ window.RaskellField = function (room, game) {
     state.visit = null;
     delete room.dataset.picnic;
     state.bushAt = Date.now() + between(32, 54) * 1000;
-    game.farewell(spots.bush, !!state.postcard);
+    game.farewell(spots.bush, state.postcard);
     drawField();
   }
   replies.addEventListener("click", event => {
@@ -836,9 +866,13 @@ window.RaskellField = function (room, game) {
       return;
     }
     if (["picnic", "fold", "button"].includes(choice) || choice.startsWith("eat-")) {
-      if (choice === "picnic" && !visit.snack) visit.show = "menu";
-      else if (choice === "fold") visit.show = null;
-      else if (choice === "button" && visit.friend === "crow" && !state.button) {
+      if (choice === "picnic" && !visit.snack) {
+        visit.beforePicnic = visit.show;
+        visit.show = "menu";
+      } else if (choice === "fold") {
+        visit.show = visit.beforePicnic;
+        delete visit.beforePicnic;
+      } else if (choice === "button" && visit.friend === "crow" && !state.button) {
         room.dataset.button = state.button = visit.show = "carried";
         game.collect("items", "button");
       } else if (choice === "button" && visit.friend === "mouse" && state.button === "carried") {
@@ -848,10 +882,13 @@ window.RaskellField = function (room, game) {
         const id = choice.slice(4);
         if (visit.snack || visit.show !== "menu" || !Object.hasOwn(tastes, id) || !count(id)) return;
         change(id, -1); visit.snack = id; visit.show = "snack";
+        delete visit.beforePicnic;
+        game.collect("picnics", visit.friend + "/" + id);
         game.collect("outings", "picnic");
       } else return;
       game.effect(choice === "button" ? "button" : choice.startsWith("eat-") ? "bite" : "leaf");
       drawPouch(); paintVisit();
+      if (choice.startsWith("eat-")) game.shareSnack();
       const next = choice === "fold" ? replies.querySelector("[data-reply=picnic]") : null;
       (next || replies.querySelector("button:not([hidden])")).focus();
       remember();
@@ -861,10 +898,11 @@ window.RaskellField = function (room, game) {
     if (visit.reply !== null || !visit.offer.includes(index)) return;
     game.replySound(visit.friend);
     visit.reply = index;
+    game.collect("conversations", visit.friend + "/" + index);
     visit.show = null;
     const first = Object.keys(state.memories).length === 0;
     state.memories[visit.friend] = index;
-    state.talked[visit.friend] = [...(state.talked[visit.friend] || []), index];
+    if (!state.talked[visit.friend]?.includes(index)) (state.talked[visit.friend] ||= []).push(index);
     const gift = first || between(1, 12) === 1 ? "broad" : null;
     if (gift && count(gift) < 9) {
       change(gift, 1);
@@ -932,6 +970,18 @@ window.RaskellField = function (room, game) {
   // The album lists everything the field can show, in the order a player meets it.
   this.catalogue = { names, friends, thoughts, voices, origins };
   this.linkTo = linkTo;
+  this.hasSnacks = () => Object.keys(tastes).some(id => count(id));
+  this.chooseSnack = () => {
+    const filter = pouch.querySelector("select");
+    filter.value = "";
+    refreshPouchFilter();
+    const snack = Array.from(slots.children).find(slot => Object.hasOwn(tastes, slot.dataset.item));
+    if (!snack) return;
+    pouch.open = true;
+    game.effect("pouch");
+    snack.focus({ preventScroll: true });
+    snack.scrollIntoView({ block: "nearest" });
+  };
   this.hasOffer = () => !!held && count(held) > 0;
   this.react = say;
   this.leaveVisit = leaveVisit;
@@ -1012,6 +1062,10 @@ window.RaskellField = function (room, game) {
         const talked = Array.isArray(saved.talked?.[id]) ? saved.talked[id].filter(i => quantity(i, limit)) : [];
         // A save from before the topic pool knew only the topic of the last visit.
         state.talked[id] = talked.length || state.memories[id] === undefined ? [...new Set(talked)] : [state.memories[id]];
+        // Recover the conversations that older saves kept for repeat greetings.
+        for (const topic of new Set([...state.talked[id], state.memories[id]])) {
+          if (topic !== undefined) game.collect("conversations", id + "/" + topic);
+        }
       }
       const v = saved.visit;
       const topic = (id, n) => n === null || quantity(n, friends[id].topics.length - 1);
@@ -1021,12 +1075,14 @@ window.RaskellField = function (room, game) {
         if (v.reply === null || offer.includes(v.reply)) state.visit = { friend: v.friend, reply: v.reply, last: v.last, offer,
           packed: typeof v.packed === "string" && Object.hasOwn(tastes, v.packed) && count(v.packed) ? v.packed : null,
           snack: Object.hasOwn(tastes, v.snack) ? v.snack : null,
+          beforePicnic: v.show === "menu" && ["clue", "carried", "returned"].includes(v.beforePicnic) ? v.beforePicnic : null,
           heardClue: v.heardClue === true, show: ["carried", "returned", "snack", "menu", "clue"].includes(v.show) ? v.show : null };
       } else if (saved.debate) {
         // A visitor already on the old path stays for a friendly conversation.
         state.visit = { friend: "moth", reply: null, last: null, offer: [0, 1] };
       }
     }
+    if (state.visit?.snack) game.collect("picnics", state.visit.friend + "/" + state.visit.snack);
     delete room.dataset.picnic;
     room.dataset.ferry = state.ferry;
     room.dataset.button = state.button || "";
