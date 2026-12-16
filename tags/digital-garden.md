@@ -37,5 +37,6 @@ Explained in full: https://raskell.io/notes/digital-garden.md
 
 ## Notes
 
+- [The tanuki in the corner](https://raskell.io/notes/the-tanuki-in-the-corner.md) (2026-12-16): How the raskell tanuki went from a favicon to a companion that knows every page here and helps you find your way, with no model inside, yet.
 - [Digital garden](https://raskell.io/notes/digital-garden.md) (2026-12-12): What a digital garden is, where the idea comes from, how this site practises it, and why gardens matter more once agents do the reading.
 - [Own the source, rent the sinks](https://raskell.io/notes/own-the-source-rent-the-sinks.md) (2026-12-11): My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered.

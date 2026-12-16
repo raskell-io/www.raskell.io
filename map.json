@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-16T07:21:24+00:00",
+ "generated": "2026-12-16T10:00:56+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 778,
-  "links": 3685,
+  "nodes": 779,
+  "links": 3695,
   "kinds": {
    "article": 68,
-   "note": 110,
+   "note": 111,
    "talk": 1,
    "dataset": 2,
    "tag": 224,
@@ -24,7 +24,7 @@
    "hub": 6
   },
   "relations": {
-   "about": 2111,
+   "about": 2117,
    "broader": 335,
    "defined_in": 9,
    "first_used_in": 19,
@@ -32,7 +32,7 @@
    "in_category": 24,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 577,
+   "links_to": 581,
    "mentions": 167,
    "in_group": 35,
    "related": 8,
@@ -194,7 +194,7 @@
    "date": "2026-11-26",
    "minutes": 26,
    "markdown": "https://raskell.io/articles/agent-experience.md",
-   "degree": 22
+   "degree": 23
   },
   {
    "id": "a:/articles/i-stopped-consuming/",
@@ -206,7 +206,7 @@
    "date": "2026-11-24",
    "minutes": 20,
    "markdown": "https://raskell.io/articles/i-stopped-consuming.md",
-   "degree": 36
+   "degree": 37
   },
   {
    "id": "a:/articles/review-a-brief-history-of-intelligence/",
@@ -916,6 +916,17 @@
    "degree": 4
   },
   {
+   "id": "a:/notes/the-tanuki-in-the-corner/",
+   "kind": "note",
+   "label": "The tanuki in the corner",
+   "url": "https://raskell.io/notes/the-tanuki-in-the-corner/",
+   "meta": "2026-12-16",
+   "description": "How the raskell tanuki went from a favicon to a companion that knows every page here and helps you find your way, with no model inside, yet.",
+   "date": "2026-12-16",
+   "markdown": "https://raskell.io/notes/the-tanuki-in-the-corner.md",
+   "degree": 10
+  },
+  {
    "id": "a:/notes/jungian-cognitive-functions/",
    "kind": "note",
    "label": "Jungian cognitive functions",
@@ -1047,7 +1058,7 @@
    "date": "2026-12-11",
    "updated": "2026-12-12",
    "markdown": "https://raskell.io/notes/own-the-source-rent-the-sinks.md",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "a:/notes/people-who-shaped-how-i-think/",
@@ -1213,7 +1224,7 @@
    "description": "Why Haskell is in the name of this site: the ideas I took from it, why they matter more now that agents write code, and the tools I am building for it.",
    "date": "2026-12-07",
    "markdown": "https://raskell.io/notes/the-h-in-raskell.md",
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "a:/notes/the-traveller-mode/",
@@ -2283,11 +2294,11 @@
    "kind": "tag",
    "label": "Agents",
    "url": "https://raskell.io/tags/agents/",
-   "meta": "Concept · 53 pages",
+   "meta": "Concept · 54 pages",
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
-   "pages": 53,
-   "degree": 78
+   "pages": 54,
+   "degree": 79
   },
   {
    "id": "t:ai-alignment",
@@ -2804,12 +2815,12 @@
    "kind": "tag",
    "label": "Digital garden",
    "url": "https://raskell.io/tags/digital-garden/",
-   "meta": "Concept · 3 pages",
+   "meta": "Concept · 4 pages",
    "description": "A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten.",
    "topic_kind": "concept",
-   "pages": 3,
+   "pages": 4,
    "origin": "adopted",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "t:distributed-systems",
@@ -3126,11 +3137,11 @@
    "kind": "tag",
    "label": "Game design",
    "url": "https://raskell.io/tags/game-design/",
-   "meta": "Concept · 7 pages",
+   "meta": "Concept · 8 pages",
    "description": "Making games: rules that are fun to play, worlds that reward attention, and games that model something larger than themselves.",
    "topic_kind": "concept",
-   "pages": 7,
-   "degree": 17
+   "pages": 8,
+   "degree": 18
   },
   {
    "id": "t:game-theory",
@@ -3148,11 +3159,11 @@
    "kind": "tag",
    "label": "Games",
    "url": "https://raskell.io/tags/games/",
-   "meta": "Domain · 8 pages",
+   "meta": "Domain · 9 pages",
    "description": "Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.",
    "topic_kind": "domain",
-   "pages": 8,
-   "degree": 28
+   "pages": 9,
+   "degree": 29
   },
   {
    "id": "t:genetics",
@@ -3547,11 +3558,11 @@
    "kind": "tag",
    "label": "Local-first",
    "url": "https://raskell.io/tags/local-first/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 7 pages",
    "description": "Software that keeps data on your devices and syncs through CRDTs, with the network as an optimisation.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 10
+   "pages": 7,
+   "degree": 11
   },
   {
    "id": "t:machine-learning",
@@ -4258,11 +4269,11 @@
    "kind": "tag",
    "label": "Soundscapes",
    "url": "https://raskell.io/tags/soundscapes/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 3 pages",
    "description": "Music and sound made to put the listener in a place: ambient, downtempo, and game soundtracks, often over a looping scene from a game or an imagined landscape.",
    "topic_kind": "concept",
-   "pages": 2,
-   "degree": 4
+   "pages": 3,
+   "degree": 5
   },
   {
    "id": "t:sovereignty",
@@ -9315,6 +9326,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/the-tanuki-in-the-corner/",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/hire-the-harness-write-the-job/",
    "target": "t:agents",
    "rel": "about"
@@ -10935,6 +10951,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/the-tanuki-in-the-corner/",
+   "target": "t:digital-garden",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/digital-garden/",
    "target": "t:digital-garden",
    "rel": "about"
@@ -12015,6 +12036,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/the-tanuki-in-the-corner/",
+   "target": "t:game-design",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/about-art-and-skill/",
    "target": "t:game-design",
    "rel": "about"
@@ -12073,6 +12099,11 @@
    "source": "t:game-theory",
    "target": "t:strategy",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-tanuki-in-the-corner/",
+   "target": "t:games",
+   "rel": "about"
   },
   {
    "source": "a:/notes/blue-water-white-plastic/",
@@ -13208,6 +13239,11 @@
    "source": "t:literature",
    "target": "t:culture",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-tanuki-in-the-corner/",
+   "target": "t:local-first",
+   "rel": "about"
   },
   {
    "source": "a:/articles/context-is-king/",
@@ -14948,6 +14984,11 @@
    "source": "t:solarpunk",
    "target": "t:utopias",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-tanuki-in-the-corner/",
+   "target": "t:soundscapes",
+   "rel": "about"
   },
   {
    "source": "a:/notes/about-art-and-skill/",
@@ -17532,6 +17573,26 @@
   {
    "source": "a:/articles/all-beginning-is-haskell/",
    "target": "a:/articles/mise-ate-my-makefile/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-tanuki-in-the-corner/",
+   "target": "a:/articles/agent-experience/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-tanuki-in-the-corner/",
+   "target": "a:/articles/i-stopped-consuming/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-tanuki-in-the-corner/",
+   "target": "a:/notes/own-the-source-rent-the-sinks/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-tanuki-in-the-corner/",
+   "target": "a:/notes/the-h-in-raskell/",
    "rel": "links_to"
   },
   {

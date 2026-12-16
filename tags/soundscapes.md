@@ -20,5 +20,6 @@ Music and sound made to put the listener in a place: ambient, downtempo, and gam
 
 ## Notes
 
+- [The tanuki in the corner](https://raskell.io/notes/the-tanuki-in-the-corner.md) (2026-12-16): How the raskell tanuki went from a favicon to a companion that knows every page here and helps you find your way, with no model inside, yet.
 - [Soundscapes](https://raskell.io/notes/soundscapes.md) (2026-12-12): Ambient and game-inspired downtempo over a looping scene from a game or a distant place: the music I listen to most, and why it works on me.
 - [About Art and Skill](https://raskell.io/notes/about-art-and-skill.md) (2026-12-12): I was raised to become an artist and became a computer person instead. The talent turned into design, and art is still what I think humans are for.

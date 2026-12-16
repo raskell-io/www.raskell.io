@@ -37,6 +37,7 @@ Games made with care: tactics, fishing, and the engines and fantasy consoles the
 
 ## Notes
 
+- [The tanuki in the corner](https://raskell.io/notes/the-tanuki-in-the-corner.md) (2026-12-16): How the raskell tanuki went from a favicon to a companion that knows every page here and helps you find your way, with no model inside, yet.
 - [Soundscapes](https://raskell.io/notes/soundscapes.md) (2026-12-12): Ambient and game-inspired downtempo over a looping scene from a game or a distant place: the music I listen to most, and why it works on me.
 - [Blue water, white plastic](https://raskell.io/notes/blue-water-white-plastic.md) (2026-12-12): The internet names aesthetics. Mine are Y2K, Solarpunk, and Cyberparadism, and under them the sea and sky of the Dreamcast and GameCube.
 - [The traveller mode](https://raskell.io/notes/the-traveller-mode.md) (2026-12-07): Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.

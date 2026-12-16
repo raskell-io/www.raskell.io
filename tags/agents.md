@@ -57,6 +57,7 @@ LLM agents as software: the loop, tools, context, memory, sandboxes, and the pla
 
 ## Notes
 
+- [The tanuki in the corner](https://raskell.io/notes/the-tanuki-in-the-corner.md) (2026-12-16): How the raskell tanuki went from a favicon to a companion that knows every page here and helps you find your way, with no model inside, yet.
 - [The zookeeper](https://raskell.io/notes/the-zookeeper.md) (2026-12-01): In 2026 my job became keeping a zoo of Claude Code and Codex sessions, at work and at home. I like it more than I expected.
 - [The perfect employee has nothing to lose](https://raskell.io/notes/the-perfect-employee-has-nothing-to-lose.md) (2026-11-21): Taleb says firms hire employees because employees have a reputation to protect. An AI agent has none, so its owner carries all of it.
 - [The most intolerant wins](https://raskell.io/notes/the-most-intolerant-wins.md) (2026-11-21): Taleb's minority rule: a strict few win when the flexible many do not mind. It is how formats, standards, and this site's files for agents spread.

@@ -27,6 +27,7 @@ Software that keeps data on your devices and syncs through CRDTs, with the netwo
 
 ## Notes
 
+- [The tanuki in the corner](https://raskell.io/notes/the-tanuki-in-the-corner.md) (2026-12-16): How the raskell tanuki went from a favicon to a companion that knows every page here and helps you find your way, with no model inside, yet.
 - [An agent's own data pod](https://raskell.io/notes/an-agents-own-data-pod.md) (2026-10-26): If an agent is a principal of its own, it needs its own data as well as its own identity: what it learned, what it was told, what it may keep.
 
 ## Projects
