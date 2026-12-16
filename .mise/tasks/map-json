@@ -12,7 +12,9 @@ import re
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 html = open(os.path.join(ROOT, "public", "map", "index.html")).read()
-raw = json.loads(re.search(r'id="?map-data"?[^>]*>(.*?)</script>', html, re.S).group(1))
+inline = re.search(r'id="?map-data"?[^>]*>(.*?)</script>', html, re.S).group(1)
+# After page-data the graph lives in map/graph.json beside the page.
+raw = json.loads(inline) if inline.strip() else json.load(open(os.path.join(ROOT, "public", "map", "graph.json")))
 nodes = {n["id"]: n for n in raw["nodes"] if n}
 # What each relation means, subject first. The theme's graph_data.html writes links as [subject, object, relation].
 RELATIONS = {

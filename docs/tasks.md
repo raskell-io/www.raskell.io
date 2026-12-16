@@ -50,6 +50,8 @@ These read `public/`, so they need a build first.
 | Task | Writes | Needs |
 |---|---|---|
 | `map-layout` | The map's layout, run once in headless Chrome and stored in `public/map/index.html`, so the page opens settled; needs Chrome (`CHROME` to name it) | |
+| `map-thumbs` | The 96 px copy of each gallery photo that its dot on the map shows, `static/gallery/thumbs/<id>.avif`; committed | `[<id> ...] [--force]` |
+| `page-data` | Moves the map's graph and the search index out of their pages into `map/graph.json` and `search/index.json`, which readers download once; run last of the data steps | |
 | `map-json` | `public/map.json`, `public/tags.json`, `public/tags.skos.jsonld`, and the topic Markdown copies | |
 | `garden-json` | `public/garden.json` and `public/links.json`, from the search page's index | |
 | `og [path ...]` | A 1200x630 social card for every page, or only for the paths given (`articles/<slug>`), in `public/og/`. With `OG_CACHE=<dir>` it only draws cards that changed | Chrome or Chromium (`CHROME` to name its path) |
@@ -91,5 +93,6 @@ mise exec zola@0.22.1 -- zola build
 mise run map-layout
 mise run map-json
 mise run garden-json
+mise run page-data
 mise run og
 ```

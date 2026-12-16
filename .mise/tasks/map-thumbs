@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+#MISE description="Write the small copy of each gallery photo that its dot on the map shows (static/gallery/thumbs/<id>.avif)"
+"""
+mise run map-thumbs [<id> ...] [--force]
+
+A photo's node on the map is a dot about 20 px wide; loading the photo itself for it cost the map page close to
+2 MB. This writes a 96x96 copy of each photo in data/gallery.toml, cropped square around the centre, without
+metadata, to static/gallery/thumbs/<id>.avif, and the theme's graph_data.html uses it when it is there (the full
+file otherwise). Zola cannot read AVIF, so the copies are made here, once, and committed, like the reading covers.
+
+Without ids it writes the copies that are missing; --force writes them again (after a photo's file changed).
+"""
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+OUT = os.path.join(ROOT, "static", "gallery", "thumbs")
+SIZE = 96
+
+
+def photos():
+    text = open(os.path.join(ROOT, "data", "gallery.toml")).read()
+    for block in re.split(r"^\[\[photos\]\]\s*$", text, flags=re.M)[1:]:
+        pid = re.search(r'^id\s*=\s*"([^"]+)"', block, re.M)
+        fil = re.search(r'^file\s*=\s*"([^"]+)"', block, re.M)
+        if pid and fil:
+            yield pid.group(1), fil.group(1)
+
+
+def main():
+    args = sys.argv[1:]
+    force = "--force" in args
+    want = [a for a in args if not a.startswith("--")]
+    os.makedirs(OUT, exist_ok=True)
+    known = dict(photos())
+    for w in want:
+        if w not in known:
+            sys.exit("map-thumbs: no photo %s in data/gallery.toml" % w)
+    made = 0
+    for pid, fil in known.items():
+        if want and pid not in want:
+            continue
+        dest = os.path.join(OUT, pid + ".avif")
+        if os.path.exists(dest) and not force and not want:
+            continue
+        src = os.path.join(ROOT, "static", fil)
+        if not os.path.exists(src):
+            print("map-thumbs: %s: %s not found" % (pid, src))
+            continue
+        subprocess.run(["magick", src + "[0]", "-auto-orient", "-resize", "%dx%d^" % (SIZE, SIZE), "-gravity", "center",
+                        "-extent", "%dx%d" % (SIZE, SIZE), "-strip", "-quality", "60", dest], check=True)
+        made += 1
+        print("map-thumbs: %s (%d bytes)" % (os.path.relpath(dest, ROOT), os.path.getsize(dest)))
+    print("map-thumbs: %d written, %d photos" % (made, len(known)))
+
+
+if __name__ == "__main__":
+    main()

@@ -171,6 +171,9 @@ if os.path.exists("data/gallery.toml"):
         for p in problems:
             errors += 1
             print("gallery %-24s %s" % (pid, p))
+        # Not an error: the map then loads the photo itself for its dot.
+        if field("id") and not os.path.isfile(os.path.join("static", "gallery", "thumbs", pid + ".avif")):
+            print("gallery %-24s note: no small copy for the map (mise run map-thumbs %s)" % (pid, pid))
 
 # Peers (data/peers.toml): people with a site of their own, shown on /peers/, on the map, in llms.txt and peers.opml.
 XFN = {"friend", "acquaintance", "contact", "met", "co-worker", "colleague", "co-resident", "neighbor", "child",

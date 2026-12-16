@@ -57,6 +57,11 @@ jobs:
       - name: Publish garden.json and links.json
         run: mise run garden-json
 
+      # Last of the data steps: the map's graph and the search index move out of their pages into
+      # map/graph.json and search/index.json, which readers download once (see .mise/tasks/page-data).
+      - name: Move page data into files
+        run: mise run page-data
+
       # Social cards are drawn only when their content changed: the cache holds last run's cards by fingerprint
       # (see .mise/tasks/og). A new key each run saves the fresh set; restore-keys picks up the latest one.
       - name: Restore the social card cache

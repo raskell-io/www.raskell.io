@@ -80,7 +80,7 @@ Once registered, content reaches all of these without further work, unless the t
 | Offline reading and instant search, on readers' devices | theme `static/seijaku-sw.js`, registered by `seijaku-offline.js` (`offline = true` under `[extra.seijaku]`) | every page read (the last 50), the search page's index, the full-text index, and the map page's graph, refreshed in the background; the clearing at `/mascot/` keeps its own worker (`static/clearing-sw.js`) |
 | Sitemap, IndexNow ping | Zola; CI on push | every page |
 
-CI order matters: `tags-check`, `security-txt`, `llms`, `topic-pages`, `zola build`, `map-layout`, `map-json`, `garden-json`, `og`,
+CI order matters: `tags-check`, `security-txt`, `llms`, `topic-pages`, `zola build`, `map-layout`, `map-json`, `garden-json`, `page-data`, `og`,
 deploy, IndexNow.
 
 ## Topics are for discovery
@@ -235,6 +235,8 @@ Covers are fetched once and committed; CI does not fetch them.
 2. Add a `[[photos]]` block to `data/gallery.toml` (fields documented at the top of the file): `width` and `height`
    from `magick identify`, `alt`, a caption, `taken` as a month, a `place` no finer than a city, and topics for what
    the picture shows. Set `page` when it illustrates an article and `work` when it shows a book from the reading log.
+   Then `mise run map-thumbs <id>` writes the small copy its dot on the map shows (`static/gallery/thumbs/<id>.avif`);
+   commit it with the photo. Without it the map loads the whole photo for a 20 px dot, and `tags-check` notes it.
 3. Leave `graded` out for a photo in colour: the page lays the tritone over it. Set `graded = true` only when the
    file itself is already toned.
 4. It reaches `/gallery/`, the strip on each of its topic pages, the map as a photo node, search under Photos,
@@ -414,6 +416,7 @@ mise run topic-pages                                  # the topic pages of every
 mise exec zola@0.22.1 -- zola build                   # add --drafts to see drafts
 mise run map-layout                                   # the map's positions, stored in public/map/index.html
 mise run map-json && mise run garden-json             # the data files, from the built pages
+mise run page-data                                    # the graph and the search index out of their pages, into files
 mise run og articles/<slug>                           # one social card, to look at
 mise exec zola@0.22.1 -- zola check --skip-external-links
 mise exec zola@0.22.1 -- zola serve --drafts --port 1111

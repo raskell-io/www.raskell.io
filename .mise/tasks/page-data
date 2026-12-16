@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+#MISE description="Last data step after `zola build`: move the map's graph and the search index out of their pages into cached files"
+"""
+The map page and the search page carry their data inline (the graph, with the layout map-layout stored; the
+search index), about 130 KB compressed each. Every page's "On the map" box and the `/` search dialog fetched those
+whole pages to read it, and a deploy that changed nothing in the data still made every reader download it again
+with the page. This moves the data into a file beside each page, in every language:
+
+  <lang>/map/index.html     ->  <lang>/map/graph.json      (the graph, with the stored layout as "layout")
+  <lang>/search/index.html  ->  <lang>/search/index.json   (the search index)
+
+and leaves the script element empty with data-src naming the file, plus a preload so the page asks for it at once.
+The theme's scripts read the file when the element is empty and fall back to the inline data otherwise, so
+`zola serve` and a build without this step work as before.
+
+Run it after map-layout, map-json, and garden-json, which read the inline data (they also read the files, so the
+order is not fatal).
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+PUBLIC = os.path.join(ROOT, "public")
+KINDS = [("map-data", "graph.json"), ("garden-data", "index.json")]
+
+
+def script(ident, html):
+    return re.search(r'<script[^>]*\bid="?%s"?[^>]*>(.*?)</script>' % ident, html, re.S)
+
+
+def main():
+    if not os.path.isdir(PUBLIC):
+        sys.exit("page-data: public/ not found; run zola build first")
+    moved = []
+    for base, _, files in os.walk(PUBLIC):
+        if "index.html" not in files:
+            continue
+        path = os.path.join(base, "index.html")
+        html = open(path, encoding="utf-8").read()
+        changed = False
+        for ident, name in KINDS:
+            m = script(ident, html)
+            if not m or not m.group(1).strip():
+                continue
+            data = json.loads(m.group(1))
+            if ident == "map-data":
+                laid = script("map-layout", html)
+                if laid:
+                    data["layout"] = json.loads(laid.group(1))
+                    html = html[:laid.start()] + html[laid.end():]
+                    m = script(ident, html)
+            body = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            with open(os.path.join(base, name), "w", encoding="utf-8") as f:
+                f.write(body)
+            tag = ('<link rel="preload" href="%s" as="fetch" crossorigin="anonymous">'
+                   '<script type="application/json" id="%s" data-src="%s"></script>' % (name, ident, name))
+            html = html[:m.start()] + tag + html[m.end():]
+            changed = True
+            moved.append("%s (%d KB)" % (os.path.relpath(os.path.join(base, name), PUBLIC), len(body.encode()) // 1024))
+        if changed:
+            open(path, "w", encoding="utf-8").write(html)
+    if not moved:
+        print("page-data: nothing inline to move (already done?)")
+    for m in moved:
+        print("page-data: " + m)
+
+
+if __name__ == "__main__":
+    main()

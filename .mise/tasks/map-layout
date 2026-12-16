@@ -48,7 +48,10 @@ def main():
     try:
         # Point the copy's assets at the built files, so it runs the theme's script from this build.
         copy = html
-        base = base_url()
+        # The address the build used: the page's canonical link (a build with --base-url differs from config.toml).
+        tag = next((t for t in re.findall(r"<link\b[^>]*>", html) if re.search(r'rel="?canonical\b', t)), "")
+        canon = re.search(r'href="?([^" >]+)/map/', tag)
+        base = canon.group(1) if canon else base_url()
         if base:
             copy = copy.replace(base + "/", "file://" + PUBLIC + "/")
         src = os.path.join(PUBLIC, "map", ".layout.html")

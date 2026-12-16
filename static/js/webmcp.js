@@ -19,9 +19,14 @@
   var gardenP = null;
   function garden() {
     return gardenP || (gardenP = json("/garden.json").catch(function () {
-      return fetch(ORIGIN + "/search/").then(function (r) { return r.text(); }).then(function (html) {
-        var m = html.match(/<script[^>]*id="?garden-data"?[^>]*>([\s\S]*?)<\/script>/);
-        if (!m) { throw new Error("no search index"); }
+      return fetch(ORIGIN + "/search/index.json").then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); }).catch(function () {
+        return fetch(ORIGIN + "/search/").then(function (r) { return r.text(); }).then(function (html) {
+          var m = html.match(/<script[^>]*id="?garden-data"?[^>]*>([\s\S]*?)<\/script>/);
+          if (!m || !m[1].trim()) { throw new Error("no search index"); }
+          return m[1];
+        });
+      }).then(function (inline) {
+        var m = [null, inline];
         var rows = JSON.parse(m[1]).items.filter(Boolean), links = {}, items = [];
         rows.forEach(function (r) {
           if (r.k !== "link") { items.push({ kind: r.k === "article" && (r.c || []).indexOf("reviews") >= 0 ? "review" : r.k, title: r.t, url: r.u, description: r.d, date: r.y, topics: r.g, meta: r.m, file: r.x, licence: r.l, licence_url: r.lu }); return; }
@@ -44,9 +49,14 @@
   // map.json when published (CI writes it after the build), else the inline graph on the map page, in the same shape.
   function graph() {
     return graphP || (graphP = fetch(ORIGIN + "/map.json").then(function (r) { if (!r.ok) { throw new Error("map.json " + r.status); } return r.json(); }).catch(function () {
-      return fetch(ORIGIN + "/map/").then(function (r) { return r.text(); }).then(function (html) {
-        var m = html.match(/<script[^>]*id="?map-data"?[^>]*>([\s\S]*?)<\/script>/);
-        if (!m) { throw new Error("no graph data"); }
+      return fetch(ORIGIN + "/map/graph.json").then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); }).catch(function () {
+        return fetch(ORIGIN + "/map/").then(function (r) { return r.text(); }).then(function (html) {
+          var m = html.match(/<script[^>]*id="?map-data"?[^>]*>([\s\S]*?)<\/script>/);
+          if (!m || !m[1].trim()) { throw new Error("no graph data"); }
+          return m[1];
+        });
+      }).then(function (inline) {
+        var m = [null, inline];
         var raw = JSON.parse(m[1]), nodes = raw.nodes.filter(Boolean), byId = {}, links = [], seen = {}, deg = {};
         nodes.forEach(function (n) { byId[n.id] = n; });
         raw.links.forEach(function (l) {

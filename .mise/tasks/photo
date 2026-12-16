@@ -115,6 +115,8 @@ def main():
     print('[[photos]]\nid = "%s"\nfile = "%s.avif"\nwidth = %d\nheight = %d\nalt = "..."\ncaption = "..."\n'
           'place = "..."\ntaken = "YYYY-MM"\ntopics = []\npage = "articles/..."%s' % (
               name, name, out_w, out_h, "\ngraded = true" if grade else ""))
+    print()
+    print("After adding the block: mise run map-thumbs %s (the small copy its dot on the map shows)" % name)
 
 
 if __name__ == "__main__":
