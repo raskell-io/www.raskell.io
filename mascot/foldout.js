@@ -1,11 +1,26 @@
 // A fold-out field map. Browsing a panel never takes the tanuki away from its signpost.
-window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, travel, fold, routeAccess, turnPage }) {
+window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, travel, fold, routeAccess, forecast, turnPage }) {
   const track = map.querySelector(".foldout__track"), stops = map.querySelector(".foldout__stops");
   const go = map.querySelector("[data-map-go]"), prev = map.querySelector("[data-map-prev]"), next = map.querySelector("[data-map-next]");
   const ids = Object.keys(places), atlasHeight = (ids.length - 1) * 156;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const join = new Intl.ListFormat(document.documentElement.lang || "en", { style: "short", type: "conjunction" });
-  let index = 0, origin, aiming = false, drag = null;
+  const back = map.querySelector("[data-map-back]"), sky = map.querySelector("[data-map-forecast]");
+  let index = 0, origin, returnTo, aiming = false, drag = null;
+
+  function updateForecast(el, id) {
+    const text = forecast(id);
+    if (el.textContent !== text) el.textContent = text;
+  }
+  this.refreshForecast = guide => {
+    if (!map.hidden) updateForecast(sky, ids[index]);
+    for (const el of guide?.querySelectorAll("[data-guide-forecast]") || []) updateForecast(el, el.dataset.guideForecast);
+  };
+  const backLabel = id => T("Back to {place}").replace("{place}", T(places[id].name));
+  function centerStop() {
+    const pin = stops.children[index];
+    stops.scrollLeft = pin.offsetLeft + (pin.offsetWidth - stops.clientWidth) / 2;
+  }
 
   function panorama(place) {
     const art = document.createElement("i");
@@ -20,12 +35,20 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
   function checklist(list, tasks) {
     list.replaceChildren();
     list.hidden = !tasks.length;
-    for (const {label, done} of tasks) {
+    for (const {label, done, place} of tasks) {
       const item = document.createElement("li"), status = document.createElement("span");
       item.dataset.done = String(done);
       status.className = "clearing__sr";
       status.textContent = T(done ? "Completed" : "Still needed") + ". ";
-      item.append(status, T(label));
+      item.append(status);
+      if (place && !done) {
+        const link = document.createElement("button");
+        link.type = "button";
+        link.dataset.routeStep = place;
+        link.textContent = T(label);
+        link.setAttribute("aria-label", T(label) + " " + T("View {place}").replace("{place}", T(places[place].name)));
+        item.append(link);
+      } else item.append(T(label));
       list.append(item);
     }
   }
@@ -53,13 +76,17 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
     slide.className = "foldout__slide"; slide.setAttribute("aria-hidden", "true");
     slide.append(panorama(place)); track.append(slide);
     const pin = document.createElement("button");
-    pin.type = "button"; pin.setAttribute("aria-label", T(place.name)); pin.title = T(place.name);
+    pin.type = "button"; pin.textContent = T(place.name);
     pin.addEventListener("click", () => turnTo(i));
     stops.append(pin);
   }
   function describe() {
     const id = ids[index], place = places[id], here = id === origin;
+    map.querySelector(".foldout__notes").scrollTop = 0;
     map.querySelector("[data-map-name]").textContent = T(place.name);
+    updateForecast(sky, id);
+    back.hidden = !returnTo;
+    if (returnTo) back.textContent = backLabel(returnTo);
     map.querySelector("[data-map-description]").textContent = T(place.description);
     map.querySelector("[data-map-friends]").textContent = localFriends(place);
     map.querySelector("[data-map-food]").textContent = join.format(place.harvest.slice(0, 2).map(item => T(itemNames[item])));
@@ -73,11 +100,13 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
       pin.setAttribute("aria-pressed", String(i === index));
       pin.tabIndex = i === index ? 0 : -1;
     }
+    centerStop();
   }
-  function turnTo(i, animate = true) {
+  function turnTo(i, animate = true, previous = null) {
     const nextIndex = Math.max(0, Math.min(ids.length - 1, i));
     if (animate && nextIndex !== index) turnPage();
     index = nextIndex;
+    returnTo = previous;
     describe();
     aiming = true;
     track.scrollTo({ left: index * track.clientWidth, behavior: animate && !reduced.matches ? "smooth" : "instant" });
@@ -87,7 +116,7 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
     const page = track.scrollLeft / track.clientWidth;
     if (aiming && Math.abs(page - index) < .015) aiming = false;
     const nearest = Math.max(0, Math.min(ids.length - 1, Math.round(page)));
-    if (!aiming && nearest !== index) { index = nearest; turnPage(); describe(); }
+    if (!aiming && nearest !== index) { index = nearest; returnTo = null; turnPage(); describe(); }
   }, { passive: true });
   track.addEventListener("wheel", () => { aiming = false; }, { passive: true });
   track.addEventListener("pointerdown", event => {
@@ -111,15 +140,30 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
     event.preventDefault();
     turnTo(to);
     if (stops.contains(event.target)) stops.children[index].focus({ preventScroll: true });
-    else if (event.target.disabled) track.focus({ preventScroll: true });
+    else if (!event.target.isConnected || event.target.disabled || event.target.hidden) track.focus({ preventScroll: true });
   });
   prev.addEventListener("click", () => turnTo(index - 1));
   next.addEventListener("click", () => turnTo(index + 1));
   go.addEventListener("click", () => { if (!go.disabled) travel(ids[index]); });
   map.querySelector("[data-fold]").addEventListener("click", () => fold());
+  map.querySelector("[data-map-needs]").addEventListener("click", event => {
+    const button = event.target.closest("[data-route-step]");
+    if (!button) return;
+    turnTo(ids.indexOf(button.dataset.routeStep), true, ids[index]);
+    back.focus({ preventScroll: true });
+  });
+  back.addEventListener("click", () => {
+    const step = ids[index];
+    turnTo(ids.indexOf(returnTo));
+    const opener = map.querySelector('[data-route-step="' + step + '"]');
+    (opener || track).focus();
+  });
   map.addEventListener("click", event => { if (event.target === map) fold(); });
   new ResizeObserver(() => {
-    if (!map.hidden && track.clientWidth) track.scrollLeft = index * track.clientWidth;
+    if (!map.hidden && track.clientWidth) {
+      track.scrollLeft = index * track.clientWidth;
+      centerStop();
+    }
   }).observe(track);
   this.mark = (container, marked) => {
     for (const button of container.querySelectorAll("[data-mark-route]")) {
@@ -130,7 +174,7 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
       row.querySelector(".footpath-bookmark-label").hidden = !active;
     }
   };
-  this.guide = (container, current, selected, marked) => {
+  this.guide = (container, current, selected, marked, from) => {
     container.replaceChildren();
     for (const id of ids) {
       const place = places[id], access = routeAccess(id);
@@ -143,9 +187,22 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
       status.textContent = T(id === current ? "You are here" : access.open ? "Route open" : "Route locked");
       summary.append(panorama(place), name, status);
       const body = document.createElement("div"), about = document.createElement("p"), list = document.createElement("ul");
+      if (from && id === selected) {
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "footpath-back";
+        back.dataset.guideDestination = from;
+        back.textContent = backLabel(from);
+        body.append(back);
+      }
       about.textContent = T(place.description);
       body.append(about);
       const info = document.createElement("dl");
+      const label = document.createElement("dt"), weather = document.createElement("dd");
+      label.textContent = T("Local forecast");
+      weather.dataset.guideForecast = id;
+      updateForecast(weather, id);
+      info.append(label, weather);
       const specialty = window.RaskellTrails.discoveries[id];
       discoveryRow(info, "Friends", place.locals, codex.friends, key => guests[key].name, "Met in person", "Still to meet");
       discoveryRow(info, "Local tastes", place.harvest, codex.items, key => itemNames[key], "Found", "Still to find");

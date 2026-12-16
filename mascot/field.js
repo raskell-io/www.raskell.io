@@ -15,7 +15,7 @@ window.RaskellField = function (room, game) {
   const spots = Object.fromEntries(Array.from(habitat.children, el => [el.dataset.spot, el]));
   const { places, foods, discoveries } = window.RaskellTrails;
   const nearbyActions = nearby.querySelector("[data-nearby-actions]");
-  for (const key of ["fruit", "leaf", "bush", "scenery", "counter", "landmark", "bed", "sign"]) {
+  for (const key of ["bush", "sign", "scenery", "counter", "bed", "landmark", "fruit", "leaf"]) {
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.nearby = key;
@@ -26,9 +26,19 @@ window.RaskellField = function (room, game) {
     for (const button of nearbyActions.children) {
       const spot = spots[button.dataset.nearby];
       button.hidden = spot.hidden;
-      if (!spot.hidden) button.textContent = spot.dataset.label;
+      if (spot.hidden) continue;
+      button.textContent = spot.dataset.label;
+      if (button.dataset.nearby === "sign") {
+        const route = game.bookmarkedStop();
+        if (route) {
+          const note = document.createElement("small");
+          note.textContent = route.name + " · " + T(route.open ? "Route open" : "Route locked");
+          button.append(note);
+        }
+      }
     }
   }
+  nearby.addEventListener("toggle", () => { if (nearby.open) updateNearby(); });
   nearbyActions.addEventListener("click", event => {
     const key = event.target.closest("[data-nearby]")?.dataset.nearby;
     if (!key || spots[key].hidden || habitat.hidden || game.busy()) return;

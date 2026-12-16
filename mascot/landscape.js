@@ -280,19 +280,17 @@ window.RaskellLandscape = function (room) {
     if (select.value !== next) select.value = next;
   }
 
-  const prepare = now => {
+  const almanacValues = () => Array.from(controls, select => select.value);
+  function climateAt(place, now, [wantedSeason, wantedLight, wantedWeather]) {
     const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
     const hour = now.getHours() + now.getMinutes() / 60;
     const yearDay = day - Date.UTC(now.getFullYear(), 0, 1) / 86400000;
     const region = regions[place];
     const month = now.getMonth() + 1;
-    const [wantedSeason, wantedLight, wantedWeather] = savedAlmanac || Array.from(controls, select => select.value);
-    savedAlmanac = null;
     const local = localPhase(region, month, wantedSeason);
     // Old saves used the four season names. Match a local equivalent when one exists.
     const manual = wantedSeason === local.label || wantedSeason === local.season;
-    setChoices(controls[0], region.calendar.map(p => p.label), manual ? local.label : "Automatic");
-    controls[1].value = Array.from(controls[1].options).some(o => o.value === wantedLight) ? wantedLight : "Automatic";
+    const lightChoice = Object.hasOwn(light, wantedLight) ? wantedLight : "Automatic";
     const season = local.season, index = seasons.indexOf(season);
     // A manual setting uses the daylight of a month inside that local phase.
     const seasonalDay = (manual ? (local.month - .5) * 30.44 : yearDay) + (region.southern ? 182 : 0);
@@ -319,19 +317,20 @@ window.RaskellLandscape = function (room) {
     const [from, a] = stops[i - 1],
       [to, b] = stops[i];
     const blend = (hour - from) / (to - from);
-    const actual = controls[1].value === "Automatic";
-    const period = actual ? (blend < 0.5 ? a : b) : controls[1].value;
+    const actual = lightChoice === "Automatic";
+    const period = actual ? (blend < 0.5 ? a : b) : lightChoice;
     const tones = actual ? mix(ramp(a), ramp(b), blend) : ramp(period);
     const intensity = (levels) =>
       actual ? (levels[a] || 0) * (1 - blend) + (levels[b] || 0) * blend : levels[period] || 0;
     const seed = day * 11 + Math.floor(hour / 4) * 71 + index * 227 + (place === "home" ? 0 : 307 * (places[place].row + 1));
     const weights = weatherWeights(region, local, period);
     const available = ["Clear", "Overcast", "Mist", "Breezy", "Light rain", "Sunshower", "Snow"].filter(name => weights[name]);
-    setChoices(controls[2], available, wantedWeather, name => weatherLabel(region, name));
-    const weather = controls[2].value === "Automatic" ? pickWeather(weights, noise(seed)) : controls[2].value;
+    const weatherChoice = available.includes(wantedWeather) ? wantedWeather : "Automatic";
+    const weather = weatherChoice === "Automatic" ? pickWeather(weights, noise(seed)) : weatherChoice;
     const dark = period === "Night" || period === "Moonlit night";
-    scene = {
-      place, season, region,
+    return {
+      place, season, region, seasonLabel: local.label, available,
+      almanac: [manual ? local.label : "Automatic", lightChoice, weatherChoice],
       index,
       period,
       weather,
@@ -346,7 +345,17 @@ window.RaskellLandscape = function (room) {
       dawn,
       sunset,
     };
-    room.querySelector(".clearing__conditions").textContent = [places[place].name, local.label, period, weatherLabel(region, weather)].map(T).join(" · ");
+  }
+  const weatherLine = sky => [sky.seasonLabel, sky.period, weatherLabel(sky.region, sky.weather)].map(T).join(" · ");
+  this.forecast = id => weatherLine(climateAt(id, new Date(), almanacValues()));
+  const prepare = now => {
+    scene = climateAt(place, now, savedAlmanac || almanacValues());
+    savedAlmanac = null;
+    const { region, index, tones, weather, almanac } = scene;
+    setChoices(controls[0], region.calendar.map(p => p.label), almanac[0]);
+    controls[1].value = almanac[1];
+    setChoices(controls[2], scene.available, almanac[2], name => weatherLabel(region, name));
+    room.querySelector(".clearing__conditions").textContent = T(places[place].name) + " · " + weatherLine(scene);
     this.onConditions?.(scene);
     room.style.setProperty("--daylight", Math.min(1, 0.69 + 0.34 * tones[7]).toFixed(2));
     if (!atlas.naturalWidth || !land) return;
