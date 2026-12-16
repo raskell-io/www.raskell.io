@@ -86,19 +86,20 @@ window.RaskellClearingAudio = function (dialog) {
   function updateMix() {
     if (!mix) return;
     volumes.forEach((slider, i) => level(mix[i], slider.valueAsNumber / 100));
-    const { place = "home", season, period, dark, weather } = conditions || {};
+    const { place = "home", season, period, dark, weather, region } = conditions || {};
     const evening = dark || period === "Dusk" || period === "Evening";
     const rain = weather === "Light rain" || weather === "Sunshower";
     const [wind, insects, river, surf, birds, chimes] = surroundings[place];
+    const cold = season === "Winter" && !region?.mild;
     if (tracks) {
       level(tracks.score.gain, place === "home" ? .82 : 0, .35);
       level(tracks.wind.gain, wind * (weather === "Breezy" ? 1.45 : rain ? 1.17 : .88), .5);
-      level(tracks.crickets.gain, insects * (season === "Winter" ? .08 : evening ? 1 : .37) * (rain ? .45 : 1), .5);
-      level(tracks.fireflies.gain, insects > .4 && season === "Summer" && evening && !rain ? .16 : 0, .6);
+      level(tracks.crickets.gain, insects * (cold ? .08 : evening ? 1 : .37) * (rain ? .45 : 1), .5);
+      level(tracks.fireflies.gain, region?.fireflies && insects > .4 && season === "Summer" && evening && !rain ? .16 : 0, .6);
     }
     const nature = {
       surf: surf * (weather === "Breezy" ? 1.17 : 1), river: river * (rain ? 1.16 : 1),
-      bird: evening || rain || season === "Winter" ? 0 : birds * (period === "Dawn" || period === "Morning" ? 1.25 : .8),
+      bird: evening || rain || cold ? 0 : birds * (period === "Dawn" || period === "Morning" ? 1.25 : .8),
       chime: weather === "Snow" ? 0 : chimes * (weather === "Breezy" ? 1.45 : .8)
     };
     for (const [id, gain] of layers) level(gain, nature[id], .55);

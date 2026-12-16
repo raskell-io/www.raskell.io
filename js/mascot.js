@@ -204,7 +204,7 @@
         this.walkAt = now;
         const phase = this.advanceWalk(elapsedMs, motion.matches);
         if (phase == null) return this.play("idle");
-        const pose = outfit || clip;
+        const pose = outfit ? this.data.clips["walk-" + this.wornForm] || outfit : clip;
         this.draw(pose.sheet, pose.frames[Math.floor(phase * pose.frames.length)]);
         this.walkFrame = requestAnimationFrame(this.render);
         return;
