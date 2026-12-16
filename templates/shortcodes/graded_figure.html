@@ -13,7 +13,7 @@
 <div class="gfig__pics" style="--gfig-n: {{ srcs | length }}">
 {%- for s in srcs %}{% set p = s | trim %}{% set a = alts[loop.index0] | default(value="") | trim %}
 {%- set meta = get_image_metadata(path="static/" ~ p, allow_missing=true) %}
-<span class="gfig__frame"{% if meta %} style="aspect-ratio: {{ meta.width }} / {{ meta.height }}"{% endif %}><img class="gfig__img" src="{{ get_url(path=p) | safe }}" alt="{{ a }}"{% if meta %} width="{{ meta.width }}" height="{{ meta.height }}"{% endif %} loading="lazy" decoding="async"><img class="gfig__img gfig__grade" src="{{ get_url(path=p) | safe }}" alt="" aria-hidden="true" style="filter: url(#{{ gid }})" loading="lazy" decoding="async"></span>
+<span class="gfig__frame"{% if meta %} style="aspect-ratio: {{ meta.width }} / {{ meta.height }}; --gfig-r: {{ meta.width / meta.height | round(precision=4) }}"{% endif %}><img class="gfig__img" src="{{ get_url(path=p) | safe }}" alt="{{ a }}"{% if meta %} width="{{ meta.width }}" height="{{ meta.height }}"{% endif %} loading="lazy" decoding="async"><img class="gfig__img gfig__grade" src="{{ get_url(path=p) | safe }}" alt="" aria-hidden="true" style="filter: url(#{{ gid }})" loading="lazy" decoding="async"></span>
 {%- endfor %}
 </div>
 {%- if body | trim %}

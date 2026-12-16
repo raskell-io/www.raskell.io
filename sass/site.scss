@@ -899,4 +899,39 @@ figure.globe .globe__land { fill: var(--g-land); }
 .palette { display: inline-flex; gap: 0.2em; margin-inline-start: 0.45em; vertical-align: -0.12em; }
 .palette__chip { display: inline-block; width: 0.95em; height: 0.95em; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); }
 .prose figure.gfig--narrow { max-width: 18rem; margin-inline: auto; }
-.gfig--grid .gfig__frame { aspect-ratio: 4 / 3 !important; }   // one shape across a grid, whatever each picture is
+.gfig--grid .gfig__frame { aspect-ratio: 4 / 3 !important; }
+// A row shares one height: each picture's width follows its proportions (--gfig-r, width over height, from the shortcode).
+.gfig--row .gfig__pics { display: flex; align-items: flex-start; }
+.gfig--row .gfig__frame { flex: var(--gfig-r, 1) 1 0; min-width: 0; }
+@media (max-width: 40rem) { .gfig--row .gfig__pics { flex-direction: column; align-items: stretch; } .gfig--row .gfig__frame { flex: none; } }   // one shape across a grid, whatever each picture is
+
+// Hanhan (notes/hanhan.md): one line of characters with Hangul ruby above, read in the language chosen by the radio
+// buttons; no script. Only the spans of the chosen language show, in the ruby and in the gloss under the line.
+.hanhan { margin-block: 1.75rem 2.25rem; padding: 1.25rem 1.25rem 1.5rem; border-radius: 1rem; background: var(--tint-3); }
+.hanhan input { position: absolute; opacity: 0; pointer-events: none; }
+.hanhan label { display: inline-block; margin: 0 0.35rem 0.45rem 0; padding: 0.3rem 0.75rem; border-radius: 999px; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--muted); font-size: 0.9rem; cursor: pointer; }
+.hanhan input:checked + label { background: var(--ink); color: var(--paper); }
+.hanhan input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hanhan__line { margin: 1.25rem 0 0.5rem; font-size: clamp(3rem, 9vw, 4.75rem); line-height: 1.6; letter-spacing: 0.1em; ruby-position: over; }
+.hanhan__line ruby { ruby-align: center; margin-inline-end: 0.15em; }
+.hanhan__line rt { font-size: 0.24em; letter-spacing: 0; color: var(--muted); }
+.hanhan__gloss { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.hanhan [class^="l-"] { display: none; }
+.hanhan input[value="en"]:checked ~ * .l-en, .hanhan input[value="es"]:checked ~ * .l-es, .hanhan input[value="de"]:checked ~ * .l-de,
+.hanhan input[value="ko"]:checked ~ * .l-ko, .hanhan input[value="zh"]:checked ~ * .l-zh, .hanhan input[value="ja"]:checked ~ * .l-ja { display: inline; }
+.hanhan__line--full { font-size: clamp(1.5rem, 6.4vw, 3.25rem); letter-spacing: 0.04em; white-space: nowrap; }
+.hanhan__line--full rt { font-size: 0.32em; }
+.hh-gram { letter-spacing: 0; }
+.hh-sound { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.2em; letter-spacing: 0; }
+
+// The word in kanji with furigana, and its characters explained (notes/seijaku.md, "The word").
+.kanji-word { margin-block: 1.5rem 2rem; padding: 1.25rem 1.5rem 1.4rem; border-radius: 1rem; background: var(--tint-3); }
+.kanji-word__line { margin: 0 0 1rem; font-size: clamp(3.5rem, 11vw, 5.5rem); line-height: 1.5; letter-spacing: 0.08em; ruby-position: over; }
+.kanji-word__line rt { font-size: 0.22em; letter-spacing: 0.05em; color: var(--muted); }
+.kanji-word__parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.75rem; margin: 0; }
+.kanji-word__parts dt { font-weight: 500; margin-bottom: 0.3rem; }
+.kanji-word__parts dt span { font-size: 1.6em; margin-right: 0.2em; }
+.kanji-word__parts dd { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
+@media (max-width: 40rem) { .kanji-word__parts { grid-template-columns: 1fr; } }
+.hanhan__tag { margin: 1.1rem 0 -0.4rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.hanhan__read { margin-top: 0.6rem; padding-top: 0.2rem; border-top: 1px dashed color-mix(in srgb, var(--ink) 18%, transparent); }

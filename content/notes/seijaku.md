@@ -9,13 +9,31 @@ tags = ["aesthetics", "design", "digital-garden", "attention-economy", "typograp
 [[extra.revisions]]
 date = 2026-12-16
 note = "Written: the word, the grade, and what calm asks of a website."
+
+[[extra.revisions]]
+date = 2026-12-16
+note = "The word in kanji with its readings and where its two characters come from, and three quiet things: a garden, an ensō, a tea bowl."
 +++
 
 The theme this site runs on is called **seijaku** (静寂), the Japanese word for stillness and silence: the quiet of a temple garden, where little moves and everything is placed on purpose. I gave it that name when I redesigned the site in September 2026, and it has since become the one rule I check every page against. This note is about the word, and about the one thing on the site that practises it most visibly: the colours of its pictures.
 
 ## The word {#word}
 
+<div class="kanji-word not-prose" role="group" aria-label="The word seijaku, its two characters and their readings">
+<p class="kanji-word__line" lang="ja"><ruby>静<rt>せい</rt></ruby><ruby>寂<rt>じゃく</rt></ruby></p>
+<dl class="kanji-word__parts">
+<div><dt><span lang="ja">静</span> <em>sei</em></dt><dd>Read on its own <em>shizuka</em>, quiet. The older form, <span lang="ja">靜</span>, joins <span lang="ja">青</span>, blue-green, and <span lang="ja">爭</span>, to contend; dictionaries disagree on which half carries the sound and which the sense, and Wiktionary traces the word, tentatively, to a Mon-Khmer root meaning to abide, to be still. Japanese writes the shorter <span lang="ja">静</span>, which is also the simplified Chinese form.</dd></div>
+<div><dt><span lang="ja">寂</span> <em>jaku</em></dt><dd>Read on its own <em>sabi</em>, as in <em>sabishii</em>, lonely. <span lang="ja">宀</span>, a roof, gives the meaning, and <span lang="ja">叔</span> gives the sound, so I read it as the quiet inside a house. It is the <em>sabi</em> of <em>wabi-sabi</em> (<span lang="ja">侘寂</span>): the beauty of things that are worn, aged, and alone.</dd></div>
+</dl>
+</div>
+
+Both readings in the word are the Sino-Japanese ones, *sei* and *jaku*, which is why it sounds learned: it is a word you meet in books more than in conversation. The same two characters also have a poetic reading, *shijima*, an old word for silence.
+
 *Seijaku* is the last of the seven qualities that the philosopher Shin'ichi Hisamatsu found in Zen art, in his book *Zen and the Fine Arts*: asymmetry, simplicity, austere sublimity, naturalness, subtle profundity, freedom from convention, and tranquility. Hisamatsu saw them as seven sides of one thing rather than a checklist, and *seijaku*, tranquility or silence, is the one I would keep if I could keep only one. It is not emptiness. A temple garden is full of things; it is quiet because none of them is shouting.
+
+{% graded_figure(src="seijaku-ryoanji.avif, seijaku-enso.avif, seijaku-raku.avif", alt="The dry rock garden of Ryōan-ji in Kyoto: raked white gravel, a few rocks in islands of moss, an earthen wall, and trees in spring behind it. | An ensō, a circle drawn in one stroke of black ink, with a signature and two red seals under it. | A black raku tea bowl, plain, hand-shaped, slightly uneven.") %}
+Three quiet things: the dry garden of Ryōan-ji in Kyoto, an ensō by Kanjuro Shibata XX, and a black raku tea bowl. Each is mostly empty, and each is placed or made on purpose. Hover over one to see its own colours.
+{% end %}
 
 A website is the opposite by default. Everything on a page competes for the same few seconds: a banner, a pop-up, an autoplaying video, a number that goes up when you look at it. The [attention economy](/tags/attention-economy/) pays for that, and most of the web is built to its rules. I wanted one place that is built to the other rule.
 
@@ -44,5 +62,7 @@ None of this is minimalism for its own sake. The pages are long, and some are de
 ## References
 
 - Wikipedia, [Japanese aesthetics](https://en.wikipedia.org/wiki/Japanese_aesthetics), on the seven characteristics of Zen art in Shin'ichi Hisamatsu's *Zen and the Fine Arts* (Kodansha International, 1971).
+- Wiktionary, [靜](https://en.wiktionary.org/wiki/%E9%9D%9C) and [寂](https://en.wiktionary.org/wiki/%E5%AF%82), on the shape and the origin of the two characters; [静寂](https://en.wiktionary.org/wiki/%E9%9D%99%E5%AF%82), with the readings *seijaku* and *shijima*; Wikipedia, [Wabi-sabi](https://en.wikipedia.org/wiki/Wabi-sabi), on *sabi*.
+- Photos from Wikimedia Commons, all in the tritone here: [the Ryōan-ji garden](https://commons.wikimedia.org/wiki/File:Kare-sansui_zen_garden,_Ry%C5%8Dan-ji,_Kyoto_20190416_1.jpg) by DXR, CC BY-SA 4.0; [the ensō](https://commons.wikimedia.org/wiki/File:Enso.jpg) by Kanjuro Shibata XX, uploaded by Jordan Langelier, CC BY-SA 3.0; [the raku bowl](https://commons.wikimedia.org/wiki/File:Black_Raku_tea_bowl_Amadera.jpg) by Chris 73, CC BY-SA 3.0.
 - The seijaku theme, [README](https://github.com/raskell-io/seijaku), with its seven principles; the grade is the SVG filter in its `partials/grade_filter.html`.
 - The ferry photo is mine, from the week of RSAC 2026; the two paintings were generated with ChatGPT on 16 December 2026.
