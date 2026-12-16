@@ -1,0 +1,117 @@
+# Portraits: what the picture behind a round portrait shows, and whose it is.
+#
+# One table per person, keyed by the slug of the name (the file name in the portraits folder, `portraits` under
+# [extra.seijaku] in config.toml). The portrait shortcode reads it: when `<portraits>/large/<slug>.avif` exists, the
+# round portrait becomes a button that opens the larger picture with this caption and credit.
+#
+#   caption  what the picture shows, when and where, as far as the source says (one sentence, no name: it is shown
+#            above the caption)
+#   credit   who made the picture, and its licence, as the source page gives them
+#   source   the file page on Wikimedia Commons (or wherever the picture came from)
+#
+# The large pictures are the whole source picture, at most 560 by 700 pixels, AVIF, without metadata.
+
+[epicurus]
+caption = "A Roman marble copy of a lost Hellenistic portrait, in the British Museum."
+credit = "Photograph by Marie-Lan Nguyen, 2011, public domain"
+source = "https://commons.wikimedia.org/wiki/File:Epikouros_BM_1843.jpg"
+
+[arthur-schopenhauer]
+caption = "Photographed in March 1859."
+credit = "Johann Schäfer, public domain"
+source = "https://commons.wikimedia.org/wiki/File:Arthur_Schopenhauer_by_J_Sch%C3%A4fer,_1859b.jpg"
+
+[friedrich-nietzsche]
+caption = "Around 1875, in his years as a professor in Basel."
+credit = "Friedrich Hermann Hartmann, public domain"
+source = "https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg"
+
+[ludwig-wittgenstein]
+caption = "His portrait for a Trinity College scholarship, 1928 or 1929."
+credit = "Moritz Nähr, public domain"
+source = "https://commons.wikimedia.org/wiki/File:Ludwig_Wittgenstein_1929.jpg"
+
+[martin-heidegger]
+caption = "Giving a lecture in the Jahnhalle in Freiburg-Zähringen, 5 September 1954."
+credit = "Willy Pragher, CC BY 4.0"
+source = "https://commons.wikimedia.org/wiki/File:Freiburg,_Z%C3%A4hringen-_Jahnhalle,_Prof._Martin_Heidegger_w%C3%A4hrend_eines_Vortrags_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._023740f_(cropped).jpeg"
+
+[alan-watts]
+caption = "At the University of Vermont, which gave him an honorary doctorate on 15 June 1958."
+credit = "The University of Vermont Alumni Magazine, public domain"
+source = "https://commons.wikimedia.org/wiki/File:Alan_Watts_UVM_15_June_1958_Hon._D.D_(cropped).jpg"
+
+[c-g-jung]
+caption = "Around 1935."
+credit = "Unknown author, ETH Library Zurich, public domain mark"
+source = "https://commons.wikimedia.org/wiki/File:ETH-BIB-Jung,_Carl_Gustav_(1875-1961)-Portrait-Portr_14163_(cropped).tif"
+
+[sun-tzu]
+caption = "An imagined portrait from the Qing dynasty, more than two thousand years after his time."
+credit = "Unknown author, public domain"
+source = "https://commons.wikimedia.org/wiki/File:%E5%90%B4%E5%8F%B8%E9%A9%AC%E5%AD%99%E6%AD%A6.jpg"
+
+[kahlil-gibran]
+caption = "As printed in the first issue of the magazine Al-Funun, April 1913."
+credit = "Unknown author, public domain"
+source = "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_1913.jpg"
+
+[hermann-hesse]
+caption = "Date unknown."
+credit = "Unknown author, CC BY-SA 3.0 NL"
+source = "https://commons.wikimedia.org/wiki/File:Hermann_Hesse_2.jpg"
+
+[fyodor-dostoevsky]
+caption = "Painted by Vasily Perov in 1872."
+credit = "Vasily Perov, public domain"
+source = "https://commons.wikimedia.org/wiki/File:Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg"
+
+[david-foster-wallace]
+caption = "Giving a reading for Booksmith at All Saints Church, 2006."
+credit = "Steve Rhodes, CC BY 2.0"
+source = "https://commons.wikimedia.org/wiki/File:David_Foster_Wallace_in_2006.jpg"
+
+[michael-crichton]
+caption = "Speaking at Harvard, April 2002."
+credit = "Jon Chase, Harvard News Office, CC BY-SA 3.0"
+source = "https://commons.wikimedia.org/wiki/File:MichaelCrichton_2.jpg"
+
+[simon-sebag-montefiore]
+caption = "In London, October 2018."
+credit = "Sbksbk35, CC BY-SA 4.0"
+source = "https://commons.wikimedia.org/wiki/File:Simon_Jonathan_Sebag_Montefiore.jpg"
+
+[graham-hancock]
+caption = "January 2010."
+credit = "Cpt.Muji, CC BY 3.0"
+source = "https://commons.wikimedia.org/wiki/File:Graham-Hancock.jpg"
+
+[silvio-gesell]
+caption = "In 1895."
+credit = "Public domain"
+source = "https://commons.wikimedia.org/wiki/File:Silvio_Gesell_(1895).jpg"
+
+[david-graeber]
+caption = "On Fire Island; date unknown."
+credit = "David Graeber, CC BY-SA 4.0"
+source = "https://commons.wikimedia.org/wiki/File:David_Graeber_Fire_Island_headshot_cropped.jpg"
+
+[nassim-nicholas-taleb]
+caption = "Around 2010, one of the pictures he offers freely on his website."
+credit = "Sarah Josephine Taleb, attribution"
+source = "https://commons.wikimedia.org/wiki/File:Taleb_mug.JPG"
+
+[paul-feyerabend]
+caption = "In Berkeley."
+credit = "Grazia Borrini-Feyerabend, attribution"
+source = "https://commons.wikimedia.org/wiki/File:Paul_Feyerabend_Berkeley.jpg"
+
+[demis-hassabis]
+caption = "At the Nobel Prize week in Stockholm, December 2024, as a laureate in chemistry."
+credit = "John Sears, CC BY-SA 4.0"
+source = "https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_7_(cropped).jpg"
+
+[joe-rogan]
+caption = "At the White House, April 2026."
+credit = "The White House, public domain"
+source = "https://commons.wikimedia.org/wiki/File:2026_Joe_Rogan_at_the_White_House_(cropped).jpg"

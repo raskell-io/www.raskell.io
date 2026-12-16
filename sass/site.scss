@@ -831,6 +831,36 @@ figure.globe .globe__land { fill: var(--g-land); }
 .prose .portrait--initials > span { position: absolute; inset: 0; display: grid; place-items: center; font: 600 0.55em/1 var(--font-mono); letter-spacing: 0.02em; }
 @media (prefers-reduced-motion: reduce) { .prose .portrait__grade { transition: none; } }
 
+// A portrait with a larger picture (<portraits>/large/) is a button that opens it in a popover, with the name, a
+// caption and the credit (data/portraits.toml). The browser's popover handles opening, Esc and a click outside.
+.prose .portrait--open { padding: 0; border: 0; font: inherit; color: inherit; cursor: zoom-in; }
+.prose .portrait--open:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.prose .portrait-pop {
+  position: fixed; inset: 0; width: min(24rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto;
+  padding: 0; border: 0; border-radius: 1rem; overflow: auto; background: var(--paper); color: var(--ink);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.35);
+}
+.prose .portrait-pop::backdrop { background: rgba(8, 14, 13, 0.55); backdrop-filter: blur(3px); }
+.prose .portrait-pop:popover-open { display: block; }
+.prose .portrait-pop__card { position: relative; display: block; }
+.prose .portrait-pop__img {
+  display: block; width: 100%; height: auto; max-height: 70dvh; margin: 0; object-fit: contain;
+  border-radius: 1rem 1rem 0 0; box-shadow: none; background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.prose .portrait-pop__text { display: block; padding: 0.9rem 1.1rem 1.1rem; font-size: 0.95rem; line-height: 1.5; }
+.prose .portrait-pop__name { display: block; font-weight: 600; }
+.prose .portrait-pop__caption { display: block; margin-top: 0.15rem; }
+.prose .portrait-pop__credit { display: block; margin-top: 0.5rem; font: 0.72rem/1.5 var(--font-mono); color: var(--muted); }
+.prose .portrait-pop__credit a { color: inherit; }
+.prose .portrait-pop__close {
+  position: absolute; top: 0.6rem; right: 0.6rem; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(244, 240, 223, 0.9); color: #0b1412; font: 600 1.2rem/2rem var(--font-mono); cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prose .portrait-pop:popover-open { animation: portrait-pop-in 180ms cubic-bezier(0.2, 0, 0, 1); }
+  @keyframes portrait-pop-in { from { opacity: 0; transform: scale(0.96); } }
+}
+
 // Demo effects (templates/shortcodes/demo_fx.html, static/js/demo-fx.js): a small screen running a demoscene effect
 // in WebGL, on the ink ground of the map, with a pause button in the corner.
 .demofx { margin-block: 2em; }
