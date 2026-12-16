@@ -190,16 +190,49 @@ function mount(fig, data, opts) {
 
   // Simulation --------------------------------------------------------------
   var alpha = 1;
+  // Repulsion. Every node pushes every other one within 400 units away; a small graph compares every pair, a large one
+  // (the whole map) groups distant nodes in a quadtree (Barnes-Hut), so a step costs about n log n instead of n².
+  var THETA2 = 0.81;
+  function quadtree() {
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    nodes.forEach(function (n) { if (n.x < x0) { x0 = n.x; } if (n.y < y0) { y0 = n.y; } if (n.x > x1) { x1 = n.x; } if (n.y > y1) { y1 = n.y; } });
+    var root = { x: x0, y: y0, s: Math.max(x1 - x0, y1 - y0) + 1, k: null, list: [], m: 0, cx: 0, cy: 0 };
+    function put(c, n, depth) {
+      if (c.k) { var h = c.s / 2, q = (n.x >= c.x + h ? 1 : 0) + (n.y >= c.y + h ? 2 : 0); put(c.k[q] || (c.k[q] = { x: c.x + (q & 1) * h, y: c.y + (q >> 1) * h, s: h, k: null, list: [], m: 0, cx: 0, cy: 0 }), n, depth + 1); }
+      else if (!c.list.length || depth > 24) { c.list.push(n); }
+      else { var old = c.list; c.list = []; c.k = [null, null, null, null]; old.forEach(function (o) { put(c, o, depth); }); put(c, n, depth); }
+      c.m++; c.cx += n.x; c.cy += n.y;
+    }
+    nodes.forEach(function (n) { put(root, n, 0); });
+    (function mean(c) { c.cx /= c.m; c.cy /= c.m; if (c.k) { c.k.forEach(function (k) { if (k) { mean(k); } }); } })(root);
+    return root;
+  }
+  function push(c, a, f0) {
+    var dx = c.cx - a.x, dy = c.cy - a.y, d2 = dx * dx + dy * dy, f;
+    if (c.k && c.s * c.s >= THETA2 * d2) { for (var q = 0; q < 4; q++) { if (c.k[q]) { push(c.k[q], a, f0); } } return; }
+    if (c.k) { if (d2 > 160000) { return; } d2 = Math.max(d2, 64); f = (f0 * c.m) / d2; a.vx -= dx * f; a.vy -= dy * f; return; }
+    for (var i = 0; i < c.list.length; i++) {
+      var b = c.list[i]; if (b === a) { continue; }
+      dx = b.x - a.x; dy = b.y - a.y; d2 = Math.max(dx * dx + dy * dy, 64);
+      if (d2 > 160000) { continue; }
+      f = f0 / d2; a.vx -= dx * f; a.vy -= dy * f;
+    }
+  }
   function tick() {
     var i, j, a, b, dx, dy, d2, d, f;
-    for (i = 0; i < nodes.length; i++) {
-      a = nodes[i];
-      for (j = i + 1; j < nodes.length; j++) {
-        b = nodes[j];
-        dx = b.x - a.x; dy = b.y - a.y; d2 = Math.max(dx * dx + dy * dy, 64);
-        if (d2 > 160000) { continue; }
-        f = (420 * alpha) / d2;
-        a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
+    if (nodes.length > 160) {
+      var root = quadtree(), f0 = 420 * alpha;
+      for (i = 0; i < nodes.length; i++) { push(root, nodes[i], f0); }
+    } else {
+      for (i = 0; i < nodes.length; i++) {
+        a = nodes[i];
+        for (j = i + 1; j < nodes.length; j++) {
+          b = nodes[j];
+          dx = b.x - a.x; dy = b.y - a.y; d2 = Math.max(dx * dx + dy * dy, 64);
+          if (d2 > 160000) { continue; }
+          f = (420 * alpha) / d2;
+          a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
+        }
       }
     }
     for (i = 0; i < links.length; i++) {
@@ -221,6 +254,32 @@ function mount(fig, data, opts) {
       a.x += a.vx; a.y += a.vy;
     }
     alpha += (0 - alpha) * 0.018;
+  }
+
+  // Positions worked out at build time (`opts.layout`, from the page's #map-layout, written by the site's map-layout
+  // task): the map opens already settled and does no layout work. Without them, or for a node they do not know, it lays
+  // itself out as before.
+  function place() {
+    var p = opts.layout && opts.layout[allWorks ? "all" : "core"];
+    if (!p) { return false; }
+    var every = true;
+    nodes.forEach(function (n) { var q = p[n.id]; if (q) { n.x = q[0]; n.y = q[1]; n.vx = 0; n.vy = 0; } else { every = false; } });
+    return every;
+  }
+  var settled = place();
+  if (settled) { alpha = 0; }
+  // For the build: the layout to its end, for the map as it opens and with the whole reading log, as the page would
+  // reach it (the second continues from the first, as the reading-log switch does).
+  function computeLayout() {
+    var out = {};
+    [false, true].forEach(function (all) {
+      if (all) { allWorks = true; scope(); alpha = Math.max(alpha, 0.5); }
+      while (alpha > 0.004) { tick(); }
+      var m = {};
+      nodes.forEach(function (n) { m[n.id] = [Math.round(n.x), Math.round(n.y)]; });
+      out[all ? "all" : "core"] = m;
+    });
+    return out;
   }
 
   // View --------------------------------------------------------------------
@@ -271,8 +330,9 @@ function mount(fig, data, opts) {
   function restStroke(l) {
     if (l.rel === "broader" || (l.a.kind === "tag" && l.b.kind === "tag")) { return "rgba(114, 215, 220, 0.24)"; }
     if (l.rel === "links_to" || l.rel === "reviews" || l.rel === "discusses" || l.rel === "mentions" || l.rel === "names" || l.rel === "defined_in" || l.rel === "first_used_in") { return "rgba(244, 240, 223, 0.17)"; }
-    return "rgba(244, 240, 223, 0.065)";
+    return FAINT;
   }
+  var FAINT = "rgba(244, 240, 223, 0.065)", LIT = "rgba(114, 215, 220, 0.75)";
   function lit(n) { return !sel || n === sel || sel.nb.indexOf(n) >= 0; }
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -280,14 +340,30 @@ function mount(fig, data, opts) {
     if (view.bg) { ctx.fillStyle = view.bg; ctx.fillRect(0, 0, W, H); }
     ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * tx, dpr * ty);
     ctx.lineWidth = 1 / scale;
+    // What is on screen, in map units, with a margin; anything outside is not drawn.
+    var m = 24 / scale, vx0 = -tx / scale - m, vy0 = -ty / scale - m, vx1 = (W - tx) / scale + m, vy1 = (H - ty) / scale + m;
+    // Links are drawn in one path per colour rather than one stroke each. Zoomed far out, the faint filing lines (a
+    // page, project, or book to its topics) would only add a haze, so they wait until the map is closer.
+    var far = scale < 0.42, batches = {}, order = [];
     links.forEach(function (l) {
       if (!visible(l.a) || !visible(l.b)) { return; }
+      var a = l.a, b = l.b;
+      if ((a.x < vx0 && b.x < vx0) || (a.x > vx1 && b.x > vx1) || (a.y < vy0 && b.y < vy0) || (a.y > vy1 && b.y > vy1)) { return; }
       var on = sel && (l.a === sel || l.b === sel);
-      ctx.strokeStyle = on ? "rgba(114, 215, 220, 0.75)" : sel ? "rgba(244, 240, 223, 0.04)" : restStroke(l);
-      ctx.beginPath(); ctx.moveTo(l.a.x, l.a.y); ctx.lineTo(l.b.x, l.b.y); ctx.stroke();
+      var st = on ? "rgba(114, 215, 220, 0.75)" : sel ? "rgba(244, 240, 223, 0.04)" : restStroke(l);
+      if (far && !sel && st === FAINT) { return; }
+      if (!batches[st]) { batches[st] = []; order.push(st); }
+      batches[st].push(l);
+    });
+    order.sort(function (x, y) { return (x === LIT) - (y === LIT); });   // the selected node's links on top
+    order.forEach(function (st) {
+      ctx.strokeStyle = st; ctx.beginPath();
+      batches[st].forEach(function (l) { ctx.moveTo(l.a.x, l.a.y); ctx.lineTo(l.b.x, l.b.y); });
+      ctx.stroke();
     });
     nodes.forEach(function (n) {
       if (!visible(n)) { return; }
+      if (n.x + n.r < vx0 || n.x - n.r > vx1 || n.y + n.r < vy0 || n.y - n.r > vy1) { return; }
       var st = STYLE[n.kind];
       ctx.globalAlpha = lit(n) ? 1 : 0.18;
       var na = ctx.globalAlpha;
@@ -336,7 +412,8 @@ function mount(fig, data, opts) {
       var f = (big ? "500 " : "400 ") + (big ? 13 : 12) + "px " + font;
       ctx.font = f;
       var text = n.label.length > 42 ? n.label.slice(0, 40) + "…" : n.label;
-      var w = ctx.measureText(text).width, x = Math.max(4, Math.min(W - w - 4, n.x * scale + tx - w / 2)), y = (n.y + n.r) * scale + ty + 6;   // kept inside the canvas
+      if (n._lt !== text || n._lf !== f) { n._lt = text; n._lf = f; n._lw = ctx.measureText(text).width; }
+      var w = n._lw, x = Math.max(4, Math.min(W - w - 4, n.x * scale + tx - w / 2)), y = (n.y + n.r) * scale + ty + 6;   // kept inside the canvas
       var box = [x - 3, y - 2, x + w + 3, y + 15];
       var clash = boxes.some(function (o) { return box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1]; });
       if (clash && n !== hover && n !== sel) { return; }
@@ -533,7 +610,9 @@ function mount(fig, data, opts) {
     fig.querySelectorAll("[data-scope]").forEach(function (b) { b.setAttribute("aria-pressed", all ? "true" : "false"); });
     scope();
     if (sel && nodes.indexOf(sel) < 0) { select(null); }
-    alpha = Math.max(alpha, 0.5); touched = false;
+    touched = false;
+    if (place()) { alpha = 0; fit(true, fitSteps); draw(); return; }
+    alpha = Math.max(alpha, 0.5);
     if (reduce) { while (alpha > 0.004) { tick(); } fit(false, fitSteps); draw(); } else { run(); }
   }
   fig.querySelectorAll("[data-scope]").forEach(function (b) {
@@ -842,13 +921,13 @@ function mount(fig, data, opts) {
       if (alpha > 0.004) { requestAnimationFrame(frame); } else { running = false; }
     })();
   }
-  if (reduce) { while (alpha > 0.004) { tick(); } }
+  if (reduce && !opts.computeOnly) { while (alpha > 0.004) { tick(); } }
   if (window.ResizeObserver) { new ResizeObserver(resize).observe(canvas); } else { addEventListener("resize", resize); }
   resize();
-  if (!reduce) { run(); }
+  if (!reduce && !settled && !opts.computeOnly) { run(); }
   fig.classList.add("is-ready");
   if (opts.select) { setTimeout(function () { if (reduce || !running) { focusOn(opts.select, "pop"); } else { var w = setInterval(function () { if (!running) { clearInterval(w); focusOn(opts.select, "pop"); } }, 120); } }, 60); }
-  return { focusOn: focusOn, json: graphJson };
+  return { focusOn: focusOn, json: graphJson, layout: computeLayout };
 }
 
 // One node's neighbourhood: the node, everything linked to it, and the links among those.
@@ -890,7 +969,11 @@ var fig = document.querySelector("[data-map]");
 var src = document.getElementById("map-data");
 if (fig && src) {
   var hash = decodeURIComponent(location.hash.slice(1));
-  var api = mount(fig, JSON.parse(src.textContent), { select: hash || null, zoom: 2, allWorks: false, history: true });
+  var laid = document.getElementById("map-layout"), building = /[?&]map-layout\b/.test(location.search);
+  var api = mount(fig, JSON.parse(src.textContent), { select: hash || null, zoom: 2, allWorks: false, history: true,
+    layout: !building && laid ? JSON.parse(laid.textContent) : null, computeOnly: building });
+  // `?map-layout`: the site's build opens the page this way in headless Chrome and reads the positions back.
+  if (building) { var outEl = document.createElement("pre"); outEl.id = "map-layout-out"; outEl.textContent = JSON.stringify(api.layout()); document.body.appendChild(outEl); }
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     var span = b.querySelector("span") || b, label = span.textContent;
     b.addEventListener("click", function () {
