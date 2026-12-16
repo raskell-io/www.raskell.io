@@ -8,7 +8,7 @@ tags = ["shanshui-paradise", "cyberparadism", "design", "art-history", "architec
 
 [[extra.revisions]]
 date = 2026-12-16
-note = "Named and described, with its palette, three new examples, a Shanshui City, and two mood boards."
+note = "Named and described, with its palette, three new examples, a Shanshui City and a real building by Ma Yansong, and two mood boards."
 +++
 
 A few heroes on this site share a look that I kept asking for without a word for it. A mountain landscape painted like a Chinese scroll, all mist, granite, pines and white water, and in it, on one side, a calm piece of modern architecture in white stone and glass. The wild is not tamed and the building is not hidden. They sit next to each other, the way a river and a canal can run side by side. I call it **Shanshui Paradise**.
@@ -30,6 +30,11 @@ Two traditions meet in it. The first is [shan shui](https://en.wikipedia.org/wik
 The second is [Cyberparadism](https://aesthetics.fandom.com/wiki/Cyberparadism), one of the three aesthetics I wrote about in [Blue water, white plastic](@/notes/blue-water-white-plastic.md): what comes after cyberpunk when the future turns out well, a world in which technology made a paradise rather than a sprawl. Shanshui Paradise is my take on it. Cyberparadism as the internet pictures it is tropical and glossy, white curves among palms and lagoons. This one is temperate, misty and quieter, and it makes one promise the other does not: the paradise is not built over the wild but beside it. The technology is there, in the archive behind the glass and the electric ferry without smoke, but it keeps to its side of the river.
 
 Two near relatives are worth knowing. The architect Ma Yansong of MAD Architects has pursued what he calls the [Shanshui City](https://www.dezeen.com/2014/08/06/movie-interview-ma-yansong-mad-shan-shui-city-invent-new-typology-high-rise-architecture/), towers and parks designed as mountains and water, so that a dense city keeps something of the landscape painting. That is the same wish, built in concrete instead of painted. And the artist [Yang Yongliang](https://en.wikipedia.org/wiki/Yang_Yongliang) makes shan shui landscapes out of photographs of the modern city, cranes, towers and pylons arranged into mountains. His pictures are the dark mirror of these: there the city has swallowed the mountains, here it waits politely at their foot.
+
+<figure>
+<img src="/shanshui-paradise-harbin.avif" alt="A photograph of the Harbin Grand Theatre: a long white building whose curved metal shell rises and falls like two snow-covered hills, with a glass lattice between them, on a wide grey plaza under a blue sky with a few people walking." width="1440" height="510" loading="lazy">
+<figcaption>The Harbin Grand Theatre by MAD, led by Ma Yansong: a building that reads as a landscape before it reads as a building. Photo: Jeremy Thompson, CC BY 2.0, via Wikimedia Commons.</figcaption>
+</figure>
 
 <figure>
 <img src="/shanshui-paradise-city.avif" alt="A painted landscape: granite cliffs and waterfalls on the left; in the middle, rising from a turquoise lake, three tall white towers shaped like mountain peaks, their floors stepping back in curved white bands planted with pines and gardens, water falling from terrace to terrace; a white stone bridge crosses the lake to them, with small figures walking; on the right the towers give way to real misty peaks; a small boat on the lake." width="1440" height="480" loading="lazy">
@@ -110,5 +115,6 @@ Before writing this, I searched for earlier uses of "Shanshui Paradise" and "Sha
 - Wikipedia, [Shan shui](https://en.wikipedia.org/wiki/Shan_shui): landscape painting in brush and ink, with mountains, rivers and waterfalls as its usual subjects.
 - Aesthetics Wiki, [Cyberparadism](https://aesthetics.fandom.com/wiki/Cyberparadism).
 - Dezeen, [MAD wants to "invent a new typology" for high-rise architecture, says Ma Yansong](https://www.dezeen.com/2014/08/06/movie-interview-ma-yansong-mad-shan-shui-city-invent-new-typology-high-rise-architecture/), 6 August 2014, on the Shanshui City.
+- The photo of the [Harbin Grand Theatre](https://en.wikipedia.org/wiki/Harbin_Grand_Theatre) is by Jeremy Thompson, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Harbin_Grand_Theatre_Pano_201609.jpg), cropped.
 - Wikipedia, [Yang Yongliang](https://en.wikipedia.org/wiki/Yang_Yongliang); Frieze, [River Deep, Mountain High](https://frieze.com/article/river-deep-mountain-high-0), on his digital landscapes.
 - The examples and mood boards on this page were generated with ChatGPT on 16 December 2026, with the heroes of The River and the Canal and Solved Enough as references.
