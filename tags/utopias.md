@@ -26,6 +26,7 @@ Designs for a better society, imagined or attempted: colonies, planned economies
 
 ## Notes
 
+- [Shanshui Paradise](https://raskell.io/notes/shanshui-paradise.md) (2026-12-16): The look of several heroes on this site, named: a shan shui scroll in which calm white architecture sits beside the wild without replacing it.
 - [Tenants of the Earth](https://raskell.io/notes/tenants-of-the-earth.md) (2026-12-10): Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.
 
 ## Reading

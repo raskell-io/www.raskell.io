@@ -1112,6 +1112,11 @@
     {
      "@id": "https://raskell.io/tags/cities/"
     }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/shanshui-paradise/"
+    }
    ]
   },
   {
@@ -1157,6 +1162,9 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/architecture/"
+    },
+    {
+     "@id": "https://raskell.io/tags/shanshui-paradise/"
     }
    ]
   },
@@ -2540,6 +2548,11 @@
     },
     {
      "@id": "https://raskell.io/tags/utopias/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/shanshui-paradise/"
     }
    ]
   },
@@ -9456,6 +9469,64 @@
     },
     {
      "@id": "https://raskell.io/tags/writing-systems/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/shanshui-paradise/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Shanshui Paradise",
+     "@language": "en"
+    },
+    {
+     "@value": "山水乐园",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "산수 파라다이스",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "shanshui-paradise",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "A take on Cyberparadism painted as a Chinese shan shui scroll: wild mountains, mist, pines and white water beside calm architecture in white stone and glass, where the built sits next to the wild without replacing it. The look of several heroes on this site.",
+     "@language": "en"
+    },
+    {
+     "@value": "以中国山水长卷画出的 Cyberparadism：山峦、云雾、松树与急流，旁边是白石与玻璃的宁静建筑，人造之物与荒野并存而不取代它。本站多幅题图的风格。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "중국 산수화 두루마리로 그린 Cyberparadism입니다. 산과 안개, 소나무와 흰 물살 곁에 흰 돌과 유리로 된 고요한 건축이 있고, 지어진 것이 야생을 대신하지 않고 그 곁에 머뭅니다. 이 사이트의 여러 대표 이미지에 쓰인 모습입니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:historyNote": {
+    "@value": "Coined on raskell.io by Raffael Schneider. First used on raskell.io in \"Shanshui Paradise\" (2026-12-16).",
+    "@language": "en"
+   },
+   "dct:creator": {
+    "@id": "https://raskell.io/#person"
+   },
+   "dct:created": "2026-12-16",
+   "rdfs:isDefinedBy": {
+    "@id": "https://raskell.io/notes/shanshui-paradise/"
+   },
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/cyberparadism/"
+    },
+    {
+     "@id": "https://raskell.io/tags/art-history/"
+    },
+    {
+     "@id": "https://raskell.io/tags/architecture/"
     }
    ]
   },

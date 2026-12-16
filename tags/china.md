@@ -25,6 +25,7 @@ China in history and in technology: the Silk Roads and Sun Tzu, its share of pat
 
 ## Notes
 
+- [Shanshui Paradise](https://raskell.io/notes/shanshui-paradise.md) (2026-12-16): The look of several heroes on this site, named: a shan shui scroll in which calm white architecture sits beside the wild without replacing it.
 - [A billion without a plan](https://raskell.io/notes/a-billion-without-a-plan.md) (2026-11-07): Large language models were funded before anyone could say what they were for. That took a dense pool of capital and a few people deciding where it went.
 
 ## Projects

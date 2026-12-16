@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-16T14:48:02+00:00",
+ "generated": "2026-12-16T15:37:47+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. A topic that is a term carries `term`: its origin (coined here, sharpened here, or adopted), who named it, other names, its first use on the site, and the page that explains it. The terms alone, with their history, are listed at https://raskell.io/lexicon/. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -433,9 +433,11 @@
     "art-history",
     "cities"
    ],
-   "narrower": [],
+   "narrower": [
+    "shanshui-paradise"
+   ],
    "filed": {
-    "note": 1,
+    "note": 2,
     "work": 4
    }
   },
@@ -451,10 +453,11 @@
     "history"
    ],
    "narrower": [
-    "architecture"
+    "architecture",
+    "shanshui-paradise"
    ],
    "filed": {
-    "note": 2,
+    "note": 3,
     "work": 3
    }
   },
@@ -746,7 +749,7 @@
    ],
    "narrower": [],
    "filed": {
-    "note": 1,
+    "note": 2,
     "article": 2,
     "project": 1,
     "work": 5
@@ -1044,9 +1047,11 @@
     "aesthetics",
     "utopias"
    ],
-   "narrower": [],
+   "narrower": [
+    "shanshui-paradise"
+   ],
    "filed": {
-    "note": 1
+    "note": 2
    }
   },
   {
@@ -1182,7 +1187,7 @@
     "typography"
    ],
    "filed": {
-    "note": 2,
+    "note": 3,
     "author": 2
    }
   },
@@ -4058,6 +4063,33 @@
    }
   },
   {
+   "slug": "shanshui-paradise",
+   "id": "t:shanshui-paradise",
+   "name": "Shanshui Paradise",
+   "kind": "concept",
+   "description": "A take on Cyberparadism painted as a Chinese shan shui scroll: wild mountains, mist, pines and white water beside calm architecture in white stone and glass, where the built sits next to the wild without replacing it. The look of several heroes on this site.",
+   "url": "https://raskell.io/tags/shanshui-paradise/",
+   "markdown": "https://raskell.io/tags/shanshui-paradise.md",
+   "broader": [
+    "cyberparadism",
+    "art-history",
+    "architecture"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 1
+   },
+   "term": {
+    "origin": "coined",
+    "page": "https://raskell.io/notes/shanshui-paradise/",
+    "first_used": {
+     "url": "https://raskell.io/notes/shanshui-paradise/",
+     "title": "Shanshui Paradise",
+     "date": "2026-12-16"
+    }
+   }
+  },
+  {
    "slug": "shogi",
    "id": "t:shogi",
    "name": "Shogi",
@@ -4610,7 +4642,7 @@
     "solarpunk"
    ],
    "filed": {
-    "note": 1,
+    "note": 2,
     "work": 13
    }
   },

@@ -5,7 +5,7 @@ topic_kind: domain
 url: https://raskell.io/tags/art-history/
 graph_id: t:art-history
 broader: [history]
-narrower: [architecture]
+narrower: [architecture, shanshui-paradise]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -21,9 +21,11 @@ How people have made pictures, sculpture and buildings, from cave paintings to t
 ## Narrower topics
 
 - [Architecture](https://raskell.io/tags/architecture.md): Buildings and the cities they make: monuments of the ancient world, planned capitals, and what built form says about the people behind it.
+- [Shanshui Paradise](https://raskell.io/tags/shanshui-paradise.md): A take on Cyberparadism painted as a Chinese shan shui scroll: wild mountains, mist, pines and white water beside calm architecture in white stone and glass, where the built sits next to the wild without replacing it. The look of several heroes on this site.
 
 ## Notes
 
+- [Shanshui Paradise](https://raskell.io/notes/shanshui-paradise.md) (2026-12-16): The look of several heroes on this site, named: a shan shui scroll in which calm white architecture sits beside the wild without replacing it.
 - [About Art and Skill](https://raskell.io/notes/about-art-and-skill.md) (2026-12-12): I was raised to become an artist and became a computer person instead. The talent turned into design, and art is still what I think humans are for.
 - [Basel, at home on the Rhine](https://raskell.io/notes/basel.md) (2026-12-11): The city I am from and still choose: the river, paper and print, silk and dye, the thinkers, the meetings that changed the world, and Termina.
 

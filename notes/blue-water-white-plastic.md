@@ -3,8 +3,10 @@ title: "Blue water, white plastic"
 url: https://raskell.io/notes/blue-water-white-plastic/
 author: Raffael Schneider
 date: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-16
 revisions:
+  - date: 2026-12-16
+    note: "A link to Shanshui Paradise, my own take on Cyberparadism."
   - date: 2026-12-13
     note: "Mood boards for the three aesthetics and for the sea."
   - date: 2026-12-13
@@ -26,7 +28,7 @@ I no longer go to the wiki. Aesthetics Wiki has catalogued aesthetics since 2018
 
 - **Y2K.** (palette: #c8d0d8, #8fb3d9, #3d7fd1, #e6e9ef, #b9a7e0) The products, styles, and fashion of the late 1990s and early 2000s: chrome, translucent plastic, silver and icy blue, and a future that was going to be fun. Evan Collins began collecting it in 2014, for the period of roughly 1996 to 2003, in the project that became the Consumer Aesthetics Research Institute (CARI).
 - **Solarpunk.** (palette: #3f7d3a, #8cc152, #f2c94c, #e8f1e4, #2f6f8f) In Wikipedia's words, *"a genre of speculative art and fiction which centers on depictions of ecologically sustainable futures"*: green cities, solar glass, gardens on roofs. The word goes back to a blog post of April 2008, *From Steampunk to Solarpunk*.
-- **Cyberparadism.** (palette: #f7fbfc, #9ed9e6, #3fb3a8, #2e8b57, #f4e3b5) What comes after cyberpunk when the future turns out well: a world in which technology made a paradise, a Garden of Eden rather than a sprawl. The name comes from Aesthetics Wiki, and I have found little written about it anywhere else.
+- **Cyberparadism.** (palette: #f7fbfc, #9ed9e6, #3fb3a8, #2e8b57, #f4e3b5) What comes after cyberpunk when the future turns out well: a world in which technology made a paradise, a Garden of Eden rather than a sprawl. The name comes from Aesthetics Wiki, and I have found little written about it anywhere else. My own take on it, painted as a shan shui scroll, has a page of its own: [Shanshui Paradise](https://raskell.io/notes/shanshui-paradise/).
 
 All three are optimistic, and all three put the future outdoors, under a blue sky.
 
