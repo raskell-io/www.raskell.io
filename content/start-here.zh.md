@@ -26,6 +26,7 @@ items = [
 
 [[extra.tracks]]
 title = "边缘系统与应用安全"
+art = "images/what-i-do/edge.avif"
 deck = "策略、认证、WAF 和可观测性如何移向边缘，以及这对我们构建后端的方式意味着什么。"
 items = [
   { path = "articles/edge-systems-are-the-new-backend.md", note = "认证、策略、推理和业务逻辑正在移向边缘和客户端。传统的后端正在变成一个持久化层。" },
@@ -35,6 +36,7 @@ items = [
 
 [[extra.tracks]]
 title = "构建智能体平台"
+art = "images/what-i-do/agents.avif"
 deck = "《Agent Platform Handbook》从第一性原理出发构建一个智能体框架，每次一篇文章、一段能运行的代码。"
 items = [
   { path = "articles/what-an-agent-actually-is.md", note = "业界含义最被滥用的一个词，拆开来看：它的构造、它的来历，以及一个大约两百行 TypeScript 就能运行的智能体。" },
@@ -44,6 +46,7 @@ items = [
 
 [[extra.tracks]]
 title = "会学习下棋的机器"
+art = "images/what-i-do/simulations.avif"
 deck = "游戏程序如何学习，以国际象棋、将棋和围棋为例：这个系列、可以对弈的引擎，以及背后的书。"
 items = [
   { path = "articles/learning-to-play.md", note = "一本国际象棋神童的手册、三种古老的棋和一台笔记本电脑：用 Rust 重建游戏 AI 背后的思想，在手机浏览器里运行，并加以测量。" },
@@ -54,6 +57,7 @@ items = [
 
 [[extra.tracks]]
 title = "故事、游戏与世界"
+art = "images/what-i-do/stories.avif"
 deck = "故事和游戏对与之共同生活的人做了什么，我一再回去的那些世界，以及我想要构建的世界。"
 items = [
   { path = "articles/i-stopped-consuming.md", note = "为什么我空闲时打开的应用变成了我自己做的应用，以及为什么做一款游戏感觉就像在玩它。" },
@@ -64,6 +68,7 @@ items = [
 
 [[extra.tracks]]
 title = "大脑、仿真与模拟的心智"
+art = "images/what-i-do/security.avif"
 deck = "把一个大脑复制进计算机需要什么，以及几千个模拟神经元已经能做到什么。"
 items = [
   { path = "articles/brain-emulation-as-an-infrastructure-problem.md", note = "一篇 MIT 论文认为，大脑仿真已经进入工程阶段。把它当作基础设施来读，这些数字描述的是一种你的 AI 集群并非为之而建的工作负载。" },
@@ -74,6 +79,7 @@ items = [
 
 [[extra.tracks]]
 title = "开放的 Web 与它的数据"
+art = "images/what-i-do/open-standards.avif"
 deck = "Web 作为一份礼物、一个训练集，以及一片值得保持开放的公地。"
 items = [
   { path = "articles/the-web-was-the-training-set.md", image = "review-the-web-was-the-training-set.png", note = "Tim Berners-Lee 的回忆录，讲的是一位英国工程师在一个法瑞边境的实验室里把一个协议送了出去。在 2026 年读，它也是 AI 数据来源的起源故事。" },
@@ -84,6 +90,7 @@ items = [
 
 [[extra.tracks]]
 title = "平台自动化与可运维性"
+art = "images/what-i-do/automation.avif"
 deck = "工作流、护栏，以及让交付可持续的工具。"
 items = [
   { path = "articles/how-ai-makes-bare-metal-viable-again.md", note = "我把两个生产应用从 Kubernetes 搬到了一台 Hetzner 服务器上。缺的那一块并不是硬件。" },
@@ -93,6 +100,7 @@ items = [
 
 [[extra.tracks]]
 title = "语言、AI 与开源"
+art = "images/what-i-do/languages.avif"
 deck = "当 AI 写下大部分代码时，编程语言会怎样，以及为什么 Haskell 依然重要。"
 items = [
   { path = "articles/what-programming-languages-become-when-ai-writes-the-code.md", note = "人的意图与机器执行之间那一层的三种未来，以及我为什么押注 Haskell。" },

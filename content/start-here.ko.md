@@ -26,6 +26,7 @@ items = [
 
 [[extra.tracks]]
 title = "엣지 시스템과 응용 보안"
+art = "images/what-i-do/edge.avif"
 deck = "정책, 인증, WAF, 관측 가능성이 어떻게 엣지로 옮겨 가고 있는지, 그리고 그것이 백엔드를 만드는 방식에 어떤 의미인지 다룹니다."
 items = [
   { path = "articles/edge-systems-are-the-new-backend.md", note = "인증, 정책, 추론, 비즈니스 로직이 엣지와 클라이언트로 옮겨 가고 있습니다. 전통적인 백엔드는 영속성 계층이 되어 가고 있습니다." },
@@ -35,6 +36,7 @@ items = [
 
 [[extra.tracks]]
 title = "에이전트 플랫폼 만들기"
+art = "images/what-i-do/agents.avif"
 deck = "The Agent Platform Handbook은 글 한 편과 동작하는 코드 한 조각씩, 첫 원리부터 에이전트 하네스를 만들어 갑니다."
 items = [
   { path = "articles/what-an-agent-actually-is.md", note = "업계에서 가장 남용되는 단어를 해부합니다. 구조, 계보, 그리고 TypeScript 약 이백 줄로 동작하는 에이전트." },
@@ -44,6 +46,7 @@ items = [
 
 [[extra.tracks]]
 title = "게임을 배우는 기계"
+art = "images/what-i-do/simulations.avif"
 deck = "게임을 두는 프로그램이 어떻게 배우는지 체스, 쇼기, 바둑으로 보여 줍니다. 연재, 직접 상대할 수 있는 엔진, 그리고 그 뒤에 있는 책입니다."
 items = [
   { path = "articles/learning-to-play.md", note = "체스 신동의 안내서, 오래된 게임 세 가지, 노트북 한 대. 게임 AI의 아이디어를 Rust로 다시 만들어 휴대전화 브라우저에서 돌리고, 측정합니다." },
@@ -54,6 +57,7 @@ items = [
 
 [[extra.tracks]]
 title = "이야기, 게임, 세계"
+art = "images/what-i-do/stories.avif"
 deck = "이야기와 게임이 그것과 함께 사는 사람들에게 무엇을 하는지, 제가 계속 되돌아가는 세계들, 그리고 제가 만들고 싶은 세계들입니다."
 items = [
   { path = "articles/i-stopped-consuming.md", note = "여가 시간에 여는 앱이 왜 제가 직접 만든 앱이 되었는지, 그리고 게임을 만드는 일이 왜 게임을 하는 것처럼 느껴지는지." },
@@ -64,6 +68,7 @@ items = [
 
 [[extra.tracks]]
 title = "뇌, 에뮬레이션, 시뮬레이션된 마음"
+art = "images/what-i-do/security.avif"
 deck = "뇌를 컴퓨터에 복사하려면 무엇이 필요한지, 그리고 수천 개의 시뮬레이션된 뉴런이 이미 무엇을 하는지 다룹니다."
 items = [
   { path = "articles/brain-emulation-as-an-infrastructure-problem.md", note = "MIT 학위논문은 뇌 에뮬레이션이 공학의 영역에 들어섰다고 주장합니다. 인프라로 읽으면, 그 숫자는 여러분의 AI 클러스터가 감당하도록 만들어지지 않은 워크로드를 말해 줍니다." },
@@ -74,6 +79,7 @@ items = [
 
 [[extra.tracks]]
 title = "열린 웹과 그 데이터"
+art = "images/what-i-do/open-standards.avif"
 deck = "선물로서의 웹, 학습 데이터로서의 웹, 그리고 열린 채로 지킬 가치가 있는 공유지로서의 웹입니다."
 items = [
   { path = "articles/the-web-was-the-training-set.md", image = "review-the-web-was-the-training-set.png", note = "Tim Berners-Lee의 회고록은 프랑스와 스위스에 걸친 연구소에서 한 영국 엔지니어가 프로토콜을 내어 준 이야기입니다. 2026년에 읽으면, AI 데이터 공급의 기원 이야기이기도 합니다." },
@@ -84,6 +90,7 @@ items = [
 
 [[extra.tracks]]
 title = "플랫폼 자동화와 운영 용이성"
+art = "images/what-i-do/automation.avif"
 deck = "워크플로, 가드레일, 그리고 출시를 지속 가능하게 만드는 도구."
 items = [
   { path = "articles/how-ai-makes-bare-metal-viable-again.md", note = "운영 중인 앱 두 개를 Kubernetes에서 Hetzner 서버 한 대로 옮겼습니다. 빠져 있던 조각은 하드웨어가 아니었습니다." },
@@ -93,6 +100,7 @@ items = [
 
 [[extra.tracks]]
 title = "언어, AI, 오픈 소스"
+art = "images/what-i-do/languages.avif"
 deck = "AI가 코드 대부분을 쓰게 될 때 프로그래밍 언어에 어떤 일이 일어나는지, 그리고 Haskell이 왜 여전히 중요한지."
 items = [
   { path = "articles/what-programming-languages-become-when-ai-writes-the-code.md", note = "사람의 의도와 기계의 실행 사이에 있는 계층의 세 가지 미래, 그리고 제가 Haskell에 거는 이유." },
