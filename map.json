@@ -2,12 +2,12 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-16T14:18:34+00:00",
+ "generated": "2026-12-16T14:48:02+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 779,
-  "links": 3695,
+  "nodes": 780,
+  "links": 3696,
   "kinds": {
    "article": 68,
    "note": 111,
@@ -18,7 +18,7 @@
    "category": 2,
    "project": 32,
    "work": 183,
-   "author": 91,
+   "author": 92,
    "photo": 19,
    "radar": 38,
    "hub": 6
@@ -36,7 +36,7 @@
    "mentions": 167,
    "in_group": 35,
    "related": 8,
-   "names": 68,
+   "names": 69,
    "by": 82,
    "reviews": 9,
    "discusses": 153,
@@ -1068,8 +1068,9 @@
    "meta": "2026-12-11",
    "description": "With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others.",
    "date": "2026-12-11",
+   "updated": "2026-12-16",
    "markdown": "https://raskell.io/notes/people-who-shaped-how-i-think.md",
-   "degree": 74
+   "degree": 75
   },
   {
    "id": "a:/notes/programming-languages-are-languages/",
@@ -7858,6 +7859,16 @@
    "degree": 2
   },
   {
+   "id": "u:epicurus",
+   "kind": "author",
+   "label": "Epicurus",
+   "url": "https://raskell.io/search/?q=Epicurus",
+   "meta": "Person",
+   "works": 0,
+   "image": "https://raskell.io/images/people/epicurus.avif",
+   "degree": 1
+  },
+  {
    "id": "u:arthur-schopenhauer",
    "kind": "author",
    "label": "Arthur Schopenhauer",
@@ -7884,6 +7895,7 @@
    "url": "https://raskell.io/search/?q=Alan%20Watts&type=work",
    "meta": "1 work in the reading log",
    "works": 1,
+   "image": "https://raskell.io/images/people/alan-watts.avif",
    "degree": 2
   },
   {
@@ -20903,6 +20915,11 @@
   {
    "source": "a:/notes/language-as-a-lens/",
    "target": "u:c-g-jung",
+   "rel": "names"
+  },
+  {
+   "source": "a:/notes/people-who-shaped-how-i-think/",
+   "target": "u:epicurus",
    "rel": "names"
   },
   {
