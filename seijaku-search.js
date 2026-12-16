@@ -4,6 +4,7 @@
 // Both indexes load on first use, so pages that never search pay nothing.
 (function () {
   "use strict";
+  var touch = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
   // Interface text in the page's language: base.html sets window.SEIJAKU_I18N (English text -> translation) on
   // translated pages; anything missing stays English. {name} placeholders are filled by fill().
@@ -249,7 +250,7 @@
       var b = e.target.closest(".facet");
       if (!b) { return; }
       kind = kind === b.dataset.kind && kind !== "all" ? "all" : b.dataset.kind;
-      limit = step; render(); input.focus();
+      limit = step; render(); if (!touch) { input.focus(); }
     });
     more.addEventListener("click", function () { limit += step; render(); });
     // Arrow keys move from the field through the results and back.
@@ -275,7 +276,18 @@
   if (!dialog || typeof dialog.showModal !== "function") { return; }
   var inner = mounted.filter(function (m) { return dialog.contains(m.root); })[0];
   if (!inner) { return; }
-  function open() { dialog.showModal(); inner.api.input.select(); inner.api.start(); }
+  // On a touch screen the field is not focused on opening: the keyboard would cover the doors into the site and
+  // the latest writing that the empty dialog offers. One tap on the field opens it. Elsewhere typing starts at once.
+  function open() {
+    var field = inner.api.input;
+    if (touch) {
+      field.removeAttribute("autofocus"); dialog.setAttribute("tabindex", "-1"); dialog.setAttribute("autofocus", "");
+      dialog.showModal();
+      if (document.activeElement === field) { field.blur(); }
+      if (document.activeElement !== dialog) { dialog.focus({ preventScroll: true }); }
+    } else { dialog.showModal(); field.select(); }
+    inner.api.start();
+  }
   document.querySelectorAll("[data-search-open]").forEach(function (b) {
     b.addEventListener("click", function (e) { e.preventDefault(); var d = b.closest("details"); if (d) { d.open = false; } open(); });
   });
