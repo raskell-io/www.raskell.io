@@ -7,6 +7,8 @@ window.RaskellLandscape = function (room) {
   // The ridge and its weather share a camera. The near path uses the tanuki's pixel grid.
   const near = room.querySelector(".clearing__near");
   const front = near.getContext("2d");
+  const pickups = room.querySelector(".clearing__pickups canvas");
+  const pickupInk = pickups.getContext("2d");
   const skyWeather = room.querySelector(".clearing__weather");
   const air = skyWeather.getContext("2d");
   const objects = new Image();
@@ -29,30 +31,25 @@ window.RaskellLandscape = function (room) {
     taiyaki: 155, roastnuts: 156, yakionigiri: 157, mochi: 158, melonpan: 159, nikuman: 160,
     eggwaffle: 161, sesamesoup: 162, burrito: 163, berrypie: 164, pretzel: 165, cherrytart: 166,
     sabich: 167, malabi: 168, sopaipilla: 169, chirimoya: 170, olivebread: 171, nougat: 172 };
-  // Four consecutive poses per animal, starting with the resting portrait.
-  const visitorSprites = {
-    dragonfly: { first: 83, shadow: 10, height: 14, strides: 6, hop: 3, idle: 3 },
-    sparrow: { first: 87, shadow: 8, height: 18, strides: 4, hop: 4, idle: 3 },
-    shiba: { first: 91, shadow: 14, height: 24, strides: 5, hop: 2, idle: 3 },
-    kite: { first: 95, shadow: 13, height: 24, strides: 3, hop: 3, idle: 3 },
-    sealion: { first: 99, shadow: 14, height: 24, strides: 4, hop: 1, idle: 3 },
-    swan: { first: 103, shadow: 16, height: 26, strides: 4, hop: 1, idle: 3 },
-    hoopoe: { first: 107, shadow: 10, height: 23, strides: 5, hop: 3, idle: 3 },
-    jackal: { first: 111, shadow: 14, height: 24, strides: 6, hop: 2, idle: 3 },
-    degu: { first: 115, shadow: 10, height: 19, strides: 5, hop: 2, idle: 3 },
-    thrush: { first: 119, shadow: 11, height: 22, strides: 4, hop: 3, idle: 3 },
-    owl: { first: 123, shadow: 9, height: 23, strides: 4, hop: 2, idle: 3 },
-    lizard: { first: 127, shadow: 11, height: 17, strides: 7, hop: 1, idle: 3 },
-    heron:  { first: 50, shadow: 11, height: 28, strides: 3, hop: 1, idle: 3 },
-    gecko:  { first: 54, shadow: 12, height: 18, strides: 6, hop: 1, idle: 3 },
-    cat:    { first: 58, shadow: 15, height: 24, strides: 4, hop: 2, idle: 3 },
-    crow:   { first: 21, shadow: 13, height: 25, strides: 3, hop: 4, idle: 1 },
-    frog:   { first: 25, shadow: 12, height: 20, strides: 3, hop: 7, idle: 3 },
-    mouse:  { first: 29, shadow: 10, height: 22, strides: 6, hop: 1, idle: 3 },
-    python: { first: 33, shadow: 19, height: 22, strides: 4, hop: 0, idle: 2 },
-    puffy:  { first: 37, shadow: 14, height: 31, strides: 4, hop: 1, idle: 1 },
-    tux:    { first: 41, shadow: 20, height: 28, strides: 4, hop: 1, idle: 3 }
-  };
+  const { visitorArt } = window.RaskellTrails;
+  const friendSheet = new Image(), friendStrips = new Map();
+  room.style.setProperty("--friend-art", 'url("' + canvas.dataset.friends + '")');
+  // Tint only the rows in use, with the same exposure as Tanuki.
+  function friendStrip(id) {
+    if (!friendSheet.naturalWidth) return null;
+    if (!friendStrips.has(id)) {
+      const strip = document.createElement("canvas");
+      strip.width = friendSheet.naturalWidth;
+      strip.height = 32;
+      const brush = strip.getContext("2d");
+      brush.drawImage(friendSheet, 0, visitorArt[id].row * 32, strip.width, 32, 0, 0, strip.width, 32);
+      brush.globalCompositeOperation = "source-atop";
+      brush.fillStyle = "rgba(0,0,0," + (1 - Math.min(1, .69 + .34 * scene.tones[7])) + ")";
+      brush.fillRect(0, 0, strip.width, 32);
+      friendStrips.set(id, strip);
+    }
+    return friendStrips.get(id);
+  }
   const groundHeight = 44;
   const pathRow = 23;
   const terrain = document.createElement("canvas");
@@ -64,7 +61,8 @@ window.RaskellLandscape = function (room) {
   const controls = panel.querySelectorAll("select");
   const look = panel.querySelector("[data-look]");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const seasons = ["Spring", "Summer", "Autumn", "Winter"];
+  const { regions, seasons, localPhase, weatherWeights, pickWeather, weatherLabel } = window.RaskellClimate;
+  let savedAlmanac;
   const T = (s) => window.SEIJAKU_I18N?.[s] || s;
   // Sky at the zenith and horizon; RGB multipliers and lift for the terrain.
   const light = {
@@ -211,9 +209,11 @@ window.RaskellLandscape = function (room) {
     const originY = (feet % unit) - unit;
     const columns = Math.ceil((view.width - originX) / unit);
     const rows = Math.ceil((view.height - originY) / unit);
-    if (near.width !== columns) near.width = columns;
-    if (near.height !== rows) near.height = rows;
-    Object.assign(near.style, { left: originX + "px", top: originY + "px", width: columns * unit + "px", height: rows * unit + "px" });
+    for (const layer of [near, pickups]) {
+      if (layer.width !== columns) layer.width = columns;
+      if (layer.height !== rows) layer.height = rows;
+      Object.assign(layer.style, { left: originX + "px", top: originY + "px", width: columns * unit + "px", height: rows * unit + "px" });
+    }
     const x = Math.round((center - originX) / unit);
     const y = Math.round((feet - originY) / unit);
     const den = Math.max(15, Math.min(46, Math.round(stageBox.width * .32 / unit), Math.floor(columns / 2) - 13));
@@ -255,8 +255,8 @@ window.RaskellLandscape = function (room) {
     return {
       bush: [x - den, y - 5, 23, 14], bed: [x + den, y + 1, 25, 10],
       sign: [x - den + 2, y - 21, 23, 13], landmark: [x + den, y - 13, 26, 10],
-      fruit: [x - Math.round(den * .70) + drift(spots.fruit), y + 5, 8, 8],
-      leaf: [x + Math.round(den * .61) + drift(spots.leaf), y + 6, 10, 9]
+      fruit: [x - Math.round(den * .70) + drift(spots.fruit), y + 10, 8, 8],
+      leaf: [x + Math.round(den * .61) + drift(spots.leaf), y + 11, 10, 9]
     };
   }
   function positionSpots() {
@@ -270,17 +270,33 @@ window.RaskellLandscape = function (room) {
     }
   }
 
+  function setChoices(select, values, selected, label = value => value) {
+    const names = ["Automatic", ...values];
+    if (select.length !== names.length || names.some((name, i) =>
+      select.options[i].value !== name || select.options[i].text !== T(label(name)))) {
+      select.replaceChildren(...names.map(name => new Option(T(label(name)), name)));
+    }
+    const next = names.includes(selected) ? selected : "Automatic";
+    if (select.value !== next) select.value = next;
+  }
+
   const prepare = now => {
     const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
     const hour = now.getHours() + now.getMinutes() / 60;
     const yearDay = day - Date.UTC(now.getFullYear(), 0, 1) / 86400000;
-    const month = now.getMonth();
-    const season =
-      controls[0].value === "Automatic" ? seasons[Math.floor(((month + (place === "santiago" ? 4 : 10)) % 12) / 3)] : controls[0].value;
-    const index = seasons.indexOf(season);
-    // The fictional foothills have longer summer days. A hand-set season uses its middle month.
-    const seasonalDay = controls[0].value === "Automatic" ? yearDay + (place === "santiago" ? 182 : 0) : [105, 196, 288, 15][index];
-    const halfDay = 6 + 1.18 * Math.sin(((seasonalDay - 80) * Math.PI * 2) / 365.25);
+    const region = regions[place];
+    const month = now.getMonth() + 1;
+    const [wantedSeason, wantedLight, wantedWeather] = savedAlmanac || Array.from(controls, select => select.value);
+    savedAlmanac = null;
+    const local = localPhase(region, month, wantedSeason);
+    // Old saves used the four season names. Match a local equivalent when one exists.
+    const manual = wantedSeason === local.label || wantedSeason === local.season;
+    setChoices(controls[0], region.calendar.map(p => p.label), manual ? local.label : "Automatic");
+    controls[1].value = Array.from(controls[1].options).some(o => o.value === wantedLight) ? wantedLight : "Automatic";
+    const season = local.season, index = seasons.indexOf(season);
+    // A manual setting uses the daylight of a month inside that local phase.
+    const seasonalDay = (manual ? (local.month - .5) * 30.44 : yearDay) + (region.southern ? 182 : 0);
+    const halfDay = 6 + region.daylightSwing * Math.sin(((seasonalDay - 80) * Math.PI * 2) / 365.25);
     const dawn = 12 - halfDay,
       sunset = 12 + halfDay;
     const phase = ((((day - 10962) % 29.53059) + 29.53059) % 29.53059) / 29.53059;
@@ -309,20 +325,13 @@ window.RaskellLandscape = function (room) {
     const intensity = (levels) =>
       actual ? (levels[a] || 0) * (1 - blend) + (levels[b] || 0) * blend : levels[period] || 0;
     const seed = day * 11 + Math.floor(hour / 4) * 71 + index * 227 + (place === "home" ? 0 : 307 * (places[place].row + 1));
-    const draw = noise(seed);
-    const wet = [0.19, 0.25, 0.17, 0.25][index],
-      fog = period === "Dawn" || period === "Morning" ? 0.28 : 0.11;
-    const autoWeather =
-      draw < wet ? (index === 3 && !["shore", "hongkong", "sf", "telaviv", "corfu"].includes(place) ? "Snow" : "Light rain") : draw < wet + fog ? "Mist" :
-      draw > (place === "shore" ? .67 : .83) ? "Breezy" :
-      draw > .60 && draw < .67 && ["Morning", "Noon", "Afternoon", "Late afternoon"].includes(period) ? "Sunshower" : "Clear";
-    const snow = controls[2].querySelector('[value="Snow"]');
-    snow.disabled = index !== 3;
-    if (snow.disabled && controls[2].value === "Snow") controls[2].value = "Automatic";
-    const weather = controls[2].value === "Automatic" ? autoWeather : controls[2].value;
+    const weights = weatherWeights(region, local, period);
+    const available = ["Clear", "Overcast", "Mist", "Breezy", "Light rain", "Sunshower", "Snow"].filter(name => weights[name]);
+    setChoices(controls[2], available, wantedWeather, name => weatherLabel(region, name));
+    const weather = controls[2].value === "Automatic" ? pickWeather(weights, noise(seed)) : controls[2].value;
     const dark = period === "Night" || period === "Moonlit night";
     scene = {
-      place, season,
+      place, season, region,
       index,
       period,
       weather,
@@ -331,13 +340,13 @@ window.RaskellLandscape = function (room) {
       tones,
       lamps: intensity(lamps),
       stars: intensity(starlight) * (weather === "Clear" ? 1 : weather === "Mist" ? 0.28 : 0),
-      birds: season !== "Winter" && weather === "Clear" && ["Morning", "Noon", "Afternoon", "Late afternoon"].includes(period),
+      birds: (season !== "Winter" || region.mild) && weather === "Clear" && ["Morning", "Noon", "Afternoon", "Late afternoon"].includes(period),
       phase: actual ? phase : period === "Moonlit night" ? 0.5 : 0.08,
       hour: actual ? hour : (stops.find((s) => s[1] === period)?.[0] ?? 12),
       dawn,
       sunset,
     };
-    room.querySelector(".clearing__conditions").textContent = [window.RaskellTrails.places[place].name, season, period, weather].map(T).join(" · ");
+    room.querySelector(".clearing__conditions").textContent = [places[place].name, local.label, period, weatherLabel(region, weather)].map(T).join(" · ");
     this.onConditions?.(scene);
     room.style.setProperty("--daylight", Math.min(1, 0.69 + 0.34 * tones[7]).toFixed(2));
     if (!atlas.naturalWidth || !land) return;
@@ -370,22 +379,25 @@ window.RaskellLandscape = function (room) {
       const width = objects.naturalWidth + trailSprites.naturalWidth;
       if (sprites.width !== width) sprites.width = width;
       ink.clearRect(0, 0, sprites.width, sprites.height);
-      const plants = place === "shore" ? 1 : index;
+      const plants = !region.seasonalTrees || (index === 3 && place !== "home" && weather !== "Snow") ? 1 : index;
       ink.drawImage(objects, 0, plants * 32, objects.naturalWidth, 32, 0, 0, objects.naturalWidth, 32);
       if (trailSprites.naturalWidth) ink.drawImage(trailSprites, objects.naturalWidth, 0);
     }
+    friendStrips.clear();
     grade(land, tones, weather);
     scenery.prepare(place, tones, weather);
     if (objects.naturalWidth) grade(ink, tones, weather);
   };
   function grade(context, tones, weather) {
     const frame = context.getImageData(0, 0, context.canvas.width, context.canvas.height);
-    const shade = weather === "Light rain" ? 0.86 : weather === "Mist" ? 0.92 : 1;
-    const foliage = context === land && ["lake", "town", "terraces", "bus", "basel", "santiago"].includes(place) && ["Autumn", "Winter"].includes(scene.season);
+    const shade = weather === "Light rain" ? 0.86 : ["Mist", "Overcast"].includes(weather) ? 0.92 : 1;
+    const foliage = context === land && place !== "home" && scene.region.seasonalTrees && ["Autumn", "Winter"].includes(scene.season);
+    const dryGrass = context === land && scene.region.dryGrass && scene.season === "Summer";
     for (let p = 0; p < frame.data.length; p += 4) {
       if (!frame.data[p + 3]) continue;
-      if (foliage && frame.data[p + 1] > 1.08 * frame.data[p] && frame.data[p + 1] > 1.18 * frame.data[p + 2]) {
-        if (scene.season === "Autumn") { frame.data[p] += 28; frame.data[p + 1] -= 5; }
+      if ((foliage || dryGrass) && frame.data[p + 1] > 1.08 * frame.data[p] && frame.data[p + 1] > 1.18 * frame.data[p + 2]) {
+        if (dryGrass) { frame.data[p] += 16; frame.data[p + 2] -= 7; }
+        else if (scene.season === "Autumn") { frame.data[p] += 28; frame.data[p + 1] -= 5; }
         else { frame.data[p] += 18; frame.data[p + 1] += 12; frame.data[p + 2] += 22; }
       }
       // The konbini windows and vending machine shine through the evening colour grade.
@@ -446,7 +458,7 @@ window.RaskellLandscape = function (room) {
         }
       }
     }
-    ctx.globalAlpha = weather === "Clear" ? 0.92 : 0.53;
+    ctx.globalAlpha = weather === "Clear" ? 0.92 : weather === "Overcast" ? 0.13 : 0.53;
     if (dark) {
       // Illuminate a pixel disc from one side over a roughly monthly cycle.
       const angle = 2 * Math.PI * scene.phase;
@@ -464,6 +476,11 @@ window.RaskellLandscape = function (room) {
       ctx.fillStyle = scene.period === "Dusk" ? "#e8b79e" : "#fbebbc";
       ctx.fillRect(x - 2, y - 3, 4, 6);
       ctx.fillRect(x - 3, y - 2, 6, 4);
+    }
+    if (weather === "Overcast") {
+      ctx.fillStyle = color(mix(top, [115, 127, 135], dark ? .16 : .57));
+      ctx.globalAlpha = .67;
+      for (let i = 0; i < 8; i++) cloud(((i * 47 + t * .18) % 300) - 94, 4 + (i * 5) % 23, 91);
     }
     ctx.globalAlpha = weather === "Clear" ? 0.43 : 0.62;
     ctx.fillStyle = color(mix(top, bottom, 0.77));
@@ -526,17 +543,17 @@ window.RaskellLandscape = function (room) {
       if (gust > 0.46) brush.drawImage(terrain, x - 1, sourceY + y, width, 1, x, y, width, 1);
     }
   }
-  function tile(i, cx, foot, tip = 0) {
+  function tile(i, cx, foot, tip = 0, brush = front) {
     const l = cx - 16, h = 23;
     if (tip) {
-      front.drawImage(sprites, i * 32, 0, 32, h, l + tip, foot - 32, 32, h);
-      front.drawImage(sprites, i * 32, h, 32, 32 - h, l, foot - 32 + h, 32, 32 - h);
-    } else front.drawImage(sprites, i * 32, 0, 32, 32, l, foot - 32, 32, 32);
+      brush.drawImage(sprites, i * 32, 0, 32, h, l + tip, foot - 32, 32, h);
+      brush.drawImage(sprites, i * 32, h, 32, 32 - h, l, foot - 32 + h, 32, 32 - h);
+    } else brush.drawImage(sprites, i * 32, 0, 32, 32, l, foot - 32, 32, 32);
   }
-  function shadow(cx, foot, width) {
-    front.fillStyle = "rgba(42,47,35,.21)";
-    front.fillRect(cx - Math.floor(width / 2), foot - 1, width, 1);
-    front.fillRect(cx - Math.floor(width / 2) + 2, foot, width - 4, 1);
+  function shadow(cx, foot, width, brush = front) {
+    brush.fillStyle = "rgba(42,47,35,.21)";
+    brush.fillRect(cx - Math.floor(width / 2), foot - 1, width, 1);
+    brush.fillRect(cx - Math.floor(width / 2) + 2, foot, width - 4, 1);
   }
 
   const between = (a, b, fraction) => Math.round(a + (b - a) * fraction);
@@ -576,49 +593,33 @@ window.RaskellLandscape = function (room) {
   }
 
   function visitors(t, friend, arrival, leaving, bush) {
-    if (!friend || !arrival || !objects.naturalWidth) return [];
-    const { x, y, chat } = ground;
-    const moving = arrival < 1;
-    const elapsed = leaving ? 1 - arrival : arrival;
-    const step = Math.sin(elapsed * Math.PI * (leaving ? 12 : 6));
-    function pose(frame, dx, dy, lift, width, height, lane = 0, delay = 0) {
+    if (!friend || !arrival) return [];
+    const strip = friendStrip(friend);
+    if (!strip) return [];
+    const { x, y, chat } = ground, sprite = visitorArt[friend];
+    const moving = arrival < 1, elapsed = leaving ? 1 - arrival : arrival;
+    const hovering = friend === "dragonfly" || friend === "moth" || friend === "puffy";
+    function pose(dx, dy, scale = 1, lane = 0, delay = 0) {
       const progress = portion((elapsed - delay) / (1 - delay));
-      const point = visitorPosition(x - chat + 1 + dx, y + dy, bush, progress, leaving, height, lane);
+      const point = visitorPosition(x - chat + 1 + dx, y + dy, bush, progress, leaving, sprite.height * scale, lane);
       const inLeaves = leaving ? portion(progress / .3) : portion((1 - progress) / .42);
       const leaves = Math.round(inLeaves * Math.min(16, 2 * (bush[1] + 2 - point.depth)));
-      return { ...point, frame, lift, width, leaves, flip: friend === "crabs" || !leaving || point.right };
+      let frame = 0, lift = hovering ? 5 : 0;
+      if (!motion.matches) {
+        if (moving) {
+          const stride = progress * sprite.strides * (leaving ? 2 : 1);
+          frame = 5 + Math.floor((stride % 1) * 6);
+          if (friend === "frog" || friend === "sparrow") lift += Math.round(3 * Math.sin((stride % 1) * Math.PI));
+        } else {
+          const beat = Math.floor(t * (hovering ? 7 : 4) + sprite.row + delay * 12) % 10;
+          frame = [0, 0, 1, 2, 3, 4, 3, 2, 1, 0][beat];
+          if (hovering) lift += Math.round(Math.sin(t * 2));
+        }
+      }
+      return { ...point, strip, frame, scale, lift, width: Math.round(sprite.shadow * scale), leaves, flip: !leaving || point.right };
     }
-    if (friend === "crabs") {
-      const sidestep = motion.matches ? 0 : Math.round(Math.sin(t * 1.6));
-      return [
-        pose(13, -11 - sidestep, -11, Number(moving && step > 0), 8, 12, -2, .08),
-        pose(!motion.matches && (moving ? step > 0 : t % 3.6 < .55) ? 16 : 12, 4, 0, 0, 16, 20),
-        pose(13, -10 + sidestep, 3, Number(moving && step < 0), 8, 12, 2, .17)
-      ];
-    }
-    if (friend === "moth") {
-      const flutter = motion.matches ? 0 : Math.round(moving ? 3 * step : Math.sin(t * 1.8));
-      return [pose(10, 0, 0, 7 + flutter, 11, 30)];
-    }
-    if (friend === "gopher") {
-      const walking = moving && !motion.matches;
-      const stride = walking && Math.abs(step) > .35;
-      const blink = !moving && !motion.matches && t % 4.2 < .18;
-      const frame = stride ? (step > 0 ? 18 : 19) : blink ? 20 : 17;
-      return [pose(frame, 0, 0, Number(stride), 15, 29)];
-    }
-    const sprite = visitorSprites[friend];
-    if (sprite) {
-      const phase = (elapsed * sprite.strides * (leaving ? 2 : 1)) % 1;
-      let frame = sprite.first, lift = friend === "dragonfly" ? 8 : friend === "puffy" ? 3 : 0;
-      if (!motion.matches && moving) {
-        frame += Math.floor(phase * 4);
-        lift += Math.round(sprite.hop * Math.sin(phase * Math.PI));
-      } else if (!motion.matches && t % 3.7 < .4) frame += sprite.idle;
-      return [pose(frame, 0, 0, lift, sprite.shadow, sprite.height)];
-    }
-    return [pose(!motion.matches && t % 4.8 < .28 ? 15 : 11, 0, 0,
-      moving ? Math.round(2 * Math.abs(step)) : 0, 23, 34)];
+    if (friend === "crabs") return [pose(-10, -7, .55, -2, .08), pose(3, 0), pose(-9, 3, .55, 2, .17)];
+    return [pose(0, 0)];
   }
 
   function drawVisitor(guest) {
@@ -634,7 +635,8 @@ window.RaskellLandscape = function (room) {
       front.translate(2 * guest.x, 0);
       front.scale(-1, 1);
     }
-    tile(guest.frame, guest.x, guest.foot - guest.lift);
+    const size = Math.round(32 * guest.scale);
+    front.drawImage(guest.strip, guest.frame * 32, 0, 32, 32, guest.x - Math.floor(size / 2), guest.foot - guest.lift - size, size, size);
     if (room.dataset.friend === "mouse" && room.dataset.button) {
       const y = guest.foot - guest.lift;
       front.fillStyle = "#426861"; front.fillRect(guest.x - 6, y - 10, 11, 4);
@@ -658,27 +660,27 @@ window.RaskellLandscape = function (room) {
       this.onContact?.(arrival);
     }
     if (p === 1) {
-      shadow(x, y, 6);
-      tile(sprite, x, y);
+      shadow(x, y, 6, pickupInk);
+      tile(sprite, x, y, 0, pickupInk);
       if (!motion.matches && (t + x) % 6 > 5.6) {
-        front.fillStyle = "#eedda5";
-        front.fillRect(x + 3, y - 8, 1, 1);
+        pickupInk.fillStyle = "#eedda5";
+        pickupInk.fillRect(x + 3, y - 8, 1, 1);
       }
       return false;
     }
-    front.save();
+    pickupInk.save();
     if (arrival === "sprout") {
       // The soil holds still while the tip breaks through and the stem follows.
       const growth = p * p * (3 - 2 * p);
-      front.beginPath();
-      front.rect(x - 9, y - 16, 18, 16);
-      front.clip();
-      tile(sprite, x, y + Math.round(11 * (1 - growth)));
+      pickupInk.beginPath();
+      pickupInk.rect(x - 9, y - 16, 18, 16);
+      pickupInk.clip();
+      tile(sprite, x, y + Math.round(11 * (1 - growth)), 0, pickupInk);
       if (p > .1 && p < .88) {
-        front.fillStyle = "#756143";
+        pickupInk.fillStyle = "#756143";
         const spread = Math.round(1 + growth * 5);
-        front.fillRect(x - spread, y - 1, 2, 1);
-        front.fillRect(x + spread, y - 1, 1, 1);
+        pickupInk.fillRect(x - spread, y - 1, 2, 1);
+        pickupInk.fillRect(x + spread, y - 1, 1, 1);
       }
     } else {
       let cx = x, foot = y, angle = 0;
@@ -698,9 +700,9 @@ window.RaskellLandscape = function (room) {
         foot = between(bush[1] - 1, y, flight) - 17 * Math.sin(flight * Math.PI) - 2 * Math.sin(bounce * Math.PI);
         angle = (p - 1) * 2;
         if (p < .32) {
-          front.beginPath();
-          front.rect(0, 0, near.width, bush[1] - 9);
-          front.clip();
+          pickupInk.beginPath();
+          pickupInk.rect(0, 0, near.width, bush[1] - 9);
+          pickupInk.clip();
         }
       } else {
         const fall = portion(p / .61), bounce = portion((p - .61) / .39);
@@ -709,15 +711,15 @@ window.RaskellLandscape = function (room) {
         angle = -.6 * (1 - p) + Math.sin(bounce * Math.PI) * .4;
       }
       if (foot > y - 12) {
-        front.globalAlpha = portion(1 - (y - foot) / 12);
-        shadow(Math.round(cx), y, 6);
-        front.globalAlpha = 1;
+        pickupInk.globalAlpha = portion(1 - (y - foot) / 12);
+        shadow(Math.round(cx), y, 6, pickupInk);
+        pickupInk.globalAlpha = 1;
       }
-      front.translate(Math.round(cx), Math.round(foot) - 4);
-      front.rotate(angle);
-      tile(sprite, 0, 4);
+      pickupInk.translate(Math.round(cx), Math.round(foot) - 4);
+      pickupInk.rotate(angle);
+      tile(sprite, 0, 4, 0, pickupInk);
     }
-    front.restore();
+    pickupInk.restore();
     return true;
   };
   function drawLandmark(lx, ly, now, t) {
@@ -728,7 +730,8 @@ window.RaskellLandscape = function (room) {
       const p = crossing ? portion((now - crossing.start) / 2300) : 1;
       const away = crossing ? (crossing.back ? 1 - p : p) : Number(room.dataset.ferry === "across" || room.dataset.ferry === "waiting");
       const boat = -8 + Math.round(16 * away);
-      if (room.dataset.friend !== "frog") front.drawImage(sprites, 25 * 32, 0, 32, 32, -16, -16, 12, 12);
+      const frog = friendStrip("frog");
+      if (room.dataset.friend !== "frog" && frog) front.drawImage(frog, 0, 0, 32, 32, -16, -16, 12, 12);
       front.fillStyle = "#667c43"; front.fillRect(boat - 3, -5, 7, 2);
       front.fillStyle = "#a7b566"; front.fillRect(boat - 2, -5, 4, 1);
       front.fillStyle = "#493b31"; front.fillRect(boat - 1, -7, 1, 1); front.fillRect(boat, -6, 2, 1);
@@ -787,6 +790,8 @@ window.RaskellLandscape = function (room) {
     const { x, y, den } = ground;
     const left = x - 100, top = y - pathRow;
     front.clearRect(0, 0, near.width, near.height);
+    pickupInk.clearRect(0, 0, pickups.width, pickups.height);
+    pickupInk.imageSmoothingEnabled = false;
     front.imageSmoothingEnabled = false;
     const { bush, bed, fruit, leaf, sign, landmark } = anchors();
     const guests = visitors(t, room.dataset.friend, this.guestProgress, this.guestLeaving, bush);
@@ -871,20 +876,22 @@ window.RaskellLandscape = function (room) {
   }
   function atmosphere(t) {
     air.clearRect(0, 0, skyWeather.width, skyWeather.height);
-    const { weather, period, season, dark } = scene;
+    const { weather, period, season, dark, region } = scene;
     if (weather === "Mist" || (period === "Dawn" && weather === "Clear")) {
       air.save();
       ridgePerspective(air);
-      air.fillStyle = dark ? "#9aadc1" : "#e4e0c9";
+      const marine = region.marineFog && weather === "Mist";
+      air.fillStyle = dark ? "#9aadc1" : marine ? "#c6d7db" : "#e4e0c9";
       for (let i = 0; i < 12; i++) {
         air.globalAlpha = weather === "Mist" ? 0.17 : 0.085;
-        cloud(((i * 41 + t * (i % 2 ? 0.49 : 0.29)) % 285) - 77, 44 + ((i * 7) % 21), 35 + ((i * 21) % 46), air);
+        const bank = ((i * 41 + t * (i % 2 ? 0.49 : 0.29)) % 285) - 77;
+        cloud(bank, (marine ? 33 : 44) + ((i * 7) % 21), (marine ? 66 : 35) + ((i * 21) % 46), air);
       }
       air.restore();
     }
-    const flies = season === "Summer" && (dark || period === "Dusk" || period === "Evening");
+    const flies = region.fireflies && season === "Summer" && (dark || period === "Dusk" || period === "Evening");
     const rain = weather === "Light rain" || weather === "Sunshower", breezy = weather === "Breezy";
-    const drifting = season === "Spring" || season === "Autumn" || breezy;
+    const drifting = region.seasonalTrees && (season === "Spring" || season === "Autumn");
     const count = weather === "Snow" ? 45 : rain ? (weather === "Sunshower" ? 18 : 44) : breezy ? 18 : flies ? 9 : drifting ? 7 : 0;
     air.save();
     if (flies && !rain && !breezy) ridgePerspective(air);
@@ -911,7 +918,7 @@ window.RaskellLandscape = function (room) {
         );
       } else {
         air.globalAlpha = 0.58;
-        air.fillStyle = season === "Spring" ? "#ecd0ce" : "#c18a51";
+        air.fillStyle = region.seasonalTrees && season === "Spring" ? "#ecd0ce" : region.coastal ? "#b7c7ad" : "#c18a51";
         const y = (b * 110 + t * (2 + a)) % 110;
         air.fillRect(
           Math.floor((a * 208 + t * (breezy ? 18 : 1.6) + Math.sin(t + i) * 2) % 208) - 3,
@@ -976,6 +983,7 @@ window.RaskellLandscape = function (room) {
   objects.addEventListener("load", invalidate);
   paths.addEventListener("load", invalidate);
   trailSprites.addEventListener("load", invalidate);
+  friendSheet.addEventListener("load", invalidate);
   detailAtlas.addEventListener("load", invalidate);
   atlas.addEventListener("load", invalidate);
   panel.addEventListener("change", invalidate);
@@ -991,7 +999,8 @@ window.RaskellLandscape = function (room) {
     refresh();
   });
   this.conditions = () => scene;
-  this.setPlace = id => {
+  this.setPlace = (id, almanac) => {
+    savedAlmanac = Array.isArray(almanac) ? almanac : null;
     place = id;
     scenery.reset();
     room.dataset.place = id;
@@ -1019,6 +1028,7 @@ window.RaskellLandscape = function (room) {
     if (!detailAtlas.src) detailAtlas.src = canvas.dataset.scenery;
     if (!paths.src) paths.src = canvas.dataset.paths;
     if (!trailSprites.src) trailSprites.src = canvas.dataset.trailSprites;
+    if (!friendSheet.src) friendSheet.src = canvas.dataset.friends;
     if (!atlas.src) atlas.src = canvas.dataset.terrain;
     invalidate();
   };

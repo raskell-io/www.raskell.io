@@ -44,6 +44,50 @@ window.RaskellField = function (room, game) {
     leaf: "Small leaf", broad: "Broad leaf", ...Object.fromEntries(Object.entries(foods).map(([id, [name]]) => [id, name])),
     button: "Brass button"
   };
+  const origins = { roast: "town", crumb: "lake" };
+  const specialties = new Set();
+  for (const [place, { harvest }] of Object.entries(places)) {
+    const specialty = discoveries[place].food;
+    specialties.add(specialty);
+    for (const id of [...harvest, specialty]) origins[id] = place;
+  }
+  // Both pickers use the same regions, including prepared foods and the friends' specialties.
+  function stockFilter(grid, allLabel, label) {
+    const select = document.createElement("select");
+    select.className = "clearing__stock-filter";
+    select.setAttribute("aria-label", T(label));
+    select.hidden = true;
+    grid.before(select);
+    const itemOf = button => button.dataset.item || button.dataset.reply.slice(4);
+    function apply() {
+      for (const button of grid.children) {
+        const id = itemOf(button), group = select.value;
+        button.hidden = !!group && (group === "specialties" ? !specialties.has(id) : group !== (origins[id] || "trail"));
+      }
+    }
+    select.addEventListener("change", () => { apply(); grid.scrollTop = 0; game.effect("pouch"); });
+    return () => {
+      const ids = Array.from(grid.children, itemOf), groups = new Set(ids.map(id => origins[id] || "trail"));
+      const keys = Object.keys(places).filter(place => groups.has(place));
+      if (groups.has("trail")) keys.push("trail");
+      if (ids.some(id => specialties.has(id)) && ids.some(id => !specialties.has(id))) keys.unshift("specialties");
+      select.hidden = ids.length <= 6 || (groups.size === 1 && keys.length === 1);
+      const signature = keys.join(",");
+      if (select.dataset.groups !== signature) {
+        const previous = select.value;
+        select.replaceChildren(new Option(T(allLabel), ""));
+        for (const key of keys) {
+          const name = key === "specialties" ? "Regional specialties" : key === "trail" ? "Trail items" : places[key].name;
+          select.add(new Option(T(name), key));
+        }
+        select.value = keys.includes(previous) ? previous : "";
+        select.dataset.groups = signature;
+      }
+      if (select.hidden) select.value = "";
+      apply();
+    };
+  }
+  const refreshPouchFilter = stockFilter(slots, "All items", "Filter pouch");
   const arrivals = { roll: 1950, sprout: 2650, drift: 3200, drop: 1450, tumble: 1250 };
   const motions = { berry: "tumble", chestnut: "roll", bamboo: "sprout", mushroom: "sprout", leaf: "drift", broad: "drift",
     lime: "roll", lotus: "sprout", potato: "roll", cracker: "tumble" };
@@ -217,6 +261,7 @@ window.RaskellField = function (room, game) {
   const friends = {
     ...window.RaskellTrails.friends,
     shisa: {
+      picnic: "The shisa sets a speck by the gate. The snail has a place at lunch again.",
       postcard: { place: "The gate at closing time", note: "gate",
         text: "The snail came back for her umbrella. I had been standing under it all afternoon. Next time you visit, duck under the mushroom by the latch." },
       name: "Shisa",
@@ -232,6 +277,7 @@ window.RaskellField = function (room, game) {
       ]
     },
     crabs: {
+      picnic: "The crabs pass your share from claw to claw. It reaches you with a tiny shell for a spoon.",
       postcard: { place: "Low tide picnic", note: "rainbow",
         text: "Tanuki, we drew the fish for our river log. By the time we found a pencil for its tail, the tide had given us an entirely different fish. Both are on the back." },
       name: "Shore crabs",
@@ -248,6 +294,7 @@ window.RaskellField = function (room, game) {
       ]
     },
     moth: {
+      picnic: "The moth sits on the edge of your leaf like a footnote, quietly keeping you company.",
       postcard: { place: "The paper mill", note: "basel",
         text: "This card came from the mill in Basel. Hold it up to the lamp and you can see where my wing rested while the sheet was wet. That corner is especially soft." },
       name: "Footnote moth",
@@ -264,6 +311,7 @@ window.RaskellField = function (room, game) {
       ]
     },
     gopher: {
+      picnic: "The gopher pops up through the picnic leaf. Lunch now has its own front door.",
       postcard: { place: "Under the fork in the path", note: "map",
         text: "I dug a tunnel to the little dot on my map. The dot was a crumb. I ate it and drew the tunnel in its place. Come by for lunch and bring another landmark." },
       name: "Go Gopher",
@@ -278,6 +326,7 @@ window.RaskellField = function (room, game) {
       ]
     },
     crow: {
+      picnic: "The crow pins its share under one foot and taps it twice for luck.",
       postcard: { place: "The top of the pine", note: "map",
         text: "From this branch I can see the bend in the path, your straw nest and one orange ear. I marked all three on the map. Please keep that ear still until the ink dries." },
       name: "Hill crow",
@@ -290,6 +339,7 @@ window.RaskellField = function (room, game) {
       ]
     },
     frog: {
+      picnic: "The frog sets a crumb aside for the ferry passenger.",
       postcard: { place: "The reed landing", note: "rainbow",
         text: "My leaf ferry has a timetable now. One trip when the big drop falls, another when the reed springs back. The ants are always early. I saved you the broadest leaf." },
       name: "Tree frog",
@@ -302,6 +352,7 @@ window.RaskellField = function (room, game) {
       ]
     },
     mouse: {
+      picnic: "The mouse wraps half in a leaf. Tomorrow's breakfast fits under one arm.",
       postcard: { place: "The pantry shelf", note: "kurumi",
         text: "I wrote down every place I hid a seed this winter. Under the last jar I found a much older list, in my own handwriting, and one perfectly good sunflower seed. Tea tomorrow?" },
       name: "Field mouse",
@@ -314,6 +365,7 @@ window.RaskellField = function (room, game) {
       ]
     },
     python: {
+      picnic: "The python curls around the picnic. Nothing rolls down Market Lane today.",
       postcard: { place: "One long line", note: "scripts",
         text: "I practised writing my name in the soft mud. The first letter went beautifully. To see the rest I had to turn around, and now it says S twice." },
       name: "Python",
@@ -326,6 +378,7 @@ window.RaskellField = function (room, game) {
       ]
     },
     puffy: {
+      picnic: "Puffy blows a single bubble of thanks. It drifts past the pier with your reflections inside.",
       postcard: { place: "The shell bandstand", note: "bsdSongs",
         text: "The clams shut on the downbeat. I come in a beat later, once the bubbles reach the surface. If you listen from the bank we sound exactly on time." },
       name: "Puffy",
@@ -338,6 +391,7 @@ window.RaskellField = function (room, game) {
       ]
     },
     tux: {
+      picnic: "Tux slides over to make room. One flipper keeps your picnic leaf from slipping between the slats.",
       postcard: { place: "A seat on the ice", note: "reading",
         text: "I took the reading pile out on the ice. The wind turned the pages faster than I could read, so I sat on the index. There is room beside me if you bring a cushion." },
       name: "Tux",
@@ -420,6 +474,7 @@ window.RaskellField = function (room, game) {
     else state.bag[id] = count(id) + n;
   }
   function drawPouch() {
+    if (held && !count(held)) held = null;
     // Keep the focused item alive across quantity changes.
     let total = 0;
     for (const [id, name] of Object.entries(names)) {
@@ -446,6 +501,7 @@ window.RaskellField = function (room, game) {
       slot.title = T(name) + " × " + n;
       slot.setAttribute("aria-label", slot.title);
     }
+    refreshPouchFilter();
     stock.textContent = total;
     heldIcon.hidden = !held;
     if (held) {
@@ -660,7 +716,8 @@ window.RaskellField = function (room, game) {
     const friend = state.nextFriend;
     state.lastFriend = friend;
     state.nextFriend = drawFriend(friend);
-    state.visit = { friend, last: state.memories[friend] ?? null, reply: null, offer: offerFor(friend) };
+    const packed = Object.hasOwn(tastes, held) && count(held) ? held : null;
+    state.visit = { friend, last: state.memories[friend] ?? null, reply: null, offer: offerFor(friend), packed };
     game.collect?.("friends", friend);
     game.meet(friend, paintVisit);
     remember();
@@ -693,35 +750,45 @@ window.RaskellField = function (room, game) {
       ? "This grass belt keeps slipping. I think my coat used to have a button here."
       : last === null ? guest.hello : guest.topics[last][3];
     const visit = state.visit;
-    const picnicLines = {
-      crow: "The crow pins its share under one foot and taps it twice for luck.",
-      mouse: "The mouse wraps half in a leaf. Tomorrow's breakfast fits under one arm.",
-      frog: "The frog sets a crumb aside for the ferry passenger.",
-      heron: "The heron balances its bite on the tip of its beak before swallowing.",
-      gecko: "The gecko eats upside down. Every crumb lands neatly on the picnic leaf.",
-      cat: "The cat nudges the bigger piece toward you with one paw."
-    };
     const local = discoveries[state.place];
-    const specials = { clue: local.clue, menu: "Choose a snack to put on the leaf.", snack: picnicLines[friend] || "Your friend breaks the snack in two and leaves you the piece with the best crunch.",
+    const specials = { clue: local.clue, menu: "Choose a snack to put on the leaf.", snack: guest.picnic,
       carried: "The crow drops a brass button into your paw. A loop of grey thread still hangs from it.",
       returned: "The mouse slips the button through its coat. The blade of grass holding it shut can go back to being a belt." };
     chat.querySelector(".clearing__dialogue").textContent = T(specials[visit.show] || (reply === null ? greeting : guest.topics[reply][1]));
     replies.replaceChildren();
     if (visit.show === "menu") {
-      const foods = document.createElement("div");
+      const tray = document.createElement("div"), foods = document.createElement("div");
+      tray.className = "clearing__picnic-tray";
       foods.className = "clearing__picnic-foods";
       foods.setAttribute("role", "group");
       foods.setAttribute("aria-label", T("Choose a snack to put on the leaf."));
-      replies.append(foods);
-      for (const id of Object.keys(tastes)) if (count(id)) {
+      tray.append(foods);
+      replies.append(tray);
+      const snacks = Object.keys(tastes).filter(id => count(id));
+      const ordered = new Set([visit.packed, ...snacks.filter(id => origins[id] === state.place), ...snacks]);
+      for (const id of ordered) {
+        if (!id || !count(id)) continue;
         const choice = replyButton(names[id], "eat-" + id, foods);
-        choice.setAttribute("aria-label", T("Share {item}").replace("{item}", T(names[id])));
+        const quantity = document.createElement("small");
+        quantity.textContent = "×" + count(id);
+        choice.append(quantity);
+        let label = T("Share {item} ({count} in pouch)").replace("{item}", T(names[id])).replace("{count}", count(id));
+        if (id === visit.packed) {
+          const packed = document.createElement("span");
+          packed.className = "clearing__packed-label";
+          packed.textContent = T("Brought along");
+          choice.append(packed);
+          label += ". " + packed.textContent;
+        }
+        choice.setAttribute("aria-label", label);
         const icon = document.createElement("i");
         icon.className = "field-icon";
         icon.dataset.icon = id;
         icon.setAttribute("aria-hidden", "true");
         choice.prepend(icon);
       }
+      const refresh = stockFilter(foods, "All snacks", "Filter picnic snacks");
+      refresh();
       replyButton("Fold the picnic leaf", "fold");
     } else {
       if (reply === null) for (const index of visit.offer) replyButton(guest.topics[index][0], index);
@@ -737,8 +804,8 @@ window.RaskellField = function (room, game) {
   }
   function leaveVisit() {
     if (game.busy() || !state.visit) return;
-    const { friend, reply } = state.visit;
-    if ((reply !== null || state.visit.heardClue) && !game.hasPostcard(friend)) state.postcard = friend;
+    const { friend, reply, heardClue, snack } = state.visit;
+    if ((reply !== null || heardClue || snack) && !game.hasPostcard(friend)) state.postcard = friend;
     game.replySound(friend);
     state.visit = null;
     delete room.dataset.picnic;
@@ -774,7 +841,10 @@ window.RaskellField = function (room, game) {
         game.collect("outings", "picnic");
       } else return;
       game.effect(choice === "button" ? "button" : choice.startsWith("eat-") ? "bite" : "leaf");
-      drawPouch(); paintVisit(); replies.querySelector("button").focus(); remember();
+      drawPouch(); paintVisit();
+      const next = choice === "fold" ? replies.querySelector("[data-reply=picnic]") : null;
+      (next || replies.querySelector("button:not([hidden])")).focus();
+      remember();
       return;
     }
     const index = Number(choice);
@@ -913,7 +983,7 @@ window.RaskellField = function (room, game) {
     return ground;
   }
   this.snapshot = () => ({ ...state, held });
-  this.open = saved => {
+  this.open = (saved, almanac) => {
     state = fresh(); held = null;
     if (saved) {
       if (Object.hasOwn(places, saved.place)) state.place = saved.place;
@@ -939,6 +1009,7 @@ window.RaskellField = function (room, game) {
         // A visit saved before offers were kept was always offered the first two topics.
         const offer = Array.isArray(v.offer) && v.offer.length === 2 && v.offer.every(n => n !== null && topic(v.friend, n)) ? v.offer : [0, 1];
         if (v.reply === null || offer.includes(v.reply)) state.visit = { friend: v.friend, reply: v.reply, last: v.last, offer,
+          packed: typeof v.packed === "string" && Object.hasOwn(tastes, v.packed) && count(v.packed) ? v.packed : null,
           snack: Object.hasOwn(tastes, v.snack) ? v.snack : null,
           heardClue: v.heardClue === true, show: ["carried", "returned", "snack", "menu", "clue"].includes(v.show) ? v.show : null };
       } else if (saved.debate) {
@@ -949,7 +1020,7 @@ window.RaskellField = function (room, game) {
     delete room.dataset.picnic;
     room.dataset.ferry = state.ferry;
     room.dataset.button = state.button || "";
-    game.setPlace(state.place);
+    game.setPlace(state.place, almanac);
     if (!state.nextFriend || state.nextFriend === state.visit?.friend) state.nextFriend = drawFriend(state.visit?.friend);
     active = true;
     this.conditionsChanged();

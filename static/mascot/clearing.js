@@ -63,6 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let trail = 0, walkGoal = 0, walked = 0, walkDone, nextStroll = 0;
   const stepLength = 4.5, walkingSpeed = 15;
   let landmark = null, homeTrail = 0, travelling = false;
+  let markedRoute = null;
   let turn = 0, visit = 0;
   let ownsFullscreen = false, restoring = false, saveQueued = false;
   let currentShelf = "disguises", watch = 0;
@@ -236,6 +237,14 @@ document.addEventListener("DOMContentLoaded", () => {
     i.setAttribute("aria-hidden", "true");
     return i;
   }
+  function friendPortrait(id) {
+    const portrait = document.createElement("i");
+    portrait.className = "clearing__friend";
+    portrait.dataset.friend = id;
+    portrait.style.backgroundPositionY = window.RaskellTrails.visitorArt[id].row * 100 / (Object.keys(guests).length - 1) + "%";
+    portrait.setAttribute("aria-hidden", "true");
+    return portrait;
+  }
   function list(items, className = "") {
     const ol = document.createElement("ol");
     ol.className = "clearing__grid " + className;
@@ -295,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (name === "stickers") {
       const manual = !Array.from(almanac.querySelectorAll("select")).every(select => select.value === "Automatic");
       shelfNote.textContent = T(manual ? "Stickers only come while the almanac is on Automatic." :
-        "Stickers come with the real season, hour and weather. Come back at another time.");
+        "Stickers appear as local conditions change. Visit again at another time.");
       shelf.append(list(stickers.map(s => {
         const day = codex.stickers[s.id];
         let picture = null;
@@ -308,17 +317,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return slot(!!day, T(s.name), day ? T("Found on {date}").replace("{date}", longDate(day)) : T(s.hint), picture, { key: s.id });
       }), "clearing__grid--stickers"));
     } else if (name === "postcards") {
-      shelfNote.textContent = T(codex.postcards.size ? "For Tanuki, at the straw nest" : "After a chat, look in the bush for a postcard from your friend.");
+      shelfNote.textContent = T(codex.postcards.size ? "For Tanuki, at the straw nest" : "After a chat or a picnic, look in the bush for a postcard from your friend.");
       for (const id of [...codex.postcards].reverse()) {
         const { name, postcard } = guests[id];
         const card = document.createElement("article");
         card.className = "clearing__postcard";
         card.tabIndex = -1;
         card.dataset.key = id;
-        const stamp = document.createElement("i");
-        stamp.className = "clearing__friend";
-        stamp.dataset.friend = id;
-        stamp.setAttribute("aria-hidden", "true");
+        const stamp = friendPortrait(id);
         const title = heading(T(postcard.place)), body = document.createElement("p");
         title.id = "postcard-" + id;
         card.setAttribute("aria-labelledby", title.id);
@@ -351,10 +357,7 @@ document.addEventListener("DOMContentLoaded", () => {
       shelf.append(heading(T("Pouch finds")), list(Object.entries(itemNames).map(([id, label]) =>
         slot(codex.items.has(id), T(label), codex.items.has(id) ? T(label) : T("Something to pick up in the clearing."), icon(id), { key: id }))));
       shelf.append(heading(T("Friends")), list(Object.entries(guests).map(([id, guest]) => {
-        const picture = document.createElement("i");
-        picture.className = "clearing__friend";
-        picture.dataset.friend = id;
-        picture.setAttribute("aria-hidden", "true");
+        const picture = friendPortrait(id);
         return slot(codex.friends.has(id), T(guest.name), codex.friends.has(id) ? T(guest.hello) : T("Someone who lives beyond the rustling bush."), picture, { key: id });
       })));
     } else {
@@ -841,7 +844,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const items = Array.from(activity === "forage" ? patches.children : choices.children);
       const id = button => button.dataset.plant || button.dataset.form;
       window.RaskellClearingSave.save({
-        field: field.snapshot(), energy, berries, found: [...found], activity, sleeping, homeTrail, lastForm,
+        field: field.snapshot(), markedRoute, energy, berries, found: [...found], activity, sleeping, homeTrail, lastForm,
         form: target || actor.wornForm || null, napCreditAt,
         items: items.map(id), missed: items.filter(b => b.disabled).map(id), hinted: hint.hidden,
         lang: document.documentElement.lang, messages: Array.from(messages.children, p => p.textContent),
@@ -947,17 +950,14 @@ document.addEventListener("DOMContentLoaded", () => {
         for (const id of Array.isArray(shelves[kind]) ? shelves[kind] : []) if (typeof id === "string") codex[kind].add(id);
       for (const [id, day] of Object.entries(shelves.stickers || {}))
         if (stickers.some(s => s.id === id) && /^\d{4}-\d\d-\d\d$/.test(day) && !codex.stickers[id]) codex.stickers[id] = day;
-      almanac.querySelectorAll("select").forEach((select,i) => {
-        const value = saved.almanac?.[i];
-        if (Array.from(select.options).some(o => o.value === value)) select.value = value;
-      });
-      world.start();
     }
     readSupplies();
     drawSupplies();
     if (!actor.data) await actor.load();
     if (!dialog.open || currentVisit !== visit) return;
-    field.open(saved?.field);
+    field.open(saved?.field, saved?.almanac);
+    markedRoute = typeof saved?.markedRoute === "string" && Object.hasOwn(places, saved.markedRoute) &&
+      saved.markedRoute !== room.dataset.place ? saved.markedRoute : null;
     refreshAlbum();
     resume(saved);
     restoring = false;
@@ -1014,7 +1014,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const selected = guide.dataset.place === place ? guide.querySelector("details[open]")?.dataset.route ?? null : place;
       if (guide.dataset.place !== place) pageScroll.delete("paths");
       guide.dataset.place = place;
-      foldout.guide(guide, place, destination ?? selected);
+      foldout.guide(guide, place, destination ?? selected, markedRoute);
     }
     menuPages.scrollTop = pageScroll.get(page) || 0;
     if (destination) menu.querySelector(".footpath-guide details[open] summary").focus();
@@ -1026,7 +1026,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .map(([memory, label]) => ({ label, done: codex.outings.has(memory) }));
     return { open: needs.every(task => task.done), needs };
   }
-  const foldout = new window.RaskellFootpaths(map, { T, places, guests, itemNames, travel, fold: closeMap,
+  const foldout = new window.RaskellFootpaths(map, { T, places, guests, itemNames, codex, travel, fold: closeMap,
     routeAccess, turnPage: () => sound.page() });
 
   async function approachMap(opener, returnFocus = opener) {
@@ -1045,7 +1045,7 @@ document.addEventListener("DOMContentLoaded", () => {
     map.hidden = false;
     room.toggleAttribute("data-map-open", true);
     for (const el of behind) el.inert = true;
-    foldout.open(room.dataset.place);
+    foldout.open(room.dataset.place, markedRoute);
     sound.effect("unfold");
   }
   function closeMap(focus = true) {
@@ -1062,6 +1062,7 @@ document.addEventListener("DOMContentLoaded", () => {
         id === room.dataset.place || travelling || restoring || room.dataset.activity !== "care") return;
     closeMap(false);
     journey(async () => {
+      if (markedRoute === id) markedRoute = null;
       field.moveTo(id);
       homeTrail = 0;
       showMessage(T("The path opens onto {place}.").replace("{place}", T(places[id].name)));
@@ -1078,13 +1079,18 @@ document.addEventListener("DOMContentLoaded", () => {
   menuButton.addEventListener("click", () => openMenu());
   discoveredOnly.addEventListener("change", () => { sound.page(); drawShelf(); });
   menu.addEventListener("click", event => {
-    if (event.target.closest(".footpath-guide summary, [data-detail], [data-shelf], .clearing__menu-nav button, [data-guide-destination]")) sound.page();
+    if (event.target.closest(".footpath-guide summary, [data-mark-route], [data-detail], [data-shelf], .clearing__menu-nav button, [data-guide-destination]")) sound.page();
     if (event.target === menu) return closeMenu();
     const button = event.target.closest("button");
     if (!button || !menu.contains(button)) return;
     if (button.hasAttribute("data-resume")) closeMenu();
     else if (button.hasAttribute("data-quit")) dialog.close();
     else if (button.dataset.guideDestination) showPage("paths", button.dataset.guideDestination);
+    else if (button.dataset.markRoute) {
+      markedRoute = markedRoute === button.dataset.markRoute ? null : button.dataset.markRoute;
+      foldout.mark(button.closest(".footpath-guide"), markedRoute);
+      remember();
+    }
     else if (button.dataset.page && button.closest(".clearing__menu-nav")) showPage(button.dataset.page);
     else if (button.dataset.shelf) { drawShelf(button.dataset.shelf); button.focus(); }
     else if (button.dataset.replay && !button.disabled) {
@@ -1230,6 +1236,7 @@ document.addEventListener("DOMContentLoaded", () => {
       panel.querySelector("summary").focus();
     } else if (!map.hidden) closeMap();
     else if (!menu.hidden) closeMenu();
+    else if (room.dataset.picnic === "leaf" && !travelling) room.querySelector('[data-reply="fold"]')?.click();
     else if (room.dataset.activity !== "care" && !travelling) back.click();
     else openMenu();
   }

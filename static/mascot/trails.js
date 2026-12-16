@@ -1,5 +1,33 @@
 // The signpost, local harvests and neighbours introduced on the footpaths.
 window.RaskellTrails = {
+  // Each row in friends.png holds a portrait, four idle poses and six walking poses.
+  visitorArt: {
+    cat: { row: 0, height: 26, shadow: 15, strides: 4 },
+    crabs: { row: 1, height: 17, shadow: 12, strides: 6 },
+    crow: { row: 2, height: 23, shadow: 13, strides: 4 },
+    degu: { row: 3, height: 19, shadow: 10, strides: 5 },
+    dragonfly: { row: 4, height: 14, shadow: 10, strides: 7 },
+    frog: { row: 5, height: 18, shadow: 12, strides: 3 },
+    gecko: { row: 6, height: 17, shadow: 12, strides: 5 },
+    gopher: { row: 7, height: 25, shadow: 12, strides: 4 },
+    heron: { row: 8, height: 29, shadow: 11, strides: 3 },
+    hoopoe: { row: 9, height: 23, shadow: 10, strides: 5 },
+    jackal: { row: 10, height: 24, shadow: 14, strides: 6 },
+    kite: { row: 11, height: 25, shadow: 14, strides: 3 },
+    lizard: { row: 12, height: 16, shadow: 11, strides: 6 },
+    moth: { row: 13, height: 21, shadow: 9, strides: 5 },
+    mouse: { row: 14, height: 20, shadow: 10, strides: 6 },
+    owl: { row: 15, height: 23, shadow: 11, strides: 3 },
+    puffy: { row: 16, height: 22, shadow: 13, strides: 4 },
+    python: { row: 17, height: 20, shadow: 17, strides: 4 },
+    sealion: { row: 18, height: 23, shadow: 16, strides: 4 },
+    shiba: { row: 19, height: 25, shadow: 15, strides: 5 },
+    shisa: { row: 20, height: 26, shadow: 14, strides: 5 },
+    sparrow: { row: 21, height: 17, shadow: 8, strides: 4 },
+    swan: { row: 22, height: 26, shadow: 16, strides: 4 },
+    thrush: { row: 23, height: 21, shadow: 10, strides: 4 },
+    tux: { row: 24, height: 26, shadow: 15, strides: 4 }
+  },
   places: {
     home: { name: "Satoyama clearing", description: "The straw nest lies under the roots. Look for three-toed tracks after snow.",
       locals: ["crow", "mouse"], harvest: ["berry", "plum", "persimmon", "yuzu", "apple", "pear", "chestnut", "bamboo", "mushroom", "dango"] },
@@ -158,6 +186,7 @@ window.RaskellTrails = {
   },
   friends: {
     degu: {
+      picnic: "The degu pats the warm stone twice. The sunny half is yours.",
       name: "Park degu", hello: "The best lookout is the smooth stone. I warmed it for you.",
       postcard: { place: "A stone by the Mapocho", note: "map",
         text: "I marked the smoothest stepping stone with a seed. I ate the mark. Ask me for directions." },
@@ -167,6 +196,7 @@ window.RaskellTrails = {
       ]
     },
     thrush: {
+      picnic: "The thrush sings between bites. You can tell exactly when it swallows.",
       name: "Austral thrush", hello: "The river carries the low notes. I sing the ones above it.",
       postcard: { place: "Under a plane tree", note: "map",
         text: "I wrote the first note down. For the rest, open a window toward the park." },
@@ -176,6 +206,7 @@ window.RaskellTrails = {
       ]
     },
     owl: {
+      picnic: "Two amber eyes open in the olive tree. A little while later the empty leaf floats down.",
       name: "Olive grove owl", hello: "I look like a knot in this olive tree. The trick is remembering when to blink.",
       postcard: { place: "The crooked olive branch", note: "map",
         text: "I drew my own portrait. If it looks like tree bark, I got it exactly right." },
@@ -185,6 +216,7 @@ window.RaskellTrails = {
       ]
     },
     lizard: {
+      picnic: "The lizard moves your picnic a pawspan to the left, onto the warmest stone.",
       name: "Ionian wall lizard", hello: "These fortress stones store a whole afternoon of sunshine.",
       postcard: { place: "A gap in the fortress wall", note: "map",
         text: "I measured the sunny wall in lizard lengths. Halfway along I forgot to count myself." },
@@ -194,6 +226,7 @@ window.RaskellTrails = {
       ]
     },
     dragonfly: {
+      picnic: "The dragonfly lands on your paw. Four wing shadows stretch across the picnic leaf.",
       name: "Scarlet dragonfly", hello: "Hold still. Your ear is the highest perch in this whole paddy.",
       postcard: { place: "A reed above the sluice", note: "map",
         text: "I tried every reed. Yours was the only perch that walked me home." },
@@ -203,6 +236,7 @@ window.RaskellTrails = {
       ]
     },
     sparrow: {
+      picnic: "The sparrow pecks the leaf clean, then peeks underneath. Just in case.",
       name: "Tree sparrow", hello: "I found a grain under this straw. Now where did I put the straw?",
       postcard: { place: "The lowest terrace", note: "map",
         text: "I folded a straw around a single grain. Open it over a bowl." },
@@ -212,6 +246,7 @@ window.RaskellTrails = {
       ]
     },
     shiba: {
+      picnic: "The bus pulls away. The shiba stays on the bench, nose tucked into your picnic leaf.",
       name: "Bus stop shiba", hello: "That bus smells of rain. The next one usually smells of bread.",
       postcard: { place: "The end of the bench", note: "map",
         text: "The last bus has gone. I kept the warm end of the bench for you." },
@@ -221,6 +256,7 @@ window.RaskellTrails = {
       ]
     },
     kite: {
+      picnic: "The kite catches a corner of the leaf just before the harbour wind takes your lunch.",
       name: "Harbour kite", hello: "From up here the green ferry looks just like a leaf with windows.",
       postcard: { place: "Above the Star Ferry", note: "map",
         text: "I traced the ferry wake on this card. The wobbly bit was a gust." },
@@ -230,6 +266,7 @@ window.RaskellTrails = {
       ]
     },
     sealion: {
+      picnic: "The sea lion gives lunch one soft clap. A second pair of flippers answers from under the wharf.",
       name: "Wharf sea lion", hello: "I can hear the cable car from my dock. It never hears me clap back.",
       postcard: { place: "A sunny floating dock", note: "traveller",
         text: "I pressed a wet flipper on the card. Give it a minute before you turn it over." },
@@ -239,6 +276,7 @@ window.RaskellTrails = {
       ]
     },
     swan: {
+      picnic: "The swan eats beside the ferry. Your picnic leaf bobs in the wake of its last mouthful.",
       name: "Rhine swan", hello: "The ferry and I cross at different angles. We both end up at lunch.",
       postcard: { place: "The red sandstone steps", note: "basel",
         text: "Two spires in the sky and two in the water. My wake put a bend in the second pair." },
@@ -248,6 +286,7 @@ window.RaskellTrails = {
       ]
     },
     hoopoe: {
+      picnic: "At the first taste the hoopoe’s crest opens like a fan. It stays that way until the leaf is empty.",
       name: "Promenade hoopoe", hello: "My crest opens in the sea breeze. Sometimes it opens when I sneeze.",
       postcard: { place: "A palm above the promenade", note: "map",
         text: "One crest feather makes quite a good pen. The wind wrote half of this." },
@@ -257,6 +296,7 @@ window.RaskellTrails = {
       ]
     },
     jackal: {
+      picnic: "The jackal holds the leaf down with one paw and listens to the surf while you eat.",
       name: "Golden jackal", hello: "The promenade cools from the sea side first. Feel it with your paws.",
       postcard: { place: "The last warm tile", note: "map",
         text: "The players went home. One last paddle tap is still travelling down the beach." },
@@ -266,6 +306,7 @@ window.RaskellTrails = {
       ]
     },
     heron: {
+      picnic: "The heron balances its bite on the tip of its beak before swallowing.",
       name: "Blue heron",
       hello: "I marked the depth with my knees. Do you want the measurement in frogs or in feet?",
       postcard: { place: "A post in the reeds", note: "rainbow",
@@ -277,6 +318,7 @@ window.RaskellTrails = {
       ]
     },
     gecko: {
+      picnic: "The gecko eats upside down. Every crumb lands neatly on the picnic leaf.",
       name: "Roof gecko",
       hello: "Hold out a paw. The tiles are hot and I have four feet to cool.",
       postcard: { place: "The fourth roof tile", note: "map",
@@ -288,6 +330,7 @@ window.RaskellTrails = {
       ]
     },
     cat: {
+      picnic: "The cat nudges the bigger piece toward you with one paw.",
       name: "Market cat",
       hello: "Mind the tray. I counted twelve sweet potatoes before my nap and eleven after. I still smell of the twelfth.",
       postcard: { place: "Under the blue awning", note: "home",

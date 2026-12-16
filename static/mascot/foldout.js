@@ -1,5 +1,5 @@
 // A fold-out field map. Browsing a panel never takes the tanuki away from its signpost.
-window.RaskellFootpaths = function (map, { T, places, guests, itemNames, travel, fold, routeAccess, turnPage }) {
+window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, travel, fold, routeAccess, turnPage }) {
   const track = map.querySelector(".foldout__track"), stops = map.querySelector(".foldout__stops");
   const go = map.querySelector("[data-map-go]"), prev = map.querySelector("[data-map-prev]"), next = map.querySelector("[data-map-next]");
   const ids = Object.keys(places), atlasHeight = (ids.length - 1) * 156;
@@ -30,7 +30,24 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, travel,
     }
   }
   const localFriends = place => join.format(place.locals.map(friend => T(guests[friend].name)));
-  const localFoods = place => join.format(place.harvest.map(item => T(itemNames[item])));
+  function discoveryRow(info, label, entries, known, name, seenLabel, missingLabel) {
+    const title = document.createElement("dt"), value = document.createElement("dd"), list = document.createElement("ul");
+    title.textContent = T(label);
+    list.className = "footpath-finds";
+    list.setAttribute("role", "list");
+    for (const id of entries) {
+      const item = document.createElement("li");
+      const seen = known.has(id);
+      const status = document.createElement("span");
+      status.className = "clearing__sr";
+      status.textContent = " (" + T(seen ? seenLabel : missingLabel) + ")";
+      item.dataset.known = String(seen);
+      item.append(T(name(id)), status);
+      list.append(item);
+    }
+    value.append(list);
+    info.append(title, value);
+  }
   for (const [i, id] of ids.entries()) {
     const place = places[id], slide = document.createElement("div");
     slide.className = "foldout__slide"; slide.setAttribute("aria-hidden", "true");
@@ -104,7 +121,16 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, travel,
   new ResizeObserver(() => {
     if (!map.hidden && track.clientWidth) track.scrollLeft = index * track.clientWidth;
   }).observe(track);
-  this.guide = (container, current, selected = current) => {
+  this.mark = (container, marked) => {
+    for (const button of container.querySelectorAll("[data-mark-route]")) {
+      const active = button.dataset.markRoute === marked;
+      button.setAttribute("aria-pressed", String(active));
+      const row = button.closest("details");
+      row.toggleAttribute("data-marked", active);
+      row.querySelector(".footpath-bookmark-label").hidden = !active;
+    }
+  };
+  this.guide = (container, current, selected, marked) => {
     container.replaceChildren();
     for (const id of ids) {
       const place = places[id], access = routeAccess(id);
@@ -121,20 +147,38 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, travel,
       body.append(about);
       const info = document.createElement("dl");
       const specialty = window.RaskellTrails.discoveries[id];
-      for (const [label, text] of [["Friends", localFriends(place)], ["Local tastes", localFoods(place)], ["Regional specialty", T(itemNames[specialty.food])]]) {
-        const title = document.createElement("dt"), value = document.createElement("dd");
-        title.textContent = T(label); value.textContent = text;
-        info.append(title, value);
-      }
+      discoveryRow(info, "Friends", place.locals, codex.friends, key => guests[key].name, "Met in person", "Still to meet");
+      discoveryRow(info, "Local tastes", place.harvest, codex.items, key => itemNames[key], "Found", "Still to find");
+      discoveryRow(info, "Regional specialty", [specialty.food], codex.items, key => itemNames[key], "Found", "Still to find");
       body.append(info);
+      if (codex.postcards.has(specialty.friend)) {
+        const note = document.createElement("figure"), quote = document.createElement("blockquote"), credit = document.createElement("figcaption");
+        note.className = "footpath-postcard";
+        quote.textContent = T(specialty.clue);
+        credit.textContent = T("Postcard from {friend}").replace("{friend}", T(guests[specialty.friend].name));
+        note.append(quote, credit);
+        body.append(note);
+      }
       list.className = "route-needs";
       checklist(list, access.needs);
-      body.append(list); row.append(summary, body); container.append(row);
+      body.append(list);
+      if (id !== current) {
+        const button = document.createElement("button"), marker = document.createElement("span");
+        button.type = "button";
+        button.dataset.markRoute = id;
+        button.textContent = T("Bookmark route");
+        marker.className = "footpath-bookmark-label clearing__sr";
+        marker.textContent = " · " + T("Bookmarked");
+        status.append(marker);
+        body.append(button);
+      }
+      row.append(summary, body); container.append(row);
     }
+    this.mark(container, marked);
   };
-  this.open = id => {
+  this.open = (id, marked) => {
     origin = id;
-    turnTo(ids.indexOf(id), false);
+    turnTo(ids.indexOf(marked || id), false);
     track.focus({ preventScroll: true });
   };
 };
