@@ -930,7 +930,7 @@ window.RaskellField = function (room, game) {
   };
   this.costume = costume;
   // The album lists everything the field can show, in the order a player meets it.
-  this.catalogue = { names, friends, thoughts, voices };
+  this.catalogue = { names, friends, thoughts, voices, origins };
   this.linkTo = linkTo;
   this.hasOffer = () => !!held && count(held) > 0;
   this.react = say;
