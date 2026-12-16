@@ -18,6 +18,10 @@
           <meter min="0" max="3" value="3" aria-label="{{ i18n::t(text='Energy', lang=locale, config=config) }}"></meter>
           <span class="clearing__hearts" aria-hidden="true"></span>
         </div>
+        <details class="clearing__nearby">
+          <summary>{{ i18n::t(text="Nearby", lang=locale, config=config) }}</summary>
+          <div class="clearing__inventory clearing__nearby-list"><strong></strong><div data-nearby-actions></div></div>
+        </details>
         <details class="clearing__pouch">
           <summary title="{{ i18n::t(text='Pouch', lang=locale, config=config) }}"><span class="clearing__bag-icon" aria-hidden="true"></span><span class="clearing__sr">{{ i18n::t(text="Pouch", lang=locale, config=config) }}</span><span class="clearing__stock">0</span><i class="field-icon clearing__held" hidden></i></summary>
           <div class="clearing__inventory">
@@ -79,7 +83,7 @@
         <button type="button" class="foldout__go" data-map-go></button>
       </div>
     </section>
-    <div class="clearing__menu" id="clearing-menu" role="dialog" aria-labelledby="clearing-menu-title" hidden>
+    <div class="clearing__menu" id="clearing-menu" role="dialog" aria-modal="true" aria-labelledby="clearing-menu-title" hidden>
       <div class="clearing__menu-window">
         <header class="clearing__menu-head">
           <h3 id="clearing-menu-title">{{ i18n::t(text="Tanuki clearing", lang=locale, config=config) }}</h3>
@@ -106,6 +110,7 @@
               {% for shelf in ["Disguises", "Stickers", "Finds", "Thoughts", "Postcards"] %}<button type="button" role="tab" data-shelf="{{ shelf | lower }}" aria-selected="false">{{ i18n::t(text=shelf, lang=locale, config=config) }}<small></small></button>{% endfor %}
             </div>
             <p class="clearing__shelf-note"></p>
+            <label class="clearing__album-filter"><input type="checkbox" autocomplete="off"> {{ i18n::t(text="Discovered only", lang=locale, config=config) }}</label>
             <div class="clearing__shelf" role="tabpanel"></div>
             <p class="clearing__entry" aria-live="polite"></p>
           </section>

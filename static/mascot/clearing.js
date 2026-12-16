@@ -37,8 +37,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const shelfTabs = Array.from(menu.querySelectorAll("[data-shelf]"));
   const shelf = menu.querySelector(".clearing__shelf");
   const shelfNote = menu.querySelector(".clearing__shelf-note");
+  const albumFilter = menu.querySelector(".clearing__album-filter");
+  const discoveredOnly = albumFilter.querySelector("input");
+  const menuPages = menu.querySelector(".clearing__menu-pages");
+  const pageScroll = new Map();
+  let currentPage = "album";
   const entry = menu.querySelector(".clearing__entry");
   const headerPanels = Array.from(room.querySelectorAll(".clearing__header details"));
+  const nearby = room.querySelector(".clearing__nearby");
   // Everything behind the paused menu. The menu itself sits outside these.
   const behind = room.querySelectorAll(".clearing__header, .clearing__scene, .clearing__controls, .clearing__menu-button");
   const meter = dialog.querySelector("meter");
@@ -106,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
     heard, collect, wander, creditNap,
     setPlace: world.setPlace, sail: world.sail, sailing: world.sailing,
     openPaths: approachMap,
-    shakeBush: world.shakeBush, touchScenery: world.touchScenery,
+    shakeBush: world.shakeBush, touchScenery: world.touchScenery, revealSpot: world.revealSpot,
     inspectPlace(id) { world.inspect(); sound.landmark(id); },
     hasOuting: id => codex.outings.has(id),
     hasPostcard: friend => codex.postcards.has(friend),
@@ -174,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
     catch { return day; }
   }
   function markNew() {
-    news.hidden = !menu.hidden;
+    news.hidden = !menu.hidden && currentPage === "album";
     menuButton.title = news.hidden ? "" : T("Something new in the album");
   }
   function heard(icon, line) {
@@ -189,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
     markNew();
     remember();
   }
-  function notice() {
+  function notice(announce = true) {
     const scene = world.conditions();
     if (!scene || restoring || !dialog.open) return;
     if (!Array.from(almanac.querySelectorAll("select")).every(select => select.value === "Automatic")) return;
@@ -197,13 +203,14 @@ document.addEventListener("DOMContentLoaded", () => {
       (!s.weather || s.weather === scene.weather) && (!s.period || s.period.includes(scene.period)));
     if (!fresh.length) return;
     for (const s of fresh) codex.stickers[s.id] = today();
-    showMessage(T("New sticker: {name}").replace("{name}", fresh.map(s => T(s.name)).join(", ")));
+    if (announce) showMessage(T("New sticker: {name}").replace("{name}", fresh.map(s => T(s.name)).join(", ")));
     markNew();
     if (!menu.hidden && currentShelf === "stickers") drawShelf();
   }
 
   // One slot of a shelf: a picture and a name when found, a question mark before.
   function slot(known, label, detail, picture, extra = {}) {
+    if (!known && discoveredOnly.checked) return null;
     const li = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
@@ -232,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function list(items, className = "") {
     const ol = document.createElement("ol");
     ol.className = "clearing__grid " + className;
-    ol.append(...items);
+    ol.append(...items.filter(Boolean));
     return ol;
   }
   function heading(text) {
@@ -250,7 +257,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   function drawShelf(name = currentShelf) {
+    if (name !== currentShelf) menuPages.scrollTop = 0;
     currentShelf = name;
+    albumFilter.hidden = name === "postcards";
     const focused = shelf.contains(document.activeElement) ? document.activeElement.dataset.key : null;
     for (const tab of shelfTabs) {
       const [have, all] = totals[tab.dataset.shelf]();
@@ -275,8 +284,8 @@ document.addEventListener("DOMContentLoaded", () => {
           actor.paint(picture.getContext("2d"), clip.sheet, clip.frames[0]);
         }
         const li = slot(found.has(id), T(label), found.has(id) ? T(clue) : T("Undiscovered disguise"), picture, { key: id });
-        const button = li.firstElementChild;
         if (found.has(id)) {
+          const button = li.firstElementChild;
           button.dataset.replay = id;
           button.disabled = busy;
           button.setAttribute("aria-label", T("Try on {name}").replace("{name}", T(label)));
@@ -355,6 +364,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const lines = document.createElement("ol");
       lines.className = "clearing__sayings";
       const group = (title, entries) => {
+        if (discoveredOnly.checked) entries = entries.filter(([, line]) => codex.thoughts.has(line));
+        if (!entries.length) return;
         lines.append(Object.assign(document.createElement("li"), { className: "clearing__saying-group", textContent: title }));
         for (const [mood, line] of entries) {
           const li = document.createElement("li");
@@ -367,6 +378,13 @@ document.addEventListener("DOMContentLoaded", () => {
       for (const [id, voice] of Object.entries(voices))
         group(found.has(id) ? T(forms[id][0]) : T("Undiscovered disguise"), said(voice).map(line => [voice.mood, line]));
       shelf.append(heading(T("Thoughts")), lines);
+    }
+    if (discoveredOnly.checked && !albumFilter.hidden) {
+      for (const empty of shelf.querySelectorAll("ol:empty")) {
+        if (empty.previousElementSibling?.matches("h5")) empty.previousElementSibling.remove();
+        empty.remove();
+      }
+      if (!shelf.children.length) shelf.textContent = T("No discoveries on this shelf yet.");
     }
     if (focused) shelf.querySelector(`[data-key="${focused}"]`)?.focus();
   }
@@ -469,6 +487,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (travelling) return;
     const currentVisit = visit;
     travelling = true;
+    nearby.open = false;
+    nearby.inert = true;
     scene.setAttribute("aria-busy", "true");
     actor.lastActive = performance.now();
     try {
@@ -476,6 +496,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } finally {
       if (visit === currentVisit) {
         travelling = false;
+        nearby.inert = false;
         scene.removeAttribute("aria-busy");
         nextStroll = performance.now() + 4400;
         if (!menu.hidden) drawShelf();
@@ -750,7 +771,8 @@ document.addEventListener("DOMContentLoaded", () => {
     chat.hidden = !show;
     if (restoring || reducedMotion.matches) return;
     const timing = { duration: 480, easing: "ease-in-out" };
-    footer.animate([{ height: height + "px" }, { height: footer.offsetHeight + "px" }], timing);
+    // Opening replies are immediately tappable. Let the footer settle gradually only when the friend leaves.
+    if (!show) footer.animate([{ height: height + "px" }, { height: footer.offsetHeight + "px" }], timing);
     if (animal.offsetWidth !== width)
       animal.animate([{ width: width + "px" }, { width: animal.offsetWidth + "px" }], timing);
     if (show) chat.animate([{ opacity: 0 }, { opacity: 1 }], timing);
@@ -887,6 +909,7 @@ document.addEventListener("DOMContentLoaded", () => {
     for (const panel of headerPanels) panel.open = false;
     closeMenu(false);
     travelling = false;
+    nearby.inert = false;
     scene.removeAttribute("aria-busy");
     delete room.dataset.friend;
     world.guestProgress = 0;
@@ -942,7 +965,7 @@ document.addEventListener("DOMContentLoaded", () => {
     remember();
     dialog.querySelector(".clearing__controls").inert = !menu.hidden;
     dialog.querySelector(".clearing__scene").inert = !menu.hidden;
-    notice();
+    notice(Boolean(saved));
     clearInterval(watch);
     watch = setInterval(notice, 20000);
     actor.load()?.then(() => { if (dialog.open && visit === currentVisit) refreshAlbum(); });
@@ -950,7 +973,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // The paused menu: resume, the album, the almanac, the manual, and the only way out of the game.
   let hopAnimation;
-  function openMenu(page = "album", opener = menuButton) {
+  function openMenu(page = currentPage, opener = menuButton) {
     if (!menu.hidden || !map.hidden || !dialog.open) return;
     sound.page();
     hopAnimation?.pause();
@@ -961,8 +984,6 @@ document.addEventListener("DOMContentLoaded", () => {
     room.toggleAttribute("data-menu", true);
     menuButton.setAttribute("aria-expanded", "true");
     for (const el of behind) el.inert = true;
-    news.hidden = true;
-    menuButton.title = "";
     showPage(page);
     menu.querySelector("[data-resume]").focus();
   }
@@ -977,15 +998,26 @@ document.addEventListener("DOMContentLoaded", () => {
     if (focus) { sound.page(); menuOpener.focus(); }
   }
   function showPage(page, destination) {
+    pageScroll.set(currentPage, menuPages.scrollTop);
+    currentPage = page;
     for (const section of menu.querySelectorAll(".clearing__page")) section.hidden = section.dataset.page !== page;
     for (const button of menu.querySelectorAll(".clearing__menu-nav [data-page]"))
       button.setAttribute("aria-current", String(button.dataset.page === page));
-    if (page === "album") drawShelf();
+    if (page === "album") {
+      news.hidden = true;
+      menuButton.title = "";
+      drawShelf();
+    }
     if (page === "paths") {
       const guide = menu.querySelector(".footpath-guide");
-      foldout.guide(guide, room.dataset.place, destination);
-      if (destination) guide.querySelector("details[open] summary").focus();
+      const place = room.dataset.place;
+      const selected = guide.dataset.place === place ? guide.querySelector("details[open]")?.dataset.route ?? null : place;
+      if (guide.dataset.place !== place) pageScroll.delete("paths");
+      guide.dataset.place = place;
+      foldout.guide(guide, place, destination ?? selected);
     }
+    menuPages.scrollTop = pageScroll.get(page) || 0;
+    if (destination) menu.querySelector(".footpath-guide details[open] summary").focus();
   }
   function routeAccess(id) {
     const connection = places[id].connection;
@@ -997,7 +1029,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const foldout = new window.RaskellFootpaths(map, { T, places, guests, itemNames, travel, fold: closeMap,
     routeAccess, turnPage: () => sound.page() });
 
-  async function approachMap(opener) {
+  async function approachMap(opener, returnFocus = opener) {
     if (travelling || restoring || !menu.hidden || !map.hidden || room.dataset.activity !== "care") return;
     for (const panel of headerPanels) panel.open = false;
     sound.effect(room.dataset.place === "bus" ? "timetable" : "sign");
@@ -1008,7 +1040,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (landmark !== spot) await walkTo(spot);
     });
     if (currentVisit !== visit || !dialog.open) return;
-    mapOpener = opener;
+    mapOpener = returnFocus;
     actor.pause();
     map.hidden = false;
     room.toggleAttribute("data-map-open", true);
@@ -1044,6 +1076,7 @@ document.addEventListener("DOMContentLoaded", () => {
   almanac.querySelector("[data-now]").addEventListener("click", () => { sound.page(); remember(); notice(); });
   room.querySelector(".clearing__pouch summary").addEventListener("click", () => sound.effect("pouch"));
   menuButton.addEventListener("click", () => openMenu());
+  discoveredOnly.addEventListener("change", () => { sound.page(); drawShelf(); });
   menu.addEventListener("click", event => {
     if (event.target.closest(".footpath-guide summary, [data-detail], [data-shelf], .clearing__menu-nav button, [data-guide-destination]")) sound.page();
     if (event.target === menu) return closeMenu();
