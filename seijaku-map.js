@@ -944,10 +944,15 @@ function neighbourhood(data, id) {
 var graphPromise = null;
 function graph(src) {
   if (!graphPromise) {
-    graphPromise = fetch(src, { credentials: "same-origin" }).then(function (r) { return r.text(); }).then(function (html) {
-      var m = html.match(/<script[^>]*id="?map-data"?[^>]*>([\s\S]*?)<\/script>/);
-      if (!m) { throw new Error("no map data"); }
-      return JSON.parse(m[1]);
+    // graph.json beside the map page when the build wrote it (a small file, cached once for every page), else the
+    // graph inline in the map page.
+    var file = new URL("graph.json", new URL(src, location.href)).href;
+    graphPromise = fetch(file, { credentials: "same-origin" }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); }).catch(function () {
+      return fetch(src, { credentials: "same-origin" }).then(function (r) { return r.text(); }).then(function (html) {
+        var m = html.match(/<script[^>]*id="?map-data"?[^>]*>([\s\S]*?)<\/script>/);
+        if (!m || !m[1].trim()) { throw new Error("no map data"); }
+        return JSON.parse(m[1]);
+      });
     });
   }
   return graphPromise;
@@ -965,13 +970,19 @@ function local(fig) {
 window.SeijakuMap = { mount: mount, local: local, neighbourhood: neighbourhood };
 
 // The full map page.
+// The graph is inline in the page, or, after the site's build moved it out (raskell.io: mise run page-data), in the
+// file the empty #map-data names in data-src, with the stored layout beside it.
 var fig = document.querySelector("[data-map]");
 var src = document.getElementById("map-data");
 if (fig && src) {
+  var inlineGraph = src.textContent.trim();
+  (inlineGraph ? Promise.resolve(JSON.parse(inlineGraph)) :
+    fetch(src.getAttribute("data-src"), { credentials: "same-origin" }).then(function (r) { return r.json(); })).then(function (data) {
   var hash = decodeURIComponent(location.hash.slice(1));
   var laid = document.getElementById("map-layout"), building = /[?&]map-layout\b/.test(location.search);
-  var api = mount(fig, JSON.parse(src.textContent), { select: hash || null, zoom: 2, allWorks: false, history: true,
-    layout: !building && laid ? JSON.parse(laid.textContent) : null, computeOnly: building });
+  var stored = data.layout || (laid ? JSON.parse(laid.textContent) : null);
+  var api = mount(fig, data, { select: hash || null, zoom: 2, allWorks: false, history: true,
+    layout: building ? null : stored, computeOnly: building });
   // `?map-layout`: the site's build opens the page this way in headless Chrome and reads the positions back.
   if (building) { var outEl = document.createElement("pre"); outEl.id = "map-layout-out"; outEl.textContent = JSON.stringify(api.layout()); document.body.appendChild(outEl); }
   document.querySelectorAll("[data-copy]").forEach(function (b) {
@@ -984,6 +995,7 @@ if (fig && src) {
         setTimeout(function () { span.textContent = label; b.classList.remove("is-done"); }, 1600);
       });
     });
+  });
   });
 }
 // End-of-page maps load when their <details> opens (they may also be open from the start).

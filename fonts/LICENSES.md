@@ -13,4 +13,8 @@ of Computer Modern (Donald E. Knuth and others), renamed and extended with lette
 licence reserves the name "Computer Modern Unicode fonts", which is why the fork has a name of its own. Its OFL, with
 every copyright notice, is in `seijaku-serif-OFL.txt`.
 
+Geist and Seijaku Serif are each split in two: `<name>.woff2` with the common Latin letters, punctuation, and
+arrows, and `<name>-ext.woff2` with everything else the subset had, loaded only by a page that uses it. IBM Plex
+Mono is not split further, since its licence reserves the name "Plex".
+
 The CSS uses project-local family aliases and keeps system-stack fallbacks.

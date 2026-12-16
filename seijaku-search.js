@@ -44,17 +44,25 @@
     catch (e) { return u; }
   }
 
-  // The garden index: inline on the search page, fetched from it everywhere else (once per page view).
+  // The garden index: inline on the search page, or, after the site's build moved it out (raskell.io: mise run
+  // page-data), in index.json beside it, which the page's empty #garden-data names. Everywhere else it is fetched
+  // (once per page view): the file first, the search page's inline index when there is no file.
   var gardenPromise = null;
+  function text(r) { if (!r.ok) { throw new Error(r.status); } return r.text(); }
   function garden(src) {
     if (gardenPromise) { return gardenPromise; }
     var inline = document.getElementById("garden-data");
-    gardenPromise = (inline ? Promise.resolve(inline.textContent) : !src ? Promise.resolve('{"items":[]}') :
-      fetch(src, { credentials: "same-origin" }).then(function (r) { return r.text(); }).then(function (html) {
-        var m = html.match(/<script[^>]*id="?garden-data"?[^>]*>([\s\S]*?)<\/script>/);
-        if (!m) { throw new Error("no search data"); }
-        return m[1];
-      })).then(function (text) { return prepare(JSON.parse(text).items.filter(Boolean)); });
+    var own = inline && inline.textContent.trim();
+    gardenPromise = (own ? Promise.resolve(own) :
+      inline && inline.getAttribute("data-src") ? fetch(inline.getAttribute("data-src"), { credentials: "same-origin" }).then(text) :
+      !src ? Promise.resolve('{"items":[]}') :
+      fetch(new URL("index.json", new URL(src, location.href)).href, { credentials: "same-origin" }).then(text).catch(function () {
+        return fetch(src, { credentials: "same-origin" }).then(function (r) { return r.text(); }).then(function (html) {
+          var m = html.match(/<script[^>]*id="?garden-data"?[^>]*>([\s\S]*?)<\/script>/);
+          if (!m || !m[1].trim()) { throw new Error("no search data"); }
+          return m[1];
+        });
+      })).then(function (t) { return prepare(JSON.parse(t).items.filter(Boolean)); });
     return gardenPromise;
   }
 
