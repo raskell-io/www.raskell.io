@@ -46,6 +46,11 @@ jobs:
       - name: Build
         run: zola build
 
+      # The map's layout, worked out once in headless Chrome and stored in the map page, so readers' phones do no
+      # layout work (see .mise/tasks/map-layout).
+      - name: Lay out the map
+        run: mise run map-layout
+
       - name: Publish map.json
         run: mise run map-json
 

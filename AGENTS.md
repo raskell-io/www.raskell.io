@@ -65,7 +65,7 @@ Once registered, content reaches all of these without further work, unless the t
 | `/gallery/` (the stream, filters by topic, place, and year), the photo strip on topic pages, `/gallery.json` | theme `gallery.html` and `partials/photo_strip.html`; `mise run llms` writes the JSON file | `data/gallery.toml` |
 | `/peers/` and `/bookmarks/`, `/peers.opml` and `/bookmarks.opml`, Peers and Bookmarks in llms.txt, person nodes on the map, `knows` on the Person in the JSON-LD | theme `peers.html` and `partials/graph_data.html`; `mise run llms` writes the OPML file; `head_extra.html` | `data/peers.toml` and `data/bookmarks.toml`, once `content/peers.md` and `content/bookmarks.md` are published (entries with `draft = true` stay out) |
 | `/radar/` (the technology radar), `/radar.json`, MCP `list_radar`, `get_blip`, `radar_changes` | theme `radar.html`; `mise run llms` writes the JSON file | `data/radar.toml` |
-| The map `/map/` and `/map.json` | theme `partials/graph_data.html` (links as `[subject, object, relation]`); `mise run map-json` after the build (version 2, schema in `static/map.schema.json`) | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works and their authors (a node for anyone with two or more works in `data/reading.toml`, or named by a page in `extra.people`), projects, photos (to their topics, the page they illustrate, and the work they show), every in-text link between pages |
+| The map `/map/` and `/map.json` | theme `partials/graph_data.html` (links as `[subject, object, relation]`); `mise run map-layout` after the build stores the positions in the page, so it opens settled; `mise run map-json` after that (version 2, schema in `static/map.schema.json`) | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works and their authors (a node for anyone with two or more works in `data/reading.toml`, or named by a page in `extra.people`), projects, photos (to their topics, the page they illustrate, and the work they show), every in-text link between pages |
 | `/tags.json`, `/tags.skos.jsonld`, topic Markdown copies `/tags/<slug>.md` | `mise run map-json` after the build, from the same graph | `data/tags.toml` and its translations (SKOS labels), everything filed under each topic; for terms `term` in tags.json, and skos:altLabel, skos:historyNote, dct:creator, dct:created, rdfs:isDefinedBy in SKOS |
 | The lexicon `/lexicon/` (and `/zh/lexicon/`, `/ko/lexicon/`), the history on each term's topic page, the map links `defined_in` and `first_used_in`, Lexicon in llms.txt, MCP and WebMCP `define_term` | theme `lexicon.html` and `partials/term_origin.html`; `mise run llms`; `mise run map-json` | the term fields of `data/tags.toml`; the labels in config |
 | MCP server `https://mcp.raskell.io/mcp` | Cloudflare Worker `raskell-mcp` in `workers/mcp/` (`npx wrangler deploy` there, or paste `src/index.js` into the dashboard editor; not part of CI). Tools include `search` and `fetch` in the shape ChatGPT connectors and deep research expect; keep those two schemas as they are | reads the published map.json, tags.json, topic Markdown, garden.json, reading.json, llms.txt, and Markdown copies, so it follows every deploy without redeploying; set `mcp_url` under `[extra.seijaku]` once it is live |
@@ -80,7 +80,7 @@ Once registered, content reaches all of these without further work, unless the t
 | Offline reading and instant search, on readers' devices | theme `static/seijaku-sw.js`, registered by `seijaku-offline.js` (`offline = true` under `[extra.seijaku]`) | every page read (the last 50), the search page's index, the full-text index, and the map page's graph, refreshed in the background; the clearing at `/mascot/` keeps its own worker (`static/clearing-sw.js`) |
 | Sitemap, IndexNow ping | Zola; CI on push | every page |
 
-CI order matters: `tags-check`, `security-txt`, `llms`, `topic-pages`, `zola build`, `map-json`, `garden-json`, `og`,
+CI order matters: `tags-check`, `security-txt`, `llms`, `topic-pages`, `zola build`, `map-layout`, `map-json`, `garden-json`, `og`,
 deploy, IndexNow.
 
 ## Topics are for discovery
@@ -412,6 +412,7 @@ mise run tags-check                                   # vocabulary, reading log,
 mise run llms                                         # llms.txt, llms-full.txt, Markdown copies, reading.json (-- --drafts to include drafts locally)
 mise run topic-pages                                  # the topic pages of every translated language
 mise exec zola@0.22.1 -- zola build                   # add --drafts to see drafts
+mise run map-layout                                   # the map's positions, stored in public/map/index.html
 mise run map-json && mise run garden-json             # the data files, from the built pages
 mise run og articles/<slug>                           # one social card, to look at
 mise exec zola@0.22.1 -- zola check --skip-external-links

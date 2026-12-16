@@ -67,6 +67,7 @@ generated file; if something is missing from an output, the fix is in the source
 | `llms.txt`, `llms-full.txt`, Markdown copies, `reading.json`, `gallery.json` | `mise run llms` | before the build |
 | Topic pages in the translated languages | `mise run topic-pages` | before the build |
 | `security.txt` | `mise run security-txt` | before the build |
+| The map's positions, stored in `public/map/index.html` | `mise run map-layout` | after the build |
 | `map.json`, `tags.json`, `tags.skos.jsonld`, topic Markdown copies | `mise run map-json` | after the build |
 | `garden.json`, `links.json` | `mise run garden-json` | after the build |
 | Social cards, `og/<path>.png` | `mise run og` | after the build |
@@ -85,7 +86,7 @@ artwork in `static/images/charts/`.
 schedule (so dated files such as `security.txt` never go stale), and by hand.
 
 ```
-tags-check → security-txt → llms → topic-pages → zola build → map-json → garden-json → og → deploy → IndexNow
+tags-check → security-txt → llms → topic-pages → zola build → map-layout → map-json → garden-json → og → deploy → IndexNow
 ```
 
 - `tags-check` comes first and fails the run on an undefined topic, a broken reading-log entry, or an undescribed

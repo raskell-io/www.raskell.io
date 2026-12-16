@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+#MISE description="After `zola build`: lay out the map once in headless Chrome and store the positions in the map page"
+"""
+The map page lays out its graph in the reader's browser, which on a phone took ten seconds and more once the graph
+passed a few hundred nodes. This runs the page's own layout once, at build time, in headless Chrome
+(`?map-layout` makes the theme's seijaku-map.js lay the graph out to its end, for the map as it opens and with the
+whole reading log, and print the positions), and writes them into public/map/index.html as
+<script type="application/json" id="map-layout">. The page then opens settled. Without the file (zola serve, or a
+build that skipped this step) the map lays itself out in the browser as before.
+
+The built page links its scripts at the site's address; a copy of it pointing at public/ is what Chrome opens.
+Needs Chrome or Chromium; set CHROME to its path if it is not found.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+PUBLIC = os.path.join(ROOT, "public")
+PAGE = os.path.join(PUBLIC, "map", "index.html")
+
+
+def find_chrome():
+    candidates = [os.environ.get("CHROME"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                  shutil.which("google-chrome"), shutil.which("google-chrome-stable"), shutil.which("chromium"),
+                  shutil.which("chromium-browser")]
+    for c in candidates:
+        if c and os.path.exists(c):
+            return c
+    sys.exit("map-layout: no Chrome found; set CHROME")
+
+
+def base_url():
+    m = re.search(r'^base_url\s*=\s*"([^"]+)"', open(os.path.join(ROOT, "config.toml")).read(), re.M)
+    return m.group(1).rstrip("/") if m else ""
+
+
+def main():
+    if not os.path.exists(PAGE):
+        sys.exit("map-layout: public/map/index.html not found; run zola build first")
+    html = open(PAGE).read()
+    html = re.sub(r'<script type="?application/json"? id="?map-layout"?>.*?</script>', "", html, flags=re.S)
+    work = tempfile.mkdtemp()
+    try:
+        # Point the copy's assets at the built files, so it runs the theme's script from this build.
+        copy = html
+        base = base_url()
+        if base:
+            copy = copy.replace(base + "/", "file://" + PUBLIC + "/")
+        src = os.path.join(PUBLIC, "map", ".layout.html")
+        open(src, "w").write(copy)
+        sandbox = ["--no-sandbox"] if sys.platform.startswith("linux") else []
+        out = subprocess.run([os.environ.get("CHROME") or find_chrome(), *sandbox, "--headless=new", "--disable-gpu",
+                              "--no-first-run", "--allow-file-access-from-files", "--user-data-dir=" + work,
+                              "--window-size=1280,900", "--virtual-time-budget=60000", "--dump-dom",
+                              "file://" + src + "?map-layout"],
+                             check=True, capture_output=True, text=True, timeout=240).stdout
+        os.remove(src)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    m = re.search(r'<pre id="map-layout-out">(.*?)</pre>', out, re.S)
+    if not m:
+        sys.exit("map-layout: the page printed no layout")
+    layout = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&"))
+    core, full = len(layout.get("core", {})), len(layout.get("all", {}))
+    if not core or not full:
+        sys.exit("map-layout: empty layout")
+    tag = '<script type="application/json" id="map-layout">' + json.dumps(layout, separators=(",", ":")) + "</script>"
+    data = re.search(r'<script[^>]*id="?map-data"?[^>]*>.*?</script>', html, re.S)
+    if not data:
+        sys.exit("map-layout: no map-data in the page")
+    html = html[:data.end()] + tag + html[data.end():]
+    open(PAGE, "w").write(html)
+    print(f"map-layout: {core} nodes as the map opens, {full} with the whole reading log, {len(tag) // 1024} KB")
+
+
+if __name__ == "__main__":
+    main()
