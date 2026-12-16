@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const sound = new window.RaskellClearingAudio(dialog);
   const { places } = window.RaskellTrails;
   const almanac = room.querySelector(".clearing__almanac");
+  const guide = room.querySelector(".footpath-guide");
   const animal = dialog.querySelector(".clearing__animal");
   const scene = animal.parentElement;
   const actor = new window.RaskellMascot(animal.querySelector("canvas"), "tanuki");
@@ -115,6 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
     openPaths: approachMap,
     shakeBush: world.shakeBush, touchScenery: world.touchScenery, revealSpot: world.revealSpot,
     inspectPlace(id) { world.inspect(); sound.landmark(id); },
+    bookmarkedStop: () => markedRoute && { name: T(places[markedRoute].name), open: routeAccess(markedRoute).open },
     hasOuting: id => codex.outings.has(id),
     hasPostcard: friend => codex.postcards.has(friend),
     readPostcard(friend, opener) {
@@ -127,7 +129,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (map.hidden && !restoring) sound.effect(arrival === "drift" || arrival === "sprout" ? "settle" : "windfall");
   };
   world.onRustle = () => { if (map.hidden && !restoring) sound.effect("rustle"); };
-  world.onConditions = conditions => { sound.conditions(conditions); field.conditionsChanged(); };
   const { names: itemNames, friends: guests, thoughts: musings, voices } = field.catalogue;
   const said = voice => [...voice.clues, ...voice.lines.map(([line]) => line)];
   const sayings = new Set([...musings.map(m => m[1]), ...Object.values(voices).flatMap(said)]);
@@ -997,7 +998,7 @@ document.addEventListener("DOMContentLoaded", () => {
     hopAnimation?.play();
     if (focus) { sound.page(); menuOpener.focus(); }
   }
-  function showPage(page, destination) {
+  function showPage(page, destination, from) {
     pageScroll.set(currentPage, menuPages.scrollTop);
     currentPage = page;
     for (const section of menu.querySelectorAll(".clearing__page")) section.hidden = section.dataset.page !== page;
@@ -1009,12 +1010,13 @@ document.addEventListener("DOMContentLoaded", () => {
       drawShelf();
     }
     if (page === "paths") {
-      const guide = menu.querySelector(".footpath-guide");
       const place = room.dataset.place;
-      const selected = guide.dataset.place === place ? guide.querySelector("details[open]")?.dataset.route ?? null : place;
-      if (guide.dataset.place !== place) pageScroll.delete("paths");
+      const samePlace = guide.dataset.place === place;
+      const selected = samePlace ? guide.querySelector("details[open]")?.dataset.route ?? null : place;
+      if (!samePlace) pageScroll.delete("paths");
       guide.dataset.place = place;
-      foldout.guide(guide, place, destination ?? selected, markedRoute);
+      const returnTo = destination || !samePlace ? from : guide.querySelector('details[open] .footpath-back')?.dataset.guideDestination;
+      foldout.guide(guide, place, destination ?? selected, markedRoute, returnTo);
     }
     menuPages.scrollTop = pageScroll.get(page) || 0;
     if (destination) menu.querySelector(".footpath-guide details[open] summary").focus();
@@ -1022,12 +1024,17 @@ document.addEventListener("DOMContentLoaded", () => {
   function routeAccess(id) {
     const connection = places[id].connection;
     if (!connection) return { open: true, needs: [] };
-    const needs = [["bus", "Pick up a day pass at the Konbini Bus Stop."], connection]
-      .map(([memory, label]) => ({ label, done: codex.outings.has(memory) }));
+    const needs = [{ memory: "bus", place: "bus", label: "Pick up a day pass at the Konbini Bus Stop." }, connection]
+      .map(task => ({ ...task, done: codex.outings.has(task.memory) }));
     return { open: needs.every(task => task.done), needs };
   }
   const foldout = new window.RaskellFootpaths(map, { T, places, guests, itemNames, codex, travel, fold: closeMap,
-    routeAccess, turnPage: () => sound.page() });
+    routeAccess, forecast: world.forecast, turnPage: () => sound.page() });
+  world.onConditions = conditions => {
+    sound.conditions(conditions);
+    field.conditionsChanged();
+    foldout.refreshForecast(!menu.hidden && currentPage === "paths" ? guide : null);
+  };
 
   async function approachMap(opener, returnFocus = opener) {
     if (travelling || restoring || !menu.hidden || !map.hidden || room.dataset.activity !== "care") return;
@@ -1079,13 +1086,18 @@ document.addEventListener("DOMContentLoaded", () => {
   menuButton.addEventListener("click", () => openMenu());
   discoveredOnly.addEventListener("change", () => { sound.page(); drawShelf(); });
   menu.addEventListener("click", event => {
-    if (event.target.closest(".footpath-guide summary, [data-mark-route], [data-detail], [data-shelf], .clearing__menu-nav button, [data-guide-destination]")) sound.page();
+    if (event.target.closest(".footpath-guide summary, [data-route-step], [data-mark-route], [data-detail], [data-shelf], .clearing__menu-nav button, [data-guide-destination]")) sound.page();
     if (event.target === menu) return closeMenu();
     const button = event.target.closest("button");
     if (!button || !menu.contains(button)) return;
     if (button.hasAttribute("data-resume")) closeMenu();
     else if (button.hasAttribute("data-quit")) dialog.close();
-    else if (button.dataset.guideDestination) showPage("paths", button.dataset.guideDestination);
+    else if (button.dataset.routeStep) showPage("paths", button.dataset.routeStep, button.closest("details").dataset.route);
+    else if (button.dataset.guideDestination) {
+      const previous = button.closest("details")?.dataset.route;
+      showPage("paths", button.dataset.guideDestination);
+      if (previous) guide.querySelector('details[open] [data-route-step="' + previous + '"]')?.focus();
+    }
     else if (button.dataset.markRoute) {
       markedRoute = markedRoute === button.dataset.markRoute ? null : button.dataset.markRoute;
       foldout.mark(button.closest(".footpath-guide"), markedRoute);

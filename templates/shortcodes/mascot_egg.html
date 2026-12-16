@@ -67,6 +67,7 @@
     <section id="clearing-map" class="foldout" role="dialog" aria-modal="true" aria-labelledby="foldout-title" hidden>
       <div class="foldout__paper">
         <header class="foldout__head"><h3 id="foldout-title">{{ i18n::t(text="Footpaths", lang=locale, config=config) }}</h3>
+          <button type="button" class="footpath-back" data-map-back hidden></button>
           <button type="button" data-fold aria-label="{{ i18n::t(text='Fold the map', lang=locale, config=config) }}">×</button>
         </header>
         <div class="foldout__panorama">
@@ -74,12 +75,15 @@
           <button type="button" data-map-prev aria-label="{{ i18n::t(text='Previous destination', lang=locale, config=config) }}">◀</button>
           <button type="button" data-map-next aria-label="{{ i18n::t(text='Next destination', lang=locale, config=config) }}">▶</button>
         </div>
-        <div class="foldout__key" aria-live="polite" aria-atomic="true">
-          <h4 data-map-name></h4><p data-map-description></p>
-          <dl><div><dt>{{ i18n::t(text="Friends", lang=locale, config=config) }}</dt><dd data-map-friends></dd></div>
+        <div class="foldout__notes" tabindex="0" role="region" aria-labelledby="foldout-destination">
+          <div class="foldout__key" aria-live="polite" aria-atomic="true">
+            <h4 id="foldout-destination" data-map-name></h4><p data-map-description></p>
+          </div>
+          <ul class="route-needs" data-map-needs hidden></ul>
+          <dl><div class="foldout__forecast"><dt>{{ i18n::t(text="Local forecast", lang=locale, config=config) }}</dt><dd data-map-forecast></dd></div>
+          <div><dt>{{ i18n::t(text="Friends", lang=locale, config=config) }}</dt><dd data-map-friends></dd></div>
           <div><dt>{{ i18n::t(text="Local tastes", lang=locale, config=config) }}</dt><dd data-map-food></dd></div></dl>
         </div>
-        <ul class="route-needs" data-map-needs hidden></ul>
         <div class="foldout__stops" aria-label="{{ i18n::t(text='Destinations', lang=locale, config=config) }}" role="group"></div>
         <button type="button" class="foldout__go" data-map-go></button>
       </div>
