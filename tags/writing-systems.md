@@ -26,4 +26,5 @@ Scripts and how they record language: from cuneiform, hieroglyphs, and oracle bo
 
 ## Notes
 
+- [Hanhan: one script, read in every language](https://raskell.io/notes/hanhan.md) (2026-12-16): A crazy idea: Chinese characters for meaning, Hangul above them for sound, and each reader pronouncing the same text in their own language.
 - [Scripts](https://raskell.io/notes/scripts.md) (2026-12-11): Writing systems as some of the finest things people have made: cuneiform, hieroglyphs, oracle bones, Hangul, Mongolian, and the Voynich manuscript.

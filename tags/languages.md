@@ -28,6 +28,7 @@ Human languages and moving meaning between them: translated novels, learning to 
 
 ## Notes
 
+- [Hanhan: one script, read in every language](https://raskell.io/notes/hanhan.md) (2026-12-16): A crazy idea: Chinese characters for meaning, Hangul above them for sound, and each reader pronouncing the same text in their own language.
 - [Seven languages, unevenly](https://raskell.io/notes/seven-languages-unevenly.md) (2026-12-10): Baslerdüütsch first, then High German, French, Spanish, Japanese, Chinese, and Hebrew: how well I speak each, why, and a line in each one.
 
 ## Projects

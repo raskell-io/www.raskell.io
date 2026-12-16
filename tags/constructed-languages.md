@@ -20,4 +20,5 @@ Languages designed on purpose rather than grown, from Esperanto and Toki Pona to
 
 ## Notes
 
+- [Hanhan: one script, read in every language](https://raskell.io/notes/hanhan.md) (2026-12-16): A crazy idea: Chinese characters for meaning, Hangul above them for sound, and each reader pronouncing the same text in their own language.
 - [Programming languages are languages](https://raskell.io/notes/programming-languages-are-languages.md) (2026-12-11): Python and Ruby wrote code for people, Haskell and Elixir said more with less, and a terminal full of monospaced symbols has always looked beautiful to me.

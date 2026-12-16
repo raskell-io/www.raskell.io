@@ -27,6 +27,7 @@ How human language works: grammar, meaning and culture, how languages differ and
 
 ## Notes
 
+- [Hanhan: one script, read in every language](https://raskell.io/notes/hanhan.md) (2026-12-16): A crazy idea: Chinese characters for meaning, Hangul above them for sound, and each reader pronouncing the same text in their own language.
 - [Scripts](https://raskell.io/notes/scripts.md) (2026-12-11): Writing systems as some of the finest things people have made: cuneiform, hieroglyphs, oracle bones, Hangul, Mongolian, and the Voynich manuscript.
 - [Programming languages are languages](https://raskell.io/notes/programming-languages-are-languages.md) (2026-12-11): Python and Ruby wrote code for people, Haskell and Elixir said more with less, and a terminal full of monospaced symbols has always looked beautiful to me.
 - [Language as a lens](https://raskell.io/notes/language-as-a-lens.md) (2026-12-11): Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models.
