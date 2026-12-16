@@ -16,7 +16,7 @@ window.RaskellLandscape = function (room) {
   const detailAtlas = new Image();
   const { places } = window.RaskellTrails;
   let place = "home", crossing = null, inspectedAt = 0;
-  let shookUntil = 0, wasRustling = false;
+  let shookUntil = 0, wasRustling = false, picnicStart = -Infinity;
   const sprites = document.createElement("canvas");
   sprites.height = 32;
   const ink = sprites.getContext("2d", { willReadFrequently: true });
@@ -123,6 +123,43 @@ window.RaskellLandscape = function (room) {
   let ripples = [];
   let camera, viewpoint = null, drag = null, blockClick = false;
 
+  const panButton = room.querySelector("[data-pan]");
+  let sweep = null;
+  function stopSweep(restore = true) {
+    if (!sweep) return;
+    if (restore) {
+      viewpoint = sweep.start;
+      showView(viewpoint ?? camera.home);
+    }
+    sweep = null;
+    panButton.setAttribute("aria-pressed", "false");
+  }
+  function updatePanButton() {
+    panButton.hidden = motion.matches || !camera?.travel;
+    if (panButton.hidden) stopSweep();
+  }
+  motion.addEventListener("change", updatePanButton);
+  panButton.addEventListener("click", () => {
+    if (sweep) return stopSweep(false);
+    if (!camera?.travel || motion.matches) return;
+    const phase = Math.acos(1 - 2 * (viewpoint ?? camera.home));
+    sweep = { start: viewpoint, phase, last: performance.now() };
+    panButton.setAttribute("aria-pressed", "true");
+  });
+  this.finishWatching = () => {
+    endDrag();
+    stopSweep();
+  };
+  document.addEventListener("keydown", event => {
+    if (!room.hasAttribute("data-watching") || !camera?.travel || event.altKey || event.metaKey || event.ctrlKey) return;
+    const position = viewpoint ?? camera.home;
+    const next = { ArrowLeft: position - .1, ArrowRight: position + .1, Home: 0, End: 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    stopSweep(false);
+    turnTo(next);
+  });
+
   function showView(fraction) {
     // The ridge may occupy only part of the canvas. Stop at its painted edges.
     const crop = camera.left + fraction * camera.travel;
@@ -169,6 +206,7 @@ window.RaskellLandscape = function (room) {
       const dy = event.clientY - drag.y;
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
       if (Math.abs(dx) <= Math.abs(dy)) { endDrag(); return; }
+      stopSweep(false);
       drag.moving = blockClick = true;
       stage.setPointerCapture(event.pointerId);
       stage.setAttribute("data-dragging", "");
@@ -235,6 +273,7 @@ window.RaskellLandscape = function (room) {
     const travelHome = travel > 1 ? Math.max(0, Math.min(1, (Math.min(...targets) + Math.max(...targets) - view.width) / (2 * travel))) : home;
     camera = { home: travelHome, left, overflow, travel: travel > 1 ? travel : 0, width: stageBox.width,
       pixel, originX: originXInStage, originY: detailOriginY };
+    updatePanButton();
     look.parentElement.hidden = !camera.travel;
     stage.toggleAttribute("data-can-pan", Boolean(camera.travel));
     if (!camera.travel) endDrag();
@@ -601,7 +640,7 @@ window.RaskellLandscape = function (room) {
     };
   }
 
-  function visitors(t, friend, arrival, leaving, bush) {
+  function visitors(t, friend, arrival, leaving, bush, sharing) {
     if (!friend || !arrival) return [];
     const strip = friendStrip(friend);
     if (!strip) return [];
@@ -623,6 +662,9 @@ window.RaskellLandscape = function (room) {
           const beat = Math.floor(t * (hovering ? 7 : 4) + sprite.row + delay * 12) % 10;
           frame = [0, 0, 1, 2, 3, 4, 3, 2, 1, 0][beat];
           if (hovering) lift += Math.round(Math.sin(t * 2));
+          // Lean toward the leaf as the food arrives, then settle back on the path.
+          point.x += Math.round(3 * sharing * scale);
+          lift -= Math.round(2 * sharing * scale);
         }
       }
       return { ...point, strip, frame, scale, lift, width: Math.round(sprite.shadow * scale), leaves, flip: !leaving || point.right };
@@ -803,7 +845,10 @@ window.RaskellLandscape = function (room) {
     pickupInk.imageSmoothingEnabled = false;
     front.imageSmoothingEnabled = false;
     const { bush, bed, fruit, leaf, sign, landmark } = anchors();
-    const guests = visitors(t, room.dataset.friend, this.guestProgress, this.guestLeaving, bush);
+    const elapsed = performance.now() - picnicStart;
+    const passing = !motion.matches && elapsed < 1400 && room.dataset.activity === "visit";
+    const sharing = passing ? Math.sin(Math.PI * elapsed / 1400) ** 2 : 0;
+    const guests = visitors(t, room.dataset.friend, this.guestProgress, this.guestLeaving, bush, sharing);
     for (const guest of guests) if (guest.behindVerge) drawVisitor(guest);
     // Repeat and reflect the grass beyond the original art on wider screens.
     const strip = 14;
@@ -859,8 +904,7 @@ window.RaskellLandscape = function (room) {
       const blanketX = x - Math.round(ground.chat / 3);
       tile(76, blanketX, y + 2);
       if (room.dataset.picnic !== "leaf" && Object.hasOwn(itemTiles, room.dataset.picnic)) {
-        const serving = Math.max(0, Math.sin(t * 1.8)) ** 2;
-        tile(itemTiles[room.dataset.picnic], blanketX - Math.round(4 * serving), y - Math.round(3 * serving));
+        tile(itemTiles[room.dataset.picnic], blanketX - Math.round(4 * sharing), y - Math.round(3 * sharing));
       }
     }
     shadow(bed[0], bed[1] - 1, 22);
@@ -876,6 +920,7 @@ window.RaskellLandscape = function (room) {
       const leafMoving = drawPickup(spots.leaf, leaf, bush, t, now);
       return foodMoving || leafMoving || !!crossing || (!motion.matches && now - inspectedAt < 2400);
     }
+    return passing;
   };
   function ridgePerspective(brush = ctx) {
     if (ground) {
@@ -950,6 +995,13 @@ window.RaskellLandscape = function (room) {
       stamp = key;
     }
     let moving = false;
+    if (sweep) {
+      // Ease through each end of the panorama and skip time spent in a background tab.
+      const clock = performance.now();
+      sweep.phase += Math.min(250, clock - sweep.last) * Math.PI / 60000;
+      sweep.last = clock;
+      turnTo((1 - Math.cos(sweep.phase)) / 2);
+    }
     if (ctx && atlas.naturalWidth && land) {
       const t = motion.matches ? 17 : performance.now() / 1000;
       ctx.imageSmoothingEnabled = false;
@@ -1021,6 +1073,7 @@ window.RaskellLandscape = function (room) {
     placeGround();
     invalidate();
   };
+  this.shareSnack = () => { picnicStart = performance.now(); refresh(); };
   this.shakeBush = () => { shookUntil = Date.now() + 550; refresh(); };
   this.inspect = () => { inspectedAt = Date.now(); refresh(); };
   this.touchScenery = slot => { scenery.react(slot); refresh(); };

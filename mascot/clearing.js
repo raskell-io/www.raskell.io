@@ -31,6 +31,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const control = name => dialog.querySelector(`[data-care="${name}"]`);
   const hint = control("hint"), back = control("back");
   const menu = room.querySelector(".clearing__menu");
+  const arrival = room.querySelector(".clearing__arrival");
+  const watchTools = room.querySelector(".clearing__watch-tools");
+  const watchSound = watchTools.querySelector("[data-watch-sound]");
+  const showControls = room.querySelector(".clearing__show-controls");
+  const watchScenery = menu.querySelector("[data-watch]");
+  let arrivalTimeout;
   const menuButton = room.querySelector(".clearing__menu-button");
   const map = room.querySelector("#clearing-map");
   let menuOpener = menuButton, mapOpener;
@@ -51,7 +57,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const nearby = room.querySelector(".clearing__nearby");
   // Everything behind the paused menu. The menu itself sits outside these.
   const behind = room.querySelectorAll(".clearing__header, .clearing__scene, .clearing__controls, .clearing__menu-button");
-  const meter = dialog.querySelector("meter");
+  const hearts = room.querySelector(".clearing__energy");
+  const restActions = hearts.querySelector("[data-rest-actions]");
+  const nest = hearts.querySelector("[data-nest]");
+  const snacks = hearts.querySelector("[data-snacks]");
+  const napProgress = hearts.querySelector("progress");
   const messages = dialog.querySelector(".clearing__messages");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const found = new Set();
@@ -72,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let ownsFullscreen = false, restoring = false, saveQueued = false;
   let currentShelf = "disguises", watch = 0;
   // The album: what was found, heard and seen. It only grows, and it is kept in the visit save.
-  const codex = { items: new Set(), friends: new Set(), thoughts: new Set(), moods: new Set(), postcards: new Set(), outings: new Set(), stickers: {} };
+  const codex = { items: new Set(), friends: new Set(), thoughts: new Set(), moods: new Set(), postcards: new Set(), conversations: new Set(), picnics: new Set(), outings: new Set(), stickers: {} };
   const outingMemories = {
     ferry: ["Leaf ferry", "leaf"], picnic: ["A picnic for two", "broad"], button: ["The missing button", "button"],
     tracks: ["Three-toed tracks", "snow"], glass: ["Sea glass", "drop"], rainbow: ["A rainbow in the pool", "spark"],
@@ -110,14 +120,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const field = new window.RaskellField(room, {
     T, remember, message: showMessage,
     effect: id => sound.effect(id), replySound: id => sound.reply(id),
-    round: beginRound, rest, feed, conditions: world.conditions,
+    round: beginRound, forage: beginForage, pocketItem, rest, feed, conditions: world.conditions,
     currentForm: () => actor.wornForm,
-    whenAwake, meet, farewell, busy: () => travelling || !map.hidden,
+    whenAwake, meet, farewell, friendPortrait,
+    sharedBefore: (friend, food) => codex.picnics.has(friend + "/" + food),
+    busy: () => travelling || !map.hidden,
     berries: () => berries, addBerries(n) { berries += n; saveSupplies(); },
     heard, collect, wander, creditNap,
     setPlace: world.setPlace, sail: world.sail, sailing: world.sailing,
     openPaths: approachMap,
-    shakeBush: world.shakeBush, touchScenery: world.touchScenery, revealSpot: world.revealSpot,
+    shareSnack: world.shareSnack, shakeBush: world.shakeBush, touchScenery: world.touchScenery, revealSpot: world.revealSpot,
     inspectPlace(id) { world.inspect(); sound.landmark(id); },
     bookmarkedStop: () => markedRoute && { name: T(places[markedRoute].name), open: routeAccess(markedRoute).open },
     hasOuting: id => codex.outings.has(id),
@@ -241,6 +253,25 @@ document.addEventListener("DOMContentLoaded", () => {
     i.setAttribute("aria-hidden", "true");
     return i;
   }
+  function pocketItem(id, source) {
+    if (reducedMotion.matches || !source.animate) return;
+    const from = source.getBoundingClientRect(), to = room.querySelector(".clearing__bag-icon").getBoundingClientRect();
+    const x = from.left + from.width / 2, y = from.top + from.height / 2;
+    if (!from.width || !to.width || x < 0 || x > innerWidth || y < 0 || y > innerHeight) return;
+    const item = icon(id);
+    item.classList.add("clearing__pocketing");
+    const bounds = room.getBoundingClientRect();
+    item.style.left = x - bounds.left + "px";
+    item.style.top = y - bounds.top + "px";
+    room.append(item);
+    const dx = to.left + to.width / 2 - x, dy = to.top + to.height / 2 - y;
+    const flight = item.animate([
+      { transform: "translate(-50%, -50%) scale(.8)", opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx * .3}px), calc(-50% + ${dy * .5}px)) scale(1)`, offset: .45 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.55)`, opacity: .45 }
+    ], { duration: 460, easing: "ease-in-out" });
+    flight.oncancel = flight.onfinish = () => item.remove();
+  }
   function friendPortrait(id) {
     const portrait = document.createElement("i");
     portrait.className = "clearing__friend";
@@ -259,6 +290,47 @@ document.addEventListener("DOMContentLoaded", () => {
     const h = document.createElement("h5");
     h.textContent = text;
     return h;
+  }
+
+  function appendVisitNotes(card, friend) {
+    const topics = guests[friend].topics;
+    const shared = Object.keys(itemNames).filter(id => codex.picnics.has(friend + "/" + id));
+    const stories = topics.map((_, index) => index).filter(index => codex.conversations.has(friend + "/" + index));
+    if (!shared.length && !stories.length) return;
+    const notes = document.createElement("details"), summary = document.createElement("summary");
+    notes.className = "clearing__visit-notes";
+    summary.textContent = T("Notes from our visits");
+    notes.append(summary);
+    summary.addEventListener("click", () => requestAnimationFrame(() => {
+      if (!notes.open || !notes.isConnected) return;
+      const below = menuPages.getBoundingClientRect().bottom - summary.getBoundingClientRect().bottom;
+      if (below < Math.min(160, menuPages.clientHeight / 2)) summary.scrollIntoView({ block: "start" });
+    }));
+    if (shared.length) {
+      const snacks = document.createElement("ul");
+      for (const id of shared) {
+        const item = document.createElement("li");
+        item.dataset.food = id;
+        item.append(icon(id), T(itemNames[id]));
+        snacks.append(item);
+      }
+      notes.append(heading(T("Shared on the picnic leaf")), snacks);
+    }
+    for (const index of stories) {
+      const [topic, line, note] = topics[index];
+      const story = document.createElement("section");
+      story.dataset.topic = index;
+      const quote = document.createElement("p");
+      quote.textContent = T(line);
+      story.append(heading(T(topic)), quote);
+      if (note) {
+        const link = document.createElement("a");
+        field.linkTo(link, note);
+        story.append(link);
+      }
+      notes.append(story);
+    }
+    card.append(notes);
   }
 
   const totals = {
@@ -299,11 +371,16 @@ document.addEventListener("DOMContentLoaded", () => {
           actor.paint(picture.getContext("2d"), clip.sheet, clip.frames[0]);
         }
         const li = slot(found.has(id), T(label), found.has(id) ? T(clue) : T("Undiscovered disguise"), picture, { key: id });
-        if (found.has(id)) {
+        if (found.has(id) && !busy) {
           const button = li.firstElementChild;
           button.dataset.replay = id;
-          button.disabled = busy;
-          button.setAttribute("aria-label", T("Try on {name}").replace("{name}", T(label)));
+          const wearing = actor.wornForm === id;
+          if (wearing) {
+            const tag = document.createElement("small");
+            tag.textContent = T("Wearing · Take off");
+            button.append(tag);
+          }
+          button.setAttribute("aria-label", T(wearing ? "Take off {name}" : "Try on {name}").replace("{name}", T(label)));
         }
         return li;
       }), "clearing__grid--disguises"));
@@ -354,6 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
           guide.textContent = T("View {place} in Footpaths").replace("{place}", T(places[destination].name));
           card.append(guide);
         }
+        appendVisitNotes(card, id);
         shelf.append(card);
       }
     } else if (name === "finds") {
@@ -424,13 +502,41 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch { canStoreSupplies = false; }
   }
 
-  function drawSupplies() {
-    meter.value = energy;
-    meter.setAttribute("aria-valuetext", energy + " / " + capacity);
-    meter.parentElement.style.setProperty("--energy", energy);
-    meter.parentElement.title = T("Energy") + " · " + energy + " / " + capacity;
-    field.draw();
+  function drawRest() {
+    const full = energy >= capacity;
+    const napping = sleeping && napCreditAt && !full;
+    const note = full ? "Tanuki is fully rested." : napping ? "Next half heart" :
+      "A snack restores one heart. A minute asleep restores half a heart.";
+    hearts.querySelector("[data-rest-note]").textContent = T(note);
+    napProgress.hidden = !napping;
+    if (napping) napProgress.value = Math.max(0, (Date.now() - napCreditAt) / 1000);
+    restActions.hidden = travelling || room.dataset.activity !== "care";
+    nest.textContent = T(sleeping ? "Wake up" : "Rest in the straw nest");
+    snacks.hidden = !field.hasSnacks();
   }
+  function drawSupplies() {
+    const label = T("Energy") + " · " + energy + " / " + capacity;
+    hearts.style.setProperty("--energy", energy);
+    hearts.querySelector("[data-energy-label]").textContent = label;
+    hearts.querySelector("summary").title = label;
+    hearts.querySelector("strong").textContent = label;
+    field.draw();
+    if (hearts.open) drawRest();
+  }
+  hearts.addEventListener("toggle", () => {
+    if (!hearts.open) return;
+    creditNap();
+    drawRest();
+  });
+  nest.addEventListener("click", () => {
+    hearts.open = false;
+    hearts.querySelector("summary").focus({ preventScroll: true });
+    room.querySelector('[data-spot="bed"]').click();
+  });
+  snacks.addEventListener("click", () => {
+    hearts.open = false;
+    field.chooseSnack();
+  });
 
   function saveSupplies() {
     if (canStoreSupplies) {
@@ -449,7 +555,10 @@ document.addEventListener("DOMContentLoaded", () => {
     readSupplies();
     if (!napCreditAt) return;
     const minutes = Math.floor((Date.now() - napCreditAt) / 60000);
-    if (minutes < 1) return;
+    if (minutes < 1) {
+      if (hearts.open && !napProgress.hidden) napProgress.value = (Date.now() - napCreditAt) / 1000;
+      return;
+    }
     energy = Math.min(capacity, energy + minutes / 2);
     napCreditAt += minutes * 60000;
     saveSupplies();
@@ -519,7 +628,9 @@ document.addEventListener("DOMContentLoaded", () => {
     } finally {
       if (visit === currentVisit) {
         travelling = false;
+        watchScenery.hidden = room.dataset.activity !== "care";
         nearby.inert = false;
+        if (hearts.open) drawRest();
         scene.removeAttribute("aria-busy");
         nextStroll = performance.now() + 4400;
         if (!menu.hidden) drawShelf();
@@ -647,7 +758,9 @@ document.addEventListener("DOMContentLoaded", () => {
     drawSupplies();
     if (energy < 1) {
       showMessage(T("A berry or a nap will give the tanuki energy to play."));
-      room.querySelector('[data-spot="bed"]').focus();
+      hearts.open = true;
+      drawRest();
+      (snacks.hidden ? nest : snacks).focus({ preventScroll: true });
       return;
     }
     const round = setActivity("guess");
@@ -685,6 +798,20 @@ document.addEventListener("DOMContentLoaded", () => {
     leaves: "A patch of folded leaves", flowers: "A patch with white flowers", ripe: "A patch with red berries"
   };
 
+  function beginForage() {
+    readSupplies();
+    if (berries >= capacity) {
+      showMessage(T("You have three berries. Share one to make room."));
+      room.querySelector(".clearing__pouch summary").focus();
+      return;
+    }
+    setActivity("forage");
+    drawPatches(shuffled(Object.keys(forageLabels)));
+    sound.effect("leaf");
+    showMessage(T("Find the ripe berries among the leaves."));
+    patches.firstElementChild.focus({ preventScroll: true });
+  }
+
   function drawPatches(plants, missed = []) {
     for (const plant of plants) {
       const button = document.createElement("button");
@@ -708,12 +835,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     readSupplies();
     if (berries < capacity) {
+      pocketItem("berry", button);
       berries++;
+      collect("items", "berry");
       saveSupplies();
       leaveActivity(T("You tucked a ripe berry into your pouch."), animal);
     } else {
       drawSupplies();
-      leaveActivity(T("Your pouch is full. Offer the tanuki a berry."), animal);
+      leaveActivity(T("You have three berries. Share one to make room."), animal);
     }
   }
 
@@ -820,7 +949,7 @@ document.addEventListener("DOMContentLoaded", () => {
       else homeTrail = trail;
       await walkTo("meeting");
       face(false);
-      showMessage(T("The tanuki waves an old friend over."));
+      showMessage(T("Tanuki waves to {friend}.").replace("{friend}", T(guests[friend].name)));
       await playThrough("wave", progress => {
         if (progress > 0 && !world.guestProgress) sound.greet(friend);
         world.guestProgress = progress;
@@ -848,7 +977,7 @@ document.addEventListener("DOMContentLoaded", () => {
       await walkTo(homeTrail);
       actor.lastActive = performance.now();
       actor.play("idle");
-      if (postcard) showMessage(T("Your friend left a postcard in the bush."));
+      if (postcard) showMessage(T("A postcard from {friend} is waiting in the bush.").replace("{friend}", T(guests[postcard].name)));
       focus.focus({ preventScroll: true });
     });
   }
@@ -869,7 +998,7 @@ document.addEventListener("DOMContentLoaded", () => {
         items: items.map(id), missed: items.filter(b => b.disabled).map(id), hinted: hint.hidden,
         lang: document.documentElement.lang, messages: Array.from(messages.children, p => p.textContent),
         almanac: Array.from(almanac.querySelectorAll("select"), select => select.value),
-        codex: { items: [...codex.items], friends: [...codex.friends], thoughts: [...codex.thoughts], moods: [...codex.moods], postcards: [...codex.postcards], outings: [...codex.outings], stickers: { ...codex.stickers } }
+        codex: { items: [...codex.items], friends: [...codex.friends], thoughts: [...codex.thoughts], moods: [...codex.moods], postcards: [...codex.postcards], conversations: [...codex.conversations], picnics: [...codex.picnics], outings: [...codex.outings], stickers: { ...codex.stickers } }
       });
     });
   }
@@ -966,7 +1095,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (Object.hasOwn(outingMemories, id)) codex.outings.add(id);
       for (const id of Array.isArray(shelves.postcards) ? shelves.postcards : [])
         if (Object.hasOwn(guests, id)) codex.postcards.add(id);
-      for (const kind of ["items", "friends", "thoughts", "moods"])
+      for (const kind of ["items", "friends", "thoughts", "moods", "conversations", "picnics"])
         for (const id of Array.isArray(shelves[kind]) ? shelves[kind] : []) if (typeof id === "string") codex[kind].add(id);
       for (const [id, day] of Object.entries(shelves.stickers || {}))
         if (stickers.some(s => s.id === id) && /^\d{4}-\d\d-\d\d$/.test(day) && !codex.stickers[id]) codex.stickers[id] = day;
@@ -981,6 +1110,8 @@ document.addEventListener("DOMContentLoaded", () => {
     refreshAlbum();
     resume(saved);
     restoring = false;
+    watchScenery.hidden = travelling || room.dataset.activity !== "care";
+    if (menu.hidden && room.dataset.activity === "care") showArrival();
     room.querySelector(".clearing__supplies").inert = false;
     remember();
     dialog.querySelector(".clearing__controls").inert = !menu.hidden;
@@ -993,11 +1124,67 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // The paused menu: resume, the album, the almanac, the manual, and the only way out of the game.
   let hopAnimation;
+  function showArrival() {
+    const id = room.dataset.place;
+    arrival.querySelector("strong").textContent = T(places[id].name);
+    arrival.querySelector("small").textContent = world.forecast(id);
+    clearTimeout(arrivalTimeout);
+    arrival.hidden = false;
+    arrivalTimeout = setTimeout(() => { arrival.hidden = true; }, 4200);
+  }
+  let hideToolsTimer;
+  function revealWatchTools() {
+    if (watchTools.hidden) return;
+    room.removeAttribute("data-quiet");
+    clearTimeout(hideToolsTimer);
+    hideToolsTimer = setTimeout(() => {
+      if (watchTools.querySelector(":focus-visible")) return;
+      if (matchMedia("(hover: hover)").matches && watchTools.matches(":hover")) return;
+      room.setAttribute("data-quiet", "");
+    }, 4200);
+  }
+  function leaveScenery(focus = true) {
+    if (watchTools.hidden) return;
+    clearTimeout(hideToolsTimer);
+    world.finishWatching();
+    watchTools.hidden = true;
+    arrival.hidden = true;
+    room.removeAttribute("data-quiet");
+    room.removeAttribute("data-watching");
+    for (const el of behind) el.inert = false;
+    for (const el of scene.children) el.inert = false;
+    if (focus) menuButton.focus({ preventScroll: true });
+  }
+  function enterScenery() {
+    if (restoring || travelling || room.dataset.activity !== "care") return;
+    closeMenu(false);
+    // Keep the landscape draggable while the objects on the trail are out of play.
+    for (const el of behind) el.inert = el !== scene;
+    for (const el of scene.children) el.inert = true;
+    room.setAttribute("data-watching", "");
+    watchTools.hidden = false;
+    showControls.focus({ preventScroll: true });
+    showArrival();
+    revealWatchTools();
+  }
+  watchScenery.addEventListener("click", enterScenery);
+  showControls.addEventListener("click", () => leaveScenery());
+  watchSound.addEventListener("click", () => openMenu("sound", watchSound));
+  room.addEventListener("pointermove", event => {
+    if (event.pointerType === "mouse") revealWatchTools();
+  });
+  room.addEventListener("pointerdown", revealWatchTools);
+  document.addEventListener("keydown", revealWatchTools);
+  watchTools.addEventListener("focusin", revealWatchTools);
+  watchTools.addEventListener("pointerleave", revealWatchTools);
   function openMenu(page = currentPage, opener = menuButton) {
     if (!menu.hidden || !map.hidden || !dialog.open) return;
     sound.page();
     hopAnimation?.pause();
     actor.pause();
+    leaveScenery(false);
+    arrival.hidden = true;
+    watchScenery.hidden = restoring || travelling || room.dataset.activity !== "care";
     menuOpener = opener;
     for (const panel of headerPanels) panel.open = false;
     menu.hidden = false;
@@ -1016,7 +1203,11 @@ document.addEventListener("DOMContentLoaded", () => {
     for (const el of behind) el.inert = restoring && el.matches(".clearing__scene, .clearing__controls");
     actor.resume();
     hopAnimation?.play();
-    if (focus) { sound.page(); menuOpener.focus(); }
+    if (focus) {
+      sound.page();
+      if (menuOpener === watchSound) enterScenery();
+      else menuOpener.focus();
+    }
   }
   function showPage(page, destination, from) {
     pageScroll.set(currentPage, menuPages.scrollTop);
@@ -1091,6 +1282,7 @@ document.addEventListener("DOMContentLoaded", () => {
     journey(async () => {
       if (markedRoute === id) markedRoute = null;
       field.moveTo(id);
+      showArrival();
       homeTrail = 0;
       showMessage(T("The path opens onto {place}.").replace("{place}", T(places[id].name)));
       await walkTo(homeTrail);
@@ -1121,6 +1313,7 @@ document.addEventListener("DOMContentLoaded", () => {
       shelf: currentShelf, group: findGroup.value, discovered: discoveredOnly.checked,
       key: tile.dataset.key, label: card ? T("Postcards") : tile.textContent.trim(),
       action: button.hasAttribute("data-read-card") ? "[data-read-card]" : "[data-guide-destination]",
+      notesOpen: !!card?.querySelector(".clearing__visit-notes")?.open,
       scroll: menuPages.scrollTop
     });
     updateAlbumBack();
@@ -1135,6 +1328,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const tile = shelf.querySelector(`[data-key="${last.key}"]`);
     if (tile) {
       const card = tile.matches(".clearing__postcard");
+      if (last.notesOpen && card) tile.querySelector(".clearing__visit-notes").open = true;
       if (!card) showAlbumDetail(tile);
       ((card ? tile : entry).querySelector(last.action) || tile).focus({ preventScroll: true });
     }
@@ -1191,6 +1385,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const id = button.dataset.replay;
       closeMenu(false);
       whenAwake(async () => {
+        if (actor.wornForm === id) {
+          actor.wornForm = null;
+          actor.lastActive = performance.now();
+          actor.play(reducedMotion.matches ? "idle" : "outof");
+          sound.effect("disguise");
+          field.activity("care");
+          showMessage(T("The tanuki peeks out of the grass."));
+          animal.focus({ preventScroll: true });
+          return;
+        }
         const round = setActivity("replay");
         target = id;
         if (!actor.data && !await loadDisguises(round)) return;
@@ -1242,7 +1446,7 @@ document.addEventListener("DOMContentLoaded", () => {
     leaveActivity(T("The tanuki peeks out of the grass."), activity === "replay" ? menuButton : animal);
   });
   scene.addEventListener("click", event => {
-    if (event.target !== scene || !event.detail) return;
+    if (!watchTools.hidden || event.target !== scene || !event.detail) return;
     const body = animal.getBoundingClientRect();
     if (event.clientY >= body.top + body.height * .56) stroll(event.clientX > body.left + body.width / 2, true);
   });
@@ -1316,10 +1520,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const mode = room.dataset.activity;
     if (mode === "care" && field.offer()) return;
     if (sleeping) return rest();
-    if (actor.wornForm === "robot") {
+    if (actor.wornForm && !stroked) {
       actor.lastActive = performance.now();
       sound.effect("tap");
-      field.costume("robot", mode);
+      field.costume(actor.wornForm, mode);
     } else if (!event.detail || (!stroked && onHead(event))) pet();
     else if (!stroked && mode === "care") hop();
   });
@@ -1329,13 +1533,14 @@ document.addEventListener("DOMContentLoaded", () => {
     for (const panel of headerPanels) {
       if (panel.open && !panel.contains(event.target)) panel.open = false;
     }
-  });
+  }, true);
   // Escape never ends the game: it closes what is open, steps back, or pauses. Quit is in the menu.
   function dismissActivity(event) {
     if (!event.cancelable) return;
     event.preventDefault();
     const panel = headerPanels.find(item => item.open);
-    if (panel) {
+    if (!watchTools.hidden) leaveScenery();
+    else if (panel) {
       panel.open = false;
       panel.querySelector("summary").focus();
     } else if (!map.hidden) closeMap();
@@ -1356,6 +1561,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.key === "/") event.stopPropagation();
   });
   dialog.addEventListener("close", () => {
+    leaveScenery(false);
+    clearTimeout(arrivalTimeout);
+    arrival.hidden = true;
     ++visit;
     ++turn;
     clearInterval(watch);

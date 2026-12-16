@@ -9,9 +9,15 @@ window.RaskellClearingAudio = function (dialog) {
   let saved;
   try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
   toggle.checked = saved?.enabled === true;
+  function showLevel(slider) {
+    const text = slider.value + "%";
+    slider.nextElementSibling.textContent = text;
+    slider.setAttribute("aria-valuetext", text);
+  }
   volumes.forEach((slider, i) => {
     const value = saved?.levels?.[i];
     slider.value = Number.isInteger(value) && value >= 0 && value <= 100 ? value : [62, 65, 55][i];
+    showLevel(slider);
   });
   function remember() {
     try { localStorage.setItem(key, JSON.stringify({ enabled: toggle.checked, levels: volumes.map(s => s.valueAsNumber) })); } catch {}
@@ -366,7 +372,7 @@ window.RaskellClearingAudio = function (dialog) {
     controls();
   });
   panel.addEventListener("input", event => {
-    if (event.target.matches("[data-volume]")) { updateMix(); remember(); }
+    if (event.target.matches("[data-volume]")) { showLevel(event.target); updateMix(); remember(); }
   });
   startButton.addEventListener("click", start);
   function unlock(event) {
