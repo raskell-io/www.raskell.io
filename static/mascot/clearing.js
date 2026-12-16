@@ -42,7 +42,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const discoveredOnly = albumFilter.querySelector("input");
   const menuPages = menu.querySelector(".clearing__menu-pages");
   const pageScroll = new Map();
+  const albumTrail = [];
+  const albumBack = menu.querySelector("[data-album-back]");
   let currentPage = "album";
+  const findGroup = menu.querySelector("[data-find-group]");
   const entry = menu.querySelector(".clearing__entry");
   const headerPanels = Array.from(room.querySelectorAll(".clearing__header details"));
   const nearby = room.querySelector(".clearing__nearby");
@@ -270,6 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (name !== currentShelf) menuPages.scrollTop = 0;
     currentShelf = name;
     albumFilter.hidden = name === "postcards";
+    findGroup.parentElement.hidden = name !== "finds";
     const focused = shelf.contains(document.activeElement) ? document.activeElement.dataset.key : null;
     for (const tab of shelfTabs) {
       const [have, all] = totals[tab.dataset.shelf]();
@@ -278,6 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tab.querySelector("small").textContent = have + "/" + all;
     }
     shelf.dataset.shelf = name;
+    shelf.setAttribute("aria-labelledby", "clearing-tab-" + name);
     shelf.replaceChildren();
     entry.textContent = "";
     const busy = travelling || ["guess", "forage", "visit"].includes(room.dataset.activity);
@@ -353,14 +358,28 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } else if (name === "finds") {
       shelfNote.textContent = T("Picnics, ferry crossings and other things you did together.");
-      shelf.append(heading(T("Outing memories")), list(Object.entries(outingMemories).map(([id, [name, image]]) =>
+      const group = findGroup.value;
+      if (group === "all" || group === "outings") shelf.append(heading(T("Outing memories")), list(Object.entries(outingMemories).map(([id, [name, image]]) =>
         slot(codex.outings.has(id), T(name), codex.outings.has(id) ? T(name) : T("Something to discover along the footpaths."), icon(image), { key: "outing-" + id }))));
-      shelf.append(heading(T("Pouch finds")), list(Object.entries(itemNames).map(([id, label]) =>
-        slot(codex.items.has(id), T(label), codex.items.has(id) ? T(label) : T("Something to pick up in the clearing."), icon(id), { key: id }))));
-      shelf.append(heading(T("Friends")), list(Object.entries(guests).map(([id, guest]) => {
-        const picture = friendPortrait(id);
-        return slot(codex.friends.has(id), T(guest.name), codex.friends.has(id) ? T(guest.hello) : T("Someone who lives beyond the rustling bush."), picture, { key: id });
-      })));
+      if (group === "all" || group === "items") {
+        const items = Object.entries(itemNames).map(([id, label]) => {
+          const known = codex.items.has(id);
+          const detail = known ? label : "Something to pick up in the clearing.";
+          return slot(known, T(label), T(detail), icon(id), { key: id, origin: known ? field.catalogue.origins[id] || "" : "" });
+        });
+        shelf.append(heading(T("Pouch finds")), list(items));
+      }
+      if (group === "all" || group === "friends") {
+        const friends = Object.entries(guests).map(([id, guest]) => {
+          const known = codex.friends.has(id);
+          const detail = known ? guest.hello : "Someone who lives beyond the rustling bush.";
+          const origin = known && Object.keys(places).find(place => places[place].locals.includes(id));
+          return slot(known, T(guest.name), T(detail), friendPortrait(id), {
+            key: id, origin: origin || "", postcard: known && codex.postcards.has(id) ? id : ""
+          });
+        });
+        shelf.append(heading(T("Friends")), list(friends));
+      }
     } else {
       shelfNote.textContent = T("How the tanuki felt, and what it said.");
       shelf.append(heading(T("Moods")), list(Object.entries(moods).map(([id, label]) =>
@@ -990,6 +1009,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function closeMenu(focus = true) {
     if (menu.hidden) return;
+    clearAlbumTrail();
     menu.hidden = true;
     room.removeAttribute("data-menu");
     menuButton.setAttribute("aria-expanded", "false");
@@ -1084,6 +1104,66 @@ document.addEventListener("DOMContentLoaded", () => {
   almanac.querySelector("[data-now]").addEventListener("click", () => { sound.page(); remember(); notice(); });
   room.querySelector(".clearing__pouch summary").addEventListener("click", () => sound.effect("pouch"));
   menuButton.addEventListener("click", () => openMenu());
+  function updateAlbumBack() {
+    const last = albumTrail.at(-1);
+    albumBack.hidden = !last;
+    albumBack.textContent = last ? T("Back to {place}").replace("{place}", last.label) : "";
+  }
+  function clearAlbumTrail() {
+    albumTrail.length = 0;
+    updateAlbumBack();
+  }
+  function rememberAlbumLink(button) {
+    const card = button.closest(".clearing__postcard");
+    const tile = card || shelf.querySelector('[aria-current="true"]');
+    if (!tile) return;
+    albumTrail.push({
+      shelf: currentShelf, group: findGroup.value, discovered: discoveredOnly.checked,
+      key: tile.dataset.key, label: card ? T("Postcards") : tile.textContent.trim(),
+      action: button.hasAttribute("data-read-card") ? "[data-read-card]" : "[data-guide-destination]",
+      scroll: menuPages.scrollTop
+    });
+    updateAlbumBack();
+  }
+  function returnToAlbumLink() {
+    const last = albumTrail.pop();
+    updateAlbumBack();
+    currentShelf = last.shelf;
+    findGroup.value = last.group;
+    discoveredOnly.checked = last.discovered;
+    showPage("album");
+    const tile = shelf.querySelector(`[data-key="${last.key}"]`);
+    if (tile) {
+      const card = tile.matches(".clearing__postcard");
+      if (!card) showAlbumDetail(tile);
+      ((card ? tile : entry).querySelector(last.action) || tile).focus({ preventScroll: true });
+    }
+    menuPages.scrollTop = last.scroll;
+  }
+  function showAlbumDetail(button) {
+    shelf.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
+    button.setAttribute("aria-current", "true");
+    entry.textContent = button.dataset.detail;
+    const { origin, postcard } = button.dataset;
+    if (!origin && !postcard) return;
+    const actions = document.createElement("div");
+    if (origin) {
+      const guide = document.createElement("button");
+      guide.type = "button";
+      guide.dataset.guideDestination = origin;
+      guide.textContent = T("View {place} in Footpaths").replace("{place}", T(places[origin].name));
+      actions.append(guide);
+    }
+    if (postcard) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.dataset.readCard = postcard;
+      card.textContent = T("Read postcard");
+      actions.append(card);
+    }
+    entry.append(actions);
+  }
+  findGroup.addEventListener("change", () => { sound.page(); drawShelf(); });
   discoveredOnly.addEventListener("change", () => { sound.page(); drawShelf(); });
   menu.addEventListener("click", event => {
     if (event.target.closest(".footpath-guide summary, [data-route-step], [data-mark-route], [data-detail], [data-shelf], .clearing__menu-nav button, [data-guide-destination]")) sound.page();
@@ -1094,6 +1174,7 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (button.hasAttribute("data-quit")) dialog.close();
     else if (button.dataset.routeStep) showPage("paths", button.dataset.routeStep, button.closest("details").dataset.route);
     else if (button.dataset.guideDestination) {
+      if (currentPage === "album") rememberAlbumLink(button);
       const previous = button.closest("details")?.dataset.route;
       showPage("paths", button.dataset.guideDestination);
       if (previous) guide.querySelector('details[open] [data-route-step="' + previous + '"]')?.focus();
@@ -1103,8 +1184,9 @@ document.addEventListener("DOMContentLoaded", () => {
       foldout.mark(button.closest(".footpath-guide"), markedRoute);
       remember();
     }
-    else if (button.dataset.page && button.closest(".clearing__menu-nav")) showPage(button.dataset.page);
-    else if (button.dataset.shelf) { drawShelf(button.dataset.shelf); button.focus(); }
+    else if (button === albumBack) returnToAlbumLink();
+    else if (button.dataset.page && button.closest(".clearing__menu-nav")) { clearAlbumTrail(); showPage(button.dataset.page); }
+    else if (button.dataset.shelf) { clearAlbumTrail(); drawShelf(button.dataset.shelf); button.focus(); }
     else if (button.dataset.replay && !button.disabled) {
       const id = button.dataset.replay;
       closeMenu(false);
@@ -1117,19 +1199,29 @@ document.addEventListener("DOMContentLoaded", () => {
         showMessage(T(forms[id][1]));
         animal.focus();
       });
-    } else if (button.dataset.detail) entry.textContent = button.dataset.detail;
+    } else if (button.dataset.readCard) {
+      sound.page();
+      rememberAlbumLink(button);
+      drawShelf("postcards");
+      shelf.querySelector('[data-key="' + button.dataset.readCard + '"]').focus();
+    } else if (button.dataset.detail) {
+      showAlbumDetail(button);
+      if (!event.detail) entry.querySelector("button")?.focus();
+    }
   });
   menu.addEventListener("focusin", event => {
-    const detail = event.target.closest?.("[data-detail]")?.dataset.detail;
-    if (detail) entry.textContent = detail;
+    const button = event.target.closest?.("[data-detail]");
+    if (button) showAlbumDetail(button);
   });
   // Arrow keys move between the album's shelves, as in any tab list.
   menu.querySelector(".clearing__shelves").addEventListener("keydown", event => {
     const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[event.key];
-    if (!step) return;
+    if (!step && !["Home", "End"].includes(event.key)) return;
     event.preventDefault();
     const i = shelfTabs.findIndex(tab => tab.dataset.shelf === currentShelf);
-    const next = shelfTabs[(i + step + shelfTabs.length) % shelfTabs.length];
+    const index = event.key === "Home" ? 0 : event.key === "End" ? shelfTabs.length - 1 : (i + step + shelfTabs.length) % shelfTabs.length;
+    const next = shelfTabs[index];
+    clearAlbumTrail();
     sound.page();
     drawShelf(next.dataset.shelf);
     next.focus();

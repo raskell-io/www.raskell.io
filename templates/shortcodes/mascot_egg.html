@@ -96,6 +96,7 @@
         </header>
         <nav class="clearing__menu-nav" aria-label="{{ i18n::t(text="Menu", lang=locale, config=config) }}">
           <button type="button" data-resume>{{ i18n::t(text="Resume", lang=locale, config=config) }}</button>
+          <button type="button" data-album-back hidden></button>
           <button type="button" data-page="album" aria-controls="clearing-page-album">{{ i18n::t(text="Album", lang=locale, config=config) }}</button>
           <button type="button" data-page="paths" aria-controls="clearing-page-paths">{{ i18n::t(text="Footpaths", lang=locale, config=config) }}</button>
           <button type="button" data-page="almanac" aria-controls="clearing-page-almanac">{{ i18n::t(text="Almanac", lang=locale, config=config) }}</button>
@@ -112,12 +113,20 @@
           <section class="clearing__page clearing__codex" id="clearing-page-album" data-page="album" aria-labelledby="clearing-album-title">
             <h4 id="clearing-album-title" class="clearing__sr">{{ i18n::t(text="Album", lang=locale, config=config) }}</h4>
             <div class="clearing__shelves" role="tablist" aria-label="{{ i18n::t(text="Album", lang=locale, config=config) }}">
-              {% for shelf in ["Disguises", "Stickers", "Finds", "Thoughts", "Postcards"] %}<button type="button" role="tab" data-shelf="{{ shelf | lower }}" aria-selected="false">{{ i18n::t(text=shelf, lang=locale, config=config) }}<small></small></button>{% endfor %}
+              {% for shelf in ["Disguises", "Stickers", "Finds", "Thoughts", "Postcards"] %}<button type="button" role="tab" id="clearing-tab-{{ shelf | lower }}" aria-controls="clearing-album-shelf" data-shelf="{{ shelf | lower }}" aria-selected="false">{{ i18n::t(text=shelf, lang=locale, config=config) }}<small></small></button>{% endfor %}
             </div>
             <p class="clearing__shelf-note"></p>
+            <label class="clearing__find-group" hidden>{{ i18n::t(text="Show finds", lang=locale, config=config) }}
+              <select data-find-group>
+                <option value="all">{{ i18n::t(text="All finds", lang=locale, config=config) }}</option>
+                <option value="outings">{{ i18n::t(text="Outing memories", lang=locale, config=config) }}</option>
+                <option value="items">{{ i18n::t(text="Pouch finds", lang=locale, config=config) }}</option>
+                <option value="friends">{{ i18n::t(text="Friends", lang=locale, config=config) }}</option>
+              </select>
+            </label>
             <label class="clearing__album-filter"><input type="checkbox" autocomplete="off"> {{ i18n::t(text="Discovered only", lang=locale, config=config) }}</label>
-            <div class="clearing__shelf" role="tabpanel"></div>
-            <p class="clearing__entry" aria-live="polite"></p>
+            <div class="clearing__shelf" id="clearing-album-shelf" role="tabpanel"></div>
+            <div class="clearing__entry" aria-live="polite"></div>
           </section>
           <section class="clearing__page clearing__almanac" id="clearing-page-almanac" data-page="almanac" aria-labelledby="clearing-almanac-title" hidden>
             <h4 id="clearing-almanac-title">{{ i18n::t(text="Almanac", lang=locale, config=config) }}</h4>
