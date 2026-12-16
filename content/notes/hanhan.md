@@ -2,7 +2,6 @@
 title = "Hanhan: one script, read in every language"
 date = 2026-12-16
 description = "A crazy idea: Chinese characters for meaning, Hangul above them for sound, and each reader pronouncing the same text in their own language."
-draft = true
 
 [taxonomies]
 tags = ["constructed-languages", "writing-systems", "languages", "linguistics", "china", "semiotics"]
