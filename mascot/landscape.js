@@ -138,12 +138,15 @@ window.RaskellLandscape = function (room) {
         width: Math.max(44, w * camera.pixel) + "px", height: Math.max(44, h * camera.pixel) + "px" });
     });
   }
-  stage.addEventListener("focusin", event => {
-    const i = [spots.scenery, spots.counter].indexOf(event.target);
-    if (i < 0 || !camera?.travel || !event.target.matches(":focus-visible")) return;
+  this.revealSpot = el => {
+    const i = [spots.scenery, spots.counter].indexOf(el);
+    if (i < 0 || !camera?.travel) return;
     const x = camera.originX + scenery.layout(place)[i][0] * camera.pixel - camera.left;
     const onScreen = x - (viewpoint ?? camera.home) * camera.travel;
     if (onScreen < 22 || onScreen > camera.width - 22) turnTo((x - camera.width / 2) / camera.travel);
+  };
+  stage.addEventListener("focusin", event => {
+    if (event.target.matches(":focus-visible")) this.revealSpot(event.target);
   });
   function turnTo(fraction) {
     viewpoint = Math.max(0, Math.min(1, fraction));

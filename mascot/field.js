@@ -4,6 +4,7 @@ window.RaskellField = function (room, game) {
   const habitat = room.querySelector(".clearing__habitat");
   const animal = room.querySelector(".clearing__animal");
   const pouch = room.querySelector(".clearing__pouch");
+  const nearby = room.querySelector(".clearing__nearby");
   const slots = pouch.querySelector(".clearing__slots");
   const stock = pouch.querySelector(".clearing__stock");
   const heldIcon = pouch.querySelector(".clearing__held");
@@ -13,6 +14,30 @@ window.RaskellField = function (room, game) {
   const replies = chat.querySelector(".clearing__replies");
   const spots = Object.fromEntries(Array.from(habitat.children, el => [el.dataset.spot, el]));
   const { places, foods, discoveries } = window.RaskellTrails;
+  const nearbyActions = nearby.querySelector("[data-nearby-actions]");
+  for (const key of ["fruit", "leaf", "bush", "scenery", "counter", "landmark", "bed", "sign"]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.nearby = key;
+    nearbyActions.append(button);
+  }
+  function updateNearby() {
+    nearby.querySelector("strong").textContent = T(places[state.place].name);
+    for (const button of nearbyActions.children) {
+      const spot = spots[button.dataset.nearby];
+      button.hidden = spot.hidden;
+      if (!spot.hidden) button.textContent = spot.dataset.label;
+    }
+  }
+  nearbyActions.addEventListener("click", event => {
+    const key = event.target.closest("[data-nearby]")?.dataset.nearby;
+    if (!key || spots[key].hidden || habitat.hidden || game.busy()) return;
+    nearby.open = false;
+    const opener = nearby.querySelector("summary");
+    opener.focus({ preventScroll: true });
+    game.revealSpot(spots[key]);
+    activateSpot(key, opener);
+  });
   const names = {
     berry: "Berry", plum: "Plum", persimmon: "Persimmon", yuzu: "Yuzu",
     apple: "Apple", pear: "Pear", chestnut: "Chestnut", bamboo: "Bamboo shoot", mushroom: "Forest mushroom",
@@ -474,6 +499,7 @@ window.RaskellField = function (room, game) {
     room.toggleAttribute("data-local-memory", game.hasOuting(state.place));
     room.toggleAttribute("data-sea-glass", game.hasOuting("glass"));
     room.toggleAttribute("data-crow-straw", game.hasOuting("tracks"));
+    updateNearby();
   }
   function foodInSeason() {
     const { season, weather, dark } = game.conditions();
@@ -515,7 +541,7 @@ window.RaskellField = function (room, game) {
     if (game.busy() || !["care","guess","replay"].includes(mode) || speech.contains(document.activeElement) || readingBubble()) return;
     if (!speech.hidden && now >= speechUntil) speech.hidden = true;
     if (mode === "care" && !held && speech.hidden) game.wander();
-    if (now >= nextThought && !held && !room.querySelector("details[open]") && !room.hasAttribute("data-menu") && !room.hasAttribute("data-resting")) {
+    if (now >= nextThought && !held && !pouch.open && !nearby.open && !room.hasAttribute("data-menu") && !room.hasAttribute("data-resting")) {
       const form = game.currentForm();
       if (form) costume(form, mode);
       else if (mode === "care") muse();
@@ -542,14 +568,14 @@ window.RaskellField = function (room, game) {
     animal.focus({ preventScroll: true });
   }
 
-  function inspectLandmark() {
+  function inspectLandmark(opener) {
     const keepsake = (id, line) => { game.collect("outings", id); message(T(line)); };
     const feature = places[state.place].feature;
     if (feature) {
       const returning = game.hasOuting(state.place);
       keepsake(state.place, returning ? feature.again : feature.first);
       game.inspectPlace(state.place);
-      if (state.place === "bus" && returning) game.openPaths(spots.landmark);
+      if (state.place === "bus" && returning) game.openPaths(spots.landmark, opener);
     } else if (state.place === "home") {
       game.inspectPlace("home");
       if (game.hasOuting("tracks")) message(T("The crow left the nest warm and dry."));
@@ -616,7 +642,7 @@ window.RaskellField = function (room, game) {
     drawField();
     remember();
   }
-  function encounter() {
+  function encounter(opener) {
     game.effect("bush");
     game.shakeBush();
     if (state.postcard) {
@@ -624,7 +650,7 @@ window.RaskellField = function (room, game) {
       state.postcard = null;
       game.collect("postcards", sender);
       drawField();
-      game.readPostcard(sender, spots.bush);
+      game.readPostcard(sender, opener);
       return;
     }
     if (Date.now() < state.bushAt) {
@@ -651,12 +677,13 @@ window.RaskellField = function (room, game) {
     const first = open[0], rest = open.slice(1);
     return [first, rest[between(0, rest.length - 1)]];
   }
-  function replyButton(label, value) {
+  function replyButton(label, value, parent = replies) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = T(label);
     button.dataset.reply = value;
-    replies.append(button);
+    parent.append(button);
+    return button;
   }
   function paintVisit() {
     const { friend, last, reply } = state.visit;
@@ -681,8 +708,20 @@ window.RaskellField = function (room, game) {
     chat.querySelector(".clearing__dialogue").textContent = T(specials[visit.show] || (reply === null ? greeting : guest.topics[reply][1]));
     replies.replaceChildren();
     if (visit.show === "menu") {
-      for (const id of Object.keys(tastes)) if (count(id))
-        replyButton(T("Share {item}").replace("{item}", T(names[id])), "eat-" + id);
+      const foods = document.createElement("div");
+      foods.className = "clearing__picnic-foods";
+      foods.setAttribute("role", "group");
+      foods.setAttribute("aria-label", T("Choose a snack to put on the leaf."));
+      replies.append(foods);
+      for (const id of Object.keys(tastes)) if (count(id)) {
+        const choice = replyButton(names[id], "eat-" + id, foods);
+        choice.setAttribute("aria-label", T("Share {item}").replace("{item}", T(names[id])));
+        const icon = document.createElement("i");
+        icon.className = "field-icon";
+        icon.dataset.icon = id;
+        icon.setAttribute("aria-hidden", "true");
+        choice.prepend(icon);
+      }
       replyButton("Fold the picnic leaf", "fold");
     } else {
       if (reply === null) for (const index of visit.offer) replyButton(guest.topics[index][0], index);
@@ -735,7 +774,7 @@ window.RaskellField = function (room, game) {
         game.collect("outings", "picnic");
       } else return;
       game.effect(choice === "button" ? "button" : choice.startsWith("eat-") ? "bite" : "leaf");
-      drawPouch(); paintVisit(); replies.firstElementChild.focus(); remember();
+      drawPouch(); paintVisit(); replies.querySelector("button").focus(); remember();
       return;
     }
     const index = Number(choice);
@@ -757,15 +796,18 @@ window.RaskellField = function (room, game) {
     remember();
   });
 
-  habitat.addEventListener("click", event => {
-    const slot = event.target.closest("[data-spot]")?.dataset.spot;
+  function activateSpot(slot, opener) {
     if (!slot || game.busy() || room.dataset.activity !== "care") return;
-    if (slot === "sign") game.openPaths(spots.sign);
+    if (slot === "sign") game.openPaths(spots.sign, opener);
     else if (slot === "scenery" || slot === "counter") touchScenery(slot);
-    else if (slot === "landmark") inspectLandmark();
-    else if (slot === "bush") encounter();
+    else if (slot === "landmark") inspectLandmark(opener);
+    else if (slot === "bush") encounter(opener);
     else if (slot === "bed") { held = null; game.rest(); drawField(); }
     else pick(slot);
+  }
+  habitat.addEventListener("click", event => {
+    const spot = event.target.closest("[data-spot]");
+    if (spot) activateSpot(spot.dataset.spot, spot);
   });
   habitat.addEventListener("keydown", event => {
     if (event.target.matches("[data-spot]") && ["Enter"," "].includes(event.key)) {
@@ -814,8 +856,13 @@ window.RaskellField = function (room, game) {
   this.react = say;
   this.leaveVisit = leaveVisit;
   this.draw = drawPouch;
-  this.resting = value => describe(spots.bed, T(value ? "Wake up" : "Rest in the straw nest"));
+  this.resting = value => {
+    describe(spots.bed, T(value ? "Wake up" : "Rest in the straw nest"));
+    updateNearby();
+  };
   this.activity = mode => {
+    nearby.hidden = mode !== "care";
+    if (nearby.hidden) nearby.open = false;
     habitat.hidden = mode !== "care";
     speech.hidden = true;
     if (mode !== "care") held = null;
