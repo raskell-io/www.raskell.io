@@ -5,7 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/agents/
 graph_id: t:agents
 broader: [ai-platforms]
-narrower: [agent-experience, agent-factory, agent-harness, agent-identity, agent-protocols, context-engineering, evaluation, meta-factory]
+narrower: [agent-experience, agent-factory, agent-harness, agent-identity, agent-protocols, context-engineering, evaluation, meta-factory, pixel-guild]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -28,6 +28,7 @@ LLM agents as software: the loop, tools, context, memory, sandboxes, and the pla
 - [Context engineering](https://raskell.io/tags/context-engineering.md): Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.
 - [Evaluation](https://raskell.io/tags/evaluation.md): Measuring whether an AI system does the right thing: golden sets, structural checks, LLM-as-judge, and regression suites.
 - [Meta-factory](https://raskell.io/tags/meta-factory.md): A loop in which agents explore, write down what works as a workflow, a deterministic engine runs it, and agents repair or retire it when the world changes: exploration hardening into procedure, at every scale.
+- [Pixel Guild](https://raskell.io/tags/pixel-guild.md): A look drawn as a 1990s 16-bit role-playing game: small white robots working as apprentices in an old human institution, a switchboard, a post office, a guild hall, while an elder keeps the ledger. New machines moving into old patterns, kept warm. The look of several heroes on this site.
 
 ## Articles
 
@@ -58,6 +59,7 @@ LLM agents as software: the loop, tools, context, memory, sandboxes, and the pla
 ## Notes
 
 - [The tanuki in the corner](https://raskell.io/notes/the-tanuki-in-the-corner.md) (2026-12-16): How the raskell tanuki went from a favicon to a companion that knows every page here and helps you find your way, with no model inside, yet.
+- [Pixel Guild](https://raskell.io/notes/pixel-guild.md) (2026-12-16): The look of my agent heroes, named: small white robots at work as apprentices in an old human institution, drawn like a 1990s 16-bit role-playing game.
 - [The zookeeper](https://raskell.io/notes/the-zookeeper.md) (2026-12-01): In 2026 my job became keeping a zoo of Claude Code and Codex sessions, at work and at home. I like it more than I expected.
 - [The perfect employee has nothing to lose](https://raskell.io/notes/the-perfect-employee-has-nothing-to-lose.md) (2026-11-21): Taleb says firms hire employees because employees have a reputation to protect. An AI agent has none, so its owner carries all of it.
 - [The most intolerant wins](https://raskell.io/notes/the-most-intolerant-wins.md) (2026-11-21): Taleb's minority rule: a strict few win when the flexible many do not mind. It is how formats, standards, and this site's files for agents spread.

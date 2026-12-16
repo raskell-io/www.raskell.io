@@ -25,5 +25,7 @@ Letters set for reading: typefaces and their history, type design, and how a pag
 
 ## Notes
 
+- [The Basel school](https://raskell.io/notes/the-basel-school.md) (2026-12-16): Order, contrast, and the break: three lessons from the Basel School of Design, and where each of them shows on this site.
+- [Seijaku](https://raskell.io/notes/seijaku.md) (2026-12-16): Why this site is called calm in Japanese, why every picture here wears the same three colours, and why its own colours come back only when you ask.
 - [About Art and Skill](https://raskell.io/notes/about-art-and-skill.md) (2026-12-12): I was raised to become an artist and became a computer person instead. The talent turned into design, and art is still what I think humans are for.
 - [Typefaces I build with](https://raskell.io/notes/typefaces-i-build-with.md) (2026-12-11): The typefaces raskell.io and my projects are set in, each shown in itself: Geist, Computer Modern, IBM Plex Mono, and the rest, and why I chose them.

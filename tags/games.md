@@ -5,7 +5,7 @@ topic_kind: domain
 url: https://raskell.io/tags/games/
 graph_id: t:games
 broader: [culture]
-narrower: [chess, game-ai, game-design, go-game, goat, shogi, starcraft, world-engines]
+narrower: [chess, game-ai, game-design, go-game, goat, pixel-guild, shogi, starcraft, world-engines]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -25,6 +25,7 @@ Games made with care: tactics, fishing, and the engines and fantasy consoles the
 - [Game design](https://raskell.io/tags/game-design.md): Making games: rules that are fun to play, worlds that reward attention, and games that model something larger than themselves.
 - [Go](https://raskell.io/tags/go-game.md): The board game whose positions resisted hand-written evaluation until AlphaGo, and the clearest case for learned intuition guiding search.
 - [GOAT](https://raskell.io/tags/goat.md): The greatest of all time: my personal charts of the games and films I rate above all others.
+- [Pixel Guild](https://raskell.io/tags/pixel-guild.md): A look drawn as a 1990s 16-bit role-playing game: small white robots working as apprentices in an old human institution, a switchboard, a post office, a guild hall, while an elder keeps the ledger. New machines moving into old patterns, kept warm. The look of several heroes on this site.
 - [Shogi](https://raskell.io/tags/shogi.md): Japanese chess, where captured pieces return to the board, and where the NNUE networks now inside every strong chess engine were invented.
 - [StarCraft](https://raskell.io/tags/starcraft.md): The real-time strategy game, Brood War above all: hidden information, thousands of decisions a minute, and the next benchmark after board games.
 - [World engines](https://raskell.io/tags/world-engines.md): The software that runs a world: game and graphics engines, simulation loops, and the rules that decide what is true inside it.
@@ -38,6 +39,7 @@ Games made with care: tactics, fishing, and the engines and fantasy consoles the
 ## Notes
 
 - [The tanuki in the corner](https://raskell.io/notes/the-tanuki-in-the-corner.md) (2026-12-16): How the raskell tanuki went from a favicon to a companion that knows every page here and helps you find your way, with no model inside, yet.
+- [Pixel Guild](https://raskell.io/notes/pixel-guild.md) (2026-12-16): The look of my agent heroes, named: small white robots at work as apprentices in an old human institution, drawn like a 1990s 16-bit role-playing game.
 - [Soundscapes](https://raskell.io/notes/soundscapes.md) (2026-12-12): Ambient and game-inspired downtempo over a looping scene from a game or a distant place: the music I listen to most, and why it works on me.
 - [Blue water, white plastic](https://raskell.io/notes/blue-water-white-plastic.md) (2026-12-12): The internet names aesthetics. Mine are Y2K, Solarpunk, and Cyberparadism, and under them the sea and sky of the Dreamcast and GameCube.
 - [The traveller mode](https://raskell.io/notes/the-traveller-mode.md) (2026-12-07): Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.

@@ -33,6 +33,7 @@ Platforms that sell attention and optimise for engagement, what that does to the
 
 ## Notes
 
+- [Seijaku](https://raskell.io/notes/seijaku.md) (2026-12-16): Why this site is called calm in Japanese, why every picture here wears the same three colours, and why its own colours come back only when you ask.
 - [The charts AI Twitter ranks itself with](https://raskell.io/notes/the-charts-ai-twitter-ranks-itself-with.md) (2026-12-12): Aura charts and tier lists put the AI scene on invented scales. Why they travel, what they really measure, and what benchmarks share with them.
 
 ## Reading

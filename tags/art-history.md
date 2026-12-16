@@ -25,6 +25,7 @@ How people have made pictures, sculpture and buildings, from cave paintings to t
 
 ## Notes
 
+- [The Basel school](https://raskell.io/notes/the-basel-school.md) (2026-12-16): Order, contrast, and the break: three lessons from the Basel School of Design, and where each of them shows on this site.
 - [Shanshui Paradise](https://raskell.io/notes/shanshui-paradise.md) (2026-12-16): The look of several heroes on this site, named: a shan shui scroll in which calm white architecture sits beside the wild without replacing it.
 - [About Art and Skill](https://raskell.io/notes/about-art-and-skill.md) (2026-12-12): I was raised to become an artist and became a computer person instead. The talent turned into design, and art is still what I think humans are for.
 - [Basel, at home on the Rhine](https://raskell.io/notes/basel.md) (2026-12-11): The city I am from and still choose: the river, paper and print, silk and dye, the thinkers, the meetings that changed the world, and Termina.
