@@ -30,7 +30,7 @@ art = "images/what-i-do/edge.avif"
 deck = "정책, 인증, WAF, 관측 가능성이 어떻게 엣지로 옮겨 가고 있는지, 그리고 그것이 백엔드를 만드는 방식에 어떤 의미인지 다룹니다."
 items = [
   { path = "articles/edge-systems-are-the-new-backend.md", note = "인증, 정책, 추론, 비즈니스 로직이 엣지와 클라이언트로 옮겨 가고 있습니다. 전통적인 백엔드는 영속성 계층이 되어 가고 있습니다." },
-  { path = "articles/what-zentinel-is-really-optimizing-for.md", note = "주요 프록시는 모두 자기 시대의 산물이었습니다. Zentinel은 이 시대의 산물입니다. 안전성, 운영 용이성, 그리고 운영자가 잠을 잘 수 있는 것." },
+  { path = "articles/what-zentinel-is-really-optimizing-for.md", brand = "zentinel", note = "주요 프록시는 모두 자기 시대의 산물이었습니다. Zentinel은 이 시대의 산물입니다. 안전성, 운영 용이성, 그리고 운영자가 잠을 잘 수 있는 것." },
   { path = "articles/notes-from-rsac-2026.md", note = "RSA Conference에 세 번째로 갔고, 연사로는 처음이었습니다. 현장에서 본 것과 아직 소화하고 있는 것들입니다." },
 ]
 
@@ -52,7 +52,7 @@ items = [
   { path = "articles/learning-to-play.md", note = "체스 신동의 안내서, 오래된 게임 세 가지, 노트북 한 대. 게임 AI의 아이디어를 Rust로 다시 만들어 휴대전화 브라우저에서 돌리고, 측정합니다." },
   { project = "kishi" },
   { work = "reinforcement-learning-an-introduction", note = "자기 대국의 바탕이 되는 교과서입니다. 자기 대국에서 배우는 엔진이 실제로 무엇을 하는지 설명합니다." },
-  { work = "the-infinity-machine", note = "게임을 두는 프로그램과 AlphaGo에서 범용 지능 경쟁에 이르는 DeepMind의 길입니다." },
+  { path = "articles/win-everything-control-no-one.md", image = "review-win-everything-control-no-one.avif", note = "『The Infinity Machine』에 대한 제 서평입니다. 게임을 두는 프로그램과 AlphaGo에서 범용 지능 경쟁에 이르는 DeepMind의 길입니다." },
 ]
 
 [[extra.tracks]]
@@ -62,7 +62,7 @@ deck = "이야기와 게임이 그것과 함께 사는 사람들에게 무엇을
 items = [
   { path = "articles/i-stopped-consuming.md", note = "여가 시간에 여는 앱이 왜 제가 직접 만든 앱이 되었는지, 그리고 게임을 만드는 일이 왜 게임을 하는 것처럼 느껴지는지." },
   { path = "notes/the-traveller-mode.md", note = "《어쌔신 크리드 섀도우스》, 가쓰라강 가에서 보낸 하룻밤, 그리고 제가 더 하고 싶은 게임: 학자로서 찾아가는 게임." },
-  { path = "notes/goat-games.md", note = "제가 꼽은 역대 최고의 게임 스물다섯 편을 한 장의 차트로, Phantasy Star Online부터 Anno 1602까지." },
+  { path = "notes/goat-games.md", image = "start-here-goat-games.avif", note = "제가 꼽은 역대 최고의 게임 스물다섯 편을 한 장의 차트로, Phantasy Star Online부터 Anno 1602까지." },
   { work = "infinite-jest", note = "보는 사람을 죽일 만큼 재미있는 영화에 관한 월리스의 소설: 현실 도피를 끝까지 따라간 이야기." },
 ]
 

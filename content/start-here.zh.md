@@ -30,7 +30,7 @@ art = "images/what-i-do/edge.avif"
 deck = "策略、认证、WAF 和可观测性如何移向边缘，以及这对我们构建后端的方式意味着什么。"
 items = [
   { path = "articles/edge-systems-are-the-new-backend.md", note = "认证、策略、推理和业务逻辑正在移向边缘和客户端。传统的后端正在变成一个持久化层。" },
-  { path = "articles/what-zentinel-is-really-optimizing-for.md", note = "每一个主流代理都是它那个时代的产物。Zentinel 是这个时代的产物：安全、可运维性，以及运维人员能安心睡觉。" },
+  { path = "articles/what-zentinel-is-really-optimizing-for.md", brand = "zentinel", note = "每一个主流代理都是它那个时代的产物。Zentinel 是这个时代的产物：安全、可运维性，以及运维人员能安心睡觉。" },
   { path = "articles/notes-from-rsac-2026.md", note = "第三次参加 RSA Conference，第一次作为演讲者。我在会场上看到了什么，以及我还在消化的东西。" },
 ]
 
@@ -52,7 +52,7 @@ items = [
   { path = "articles/learning-to-play.md", note = "一本国际象棋神童的手册、三种古老的棋和一台笔记本电脑：用 Rust 重建游戏 AI 背后的思想，在手机浏览器里运行，并加以测量。" },
   { project = "kishi" },
   { work = "reinforcement-learning-an-introduction", note = "自我对弈背后的教科书：一个从自己的对局中学习的引擎，究竟在做什么。" },
-  { work = "the-infinity-machine", note = "DeepMind 的道路：从会下棋的程序和 AlphaGo，到通用智能的竞赛。" },
+  { path = "articles/win-everything-control-no-one.md", image = "review-win-everything-control-no-one.avif", note = "我对《The Infinity Machine》的书评：DeepMind 的道路，从会下棋的程序和 AlphaGo，到通用智能的竞赛。" },
 ]
 
 [[extra.tracks]]
@@ -62,7 +62,7 @@ deck = "故事和游戏对与之共同生活的人做了什么，我一再回去
 items = [
   { path = "articles/i-stopped-consuming.md", note = "为什么我空闲时打开的应用变成了我自己做的应用，以及为什么做一款游戏感觉就像在玩它。" },
   { path = "notes/the-traveller-mode.md", note = "《刺客信条：影》、桂川边的一个夜晚，以及我更想玩的那种游戏：以学者的身份去造访。" },
-  { path = "notes/goat-games.md", note = "我心目中最伟大的二十五款游戏，做成一张图表，从 Phantasy Star Online 到 Anno 1602。" },
+  { path = "notes/goat-games.md", image = "start-here-goat-games.avif", note = "我心目中最伟大的二十五款游戏，做成一张图表，从 Phantasy Star Online 到 Anno 1602。" },
   { work = "infinite-jest", note = "华莱士关于一部好看到致命的电影的小说：把逃避现实一路推到尽头。" },
 ]
 

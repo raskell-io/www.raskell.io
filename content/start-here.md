@@ -33,7 +33,7 @@ art = "images/what-i-do/edge.avif"
 items = [
   { path = "articles/edge-systems-are-the-new-backend.md", note = "Auth, policy, inference, and business logic are moving to the edge and the client. The traditional backend is becoming a persistence layer." },
   { path = "articles/a-blueprint-for-the-static-web.md" },
-  { path = "articles/what-zentinel-is-really-optimizing-for.md", note = "Every major proxy was a product of its time. Zentinel is a product of this one: safety, operability, and the operator's ability to sleep." },
+  { path = "articles/what-zentinel-is-really-optimizing-for.md", brand = "zentinel", note = "Every major proxy was a product of its time. Zentinel is a product of this one: safety, operability, and the operator's ability to sleep." },
   { path = "articles/notes-from-rsac-2026.md", note = "Third time at RSA Conference, first time as a speaker. What I saw on the floor and what I am still processing." },
 ]
 
@@ -67,9 +67,9 @@ art = "images/what-i-do/simulations.avif"
 items = [
   { path = "articles/learning-to-play.md" },
   { path = "articles/three-parts-and-no-brain.md" },
-  { project = "kishi", note = "The engines from the series, playing chess, shogi and Go in your browser, offline, from novice to full strength." },
+  { project = "kishi", image = "start-here-kishi.avif", note = "The engines from the series, playing chess, shogi and Go in your browser, offline, from novice to full strength." },
   { work = "reinforcement-learning-an-introduction", note = "The textbook behind self-play: what an engine that learns from its own games is actually doing." },
-  { work = "the-infinity-machine", note = "DeepMind's road from game-playing programs and AlphaGo to the race for general intelligence." },
+  { path = "articles/win-everything-control-no-one.md", image = "review-win-everything-control-no-one.avif", note = "My review of The Infinity Machine: DeepMind's road from game-playing programs and AlphaGo to the race for general intelligence." },
 ]
 
 [[extra.tracks]]
@@ -79,7 +79,7 @@ art = "images/what-i-do/stories.avif"
 items = [
   { path = "articles/i-stopped-consuming.md", note = "Why the apps I open in my free time became apps I built, and why making a game feels like playing one." },
   { path = "notes/the-traveller-mode.md", note = "Assassin's Creed Shadows, a night by the Katsura river, and the game I would rather play: one I visit as a scholar." },
-  { path = "notes/goat-games.md", note = "My twenty-five greatest games as one chart, from Phantasy Star Online to Anno 1602." },
+  { path = "notes/goat-games.md", image = "start-here-goat-games.avif", note = "My twenty-five greatest games as one chart, from Phantasy Star Online to Anno 1602." },
   { path = "notes/the-tanuki-in-the-corner.md", image = "tanuki-clearing-winter.avif" },
 ]
 
@@ -131,9 +131,9 @@ title = "The person behind it"
 deck = "Notes in which I describe myself rather than my work: the people, places, tools, and looks behind it. I keep them up to date."
 art = "images/what-i-do/local-first.avif"
 items = [
-  { path = "notes/people-who-shaped-how-i-think.md" },
+  { path = "notes/people-who-shaped-how-i-think.md", image = "start-here-people.avif" },
   { path = "notes/what-i-use.md", image = "what-i-use-ha-giang.avif" },
-  { path = "notes/where-i-feel-at-home.md" },
+  { path = "notes/where-i-feel-at-home.md", image = "start-here-where-i-feel-at-home.avif" },
   { path = "notes/blue-water-white-plastic.md", image = "bwwp-imac.avif" },
   { path = "notes/shanshui-paradise.md", image = "shanshui-paradise-archive.avif" },
 ]
