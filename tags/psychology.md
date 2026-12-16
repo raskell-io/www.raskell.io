@@ -36,6 +36,7 @@ How minds work and what people make of their lives: personality and types, the u
 
 ## Reading
 
+- [The Law of the Sublime](https://raskell.io/reading/#the-law-of-the-sublime) (Robert Greene, backlog)
 - [The Way of Zen](https://raskell.io/reading/#the-way-of-zen) (Alan Watts, read): Zen explained from its Indian and Chinese roots for readers raised in the West.
 - [Über das Mitleid](https://raskell.io/reading/#uber-das-mitleid) (Arthur Schopenhauer, read): Morality as compassion: the moral act begins where another's suffering becomes your own.
 - [Liebe](https://raskell.io/reading/#liebe) (Richard David Precht, read): Love examined through biology, brain research and philosophy, and why none of them alone explains it.

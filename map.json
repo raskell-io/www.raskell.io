@@ -2,12 +2,12 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-16T20:46:02+00:00",
+ "generated": "2026-12-16T20:54:04+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 787,
-  "links": 3755,
+  "nodes": 788,
+  "links": 3758,
   "kinds": {
    "article": 68,
    "note": 116,
@@ -17,14 +17,14 @@
    "series": 2,
    "category": 2,
    "project": 32,
-   "work": 183,
+   "work": 184,
    "author": 92,
    "photo": 19,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 2147,
+   "about": 2150,
    "broader": 341,
    "defined_in": 11,
    "first_used_in": 21,
@@ -2286,7 +2286,7 @@
    "description": "A named look and mood shared by a community: colours, materials, places, music, and the feeling they add up to, as the internet catalogues them, from Y2K and Frutiger Aero to Solarpunk.",
    "topic_kind": "concept",
    "pages": 4,
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "t:agent-experience",
@@ -3975,7 +3975,7 @@
    "description": "Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God.",
    "topic_kind": "domain",
    "pages": 7,
-   "degree": 48
+   "degree": 49
   },
   {
    "id": "t:philosophy-of-science",
@@ -4119,7 +4119,7 @@
    "description": "How minds work and what people make of their lives: personality and types, the unconscious and its symbols, meaning, order and chaos.",
    "topic_kind": "domain",
    "pages": 7,
-   "degree": 28
+   "degree": 29
   },
   {
    "id": "t:reinforcement-learning",
@@ -7393,6 +7393,18 @@
    "work_kind": "book",
    "year": 1978,
    "degree": 4
+  },
+  {
+   "id": "w:the-law-of-the-sublime",
+   "kind": "work",
+   "label": "The Law of the Sublime",
+   "url": "https://raskell.io/reading/#the-law-of-the-sublime",
+   "meta": "Book · Robert Greene · in the backlog",
+   "status": "backlog",
+   "author": "Robert Greene",
+   "work_kind": "book",
+   "year": 2026,
+   "degree": 3
   },
   {
    "id": "w:sicp",
@@ -26459,6 +26471,21 @@
   {
    "source": "w:micromotives-and-macrobehavior",
    "target": "t:cities",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-law-of-the-sublime",
+   "target": "t:psychology",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-law-of-the-sublime",
+   "target": "t:philosophy",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-law-of-the-sublime",
+   "target": "t:aesthetics",
    "rel": "about"
   },
   {

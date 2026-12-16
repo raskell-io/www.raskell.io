@@ -34,3 +34,7 @@ A named look and mood shared by a community: colours, materials, places, music, 
 - [Seijaku](https://raskell.io/notes/seijaku.md) (2026-12-16): Why this site is called calm in Japanese, why every picture here wears the same three colours, and why its own colours come back only when you ask.
 - [Pixel Guild](https://raskell.io/notes/pixel-guild.md) (2026-12-16): The look of my agent heroes, named: small white robots at work as apprentices in an old human institution, drawn like a 1990s 16-bit role-playing game.
 - [Soundscapes](https://raskell.io/notes/soundscapes.md) (2026-12-12): Ambient and game-inspired downtempo over a looping scene from a game or a distant place: the music I listen to most, and why it works on me.
+
+## Reading
+
+- [The Law of the Sublime](https://raskell.io/reading/#the-law-of-the-sublime) (Robert Greene, backlog)

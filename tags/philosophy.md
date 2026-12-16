@@ -46,6 +46,7 @@ Questions about knowledge, mind, morality, and belief, from how science knows th
 - [Das Glasperlenspiel](https://raskell.io/reading/#das-glasperlenspiel) (Hermann Hesse, backlog): A game that connects every field of knowledge, and the man who masters it and then leaves.
 - [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, backlog): What people would live for once superintelligence has solved every practical problem.
 - [Gödel, Escher, Bach](https://raskell.io/reading/#godel-escher-bach) (Douglas R. Hofstadter, backlog): How meaning and a self can arise from meaningless symbols, through Gödel's incompleteness, Escher's drawings, and Bach's fugues.
+- [The Law of the Sublime](https://raskell.io/reading/#the-law-of-the-sublime) (Robert Greene, backlog)
 - [The Way of Zen](https://raskell.io/reading/#the-way-of-zen) (Alan Watts, read): Zen explained from its Indian and Chinese roots for readers raised in the West.
 - [Über das Mitleid](https://raskell.io/reading/#uber-das-mitleid) (Arthur Schopenhauer, read): Morality as compassion: the moral act begins where another's suffering becomes your own.
 - [Also sprach Zarathustra](https://raskell.io/reading/#also-sprach-zarathustra) (Friedrich Nietzsche, read): Nietzsche's philosophy as a prophet's book: God is dead, and what humans become next.
