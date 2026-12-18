@@ -32,5 +32,5 @@ GPUs as the computer: memory shape, partitioning, and the hardware under inferen
 ## Reading
 
 - [Situational Awareness](https://raskell.io/reading/#situational-awareness) (Leopold Aschenbrenner, backlog): An essay series arguing that AGI may arrive by 2027 and set off a national-security race for superintelligence.
-- [The Thinking Machine](https://raskell.io/reading/#the-thinking-machine) (Stephen Witt, backlog): Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible.
+- [The Thinking Machine](https://raskell.io/reading/#the-thinking-machine) (Stephen Witt, next): Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible.
 - [From Worm to Human: Scaling Brain Emulation](https://raskell.io/reading/#from-worm-to-human) (Isaak Freeman, read): A thesis that treats brain emulation as an engineering programme, and whose numbers read like a capacity plan.

@@ -2,7 +2,7 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-18T22:39:43+00:00",
+ "generated": "2026-12-18T23:14:34+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
@@ -37,9 +37,9 @@
    "in_group": 35,
    "related": 8,
    "names": 69,
+   "discusses": 153,
    "by": 82,
    "reviews": 9,
-   "discusses": 153,
    "cites": 5,
    "illustrates": 19,
    "depicts": 2,
@@ -5153,6 +5153,32 @@
    "degree": 3
   },
   {
+   "id": "w:the-thinking-machine",
+   "kind": "work",
+   "label": "The Thinking Machine",
+   "url": "https://raskell.io/reading/#the-thinking-machine",
+   "meta": "Book · Stephen Witt · up next",
+   "description": "Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible.",
+   "status": "next",
+   "author": "Stephen Witt",
+   "work_kind": "book",
+   "year": 2025,
+   "degree": 6
+  },
+  {
+   "id": "w:deep-utopia",
+   "kind": "work",
+   "label": "Deep Utopia",
+   "url": "https://raskell.io/reading/#deep-utopia",
+   "meta": "Book · Nick Bostrom · up next",
+   "description": "What people would live for once superintelligence has solved every practical problem.",
+   "status": "next",
+   "author": "Nick Bostrom",
+   "work_kind": "book",
+   "year": 2024,
+   "degree": 6
+  },
+  {
    "id": "w:the-rise-and-fall-of-the-dinosaurs",
    "kind": "work",
    "label": "The Rise and Fall of the Dinosaurs",
@@ -6810,19 +6836,6 @@
    "degree": 7
   },
   {
-   "id": "w:the-thinking-machine",
-   "kind": "work",
-   "label": "The Thinking Machine",
-   "url": "https://raskell.io/reading/#the-thinking-machine",
-   "meta": "Book · Stephen Witt · in the backlog",
-   "description": "Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible.",
-   "status": "backlog",
-   "author": "Stephen Witt",
-   "work_kind": "book",
-   "year": 2025,
-   "degree": 6
-  },
-  {
    "id": "w:these-strange-new-minds",
    "kind": "work",
    "label": "These Strange New Minds",
@@ -6860,19 +6873,6 @@
    "work_kind": "book",
    "year": 2024,
    "degree": 3
-  },
-  {
-   "id": "w:deep-utopia",
-   "kind": "work",
-   "label": "Deep Utopia",
-   "url": "https://raskell.io/reading/#deep-utopia",
-   "meta": "Book · Nick Bostrom · in the backlog",
-   "description": "What people would live for once superintelligence has solved every practical problem.",
-   "status": "backlog",
-   "author": "Nick Bostrom",
-   "work_kind": "book",
-   "year": 2024,
-   "degree": 6
   },
   {
    "id": "w:slouching-towards-utopia",
@@ -21828,6 +21828,66 @@
    "rel": "about"
   },
   {
+   "source": "w:the-thinking-machine",
+   "target": "t:gpus",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-thinking-machine",
+   "target": "t:history-of-technology",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-thinking-machine",
+   "target": "t:entrepreneurship",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-thinking-machine",
+   "target": "t:technology-races",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-thinking-machine",
+   "target": "t:semiconductors",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/the-web-was-the-training-set/",
+   "target": "w:the-thinking-machine",
+   "rel": "discusses"
+  },
+  {
+   "source": "w:deep-utopia",
+   "target": "t:philosophy",
+   "rel": "about"
+  },
+  {
+   "source": "w:deep-utopia",
+   "target": "t:ethics",
+   "rel": "about"
+  },
+  {
+   "source": "w:deep-utopia",
+   "target": "t:ai-alignment",
+   "rel": "about"
+  },
+  {
+   "source": "w:deep-utopia",
+   "target": "t:post-scarcity",
+   "rel": "about"
+  },
+  {
+   "source": "w:deep-utopia",
+   "target": "t:transhumanism",
+   "rel": "about"
+  },
+  {
+   "source": "w:deep-utopia",
+   "target": "t:utopias",
+   "rel": "about"
+  },
+  {
    "source": "w:the-rise-and-fall-of-the-dinosaurs",
    "target": "t:evolution",
    "rel": "about"
@@ -25288,36 +25348,6 @@
    "rel": "about"
   },
   {
-   "source": "w:the-thinking-machine",
-   "target": "t:gpus",
-   "rel": "about"
-  },
-  {
-   "source": "w:the-thinking-machine",
-   "target": "t:history-of-technology",
-   "rel": "about"
-  },
-  {
-   "source": "w:the-thinking-machine",
-   "target": "t:entrepreneurship",
-   "rel": "about"
-  },
-  {
-   "source": "w:the-thinking-machine",
-   "target": "t:technology-races",
-   "rel": "about"
-  },
-  {
-   "source": "w:the-thinking-machine",
-   "target": "t:semiconductors",
-   "rel": "about"
-  },
-  {
-   "source": "a:/articles/the-web-was-the-training-set/",
-   "target": "w:the-thinking-machine",
-   "rel": "discusses"
-  },
-  {
    "source": "w:these-strange-new-minds",
    "target": "t:intelligence",
    "rel": "about"
@@ -25385,36 +25415,6 @@
   {
    "source": "w:deep-learning-foundations-and-concepts",
    "target": "t:mathematics",
-   "rel": "about"
-  },
-  {
-   "source": "w:deep-utopia",
-   "target": "t:philosophy",
-   "rel": "about"
-  },
-  {
-   "source": "w:deep-utopia",
-   "target": "t:ethics",
-   "rel": "about"
-  },
-  {
-   "source": "w:deep-utopia",
-   "target": "t:ai-alignment",
-   "rel": "about"
-  },
-  {
-   "source": "w:deep-utopia",
-   "target": "t:post-scarcity",
-   "rel": "about"
-  },
-  {
-   "source": "w:deep-utopia",
-   "target": "t:transhumanism",
-   "rel": "about"
-  },
-  {
-   "source": "w:deep-utopia",
-   "target": "t:utopias",
    "rel": "about"
   },
   {

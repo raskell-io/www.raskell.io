@@ -42,7 +42,7 @@ Powers racing to build a technology first, from the bomb and its deterrence to f
 - [Situational Awareness](https://raskell.io/reading/#situational-awareness) (Leopold Aschenbrenner, backlog): An essay series arguing that AGI may arrive by 2027 and set off a national-security race for superintelligence.
 - [The Making of the Atomic Bomb](https://raskell.io/reading/#the-making-of-the-atomic-bomb) (Richard Rhodes, backlog): The history of the atomic bomb from the physics of the atom to Hiroshima, and the scientists who built it.
 - [The Technological Republic](https://raskell.io/reading/#the-technological-republic) (Alexander C. Karp and Nicholas W. Zamiska, backlog): Palantir's case that Silicon Valley should build for the state again.
-- [The Thinking Machine](https://raskell.io/reading/#the-thinking-machine) (Stephen Witt, backlog): Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible.
+- [The Thinking Machine](https://raskell.io/reading/#the-thinking-machine) (Stephen Witt, next): Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible.
 - [@War](https://raskell.io/reading/#at-war) (Shane Harris, read): How the NSA, Cyber Command, and private contractors turned the internet into a domain of war.
 - [AI 2027](https://raskell.io/reading/#ai-2027) (Daniel Kokotajlo, Scott Alexander, Thomas Larsen, Eli Lifland, and Romeo Dean, read): A month-by-month scenario of AI progress to superintelligence by 2027, with two endings: a race and a slowdown.
 - [Nuclear War: A Scenario](https://raskell.io/reading/#nuclear-war-a-scenario) (Annie Jacobsen, read): A minute-by-minute account of how a nuclear exchange would unfold, built on interviews with the people who plan for one.

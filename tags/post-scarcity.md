@@ -33,7 +33,7 @@ What changes when making things costs next to nothing: copied software, AI labou
 
 ## Reading
 
-- [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, backlog): What people would live for once superintelligence has solved every practical problem.
+- [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, next): What people would live for once superintelligence has solved every practical problem.
 - [Economic Possibilities for our Grandchildren](https://raskell.io/reading/#economic-possibilities-for-our-grandchildren) (John Maynard Keynes, backlog): Keynes's 1930 prediction that a century of growth would solve the economic problem and leave us with leisure.
 - [Four Futures](https://raskell.io/reading/#four-futures) (Peter Frase, backlog): Four possible futures after capitalism, from abundance or scarcity crossed with equality or hierarchy.
 - [Red Plenty](https://raskell.io/reading/#red-plenty) (Francis Spufford, backlog): A novel about the Soviet dream of planning the economy into abundance with mathematics and computers.

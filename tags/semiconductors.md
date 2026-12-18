@@ -29,4 +29,4 @@ Chips and the factories that make them: fabrication, the few companies and place
 
 ## Reading
 
-- [The Thinking Machine](https://raskell.io/reading/#the-thinking-machine) (Stephen Witt, backlog): Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible.
+- [The Thinking Machine](https://raskell.io/reading/#the-thinking-machine) (Stephen Witt, next): Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible.

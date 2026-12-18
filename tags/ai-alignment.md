@@ -28,7 +28,7 @@ Making AI systems pursue what their builders and users actually intend, and what
 
 ## Reading
 
-- [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, backlog): What people would live for once superintelligence has solved every practical problem.
+- [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, next): What people would live for once superintelligence has solved every practical problem.
 - [If Anyone Builds It, Everyone Dies](https://raskell.io/reading/#if-anyone-builds-it-everyone-dies) (Eliezer Yudkowsky and Nate Soares, backlog): The case that superhuman AI built with current methods would end humanity, and why the authors want it stopped.
 - [Situational Awareness](https://raskell.io/reading/#situational-awareness) (Leopold Aschenbrenner, backlog): An essay series arguing that AGI may arrive by 2027 and set off a national-security race for superintelligence.
 - [The Alignment Problem](https://raskell.io/reading/#the-alignment-problem) (Brian Christian, backlog): How machine learning systems come to do what we did not intend, and the research trying to fix it.

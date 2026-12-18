@@ -66,7 +66,7 @@ How tools, machines, and networks came to be built, and the choices that shaped 
 - [The Information](https://raskell.io/reading/#the-information) (James Gleick, backlog): Information from talking drums and the telegraph to Shannon's theory, genes as code, and the flood of data today.
 - [The Scaling Era](https://raskell.io/reading/#the-scaling-era) (Dwarkesh Patel, with Gavin Leech, backlog): An oral history of the years when scaling models became the path to AI, in the words of the people building them.
 - [The Telephone](https://raskell.io/reading/#the-telephone) (James Gleick, backlog): A new history of the telephone and the network it wired around the world; published in November 2026.
-- [The Thinking Machine](https://raskell.io/reading/#the-thinking-machine) (Stephen Witt, backlog): Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible.
+- [The Thinking Machine](https://raskell.io/reading/#the-thinking-machine) (Stephen Witt, next): Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible.
 - [What Just Happened](https://raskell.io/reading/#what-just-happened) (James Gleick, backlog): Essays from the years the internet arrived in everyday life, on email, search, spam, and digital identity.
 - [This Is for Everyone](https://raskell.io/articles/the-web-was-the-training-set.md) (Tim Berners-Lee, read, rated 8/10): Read on the shores of Okinawa: the web as a commons, how far what we built drifted from it, and why the models exist at all.
 - [Guns, Germs, and Steel](https://raskell.io/reading/#guns-germs-and-steel) (Jared Diamond, read): Why some societies came to dominate others: geography, crops, animals, and germs rather than any difference in people.

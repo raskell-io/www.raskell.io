@@ -25,7 +25,7 @@ The hope of outgrowing the human body and mind through technology: the singulari
 ## Reading
 
 - [Accelerando](https://raskell.io/reading/#accelerando) (Charles Stross, backlog): The singularity across three generations of one family, from present-day hackers to post-human minds.
-- [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, backlog): What people would live for once superintelligence has solved every practical problem.
+- [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, next): What people would live for once superintelligence has solved every practical problem.
 - [More Everything Forever](https://raskell.io/reading/#more-everything-forever) (Adam Becker, backlog): A critique of the futures tech billionaires want: superintelligence, space colonies, and living forever.
 - [The Age of Em](https://raskell.io/reading/#the-age-of-em) (Robin Hanson, backlog): An economist works out what a world run by emulated human brains would look like, in detail.
 - [To Be a Machine](https://raskell.io/reading/#to-be-a-machine) (Mark O'Connell, backlog): A journalist among transhumanists: cryonics, mind uploading, cyborgs, and the people who want to end death.

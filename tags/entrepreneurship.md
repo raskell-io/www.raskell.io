@@ -43,4 +43,4 @@ Finding something worth building and building it: ventures, side projects, and w
 
 - [More Everything Forever](https://raskell.io/reading/#more-everything-forever) (Adam Becker, backlog): A critique of the futures tech billionaires want: superintelligence, space colonies, and living forever.
 - [The Technological Republic](https://raskell.io/reading/#the-technological-republic) (Alexander C. Karp and Nicholas W. Zamiska, backlog): Palantir's case that Silicon Valley should build for the state again.
-- [The Thinking Machine](https://raskell.io/reading/#the-thinking-machine) (Stephen Witt, backlog): Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible.
+- [The Thinking Machine](https://raskell.io/reading/#the-thinking-machine) (Stephen Witt, next): Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible.

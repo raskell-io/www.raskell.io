@@ -33,7 +33,7 @@ Designs for a better society, imagined or attempted: colonies, planned economies
 
 - [A City on Mars](https://raskell.io/reading/#a-city-on-mars) (Kelly Weinersmith and Zach Weinersmith, backlog): What it would really take to live on Mars, and why the answer is mostly not rockets.
 - [Against the Day](https://raskell.io/reading/#against-the-day) (Thomas Pynchon, backlog): Mathematicians, anarchists, and balloonists in the decades before the First World War, at about 1,100 pages.
-- [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, backlog): What people would live for once superintelligence has solved every practical problem.
+- [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, next): What people would live for once superintelligence has solved every practical problem.
 - [Four Futures](https://raskell.io/reading/#four-futures) (Peter Frase, backlog): Four possible futures after capitalism, from abundance or scarcity crossed with equality or hierarchy.
 - [Red Plenty](https://raskell.io/reading/#red-plenty) (Francis Spufford, backlog): A novel about the Soviet dream of planning the economy into abundance with mathematics and computers.
 - [Slouching Towards Utopia](https://raskell.io/reading/#slouching-towards-utopia) (J. Bradford DeLong, backlog): The economic history of 1870 to 2010, when humanity first escaped scarcity and still did not reach utopia.
