@@ -36,7 +36,10 @@ subtitle = "Ten Visions for Our Future"
 author = "Kai-Fu Lee and Chen Qiufan"
 kind = "book"
 cover = "covers/reading/ai-2041.avif"
+isbn = "9780593238318"   # the blue 2024 paperback, the copy I read
+cover_id = "15246286"
 year = 2021
+publisher = "Currency"
 status = "reading"
 started = "2026-12"
 topics = ["science-fiction", "machine-learning", "forecasting", "china", "ethics"]
@@ -47,6 +50,7 @@ id = "the-law-of-the-sublime"
 title = "The Law of the Sublime"
 author = "Robert Greene"
 kind = "book"
+cover = "covers/reading/the-law-of-the-sublime.avif"   # the Profile Books edition, from the Waterstones listing; Open Library has none yet
 year = 2026
 publisher = "Profile Books"
 isbn = "9781788168281"
@@ -55,6 +59,34 @@ status = "next"
 topics = ["psychology", "philosophy", "aesthetics"]
 about = "Robert Greene's book on the sublime: the sense of awe and wonder, and how to find it in everyday life and not only in grand experiences. It tells stories of people who met the sublime and adds meditations and exercises for the reader. Published in November 2026."
 
+
+[[works]]
+id = "the-thinking-machine"
+title = "The Thinking Machine"
+subtitle = "Jensen Huang, Nvidia, and the World's Most Coveted Microchip"
+author = "Stephen Witt"
+kind = "book"
+cover = "covers/reading/the-thinking-machine.avif"
+isbn = "9780593832691"
+year = 2025
+status = "next"
+topics = ["gpus", "history-of-technology", "entrepreneurship", "technology-races", "semiconductors"]
+about = "A biography of Jensen Huang and a history of Nvidia, from its founding in 1993 as a maker of graphics chips for video games. Witt follows the company's long investment in parallel computing and its CUDA software, and how these became the hardware base for deep learning, turning Nvidia into one of the most valuable companies in the world."
+take = "Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible."
+
+[[works]]
+id = "deep-utopia"
+title = "Deep Utopia"
+subtitle = "Life and Meaning in a Solved World"
+author = "Nick Bostrom"
+kind = "book"
+cover = "covers/reading/deep-utopia.avif"
+isbn = "9781646871643"
+year = 2024
+status = "next"
+topics = ["philosophy", "ethics", "ai-alignment", "post-scarcity", "transhumanism", "utopias"]
+about = "A philosophical book that asks what would give human life meaning in a world where advanced AI and technology have removed the need for work and solved most practical problems. Bostrom uses an unconventional format of lectures, dialogues and fictional interludes to examine purpose, interest, fulfilment and value under such conditions of plenty."
+take = "What people would live for once superintelligence has solved every practical problem."
 
 [[works]]
 id = "the-rise-and-fall-of-the-dinosaurs"
@@ -1793,20 +1825,6 @@ about = "A long essay series by a former OpenAI researcher. It extrapolates tren
 take = "An essay series arguing that AGI may arrive by 2027 and set off a national-security race for superintelligence."
 
 [[works]]
-id = "the-thinking-machine"
-title = "The Thinking Machine"
-subtitle = "Jensen Huang, Nvidia, and the World's Most Coveted Microchip"
-author = "Stephen Witt"
-kind = "book"
-cover = "covers/reading/the-thinking-machine.avif"
-isbn = "9780593832691"
-year = 2025
-status = "backlog"
-topics = ["gpus", "history-of-technology", "entrepreneurship", "technology-races", "semiconductors"]
-about = "A biography of Jensen Huang and a history of Nvidia, from its founding in 1993 as a maker of graphics chips for video games. Witt follows the company's long investment in parallel computing and its CUDA software, and how these became the hardware base for deep learning, turning Nvidia into one of the most valuable companies in the world."
-take = "Jensen Huang and how Nvidia bet the company on the chips that made modern AI possible."
-
-[[works]]
 id = "these-strange-new-minds"
 title = "These Strange New Minds"
 subtitle = "How AI Learned to Talk and What It Means"
@@ -1846,20 +1864,6 @@ status = "backlog"
 topics = ["neural-networks", "machine-learning", "mathematics"]
 about = "A textbook by Christopher Bishop and his son Hugh Bishop that presents the main ideas of deep learning for students and practitioners. It starts from probability, linear models and neural network training, then covers convolutional networks, transformers and language models, graph networks and generative models such as variational autoencoders, normalising flows and diffusion models."
 take = "A textbook on the core ideas of deep learning, from probability and neural networks to transformers and diffusion."
-
-[[works]]
-id = "deep-utopia"
-title = "Deep Utopia"
-subtitle = "Life and Meaning in a Solved World"
-author = "Nick Bostrom"
-kind = "book"
-cover = "covers/reading/deep-utopia.avif"
-isbn = "9781646871643"
-year = 2024
-status = "backlog"
-topics = ["philosophy", "ethics", "ai-alignment", "post-scarcity", "transhumanism", "utopias"]
-about = "A philosophical book that asks what would give human life meaning in a world where advanced AI and technology have removed the need for work and solved most practical problems. Bostrom uses an unconventional format of lectures, dialogues and fictional interludes to examine purpose, interest, fulfilment and value under such conditions of plenty."
-take = "What people would live for once superintelligence has solved every practical problem."
 
 [[works]]
 id = "slouching-towards-utopia"
