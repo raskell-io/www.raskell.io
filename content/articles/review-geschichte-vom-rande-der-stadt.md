@@ -14,11 +14,14 @@ review = "geschichte-vom-rande-der-stadt"
 # in_short = [ ... ]   once the book is read: five lines, the rating in the first
 +++
 
-<!-- A pre-emptive draft, written on the day I started the book (2026-11-29). Everything about the plot below
+<!-- Finished the book in December 2026 (data/reading.toml says read, finished 2026-12; rating still open).
+  Waiting for my notes from the paper copy: there is no digital edition to quote from.
+
+  A pre-emptive draft, written on the day I started the book (2026-11-29). Everything about the plot below
   comes from the publisher's description and one press review, not from my reading; every paragraph marked TODO
   waits for the book. Before publishing: rewrite the opening from what the book actually does, quote it in
-  German with a page number (and my own English in brackets), set the rating, write in_short, and set the work
-  in data/reading.toml to status = "read", finished, rating. -->
+  German with a page number (and my own English in brackets), set the rating, write in_short, and set the rating
+  of the work in data/reading.toml. -->
 
 I know the author, and you should know that before anything else. Carlo Leone Spiller spends his days at the Rhybadhüsli St. Johann, the little bathhouse on the Rhine in Basel, reading, writing, and thinking, and I spend mine there too, swimming against the current. We have known each other for a while. He invited me to his reading at Buch Basel two weeks before I started the book, and I had bought my copy from a small presale run. So this is a review of a friend's novel, and I will try to keep apart what I liked because it is good and what I liked because it is his.
 
