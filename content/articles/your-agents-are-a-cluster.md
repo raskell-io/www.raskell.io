@@ -4,7 +4,7 @@ date = 2026-12-08
 description = "Talks and books now sell multi-agent design as a new discipline. Its failures, its patterns, and its orchestration layers are decades old."
 
 [taxonomies]
-tags = ["agents", "distributed-systems", "agent-harness", "reliability", "durable-execution", "determinism", "ai-platforms"]
+tags = ["agents", "distributed-systems", "agent-harness", "reliability", "durable-execution", "determinism", "ai-platforms", "anthropic"]
 
 [extra]
 hero = "bleed"

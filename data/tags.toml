@@ -681,6 +681,42 @@ kind = "concept"
 description = "Making a complex system readable from above: what the measure captures, what it erases, and what breaks when the map replaces the territory."
 broader = ["complex-systems", "metrics", "observability"]
 
+[ai-labs]
+name = "AI labs"
+kind = "domain"
+description = "The companies that train frontier AI models: what they release, how they are run and funded, and how they compete."
+broader = ["research-labs"]
+
+[openai]
+name = "OpenAI"
+kind = "domain"
+description = "OpenAI, the company behind ChatGPT and the GPT models: its history, releases, and research, where a page here discusses them."
+broader = ["ai-labs"]
+
+[google-deepmind]
+name = "Google DeepMind"
+kind = "domain"
+description = "Google DeepMind, the AI lab founded as DeepMind in London and merged into Google: AlphaGo, AlphaFold, the Gemini models, and its research on games and worlds."
+broader = ["ai-labs"]
+
+[meta-platforms]
+name = "Meta"
+kind = "domain"
+description = "Meta, the company behind Facebook and the Llama models: its AI work and the questions around it, such as how its training data was gathered."
+broader = ["ai-labs"]
+
+[nvidia]
+name = "Nvidia"
+kind = "domain"
+description = "Nvidia, the company whose GPUs and software stack most AI is trained and run on: its chips, systems, and place in the industry."
+broader = ["semiconductors", "gpus"]
+
+[anthropic]
+name = "Anthropic"
+kind = "domain"
+description = "Anthropic, the AI company behind the Claude models: its releases, research, and tools, where a page here discusses them."
+broader = ["ai-labs"]
+
 [research-labs]
 name = "Research labs"
 kind = "concept"

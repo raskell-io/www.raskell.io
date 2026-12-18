@@ -5,7 +5,7 @@ draft = true
 description = "Worlds I want to build, where AI, simulation, economics and history meet: what they are, how they could be built, and where each is likely to fail."
 
 [taxonomies]
-tags = ["simulation", "game-design", "games", "emergence", "agents", "world-building", "world-engines"]
+tags = ["simulation", "game-design", "games", "emergence", "agents", "world-building", "world-engines", "google-deepmind"]
 
 [extra]
 hero = "bleed"

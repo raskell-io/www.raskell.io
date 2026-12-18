@@ -5,7 +5,7 @@ updated = 2026-12-12
 description = "Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents."
 
 [taxonomies]
-tags = ["agent-experience", "personal-context-layer", "knowledge-management", "provenance", "local-first", "agents"]
+tags = ["agent-experience", "personal-context-layer", "knowledge-management", "provenance", "local-first", "agents", "anthropic"]
 
 [extra]
 hero = "bleed"

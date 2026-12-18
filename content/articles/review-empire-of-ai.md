@@ -4,7 +4,7 @@ date = 2026-11-14
 description = "Karen Hao's Empire of AI tells the story of OpenAI through its people. Gripping as reporting, and uneven where it argues."
 
 [taxonomies]
-tags = ["research-labs", "technology-races", "hubris", "training-data", "capital-allocation", "bureaucracy"]
+tags = ["research-labs", "technology-races", "hubris", "training-data", "capital-allocation", "bureaucracy", "openai"]
 categories = ["reviews"]
 
 [extra]

@@ -4,7 +4,7 @@ date = 2026-11-20
 description = "Seven talks at Agentic Engineering Days Zurich 2026, and the thread through them: agents do not remove a constraint, they move it somewhere else."
 
 [taxonomies]
-tags = ["agents", "agent-harness", "agent-protocols", "data-fusion", "multiplayer-work", "switzerland"]
+tags = ["agents", "agent-harness", "agent-protocols", "data-fusion", "multiplayer-work", "switzerland", "nvidia"]
 
 [extra]
 author = "Raffael"
