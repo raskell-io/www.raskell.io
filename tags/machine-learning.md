@@ -45,6 +45,7 @@ How models learn from data: the mathematics, the training methods, and what the 
 
 ## Reading
 
+- [AI 2041](https://raskell.io/reading/#ai-2041) (Kai-Fu Lee and Chen Qiufan, reading): Ten Visions for Our Future
 - [AI Snake Oil](https://raskell.io/reading/#ai-snake-oil) (Arvind Narayanan and Sayash Kapoor, backlog): Which kinds of AI work and which are sold as working, with tools to tell the difference.
 - [Artificial Intelligence](https://raskell.io/reading/#ai-a-guide-for-thinking-humans) (Melanie Mitchell, backlog): What AI can and cannot do, from vision to language, by a researcher who studies analogy and abstraction.
 - [Deep Learning](https://raskell.io/reading/#deep-learning-foundations-and-concepts) (Christopher M. Bishop and Hugh Bishop, backlog): A textbook on the core ideas of deep learning, from probability and neural networks to transformers and diffusion.

@@ -2,12 +2,12 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-16T20:54:04+00:00",
+ "generated": "2026-12-18T22:39:43+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 788,
-  "links": 3758,
+  "nodes": 789,
+  "links": 3763,
   "kinds": {
    "article": 68,
    "note": 116,
@@ -17,14 +17,14 @@
    "series": 2,
    "category": 2,
    "project": 32,
-   "work": 184,
+   "work": 185,
    "author": 92,
    "photo": 19,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 2150,
+   "about": 2155,
    "broader": 341,
    "defined_in": 11,
    "first_used_in": 21,
@@ -2609,7 +2609,7 @@
    "description": "China in history and in technology: the Silk Roads and Sun Tzu, its share of patents and research, its race with the United States, and its language.",
    "topic_kind": "concept",
    "pages": 5,
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "t:cities",
@@ -3032,7 +3032,7 @@
    "description": "Right and wrong under pressure: guilt and freedom in novels, the responsibility of scientists, and what we owe the systems we build and the people they affect.",
    "topic_kind": "concept",
    "pages": 9,
-   "degree": 31
+   "degree": 32
   },
   {
    "id": "t:europe",
@@ -3131,7 +3131,7 @@
    "description": "Saying what will happen and how sure you are: scenarios, predictions that fail, and the events nobody priced in.",
    "topic_kind": "concept",
    "pages": 6,
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "t:formal-methods",
@@ -3629,7 +3629,7 @@
    "description": "How models learn from data: the mathematics, the training methods, and what the results can and cannot do.",
    "topic_kind": "domain",
    "pages": 11,
-   "degree": 30
+   "degree": 31
   },
   {
    "id": "t:mathematics",
@@ -4219,7 +4219,7 @@
    "description": "Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcity civilisations, singularities, and stories from the internet read in the same spirit.",
    "topic_kind": "concept",
    "pages": 3,
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "t:scientific-revolutions",
@@ -5128,6 +5128,31 @@
    "degree": 7
   },
   {
+   "id": "w:ai-2041",
+   "kind": "work",
+   "label": "AI 2041",
+   "url": "https://raskell.io/reading/#ai-2041",
+   "meta": "Book · Kai-Fu Lee and Chen Qiufan · reading now",
+   "description": "Ten Visions for Our Future",
+   "status": "reading",
+   "author": "Kai-Fu Lee and Chen Qiufan",
+   "work_kind": "book",
+   "year": 2021,
+   "degree": 5
+  },
+  {
+   "id": "w:the-law-of-the-sublime",
+   "kind": "work",
+   "label": "The Law of the Sublime",
+   "url": "https://raskell.io/reading/#the-law-of-the-sublime",
+   "meta": "Book · Robert Greene · up next",
+   "status": "next",
+   "author": "Robert Greene",
+   "work_kind": "book",
+   "year": 2026,
+   "degree": 3
+  },
+  {
    "id": "w:the-rise-and-fall-of-the-dinosaurs",
    "kind": "work",
    "label": "The Rise and Fall of the Dinosaurs",
@@ -5148,12 +5173,13 @@
    "kind": "work",
    "label": "Geschichte vom Rande der Stadt",
    "url": "https://raskell.io/reading/#geschichte-vom-rande-der-stadt",
-   "meta": "Novel · Carlo Leone Spiller · reading now",
+   "meta": "Novel · Carlo Leone Spiller · read December 2026",
    "description": "A dye that makes you sharper, in the city whose chemical industry began with dyes.",
-   "status": "reading",
+   "status": "read",
    "author": "Carlo Leone Spiller",
    "work_kind": "novel",
    "year": 2026,
+   "finished": "2026-12",
    "degree": 5
   },
   {
@@ -7393,18 +7419,6 @@
    "work_kind": "book",
    "year": 1978,
    "degree": 4
-  },
-  {
-   "id": "w:the-law-of-the-sublime",
-   "kind": "work",
-   "label": "The Law of the Sublime",
-   "url": "https://raskell.io/reading/#the-law-of-the-sublime",
-   "meta": "Book · Robert Greene · in the backlog",
-   "status": "backlog",
-   "author": "Robert Greene",
-   "work_kind": "book",
-   "year": 2026,
-   "degree": 3
   },
   {
    "id": "w:sicp",
@@ -21774,6 +21788,46 @@
    "rel": "about"
   },
   {
+   "source": "w:ai-2041",
+   "target": "t:science-fiction",
+   "rel": "about"
+  },
+  {
+   "source": "w:ai-2041",
+   "target": "t:machine-learning",
+   "rel": "about"
+  },
+  {
+   "source": "w:ai-2041",
+   "target": "t:forecasting",
+   "rel": "about"
+  },
+  {
+   "source": "w:ai-2041",
+   "target": "t:china",
+   "rel": "about"
+  },
+  {
+   "source": "w:ai-2041",
+   "target": "t:ethics",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-law-of-the-sublime",
+   "target": "t:psychology",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-law-of-the-sublime",
+   "target": "t:philosophy",
+   "rel": "about"
+  },
+  {
+   "source": "w:the-law-of-the-sublime",
+   "target": "t:aesthetics",
+   "rel": "about"
+  },
+  {
    "source": "w:the-rise-and-fall-of-the-dinosaurs",
    "target": "t:evolution",
    "rel": "about"
@@ -26471,21 +26525,6 @@
   {
    "source": "w:micromotives-and-macrobehavior",
    "target": "t:cities",
-   "rel": "about"
-  },
-  {
-   "source": "w:the-law-of-the-sublime",
-   "target": "t:psychology",
-   "rel": "about"
-  },
-  {
-   "source": "w:the-law-of-the-sublime",
-   "target": "t:philosophy",
-   "rel": "about"
-  },
-  {
-   "source": "w:the-law-of-the-sublime",
-   "target": "t:aesthetics",
    "rel": "about"
   },
   {

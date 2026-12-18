@@ -31,6 +31,7 @@ Saying what will happen and how sure you are: scenarios, predictions that fail, 
 
 ## Reading
 
+- [AI 2041](https://raskell.io/reading/#ai-2041) (Kai-Fu Lee and Chen Qiufan, reading): Ten Visions for Our Future
 - [AI Snake Oil](https://raskell.io/reading/#ai-snake-oil) (Arvind Narayanan and Sayash Kapoor, backlog): Which kinds of AI work and which are sold as working, with tools to tell the difference.
 - [Chaos](https://raskell.io/reading/#chaos-making-a-new-science) (James Gleick, backlog): The scientists who found order in turbulence, weather, and dripping taps, and founded the science of chaos.
 - [Economic Possibilities for our Grandchildren](https://raskell.io/reading/#economic-possibilities-for-our-grandchildren) (John Maynard Keynes, backlog): Keynes's 1930 prediction that a century of growth would solve the economic problem and leave us with leisure.

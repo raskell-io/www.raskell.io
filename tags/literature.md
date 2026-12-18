@@ -35,7 +35,6 @@ Fiction and writing about fiction: novels read for their own sake, and the forms
 
 - [2666](https://raskell.io/reading/#2666) (Roberto Bolaño, backlog): Five linked books that close in on a city of unsolved murders, and one of the central maximalist novels.
 - [Das Glasperlenspiel](https://raskell.io/reading/#das-glasperlenspiel) (Hermann Hesse, backlog): A game that connects every field of knowledge, and the man who masters it and then leaves.
-- [Geschichte vom Rande der Stadt](https://raskell.io/reading/#geschichte-vom-rande-der-stadt) (Carlo Leone Spiller, reading): A dye that makes you sharper, in the city whose chemical industry began with dyes.
 - [Red Plenty](https://raskell.io/reading/#red-plenty) (Francis Spufford, backlog): A novel about the Soviet dream of planning the economy into abundance with mathematics and computers.
 - [The Name of the Rose](https://raskell.io/reading/#the-name-of-the-rose) (Umberto Eco, backlog): A murder mystery in a medieval library, about who controls knowledge and what it is allowed to say.
 - [Time Travel](https://raskell.io/reading/#time-travel-a-history) (James Gleick, backlog): How time travel became an idea, from H. G. Wells onward, and what it says about how we think of time.
@@ -61,3 +60,4 @@ Fiction and writing about fiction: novels read for their own sake, and the forms
 - [Freeland](https://raskell.io/reading/#freeland) (Theodor Hertzka, read): A utopian novel about a colony in East Africa built on free land and free access to capital.
 - [Foucault's Pendulum](https://raskell.io/reading/#foucaults-pendulum) (Umberto Eco, read): Three Milan editors invent a secret history of the world as a game, and others begin to take it seriously.
 - [Ancient Egyptian Literature](https://raskell.io/reading/#ancient-egyptian-literature) (Miriam Lichtheim (ed.), read): Three thousand years of Egyptian writing in translation, from tomb inscriptions and wisdom teachings to tales and hymns.
+- [Geschichte vom Rande der Stadt](https://raskell.io/reading/#geschichte-vom-rande-der-stadt) (Carlo Leone Spiller, read): A dye that makes you sharper, in the city whose chemical industry began with dyes.

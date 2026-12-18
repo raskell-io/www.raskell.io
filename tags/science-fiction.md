@@ -26,6 +26,7 @@ Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcit
 ## Reading
 
 - [A Canticle for Leibowitz](https://raskell.io/reading/#a-canticle-for-leibowitz) (Walter M. Miller Jr., backlog): How knowledge survives a collapse, turns into relics, and returns with the same dangers.
+- [AI 2041](https://raskell.io/reading/#ai-2041) (Kai-Fu Lee and Chen Qiufan, reading): Ten Visions for Our Future
 - [Accelerando](https://raskell.io/reading/#accelerando) (Charles Stross, backlog): The singularity across three generations of one family, from present-day hackers to post-human minds.
 - [Solaris](https://raskell.io/reading/#solaris) (Stanisław Lem, backlog): An intelligence that resists every attempt at interpretation, and what that failure reveals about the people trying.
 - [The Andromeda Strain](https://raskell.io/reading/#the-andromeda-strain) (Michael Crichton, backlog): A scientific investigation of an unknown organism, told almost as a case file.

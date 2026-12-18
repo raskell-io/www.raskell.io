@@ -43,6 +43,7 @@ Right and wrong under pressure: guilt and freedom in novels, the responsibility 
 
 ## Reading
 
+- [AI 2041](https://raskell.io/reading/#ai-2041) (Kai-Fu Lee and Chen Qiufan, reading): Ten Visions for Our Future
 - [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, backlog): What people would live for once superintelligence has solved every practical problem.
 - [The Alignment Problem](https://raskell.io/reading/#the-alignment-problem) (Brian Christian, backlog): How machine learning systems come to do what we did not intend, and the research trying to fix it.
 - [The Making of the Atomic Bomb](https://raskell.io/reading/#the-making-of-the-atomic-bomb) (Richard Rhodes, backlog): The history of the atomic bomb from the physics of the atom to Hiroshima, and the scientists who built it.

@@ -35,6 +35,7 @@ China in history and in technology: the Silk Roads and Sun Tzu, its share of pat
 
 ## Reading
 
+- [AI 2041](https://raskell.io/reading/#ai-2041) (Kai-Fu Lee and Chen Qiufan, reading): Ten Visions for Our Future
 - [Situational Awareness](https://raskell.io/reading/#situational-awareness) (Leopold Aschenbrenner, backlog): An essay series arguing that AGI may arrive by 2027 and set off a national-security race for superintelligence.
 - [The Silk Roads](https://raskell.io/reading/#the-silk-roads) (Peter Frankopan, read): World history told from the trade routes between East and West rather than from Europe.
 - [The Art of War](https://raskell.io/reading/#the-art-of-war) (Sun Tzu, read): An ancient Chinese treatise on strategy: deception, terrain, knowing yourself and the enemy, and winning without fighting.
