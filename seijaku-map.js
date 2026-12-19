@@ -676,6 +676,9 @@ function mount(fig, data, opts) {
       if (!legend.classList.contains("is-open")) { e.stopPropagation(); e.preventDefault(); openLegend(true); }
     }, true);
     document.addEventListener("pointerdown", function (e) { if (!legend.contains(e.target) && !hoverable.matches) { openLegend(false); } });
+    // On a phone the open legend covers the find field: reaching it (by Tab) folds the legend.
+    var findBox = fig.querySelector("[data-find]");
+    if (findBox) { findBox.addEventListener("focusin", function () { openLegend(false); }); }
   }
   // Focus a node from outside (e.g. /map/#a:/articles/x/): select it and centre on it.
   function focusOn(id, how) {
