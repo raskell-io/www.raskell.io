@@ -630,6 +630,7 @@ function mount(fig, data, opts) {
       var on = isFull();
       fsBtn.setAttribute("aria-pressed", on ? "true" : "false");
       fsLabel.textContent = T(on ? "Exit full screen" : "Full screen");
+      fsBtn.setAttribute("aria-label", fsLabel.textContent);   // the text is hidden on a phone
       document.documentElement.classList.toggle("map-is-full", fig.classList.contains("is-full"));
       touched = false;   // re-fit the graph to the new size on the next resize
     };
