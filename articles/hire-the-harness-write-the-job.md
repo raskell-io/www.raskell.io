@@ -4,7 +4,7 @@ url: https://raskell.io/articles/hire-the-harness-write-the-job/
 author: Raffael Schneider
 date: 2026-12-10
 description: "Coding agents have become general runtimes for work. A platform should rent the loop from one and build what the harness cannot: the record, the rules, the capacity."
-tags: [agent-harness, agents, ai-platforms, ai-engineering, developer-tooling, agent-protocols, abstraction]
+tags: [agent-harness, agents, ai-platforms, ai-engineering, developer-tooling, agent-protocols, abstraction, anthropic, openai]
 ---
 
 # Hire the Harness, Write the Job

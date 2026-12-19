@@ -4,7 +4,7 @@ url: https://raskell.io/ko/articles/what-an-agent-actually-is/
 author: Raffael Schneider
 date: 2026-06-02
 description: "AI 에이전트는 업계에서 가장 많은 뜻을 떠안은 단어입니다. 그 해부학과 계보, 그리고 Bun 위의 TypeScript 약 200줄로 만든 동작하는 구현을 다룹니다. The Agent Platform Handbook의 첫 번째 편입니다."
-tags: [agents, ai-platforms, durable-execution, typescript]
+tags: [agents, ai-platforms, durable-execution, typescript, anthropic]
 series: the-agent-platform-handbook
 lang: ko
 translation_of: https://raskell.io/articles/what-an-agent-actually-is/

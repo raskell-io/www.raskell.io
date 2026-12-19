@@ -33,6 +33,7 @@ Proofs, verification, and types as specifications, especially once machines writ
 
 ## Notes
 
+- [Rattle: proofs for when models write the code](https://raskell.io/notes/rattle.md) (2026-12-19): Anthropic released Rattle, a Rust-like language whose programs are proved correct down to the x86 bytes. A bet I recognise, taken much further.
 - [Trust is earned by sameness](https://raskell.io/notes/trust-is-earned-by-sameness.md) (2026-11-12): Banks, procedures and compilers are trusted for sameness: consistency over time, integrity throughout. When machines write the procedures, it has to be shown.
 
 ## Projects

@@ -4,7 +4,7 @@ url: https://raskell.io/articles/agentic-engineering-days-zurich-2026/
 author: Raffael Schneider
 date: 2026-11-20
 description: "Seven talks at Agentic Engineering Days Zurich 2026, and the thread through them: agents do not remove a constraint, they move it somewhere else."
-tags: [agents, agent-harness, agent-protocols, data-fusion, multiplayer-work, switzerland]
+tags: [agents, agent-harness, agent-protocols, data-fusion, multiplayer-work, switzerland, nvidia]
 ---
 
 # The Constraint Moves: A Day at Agentic Engineering Days Zurich

@@ -4,7 +4,7 @@ url: https://raskell.io/zh/articles/solved-enough/
 author: Raffael Schneider
 date: 2026-12-14
 description: "2026 年，我开始认为软件工程在很大程度上已经解决了。我这样说是什么意思，有意思的工作接下来会去哪里，以及我可能错在哪里。"
-tags: [ai-engineering, machine-learning, forecasting, interfaces, life-sciences, fractals, robotics]
+tags: [ai-engineering, machine-learning, forecasting, interfaces, life-sciences, fractals, robotics, openai, google-deepmind, nvidia]
 lang: zh-Hans
 translation_of: https://raskell.io/articles/solved-enough/
 ---

@@ -4,7 +4,7 @@ url: https://raskell.io/notes/the-model-8-rumour-and-ai-2027/
 author: Raffael Schneider
 date: 2026-12-12
 description: "A viral rumour about Anthropic's Model 8 stretched a real risk report into the shape of AI 2027. What the report says, and why the shape sold it."
-tags: [forecasting, ai-alignment, technology-races, geopolitics, existential-risk, storytelling, media]
+tags: [forecasting, ai-alignment, technology-races, geopolitics, existential-risk, storytelling, media, anthropic]
 ---
 
 # The Model 8 rumour and AI 2027

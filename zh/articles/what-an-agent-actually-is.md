@@ -4,7 +4,7 @@ url: https://raskell.io/zh/articles/what-an-agent-actually-is/
 author: Raffael Schneider
 date: 2026-06-02
 description: "「AI 智能体」是业内含义最混乱的词。本文讲它的结构、来历，并用 Bun 上大约两百行 TypeScript 写出一个能运行的实现。The Agent Platform Handbook 第一篇。"
-tags: [agents, ai-platforms, durable-execution, typescript]
+tags: [agents, ai-platforms, durable-execution, typescript, anthropic]
 series: the-agent-platform-handbook
 lang: zh-Hans
 translation_of: https://raskell.io/articles/what-an-agent-actually-is/

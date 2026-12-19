@@ -4,7 +4,7 @@ url: https://raskell.io/ko/articles/review-empire-of-ai/
 author: Raffael Schneider
 date: 2026-11-14
 description: "Karen Hao의 Empire of AI는 OpenAI의 이야기를 그 안의 사람들을 통해 들려줍니다. 취재로서는 흡인력이 있고, 논증에서는 고르지 않습니다."
-tags: [research-labs, technology-races, hubris, training-data, capital-allocation, bureaucracy]
+tags: [research-labs, technology-races, hubris, training-data, capital-allocation, bureaucracy, openai]
 categories: [reviews]
 review_of: "Empire of AI"
 review_of_author: "Karen Hao"

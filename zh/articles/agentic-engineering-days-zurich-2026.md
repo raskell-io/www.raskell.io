@@ -4,7 +4,7 @@ url: https://raskell.io/zh/articles/agentic-engineering-days-zurich-2026/
 author: Raffael Schneider
 date: 2026-11-20
 description: "Agentic Engineering Days Zurich 2026 的七场演讲，以及贯穿其中的主线：智能体不会消除约束，只会把它移到别处。"
-tags: [agents, agent-harness, agent-protocols, data-fusion, multiplayer-work, switzerland]
+tags: [agents, agent-harness, agent-protocols, data-fusion, multiplayer-work, switzerland, nvidia]
 lang: zh-Hans
 translation_of: https://raskell.io/articles/agentic-engineering-days-zurich-2026/
 ---

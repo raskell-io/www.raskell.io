@@ -4,7 +4,7 @@ url: https://raskell.io/zh/articles/hire-the-harness-write-the-job/
 author: Raffael Schneider
 date: 2026-12-10
 description: "编程智能体已经成了通用的工作运行时。平台应该从其中一个那里租用循环，只构建 harness 做不到的部分：记录、规则和算力容量。"
-tags: [agent-harness, agents, ai-platforms, ai-engineering, developer-tooling, agent-protocols, abstraction]
+tags: [agent-harness, agents, ai-platforms, ai-engineering, developer-tooling, agent-protocols, abstraction, anthropic, openai]
 lang: zh-Hans
 translation_of: https://raskell.io/articles/hire-the-harness-write-the-job/
 ---

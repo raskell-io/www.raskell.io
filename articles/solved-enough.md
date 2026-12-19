@@ -4,7 +4,7 @@ url: https://raskell.io/articles/solved-enough/
 author: Raffael Schneider
 date: 2026-12-14
 description: "In 2026 I came to think that software engineering is largely solved. What I mean by that, where the interesting work goes next, and how I could be wrong."
-tags: [ai-engineering, machine-learning, forecasting, interfaces, life-sciences, fractals, robotics]
+tags: [ai-engineering, machine-learning, forecasting, interfaces, life-sciences, fractals, robotics, openai, google-deepmind, nvidia]
 ---
 
 # Solved Enough

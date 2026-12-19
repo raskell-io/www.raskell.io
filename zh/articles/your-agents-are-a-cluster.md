@@ -4,7 +4,7 @@ url: https://raskell.io/zh/articles/your-agents-are-a-cluster/
 author: Raffael Schneider
 date: 2026-12-08
 description: "如今的演讲和书把多智能体设计当作一门新学科来推销。它的失败、它的模式和它的编排层，都已有几十年的历史。"
-tags: [agents, distributed-systems, agent-harness, reliability, durable-execution, determinism, ai-platforms]
+tags: [agents, distributed-systems, agent-harness, reliability, durable-execution, determinism, ai-platforms, anthropic]
 lang: zh-Hans
 translation_of: https://raskell.io/articles/your-agents-are-a-cluster/
 ---

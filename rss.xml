@@ -7,7 +7,95 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://raskell.io/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Rattle: proofs for when models write the code</title>
+          <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/rattle/</link>
+          <guid>https://raskell.io/notes/rattle/</guid>
+          <description xml:base="https://raskell.io/notes/rattle/">&lt;p&gt;On 17 December 2026 Anthropic published &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;rattle&quot;&gt;Rattle&lt;&#x2F;a&gt;, a Rust-like, dependently typed
+language. Its public history is one commit, “Initial release”, by &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;antsujay&quot;&gt;Sujay Jayakar&lt;&#x2F;a&gt;. The README calls
+it a research preview, not maintained and not open to contributions.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;what-it-is&quot;&gt;What it is&lt;&#x2F;h2&gt;
+&lt;p&gt;A Rattle function carries &lt;code&gt;requires&lt;&#x2F;code&gt; and &lt;code&gt;ensures&lt;&#x2F;code&gt; contracts, written in AnTT, a proof assistant that ships in the same
+repository. The README’s example is a vector accessor without a bounds check, because every caller has to prove the index is in
+range:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#[total]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pub fn at(&amp;amp;self, index: usize) -&amp;gt; &amp;amp;T&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    requires { index &amp;lt; length self.now }&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    ensures { specs.IsAt self.now index result.now }&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;{&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    unsafe { &amp;amp;*self.buffer.as_ptr().add(index) }&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The proofs do not stop at the source. The compiler’s intermediate representation has a formal semantics, and each backend has
+to prove that it preserves it, down to an x86 Linux executable, checked against a formal model of the processor and the kernel.
+The demos are large for a first release: a verified zlib that the README puts at about 1.5 times the speed of libdeflate, a
+verified ray tracer, nearly all of Lean’s Mathlib translated into AnTT, and the x86 model booting Linux.&lt;&#x2F;p&gt;
+&lt;p&gt;The reason is stated plainly: the authors see formal verification as a critical technology for writing software &lt;em&gt;“when LLMs
+write most code”&lt;&#x2F;em&gt;, and designed Rattle so that smarter models can take on more of the proofs.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;what-it-does-not-claim&quot;&gt;What it does not claim&lt;&#x2F;h2&gt;
+&lt;p&gt;The README is careful, and the limits are worth keeping next to the demos. The step from Rattle source to the intermediate
+representation is trusted, not proved. The proofs end at a model of x86 and Linux, whose match with the real machine is tested.
+AnTT itself is unverified and has known holes. Only x86-64 Linux is supported, and there is no package registry.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;why-i-care&quot;&gt;Why I care&lt;&#x2F;h2&gt;
+&lt;p&gt;I bet on the same idea from the Haskell side. In
+&lt;a href=&quot;https:&#x2F;&#x2F;raskell.io&#x2F;articles&#x2F;what-programming-languages-become-when-ai-writes-the-code&#x2F;&quot;&gt;The Last Programming Language Might Not Be for Humans&lt;&#x2F;a&gt;
+I argued that when models write the code, a language has to be explicit enough for a machine to check, and
+&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;arcanist.sh&#x2F;bhc&#x2F;&quot;&gt;bhc&lt;&#x2F;a&gt;, the compiler in &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;arcanist.sh&quot;&gt;Arcanist&lt;&#x2F;a&gt;, is built to check everything it can.
+&lt;a href=&quot;https:&#x2F;&#x2F;raskell.io&#x2F;articles&#x2F;the-spec-the-agent-does-not-write&#x2F;&quot;&gt;The Spec the Agent Does Not Write&lt;&#x2F;a&gt; is about the other half: the
+specification a person still owes.&lt;&#x2F;p&gt;
+&lt;p&gt;Rattle takes that bet much further than I have, to proofs about the bytes the processor runs. The difference is the starting
+point. Rattle asks for a new language and a proof for every contract; Arcanist keeps the Haskell people already write and checks
+what its types can carry. One open question in Rattle’s README is close to home: how to manage packages, with no registry yet.
+Arcanist’s registry exists to record what has been verified, so that nobody, human or model, verifies the same thing twice.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Anthropic, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;rattle&quot;&gt;Rattle&lt;&#x2F;a&gt;, GitHub repository, README, 17 December 2026. Apache 2.0; the code
+example above is from it.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</description>
+      </item>
+      <item>
+          <title>Twelve roles, three teams</title>
+          <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/twelve-roles-three-teams/</link>
+          <guid>https://raskell.io/notes/twelve-roles-three-teams/</guid>
+          <description xml:base="https://raskell.io/notes/twelve-roles-three-teams/">&lt;p&gt;A chart by ENDGAME, a consultancy that builds agentic organisations, came by on LinkedIn this week. It credits Gartner, under
+the line &lt;em&gt;“Roles merge and new teams emerge”&lt;&#x2F;em&gt;, and folds the twelve job titles of a software organisation into three teams for
+a time when agents do much of the execution:&lt;&#x2F;p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Today&lt;&#x2F;th&gt;&lt;th&gt;Becomes&lt;&#x2F;th&gt;&lt;th&gt;Team&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Product manager, software engineer&lt;&#x2F;td&gt;&lt;td&gt;Product engineer&lt;&#x2F;td&gt;&lt;td&gt;Product engineering&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Designer &#x2F; UX, QA &#x2F; tester&lt;&#x2F;td&gt;&lt;td&gt;Experience design&lt;&#x2F;td&gt;&lt;td&gt;Product engineering&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Scrum master&lt;&#x2F;td&gt;&lt;td&gt;(no arrow)&lt;&#x2F;td&gt;&lt;td&gt;&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Business analyst&lt;&#x2F;td&gt;&lt;td&gt;AI requirements analyst&lt;&#x2F;td&gt;&lt;td&gt;Forward-deployed engineering&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Service delivery lead, architect&lt;&#x2F;td&gt;&lt;td&gt;Forward-deployed engineer&lt;&#x2F;td&gt;&lt;td&gt;Forward-deployed engineering&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Platform engineer, DevOps &#x2F; SRE&lt;&#x2F;td&gt;&lt;td&gt;AI agent ops&lt;&#x2F;td&gt;&lt;td&gt;AI platform team&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;Data scientist, ML engineer&lt;&#x2F;td&gt;&lt;td&gt;AI engineer&lt;&#x2F;td&gt;&lt;td&gt;AI platform team&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;h2 id=&quot;what-gartner-says&quot;&gt;What Gartner says&lt;&#x2F;h2&gt;
+&lt;p&gt;Gartner’s &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.gartner.com&#x2F;en&#x2F;newsroom&#x2F;press-releases&#x2F;2026-07-07-gartner-predicts-60-percent-of-organizations-will-adopt-smaller-software-engineering-teams-by-2029&quot;&gt;press release of 7 July 2026&lt;&#x2F;a&gt;
+forecasts that &lt;em&gt;“By 2029, 60% of organizations will adopt smaller software engineering teams at scale, up from 15% in 2026.”&lt;&#x2F;em&gt;
+These tiny teams have four or five people, sometimes two or three, and in them &lt;em&gt;“traditional software engineering role
+boundaries collapse”&lt;&#x2F;em&gt;. Gartner adds that they are not a cost cut, and that organisations using AI to cut junior roles will
+&lt;em&gt;“hollow out their own software engineering talent pipeline.”&lt;&#x2F;em&gt; The release names plainer roles than the chart (a product
+manager, a UX or agent experience designer, an AI-native software engineer); the chart’s new titles are not in it.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;why-i-like-it&quot;&gt;Why I like it&lt;&#x2F;h2&gt;
+&lt;p&gt;Job titles are boundaries drawn around work as it used to be shaped. Each merge in the chart joins a role that decides what
+should exist with one that makes it, and when an agent does the making, the handoff between the two is what costs most. My own
+title, architect, lands in forward-deployed engineering: building the first working version next to the people who have the
+problem, which is closer to what I do than the word suggests.&lt;&#x2F;p&gt;
+&lt;p&gt;The one box without an arrow is the scrum master, the purest coordination role in the list. In a team of four, that work does
+not vanish; it moves into everyone’s job and into the platform.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Alex Barády, post on LinkedIn sharing the chart &lt;em&gt;“How Roles Change With AI”&lt;&#x2F;em&gt; by &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;end.game&#x2F;&quot;&gt;ENDGAME&lt;&#x2F;a&gt;, December 2026.&lt;&#x2F;li&gt;
+&lt;li&gt;Gartner, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.gartner.com&#x2F;en&#x2F;newsroom&#x2F;press-releases&#x2F;2026-07-07-gartner-predicts-60-percent-of-organizations-will-adopt-smaller-software-engineering-teams-by-2029&quot;&gt;&lt;em&gt;“Gartner Predicts 60% of Organizations Will Adopt Smaller Software Engineering Teams by 2029”&lt;&#x2F;em&gt;&lt;&#x2F;a&gt;,
+press release, 7 July 2026.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</description>
+      </item>
       <item>
           <title>Hanhan: one script, read in every language</title>
           <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>

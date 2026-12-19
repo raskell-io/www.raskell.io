@@ -4,7 +4,7 @@ url: https://raskell.io/ko/articles/agentic-engineering-days-zurich-2026/
 author: Raffael Schneider
 date: 2026-11-20
 description: "Agentic Engineering Days Zurich 2026의 일곱 개 발표와 그것들을 꿰는 실마리입니다. 에이전트는 제약을 없애지 않고 다른 곳으로 옮깁니다."
-tags: [agents, agent-harness, agent-protocols, data-fusion, multiplayer-work, switzerland]
+tags: [agents, agent-harness, agent-protocols, data-fusion, multiplayer-work, switzerland, nvidia]
 lang: ko
 translation_of: https://raskell.io/articles/agentic-engineering-days-zurich-2026/
 ---

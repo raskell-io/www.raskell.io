@@ -58,6 +58,7 @@ LLM agents as software: the loop, tools, context, memory, sandboxes, and the pla
 
 ## Notes
 
+- [Twelve roles, three teams](https://raskell.io/notes/twelve-roles-three-teams.md) (2026-12-18): A Gartner chart folds twelve software roles into three teams for the agentic age. What merges with what, and the one role left without an arrow.
 - [The tanuki in the corner](https://raskell.io/notes/the-tanuki-in-the-corner.md) (2026-12-16): How the raskell tanuki went from a favicon to a companion that knows every page here and helps you find your way, with no model inside, yet.
 - [Pixel Guild](https://raskell.io/notes/pixel-guild.md) (2026-12-16): The look of my agent heroes, named: small white robots at work as apprentices in an old human institution, drawn like a 1990s 16-bit role-playing game.
 - [The zookeeper](https://raskell.io/notes/the-zookeeper.md) (2026-12-01): In 2026 my job became keeping a zoo of Claude Code and Codex sessions, at work and at home. I like it more than I expected.

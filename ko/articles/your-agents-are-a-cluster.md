@@ -4,7 +4,7 @@ url: https://raskell.io/ko/articles/your-agents-are-a-cluster/
 author: Raffael Schneider
 date: 2026-12-08
 description: "강연과 책은 이제 멀티 에이전트 설계를 새로운 분야로 소개합니다. 하지만 그 실패도, 그 패턴도, 그 오케스트레이션 계층도 수십 년 된 것입니다."
-tags: [agents, distributed-systems, agent-harness, reliability, durable-execution, determinism, ai-platforms]
+tags: [agents, distributed-systems, agent-harness, reliability, durable-execution, determinism, ai-platforms, anthropic]
 lang: ko
 translation_of: https://raskell.io/articles/your-agents-are-a-cluster/
 ---

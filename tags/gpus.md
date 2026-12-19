@@ -5,6 +5,7 @@ topic_kind: technology
 url: https://raskell.io/tags/gpus/
 graph_id: t:gpus
 broader: [inference, semiconductors]
+narrower: [nvidia]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,10 @@ GPUs as the computer: memory shape, partitioning, and the hardware under inferen
 
 - [Inference](https://raskell.io/tags/inference.md): Running models in production: routing, cost, hardware, and inference as a metered utility.
 - [Semiconductors](https://raskell.io/tags/semiconductors.md): Chips and the factories that make them: fabrication, the few companies and places that can do it, and why nations compete for them.
+
+## Narrower topics
+
+- [Nvidia](https://raskell.io/tags/nvidia.md): Nvidia, the company whose GPUs and software stack most AI is trained and run on: its chips, systems, and place in the industry.
 
 ## Articles
 

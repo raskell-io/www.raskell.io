@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/research-labs/
 graph_id: t:research-labs
 broader: [history-of-science, history-of-technology]
+narrower: [ai-labs]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,10 @@ The institutions where discovery happens and how they are funded and run: CERN, 
 
 - [History of science](https://raskell.io/tags/history-of-science.md): How discoveries were actually made: the people, instruments, dead ends, and institutions behind them.
 - [History of technology](https://raskell.io/tags/history-of-technology.md): How tools, machines, and networks came to be built, and the choices that shaped them.
+
+## Narrower topics
+
+- [AI labs](https://raskell.io/tags/ai-labs.md): The companies that train frontier AI models: what they release, how they are run and funded, and how they compete.
 
 ## Articles
 

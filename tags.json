@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-18T23:14:34+00:00",
+ "generated": "2026-12-19T00:03:19+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. A topic that is a term carries `term`: its origin (coined here, sharpened here, or adopted), who named it, other names, its first use on the site, and the page that explains it. The terms alone, with their history, are listed at https://raskell.io/lexicon/. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -256,7 +256,7 @@
     "pixel-guild"
    ],
    "filed": {
-    "note": 32,
+    "note": 33,
     "article": 23,
     "project": 3,
     "author": 1,
@@ -301,6 +301,25 @@
    }
   },
   {
+   "slug": "ai-labs",
+   "id": "t:ai-labs",
+   "name": "AI labs",
+   "kind": "domain",
+   "description": "The companies that train frontier AI models: what they release, how they are run and funded, and how they compete.",
+   "url": "https://raskell.io/tags#ai-labs",
+   "markdown": "https://raskell.io/tags/ai-labs.md",
+   "broader": [
+    "research-labs"
+   ],
+   "narrower": [
+    "anthropic",
+    "google-deepmind",
+    "meta-platforms",
+    "openai"
+   ],
+   "filed": {}
+  },
+  {
    "slug": "ai-platforms",
    "id": "t:ai-platforms",
    "name": "AI platforms",
@@ -314,8 +333,8 @@
     "inference"
    ],
    "filed": {
+    "note": 6,
     "article": 9,
-    "note": 5,
     "project": 1,
     "work": 1
    }
@@ -335,8 +354,8 @@
     "rewrite-threshold"
    ],
    "filed": {
+    "note": 8,
     "article": 14,
-    "note": 7,
     "talk": 1,
     "photo": 1,
     "radar": 11
@@ -357,6 +376,23 @@
    "narrower": [],
    "filed": {
     "work": 6
+   }
+  },
+  {
+   "slug": "anthropic",
+   "id": "t:anthropic",
+   "name": "Anthropic",
+   "kind": "domain",
+   "description": "Anthropic, the AI company behind the Claude models: its releases, research, and tools, where a page here discusses them.",
+   "url": "https://raskell.io/tags/anthropic/",
+   "markdown": "https://raskell.io/tags/anthropic.md",
+   "broader": [
+    "ai-labs"
+   ],
+   "narrower": [],
+   "filed": {
+    "note": 2,
+    "article": 7
    }
   },
   {
@@ -661,7 +697,7 @@
    ],
    "narrower": [],
    "filed": {
-    "note": 3,
+    "note": 4,
     "article": 1
    }
   },
@@ -825,8 +861,8 @@
     "semantic-artifact"
    ],
    "filed": {
+    "note": 2,
     "article": 5,
-    "note": 1,
     "project": 1,
     "work": 3,
     "photo": 1,
@@ -1803,8 +1839,8 @@
     "type-systems"
    ],
    "filed": {
+    "note": 2,
     "article": 5,
-    "note": 1,
     "project": 1,
     "work": 1,
     "photo": 1,
@@ -1864,7 +1900,7 @@
     "post-scarcity"
    ],
    "filed": {
-    "note": 11,
+    "note": 12,
     "article": 3,
     "work": 5
    }
@@ -2083,6 +2119,23 @@
    }
   },
   {
+   "slug": "google-deepmind",
+   "id": "t:google-deepmind",
+   "name": "Google DeepMind",
+   "kind": "domain",
+   "description": "Google DeepMind, the AI lab founded as DeepMind in London and merged into Google: AlphaGo, AlphaFold, the Gemini models, and its research on games and worlds.",
+   "url": "https://raskell.io/tags/google-deepmind/",
+   "markdown": "https://raskell.io/tags/google-deepmind.md",
+   "broader": [
+    "ai-labs"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 4,
+    "work": 1
+   }
+  },
+  {
    "slug": "gpus",
    "id": "t:gpus",
    "name": "GPUs",
@@ -2094,7 +2147,9 @@
     "inference",
     "semiconductors"
    ],
-   "narrower": [],
+   "narrower": [
+    "nvidia"
+   ],
    "filed": {
     "article": 4,
     "project": 1,
@@ -2933,6 +2988,22 @@
    }
   },
   {
+   "slug": "meta-platforms",
+   "id": "t:meta-platforms",
+   "name": "Meta",
+   "kind": "domain",
+   "description": "Meta, the company behind Facebook and the Llama models: its AI work and the questions around it, such as how its training data was gathered.",
+   "url": "https://raskell.io/tags/meta-platforms/",
+   "markdown": "https://raskell.io/tags/meta-platforms.md",
+   "broader": [
+    "ai-labs"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 1
+   }
+  },
+  {
    "slug": "meta-factory",
    "id": "t:meta-factory",
    "name": "Meta-factory",
@@ -3138,6 +3209,24 @@
    }
   },
   {
+   "slug": "nvidia",
+   "id": "t:nvidia",
+   "name": "Nvidia",
+   "kind": "domain",
+   "description": "Nvidia, the company whose GPUs and software stack most AI is trained and run on: its chips, systems, and place in the industry.",
+   "url": "https://raskell.io/tags/nvidia/",
+   "markdown": "https://raskell.io/tags/nvidia.md",
+   "broader": [
+    "semiconductors",
+    "gpus"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 5,
+    "work": 1
+   }
+  },
+  {
    "slug": "observability",
    "id": "t:observability",
    "name": "Observability",
@@ -3236,6 +3325,23 @@
     "article": 1,
     "photo": 1,
     "radar": 2
+   }
+  },
+  {
+   "slug": "openai",
+   "id": "t:openai",
+   "name": "OpenAI",
+   "kind": "domain",
+   "description": "OpenAI, the company behind ChatGPT and the GPT models: its history, releases, and research, where a page here discusses them.",
+   "url": "https://raskell.io/tags/openai/",
+   "markdown": "https://raskell.io/tags/openai.md",
+   "broader": [
+    "ai-labs"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 4,
+    "work": 1
    }
   },
   {
@@ -3715,7 +3821,7 @@
     "typescript"
    ],
    "filed": {
-    "note": 4,
+    "note": 5,
     "article": 7,
     "project": 4,
     "work": 2,
@@ -3843,7 +3949,9 @@
     "history-of-science",
     "history-of-technology"
    ],
-   "narrower": [],
+   "narrower": [
+    "ai-labs"
+   ],
    "filed": {
     "note": 11,
     "article": 3,
@@ -3937,6 +4045,7 @@
     "pingora"
    ],
    "filed": {
+    "note": 1,
     "article": 15,
     "project": 21,
     "author": 1,
@@ -4063,7 +4172,8 @@
    "markdown": "https://raskell.io/tags/semiconductors.md",
    "broader": [],
    "narrower": [
-    "gpus"
+    "gpus",
+    "nvidia"
    ],
    "filed": {
     "note": 1,

@@ -32,6 +32,7 @@ The shared foundation an organisation builds AI on: model gateways, agent runtim
 
 ## Notes
 
+- [Twelve roles, three teams](https://raskell.io/notes/twelve-roles-three-teams.md) (2026-12-18): A Gartner chart folds twelve software roles into three teams for the agentic age. What merges with what, and the one role left without an arrow.
 - [The job is choosing when to be deterministic](https://raskell.io/notes/the-job-is-choosing-when-to-be-deterministic.md) (2026-10-26): Prompt engineering, context engineering, harness engineering: three names in three years for one job, moving context assembly from model calls into code.
 - [The agent factory](https://raskell.io/notes/the-agent-factory.md) (2026-10-25): Coding agents on short-lived microVMs, orchestrated like a remote team and working in the same tickets and pull requests as employees. The new work style.
 - [Architecture becomes a loop](https://raskell.io/notes/architecture-becomes-a-loop.md) (2026-10-25): Enterprise architecture used to be a quarterly document. With agents it is a loop: context, proposal, risk gate, change, and context again.

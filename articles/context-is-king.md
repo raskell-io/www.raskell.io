@@ -5,7 +5,7 @@ author: Raffael Schneider
 date: 2026-12-01
 updated: 2026-12-12
 description: "Models are general; context makes them yours. Why every person will have a context layer, and what I learned building one for my own agents."
-tags: [agent-experience, personal-context-layer, knowledge-management, provenance, local-first, agents]
+tags: [agent-experience, personal-context-layer, knowledge-management, provenance, local-first, agents, anthropic]
 ---
 
 # Context Is King: The Layer That Makes a Model Yours

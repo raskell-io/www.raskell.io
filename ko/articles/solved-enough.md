@@ -4,7 +4,7 @@ url: https://raskell.io/ko/articles/solved-enough/
 author: Raffael Schneider
 date: 2026-12-14
 description: "2026년에 저는 소프트웨어 엔지니어링이 대체로 풀린 문제라고 생각하게 되었습니다. 그것이 무슨 뜻인지, 흥미로운 일이 다음에 어디로 가는지, 제가 어떻게 틀릴 수 있는지를 씁니다."
-tags: [ai-engineering, machine-learning, forecasting, interfaces, life-sciences, fractals, robotics]
+tags: [ai-engineering, machine-learning, forecasting, interfaces, life-sciences, fractals, robotics, openai, google-deepmind, nvidia]
 lang: ko
 translation_of: https://raskell.io/articles/solved-enough/
 ---

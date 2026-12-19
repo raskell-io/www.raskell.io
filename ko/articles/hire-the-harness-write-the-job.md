@@ -4,7 +4,7 @@ url: https://raskell.io/ko/articles/hire-the-harness-write-the-job/
 author: Raffael Schneider
 date: 2026-12-10
 description: "코딩 에이전트는 일을 위한 범용 런타임이 되었습니다. 플랫폼은 루프를 빌려 쓰고, 하네스가 할 수 없는 것을 만들어야 합니다. 기록, 규칙, 역량입니다."
-tags: [agent-harness, agents, ai-platforms, ai-engineering, developer-tooling, agent-protocols, abstraction]
+tags: [agent-harness, agents, ai-platforms, ai-engineering, developer-tooling, agent-protocols, abstraction, anthropic, openai]
 lang: ko
 translation_of: https://raskell.io/articles/hire-the-harness-write-the-job/
 ---

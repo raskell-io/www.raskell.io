@@ -4,7 +4,7 @@ kind: topic
 topic_kind: domain
 url: https://raskell.io/tags/semiconductors/
 graph_id: t:semiconductors
-narrower: [gpus]
+narrower: [gpus, nvidia]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -16,6 +16,7 @@ Chips and the factories that make them: fabrication, the few companies and place
 ## Narrower topics
 
 - [GPUs](https://raskell.io/tags/gpus.md): GPUs as the computer: memory shape, partitioning, and the hardware under inference.
+- [Nvidia](https://raskell.io/tags/nvidia.md): Nvidia, the company whose GPUs and software stack most AI is trained and run on: its chips, systems, and place in the industry.
 
 ## Articles
 

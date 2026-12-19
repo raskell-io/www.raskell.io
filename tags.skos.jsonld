@@ -782,6 +782,61 @@
    }
   },
   {
+   "@id": "https://raskell.io/tags#ai-labs",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "AI labs",
+     "@language": "en"
+    },
+    {
+     "@value": "AI 实验室",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "AI 연구소",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "ai-labs",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The companies that train frontier AI models: what they release, how they are run and funded, and how they compete.",
+     "@language": "en"
+    },
+    {
+     "@value": "训练前沿 AI 模型的公司：它们发布什么、如何运营和融资、如何竞争。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "최전선 AI 모델을 학습시키는 기업들입니다. 무엇을 발표하는지, 어떻게 운영되고 자금을 조달하는지, 어떻게 경쟁하는지를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/research-labs/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/anthropic/"
+    },
+    {
+     "@id": "https://raskell.io/tags/google-deepmind/"
+    },
+    {
+     "@id": "https://raskell.io/tags/meta-platforms/"
+    },
+    {
+     "@id": "https://raskell.io/tags/openai/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/ai-platforms/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -919,6 +974,47 @@
     },
     {
      "@id": "https://raskell.io/tags/philosophy/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/anthropic/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Anthropic",
+     "@language": "en"
+    },
+    {
+     "@value": "Anthropic",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Anthropic",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "anthropic",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Anthropic, the AI company behind the Claude models: its releases, research, and tools, where a page here discusses them.",
+     "@language": "en"
+    },
+    {
+     "@value": "Anthropic，开发 Claude 模型的人工智能公司：本站页面讨论到的它的发布、研究和工具。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Claude 모델을 만드는 AI 기업 Anthropic입니다. 이 사이트의 페이지가 다루는 그 발표, 연구, 도구를 모읍니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/ai-labs/"
     }
    ]
   },
@@ -4911,6 +5007,47 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/google-deepmind/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Google DeepMind",
+     "@language": "en"
+    },
+    {
+     "@value": "Google DeepMind",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Google DeepMind",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "google-deepmind",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Google DeepMind, the AI lab founded as DeepMind in London and merged into Google: AlphaGo, AlphaFold, the Gemini models, and its research on games and worlds.",
+     "@language": "en"
+    },
+    {
+     "@value": "Google DeepMind，起源于伦敦、后并入谷歌的 AI 实验室：AlphaGo、AlphaFold、Gemini 模型，以及它在游戏和世界模型上的研究。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "런던에서 DeepMind로 출발해 구글에 합쳐진 AI 연구소입니다. AlphaGo, AlphaFold, Gemini 모델, 그리고 게임과 세계 모델에 관한 연구를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/ai-labs/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/gpus/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -4951,6 +5088,11 @@
     },
     {
      "@id": "https://raskell.io/tags/semiconductors/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/nvidia/"
     }
    ]
   },
@@ -6868,6 +7010,47 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/meta-platforms/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Meta",
+     "@language": "en"
+    },
+    {
+     "@value": "Meta",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Meta",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "meta-platforms",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Meta, the company behind Facebook and the Llama models: its AI work and the questions around it, such as how its training data was gathered.",
+     "@language": "en"
+    },
+    {
+     "@value": "Meta，Facebook 和 Llama 模型背后的公司：它的 AI 工作及相关问题，例如训练数据是如何收集的。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "Facebook과 Llama 모델을 만든 기업 Meta입니다. 그 AI 작업과, 학습 데이터를 어떻게 모았는지 같은 관련 질문을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/ai-labs/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/meta-factory/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -7334,6 +7517,50 @@
    ]
   },
   {
+   "@id": "https://raskell.io/tags/nvidia/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Nvidia",
+     "@language": "en"
+    },
+    {
+     "@value": "英伟达",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "엔비디아",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "nvidia",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "Nvidia, the company whose GPUs and software stack most AI is trained and run on: its chips, systems, and place in the industry.",
+     "@language": "en"
+    },
+    {
+     "@value": "英伟达，大多数 AI 训练和运行所依赖的 GPU 与软件栈的公司：它的芯片、系统和在行业中的地位。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "대부분의 AI가 학습되고 실행되는 GPU와 소프트웨어 스택을 만드는 기업 엔비디아입니다. 그 칩, 시스템, 업계에서의 위치를 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/semiconductors/"
+    },
+    {
+     "@id": "https://raskell.io/tags/gpus/"
+    }
+   ]
+  },
+  {
    "@id": "https://raskell.io/tags/observability/",
    "@type": "skos:Concept",
    "skos:prefLabel": [
@@ -7557,6 +7784,47 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/agent-protocols/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/openai/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "OpenAI",
+     "@language": "en"
+    },
+    {
+     "@value": "OpenAI",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "OpenAI",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "openai",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "OpenAI, the company behind ChatGPT and the GPT models: its history, releases, and research, where a page here discusses them.",
+     "@language": "en"
+    },
+    {
+     "@value": "OpenAI，ChatGPT 和 GPT 模型背后的公司：本站页面讨论到的它的历史、发布和研究。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "ChatGPT와 GPT 모델을 만든 기업 OpenAI입니다. 이 사이트의 페이지가 다루는 그 역사, 발표, 연구를 모읍니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/ai-labs/"
     }
    ]
   },
@@ -8987,6 +9255,11 @@
     {
      "@id": "https://raskell.io/tags/history-of-technology/"
     }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/ai-labs/"
+    }
    ]
   },
   {
@@ -9484,6 +9757,9 @@
    "skos:narrower": [
     {
      "@id": "https://raskell.io/tags/gpus/"
+    },
+    {
+     "@id": "https://raskell.io/tags/nvidia/"
     }
    ]
   },
