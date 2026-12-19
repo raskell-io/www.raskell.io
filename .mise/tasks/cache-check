@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+#MISE description="Check the year-long cache rules in static/_headers: every page links those files with a version; --live also asks raskell.io"
+"""
+mise run cache-check [<dir>]      the built site (default public/)
+mise run cache-check --live       also the headers raskell.io answers with
+
+static/_headers lets browsers keep some files for a year. That is only right for files whose address changes when
+they do (?h=... or ?v=...), and Pages cannot look at the query, so this looks for a page or stylesheet that loads
+such a file without one. It reads src, srcset, href, poster, data-* attributes, and CSS url(); JSON-LD, meta tags and
+the JSON files for machines may name the bare address, since no page loads a picture from there.
+
+--live asks for one linked file per rule and for the files that must not be kept: the home page and the service
+workers. Exits with 1 when something is wrong.
+"""
+import fnmatch
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+SITE = "https://raskell.io"
+NEVER = ["/", "/seijaku-sw.js", "/clearing-sw.js"]
+DROP = re.compile(r"<script[^>]*application/ld\+json[^>]*>.*?</script>|<script[^>]*\bog-card\b[^>]*>.*?</script>|<meta\b[^>]*>"
+                  r"|<pre\b.*?</pre>|<code\b.*?</code>", re.S)
+TAG = re.compile(r"<[a-zA-Z][^>]*>")
+ATTR = re.compile(r"""=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""")
+CSS_URL = re.compile(r"""url\(\s*["']?([^"')]+)""")
+
+
+def rules():
+    """The path patterns of static/_headers whose files are kept as immutable."""
+    found, path = [], None
+    for line in open(os.path.join(ROOT, "static", "_headers")):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line[0].isspace():
+            path = line.strip()
+        elif re.match(r"\s*cache-control:.*\bimmutable\b", line, re.I):
+            found.append(path)
+    return found
+
+
+def links(file, public):
+    text = open(file, encoding="utf-8", errors="replace").read()
+    folder = "/" + os.path.relpath(os.path.dirname(file), public).strip(".")
+    if file.endswith(".css"):
+        raw = CSS_URL.findall(text)
+    else:
+        text = DROP.sub("", text)
+        raw = CSS_URL.findall(text)
+        for tag in TAG.findall(text):
+            for quoted, single, bare in ATTR.findall(tag):
+                raw += re.split(r"[\s,]+", quoted or single or bare)
+    for url in raw:
+        url = url.replace("&amp;", "&")
+        if url.startswith(SITE + "/"):
+            url = url[len(SITE):]
+        elif re.match(r"[a-z]+:|//|#", url):
+            continue
+        path, _, query = url.partition("?")
+        if not re.search(r"\.\w+$", path):
+            continue
+        yield os.path.normpath(os.path.join(folder, path)), query.partition("#")[0]
+
+
+def check_built(public, patterns):
+    bad, seen = {}, {}
+    for folder, _, files in os.walk(public):
+        for name in files:
+            if not name.endswith((".html", ".css")):
+                continue
+            file = os.path.join(folder, name)
+            for path, query in links(file, public):
+                rule = next((r for r in patterns if fnmatch.fnmatchcase(path, r)), None)
+                if not rule or not os.path.exists(public + path):
+                    continue
+                if re.search(r"(^|&)[hv]=\w", query):
+                    seen.setdefault(rule, path + "?" + query)
+                else:
+                    bad.setdefault(path, []).append(os.path.relpath(file, public))
+    for path, where in sorted(bad.items()):
+        print("cache-check: %s is linked without ?h= or ?v= in %s%s"
+              % (path, where[0], " and %d more" % (len(where) - 1) if len(where) > 1 else ""))
+    for rule in patterns:
+        if rule not in seen:
+            print("cache-check: note: no page links %s with a version" % rule)
+    return len(bad), seen
+
+
+def head(url):
+    request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "cache-check"})
+    try:
+        with urllib.request.urlopen(request, timeout=20) as answer:
+            return answer.status, answer.headers.get("cache-control") or ""
+    except urllib.error.HTTPError as error:
+        return error.code, error.headers.get("cache-control") or ""
+
+
+def check_live(seen):
+    wrong = 0
+    for path, keep in [(p, True) for p in seen.values()] + [(p, False) for p in NEVER]:
+        status, value = head(SITE + path)
+        ok = status == 200 and ("immutable" in value) == keep and not (keep and "must-revalidate" in value)
+        wrong += not ok
+        print("%s %s  %s  %s" % ("ok   " if ok else "WRONG", status, value or "(no cache-control)", path))
+    return wrong
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    public = os.path.abspath(args[0]) if args else os.path.join(ROOT, "public")
+    if not os.path.isdir(public):
+        sys.exit("cache-check: %s is missing; run the build first" % public)
+    patterns = rules()
+    wrong, seen = check_built(public, patterns)
+    print("cache-check: %d rules, %d files linked without a version" % (len(patterns), wrong))
+    if "--live" in sys.argv:
+        wrong += check_live(seen)
+    sys.exit(1 if wrong else 0)
+
+
+if __name__ == "__main__":
+    main()

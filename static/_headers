@@ -1,0 +1,47 @@
+# Response headers on Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/).
+#
+# Files that pages always link with a version (?h=<hash> from get_url(cachebust=true), ?v=<n> for fonts) may be kept
+# for a year: a changed file gets a new address. Pages matches the path only, never the query, so list a path here
+# only when every page links it with a version; `mise run cache-check` checks that in the built site.
+# Everything else keeps the zone's Browser Cache TTL (four hours), and HTML is always revalidated.
+# Two rules that match the same path have their values joined, so keep the patterns apart.
+# Leave out: the service workers, /js/vendor/ and fonts/fusion-pixel-clearing.woff2 (loaded without a version).
+
+/seijaku.css
+  Cache-Control: public, max-age=31536000, immutable
+/site.css
+  Cache-Control: public, max-age=31536000, immutable
+/seijaku-map.js
+  Cache-Control: public, max-age=31536000, immutable
+/seijaku-search.js
+  Cache-Control: public, max-age=31536000, immutable
+/seijaku-lightbox.js
+  Cache-Control: public, max-age=31536000, immutable
+/seijaku-offline.js
+  Cache-Control: public, max-age=31536000, immutable
+/seijaku-mark.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/split-flap.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/mascot.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/companion.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/webmcp.js
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/geist-*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/ibm-plex-mono-*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/jetbrains-mono-*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/seijaku-serif-*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/unbounded-wordmark.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/covers/*
+  Cache-Control: public, max-age=31536000, immutable
+/images/charts/*
+  Cache-Control: public, max-age=31536000, immutable
+/mascot/audio/*
+  Cache-Control: public, max-age=31536000, immutable
