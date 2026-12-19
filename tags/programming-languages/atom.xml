@@ -43,6 +43,13 @@ The demos are large for a first release: a verified zlib that the README puts at
 verified ray tracer, nearly all of Lean’s Mathlib translated into AnTT, and the x86 model booting Linux.&lt;&#x2F;p&gt;
 &lt;p&gt;The reason is stated plainly: the authors see formal verification as a critical technology for writing software &lt;em&gt;“when LLMs
 write most code”&lt;&#x2F;em&gt;, and designed Rattle so that smarter models can take on more of the proofs.&lt;&#x2F;p&gt;
+
+&lt;figure class=&quot;gfig gfig--row gfig--tall&quot;&gt;
+&lt;div class=&quot;gfig__pics&quot; style=&quot;--gfig-n: 1&quot;&gt;
+&lt;span class=&quot;gfig__frame&quot; style=&quot;aspect-ratio: 1200 &#x2F; 1500; --gfig-r: 0.8&quot;&gt;&lt;img class=&quot;gfig__img&quot; src=&quot;https:&#x2F;&#x2F;raskell.io&#x2F;rattle-code-below-the-surface.avif&quot; alt=&quot;Code drawn like an iceberg. Above the line, a short readable function: what you review, the diff on your screen. Below it, four levels of ever less readable code: what you skim, the tests it wrote; what you scroll past, the packages it pulled in; what nobody opens, the generated files; what actually runs, the machine code. At the bottom: Who checks the rest?&quot; width=&quot;1200&quot; height=&quot;1500&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;img class=&quot;gfig__img gfig__grade&quot; src=&quot;https:&#x2F;&#x2F;raskell.io&#x2F;rattle-code-below-the-surface.avif&quot; alt=&quot;&quot; aria-hidden=&quot;true&quot; style=&quot;filter: url(#seijaku-grade)&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;&#x2F;span&gt;
+&lt;&#x2F;div&gt;
+&lt;figcaption&gt;What a person reviews, and what lies below it. Rattle’s proofs are an attempt to check code all the way down to the machine code. The code in the picture is invented.&lt;&#x2F;figcaption&gt;
+&lt;&#x2F;figure&gt;
 &lt;h2 id=&quot;what-it-does-not-claim&quot;&gt;What it does not claim&lt;&#x2F;h2&gt;
 &lt;p&gt;The README is careful, and the limits are worth keeping next to the demos. The step from Rattle source to the intermediate
 representation is trusted, not proved. The proofs end at a model of x86 and Linux, whose match with the real machine is tested.
