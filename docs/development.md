@@ -38,8 +38,9 @@ The site is then at http://127.0.0.1:1111 and reloads on every change.
 | `.mise/tasks/` | The tasks. See [tasks.md](tasks.md) |
 | `workers/mcp/` | The MCP server, a Cloudflare Worker |
 | `.github/workflows/deploy.yml` | The build and deploy pipeline |
+| `reports/lighthouse/` | One file per Lighthouse audit of the live site, to compare over time |
 | `docs/` | These guides |
-| `.claude/skills/` | The order of work for agents: `curate`, `images`, `social` |
+| `.claude/skills/` | The order of work for agents: `curate`, `images`, `social`, `lighthouse` |
 | `public/` | The build output. Gitignored |
 
 ## Site or theme
@@ -100,9 +101,13 @@ tags-check → security-txt → llms → topic-pages → zola build → map-layo
 repository with `gh-pages` as its production branch, no build command, and the output at the root, so Cloudflare
 publishes what CI built without building anything itself; preview deployments are off. A push to `main` is live a
 few minutes after CI finishes; the project's deployments are listed with
-`npx wrangler pages deployment list --project-name raskell-io`. Header rules live in Cloudflare, not in this
-repository. Until November 2026 the site was served by GitHub Pages, and for a few days after by a Cloudflare
+`npx wrangler pages deployment list --project-name raskell-io`. Until November 2026 the site was served by GitHub Pages, and for a few days after by a Cloudflare
 Worker deployed by hand.
+
+**Cache headers.** `static/_headers` holds the header rules that Pages applies: files that pages always link with a
+version (`?h=` from `get_url(cachebust=true)`, `?v=` for fonts) may be kept for a year. Everything else static gets
+four hours from the zone's Browser Cache TTL, set in Cloudflare, and HTML is revalidated every time. `mise run
+cache-check` finds a page that links such a file without its version, which would leave readers with an old copy.
 
 **Remotes.** `origin` has two push URLs, GitHub and Codeberg, so one `git push` updates both. Only GitHub builds.
 

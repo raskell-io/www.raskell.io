@@ -16,6 +16,8 @@
   context repository, approval, the queue, the log, the numbers); `x`, `linkedin`, `bluesky`, and `hn` hold each
   channel's voice and formats. Tasks: `social-check`, `x-post`, `bsky-post`, `social-approve`, `social-queue`,
   `social-metrics`, `social-launches`. Nothing is posted or queued before the author has read the draft and said so.
+- The `lighthouse` skill (`.claude/skills/lighthouse/`) measures the live site and compares it with earlier audits in
+  `reports/lighthouse/`, and covers the cache headers. Tasks: `lighthouse`, `lighthouse-compare`, `cache-check`.
 - `docs/` holds the guides for people (authoring, development, tasks, social). They follow `AGENTS.md`; when a
   register, a sink, a task, or the pipeline changes, update the guide that describes it.
 - Verify visually before reporting done: screenshots with headless Chrome via playwright-core in the

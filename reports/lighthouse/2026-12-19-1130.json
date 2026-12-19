@@ -1,0 +1,491 @@
+{
+ "date": "2026-12-19T11:30:28.249Z",
+ "note": "Baseline, before the year-long cache headers",
+ "lighthouse": "13.9.1",
+ "chrome": "159",
+ "benchmark_index": 3720,
+ "pages": [
+  {
+   "page": "/",
+   "device": "mobile",
+   "runs": 3,
+   "scores": {
+    "performance": 97,
+    "accessibility": 96,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "performance_runs": [
+    99,
+    96,
+    97
+   ],
+   "fcp_ms": 1713,
+   "lcp_ms": 2281,
+   "tbt_ms": 0,
+   "cls": 0,
+   "speed_index_ms": 2197,
+   "ttfb_ms": 194,
+   "bytes": 352639,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "font-display-insight": "Est savings of 180 ms",
+    "forced-reflow-insight": "",
+    "image-delivery-insight": "Est savings of 32 KiB",
+    "lcp-discovery-insight": "",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 280 ms",
+    "target-size": "",
+    "unminified-javascript": "Est savings of 2 KiB",
+    "unsized-images": "",
+    "unused-css-rules": "Est savings of 36 KiB"
+   }
+  },
+  {
+   "page": "/articles/",
+   "device": "mobile",
+   "runs": 3,
+   "scores": {
+    "performance": 98,
+    "accessibility": 96,
+    "best-practices": 100,
+    "seo": 92
+   },
+   "performance_runs": [
+    98,
+    98,
+    98
+   ],
+   "fcp_ms": 1981,
+   "lcp_ms": 1981,
+   "tbt_ms": 0,
+   "cls": 0,
+   "speed_index_ms": 1981,
+   "ttfb_ms": 204,
+   "bytes": 218027,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "font-display-insight": "Est savings of 160 ms",
+    "forced-reflow-insight": "",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "link-text": "2 links found",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 200 ms",
+    "target-size": "",
+    "unminified-javascript": "Est savings of 2 KiB",
+    "unused-css-rules": "Est savings of 40 KiB"
+   }
+  },
+  {
+   "page": "/articles/solved-enough/",
+   "device": "mobile",
+   "runs": 3,
+   "scores": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "performance_runs": [
+    99,
+    97,
+    98
+   ],
+   "fcp_ms": 1614,
+   "lcp_ms": 2147,
+   "tbt_ms": 3,
+   "cls": 0,
+   "speed_index_ms": 1723,
+   "ttfb_ms": 183,
+   "bytes": 354019,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "font-display-insight": "Est savings of 160 ms",
+    "image-delivery-insight": "Est savings of 65 KiB",
+    "lcp-discovery-insight": "",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 300 ms",
+    "unminified-javascript": "Est savings of 2 KiB",
+    "unsized-images": "",
+    "unused-css-rules": "Est savings of 38 KiB"
+   }
+  },
+  {
+   "page": "/gallery/",
+   "device": "mobile",
+   "runs": 3,
+   "scores": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "performance_runs": [
+    99,
+    99,
+    99
+   ],
+   "fcp_ms": 1643,
+   "lcp_ms": 1643,
+   "tbt_ms": 0,
+   "cls": 0,
+   "speed_index_ms": 1643,
+   "ttfb_ms": 191,
+   "bytes": 819303,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "font-display-insight": "Est savings of 150 ms",
+    "image-delivery-insight": "Est savings of 500 KiB",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 230 ms",
+    "unminified-javascript": "Est savings of 2 KiB",
+    "unused-css-rules": "Est savings of 40 KiB"
+   }
+  },
+  {
+   "page": "/map/",
+   "device": "mobile",
+   "runs": 3,
+   "scores": {
+    "performance": 99,
+    "accessibility": 95,
+    "best-practices": 100,
+    "seo": 92
+   },
+   "performance_runs": [
+    99,
+    97,
+    99
+   ],
+   "fcp_ms": 1623,
+   "lcp_ms": 1623,
+   "tbt_ms": 22,
+   "cls": 0,
+   "speed_index_ms": 1866,
+   "ttfb_ms": 190,
+   "bytes": 426154,
+   "failed": {
+    "button-name": "",
+    "cache-insight": "Est savings of 4 KiB",
+    "font-display-insight": "Est savings of 150 ms",
+    "forced-reflow-insight": "",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "link-text": "4 links found",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 190 ms",
+    "unminified-javascript": "Est savings of 9 KiB",
+    "unused-css-rules": "Est savings of 39 KiB"
+   }
+  },
+  {
+   "page": "/reading/",
+   "device": "mobile",
+   "runs": 3,
+   "scores": {
+    "performance": 96,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "performance_runs": [
+    97,
+    96,
+    95
+   ],
+   "fcp_ms": 2303,
+   "lcp_ms": 2303,
+   "tbt_ms": 0,
+   "cls": 0,
+   "speed_index_ms": 2303,
+   "ttfb_ms": 232,
+   "bytes": 724816,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "font-display-insight": "Est savings of 150 ms",
+    "image-delivery-insight": "Est savings of 386 KiB",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 210 ms",
+    "unminified-javascript": "Est savings of 2 KiB",
+    "unused-css-rules": "Est savings of 39 KiB"
+   }
+  },
+  {
+   "page": "/search/",
+   "device": "mobile",
+   "runs": 3,
+   "scores": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "performance_runs": [
+    99,
+    99,
+    99
+   ],
+   "fcp_ms": 1730,
+   "lcp_ms": 1730,
+   "tbt_ms": 0,
+   "cls": 0,
+   "speed_index_ms": 1915,
+   "ttfb_ms": 230,
+   "bytes": 314654,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "font-display-insight": "Est savings of 210 ms",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 500 ms",
+    "unminified-javascript": "Est savings of 2 KiB",
+    "unused-css-rules": "Est savings of 40 KiB"
+   }
+  },
+  {
+   "page": "/",
+   "device": "desktop",
+   "runs": 3,
+   "scores": {
+    "performance": 97,
+    "accessibility": 96,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "performance_runs": [
+    96,
+    98,
+    97
+   ],
+   "fcp_ms": 902,
+   "lcp_ms": 1097,
+   "tbt_ms": 0,
+   "cls": 0.004,
+   "speed_index_ms": 954,
+   "ttfb_ms": 189,
+   "bytes": 990576,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "font-display-insight": "Est savings of 240 ms",
+    "forced-reflow-insight": "",
+    "image-delivery-insight": "Est savings of 661 KiB",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 140 ms",
+    "target-size": "",
+    "unminified-javascript": "Est savings of 2 KiB",
+    "unsized-images": "",
+    "unused-css-rules": "Est savings of 36 KiB"
+   }
+  },
+  {
+   "page": "/articles/",
+   "device": "desktop",
+   "runs": 3,
+   "scores": {
+    "performance": 91,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 92
+   },
+   "performance_runs": [
+    91,
+    92,
+    90
+   ],
+   "fcp_ms": 1134,
+   "lcp_ms": 1134,
+   "tbt_ms": 0,
+   "cls": 0.127,
+   "speed_index_ms": 1134,
+   "ttfb_ms": 219,
+   "bytes": 1180205,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "cls-culprits-insight": "",
+    "font-display-insight": "Est savings of 250 ms",
+    "forced-reflow-insight": "",
+    "image-delivery-insight": "Est savings of 898 KiB",
+    "layout-shifts": "1 layout shift found",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "link-text": "2 links found",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 130 ms",
+    "unminified-javascript": "Est savings of 2 KiB",
+    "unused-css-rules": "Est savings of 40 KiB"
+   }
+  },
+  {
+   "page": "/articles/solved-enough/",
+   "device": "desktop",
+   "runs": 3,
+   "scores": {
+    "performance": 97,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "performance_runs": [
+    97,
+    96,
+    97
+   ],
+   "fcp_ms": 931,
+   "lcp_ms": 1096,
+   "tbt_ms": 0,
+   "cls": 0,
+   "speed_index_ms": 931,
+   "ttfb_ms": 214,
+   "bytes": 353757,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "font-display-insight": "Est savings of 140 ms",
+    "image-delivery-insight": "Est savings of 65 KiB",
+    "lcp-discovery-insight": "",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 120 ms",
+    "unminified-javascript": "Est savings of 2 KiB",
+    "unsized-images": "",
+    "unused-css-rules": "Est savings of 38 KiB"
+   }
+  },
+  {
+   "page": "/gallery/",
+   "device": "desktop",
+   "runs": 3,
+   "scores": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "performance_runs": [
+    97,
+    98,
+    98
+   ],
+   "fcp_ms": 879,
+   "lcp_ms": 879,
+   "tbt_ms": 0,
+   "cls": 0,
+   "speed_index_ms": 879,
+   "ttfb_ms": 190,
+   "bytes": 1297166,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "font-display-insight": "Est savings of 160 ms",
+    "forced-reflow-insight": "",
+    "image-delivery-insight": "Est savings of 922 KiB",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 180 ms",
+    "unminified-javascript": "Est savings of 2 KiB",
+    "unused-css-rules": "Est savings of 40 KiB"
+   }
+  },
+  {
+   "page": "/map/",
+   "device": "desktop",
+   "runs": 3,
+   "scores": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 92
+   },
+   "performance_runs": [
+    98,
+    98,
+    98
+   ],
+   "fcp_ms": 864,
+   "lcp_ms": 864,
+   "tbt_ms": 0,
+   "cls": 0.022,
+   "speed_index_ms": 875,
+   "ttfb_ms": 174,
+   "bytes": 426076,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "font-display-insight": "Est savings of 140 ms",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "link-text": "4 links found",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 120 ms",
+    "unminified-javascript": "Est savings of 9 KiB",
+    "unused-css-rules": "Est savings of 39 KiB"
+   }
+  },
+  {
+   "page": "/reading/",
+   "device": "desktop",
+   "runs": 3,
+   "scores": {
+    "performance": 95,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "performance_runs": [
+    94,
+    95,
+    97
+   ],
+   "fcp_ms": 1136,
+   "lcp_ms": 1136,
+   "tbt_ms": 0,
+   "cls": 0.02,
+   "speed_index_ms": 1136,
+   "ttfb_ms": 231,
+   "bytes": 775501,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "font-display-insight": "Est savings of 190 ms",
+    "image-delivery-insight": "Est savings of 455 KiB",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 180 ms",
+    "unminified-javascript": "Est savings of 2 KiB",
+    "unused-css-rules": "Est savings of 40 KiB"
+   }
+  },
+  {
+   "page": "/search/",
+   "device": "desktop",
+   "runs": 3,
+   "scores": {
+    "performance": 86,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "performance_runs": [
+    86,
+    85,
+    86
+   ],
+   "fcp_ms": 873,
+   "lcp_ms": 873,
+   "tbt_ms": 0,
+   "cls": 0.237,
+   "speed_index_ms": 873,
+   "ttfb_ms": 172,
+   "bytes": 314901,
+   "failed": {
+    "cache-insight": "Est savings of 4 KiB",
+    "cls-culprits-insight": "",
+    "font-display-insight": "Est savings of 140 ms",
+    "layout-shifts": "1 layout shift found",
+    "legacy-javascript-insight": "Est savings of 10 KiB",
+    "network-dependency-tree-insight": "",
+    "render-blocking-insight": "Est savings of 280 ms",
+    "unminified-javascript": "Est savings of 2 KiB",
+    "unused-css-rules": "Est savings of 40 KiB"
+   }
+  }
+ ]
+}

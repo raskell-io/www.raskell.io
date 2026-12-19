@@ -422,6 +422,10 @@ mise exec zola@0.22.1 -- zola check --skip-external-links
 mise exec zola@0.22.1 -- zola serve --drafts --port 1111
 ```
 
+After a change to a template, a script, a stylesheet, or `static/_headers`, also run `mise run cache-check` on the build:
+files that `static/_headers` lets browsers keep for a year must always be linked with a version, `get_url(path=...,
+cachebust=true)`. To see whether the site got faster or slower, `mise run lighthouse` (the `lighthouse` skill).
+
 Then look at the result: the page, its place on the map, a search for it, its line in `static/llms.txt`,
 and its social card. Screenshots with headless Chrome (playwright-core) work well for this.
 

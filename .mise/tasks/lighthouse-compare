@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+#MISE description="Compare two saved Lighthouse audits (default: the last two); --first against the oldest, --history for one page over time"
+"""
+mise run lighthouse-compare                     the last two audits in reports/lighthouse/
+mise run lighthouse-compare --first             the oldest against the newest
+mise run lighthouse-compare 2026-12-19-1105 2027-01-20-0900     two by name
+mise run lighthouse-compare --history [/search/]    every audit, one line each, for one page (default /)
+
+A change is marked only when it is larger than what the same site varies by between two audits (LIMITS below):
+"better" and "WORSE" are worth a look, everything else is noise. Audits with another version of Lighthouse, or on a
+machine that was much faster or slower, are compared with a warning. Writes nothing.
+"""
+import glob
+import json
+import os
+import sys
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+REPORTS = os.path.join(ROOT, "reports", "lighthouse")
+# Smallest change that counts: an absolute step and a share of the old value; both must be passed. Set from two audits
+# of the unchanged site on 2026-12-19, twenty minutes apart: LCP moved by up to 540 ms, scores by up to 2 points.
+LIMITS = {"performance": (3, 0), "accessibility": (1, 0), "best-practices": (1, 0), "seo": (1, 0),
+          "fcp_ms": (600, 0.2), "lcp_ms": (600, 0.2), "tbt_ms": (50, 0.1), "cls": (0.02, 0.1), "bytes": (20480, 0.1)}
+NAMES = {"performance": "performance", "accessibility": "accessibility", "best-practices": "best practices",
+         "seo": "SEO", "fcp_ms": "FCP", "lcp_ms": "LCP", "tbt_ms": "TBT", "cls": "CLS", "bytes": "weight"}
+# Audits that pass or fail by chance from run to run: the performance insights, whose effect is in the metrics anyway.
+def steady(failed):
+    return {name for name in failed if not name.endswith("-insight") and name != "agent-accessibility-tree"}
+
+
+HIGHER_IS_BETTER = {"performance", "accessibility", "best-practices", "seo"}
+
+
+def saved():
+    return sorted(glob.glob(os.path.join(REPORTS, "*.json")))
+
+
+def load(file):
+    with open(file) as handle:
+        return json.load(handle)
+
+
+def value(row, key):
+    return row["scores"].get(key) if key in HIGHER_IS_BETTER else row.get(key)
+
+
+def text(key, v):
+    if v is None:
+        return "-"
+    if key == "bytes":
+        return "%d KB" % round(v / 1024)
+    if key in ("fcp_ms", "lcp_ms"):
+        return "%.2f s" % (v / 1000)
+    return "%d ms" % v if key == "tbt_ms" else "%.3f" % v if key == "cls" else str(v)
+
+
+def changes(old, new):
+    for key, (step, share) in LIMITS.items():
+        a, b = value(old, key), value(new, key)
+        if a is None or b is None or abs(b - a) < step or abs(b - a) < share * abs(a):
+            continue
+        good = (b > a) == (key in HIGHER_IS_BETTER)
+        yield good, "%s %s -> %s" % (NAMES[key], text(key, a), text(key, b))
+
+
+def show(old, new):
+    print("%-27s %-8s %5s %5s %5s %5s  %7s %7s %7s %6s %8s" %
+          ("page", "device", "perf", "a11y", "bp", "seo", "FCP", "LCP", "TBT", "CLS", "weight"))
+    for row in new["pages"]:
+        print("%-27s %-8s %5s %5s %5s %5s  %7s %7s %7s %6s %8s" % (
+            (row["page"], row["device"]) + tuple(text(k, value(row, k)) for k in LIMITS)))
+        runs = row["performance_runs"]
+        if runs and max(runs) - min(runs) >= 10:
+            print("    uneven: the single runs scored %s" % ", ".join(map(str, runs)))
+    if not old:
+        print("\nNothing earlier to compare with.")
+        return
+    print("\nAgainst %s%s" % (old["date"][:16].replace("T", " "), " (%s)" % old["note"] if old["note"] else ""))
+    if old["lighthouse"] != new["lighthouse"]:
+        print("  careful: Lighthouse %s then, %s now; scores may differ for that alone" % (old["lighthouse"], new["lighthouse"]))
+    a, b = old["benchmark_index"], new["benchmark_index"]
+    if abs(a - b) > 0.2 * max(a, b):
+        print("  careful: this machine measured %d then, %d now; TBT and scores depend on it" % (a, b))
+    before = {(r["page"], r["device"]): r for r in old["pages"]}
+    quiet = True
+    for row in new["pages"]:
+        other = before.pop((row["page"], row["device"]), None)
+        if not other:
+            print("  new     %s %s" % (row["page"], row["device"]))
+            continue
+        for good, line in changes(other, row):
+            quiet = False
+            print("  %s  %s %s: %s" % ("better" if good else "WORSE ", row["page"], row["device"], line))
+        added = sorted(steady(row["failed"]) - steady(other["failed"]))
+        fixed = sorted(steady(other["failed"]) - steady(row["failed"]))
+        if added:
+            quiet = False
+            print("  WORSE   %s %s: now fails %s" % (row["page"], row["device"], ", ".join(added)))
+        if fixed:
+            quiet = False
+            print("  better  %s %s: now passes %s" % (row["page"], row["device"], ", ".join(fixed)))
+    for page, device in before:
+        print("  missing %s %s" % (page, device))
+    if quiet:
+        print("  no change beyond the noise")
+
+
+def history(page):
+    for file in saved():
+        data = load(file)
+        for row in data["pages"]:
+            if row["page"] == page:
+                print("%s  %-8s perf %3s  LCP %7s  TBT %7s  CLS %s  %8s  %s" % (
+                    data["date"][:10], row["device"], value(row, "performance"), text("lcp_ms", row["lcp_ms"]),
+                    text("tbt_ms", row["tbt_ms"]), text("cls", row["cls"]), text("bytes", row["bytes"]), data["note"]))
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    files = saved()
+    if "--history" in sys.argv:
+        return history(args[0] if args else "/")
+    if len(args) == 2:
+        pair = [os.path.join(REPORTS, os.path.basename(a).removesuffix(".json") + ".json") for a in args]
+        for file in pair:
+            if not os.path.exists(file):
+                sys.exit("lighthouse-compare: no %s" % os.path.relpath(file, ROOT))
+    elif args:
+        sys.exit("lighthouse-compare: give two audits, or none")
+    elif len(files) < 2:
+        sys.exit("lighthouse-compare: %d audit saved; two are needed (mise run lighthouse)" % len(files))
+    else:
+        pair = [files[0] if "--first" in sys.argv else files[-2], files[-1]]
+    show(load(pair[0]), load(pair[1]))
+
+
+if __name__ == "__main__":
+    main()

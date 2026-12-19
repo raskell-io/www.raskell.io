@@ -57,6 +57,14 @@ These read `public/`, so they need a build first.
 | `og [path ...]` | A 1200x630 social card for every page, or only for the paths given (`articles/<slug>`), in `public/og/`. With `OG_CACHE=<dir>` it only draws cards that changed | Chrome or Chromium (`CHROME` to name its path) |
 | `indexnow [since-commit]` | Tells IndexNow which pages changed. CI runs it after a deploy; there is rarely a reason to run it by hand | network |
 
+## Speed
+
+| Task | What it does | Needs |
+|---|---|---|
+| `lighthouse` | Audits seven pages of the live site with Lighthouse, phone and desktop, three runs each, saves the numbers in `reports/lighthouse/<date>-<time>.json` (committed), and compares them with the audit before. `--note "..."` says what changed; `--quick /search/` looks at one page without saving | Node, Chrome, network |
+| `lighthouse-compare` | Compares the last two audits; `--first` takes the oldest and the newest, two names take those, `--history /search/` lists one page over time | |
+| `cache-check` | Checks that every file `static/_headers` lets browsers keep for a year is linked with a version (`?h=` or `?v=`) in `public/`; `--live` also checks the headers raskell.io sends | a build; network for `--live` |
+
 ## Social posts
 
 | Task | What it does |

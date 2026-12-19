@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+#MISE description="Audit the live site with Lighthouse, save the numbers in reports/lighthouse/, and compare them with the last time"
+"""
+mise run lighthouse                          seven pages, phone and desktop, three runs each
+mise run lighthouse --note "new covers"      the same, with a line on what changed since the last time
+mise run lighthouse --quick                  one run each: a look, not saved unless --save is given
+mise run lighthouse / /search/               only these pages (not saved unless --save is given)
+mise run lighthouse --site http://127.0.0.1:1111   another address, such as a local build (never saved)
+mise run lighthouse --from <dir>             condense Lighthouse JSON reports that exist already
+
+The saved file, reports/lighthouse/<date>-<time>.json, is committed: the median of the runs per page and device, the
+single performance scores (so an outlier stays visible), and the audits that did not pass. The full reports go to
+.lighthouse/<date>-<time>/ (gitignored); open one in https://googlechrome.github.io/lighthouse/viewer/.
+
+The version of Lighthouse is pinned in VERSION, because its scoring changes between versions: raise it on purpose,
+and expect the next comparison to say so. Run it on a quiet machine, one at a time; the audits measure this
+computer too. These are lab numbers. What readers get is in Cloudflare Web Analytics.
+
+Needs node (npx) and Chrome; set CHROME to its path if it is not found. Comparing: `mise run lighthouse-compare`.
+"""
+import argparse
+import datetime
+import importlib.machinery
+import importlib.util
+import json
+import os
+import statistics
+import subprocess
+import sys
+import urllib.parse
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+REPORTS = os.path.join(ROOT, "reports", "lighthouse")
+RAW = os.path.join(ROOT, ".lighthouse")
+SITE = "https://raskell.io"
+VERSION = "13.9.1"
+# One page per template that matters. The article is a fixed one, so that the numbers stay comparable.
+PAGES = ["/", "/articles/", "/articles/solved-enough/", "/map/", "/reading/", "/search/", "/gallery/"]
+METRICS = {
+    "fcp_ms": ("first-contentful-paint", 0),
+    "lcp_ms": ("largest-contentful-paint", 0),
+    "tbt_ms": ("total-blocking-time", 0),
+    "cls": ("cumulative-layout-shift", 3),
+    "speed_index_ms": ("speed-index", 0),
+    "ttfb_ms": ("server-response-time", 0),
+    "bytes": ("total-byte-weight", 0),
+}
+CATEGORIES = ["performance", "accessibility", "best-practices", "seo"]
+
+
+def audit(url, device, out):
+    command = ["npx", "--yes", "lighthouse@" + VERSION, url, "--quiet", "--output=json", "--output-path=" + out,
+               "--chrome-flags=--headless=new", "--only-categories=" + ",".join(CATEGORIES)]
+    if device == "desktop":
+        command.append("--preset=desktop")
+    env = dict(os.environ)
+    if env.get("CHROME"):
+        env["CHROME_PATH"] = env["CHROME"]
+    done = subprocess.run(command, capture_output=True, text=True, env=env)
+    if done.returncode != 0 or not os.path.exists(out):
+        print("  failed: %s" % (done.stderr.strip().splitlines() or ["no report"])[-1])
+
+
+def median(values, digits=0):
+    value = statistics.median(values)
+    return round(value, digits) if digits else int(round(value))
+
+
+def condense(folder, note):
+    """The reports of one folder as the dictionary that is saved, or None when there is nothing usable."""
+    groups, versions, machine, browsers, times = {}, set(), [], set(), []
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".json"):
+            continue
+        with open(os.path.join(folder, name)) as file:
+            report = json.load(file)
+        if report.get("runtimeError"):
+            print("lighthouse: %s left out: %s" % (name, report["runtimeError"].get("code")))
+            continue
+        path = urllib.parse.urlparse(report["requestedUrl"]).path
+        groups.setdefault((path, report["configSettings"]["formFactor"]), []).append(report)
+        versions.add(report["lighthouseVersion"])
+        machine.append(report["environment"]["benchmarkIndex"])
+        browsers.add(report["environment"]["hostUserAgent"].partition("Chrome/")[2].split(".")[0])
+        times.append(report["fetchTime"])
+    if not groups:
+        return None
+    rows = []
+    for (path, device), reports in sorted(groups.items(), key=lambda g: (g[0][1] != "mobile", g[0][0])):
+        row = {"page": path, "device": device, "runs": len(reports), "scores": {}}
+        for category in CATEGORIES:
+            scores = [r["categories"][category]["score"] for r in reports if category in r["categories"]]
+            scores = [round(s * 100) for s in scores if s is not None]
+            if scores:
+                row["scores"][category] = median(scores)
+            if category == "performance":
+                row["performance_runs"] = scores
+        for key, (audit_id, digits) in METRICS.items():
+            values = [r["audits"][audit_id]["numericValue"] for r in reports
+                      if "numericValue" in r["audits"].get(audit_id, {})]
+            row[key] = median(values, digits) if values else None
+        row["failed"] = failed(reports)
+        rows.append(row)
+    return {
+        "date": min(times), "note": note, "lighthouse": ", ".join(sorted(versions)),
+        "chrome": ", ".join(sorted(browsers)), "benchmark_index": median(machine), "pages": rows,
+    }
+
+
+def failed(reports):
+    """Audits below 0.9 in at least half of the runs that have them, with what Lighthouse says could be saved."""
+    metric_ids = {audit_id for audit_id, _ in METRICS.values()}
+    seen = {}
+    for report in reports:
+        for category in report["categories"].values():
+            for ref in category["auditRefs"]:
+                result = report["audits"][ref["id"]]
+                if ref["id"] in metric_ids or result["score"] is None:
+                    continue
+                entry = seen.setdefault(ref["id"], {"of": set(), "bad": {}})
+                entry["of"].add(id(report))
+                if result["score"] < 0.9:
+                    entry["bad"][id(report)] = result.get("displayValue", "")
+    return {name: next(iter(e["bad"].values())) for name, e in sorted(seen.items())
+            if e["bad"] and len(e["bad"]) * 2 >= len(e["of"])}
+
+
+def compare_module():
+    loader = importlib.machinery.SourceFileLoader("lighthouse_compare", os.path.join(HERE, "lighthouse-compare"))
+    spec = importlib.util.spec_from_loader("lighthouse_compare", loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="mise run lighthouse", description=__doc__.split("\n\n")[1])
+    parser.add_argument("pages", nargs="*", help="paths on the site (default: the fixed seven)")
+    parser.add_argument("--runs", type=int, default=3, help="runs per page and device (default 3)")
+    parser.add_argument("--quick", action="store_true", help="one run each, not saved")
+    parser.add_argument("--save", action="store_true", help="save a partial or quick audit too")
+    parser.add_argument("--device", choices=["mobile", "desktop"], help="only this device")
+    parser.add_argument("--site", default=SITE, help="another address (never saved)")
+    parser.add_argument("--note", default="", help="what changed since the last time")
+    parser.add_argument("--from", dest="source", help="condense the reports in this folder instead of running")
+    args = parser.parse_args()
+    runs = 1 if args.quick else args.runs
+    if runs < 1:
+        parser.error("--runs must be at least 1")
+    site = args.site.rstrip("/")
+    pages = args.pages or PAGES
+    if any(not p.startswith("/") for p in pages):
+        parser.error("pages are paths, such as /search/")
+
+    if args.source:
+        folder = args.source
+        whole = True
+    else:
+        folder = os.path.join(RAW, datetime.datetime.now().strftime("%Y-%m-%d-%H%M%S"))
+        os.makedirs(folder)
+        whole = not args.pages and not args.device and runs >= 3
+        for page in pages:
+            for device in [args.device] if args.device else ["mobile", "desktop"]:
+                print("lighthouse: %s %s, %d run%s" % (page, device, runs, "" if runs == 1 else "s"), flush=True)
+                for n in range(1, runs + 1):
+                    slug = page.strip("/").replace("/", "-") or "home"
+                    audit(site + page, device, os.path.join(folder, "%s-%s-%d.json" % (slug, device, n)))
+    result = condense(folder, args.note)
+    if not result:
+        sys.exit("lighthouse: no usable report in %s" % folder)
+    expected = 0 if args.source else len(pages) * (1 if args.device else 2)
+    complete = len(result["pages"]) >= expected and (args.source or all(r["runs"] == runs for r in result["pages"]))
+
+    compare = compare_module()
+    last = compare.saved()[-1:]
+    if site == SITE and complete and (whole or args.save):
+        os.makedirs(REPORTS, exist_ok=True)
+        stamp = datetime.datetime.fromisoformat(result["date"].replace("Z", "+00:00")).strftime("%Y-%m-%d-%H%M")
+        target = os.path.join(REPORTS, stamp + ".json")
+        with open(target, "w") as file:
+            json.dump(result, file, indent=1, ensure_ascii=False)
+            file.write("\n")
+        print("lighthouse: saved %s" % os.path.relpath(target, ROOT))
+        last = [f for f in compare.saved() if f != target][-1:]
+    else:
+        print("lighthouse: not saved (%s)" % ("some runs failed" if not complete else
+                                               "another address" if site != SITE else "partial or quick; --save keeps it"))
+    print("lighthouse: full reports in %s\n" % os.path.relpath(folder, ROOT))
+    compare.show(compare.load(last[0]) if last else None, result)
+    if not complete:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
