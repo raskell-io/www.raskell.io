@@ -899,6 +899,7 @@ figure.globe .globe__land { fill: var(--g-land); }
 .palette { display: inline-flex; gap: 0.2em; margin-inline-start: 0.45em; vertical-align: -0.12em; }
 .palette__chip { display: inline-block; width: 0.95em; height: 0.95em; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); }
 .prose figure.gfig--narrow { max-width: 18rem; margin-inline: auto; }
+.prose figure.gfig--tall { max-width: 26rem; margin-inline: auto; }
 .gfig--grid .gfig__frame { aspect-ratio: 4 / 3 !important; }
 // A row shares one height: each picture's width follows its proportions (--gfig-r, width over height, from the shortcode).
 .gfig--row .gfig__pics { display: flex; align-items: flex-start; }

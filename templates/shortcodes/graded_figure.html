@@ -4,12 +4,12 @@
     {% end %}
     src: paths under static/, separated by commas. alt: one text per picture, separated by "|". grid = true lays
     the pictures out three across (two on a phone), each cropped to 4:3; without it they share one row. narrow = true keeps a single tall
-    or square picture to a third of the column. The grade is the page's own when
+    or square picture to a third of the column; tall = true gives a portrait picture with words in it more room (26rem). The grade is the page's own when
     it sets grade under [extra] (templates/partials/grades/<grade>.html, #page-grade), else the theme's tritone.
     The Markdown copy turns it into images and the caption. -#}
 {%- set srcs = src | split(pat=",") %}{% set alts = alt | default(value="") | split(pat="|") %}
 {%- set gid = "seijaku-grade" %}{% if page is defined and page.extra.grade is defined %}{% set gid = "page-grade" %}{% endif %}
-<figure class="gfig{% if grid | default(value=false) %} gfig--grid{% else %} gfig--row{% endif %}{% if narrow | default(value=false) %} gfig--narrow{% endif %}">
+<figure class="gfig{% if grid | default(value=false) %} gfig--grid{% else %} gfig--row{% endif %}{% if narrow | default(value=false) %} gfig--narrow{% endif %}{% if tall | default(value=false) %} gfig--tall{% endif %}">
 <div class="gfig__pics" style="--gfig-n: {{ srcs | length }}">
 {%- for s in srcs %}{% set p = s | trim %}{% set a = alts[loop.index0] | default(value="") | trim %}
 {%- set meta = get_image_metadata(path="static/" ~ p, allow_missing=true) %}

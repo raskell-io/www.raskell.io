@@ -454,7 +454,7 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
   its text copied exactly: drawn as X shows it, nothing loaded from X. `more = true` for a post quoted in part. Say in the
   prose what the post is (a rumour, a claim, an announcement); quoting it is not vouching for it.
 - Pictures that should show their colours on request: `{% graded_figure(src="a.avif, b.avif", alt="A | B", grid=true) %}caption{% end %}`
-  (paths under `static/`; `grid` lays them out three across, each cropped to 4:3; `narrow` keeps one tall picture small). Each
+  (paths under `static/`; `grid` lays them out three across, each cropped to 4:3; `narrow` keeps one tall picture small, `tall` gives one with words in it more room). Each
   picture sits in a grade and shows its own colours on hover. The grade is the theme's tritone, or the page's own with
   `grade = "aqua"` under `[extra]` (`templates/partials/grades/`, one branch per grade in `body_end.html`). Colour
   swatches after a name: `{{ palette(name="Y2K", colors="#c8d0d8 #8fb3d9") }}`. The Markdown copy turns the figure into
