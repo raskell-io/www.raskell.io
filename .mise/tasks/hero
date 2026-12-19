@@ -142,6 +142,7 @@ def main():
         set_extra(p, fields)
     print("hero %s: static/%s.png and .avif (%dx%d), static/covers/%s.avif; front matter set in %d page%s"
           % (a.slug, a.slug, W, H, a.slug, len(pages), "" if len(pages) == 1 else "s"))
+    subprocess.run([os.path.join(ROOT, ".mise", "tasks", "image-sizes")], check=True)  # the smaller copies
     print("look at static/%s.png before committing" % a.slug)
 
 

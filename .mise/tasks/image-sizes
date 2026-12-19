@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+#MISE description="Write the smaller copies of covers and photos that pages offer to small screens (static/small/), and their list data/image-sizes.json"
+"""
+mise run image-sizes              write what is missing or out of date, drop what has lost its source
+mise run image-sizes --check      only report, and exit with 1 when something is missing or out of date
+mise run image-sizes --force      write every copy again
+
+A book cover in the reading log is shown 70 px wide and a photo in the gallery 350 to 560, but the files are up to
+2400 px wide. This writes smaller copies to static/small/<width>/<path>.avif, without metadata, and lists them in
+data/image-sizes.json; the theme's macros/img.html offers them in srcset, so a browser takes the size that fits the
+screen. A click still opens the whole picture. A copy that would not save at least a tenth of the bytes is left out.
+
+Zola cannot read AVIF and CI has no encoder, so the copies are made here and committed. The tasks that write covers
+(hero, covers, reading-covers) run this; run it by hand after adding a photo to the gallery or a review card. The list
+keeps a hash of each source, and `mise run tags-check` fails when a picture changed and its copies did not.
+
+Needs ImageMagick 7.
+"""
+import concurrent.futures
+import glob
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+STATIC = os.path.join(ROOT, "static")
+LIST = os.path.join(ROOT, "data", "image-sizes.json")
+# The widths follow from what the pages show, at two to three device pixels per CSS pixel.
+KINDS = [
+    ("covers/reading/*.avif", [120, 240]),  # 60 to 104 px: the reading log, the home page
+    ("covers/*.avif", [400, 800]),        # 198 px in lists, 350 to 640 on cards and at the top of an article
+    ("review-*.avif", [400, 800]),        # review cards, in the same places
+    ("start-here-*.avif", [400, 800]),    # cards on Start here
+]
+PHOTOS = [800, 1200]                      # the gallery (350 to 563 px) and the strip on topic pages
+
+
+def digest(file):
+    with open(file, "rb") as handle:
+        return hashlib.sha256(handle.read()).hexdigest()[:16]
+
+
+def sources():
+    found = {}
+    for pattern, widths in KINDS:
+        for file in glob.glob(os.path.join(STATIC, pattern)):
+            found[os.path.relpath(file, STATIC)] = widths
+    with open(os.path.join(ROOT, "data", "gallery.toml")) as handle:
+        for path in re.findall(r'^file\s*=\s*"([^"]+)"', handle.read(), re.M):
+            found[path] = PHOTOS
+    return dict(sorted(found.items()))
+
+
+def copy_of(path, width):
+    return os.path.join(STATIC, "small", str(width), os.path.splitext(path)[0] + ".avif")
+
+
+def current(path, entry):
+    return (entry and entry["source"] == digest(os.path.join(STATIC, path))
+            and all(os.path.isfile(copy_of(path, w)) and digest(copy_of(path, w)) == h for w, h in entry["small"].items()))
+
+
+def make(path, widths):
+    source = os.path.join(STATIC, path)
+    full = int(subprocess.run(["magick", "identify", "-format", "%w", source + "[0]"],
+                              capture_output=True, text=True, check=True).stdout)
+    small = {}
+    for width in widths:
+        target = copy_of(path, width)
+        if os.path.exists(target):
+            os.remove(target)
+        if width >= full:
+            continue
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        subprocess.run(["magick", source + "[0]", "-resize", "%dx" % width, "-strip", "-quality", "50", target], check=True)
+        if os.path.getsize(target) > 0.9 * os.path.getsize(source):
+            os.remove(target)
+            continue
+        small[str(width)] = digest(target)
+    return {"width": full, "source": digest(source), "small": small}
+
+
+def main():
+    known = json.load(open(LIST)) if os.path.exists(LIST) else {}
+    wanted = sources()
+    missing = [p for p in wanted if not os.path.isfile(os.path.join(STATIC, p))]
+    if missing:
+        sys.exit("image-sizes: no static/%s" % missing[0])
+    stale = [p for p in wanted if "--force" in sys.argv or not current(p, known.get(p))]
+    gone = [p for p in known if p not in wanted]
+    if "--check" in sys.argv:
+        for path in stale:
+            print("image-sizes: %s has no current small copies (mise run image-sizes)" % path)
+        for path in gone:
+            print("image-sizes: %s is listed but no longer used (mise run image-sizes)" % path)
+        sys.exit(1 if stale or gone else 0)
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        for path, entry in zip(stale, pool.map(lambda p: make(p, wanted[p]), stale)):
+            known[path] = entry
+    for path in gone:
+        del known[path]
+    keep = {copy_of(p, w) for p, e in known.items() for w in e["small"]}
+    dropped = [f for f in glob.glob(os.path.join(STATIC, "small", "**", "*.avif"), recursive=True) if f not in keep]
+    for file in dropped:
+        os.remove(file)
+    with open(LIST, "w") as handle:
+        handle.write("{\n" + ",\n".join(json.dumps(p) + ": " + json.dumps(known[p], sort_keys=True) for p in sorted(known)) + "\n}\n")
+    print("image-sizes: %d pictures, %d copies (%d KB); %d pictures written, %d old copies removed" % (
+        len(known), len(keep), sum(os.path.getsize(f) for f in keep) // 1024, len(stale), len(dropped)))
+
+
+if __name__ == "__main__":
+    main()

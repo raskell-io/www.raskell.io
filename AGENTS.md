@@ -237,6 +237,8 @@ Covers are fetched once and committed; CI does not fetch them.
    the picture shows. Set `page` when it illustrates an article and `work` when it shows a book from the reading log.
    Then `mise run map-thumbs <id>` writes the small copy its dot on the map shows (`static/gallery/thumbs/<id>.avif`);
    commit it with the photo. Without it the map loads the whole photo for a 20 px dot, and `tags-check` notes it.
+   `mise run image-sizes` writes the smaller copies for small screens (`static/small/`, `data/image-sizes.json`); commit
+   them too. `tags-check` fails without them.
 3. Leave `graded` out for a photo in colour: the page lays the tritone over it. Set `graded = true` only when the
    file itself is already toned.
 4. It reaches `/gallery/`, the strip on each of its topic pages, the map as a photo node, search under Photos,
@@ -472,4 +474,5 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - Never commit `linkedin-*.md` or `x-*.md` drafts in the repo root (both are gitignored).
 - Generated files are gitignored: `static/llms*.txt`, `static/{articles,notes}/`, `static/talks/*.md`, `static/data/*.md`,
   `static/reading.json`, `static/gallery.json`, `public/`. Committed by hand: covers in `static/covers/`, reading covers in
-  `static/covers/reading/`.
+  `static/covers/reading/`, and the smaller copies of both, of review cards, and of gallery photos in `static/small/` with
+  their list `data/image-sizes.json` (`mise run image-sizes`, which the cover tasks run themselves).

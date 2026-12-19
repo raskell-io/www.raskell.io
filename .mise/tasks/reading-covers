@@ -81,3 +81,4 @@ for block in re.split(r"^\[\[works\]\]\s*$", text, flags=re.M)[1:]:
         text = re.sub(r'(^id = "%s"\n(?:(?!\[\[works\]\]).*\n)*?kind = .*\n)' % re.escape(work["id"]), lambda m: m.group(1) + line + "\n", text, count=1, flags=re.M)
         open("data/reading.toml", "w").write(text)
     print("%-40s %s -> %s" % (work["id"], how, target))
+subprocess.run([os.path.join(".mise", "tasks", "image-sizes")], check=True)  # the smaller copies

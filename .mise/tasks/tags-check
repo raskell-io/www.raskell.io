@@ -32,6 +32,7 @@ Exit status 1 when there is an error, so CI or a pre-commit hook can use it.
 import glob
 import os
 import re
+import subprocess
 import sys
 
 os.chdir(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
@@ -174,6 +175,12 @@ if os.path.exists("data/gallery.toml"):
         # Not an error: the map then loads the photo itself for its dot.
         if field("id") and not os.path.isfile(os.path.join("static", "gallery", "thumbs", pid + ".avif")):
             print("gallery %-24s note: no small copy for the map (mise run map-thumbs %s)" % (pid, pid))
+
+# Smaller copies of covers and photos (mise run image-sizes): a picture that changed would show its old copy.
+sized = subprocess.run([os.path.join(".mise", "tasks", "image-sizes"), "--check"], capture_output=True, text=True)
+if sized.returncode:
+    errors += 1
+    print((sized.stdout + sized.stderr).strip())
 
 # Peers (data/peers.toml): people with a site of their own, shown on /peers/, on the map, in llms.txt and peers.opml.
 XFN = {"friend", "acquaintance", "contact", "met", "co-worker", "colleague", "co-resident", "neighbor", "child",

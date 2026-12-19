@@ -120,6 +120,7 @@ def main(slugs):
             "-resize", "x400>", "-quality", "60", dst)
         add_cover_field(md, f"covers/{stem}.avif")
         print(f"cover {slug}: {R - L}x{B - T} ({note})")
+    subprocess.run([os.path.join(".mise", "tasks", "image-sizes")], check=True)  # the smaller copies
 
 
 if __name__ == "__main__":

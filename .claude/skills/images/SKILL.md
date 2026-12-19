@@ -19,6 +19,9 @@ recipes; this skill is the order of work and the judgement the commands cannot m
   `mise run brand-kit` strip on their own; `mise run tags-check` rejects a gallery file that still has any.
 - AVIF for the page, PNG only where a card or a download needs it. At most 2400 px wide.
 - Alt text says what is in the picture for someone who cannot see it. A caption is in the site's voice.
+- After a new or replaced review card or gallery photo: `mise run image-sizes` writes the smaller copies that small
+  screens load, and `tags-check` fails without them. The cover tasks run it themselves. Commit `static/small/` and
+  `data/image-sizes.json` with the picture.
 - Look at the result too, on the page it lands on, in light and dark and at phone width.
 
 ## 2. Which kind
