@@ -724,6 +724,8 @@ figure.globe .globe__land { fill: var(--g-land); }
   .companion__bot { width: 72px; height: 72px; }
   .companion__say { max-width: 60vw; font-size: .8rem; }
 }
+@media (max-width: 44rem) { .interior--search .companion { display: none; } }   // results and the keyboard need that corner
+@media (max-width: 64rem) { html:has(.topnav__menu[open]) .companion { display: none; } }   // it would sit on the sheet's button
 @media (max-width: 48rem) { .companion-switch { margin-inline-start: 0; } }
 @media (prefers-reduced-motion: reduce) { .companion__bot, .companion__say { transition: none; } .companion__bot:hover { transform: none; } .companion__menu { animation: none; } }
 @media print { .companion { display: none; } }
