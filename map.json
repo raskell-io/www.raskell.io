@@ -2,18 +2,18 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-19T14:45:10+00:00",
+ "generated": "2026-12-20T01:09:34+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 797,
-  "links": 3809,
+  "nodes": 799,
+  "links": 3812,
   "kinds": {
    "article": 68,
    "note": 118,
    "talk": 1,
    "dataset": 2,
-   "tag": 232,
+   "tag": 234,
    "series": 2,
    "category": 2,
    "project": 32,
@@ -25,7 +25,7 @@
   },
   "relations": {
    "about": 2190,
-   "broader": 348,
+   "broader": 351,
    "defined_in": 11,
    "first_used_in": 21,
    "part_of": 15,
@@ -2787,7 +2787,7 @@
    "description": "The stories, games, films, books, and images people live with, what they make of them, and what those make of people.",
    "topic_kind": "domain",
    "pages": 3,
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "t:cyberparadism",
@@ -3884,7 +3884,7 @@
    "description": "Smell and taste as senses: how noses and brains recognise mixtures of molecules, and how far machines are from reading and writing them.",
    "topic_kind": "concept",
    "pages": 2,
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "t:open-data",
@@ -4763,6 +4763,17 @@
    "degree": 5
   },
   {
+   "id": "t:food",
+   "kind": "tag",
+   "label": "Food",
+   "url": "https://raskell.io/tags#food",
+   "meta": "Concept · no pages yet",
+   "description": "What people cook, eat, and drink, and what a dish carries with it: ingredients and technique, the place it comes from, and the rooms in which it is served.",
+   "topic_kind": "concept",
+   "pages": 0,
+   "degree": 2
+  },
+  {
    "id": "t:geography",
    "kind": "tag",
    "label": "Geography",
@@ -4805,6 +4816,17 @@
    "topic_kind": "concept",
    "pages": 0,
    "degree": 6
+  },
+  {
+   "id": "t:tea",
+   "kind": "tag",
+   "label": "Tea",
+   "url": "https://raskell.io/tags#tea",
+   "meta": "Concept · no pages yet",
+   "description": "The drink brewed from the leaves of Camellia sinensis, and the culture around it: green, oolong, and black teas, how they are brewed and scented, and the houses that serve them.",
+   "topic_kind": "concept",
+   "pages": 0,
+   "degree": 2
   },
   {
    "id": "t:theology",
@@ -16296,6 +16318,11 @@
    "rel": "broader"
   },
   {
+   "source": "t:food",
+   "target": "t:culture",
+   "rel": "broader"
+  },
+  {
    "source": "t:lost-civilisations",
    "target": "t:antiquity",
    "rel": "broader"
@@ -16318,6 +16345,16 @@
   {
    "source": "t:pandemics",
    "target": "t:risk",
+   "rel": "broader"
+  },
+  {
+   "source": "t:tea",
+   "target": "t:food",
+   "rel": "broader"
+  },
+  {
+   "source": "t:tea",
+   "target": "t:olfaction",
    "rel": "broader"
   },
   {

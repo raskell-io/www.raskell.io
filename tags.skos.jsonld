@@ -2549,6 +2549,9 @@
      "@id": "https://raskell.io/tags/films/"
     },
     {
+     "@id": "https://raskell.io/tags/food/"
+    },
+    {
      "@id": "https://raskell.io/tags/games/"
     },
     {
@@ -4265,6 +4268,52 @@
     },
     {
      "@id": "https://raskell.io/tags/money/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#food",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Food",
+     "@language": "en"
+    },
+    {
+     "@value": "饮食",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "음식",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "food",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "What people cook, eat, and drink, and what a dish carries with it: ingredients and technique, the place it comes from, and the rooms in which it is served.",
+     "@language": "en"
+    },
+    {
+     "@value": "人们烹饪、食用和饮用的东西，以及一道菜所承载的一切：食材与技法、它的来处，以及端上它的空间。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "사람들이 요리하고 먹고 마시는 것, 그리고 한 접시의 요리가 담고 있는 것입니다. 재료와 기술, 요리가 온 곳, 그것을 내는 공간을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/culture/"
+    }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/tea/"
     }
    ]
   },
@@ -7654,6 +7703,11 @@
     {
      "@id": "https://raskell.io/tags/life-sciences/"
     }
+   ],
+   "skos:narrower": [
+    {
+     "@id": "https://raskell.io/tags/tea/"
+    }
    ]
   },
   {
@@ -10470,6 +10524,50 @@
    "skos:broader": [
     {
      "@id": "https://raskell.io/tags/life-sciences/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags#tea",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Tea",
+     "@language": "en"
+    },
+    {
+     "@value": "茶",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "차",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "tea",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "The drink brewed from the leaves of Camellia sinensis, and the culture around it: green, oolong, and black teas, how they are brewed and scented, and the houses that serve them.",
+     "@language": "en"
+    },
+    {
+     "@value": "用茶树叶片冲泡的饮品，以及围绕它的文化：绿茶、乌龙茶和红茶，它们如何冲泡和窨香，以及供应它们的茶馆。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "차나무 잎을 우려낸 음료와 그것을 둘러싼 문화입니다. 녹차와 우롱차와 홍차, 그것을 우리고 향을 입히는 방법, 그리고 차를 내는 찻집을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/food/"
+    },
+    {
+     "@id": "https://raskell.io/tags/olfaction/"
     }
    ]
   },

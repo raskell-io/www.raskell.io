@@ -5,6 +5,7 @@ topic_kind: concept
 url: https://raskell.io/tags/olfaction/
 graph_id: t:olfaction
 broader: [neuroscience, life-sciences]
+narrower: [tea]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -17,6 +18,10 @@ Smell and taste as senses: how noses and brains recognise mixtures of molecules,
 
 - [Neuroscience](https://raskell.io/tags/neuroscience.md): Brains and nervous systems: connectomes, neural recording, and the attempt to model what neurons compute.
 - [Life sciences](https://raskell.io/tags/life-sciences.md): Biology and medicine: how living systems work, and how we learn to measure, model, and treat them.
+
+## Narrower topics
+
+- [Tea](https://raskell.io/tags/tea.md): The drink brewed from the leaves of Camellia sinensis, and the culture around it: green, oolong, and black teas, how they are brewed and scented, and the houses that serve them.
 
 ## Articles
 
