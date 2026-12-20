@@ -38,7 +38,7 @@ Every kind of content has exactly one source of truth.
 | Bookmark | `data/bookmarks.toml`, one `[[bookmarks]]` block | id, name, url, kind (garden, blog, site), topics | a site I read without knowing the people behind it; the fields of a peer except `xfn`, plus `icon` (its own icon, saved under `static/images/bookmarks/`); nobody to ask first; listed on `/bookmarks/` |
 | Project or app | `data/projects/<slug>.toml` | title, description, status, links, topics | listed by adding the slug to a tier in `content/projects/_index.md` or `content/apps/_index.md`; `schema_type` (default SoftwareApplication; VideoGame, Book, ResearchProject, Project) and `app_category` (default DeveloperApplication) set its JSON-LD; `entity_id` is the `@id` the project's own site uses for itself in its JSON-LD, added to `sameAs` |
 | Topic | `data/tags.toml` | name, kind (domain, concept, technology, site), description | `broader` links it into the graph; define it before using it; translate it in `data/tags.<code>.toml`. A concept's description is a definition first. A concept with a history is a term: `origin` (coined, sharpened, adopted), `first_used`, `credit`, `credit_year`, `credit_title`, `credit_url`, `aliases`, and `page` (the page that explains it), documented at the top of the file |
-| Category | `config.toml`, `extra.seijaku.categories_descriptions` | a one-line description | a form of writing, not a subject: `reviews`, `self-portrait` |
+| Category | `config.toml`, `extra.seijaku.categories_descriptions` | a one-line description | a form of writing, not a subject: `reviews`, `self-portrait`, `unbuilt` |
 | Series | `taxonomies.series` on each part, `extra.seijaku.series_descriptions` in config | | only for real multi-part reading orders |
 
 The brand page (`content/brand.md` and its translations) is the media kit: its files live in `static/brand/` and are
@@ -151,6 +151,10 @@ take the same field, for a correction or a section added after the launch.
 A page in which I describe myself rather than my work (what I use, where I feel at home, the people who shaped me,
 the GOAT charts) is a note in the `self-portrait` category: `categories = ["self-portrait"]` under `[taxonomies]`,
 topics for what it is about, and `updated` when it changes, since these pages are kept up to date.
+
+A design for something that does not exist (a shop, a place, a product) is a note in the `unbuilt` category:
+`categories = ["unbuilt"]`. It says near the top that the thing is not built, keeps true history apart from invention,
+marks what has not been tried, and says what would probably go wrong.
 
 ### A new talk
 1. `content/talks/<slug>.md` with `template = "slide-deck.html"`, `date`, `description`, and under
