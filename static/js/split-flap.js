@@ -46,22 +46,40 @@
     c.textContent = ch === " " ? " " : ch;
     c.classList.remove("is-flip"); void c.offsetWidth; c.classList.add("is-flip");
   }
-  words[0].split("").forEach(function (ch) { board.appendChild(cell(ch)); });
+  // The stylesheet sizes the board on phones from --flaps, the width of the phrase in cells (a Chinese or Korean space
+  // is a narrow cell), and gives --flap-min: a shorter phrase gets blank flaps up to it, so the board keeps its width.
+  var SPACE = SCRIPT[lang] ? 0.41 : 1, BLANK = SCRIPT[lang] ? "\u3000" : " ";
+  function units(chars) { return chars.reduce(function (n, ch) { return n + (ch === " " ? SPACE : 1); }, 0); }
+  function padded(word) {
+    var chars = word.split(""), min = parseFloat(getComputedStyle(el).getPropertyValue("--flap-min")) || 0;
+    while (units(chars) + 1 <= min + 0.01) { chars.push(BLANK); }
+    return chars;
+  }
+  function size(n, grow) { el.classList.toggle("is-growing", !!grow); el.style.setProperty("--flaps", n.toFixed(2)); }
+  var shown = padded(words[0]);
+  size(units(shown));
+  shown.forEach(function (ch) { board.appendChild(cell(ch)); });
 
   var index = 0, busy = false;
   function roll(next) {
     busy = true;
-    var target = next.split("");
+    var target = padded(next), from = units(shown), to = units(target), peak = 0;
+    // While it turns, each cell may be as wide as the wider of its two characters: make room for that first.
+    for (var k = 0; k < Math.max(shown.length, target.length); k++) { peak += Math.max(shown[k] ? units([shown[k]]) : 0, target[k] ? units([target[k]]) : 0); }
+    if (peak > from) { size(peak); }
+    shown = target;
     while (board.children.length < target.length) { board.appendChild(cell(" ")); }
     var cells = Array.prototype.slice.call(board.children), done = 0;
     cells.forEach(function (c, i) {
-      var to = target[i] || " ", spins = 3 + Math.floor(Math.random() * 4);
-      if (c.textContent === (to === " " ? " " : to)) { spins = 0; }
+      var ch = target[i] || " ", spins = 3 + Math.floor(Math.random() * 4);
+      if (c.textContent === (ch === " " ? " " : ch)) { spins = 0; }
+      if (SCRIPT[lang] && ch === " ") { spins = 0; }   // a narrow cell; spinning wide characters in it would overrun
       setTimeout(function tick() {
         if (spins-- > 0) { setCell(c, GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length))); setTimeout(tick, STEP); return; }
-        if (c.textContent !== (to === " " ? " " : to)) { setCell(c, to); }
+        if (c.textContent !== (ch === " " ? " " : ch)) { setCell(c, ch); }
         if (++done === cells.length) {
           while (board.children.length > target.length) { board.removeChild(board.lastChild); }
+          if (to < Math.max(from, peak)) { size(to, true); }
           busy = false;
         }
       }, i * STAGGER);

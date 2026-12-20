@@ -195,18 +195,24 @@ svg.chart {
 // Split-flap board for the hero term (static/js/split-flap.js): one flap per character, a hairline
 // across the middle like a Solari board, and a short drop as each flap turns.
 .hero-term.is-flap { display: flex; width: fit-content; align-items: baseline; }   // the board always takes its own line
-// Phones: the column is narrow. The board is sized so its longest phrase ("field research.", 15 flaps, 9.9em
-// with the narrower flaps below) fills the column, and the first line comes down to meet it, so the two lines
-// read as one headline: the board is about 0.73 of the first line (0.86 on wide screens; it was 0.47 here when
-// the first line kept its size). --hero-col is the column: the viewport less the hero's side padding.
+// Phones: both lines fill the column (--hero-col, the viewport less the gutters). "Notes from the" is 5.9em wide, which
+// sets its size. The board is sized to the phrase it shows: --flaps, the number of cells, is written by the script on
+// every turn. --flap-min caps that size: a shorter phrase is filled up with blank flaps, as on a real board, so it
+// spans the column too. The line keeps the height of the largest size, so nothing below moves when the phrase changes.
 @media (max-width: 44rem) {
-  .hero-home__body { --hero-col: calc(100vw - 2 * 9.5vw); }
-  .hero-home__body h1:has(.hero-term.is-flap) { font-size: calc(var(--hero-col) / 7.3); }
-  .hero-home__body h1 .hero-term.is-flap { font-size: calc(var(--hero-col) / 10); white-space: nowrap; }
-  .hero-term.is-flap .flap { width: 0.62em; }
+  .hero-home__body { --hero-col: calc(100vw - 2 * var(--gutter)); }
+  .hero-home__body h1:has(.hero-term) { max-width: none; padding-block-end: 1.25rem; font-size: calc(var(--hero-col) / 5.95); }
+  .hero-home__body h1 .hero-term {
+    --flap-min: 9; --flap-w: 0.62em; --flap-unit: 0.66;
+    display: block; height: calc(var(--hero-col) / (var(--flap-min) * var(--flap-unit))); margin-block-start: calc(var(--hero-col) * 0.016);
+    font-size: calc(var(--hero-col) / 7.6);   // without the board (reduced motion): plain mono, a little narrower
+    white-space: nowrap;
+  }
+  .hero-home__body h1 .hero-term.is-flap { display: flex; width: auto; align-items: flex-start; font-size: calc(var(--hero-col) / (max(var(--flaps, 13), var(--flap-min)) * var(--flap-unit))); }
+  .hero-term.is-flap.is-growing { transition: font-size 260ms ease; }
+  .hero-term.is-flap .flap { width: var(--flap-w); }
   .hero-term.is-flap .flap-board { gap: 0.04em; }
 }
-@media (max-width: 25rem) { .hero-home__body { --hero-col: calc(100vw - 2.5rem); } }
 .flap-board { display: inline-flex; gap: 0.06em; letter-spacing: 0; }
 .flap {
   position: relative; display: inline-block; width: 0.66em; text-align: center;
@@ -226,10 +232,12 @@ svg.chart {
 // Chinese and Korean boards: a CJK glyph is about 1em wide, so the cells widen to fit it.
 .hero-term:is(:lang(zh), :lang(ko)) .flap { width: 1.04em; }
 .hero-term:is(:lang(zh), :lang(ko)) .flap--space { width: 0.4em; }
-// Phones: size the board to its longest phrase, 5 cells in Chinese ("实地研究。"), 10 in Korean ("콜드 스토리지에서.").
+// Phones: the first lines are 4.7em (Chinese) and 1.8em (Korean, which keeps the English size); blank cells from 5 and 7.
 @media (max-width: 44rem) {
-  .hero-home__body h1 .hero-term.is-flap:lang(zh) { font-size: 0.86em; }   // five cells fit at the wide-screen ratio
-  .hero-home__body h1 .hero-term.is-flap:lang(ko) { font-size: calc(var(--hero-col) / 10.9); }
+  .hero-home__body h1:has(.hero-term:lang(zh)) { font-size: calc(var(--hero-col) / 5.1); }
+  .hero-home__body h1 .hero-term:lang(zh) { --flap-min: 5; --flap-w: 1.04em; --flap-unit: 1.08; font-size: calc(var(--hero-col) / 5.4); }
+  .hero-home__body h1 .hero-term:lang(ko) { --flap-min: 7; --flap-w: 1.04em; --flap-unit: 1.08; font-size: calc(var(--hero-col) / 7.56); }
+  .hero-home__body h1 .hero-term.is-flap:is(:lang(zh), :lang(ko)) { font-size: calc(var(--hero-col) / (max(var(--flaps, 5), var(--flap-min)) * var(--flap-unit))); }
 }
 
 // People timeline (templates/shortcodes/people_timeline.html, static/js/people-timeline.js): wider than
@@ -719,19 +727,21 @@ figure.globe .globe__land { fill: var(--g-land); }
 @media (prefers-reduced-motion: reduce) { .mark-egg { transition: none; } }
 
 .companion-switch { margin-inline-start: 0.5rem; }
-@media (max-width: 640px) {
+@media (max-width: 48rem), (max-height: 32rem) {
   .companion { right: .6rem; bottom: .6rem; }
   .companion__bot { width: 72px; height: 72px; }
   .companion__say { max-width: 60vw; font-size: .8rem; }
 }
 @media (max-width: 44rem) { .interior--search .companion { display: none; } }   // results and the keyboard need that corner
 // On phones it steps aside with the bar while the reader scrolls on, unless it is talking or its menu is open.
-@media (max-width: 48rem) {
+@media (max-width: 48rem), (max-height: 32rem) {
   .companion { transition: opacity .26s ease, transform .32s cubic-bezier(.4, 0, .2, 1); }
   .nav-collapsed .companion:not(:has(.companion__say.is-on, .companion__menu:not([hidden]), :focus-visible)) { opacity: 0; transform: translateY(1.5rem); }
   .nav-collapsed .companion:not(:has(.companion__say.is-on, .companion__menu:not([hidden]), :focus-visible)) .companion__bot { pointer-events: none; }
 }
 @media (max-width: 48rem) and (prefers-reduced-motion: reduce) { .companion { transition: none; } }
+// On the map it would sit on the dots and the buttons, where every corner is in use.
+@media (max-width: 48rem), (max-height: 32rem) { body:has(.pagehead--map) .companion { display: none; } }
 @media (max-width: 64rem) { html:has(.topnav__menu[open]) .companion { display: none; } }   // it would sit on the sheet's button
 @media (max-width: 48rem) { .companion-switch { margin-inline-start: 0; } }
 @media (prefers-reduced-motion: reduce) { .companion__bot, .companion__say { transition: none; } .companion__bot:hover { transform: none; } .companion__menu { animation: none; } }
