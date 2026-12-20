@@ -100,6 +100,7 @@
       }
       i.badge = i.k === "article" && i.c.indexOf("reviews") >= 0 ? T("Review") :
         i.k === "work" ? T((i.m || "").split(" · ")[0]) : i.k === "link" ? i.dom : T(i.k.charAt(0).toUpperCase() + i.k.slice(1));
+      if (i.k === "topic") { i.m = T(i.m); }
       i.ik = i.k === "article" && i.c.indexOf("reviews") >= 0 ? "review" : i.k === "work" ? (i.m || "").split(" · ")[0].toLowerCase() : i.k;
       i.f = {
         title: norm(i.t),
