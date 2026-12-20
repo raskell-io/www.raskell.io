@@ -2,7 +2,6 @@
 title = "Chad"
 date = 2026-12-20
 description = "A protein-focused sandwich bar that does not exist: meat, bread, and no sauce, in a white-tiled room with a workout bench and Chads on the wall."
-draft = true
 
 [taxonomies]
 tags = ["food", "internet-culture", "design"]

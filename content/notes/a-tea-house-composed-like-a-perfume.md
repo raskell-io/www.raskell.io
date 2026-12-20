@@ -2,7 +2,6 @@
 title = "A tea house composed like a perfume"
 date = 2026-12-20
 description = "A tea house for Basel that does not exist: drinks built in top, heart, and base notes, its story, and the first three recipes, not yet tasted."
-draft = true
 
 [taxonomies]
 tags = ["tea", "olfaction", "basel", "design"]
