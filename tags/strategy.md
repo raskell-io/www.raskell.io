@@ -36,6 +36,7 @@ Winning against an opponent who adapts: in war, in business, and in games, from 
 
 ## Reading
 
+- [Game Theory and the Art of War](https://raskell.io/reading/#game-theory-and-the-art-of-war) (Dean Dudley and Tony Martin, backlog)
 - [Strategy](https://raskell.io/reading/#strategy-a-history) (Lawrence Freedman, backlog): Strategy from the Bible and the Greeks to military, revolutionary, and business strategy today.
 - [The Player of Games](https://raskell.io/reading/#the-player-of-games) (Iain M. Banks, backlog): A game player from the Culture, a post-scarcity civilisation, is sent to play for an empire's throne.
 - [The Art of War](https://raskell.io/reading/#the-art-of-war) (Sun Tzu, read): An ancient Chinese treatise on strategy: deception, terrain, knowing yourself and the enemy, and winning without fighting.

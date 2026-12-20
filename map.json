@@ -2,12 +2,12 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-20T15:18:31+00:00",
+ "generated": "2026-12-20T15:23:49+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 802,
-  "links": 3823,
+  "nodes": 803,
+  "links": 3826,
   "kinds": {
    "article": 68,
    "note": 120,
@@ -17,14 +17,14 @@
    "series": 2,
    "category": 3,
    "project": 32,
-   "work": 185,
+   "work": 186,
    "author": 92,
    "photo": 19,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 2197,
+   "about": 2200,
    "broader": 351,
    "defined_in": 11,
    "first_used_in": 21,
@@ -3274,7 +3274,7 @@
    "description": "The mathematics of decisions that depend on other people's decisions: deterrence, incentives, payoffs, and who carries the risk.",
    "topic_kind": "concept",
    "pages": 2,
-   "degree": 8
+   "degree": 9
   },
   {
    "id": "t:games",
@@ -3395,7 +3395,7 @@
    "description": "Events, institutions, and societies through time, with attention to sources, competing accounts, and uncertainty.",
    "topic_kind": "domain",
    "pages": 3,
-   "degree": 31
+   "degree": 32
   },
   {
    "id": "t:history-of-science",
@@ -4518,7 +4518,7 @@
    "description": "Winning against an opponent who adapts: in war, in business, and in games, from Sun Tzu to real-time strategy.",
    "topic_kind": "concept",
    "pages": 4,
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "t:surveillance",
@@ -7547,6 +7547,18 @@
    "work_kind": "book",
    "year": 1984,
    "degree": 4
+  },
+  {
+   "id": "w:game-theory-and-the-art-of-war",
+   "kind": "work",
+   "label": "Game Theory and the Art of War",
+   "url": "https://raskell.io/reading/#game-theory-and-the-art-of-war",
+   "meta": "Book · Dean Dudley and Tony Martin · in the backlog",
+   "status": "backlog",
+   "author": "Dean Dudley and Tony Martin",
+   "work_kind": "book",
+   "year": 2025,
+   "degree": 3
   },
   {
    "id": "w:micromotives-and-macrobehavior",
@@ -26946,6 +26958,21 @@
   {
    "source": "w:the-evolution-of-cooperation",
    "target": "t:simulation",
+   "rel": "about"
+  },
+  {
+   "source": "w:game-theory-and-the-art-of-war",
+   "target": "t:game-theory",
+   "rel": "about"
+  },
+  {
+   "source": "w:game-theory-and-the-art-of-war",
+   "target": "t:strategy",
+   "rel": "about"
+  },
+  {
+   "source": "w:game-theory-and-the-art-of-war",
+   "target": "t:history",
    "rel": "about"
   },
   {

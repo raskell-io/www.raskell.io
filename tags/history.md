@@ -36,6 +36,7 @@ Events, institutions, and societies through time, with attention to sources, com
 ## Reading
 
 - [A Peace to End All Peace](https://raskell.io/reading/#a-peace-to-end-all-peace) (David Fromkin, backlog): How the Allies broke up the Ottoman Empire after the First World War and drew the borders of the modern Middle East.
+- [Game Theory and the Art of War](https://raskell.io/reading/#game-theory-and-the-art-of-war) (Dean Dudley and Tony Martin, backlog)
 - [Seeing Like a State](https://raskell.io/reading/#seeing-like-a-state) (James C. Scott, backlog): Why grand state plans fail when they make the world legible and simple, and ignore local, practical knowledge.
 - [Strategy](https://raskell.io/reading/#strategy-a-history) (Lawrence Freedman, backlog): Strategy from the Bible and the Greeks to military, revolutionary, and business strategy today.
 - [The Lost Art of Scripture](https://raskell.io/reading/#the-lost-art-of-scripture) (Karen Armstrong, backlog): How sacred texts were once read as practice and ritual rather than as literal truth, across the world's religions.
