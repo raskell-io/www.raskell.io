@@ -29,5 +29,5 @@ Smell and taste as senses: how noses and brains recognise mixtures of molecules,
 
 ## Notes
 
-- [A tea house composed like a perfume](https://raskell.io/notes/a-tea-house-composed-like-a-perfume.md) (2026-12-20): A tea house for Basel that does not exist: drinks built in top, heart, and base notes, its story, and the first three recipes, not yet tasted.
+- [A tea house composed like a perfume](https://raskell.io/notes/a-tea-house-composed-like-a-perfume.md) (2026-12-20): SEN, an imagined takeaway tea bar in Basel, with three drinks built in top, heart and base notes.
 - [Smell is pattern recognition](https://raskell.io/notes/smell-is-pattern-recognition.md) (2026-11-21): Max Bennett explains neural networks with the nose. For the brain, smell is the easiest pattern to recognise; for machines, the hardest sense to build.

@@ -20,4 +20,4 @@ The drink brewed from the leaves of Camellia sinensis, and the culture around it
 
 ## Notes
 
-- [A tea house composed like a perfume](https://raskell.io/notes/a-tea-house-composed-like-a-perfume.md) (2026-12-20): A tea house for Basel that does not exist: drinks built in top, heart, and base notes, its story, and the first three recipes, not yet tasted.
+- [A tea house composed like a perfume](https://raskell.io/notes/a-tea-house-composed-like-a-perfume.md) (2026-12-20): SEN, an imagined takeaway tea bar in Basel, with three drinks built in top, heart and base notes.

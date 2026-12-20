@@ -22,6 +22,15 @@ It began as Chad Döner and lost the second word, because it is not a döner sho
 
 Leaving out the sauce is a discipline, because sauce hides dry meat. Without it, the moisture has to come from the meat's own juices, from melted cheese, or from something pickled.
 
+## The sign {#sign}
+
+I would tip the lettering forward and cut two slits through an orange roll. At the counter the whole name goes on the wall. On the paper around a sandwich, the little roll is enough. I would use the same orange for the bench.
+
+<figure>
+<a href="/images/unbuilt/chad-menu.svg"><img src="/images/unbuilt/chad-menu.svg" alt="Chad’s counter menu. The Barros, the Heart and the Plain under a heavy slanted wordmark and a striped orange roll." width="840" height="650" loading="lazy"></a>
+<figcaption>The counter board. The orange tabs would carry the protein counts once the portions have been weighed.</figcaption>
+</figure>
+
 ## The first three sandwiches {#menu}
 
 | | The Barros | The Heart | The Plain |
@@ -48,6 +57,11 @@ Every sandwich would have its protein printed on the paper in large type, weighe
 - **Steel, rubber flooring, and one strong colour**. Bright light and a short menu.
 
 It should look modern first and funny second. If the room works with the pictures taken down, the pictures may go up.
+
+<figure>
+<a href="/images/unbuilt/chad.webp"><img src="/images/unbuilt/chad.webp" alt="A steel sandwich counter faces an orange gym bench and three smiling portraits. CHAD spans the tiled back wall." width="1536" height="1024" loading="lazy"></a>
+<figcaption>Interior study. You can watch the griddle from the bench.</figcaption>
+</figure>
 
 ## About Chad {#chad}
 
