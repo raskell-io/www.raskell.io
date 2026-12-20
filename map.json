@@ -2,20 +2,20 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-20T01:09:34+00:00",
+ "generated": "2026-12-20T09:32:05+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 799,
-  "links": 3812,
+  "nodes": 802,
+  "links": 3824,
   "kinds": {
    "article": 68,
-   "note": 118,
+   "note": 120,
    "talk": 1,
    "dataset": 2,
    "tag": 234,
    "series": 2,
-   "category": 2,
+   "category": 3,
    "project": 32,
    "work": 185,
    "author": 92,
@@ -24,15 +24,15 @@
    "hub": 6
   },
   "relations": {
-   "about": 2190,
+   "about": 2197,
    "broader": 351,
    "defined_in": 11,
    "first_used_in": 21,
    "part_of": 15,
-   "in_category": 24,
+   "in_category": 26,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 601,
+   "links_to": 604,
    "mentions": 170,
    "in_group": 35,
    "related": 8,
@@ -916,6 +916,28 @@
    "degree": 4
   },
   {
+   "id": "a:/notes/a-tea-house-composed-like-a-perfume/",
+   "kind": "note",
+   "label": "A tea house composed like a perfume",
+   "url": "https://raskell.io/notes/a-tea-house-composed-like-a-perfume/",
+   "meta": "2026-12-20",
+   "description": "A tea house for Basel that does not exist: drinks built in top, heart, and base notes, its story, and the first three recipes, not yet tasted.",
+   "date": "2026-12-20",
+   "markdown": "https://raskell.io/notes/a-tea-house-composed-like-a-perfume.md",
+   "degree": 8
+  },
+  {
+   "id": "a:/notes/chad/",
+   "kind": "note",
+   "label": "Chad",
+   "url": "https://raskell.io/notes/chad/",
+   "meta": "2026-12-20",
+   "description": "A protein-focused sandwich bar that does not exist: meat, bread, and no sauce, in a white-tiled room with a workout bench and Chads on the wall.",
+   "date": "2026-12-20",
+   "markdown": "https://raskell.io/notes/chad.md",
+   "degree": 5
+  },
+  {
    "id": "a:/notes/rattle/",
    "kind": "note",
    "label": "Rattle: proofs for when models write the code",
@@ -1101,7 +1123,7 @@
    "description": "The city I am from and still choose: the river, paper and print, silk and dye, the thinkers, the meetings that changed the world, and Termina.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/basel.md",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "a:/notes/goat-novels/",
@@ -1423,7 +1445,7 @@
    "description": "Max Bennett explains neural networks with the nose. For the brain, smell is the easiest pattern to recognise; for machines, the hardest sense to build.",
    "date": "2026-11-21",
    "markdown": "https://raskell.io/notes/smell-is-pattern-recognition.md",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "a:/notes/the-most-intolerant-wins/",
@@ -2527,11 +2549,11 @@
    "kind": "tag",
    "label": "Basel",
    "url": "https://raskell.io/tags/basel/",
-   "meta": "Concept · 11 pages",
+   "meta": "Concept · 12 pages",
    "description": "The city this site is written from, on the Rhine where Switzerland meets France and Germany: its pharmaceutical cluster, and the thinkers who lived there, Nietzsche as a professor, Hesse as a child and a bookseller, Jung as a medical student.",
    "topic_kind": "concept",
-   "pages": 11,
-   "degree": 31
+   "pages": 12,
+   "degree": 32
   },
   {
    "id": "t:behaviour-diff",
@@ -2871,11 +2893,11 @@
    "kind": "tag",
    "label": "Design",
    "url": "https://raskell.io/tags/design/",
-   "meta": "Domain · 6 pages",
+   "meta": "Domain · 8 pages",
    "description": "How things are shaped for people: visual and interface design, layout, colour and form, and the decisions behind a page, a product, or a mark.",
    "topic_kind": "domain",
-   "pages": 6,
-   "degree": 11
+   "pages": 8,
+   "degree": 13
   },
   {
    "id": "t:determinism",
@@ -3154,6 +3176,17 @@
    "topic_kind": "domain",
    "pages": 6,
    "degree": 14
+  },
+  {
+   "id": "t:food",
+   "kind": "tag",
+   "label": "Food",
+   "url": "https://raskell.io/tags/food/",
+   "meta": "Concept · 1 page",
+   "description": "What people cook, eat, and drink, and what a dish carries with it: ingredients and technique, the place it comes from, and the rooms in which it is served.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 3
   },
   {
    "id": "t:forecasting",
@@ -3491,11 +3524,11 @@
    "kind": "tag",
    "label": "Internet culture",
    "url": "https://raskell.io/tags/internet-culture/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 7 pages",
    "description": "What people make of the internet among themselves: forums and imageboards, memes, anonymous storytelling, and the subcultures that grow in them.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 11
+   "pages": 7,
+   "degree": 12
   },
   {
    "id": "t:isolation",
@@ -3880,11 +3913,11 @@
    "kind": "tag",
    "label": "Olfaction",
    "url": "https://raskell.io/tags/olfaction/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 3 pages",
    "description": "Smell and taste as senses: how noses and brains recognise mixtures of molecules, and how far machines are from reading and writing them.",
    "topic_kind": "concept",
-   "pages": 2,
-   "degree": 5
+   "pages": 3,
+   "degree": 6
   },
   {
    "id": "t:open-data",
@@ -4521,6 +4554,17 @@
    "degree": 11
   },
   {
+   "id": "t:tea",
+   "kind": "tag",
+   "label": "Tea",
+   "url": "https://raskell.io/tags/tea/",
+   "meta": "Concept · 1 page",
+   "description": "The drink brewed from the leaves of Camellia sinensis, and the culture around it: green, oolong, and black teas, how they are brewed and scented, and the houses that serve them.",
+   "topic_kind": "concept",
+   "pages": 1,
+   "degree": 3
+  },
+  {
    "id": "t:technology-races",
    "kind": "tag",
    "label": "Technology races",
@@ -4763,17 +4807,6 @@
    "degree": 5
   },
   {
-   "id": "t:food",
-   "kind": "tag",
-   "label": "Food",
-   "url": "https://raskell.io/tags#food",
-   "meta": "Concept · no pages yet",
-   "description": "What people cook, eat, and drink, and what a dish carries with it: ingredients and technique, the place it comes from, and the rooms in which it is served.",
-   "topic_kind": "concept",
-   "pages": 0,
-   "degree": 2
-  },
-  {
    "id": "t:geography",
    "kind": "tag",
    "label": "Geography",
@@ -4816,17 +4849,6 @@
    "topic_kind": "concept",
    "pages": 0,
    "degree": 6
-  },
-  {
-   "id": "t:tea",
-   "kind": "tag",
-   "label": "Tea",
-   "url": "https://raskell.io/tags#tea",
-   "meta": "Concept · no pages yet",
-   "description": "The drink brewed from the leaves of Camellia sinensis, and the culture around it: green, oolong, and black teas, how they are brewed and scented, and the houses that serve them.",
-   "topic_kind": "concept",
-   "pages": 0,
-   "degree": 2
   },
   {
    "id": "t:theology",
@@ -4884,6 +4906,15 @@
    "description": "Pages in which I describe myself rather than my work: where I feel at home, what I use, the people and languages that shaped me, the games, films, and novels I rate above all others. Unlike other notes, I keep them up to date.",
    "image": "https://raskell.io/images/raskell-icon.avif",
    "degree": 16
+  },
+  {
+   "id": "c:unbuilt",
+   "kind": "category",
+   "label": "Unbuilt",
+   "url": "https://raskell.io/categories/unbuilt/",
+   "meta": "2 entries",
+   "description": "Things I designed and have not built: shops, places, and products worked out far enough to judge, with their story, what they offer, and what would probably go wrong. Some may be built one day; none has to be.",
+   "degree": 2
   },
   {
    "id": "p:archipelag-io",
@@ -10363,6 +10394,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/a-tea-house-composed-like-a-perfume/",
+   "target": "t:basel",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-basel-school/",
    "target": "t:basel",
    "rel": "about"
@@ -11176,6 +11212,16 @@
    "source": "t:demoscene",
    "target": "t:history-of-technology",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/a-tea-house-composed-like-a-perfume/",
+   "target": "t:design",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/chad/",
+   "target": "t:design",
+   "rel": "about"
   },
   {
    "source": "a:/notes/pixel-guild/",
@@ -12160,6 +12206,16 @@
   {
    "source": "t:finance",
    "target": "t:economics",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/notes/chad/",
+   "target": "t:food",
+   "rel": "about"
+  },
+  {
+   "source": "t:food",
+   "target": "t:culture",
    "rel": "broader"
   },
   {
@@ -13263,6 +13319,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/chad/",
+   "target": "t:internet-culture",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/jungian-cognitive-functions/",
    "target": "t:internet-culture",
    "rel": "about"
@@ -14156,6 +14217,11 @@
    "source": "t:observability",
    "target": "t:reliability",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/a-tea-house-composed-like-a-perfume/",
+   "target": "t:olfaction",
+   "rel": "about"
   },
   {
    "source": "a:/articles/review-a-brief-history-of-intelligence/",
@@ -15758,6 +15824,21 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/a-tea-house-composed-like-a-perfume/",
+   "target": "t:tea",
+   "rel": "about"
+  },
+  {
+   "source": "t:tea",
+   "target": "t:food",
+   "rel": "broader"
+  },
+  {
+   "source": "t:tea",
+   "target": "t:olfaction",
+   "rel": "broader"
+  },
+  {
    "source": "a:/notes/the-model-8-rumour-and-ai-2027/",
    "target": "t:technology-races",
    "rel": "about"
@@ -16318,11 +16399,6 @@
    "rel": "broader"
   },
   {
-   "source": "t:food",
-   "target": "t:culture",
-   "rel": "broader"
-  },
-  {
    "source": "t:lost-civilisations",
    "target": "t:antiquity",
    "rel": "broader"
@@ -16345,16 +16421,6 @@
   {
    "source": "t:pandemics",
    "target": "t:risk",
-   "rel": "broader"
-  },
-  {
-   "source": "t:tea",
-   "target": "t:food",
-   "rel": "broader"
-  },
-  {
-   "source": "t:tea",
-   "target": "t:olfaction",
    "rel": "broader"
   },
   {
@@ -16730,6 +16796,16 @@
   {
    "source": "a:/notes/goat-games/",
    "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/a-tea-house-composed-like-a-perfume/",
+   "target": "c:unbuilt",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/chad/",
+   "target": "c:unbuilt",
    "rel": "in_category"
   },
   {
@@ -18210,6 +18286,21 @@
   {
    "source": "a:/articles/all-beginning-is-haskell/",
    "target": "a:/articles/mise-ate-my-makefile/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/a-tea-house-composed-like-a-perfume/",
+   "target": "a:/notes/basel/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/a-tea-house-composed-like-a-perfume/",
+   "target": "a:/notes/smell-is-pattern-recognition/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/chad/",
+   "target": "a:/notes/a-tea-house-composed-like-a-perfume/",
    "rel": "links_to"
   },
   {

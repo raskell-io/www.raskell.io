@@ -25,6 +25,8 @@ How things are shaped for people: visual and interface design, layout, colour an
 
 ## Notes
 
+- [Chad](https://raskell.io/notes/chad.md) (2026-12-20): A protein-focused sandwich bar that does not exist: meat, bread, and no sauce, in a white-tiled room with a workout bench and Chads on the wall.
+- [A tea house composed like a perfume](https://raskell.io/notes/a-tea-house-composed-like-a-perfume.md) (2026-12-20): A tea house for Basel that does not exist: drinks built in top, heart, and base notes, its story, and the first three recipes, not yet tasted.
 - [The Basel school](https://raskell.io/notes/the-basel-school.md) (2026-12-16): Order, contrast, and the break: three lessons from the Basel School of Design, and where each of them shows on this site.
 - [Shanshui Paradise](https://raskell.io/notes/shanshui-paradise.md) (2026-12-16): The look of several heroes on this site, named: a shan shui scroll in which calm white architecture sits beside the wild without replacing it.
 - [Seijaku](https://raskell.io/notes/seijaku.md) (2026-12-16): Why this site is called calm in Japanese, why every picture here wears the same three colours, and why its own colours come back only when you ask.

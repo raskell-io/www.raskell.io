@@ -2,7 +2,7 @@
 title: "Food"
 kind: topic
 topic_kind: concept
-url: https://raskell.io/tags#food
+url: https://raskell.io/tags/food/
 graph_id: t:food
 broader: [culture]
 narrower: [tea]
@@ -21,3 +21,7 @@ What people cook, eat, and drink, and what a dish carries with it: ingredients a
 ## Narrower topics
 
 - [Tea](https://raskell.io/tags/tea.md): The drink brewed from the leaves of Camellia sinensis, and the culture around it: green, oolong, and black teas, how they are brewed and scented, and the houses that serve them.
+
+## Notes
+
+- [Chad](https://raskell.io/notes/chad.md) (2026-12-20): A protein-focused sandwich bar that does not exist: meat, bread, and no sauce, in a white-tiled room with a workout bench and Chads on the wall.
