@@ -725,6 +725,13 @@ figure.globe .globe__land { fill: var(--g-land); }
   .companion__say { max-width: 60vw; font-size: .8rem; }
 }
 @media (max-width: 44rem) { .interior--search .companion { display: none; } }   // results and the keyboard need that corner
+// On phones it steps aside with the bar while the reader scrolls on, unless it is talking or its menu is open.
+@media (max-width: 48rem) {
+  .companion { transition: opacity .26s ease, transform .32s cubic-bezier(.4, 0, .2, 1); }
+  .nav-collapsed .companion:not(:has(.companion__say.is-on, .companion__menu:not([hidden]), :focus-visible)) { opacity: 0; transform: translateY(1.5rem); }
+  .nav-collapsed .companion:not(:has(.companion__say.is-on, .companion__menu:not([hidden]), :focus-visible)) .companion__bot { pointer-events: none; }
+}
+@media (max-width: 48rem) and (prefers-reduced-motion: reduce) { .companion { transition: none; } }
 @media (max-width: 64rem) { html:has(.topnav__menu[open]) .companion { display: none; } }   // it would sit on the sheet's button
 @media (max-width: 48rem) { .companion-switch { margin-inline-start: 0; } }
 @media (prefers-reduced-motion: reduce) { .companion__bot, .companion__say { transition: none; } .companion__bot:hover { transform: none; } .companion__menu { animation: none; } }

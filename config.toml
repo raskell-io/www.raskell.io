@@ -85,6 +85,7 @@ map_nodes = [
 map_links = [["c:self-portrait", "u:raffael-schneider", "portrays"], ["u:raskell-tanuki", "u:raffael-schneider", "mascot_of"]]
 categories_images = { "self-portrait" = "images/raskell-icon.avif" }   # the category's node on the map carries this picture
 categories_descriptions = { "reviews" = "Reviews of books, papers, and long articles from the reading log: what the work argues, where I was persuaded, and what I made of it.", "self-portrait" = "Pages in which I describe myself rather than my work: where I feel at home, what I use, the people and languages that shaped me, the games, films, and novels I rate above all others. Unlike other notes, I keep them up to date.", "unbuilt" = "Things I designed and have not built: shops, places, and products worked out far enough to judge, with their story, what they offer, and what would probably go wrong. Some may be built one day; none has to be." }
+series_deck = "Articles in several parts, each series meant to be read in order."
 categories_deck = "Forms of writing on this site, alongside the topics they cover."
 og_locale = "en_US"
 scheme_toggle = true
@@ -284,6 +285,7 @@ taxonomies = []
 # English labels: only where the English shown should differ from the text a template builds (a category slug title-cased).
 [extra.seijaku.i18n.en.labels]
 "Self Portrait" = "Self-portrait"
+"Learning To Play" = "Learning to Play"
 
 [extra.seijaku.i18n.zh]
 keywords = "平台自动化, 边缘系统, 应用安全, 开放标准, Rust, DevOps, 基础设施"
@@ -826,6 +828,10 @@ Raskell 是我在网络上的一角，也是通往我所构建的一切的入口
 "Met in person" = "见过面"
 "Find" = "查找"
 "Name, topic, or address" = "名称、主题或网址"
+"Title or topic" = "标题或主题"
+"Title or author" = "标题或作者"
+"Name or definition" = "名称或定义"
+"Articles in several parts, each series meant to be read in order." = "分成几部分的文章，每个系列都适合按顺序阅读。"
 "Nothing matches." = "没有匹配的结果。"
 "Sort" = "排序"
 "Recently added" = "最近添加"
@@ -2379,6 +2385,10 @@ Raskell은 웹 위의 제 작은 공간이자, 제가 만드는 모든 것으로
 "Met in person" = "직접 만남"
 "Find" = "찾기"
 "Name, topic, or address" = "이름, 주제 또는 주소"
+"Title or topic" = "제목 또는 주제"
+"Title or author" = "제목 또는 저자"
+"Name or definition" = "이름 또는 정의"
+"Articles in several parts, each series meant to be read in order." = "여러 편으로 나뉜 글로, 시리즈마다 순서대로 읽도록 썼습니다."
 "Nothing matches." = "일치하는 항목이 없습니다."
 "Sort" = "정렬"
 "Recently added" = "최근 추가"

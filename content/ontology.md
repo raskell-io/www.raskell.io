@@ -27,7 +27,7 @@ kinds = [
   { key = "dataset", name = "Dataset", desc = "A data file I compiled, with a page that says what a record is, where it comes from, and its licence.", where = "content/data/" },
   { key = "project", name = "Project", desc = "Software, a site, or a study I build, with its status and its links.", where = "data/projects/" },
   { key = "series", name = "Series", desc = "A reading order across several articles, read part by part.", where = "taxonomies.series" },
-  { key = "category", name = "Category", desc = "A form of writing rather than a subject. Today there is one: Reviews.", where = "categories_descriptions" },
+  { key = "category", name = "Category", desc = "A form of writing rather than a subject. Today there are three: Reviews, Self-portrait, and Unbuilt.", where = "categories_descriptions" },
 ]
 
 [[extra.groups]]

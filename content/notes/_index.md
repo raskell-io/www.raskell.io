@@ -7,4 +7,5 @@ page_template = "note.html"
 
 [extra]
 facets = ["topic", "technology"]
+facets_find = true
 +++

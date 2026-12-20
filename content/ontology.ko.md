@@ -27,7 +27,7 @@ kinds = [
   { key = "dataset", name = "데이터셋", desc = "제가 정리한 데이터 파일과, 각 레코드가 무엇인지, 어디에서 왔는지, 어떤 라이선스인지 설명하는 페이지입니다.", where = "content/data/" },
   { key = "project", name = "프로젝트", desc = "제가 만드는 소프트웨어, 사이트, 또는 연구로, 상태와 링크가 함께 있습니다.", where = "data/projects/" },
   { key = "series", name = "시리즈", desc = "여러 글에 걸친 읽기 순서로, 한 편씩 차례로 읽습니다.", where = "taxonomies.series" },
-  { key = "category", name = "분류", desc = "주제가 아니라 글의 형식입니다. 지금은 서평 하나뿐입니다.", where = "categories_descriptions" },
+  { key = "category", name = "분류", desc = "주제가 아니라 글의 형식입니다. 지금은 서평, 자화상, 짓지 않은 것들, 이렇게 세 가지입니다.", where = "categories_descriptions" },
 ]
 
 [[extra.groups]]
