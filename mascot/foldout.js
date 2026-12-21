@@ -69,6 +69,14 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
     value.append(list);
     info.append(title, value);
   }
+  // Count exactly the entries shown on this stop, including its specialty.
+  this.progress = id => {
+    const { locals, harvest } = places[id];
+    const foods = [...harvest, window.RaskellTrails.discoveries[id].food];
+    const met = locals.filter(friend => codex.friends.has(friend)).length;
+    const found = foods.filter(food => codex.items.has(food)).length;
+    return (met + found) + "/" + (locals.length + foods.length);
+  };
   function localDiscoveries(info, id) {
     const place = places[id], specialty = window.RaskellTrails.discoveries[id];
     discoveryRow(info, "Friends", place.locals, codex.friends, key => guests[key].name, "Met in person", "Still to meet");
@@ -87,7 +95,12 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
   function describe() {
     const id = ids[index], place = places[id], here = id === origin;
     map.querySelector(".foldout__notes").scrollTop = 0;
-    map.querySelector("[data-map-name]").textContent = T(place.name);
+    const title = map.querySelector("[data-map-name]");
+    title.textContent = T(place.name);
+    const position = document.createElement("small");
+    position.textContent = (index + 1) + "/" + ids.length;
+    position.setAttribute("aria-label", T("Stop {number} of {total}").replace("{number}", index + 1).replace("{total}", ids.length));
+    title.append(position);
     updateForecast(sky, id);
     back.hidden = !returnTo;
     if (returnTo) back.textContent = backLabel(returnTo);
@@ -102,6 +115,11 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
     go.textContent = T(here ? "You are here" : access.open ? "Travel here" : "Route locked");
     prev.disabled = index === 0; next.disabled = index === ids.length - 1;
     for (const [i, pin] of Array.from(stops.children).entries()) {
+      const stop = ids[i];
+      const locked = !routeAccess(stop).open;
+      pin.toggleAttribute("data-locked", locked);
+      pin.toggleAttribute("data-here", stop === origin);
+      pin.setAttribute("aria-label", T(places[stop].name) + " · " + T(stop === origin ? "You are here" : locked ? "Route locked" : "Route open"));
       pin.setAttribute("aria-pressed", String(i === index));
       pin.tabIndex = i === index ? 0 : -1;
     }
@@ -174,6 +192,7 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
     for (const button of container.querySelectorAll("[data-mark-route]")) {
       const active = button.dataset.markRoute === marked;
       button.setAttribute("aria-pressed", String(active));
+      button.textContent = T(active ? "Remove bookmark" : "Bookmark route");
       const row = button.closest("details");
       row.toggleAttribute("data-marked", active);
       row.querySelector(".footpath-bookmark-label").hidden = !active;
@@ -190,6 +209,11 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
       row.dataset.route = id;
       name.textContent = T(place.name);
       status.textContent = T(id === current ? "You are here" : access.open ? "Route open" : "Route locked");
+      const count = document.createElement("span");
+      count.className = "footpath-count";
+      count.textContent = this.progress(id);
+      count.setAttribute("aria-label", T("Local discoveries") + " " + count.textContent);
+      status.append(count);
       summary.append(panorama(place), name, status);
       const body = document.createElement("div"), about = document.createElement("p"), list = document.createElement("ul");
       if (from && id === selected) {
@@ -230,7 +254,14 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
         marker.className = "footpath-bookmark-label clearing__sr";
         marker.textContent = " · " + T("Bookmarked");
         status.append(marker);
-        body.append(button);
+        const actions = document.createElement("div");
+        actions.className = "footpath-actions";
+        const view = document.createElement("button");
+        view.type = "button";
+        view.dataset.viewRoute = id;
+        view.textContent = T("Show on the map");
+        actions.append(view, button);
+        body.append(actions);
       }
       row.append(summary, body); container.append(row);
     }

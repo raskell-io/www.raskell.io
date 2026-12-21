@@ -27,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const actor = new window.RaskellMascot(animal.querySelector("canvas"), "tanuki");
   const choices = dialog.querySelector(".clearing__choices");
   const patches = dialog.querySelector(".clearing__patches");
+  const roundMeter = room.querySelector(".clearing__round");
   const tools = dialog.querySelector(".clearing__tools");
   const control = name => dialog.querySelector(`[data-care="${name}"]`);
   const hint = control("hint"), back = control("back");
@@ -70,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const capacity = 3;
   let energy = 3, berries = 1;
   let canStoreSupplies = true;
-  let target = null, lastForm = null;
+  let target = null, lastForm = null, roundLeaf = null, growth = null;
   let sleeping = false;
   let napCreditAt = null;
   const validEnergy = n => typeof n === "number" && Number.isInteger(n * 2) && n >= 0 && n <= capacity;
@@ -129,6 +130,8 @@ document.addEventListener("DOMContentLoaded", () => {
     heard, collect, wander, creditNap,
     setPlace: world.setPlace, sail: world.sail, sailing: world.sailing,
     openPaths: approachMap,
+    localProgress: id => foldout.progress(id),
+    localGuide: opener => openMenu("paths", opener, room.dataset.place),
     shareSnack: world.shareSnack, shakeBush: world.shakeBush, touchScenery: world.touchScenery, revealSpot: world.revealSpot,
     inspectPlace(id) { world.inspect(); sound.landmark(id); },
     bookmarkedStop: () => markedRoute && { name: T(places[markedRoute].name), open: routeAccess(markedRoute).open },
@@ -658,6 +661,17 @@ document.addEventListener("DOMContentLoaded", () => {
         animal.matches(":hover, :focus-visible")) return;
     stroll(trail >= 9 ? false : trail <= -9 || Math.random() < .5, false);
   }
+  function updateMeter() {
+    const picking = room.dataset.activity === "forage";
+    const progress = picking ? berries + "/" + capacity : found.size + "/" + Object.keys(forms).length;
+    const label = T(picking ? "Berries in pouch" : "Disguises");
+    const name = document.createElement("span");
+    name.className = "clearing__sr";
+    name.textContent = label + " ";
+    roundMeter.title = label;
+    roundMeter.replaceChildren(icon(picking ? "berry" : "broad"), name, progress);
+  }
+
   function setActivity(activity) {
     ++turn;
     nextStroll = performance.now() + 4400;
@@ -665,6 +679,9 @@ document.addEventListener("DOMContentLoaded", () => {
     actor.inConversation = activity === "visit";
     if (actor.mode === "walk") actor.play("idle");
     target = null;
+    roundLeaf = growth = null;
+    roundMeter.hidden = !["forage", "guess"].includes(activity);
+    if (!roundMeter.hidden) updateMeter();
     actor.holdDisguise = false;
     animal.disabled = !["care", "guess", "replay"].includes(activity);
     field.activity(activity);
@@ -727,6 +744,11 @@ document.addEventListener("DOMContentLoaded", () => {
       choices.querySelector("button:enabled").focus();
       return;
     }
+    // Older saved rounds already spent their leaf when they started.
+    if (roundLeaf && !field.spend(roundLeaf)) {
+      leaveActivity(T("The leaf has already been used."), animal);
+      return;
+    }
     const id = target, isNew = !found.has(id);
     sound.effect("found");
     found.add(id);
@@ -767,10 +789,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!actor.data && !await loadDisguises(round)) return;
     const ids = actor.data.forms;
     const missing = ids.filter(id => !found.has(id));
-    if (!field.spend(leaf)) {
-      leaveActivity(T("The leaf has already been used."), animal);
-      return;
-    }
+    roundLeaf = leaf;
     const familiar = ids.filter(id => found.has(id));
     const pool = leaf === "broad" ? (missing.length ? missing : ids) : (familiar.length ? familiar : ["stone"]);
     target = shuffled(pool.length > 1 ? pool.filter(id => id !== lastForm) : pool)[0];
@@ -787,6 +806,7 @@ document.addEventListener("DOMContentLoaded", () => {
     for (const id of ids) {
       const button = document.createElement("button");
       button.type = "button";
+      button.setAttribute("aria-keyshortcuts", String(choices.children.length + 1));
       button.dataset.form = id;
       button.textContent = T(forms[id][0]);
       button.disabled = missed.includes(id);
@@ -802,7 +822,7 @@ document.addEventListener("DOMContentLoaded", () => {
     readSupplies();
     if (berries >= capacity) {
       showMessage(T("You have three berries. Share one to make room."));
-      room.querySelector(".clearing__pouch summary").focus();
+      field.chooseSnack("berry");
       return;
     }
     setActivity("forage");
@@ -816,6 +836,7 @@ document.addEventListener("DOMContentLoaded", () => {
     for (const plant of plants) {
       const button = document.createElement("button");
       button.type = "button";
+      button.setAttribute("aria-keyshortcuts", String(patches.children.length + 1));
       button.dataset.plant = plant;
       button.disabled = missed.includes(plant);
       button.setAttribute("aria-label", T(forageLabels[plant]));
@@ -823,27 +844,55 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // The first pick is a single find. Subsequent picks follow the growing cycle.
+  const stages = ["leaves", "flowers", "ripe"];
+  function growthPrompt() {
+    if (growth === "leaves") return T("One tucked away! For another, start with leaves.");
+    if (growth === "flowers") return T("Now find the white flowers.");
+    return T("Finish with the red berries.");
+  }
+
   function harvest(event) {
     const button = event.target.closest("button[data-plant]");
-    if (!button || room.dataset.activity !== "forage") return;
-    sound.effect(button.dataset.plant === "ripe" ? "pick" : "leaf");
-    if (button.dataset.plant !== "ripe") {
-      showMessage(T(button.dataset.plant === "flowers" ? "Flowers first. Berries come later." : "Just leaves on this one. Keep looking."));
+    if (!button || button.disabled || room.dataset.activity !== "forage") return;
+    const plant = button.dataset.plant;
+    if (plant !== (growth || "ripe")) {
+      sound.effect("leaf");
+      if (growth) {
+        // A later stage is still needed. Let the player try it again.
+        showMessage(growthPrompt());
+        if (!reducedMotion.matches) button.animate([
+          { transform: "rotate(-5deg)" }, { transform: "rotate(5deg)" }, { transform: "none" }
+        ], 240);
+        return;
+      }
+      showMessage(T(plant === "flowers" ? "Flowers first. Berries come later." : "Just leaves on this one. Keep looking."));
       button.disabled = true;
-      patches.querySelector("button:enabled").focus();
-      return;
-    }
-    readSupplies();
-    if (berries < capacity) {
+    } else if (plant !== "ripe") {
+      sound.effect("leaf");
+      button.disabled = true;
+      button.dataset.tended = "";
+      growth = stages[stages.indexOf(plant) + 1];
+      showMessage(growthPrompt());
+    } else {
+      readSupplies();
+      if (berries >= capacity) {
+        drawSupplies();
+        return leaveActivity(T("You have three berries. Share one to make room."), animal);
+      }
+      sound.effect("pick");
       pocketItem("berry", button);
       berries++;
       collect("items", "berry");
       saveSupplies();
-      leaveActivity(T("You tucked a ripe berry into your pouch."), animal);
-    } else {
-      drawSupplies();
-      leaveActivity(T("You have three berries. Share one to make room."), animal);
+      if (berries === capacity) return leaveActivity(T("Three berries tucked away!"), animal);
+      updateMeter();
+      growth = "leaves";
+      patches.replaceChildren();
+      drawPatches(shuffled(stages));
+      showMessage(growthPrompt());
     }
+    patches.querySelector("button:enabled").focus({ preventScroll: true });
   }
 
   function feed(id) {
@@ -994,7 +1043,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const id = button => button.dataset.plant || button.dataset.form;
       window.RaskellClearingSave.save({
         field: field.snapshot(), markedRoute, energy, berries, found: [...found], activity, sleeping, homeTrail, lastForm,
-        form: target || actor.wornForm || null, napCreditAt,
+        form: target || actor.wornForm || null, napCreditAt, growth, roundLeaf,
         items: items.map(id), missed: items.filter(b => b.disabled).map(id), hinted: hint.hidden,
         lang: document.documentElement.lang, messages: Array.from(messages.children, p => p.textContent),
         almanac: Array.from(almanac.querySelectorAll("select"), select => select.value),
@@ -1010,18 +1059,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const items = Array.isArray(saved?.items) ? saved.items : [];
     const missed = Array.isArray(saved?.missed) ? saved.missed : [];
     const trio = new Set(items).size === 3 && items.length === 3;
-    let caption = T("Pick up a fallen leaf or listen to the rustling bush.");
+    let caption = T(room.hasAttribute("data-show-spots") ? "Tap a gold diamond to explore." : "Tap Nearby to see what you can explore.");
     if (activity === "guess" && actor.data && trio && items.every(id => Object.hasOwn(forms,id)) && items.includes(saved.form)) {
       setActivity("guess");
       target = saved.form;
+      if (["leaf", "broad"].includes(saved.roundLeaf)) roundLeaf = saved.roundLeaf;
       putOn(target);
       drawChoices(items, missed.filter(id => id !== target));
       hint.hidden = !!saved.hinted;
       caption = hint.hidden ? T(forms[target][1]) : T("Which disguise is it?");
     } else if (activity === "forage" && trio && items.every(id => Object.hasOwn(forageLabels,id))) {
       setActivity("forage");
-      drawPatches(items, missed.filter(id => id !== "ripe"));
-      caption = T("Find the ripe berries among the leaves.");
+      if (stages.includes(saved.growth)) {
+        growth = saved.growth;
+        drawPatches(items, stages.slice(0, stages.indexOf(growth)));
+        for (const patch of patches.querySelectorAll(":disabled")) patch.dataset.tended = "";
+        caption = growthPrompt();
+      } else {
+        drawPatches(items, missed.filter(id => id !== "ripe"));
+        caption = T("Find the ripe berries among the leaves.");
+      }
     } else if (saved?.sleeping && activity === "care") {
       placeOnTrail("bed");
       face(true);
@@ -1041,7 +1098,9 @@ document.addEventListener("DOMContentLoaded", () => {
     messages.replaceChildren();
     const history = saved?.lang === document.documentElement.lang && Array.isArray(saved.messages) && room.dataset.activity === activity
       ? saved.messages.filter(line => typeof line === "string").slice(-3) : [];
-    for (const line of history.length ? history : [caption]) showMessage(line);
+    for (const line of history.length ? history : [caption]) {
+      showMessage(line === T("Tap a gold diamond to explore.") ? caption : line);
+    }
   }
 
   // A modal covers the viewport on phones. A direct press also requests native full screen, as on the Map.
@@ -1177,7 +1236,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", revealWatchTools);
   watchTools.addEventListener("focusin", revealWatchTools);
   watchTools.addEventListener("pointerleave", revealWatchTools);
-  function openMenu(page = currentPage, opener = menuButton) {
+  function openMenu(page = currentPage, opener = menuButton, destination) {
     if (!menu.hidden || !map.hidden || !dialog.open) return;
     sound.page();
     hopAnimation?.pause();
@@ -1191,8 +1250,8 @@ document.addEventListener("DOMContentLoaded", () => {
     room.toggleAttribute("data-menu", true);
     menuButton.setAttribute("aria-expanded", "true");
     for (const el of behind) el.inert = true;
-    showPage(page);
-    menu.querySelector("[data-resume]").focus();
+    showPage(page, destination);
+    if (!destination) menu.querySelector("[data-resume]").focus();
   }
   function closeMenu(focus = true) {
     if (menu.hidden) return;
@@ -1247,7 +1306,7 @@ document.addEventListener("DOMContentLoaded", () => {
     foldout.refreshForecast(!menu.hidden && currentPage === "paths" ? guide : null);
   };
 
-  async function approachMap(opener, returnFocus = opener) {
+  async function approachMap(opener, returnFocus = opener, destination = markedRoute) {
     if (travelling || restoring || !menu.hidden || !map.hidden || room.dataset.activity !== "care") return;
     for (const panel of headerPanels) panel.open = false;
     sound.effect(room.dataset.place === "bus" ? "timetable" : "sign");
@@ -1263,7 +1322,7 @@ document.addEventListener("DOMContentLoaded", () => {
     map.hidden = false;
     room.toggleAttribute("data-map-open", true);
     for (const el of behind) el.inert = true;
-    foldout.open(room.dataset.place, markedRoute);
+    foldout.open(room.dataset.place, destination);
     sound.effect("unfold");
   }
   function closeMap(focus = true) {
@@ -1273,7 +1332,11 @@ document.addEventListener("DOMContentLoaded", () => {
     room.removeAttribute("data-map-open");
     for (const el of behind) el.inert = false;
     actor.resume();
-    if (focus) mapOpener.focus({ preventScroll: true });
+    if (focus && mapOpener.dataset.viewRoute) {
+      const destination = mapOpener.dataset.viewRoute;
+      openMenu("paths", menuOpener, destination);
+      guide.querySelector("details[open] [data-view-route]")?.focus();
+    } else if (focus) mapOpener.focus({ preventScroll: true });
   }
   function travel(id) {
     if (map.hidden || !menu.hidden || !Object.hasOwn(places, id) || !routeAccess(id).open ||
@@ -1373,6 +1436,11 @@ document.addEventListener("DOMContentLoaded", () => {
       showPage("paths", button.dataset.guideDestination);
       if (previous) guide.querySelector('details[open] [data-route-step="' + previous + '"]')?.focus();
     }
+    else if (button.dataset.viewRoute) {
+      if (travelling || restoring || room.dataset.activity !== "care") return;
+      closeMenu(false);
+      approachMap(room.querySelector('[data-spot="sign"]'), button, button.dataset.viewRoute);
+    }
     else if (button.dataset.markRoute) {
       markedRoute = markedRoute === button.dataset.markRoute ? null : button.dataset.markRoute;
       foldout.mark(button.closest(".footpath-guide"), markedRoute);
@@ -1432,6 +1500,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   choices.addEventListener("click", answer);
   patches.addEventListener("click", harvest);
+  hint.setAttribute("aria-keyshortcuts", "H");
   hint.addEventListener("click", () => {
     if (!target) return;
     sound.effect("leaf");
@@ -1443,7 +1512,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const activity = room.dataset.activity;
     if (activity === "visit") return field.leaveVisit();
     sound.effect("leaf");
-    leaveActivity(T("The tanuki peeks out of the grass."), activity === "replay" ? menuButton : animal);
+    const line = roundLeaf ? T("The leaf is still in your pouch.") :
+      growth ? T("You tucked a ripe berry into your pouch.") : T("The tanuki peeks out of the grass.");
+    leaveActivity(line, activity === "replay" ? menuButton : animal);
   });
   scene.addEventListener("click", event => {
     if (!watchTools.hidden || event.target !== scene || !event.detail) return;
@@ -1556,10 +1627,42 @@ document.addEventListener("DOMContentLoaded", () => {
       if (dialog.open) openMenu();
     }
   });
-  dialog.addEventListener("keydown", event => {
-    if (event.key === "Escape") dismissActivity(event);
+  const pouch = room.querySelector(".clearing__pouch");
+  nearby.querySelector("summary").setAttribute("aria-keyshortcuts", "N");
+  pouch.querySelector("summary").setAttribute("aria-keyshortcuts", "P");
+  const sign = room.querySelector('[data-spot="sign"]');
+  sign.setAttribute("aria-keyshortcuts", "M");
+  // Direct links and touch input can leave focus on the body while the modal is open.
+  document.addEventListener("keydown", event => {
+    if (!dialog.open || (event.target !== document.body && !dialog.contains(event.target))) return;
     if (event.key === "/") event.stopPropagation();
-  });
+    if (event.key === "Escape") return dismissActivity(event);
+    if (event.defaultPrevented || event.repeat || event.isComposing || event.ctrlKey || event.altKey || event.metaKey ||
+        event.target.closest("input, select, textarea, [contenteditable]") || restoring || travelling ||
+        !watchTools.hidden || !map.hidden || !menu.hidden) return;
+    const key = event.key.toLowerCase();
+    const activity = room.dataset.activity;
+    if (activity !== "care") {
+      if (!["guess", "forage"].includes(activity) || headerPanels.some(panel => panel.open)) return;
+      const group = activity === "guess" ? choices : patches;
+      if (/^[123]$/.test(key)) group.children[Number(key) - 1]?.click();
+      else if (key === "h" && !hint.hidden) hint.click();
+      else return;
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    if (key === "n" || key === "p") {
+      const summary = (key === "n" ? nearby : pouch).querySelector("summary");
+      summary.focus({ preventScroll: true });
+      summary.click();
+    } else if (key === "m") approachMap(sign, animal);
+    else if (key === "a") openMenu("album");
+    else return;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+
   dialog.addEventListener("close", () => {
     leaveScenery(false);
     clearTimeout(arrivalTimeout);

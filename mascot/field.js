@@ -19,36 +19,76 @@ window.RaskellField = function (room, game) {
   const spots = Object.fromEntries(Array.from(habitat.children, el => [el.dataset.spot, el]));
   const { places, foods, discoveries } = window.RaskellTrails;
   const nearbyActions = nearby.querySelector("[data-nearby-actions]");
-  for (const key of ["bush", "sign", "scenery", "counter", "bed", "landmark", "fruit", "leaf"]) {
+  const highlights = nearby.querySelector("[data-highlights]");
+  const localGuide = nearby.querySelector("[data-local-guide]");
+  const putAway = pouch.querySelector("[data-put-away]");
+  const symbols = { bush: "wonder", sign: "page", scenery: "breeze", counter: "spark",
+    bed: "sleep", landmark: "glow", fruit: "berry", leaf: "leaf" };
+  function illustratedAction(button, id) {
+    const image = document.createElement("i");
+    image.className = "field-icon";
+    image.dataset.icon = id;
+    image.setAttribute("aria-hidden", "true");
+    button.append(image, document.createElement("span"));
+  }
+  for (const key of Object.keys(symbols)) {
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.nearby = key;
+    illustratedAction(button, symbols[key]);
+    const marker = document.createElement("i");
+    marker.setAttribute("aria-hidden", "true");
+    spots[key].append(marker);
     nearbyActions.append(button);
   }
   const forage = document.createElement("button");
   forage.type = "button";
   forage.dataset.forage = "";
-  forage.textContent = T("Forage for berries");
+  illustratedAction(forage, "berry");
+  forage.lastElementChild.textContent = T("Forage for berries");
   nearbyActions.append(forage);
   forage.addEventListener("click", () => {
     if (state.place !== "home" || habitat.hidden || game.busy()) return;
     nearby.open = false;
     game.whenAwake(game.forage);
   });
+  highlights.addEventListener("click", () => {
+    const enabled = room.toggleAttribute("data-show-spots");
+    highlights.setAttribute("aria-pressed", String(enabled));
+    const hint = room.querySelector(".clearing__message");
+    const intro = T("Tap Nearby to see what you can explore.");
+    const marked = T("Tap a gold diamond to explore.");
+    if (hint && (hint.textContent === intro || hint.textContent === marked)) {
+      hint.textContent = enabled ? marked : intro;
+    }
+    game.effect("leaf");
+    nearby.open = false;
+    nearby.querySelector("summary").focus({ preventScroll: true });
+  });
+  localGuide.addEventListener("click", () => game.localGuide(nearby.querySelector("summary")));
   function updateNearby() {
+    if (nearby.open) {
+      localGuide.textContent = T("Finds") + " " + game.localProgress(state.place);
+      localGuide.setAttribute("aria-label", T("View {place} in Footpaths").replace("{place}", T(places[state.place].name)) +
+        " · " + localGuide.textContent);
+    }
     nearby.querySelector("strong").textContent = T(places[state.place].name);
     forage.hidden = state.place !== "home";
     for (const button of nearbyActions.querySelectorAll("[data-nearby]")) {
       const spot = spots[button.dataset.nearby];
       button.hidden = spot.hidden;
       if (spot.hidden) continue;
-      button.textContent = spot.dataset.label;
+      const key = button.dataset.nearby;
+      const ready = key === "counter" && state.specialtyReady;
+      button.firstElementChild.dataset.icon = ready ? discoveries[state.place].food : spot.dataset.icon || symbols[key];
+      button.lastElementChild.textContent = spot.dataset.label;
+      button.toggleAttribute("data-ready", ready || spot.hasAttribute("data-postcard") || key === "fruit" || key === "leaf");
       if (button.dataset.nearby === "sign") {
         const route = game.bookmarkedStop();
         if (route) {
           const note = document.createElement("small");
           note.textContent = route.name + " · " + T(route.open ? "Route open" : "Route locked");
-          button.append(note);
+          button.lastElementChild.append(note);
         }
       }
     }
@@ -77,6 +117,13 @@ window.RaskellField = function (room, game) {
     for (const id of [...harvest, specialty]) origins[id] = place;
   }
   // Both pickers use the same regions, including prepared foods and the friends' specialties.
+  function matchesGroup(id, group) {
+    if (!group) return true;
+    if (group === "snacks") return Object.hasOwn(tastes, id);
+    if (group === "leaves") return id === "leaf" || id === "broad";
+    if (group === "specialties") return specialties.has(id);
+    return group === (origins[id] || "trail");
+  }
   function stockFilter(grid, allLabel, label) {
     const select = document.createElement("select");
     select.className = "clearing__stock-filter";
@@ -86,29 +133,33 @@ window.RaskellField = function (room, game) {
     const itemOf = button => button.dataset.item || button.dataset.reply.slice(4);
     function apply() {
       for (const button of grid.children) {
-        const id = itemOf(button), group = select.value;
-        button.hidden = !!group && (group === "specialties" ? !specialties.has(id) : group !== (origins[id] || "trail"));
+        button.hidden = !matchesGroup(itemOf(button), select.value);
       }
     }
     select.addEventListener("change", () => { apply(); grid.scrollTop = 0; game.effect("pouch"); });
-    return () => {
+    return (requested) => {
       const ids = Array.from(grid.children, itemOf), groups = new Set(ids.map(id => origins[id] || "trail"));
       const keys = Object.keys(places).filter(place => groups.has(place));
       if (groups.has("trail")) keys.push("trail");
       if (ids.some(id => specialties.has(id)) && ids.some(id => !specialties.has(id))) keys.unshift("specialties");
-      select.hidden = ids.length <= 6 || (groups.size === 1 && keys.length === 1);
+      if (grid === slots) {
+        for (const type of ["leaves", "snacks"]) {
+          if (ids.some(id => matchesGroup(id, type)) && ids.some(id => !matchesGroup(id, type))) keys.unshift(type);
+        }
+      }
+      select.hidden = keys.length < 2 || (ids.length <= 6 && !requested && !select.value);
       const signature = keys.join(",");
+      const previous = requested ?? select.value;
       if (select.dataset.groups !== signature) {
-        const previous = select.value;
         select.replaceChildren(new Option(T(allLabel), ""));
         for (const key of keys) {
-          const name = key === "specialties" ? "Regional specialties" : key === "trail" ? "Trail items" : places[key].name;
+          const filters = { snacks: "Snacks only", leaves: "Leaves only", specialties: "Regional specialties", trail: "Trail items" };
+          const name = filters[key] || places[key].name;
           select.add(new Option(T(name), key));
         }
-        select.value = keys.includes(previous) ? previous : "";
         select.dataset.groups = signature;
       }
-      if (select.hidden) select.value = "";
+      select.value = !select.hidden && keys.includes(previous) ? previous : "";
       apply();
     };
   }
@@ -529,6 +580,8 @@ window.RaskellField = function (room, game) {
     }
     refreshPouchFilter();
     stock.textContent = total;
+    putAway.hidden = !held;
+    if (held) putAway.textContent = T("Put away {item}").replace("{item}", T(names[held]));
     heldIcon.hidden = !held;
     if (held) {
       heldIcon.dataset.icon = held;
@@ -933,6 +986,16 @@ window.RaskellField = function (room, game) {
       if (!event.repeat) event.target.click();
     }
   });
+  putAway.addEventListener("click", () => {
+    if (!held || game.busy()) return;
+    const item = held;
+    held = null;
+    game.effect("pouch");
+    drawPouch();
+    message(T("Put away {item}.").replace("{item}", T(names[item])));
+    pouch.open = false;
+    pouch.querySelector("summary").focus({ preventScroll: true });
+  });
   slots.addEventListener("click", event => {
     const id = event.target.closest("[data-item]")?.dataset.item;
     if (!id || game.busy() || room.dataset.activity !== "care" || !count(id)) return;
@@ -952,7 +1015,7 @@ window.RaskellField = function (room, game) {
     const id = held;
     game.whenAwake(() => {
       if (["leaf","broad"].includes(id)) {
-        game.round(id);  // Spend the leaf only after the disguise sheet is ready.
+        game.round(id);  // A solved round spends the leaf.
       } else if (this.spend(id)) {
         game.feed(id);
         const lines = tastes[id] || tastes.berry;
@@ -971,17 +1034,24 @@ window.RaskellField = function (room, game) {
   this.catalogue = { names, friends, thoughts, voices, origins };
   this.linkTo = linkTo;
   this.hasSnacks = () => Object.keys(tastes).some(id => count(id));
-  this.chooseSnack = () => {
-    const filter = pouch.querySelector("select");
-    filter.value = "";
-    refreshPouchFilter();
-    const snack = Array.from(slots.children).find(slot => Object.hasOwn(tastes, slot.dataset.item));
+  let previousFilter;
+  this.chooseSnack = preferred => {
+    const snack = Array.from(slots.children).find(slot =>
+      preferred ? slot.dataset.item === preferred : Object.hasOwn(tastes, slot.dataset.item));
     if (!snack) return;
+    previousFilter = pouch.querySelector("select").value;
+    refreshPouchFilter("snacks");
     pouch.open = true;
     game.effect("pouch");
     snack.focus({ preventScroll: true });
     snack.scrollIntoView({ block: "nearest" });
   };
+  // The energy shortcut narrows this opening only. Ordinary pouch filters stay put.
+  pouch.addEventListener("toggle", () => {
+    if (pouch.open || previousFilter === undefined) return;
+    if (pouch.querySelector("select").value === "snacks") refreshPouchFilter(previousFilter);
+    previousFilter = undefined;
+  });
   this.hasOffer = () => !!held && count(held) > 0;
   this.react = say;
   this.leaveVisit = leaveVisit;
