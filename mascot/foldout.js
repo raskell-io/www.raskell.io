@@ -1,11 +1,40 @@
 // A fold-out field map. Browsing a panel never takes the tanuki away from its signpost.
-window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, travel, fold, routeAccess, pendingPostcard, forecast, turnPage }) {
+window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, travel, fold, routeAccess, toggleBookmark, bookmark, pendingPostcard, forecast, turnPage }) {
   const track = map.querySelector(".foldout__track"), stops = map.querySelector(".foldout__stops");
   const go = map.querySelector("[data-map-go]"), prev = map.querySelector("[data-map-prev]"), next = map.querySelector("[data-map-next]");
   const ids = Object.keys(places), atlasHeight = (ids.length - 1) * 156;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const back = map.querySelector("[data-map-back]"), sky = map.querySelector("[data-map-forecast]");
   let index = 0, origin, returnTo, aiming = false, drag = null;
+
+  const actions = document.createElement("div");
+  actions.className = "foldout__actions";
+  const mark = document.createElement("button");
+  mark.type = "button";
+  mark.className = "foldout__bookmark";
+  const markText = document.createElement("span");
+  mark.append(markText);
+  go.before(actions);
+  actions.append(go, mark);
+  function showBookmark() {
+    const marked = bookmark();
+    const selected = ids[index];
+    mark.hidden = selected === origin;
+    mark.setAttribute("aria-pressed", String(marked === selected));
+    markText.textContent = T(marked === selected ? "Remove bookmark" : "Bookmark route");
+    mark.title = markText.textContent + " · " + T(places[selected].name);
+    mark.setAttribute("aria-label", mark.title);
+    for (const [i, pin] of Array.from(stops.children).entries()) {
+      const active = ids[i] === marked;
+      pin.toggleAttribute("data-marked", active);
+      pin.setAttribute("aria-label", pin.dataset.label + (active ? " · " + T("Bookmarked") : ""));
+    }
+  }
+  mark.addEventListener("click", () => {
+    toggleBookmark(ids[index]);
+    turnPage();
+    showBookmark();
+  });
 
   // Mail belongs to a stop. Previewing it never collects it or changes the bookmark.
   const mailJump = document.createElement("button");
@@ -158,10 +187,11 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
       const letter = mailLabel(stop);
       pin.toggleAttribute("data-mail", !!letter);
       const status = T(stop === origin ? "You are here" : locked ? "Route locked" : "Route open");
-      pin.setAttribute("aria-label", [T(places[stop].name), status, letter].filter(Boolean).join(" · "));
+      pin.dataset.label = [T(places[stop].name), status, letter].filter(Boolean).join(" · ");
       pin.setAttribute("aria-pressed", String(i === index));
       pin.tabIndex = i === index ? 0 : -1;
     }
+    showBookmark();
     centerStop();
   }
   function turnTo(i, animate = true, previous = null) {
