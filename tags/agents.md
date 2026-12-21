@@ -32,6 +32,7 @@ LLM agents as software: the loop, tools, context, memory, sandboxes, and the pla
 
 ## Articles
 
+- [Worlds That Talk Back](https://raskell.io/articles/worlds-that-talk-back.md) (2026-12-21): Worlds I want to build, where AI, simulation, economics and history meet: what they are, how they could be built, and where each is likely to fail.
 - [Hire the Harness, Write the Job](https://raskell.io/articles/hire-the-harness-write-the-job.md) (2026-12-10): Coding agents have become general runtimes for work. A platform should rent the loop from one and build what the harness cannot: the record, the rules, the capacity.
 - [Always Has Been: Multi-Agent Systems Run on Patterns We Already Had](https://raskell.io/articles/your-agents-are-a-cluster.md) (2026-12-08): Talks and books now sell multi-agent design as a new discipline. Its failures, its patterns, and its orchestration layers are decades old.
 - [The Run Outlives the Process](https://raskell.io/articles/the-run-outlives-the-process.md) (2026-12-03): Processes die mid-run. This part journals every model response and tool result, so a run resumes after a crash, and waits a week for an approval, without repeating anything.

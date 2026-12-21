@@ -25,6 +25,7 @@ Interactive worlds that mimic real ones: societies, economies, neuron cultures, 
 
 ## Articles
 
+- [Worlds That Talk Back](https://raskell.io/articles/worlds-that-talk-back.md) (2026-12-21): Worlds I want to build, where AI, simulation, economics and history meet: what they are, how they could be built, and where each is likely to fail.
 - [I Stopped Consuming](https://raskell.io/articles/i-stopped-consuming.md) (2026-11-24): I stopped renting my entertainment and started building it: games, a language app, a chess app, ambient music. What it costs, and why it feels like play.
 - [Brain Emulation, Read as an Infrastructure Problem](https://raskell.io/articles/brain-emulation-as-an-infrastructure-problem.md) (2026-06-28): An MIT thesis argues brain emulation has crossed into engineering. Read as infrastructure, the numbers describe a workload your AI cluster was not built for.
 

@@ -2,14 +2,14 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-21T01:03:02+00:00",
+ "generated": "2026-12-21T01:14:47+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 803,
-  "links": 3826,
+  "nodes": 804,
+  "links": 3857,
   "kinds": {
-   "article": 68,
+   "article": 69,
    "note": 120,
    "talk": 1,
    "dataset": 2,
@@ -24,7 +24,7 @@
    "hub": 6
   },
   "relations": {
-   "about": 2200,
+   "about": 2208,
    "broader": 351,
    "defined_in": 11,
    "first_used_in": 21,
@@ -32,12 +32,12 @@
    "in_category": 26,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 603,
-   "mentions": 170,
+   "links_to": 618,
+   "mentions": 174,
    "in_group": 35,
    "related": 8,
    "names": 69,
-   "discusses": 153,
+   "discusses": 157,
    "by": 82,
    "reviews": 9,
    "cites": 5,
@@ -70,6 +70,18 @@
  },
  "nodes": [
   {
+   "id": "a:/articles/worlds-that-talk-back/",
+   "kind": "article",
+   "label": "Worlds That Talk Back",
+   "url": "https://raskell.io/articles/worlds-that-talk-back/",
+   "meta": "2026-12-21 · 39 min",
+   "description": "Worlds I want to build, where AI, simulation, economics and history meet: what they are, how they could be built, and where each is likely to fail.",
+   "date": "2026-12-21",
+   "minutes": 39,
+   "markdown": "https://raskell.io/articles/worlds-that-talk-back.md",
+   "degree": 31
+  },
+  {
    "id": "a:/articles/solved-enough/",
    "kind": "article",
    "label": "Solved Enough",
@@ -79,7 +91,7 @@
    "date": "2026-12-14",
    "minutes": 30,
    "markdown": "https://raskell.io/articles/solved-enough.md",
-   "degree": 30
+   "degree": 31
   },
   {
    "id": "a:/articles/hire-the-harness-write-the-job/",
@@ -206,7 +218,7 @@
    "date": "2026-11-24",
    "minutes": 20,
    "markdown": "https://raskell.io/articles/i-stopped-consuming.md",
-   "degree": 37
+   "degree": 38
   },
   {
    "id": "a:/articles/review-a-brief-history-of-intelligence/",
@@ -408,7 +420,7 @@
    "date": "2026-10-30",
    "minutes": 25,
    "markdown": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab.md",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "a:/articles/win-everything-control-no-one/",
@@ -422,7 +434,7 @@
    "minutes": 17,
    "review_of": "the-infinity-machine",
    "markdown": "https://raskell.io/articles/win-everything-control-no-one.md",
-   "degree": 27
+   "degree": 28
   },
   {
    "id": "a:/articles/the-engine-plays-itself/",
@@ -470,7 +482,7 @@
    "date": "2026-10-25",
    "minutes": 22,
    "markdown": "https://raskell.io/articles/learning-to-play.md",
-   "degree": 26
+   "degree": 27
   },
   {
    "id": "a:/articles/the-web-was-the-training-set/",
@@ -1068,7 +1080,7 @@
    "date": "2026-12-12",
    "updated": "2026-12-16",
    "markdown": "https://raskell.io/notes/blue-water-white-plastic.md",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "a:/notes/digital-garden/",
@@ -1258,7 +1270,7 @@
    "description": "If a person has a personality and grows up, perhaps humanity does too. The questions that follow from taking that idea seriously.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/humanity-as-a-person.md",
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "a:/notes/seven-languages-unevenly/",
@@ -1335,7 +1347,7 @@
    "description": "Assassin's Creed Shadows rebuilds sixteenth-century Japan and hands me a sword to touch it with. I wanted to visit as a scholar, as Origins once let me.",
    "date": "2026-12-07",
    "markdown": "https://raskell.io/notes/the-traveller-mode.md",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "a:/notes/the-first-transistor/",
@@ -1390,7 +1402,7 @@
    "description": "Turn structures from German-style board games, read as agent architectures: role selection, worker placement, auctions, deck-building, automa.",
    "date": "2026-11-21",
    "markdown": "https://raskell.io/notes/board-games-already-solved-agent-coordination.md",
-   "degree": 8
+   "degree": 9
   },
   {
    "id": "a:/notes/bureaucracy-separates-people-from-consequences/",
@@ -1500,7 +1512,7 @@
    "description": "Wargames call it WEGO, agent builders call it plan-then-execute: commit to the whole plan, lock it in, then watch it run without touching it.",
    "date": "2026-11-20",
    "markdown": "https://raskell.io/notes/plan-then-execute.md",
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "a:/notes/testing-deltadb/",
@@ -1830,7 +1842,7 @@
    "description": "My twenty-five greatest games of all time as one chart, from Phantasy Star Online to Anno 1602.",
    "date": "2026-11-03",
    "markdown": "https://raskell.io/notes/goat-games.md",
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "a:/notes/who-built-the-web/",
@@ -1852,7 +1864,7 @@
    "description": "Future Cop: L.A.P.D. had a one-against-one mode where you were the soldier and the general at once. I have not found a game since that does it.",
    "date": "2026-11-01",
    "markdown": "https://raskell.io/notes/a-duel-between-genres.md",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "a:/notes/orders-for-the-week/",
@@ -1863,7 +1875,7 @@
    "description": "Gangsters: Organized Crime had you plan a week of orders and then watch the city carry them out. I have not played anything like it since.",
    "date": "2026-11-01",
    "markdown": "https://raskell.io/notes/orders-for-the-week.md",
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "a:/notes/who-contributed-to-ai/",
@@ -1984,7 +1996,7 @@
    "description": "In 1950 Shannon called chess programs useless and worth building anyway, as a wedge into harder problems. The wedge reached proteins.",
    "date": "2026-10-26",
    "markdown": "https://raskell.io/notes/shannons-wedge.md",
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "a:/notes/strategic-forgetting/",
@@ -2106,7 +2118,7 @@
    "date": "2026-10-25",
    "updated": "2026-11-24",
    "markdown": "https://raskell.io/notes/ideas-stop-waiting.md",
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "a:/notes/power-in-the-good-sense/",
@@ -2394,11 +2406,11 @@
    "kind": "tag",
    "label": "Agents",
    "url": "https://raskell.io/tags/agents/",
-   "meta": "Concept · 56 pages",
+   "meta": "Concept · 57 pages",
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
-   "pages": 56,
-   "degree": 82
+   "pages": 57,
+   "degree": 83
   },
   {
    "id": "t:ai-alignment",
@@ -3004,11 +3016,11 @@
    "kind": "tag",
    "label": "Emergence",
    "url": "https://raskell.io/tags/emergence/",
-   "meta": "Concept · 9 pages",
+   "meta": "Concept · 10 pages",
    "description": "Order nobody designed: reefs, the early web, neuron cultures, and simulated worlds where simple rules add up to behaviour no single part has.",
    "topic_kind": "concept",
-   "pages": 9,
-   "degree": 22
+   "pages": 10,
+   "degree": 23
   },
   {
    "id": "t:energy",
@@ -3259,11 +3271,11 @@
    "kind": "tag",
    "label": "Game design",
    "url": "https://raskell.io/tags/game-design/",
-   "meta": "Concept · 9 pages",
+   "meta": "Concept · 10 pages",
    "description": "Making games: rules that are fun to play, worlds that reward attention, and games that model something larger than themselves.",
    "topic_kind": "concept",
-   "pages": 9,
-   "degree": 19
+   "pages": 10,
+   "degree": 20
   },
   {
    "id": "t:game-theory",
@@ -3281,11 +3293,11 @@
    "kind": "tag",
    "label": "Games",
    "url": "https://raskell.io/tags/games/",
-   "meta": "Domain · 10 pages",
+   "meta": "Domain · 11 pages",
    "description": "Games made with care: tactics, fishing, and the engines and fantasy consoles they run on.",
    "topic_kind": "domain",
-   "pages": 10,
-   "degree": 31
+   "pages": 11,
+   "degree": 32
   },
   {
    "id": "t:genetics",
@@ -3347,11 +3359,11 @@
    "kind": "tag",
    "label": "Google DeepMind",
    "url": "https://raskell.io/tags/google-deepmind/",
-   "meta": "Domain · 4 pages",
+   "meta": "Domain · 5 pages",
    "description": "Google DeepMind, the AI lab founded as DeepMind in London and merged into Google: AlphaGo, AlphaFold, the Gemini models, and its research on games and worlds.",
    "topic_kind": "domain",
-   "pages": 4,
-   "degree": 6
+   "pages": 5,
+   "degree": 7
   },
   {
    "id": "t:gpus",
@@ -4426,11 +4438,11 @@
    "kind": "tag",
    "label": "Simulation",
    "url": "https://raskell.io/tags/simulation/",
-   "meta": "Domain · 5 pages",
+   "meta": "Domain · 6 pages",
    "description": "Interactive worlds that mimic real ones: societies, economies, neuron cultures, and agents left to evolve on their own.",
    "topic_kind": "domain",
-   "pages": 5,
-   "degree": 17
+   "pages": 6,
+   "degree": 18
   },
   {
    "id": "t:social-reform",
@@ -4712,11 +4724,22 @@
    "kind": "tag",
    "label": "World-building",
    "url": "https://raskell.io/tags/world-building/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 2 pages",
    "description": "Invented and rebuilt worlds in novels, films, and games: their rules, their history, and what it takes to make one feel inhabited.",
    "topic_kind": "concept",
+   "pages": 2,
+   "degree": 6
+  },
+  {
+   "id": "t:world-engines",
+   "kind": "tag",
+   "label": "World engines",
+   "url": "https://raskell.io/tags/world-engines/",
+   "meta": "Technology · 1 page",
+   "description": "The software that runs a world: game and graphics engines, simulation loops, and the rules that decide what is true inside it.",
+   "topic_kind": "technology",
    "pages": 1,
-   "degree": 5
+   "degree": 3
   },
   {
    "id": "t:world-history",
@@ -4860,17 +4883,6 @@
    "topic_kind": "concept",
    "pages": 0,
    "degree": 8
-  },
-  {
-   "id": "t:world-engines",
-   "kind": "tag",
-   "label": "World engines",
-   "url": "https://raskell.io/tags#world-engines",
-   "meta": "Technology · no pages yet",
-   "description": "The software that runs a world: game and graphics engines, simulation loops, and the rules that decide what is true inside it.",
-   "topic_kind": "technology",
-   "pages": 0,
-   "degree": 2
   },
   {
    "id": "s:learning-to-play",
@@ -5068,7 +5080,7 @@
    "description": "A long-term interdisciplinary research project on humans and human collectives across scales: how individual traits, roles, relations, institutions, and cultural transmission combi…",
    "slug": "human-macroscope",
    "status": "dev",
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "p:chronicle-of-earth",
@@ -5079,7 +5091,7 @@
    "description": "An evidence-linked historical atlas, starting with 1900–2026: choose a place and a date, see what changed, and inspect the evidence behind every assertion. Control, territorial cla…",
    "slug": "chronicle-of-earth",
    "status": "dev",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "p:the-art-of-peace",
@@ -5123,7 +5135,7 @@
    "description": "A societal simulation engine where LLM-powered agents form emergent civilizations. Each agent has a personality, needs, memories, and beliefs that can be wrong. You set the rules o…",
    "slug": "terrarium",
    "status": "dev",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "p:hotaru",
@@ -5200,7 +5212,7 @@
    "description": "Rust/Bevy PWA for training robotic agents. Democratizing robotics through browser-based simulation.",
    "slug": "robogym",
    "status": "early",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "p:awesomeify",
@@ -6818,7 +6830,7 @@
    "author": "James C. Scott",
    "work_kind": "book",
    "year": 1998,
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "w:a-peace-to-end-all-peace",
@@ -7494,7 +7506,7 @@
    "author": "Kelly Weinersmith and Zach Weinersmith",
    "work_kind": "book",
    "year": 2023,
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "w:the-technological-republic",
@@ -7520,7 +7532,7 @@
    "author": "Joshua M. Epstein and Robert Axtell",
    "work_kind": "book",
    "year": 1996,
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "w:procedural-storytelling-in-game-design",
@@ -7571,7 +7583,7 @@
    "author": "Thomas C. Schelling",
    "work_kind": "book",
    "year": 1978,
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "w:sicp",
@@ -9609,6 +9621,11 @@
    "source": "t:agent-protocols",
    "target": "t:open-standards",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "t:agents",
+   "rel": "about"
   },
   {
    "source": "a:/notes/twelve-roles-three-teams/",
@@ -11681,6 +11698,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "t:emergence",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/humanity-as-a-person/",
    "target": "t:emergence",
    "rel": "about"
@@ -12506,6 +12528,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "t:game-design",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/pixel-guild/",
    "target": "t:game-design",
    "rel": "about"
@@ -12574,6 +12601,11 @@
    "source": "t:game-theory",
    "target": "t:strategy",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "t:games",
+   "rel": "about"
   },
   {
    "source": "a:/notes/pixel-guild/",
@@ -12744,6 +12776,11 @@
    "source": "t:golang",
    "target": "t:programming-languages",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "t:google-deepmind",
+   "rel": "about"
   },
   {
    "source": "a:/articles/solved-enough/",
@@ -15561,6 +15598,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "t:simulation",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-traveller-mode/",
    "target": "t:simulation",
    "rel": "about"
@@ -16296,6 +16338,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "t:world-building",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-traveller-mode/",
    "target": "t:world-building",
    "rel": "about"
@@ -16308,6 +16355,21 @@
   {
    "source": "t:world-building",
    "target": "t:simulation",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "t:world-engines",
+   "rel": "about"
+  },
+  {
+   "source": "t:world-engines",
+   "target": "t:simulation",
+   "rel": "broader"
+  },
+  {
+   "source": "t:world-engines",
+   "target": "t:games",
    "rel": "broader"
   },
   {
@@ -16443,16 +16505,6 @@
   {
    "source": "t:theology",
    "target": "t:philosophy",
-   "rel": "broader"
-  },
-  {
-   "source": "t:world-engines",
-   "target": "t:simulation",
-   "rel": "broader"
-  },
-  {
-   "source": "t:world-engines",
-   "target": "t:games",
    "rel": "broader"
   },
   {
@@ -16829,6 +16881,81 @@
    "source": "u:raskell-tanuki",
    "target": "u:raffael-schneider",
    "rel": "mascot_of"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/articles/solved-enough/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/articles/i-stopped-consuming/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/articles/win-everything-control-no-one/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/articles/learning-to-play/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/notes/blue-water-white-plastic/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/notes/humanity-as-a-person/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/notes/the-traveller-mode/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/notes/board-games-already-solved-agent-coordination/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/notes/plan-then-execute/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/notes/goat-games/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/notes/a-duel-between-genres/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/notes/orders-for-the-week/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/notes/shannons-wedge/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "a:/notes/ideas-stop-waiting/",
+   "rel": "links_to"
   },
   {
    "source": "a:/articles/solved-enough/",
@@ -20386,6 +20513,11 @@
    "rel": "mentions"
   },
   {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "p:human-macroscope",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/notes/a-map-of-maps-of-people/",
    "target": "p:human-macroscope",
    "rel": "mentions"
@@ -20393,6 +20525,11 @@
   {
    "source": "a:/notes/humanity-as-a-person/",
    "target": "p:human-macroscope",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "p:chronicle-of-earth",
    "rel": "mentions"
   },
   {
@@ -20418,6 +20555,11 @@
   {
    "source": "a:/articles/what-comes-after-the-last-programming-language/",
    "target": "p:coconutos",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "p:terrarium",
    "rel": "mentions"
   },
   {
@@ -20598,6 +20740,11 @@
   {
    "source": "a:/notes/what-i-use/",
    "target": "p:driftscape",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "p:robogym",
    "rel": "mentions"
   },
   {
@@ -25536,6 +25683,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "w:seeing-like-a-state",
+   "rel": "discusses"
+  },
+  {
    "source": "a:/articles/it-intelligence/",
    "target": "w:seeing-like-a-state",
    "rel": "discusses"
@@ -26876,6 +27028,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "w:a-city-on-mars",
+   "rel": "discusses"
+  },
+  {
    "source": "w:the-technological-republic",
    "target": "t:technology-races",
    "rel": "about"
@@ -26919,6 +27076,11 @@
    "source": "w:growing-artificial-societies",
    "target": "t:economics",
    "rel": "about"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "w:growing-artificial-societies",
+   "rel": "discusses"
   },
   {
    "source": "w:procedural-storytelling-in-game-design",
@@ -26994,6 +27156,11 @@
    "source": "w:micromotives-and-macrobehavior",
    "target": "t:cities",
    "rel": "about"
+  },
+  {
+   "source": "a:/articles/worlds-that-talk-back/",
+   "target": "w:micromotives-and-macrobehavior",
+   "rel": "discusses"
   },
   {
    "source": "w:sicp",

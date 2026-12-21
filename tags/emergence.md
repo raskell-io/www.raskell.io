@@ -19,6 +19,7 @@ Order nobody designed: reefs, the early web, neuron cultures, and simulated worl
 
 ## Articles
 
+- [Worlds That Talk Back](https://raskell.io/articles/worlds-that-talk-back.md) (2026-12-21): Worlds I want to build, where AI, simulation, economics and history meet: what they are, how they could be built, and where each is likely to fail.
 - [Its Own Metaphor](https://raskell.io/articles/review-how-life-works.md) (2026-11-14): Philip Ball's How Life Works is the popular science book I wish every other one were: deep, clear, and honest about how we came to know what we know.
 - [Looking back on 2025](https://raskell.io/articles/looking-back-on-2025.md) (2025-12-31): On reading Tim Berners-Lee in Okinawa, and why AI might accidentally save the web from itself.
 

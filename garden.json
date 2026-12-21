@@ -1,10 +1,10 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-21T01:03:02+00:00",
+ "generated": "2026-12-21T01:14:47+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "article": 59,
+  "article": 60,
   "review": 9,
   "note": 120,
   "talk": 1,
@@ -14,7 +14,7 @@
   "photo": 19,
   "radar": 38,
   "topic": 234,
-  "link": 1448
+  "link": 1487
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -25,6 +25,24 @@
   "data": "https://raskell.io/data/"
  },
  "items": [
+  {
+   "kind": "article",
+   "title": "Worlds That Talk Back",
+   "url": "https://raskell.io/articles/worlds-that-talk-back/",
+   "description": "Worlds I want to build, where AI, simulation, economics and history meet: what they are, how they could be built, and where each is likely to fail.",
+   "date": "2026-12-21",
+   "topics": [
+    "simulation",
+    "game-design",
+    "games",
+    "emergence",
+    "agents",
+    "world-building",
+    "world-engines",
+    "google-deepmind"
+   ],
+   "meta": "39 min"
+  },
   {
    "kind": "article",
    "title": "Solved Enough",
@@ -8329,7 +8347,7 @@
   {
    "kind": "topic",
    "title": "World engines",
-   "url": "https://raskell.io/tags#world-engines",
+   "url": "https://raskell.io/tags/world-engines/",
    "description": "The software that runs a world: game and graphics engines, simulation loops, and the rules that decide what is true inside it.",
    "meta": "Technology"
   },
@@ -8889,6 +8907,31 @@
   },
   {
    "kind": "link",
+   "title": "Shenmue",
+   "url": "https://en.wikipedia.org/wiki/Shenmue_(video_game)",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    },
+    {
+     "title": "Choose With Care",
+     "url": "https://raskell.io/articles/review-infinite-jest/"
+    },
+    {
+     "title": "Blue water, white plastic",
+     "url": "https://raskell.io/notes/blue-water-white-plastic/"
+    },
+    {
+     "title": "The traveller mode",
+     "url": "https://raskell.io/notes/the-traveller-mode/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Aqueduct",
    "url": "https://github.com/raskell-io/aqueduct",
    "domain": "github.com",
@@ -9169,6 +9212,27 @@
   },
   {
    "kind": "link",
+   "title": "lets its history develop",
+   "url": "https://en.wikipedia.org/wiki/Dwarf_Fortress",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    },
+    {
+     "title": "The traveller mode",
+     "url": "https://raskell.io/notes/the-traveller-mode/"
+    },
+    {
+     "title": "My GOAT games",
+     "url": "https://raskell.io/notes/goat-games/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Gangsters: Organized Crime",
    "url": "https://en.wikipedia.org/wiki/Gangsters:_Organized_Crime",
    "domain": "en.wikipedia.org",
@@ -9185,27 +9249,6 @@
     {
      "title": "Gangsters: Organized Crime, orders for the week",
      "url": "https://raskell.io/notes/orders-for-the-week/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Shenmue",
-   "url": "https://en.wikipedia.org/wiki/Shenmue_(video_game)",
-   "domain": "en.wikipedia.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Choose With Care",
-     "url": "https://raskell.io/articles/review-infinite-jest/"
-    },
-    {
-     "title": "Blue water, white plastic",
-     "url": "https://raskell.io/notes/blue-water-white-plastic/"
-    },
-    {
-     "title": "The traveller mode",
-     "url": "https://raskell.io/notes/the-traveller-mode/"
     }
    ]
   },
@@ -9295,6 +9338,27 @@
   },
   {
    "kind": "link",
+   "title": "RoboGym",
+   "url": "https://github.com/raskell-io/robogym",
+   "domain": "github.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    },
+    {
+     "title": "Solved Enough",
+     "url": "https://raskell.io/articles/solved-enough/"
+    },
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Vela",
    "url": "https://github.com/raskell-io/vela",
    "domain": "github.com",
@@ -9353,6 +9417,27 @@
     {
      "title": "Building IT Intelligence: A Reference Implementation in One Repository",
      "url": "https://raskell.io/articles/building-it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Human Macroscope",
+   "url": "https://human-macroscope.github.io/",
+   "domain": "human-macroscope.github.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    },
+    {
+     "title": "A map of maps of people",
+     "url": "https://raskell.io/notes/a-map-of-maps-of-people/"
+    },
+    {
+     "title": "Humanity as a person",
+     "url": "https://raskell.io/notes/humanity-as-a-person/"
     }
    ]
   },
@@ -9521,6 +9606,27 @@
     {
      "title": "The River and the Canal",
      "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "a terrarium",
+   "url": "https://terrarium.raskell.io",
+   "domain": "terrarium.raskell.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    },
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
+    },
+    {
+     "title": "Learning to Play",
+     "url": "https://raskell.io/articles/learning-to-play/"
     }
    ]
   },
@@ -9770,6 +9876,23 @@
     {
      "title": "Plan, then let go",
      "url": "https://raskell.io/notes/plan-then-execute/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+   "url": "https://arxiv.org/abs/2304.03442",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    },
+    {
+     "title": "Context Is King: The Layer That Makes a Model Yours",
+     "url": "https://raskell.io/articles/context-is-king/"
     }
    ]
   },
@@ -10047,6 +10170,23 @@
   },
   {
    "kind": "link",
+   "title": "Anno 1602: Creation of a New World",
+   "url": "https://en.wikipedia.org/wiki/Anno_1602",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    },
+    {
+     "title": "My GOAT games",
+     "url": "https://raskell.io/notes/goat-games/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Assassin&#x27;s Creed Origins",
    "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Origins",
    "domain": "en.wikipedia.org",
@@ -10055,6 +10195,23 @@
     {
      "title": "The traveller mode",
      "url": "https://raskell.io/notes/the-traveller-mode/"
+    },
+    {
+     "title": "My GOAT games",
+     "url": "https://raskell.io/notes/goat-games/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Wikipedia article",
+   "url": "https://en.wikipedia.org/wiki/Black_%26_White_(video_game)",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     },
     {
      "title": "My GOAT games",
@@ -10076,23 +10233,6 @@
     {
      "title": "Plan, then let go",
      "url": "https://raskell.io/notes/plan-then-execute/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Dwarf Fortress",
-   "url": "https://en.wikipedia.org/wiki/Dwarf_Fortress",
-   "domain": "en.wikipedia.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The traveller mode",
-     "url": "https://raskell.io/notes/the-traveller-mode/"
-    },
-    {
-     "title": "My GOAT games",
-     "url": "https://raskell.io/notes/goat-games/"
     }
    ]
   },
@@ -10149,6 +10289,23 @@
   },
   {
    "kind": "link",
+   "title": "Future Cop: L.A.P.D.",
+   "url": "https://en.wikipedia.org/wiki/Future_Cop:_LAPD",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    },
+    {
+     "title": "Future Cop: L.A.P.D., a duel between genres",
+     "url": "https://raskell.io/notes/a-duel-between-genres/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "generative, pre-trained transformer",
    "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
    "domain": "en.wikipedia.org",
@@ -10161,6 +10318,23 @@
     {
      "title": "Language as a lens",
      "url": "https://raskell.io/notes/language-as-a-lens/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Herzog Zwei",
+   "url": "https://en.wikipedia.org/wiki/Herzog_Zwei",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    },
+    {
+     "title": "Future Cop: L.A.P.D., a duel between genres",
+     "url": "https://raskell.io/notes/a-duel-between-genres/"
     }
    ]
   },
@@ -10472,23 +10646,6 @@
   },
   {
    "kind": "link",
-   "title": "RoboGym",
-   "url": "https://github.com/raskell-io/robogym",
-   "domain": "github.com",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "Solved Enough",
-     "url": "https://raskell.io/articles/solved-enough/"
-    },
-    {
-     "title": "I Stopped Consuming",
-     "url": "https://raskell.io/articles/i-stopped-consuming/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "Sango",
    "url": "https://github.com/raskell-io/sango",
    "domain": "github.com",
@@ -10688,23 +10845,6 @@
     {
      "title": "Own the source, rent the sinks",
      "url": "https://raskell.io/notes/own-the-source-rent-the-sinks/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Human Macroscope",
-   "url": "https://human-macroscope.github.io/",
-   "domain": "human-macroscope.github.io",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "A map of maps of people",
-     "url": "https://raskell.io/notes/a-map-of-maps-of-people/"
-    },
-    {
-     "title": "Humanity as a person",
-     "url": "https://raskell.io/notes/humanity-as-a-person/"
     }
    ]
   },
@@ -11011,23 +11151,6 @@
     {
      "title": "The Enterprise Stack: Next.js, Go and Temporal for Platforms Many Teams Share",
      "url": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "a terrarium",
-   "url": "https://terrarium.raskell.io",
-   "domain": "terrarium.raskell.io",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "I Stopped Consuming",
-     "url": "https://raskell.io/articles/i-stopped-consuming/"
-    },
-    {
-     "title": "Learning to Play",
-     "url": "https://raskell.io/articles/learning-to-play/"
     }
    ]
   },
@@ -12737,6 +12860,19 @@
   },
   {
    "kind": "link",
+   "title": "World Models",
+   "url": "https://arxiv.org/abs/1803.10122",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "The Hanabi Challenge: A New Frontier for AI Research",
    "url": "https://arxiv.org/abs/1902.00506",
    "domain": "arxiv.org",
@@ -12810,19 +12946,6 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Generative Agents: Interactive Simulacra of Human Behavior",
-   "url": "https://arxiv.org/abs/2304.03442",
-   "domain": "arxiv.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Context Is King: The Layer That Makes a Model Yours",
-     "url": "https://raskell.io/articles/context-is-king/"
     }
    ]
   },
@@ -12932,6 +13055,19 @@
   },
   {
    "kind": "link",
+   "title": "Diffusion Models Are Real-Time Game Engines",
+   "url": "https://arxiv.org/abs/2408.14837",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Konstantinou and colleagues",
    "url": "https://arxiv.org/abs/2410.21136",
    "domain": "arxiv.org",
@@ -12945,6 +13081,19 @@
   },
   {
    "kind": "link",
+   "title": "Project Sid: Many-agent simulations toward AI civilization",
+   "url": "https://arxiv.org/abs/2411.00114",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Applying Large Language Models in Knowledge Graph-based Enterprise Modeling: Challenges and Opportunities",
    "url": "https://arxiv.org/abs/2501.03566",
    "domain": "arxiv.org",
@@ -12953,6 +13102,19 @@
     {
      "title": "IT Intelligence: The Missing Data Layer of Enterprise IT",
      "url": "https://raskell.io/articles/it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Cosmos World Foundation Model Platform for Physical AI",
+   "url": "https://arxiv.org/abs/2501.03575",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -13712,6 +13874,19 @@
   },
   {
    "kind": "link",
+   "title": "Chronicle of Earth",
+   "url": "https://chronicle-of-earth.github.io/",
+   "domain": "chronicle-of-earth.github.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "predicted the rest in 1983",
    "url": "https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf",
    "domain": "ckrybus.com",
@@ -14271,6 +14446,19 @@
   },
   {
    "kind": "link",
+   "title": "Dwarf Fortress world map",
+   "url": "https://commons.wikimedia.org/wiki/File:Drawf_Fortress_-_Aaron_A._Reed_world_map.png",
+   "domain": "commons.wikimedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Dreamcast console set",
    "url": "https://commons.wikimedia.org/wiki/File:Dreamcast-Console-Set.png",
    "domain": "commons.wikimedia.org",
@@ -14539,6 +14727,19 @@
     {
      "title": "People who shaped how I think",
      "url": "https://raskell.io/notes/people-who-shaped-how-i-think/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Micropolis, big city",
+   "url": "https://commons.wikimedia.org/wiki/File:Micropolis_-_big_city.png",
+   "domain": "commons.wikimedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -14921,6 +15122,19 @@
   },
   {
    "kind": "link",
+   "title": "Die Völker",
+   "url": "https://de.wikipedia.org/wiki/Die_V%C3%B6lker",
+   "domain": "de.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "German",
    "url": "https://de.wikipedia.org/wiki/Hermann_Hesse",
    "domain": "de.wikipedia.org",
@@ -14968,6 +15182,19 @@
     {
      "title": "Solved Enough",
      "url": "https://raskell.io/articles/solved-enough/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Genie 3: A new frontier for world models",
+   "url": "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
+   "domain": "deepmind.google",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -15228,6 +15455,19 @@
     {
      "title": "The Bottleneck Is Data, and Europe Is Sitting on It",
      "url": "https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Caltech Archives",
+   "url": "https://digital.archives.caltech.edu/collections/Images/1.10-29/",
+   "domain": "digital.archives.caltech.edu",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -16247,6 +16487,19 @@
   },
   {
    "kind": "link",
+   "title": "Agent-based model",
+   "url": "https://en.wikipedia.org/wiki/Agent-based_model",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Alemannic German",
    "url": "https://en.wikipedia.org/wiki/Alemannic_German",
    "domain": "en.wikipedia.org",
@@ -16351,14 +16604,40 @@
   },
   {
    "kind": "link",
-   "title": "Anno 1602: Creation of a New World",
-   "url": "https://en.wikipedia.org/wiki/Anno_1602",
+   "title": "Anno 1404",
+   "url": "https://en.wikipedia.org/wiki/Anno_1404",
    "domain": "en.wikipedia.org",
-   "reference": false,
+   "reference": true,
    "cited_in": [
     {
-     "title": "My GOAT games",
-     "url": "https://raskell.io/notes/goat-games/"
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Anno 1503",
+   "url": "https://en.wikipedia.org/wiki/Anno_1503",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Anno 1800",
+   "url": "https://en.wikipedia.org/wiki/Anno_1800",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -16624,19 +16903,6 @@
   },
   {
    "kind": "link",
-   "title": "Black &amp; White",
-   "url": "https://en.wikipedia.org/wiki/Black_%26_White_(video_game)",
-   "domain": "en.wikipedia.org",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "My GOAT games",
-     "url": "https://raskell.io/notes/goat-games/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "Blade Runner",
    "url": "https://en.wikipedia.org/wiki/Blade_Runner",
    "domain": "en.wikipedia.org",
@@ -16749,6 +17015,19 @@
     {
      "title": "People who shaped how I think",
      "url": "https://raskell.io/notes/people-who-shaped-how-i-think/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Caves of Qud",
+   "url": "https://en.wikipedia.org/wiki/Caves_of_Qud",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -16936,6 +17215,19 @@
   },
   {
    "kind": "link",
+   "title": "Colonization of Mars",
+   "url": "https://en.wikipedia.org/wiki/Colonization_of_Mars",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Combat Mission",
    "url": "https://en.wikipedia.org/wiki/Combat_Mission",
    "domain": "en.wikipedia.org",
@@ -16983,6 +17275,19 @@
     {
      "title": "Typefaces I build with",
      "url": "https://raskell.io/notes/typefaces-i-build-with/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "construction and management simulation",
+   "url": "https://en.wikipedia.org/wiki/Construction_and_management_simulation",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -17209,6 +17514,19 @@
   },
   {
    "kind": "link",
+   "title": "Deus Ex",
+   "url": "https://en.wikipedia.org/wiki/Deus_Ex_(video_game)",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Diablo II",
    "url": "https://en.wikipedia.org/wiki/Diablo_II",
    "domain": "en.wikipedia.org",
@@ -17430,6 +17748,32 @@
   },
   {
    "kind": "link",
+   "title": "Eurogame",
+   "url": "https://en.wikipedia.org/wiki/Eurogame",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Europa 1400: The Guild",
+   "url": "https://en.wikipedia.org/wiki/Europa_1400:_The_Guild",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "evolutionary economics",
    "url": "https://en.wikipedia.org/wiki/Evolutionary_economics",
    "domain": "en.wikipedia.org",
@@ -17612,6 +17956,19 @@
   },
   {
    "kind": "link",
+   "title": "Frederic Bartlett",
+   "url": "https://en.wikipedia.org/wiki/Frederic_Bartlett",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Friedrich Nietzsche",
    "url": "https://en.wikipedia.org/wiki/Friedrich_Nietzsche",
    "domain": "en.wikipedia.org",
@@ -17633,6 +17990,19 @@
     {
      "title": "Where I feel at home",
      "url": "https://raskell.io/notes/where-i-feel-at-home/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Frostpunk",
+   "url": "https://en.wikipedia.org/wiki/Frostpunk",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -17690,19 +18060,6 @@
   },
   {
    "kind": "link",
-   "title": "Future Cop: L.A.P.D.",
-   "url": "https://en.wikipedia.org/wiki/Future_Cop:_LAPD",
-   "domain": "en.wikipedia.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Future Cop: L.A.P.D., a duel between genres",
-     "url": "https://raskell.io/notes/a-duel-between-genres/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "Gaia hypothesis",
    "url": "https://en.wikipedia.org/wiki/Gaia_hypothesis",
    "domain": "en.wikipedia.org",
@@ -17737,6 +18094,19 @@
     {
      "title": "The traveller mode",
      "url": "https://raskell.io/notes/the-traveller-mode/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "god game",
+   "url": "https://en.wikipedia.org/wiki/God_game",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -17911,19 +18281,6 @@
   },
   {
    "kind": "link",
-   "title": "Herzog Zwei",
-   "url": "https://en.wikipedia.org/wiki/Herzog_Zwei",
-   "domain": "en.wikipedia.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Future Cop: L.A.P.D., a duel between genres",
-     "url": "https://raskell.io/notes/a-duel-between-genres/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "Hindley-Milner type system",
    "url": "https://en.wikipedia.org/wiki/Hindley%E2%80%93Milner_type_system",
    "domain": "en.wikipedia.org",
@@ -18010,6 +18367,19 @@
     {
      "title": "My GOAT films",
      "url": "https://raskell.io/notes/goat-films/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "immersive sim",
+   "url": "https://en.wikipedia.org/wiki/Immersive_sim",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -18340,6 +18710,19 @@
   },
   {
    "kind": "link",
+   "title": "Left 4 Dead",
+   "url": "https://en.wikipedia.org/wiki/Left_4_Dead",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Legend of the River King",
    "url": "https://en.wikipedia.org/wiki/Legend_of_the_River_King",
    "domain": "en.wikipedia.org",
@@ -18361,6 +18744,19 @@
     {
      "title": "Humanity as a person",
      "url": "https://raskell.io/notes/humanity-as-a-person/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Lifeline",
+   "url": "https://en.wikipedia.org/wiki/Lifeline_(2015_video_game)",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -18925,6 +19321,19 @@
   },
   {
    "kind": "link",
+   "title": "Populous",
+   "url": "https://en.wikipedia.org/wiki/Populous_(video_game)",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Pragmatism",
    "url": "https://en.wikipedia.org/wiki/Pragmatism",
    "domain": "en.wikipedia.org",
@@ -18985,6 +19394,19 @@
     {
      "title": "My GOAT films",
      "url": "https://raskell.io/notes/goat-films/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Rashomon effect",
+   "url": "https://en.wikipedia.org/wiki/Rashomon_effect",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -19102,6 +19524,19 @@
     {
      "title": "The Original Data Company",
      "url": "https://raskell.io/articles/the-original-data-company/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Schelling’s model of segregation",
+   "url": "https://en.wikipedia.org/wiki/Schelling%27s_model_of_segregation",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -19232,6 +19667,19 @@
     {
      "title": "The River and the Canal",
      "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "SimCity",
+   "url": "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -19419,6 +19867,19 @@
   },
   {
    "kind": "link",
+   "title": "Sugarscape",
+   "url": "https://en.wikipedia.org/wiki/Sugarscape",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Super Mario Sunshine",
    "url": "https://en.wikipedia.org/wiki/Super_Mario_Sunshine",
    "domain": "en.wikipedia.org",
@@ -19479,6 +19940,19 @@
     {
      "title": "Seven languages, unevenly",
      "url": "https://raskell.io/notes/seven-languages-unevenly/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "System Shock",
+   "url": "https://en.wikipedia.org/wiki/System_Shock",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -19718,6 +20192,19 @@
   },
   {
    "kind": "link",
+   "title": "The Patrician",
+   "url": "https://en.wikipedia.org/wiki/The_Patrician_(video_game)",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "The Pile (Wikipedia)",
    "url": "https://en.wikipedia.org/wiki/The_Pile_(dataset)",
    "domain": "en.wikipedia.org",
@@ -19739,6 +20226,19 @@
     {
      "title": "A party, and no vote",
      "url": "https://raskell.io/notes/a-party-and-no-vote/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "The Settlers",
+   "url": "https://en.wikipedia.org/wiki/The_Settlers_(1993_video_game)",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -19843,6 +20343,19 @@
     {
      "title": "What I use",
      "url": "https://raskell.io/notes/what-i-use/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Thomas Schelling",
+   "url": "https://en.wikipedia.org/wiki/Thomas_Schelling",
+   "domain": "en.wikipedia.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -20246,6 +20759,19 @@
     {
      "title": "Language as a lens",
      "url": "https://raskell.io/notes/language-as-a-lens/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Wikiquote",
+   "url": "https://en.wikiquote.org/wiki/Richard_Feynman",
+   "domain": "en.wikiquote.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
@@ -22989,6 +23515,45 @@
     {
      "title": "The Last Programming Language Might Not Be for Humans",
      "url": "https://raskell.io/articles/what-programming-languages-become-when-ai-writes-the-code/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Anno 1800: Das Brettspiel ab sofort erhältlich",
+   "url": "https://newsroom.ubisoft-press.com/anno-1800-das-brettspiel-ab-sofort-erhaltlich",
+   "domain": "newsroom.ubisoft-press.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Anno 1800 mit dem Season 3 Pass zurück in die Alte Welt",
+   "url": "https://newsroom.ubisoft-press.com/anno-1800-mit-dem-season-3-pass-zuruck-in-die-alte-welt",
+   "domain": "newsroom.ubisoft-press.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Anno History Collection ab dem 25. Juni verfügbar",
+   "url": "https://newsroom.ubisoft-press.com/anno-history-collectionab-dem-25-juni-verfugbar",
+   "domain": "newsroom.ubisoft-press.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Worlds That Talk Back",
+     "url": "https://raskell.io/articles/worlds-that-talk-back/"
     }
    ]
   },
