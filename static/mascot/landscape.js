@@ -146,6 +146,16 @@ window.RaskellLandscape = function (room) {
     sweep = { start: viewpoint, phase, last: performance.now() };
     panButton.setAttribute("aria-pressed", "true");
   });
+  this.pausePan = () => {
+    const paused = sweep;
+    stopSweep(false);
+    return paused;
+  };
+  this.resumePan = paused => {
+    if (!paused || motion.matches || !camera?.travel) return;
+    sweep = { ...paused, last: performance.now() };
+    panButton.setAttribute("aria-pressed", "true");
+  };
   this.finishWatching = () => {
     endDrag();
     stopSweep();
@@ -160,17 +170,44 @@ window.RaskellLandscape = function (room) {
     turnTo(next);
   });
 
+  // Point back to a cropped interaction without activating it or moving the tanuki.
+  const edges = ["left", "right"].map(side => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "clearing__edge";
+    button.dataset.edge = side;
+    button.hidden = true;
+    button.setAttribute("aria-label", T("Look around"));
+    button.addEventListener("click", () => {
+      const target = spots[button.dataset.target];
+      this.revealSpot(target);
+      target.focus({ preventScroll: true });
+    });
+    stage.append(button);
+    return button;
+  });
   function showView(fraction) {
     // The ridge may occupy only part of the canvas. Stop at its painted edges.
     const crop = camera.left + fraction * camera.travel;
     canvas.parentElement.style.setProperty("--camera-x", (camera.overflow ? 100 * crop / camera.overflow : 50) + "%");
     look.value = Math.round(100 * fraction);
     // The touch targets follow the same crop and perspective as the painted detail.
+    const cropped = [null, null];
     scenery.layout(place).forEach(([x, y, w, h], i) => {
       const el = i === 0 ? spots.scenery : spots.counter;
       const cx = camera.originX + x * camera.pixel - crop;
+      if (cx < 22) cropped[0] = el;
+      if (cx > camera.width - 22) cropped[1] = el;
       Object.assign(el.style, { left: cx + "px", top: camera.originY + y * camera.pixel + "px",
         width: Math.max(44, w * camera.pixel) + "px", height: Math.max(44, h * camera.pixel) + "px" });
+    });
+    edges.forEach((button, i) => {
+      const target = cropped[i];
+      button.hidden = !target || !camera.travel;
+      if (target) {
+        button.dataset.target = target.dataset.spot;
+        button.setAttribute("aria-label", T("Look around") + " · " + target.dataset.label);
+      }
     });
   }
   this.revealSpot = el => {
@@ -380,6 +417,8 @@ window.RaskellLandscape = function (room) {
       stars: intensity(starlight) * (weather === "Clear" ? 1 : weather === "Mist" ? 0.28 : 0),
       birds: (season !== "Winter" || region.mild) && weather === "Clear" && ["Morning", "Noon", "Afternoon", "Late afternoon"].includes(period),
       phase: actual ? phase : period === "Moonlit night" ? 0.5 : 0.08,
+      // The displayed period switches halfway between two lighting stops.
+      nextPeriodMinute: Math.ceil((from + to) * 30),
       hour: actual ? hour : (stops.find((s) => s[1] === period)?.[0] ?? 12),
       dawn,
       sunset,
@@ -387,6 +426,21 @@ window.RaskellLandscape = function (room) {
   }
   const weatherLine = sky => [sky.seasonLabel, sky.period, weatherLabel(sky.region, sky.weather)].map(T).join(" · ");
   this.forecast = id => weatherLine(climateAt(id, new Date(), almanacValues()));
+  // Sample the same sky as play without changing the scene or the player's settings.
+  // Check each hour (weather rolls every four) and any period change inside it.
+  this.automaticSkies = function* (id, start) {
+    const end = start.getTime() + 24 * 3600000;
+    for (let time = start.getTime(); time < end;) {
+      const at = new Date(time);
+      const sky = climateAt(id, at, []);
+      yield { at, sky };
+      const minute = at.getHours() * 60 + at.getMinutes();
+      const hour = 60 - at.getMinutes();
+      const change = sky.nextPeriodMinute - minute;
+      const step = change > 0 ? Math.min(hour, change) : hour;
+      time = Math.floor(time / 60000) * 60000 + step * 60000;
+    }
+  };
   const prepare = now => {
     scene = climateAt(place, now, savedAlmanac || almanacValues());
     savedAlmanac = null;
@@ -1079,7 +1133,11 @@ window.RaskellLandscape = function (room) {
   this.touchScenery = slot => { scenery.react(slot); refresh(); };
   this.sail = back => { crossing = motion.matches ? null : { start: Date.now(), back }; refresh(); };
   this.sailing = () => crossing && Date.now() - crossing.start < 2300;
-  this.trailAt = spot => (spot === "bed" || spot === "landmark") ? ground.den : spot === "sign" ? -ground.den : ground.chat;
+  this.trailAt = spot => {
+    if (spot === "fruit" || spot === "leaf") return anchors()[spot][0] - ground.x;
+    if (spot === "bed" || spot === "landmark") return ground.den;
+    return spot === "sign" ? -ground.den : ground.chat;
+  };
   this.start = () => {
     active = true;
     for (const element of [canvas, stage, animal]) layout.observe(element);

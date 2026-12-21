@@ -5,7 +5,11 @@ window.RaskellClearingAudio = function (dialog) {
   const volumes = Array.from(panel.querySelectorAll("[data-volume]"));
   const startButton = panel.querySelector("[data-audio-start]");
   const error = panel.querySelector("[data-audio-error]");
+  const T = text => window.SEIJAKU_I18N?.[text] || text;
   const key = "raskell-clearing-audio";
+  const presets = { balanced: [62, 65, 55], nature: [0, 65, 0], music: [62, 0, 0] };
+  const valid = levels => Array.isArray(levels) && levels.length === 3 &&
+    levels.every(n => Number.isInteger(n) && n >= 0 && n <= 100);
   let saved;
   try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
   toggle.checked = saved?.enabled === true;
@@ -14,14 +18,102 @@ window.RaskellClearingAudio = function (dialog) {
     slider.nextElementSibling.textContent = text;
     slider.setAttribute("aria-valuetext", text);
   }
-  volumes.forEach((slider, i) => {
-    const value = saved?.levels?.[i];
-    slider.value = Number.isInteger(value) && value >= 0 && value <= 100 ? value : [62, 65, 55][i];
-    showLevel(slider);
+  const levels = () => volumes.map(s => s.valueAsNumber);
+  const original = valid(saved?.levels) ? saved.levels : presets.balanced;
+  let custom = valid(saved?.custom) ? saved.custom : original;
+  let selected = saved?.selected === "custom" || Object.hasOwn(presets, saved?.selected) ? saved.selected :
+    original.every((n, i) => n === presets.balanced[i]) ? "balanced" : "custom";
+  const fieldset = panel.querySelector("fieldset");
+  const mixes = document.createElement("div");
+  mixes.className = "clearing__mixes";
+  mixes.setAttribute("role", "group");
+  mixes.setAttribute("aria-label", T("Sound mix"));
+  for (const [id, label] of Object.entries({ balanced: "Balanced", nature: "Nature only", music: "Music only", custom: "My mix" })) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.mix = id;
+    button.textContent = T(label);
+    mixes.append(button);
+  }
+  fieldset.prepend(mixes);
+  function showMix() {
+    for (const button of mixes.children) button.setAttribute("aria-pressed", String(button.dataset.mix === selected));
+  }
+  function applyLevels(values) {
+    volumes.forEach((slider, i) => { slider.value = values[i]; showLevel(slider); });
+    showMix();
+  }
+  applyLevels(original);
+  mixes.addEventListener("click", event => {
+    const id = event.target.dataset.mix;
+    if (!id) return;
+    selected = id;
+    applyLevels(id === "custom" ? custom : presets[id]);
+    updateMix();
+    remember();
+  });
+
+  const timerLabel = document.createElement("label"), timer = document.createElement("select");
+  const timerNote = document.createElement("p");
+  timerNote.className = "clearing__page-note";
+  timerNote.setAttribute("role", "status");
+  timerLabel.className = "clearing__timer";
+  timerLabel.append(T("Sleep timer"), timer);
+  fieldset.append(timerLabel, timerNote);
+  const durations = [0, 15, 30, 60];
+  for (const minutes of durations) timer.add(new Option(minutes ? T("{minutes} min").replace("{minutes}", minutes) : T("No timer"), minutes));
+  let deadline = toggle.checked && Number.isSafeInteger(saved?.deadline) ? saved.deadline : 0;
+  let timeout, master;
+  timer.value = deadline && durations.includes(saved?.minutes) ? saved.minutes : 0;
+  const quiet = document.createElement("button");
+  quiet.type = "button";
+  quiet.dataset.quietSound = "";
+  quiet.textContent = T("Turn sound off");
+  dialog.querySelector("[data-watch-sound]").after(quiet);
+  quiet.addEventListener("click", () => {
+    toggle.click();
+    dialog.querySelector("[data-watch-sound]").focus({ preventScroll: true });
   });
   function remember() {
-    try { localStorage.setItem(key, JSON.stringify({ enabled: toggle.checked, levels: volumes.map(s => s.valueAsNumber) })); } catch {}
+    const prefs = { enabled: toggle.checked, levels: levels(), selected, custom, minutes: Number(timer.value), deadline };
+    try { localStorage.setItem(key, JSON.stringify(prefs)); } catch {}
   }
+  function expire() {
+    if (!deadline || Date.now() < deadline) return false;
+    deadline = 0;
+    timer.value = "0";
+    timerNote.hidden = true;
+    toggle.checked = false;
+    stop();
+    remember();
+    return true;
+  }
+  // The audio clock handles the fade even if background tabs throttle timers.
+  // Keep a wall-clock deadline too, for suspension, reload and device sleep.
+  function schedule() {
+    clearTimeout(timeout);
+    if (expire()) return;
+    timerNote.hidden = !deadline;
+    const remaining = (deadline - Date.now()) / 1000;
+    if (deadline) {
+      const time = new Date(deadline).toLocaleTimeString(document.documentElement.lang, { hour: "2-digit", minute: "2-digit" });
+      timerNote.textContent = T("Sound fades out at {time}.").replace("{time}", time);
+      timeout = setTimeout(schedule, Math.min(remaining * 1000 + 10, 3600000));
+    }
+    if (!master) return;
+    const now = context.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(deadline ? Math.min(1, remaining / 8) : 1, now);
+    if (deadline) {
+      if (remaining > 8) master.gain.setValueAtTime(1, now + remaining - 8);
+      master.gain.linearRampToValueAtTime(0, now + remaining);
+    }
+  }
+  timer.addEventListener("change", () => {
+    deadline = timer.value === "0" ? 0 : Date.now() + Number(timer.value) * 60000;
+    schedule();
+    remember();
+  });
 
   // Pitch, rhythm and timbre form a small signature for each visitor.
   const greetings = {
@@ -68,7 +160,10 @@ window.RaskellClearingAudio = function (dialog) {
   const recordings = new Map(Array.from(panel.querySelectorAll("[data-acoustics]"), el => [el.dataset.acoustics, el.dataset]));
   let local = null, requested = null, nextPaw = false;
   function controls() {
-    panel.querySelector("fieldset").disabled = !toggle.checked;
+    fieldset.disabled = !toggle.checked;
+    quiet.hidden = !toggle.checked;
+    const listen = dialog.querySelector("[data-listen]");
+    if (listen) listen.hidden = !toggle.checked || !error.hidden || !volumes[2].valueAsNumber;
     startButton.hidden = !toggle.checked || (!!context && context.state === "running" && error.hidden);
   }
   function stop() {
@@ -81,7 +176,7 @@ window.RaskellClearingAudio = function (dialog) {
       previousSessionType = undefined;
     }
     layers.clear();
-    background = arrivingFriend = null;
+    master = background = arrivingFriend = null;
     context = controller = mix = tracks = paw = foley = local = requested = null;
     error.hidden = true;
     controls();
@@ -234,7 +329,7 @@ window.RaskellClearingAudio = function (dialog) {
     if (context && context.state !== "running") context.resume().then(controls, controls);
   }
   async function start() {
-    if (!active || !toggle.checked) return;
+    if (!active || !toggle.checked || expire()) return;
     if (context?.state === "closed") stop();
     if (context) {
       resume();
@@ -255,15 +350,23 @@ window.RaskellClearingAudio = function (dialog) {
       context = ctx;
       controller = new AbortController();
       const signal = controller.signal;
-      ctx.onstatechange = () => { controls(); playArrival(); };
+      ctx.onstatechange = () => {
+        if (ctx !== context) return;
+        if (ctx.state === "running" && deadline) schedule();
+        controls();
+        playArrival();
+      };
       error.hidden = true;
       resume();
+      master = ctx.createGain();
+      master.connect(ctx.destination);
+      schedule();
       background = ctx.createGain();
-      background.connect(ctx.destination);
+      background.connect(master);
       mix = volumes.map((_, i) => {
         const gain = ctx.createGain();
         gain.gain.value = 0;
-        gain.connect(i === 2 ? ctx.destination : background);
+        gain.connect(i === 2 ? master : background);
         return gain;
       });
       updateMix();
@@ -347,8 +450,12 @@ window.RaskellClearingAudio = function (dialog) {
     chime(landmarks[id]);
   };
   this.reply = id => { if (greetings[id]) chime([greetings[id][0], greetings[id][1].slice(-1), 0, .14], .045); };
-  function chime(signature, volume = .075) {
-    if (!audible() || !signature) return;
+  this.canPreview = id => Boolean(greetings[id] && toggle.checked && volumes[2].valueAsNumber && error.hidden);
+  this.preview = id => {
+    if (this.canPreview(id)) chime(greetings[id], .16, true);
+  };
+  function chime(signature, volume = .075, preview = false) {
+    if (!(preview ? ready() : audible()) || !signature) return;
     const [type, notes, gap, decay] = signature;
     notes.forEach((note, i) => {
       const at = context.currentTime + .015 + i * gap;
@@ -367,16 +474,28 @@ window.RaskellClearingAudio = function (dialog) {
   }
   window.addEventListener("online", () => { requested = null; selectPlace(); });
   toggle.addEventListener("click", () => {
+    if (!toggle.checked) {
+      timer.value = "0";
+      deadline = 0;
+      clearTimeout(timeout);
+      timerNote.hidden = true;
+    }
     remember();
     if (toggle.checked) start(); else stop();
     controls();
   });
   panel.addEventListener("input", event => {
-    if (event.target.matches("[data-volume]")) { showLevel(event.target); updateMix(); remember(); }
+    if (!event.target.matches("[data-volume]")) return;
+    selected = "custom";
+    custom = levels();
+    showMix();
+    showLevel(event.target);
+    updateMix();
+    remember();
   });
   startButton.addEventListener("click", start);
   function unlock(event) {
-    if (event.isTrusted && event.target !== startButton && event.target !== toggle &&
+    if (event.isTrusted && event.target !== quiet && event.target !== startButton && event.target !== toggle &&
         event.target.closest("label")?.control !== toggle && error.hidden && context?.state !== "running") start();
   }
   dialog.addEventListener("pointerup", unlock);
@@ -385,9 +504,10 @@ window.RaskellClearingAudio = function (dialog) {
   this.open = gesture => { active = true; controls(); if (gesture || navigator.userActivation?.isActive) start(); };
   this.close = () => { active = false; stop(); };
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && active && toggle.checked) resume();
+    if (!document.hidden && active && toggle.checked) { schedule(); resume(); }
   });
   window.addEventListener("pagehide", this.close);
   window.addEventListener("pageshow", event => { if (event.persisted && dialog.open) this.open(true); });
   controls();
+  schedule();
 };
