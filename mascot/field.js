@@ -1110,22 +1110,26 @@ window.RaskellField = function (room, game) {
   this.catalogue = { names, friends, thoughts, voices, origins };
   this.linkTo = linkTo;
   this.hasSnacks = () => Object.keys(tastes).some(id => count(id));
-  let previousFilter;
-  this.chooseSnack = preferred => {
-    const snack = Array.from(slots.children).find(slot =>
-      preferred ? slot.dataset.item === preferred : Object.hasOwn(tastes, slot.dataset.item));
-    if (!snack) return;
+  let previousFilter, temporaryFilter;
+  this.chooseSnack = preferred => openGroup("snacks", preferred);
+  this.chooseLeaf = () => openGroup("leaves", count("leaf") ? "leaf" : "broad");
+  function openGroup(group, preferred) {
+    const item = Array.from(slots.children).find(slot =>
+      preferred ? slot.dataset.item === preferred : matchesGroup(slot.dataset.item, group));
+    if (!item) return;
     previousFilter = pouch.querySelector("select").value;
-    refreshPouchFilter("snacks");
+    temporaryFilter = group;
+    refreshPouchFilter(group);
     pouch.open = true;
     game.effect("pouch");
-    snack.focus({ preventScroll: true });
-    snack.scrollIntoView({ block: "nearest" });
-  };
-  // The energy shortcut narrows this opening only. Ordinary pouch filters stay put.
+    item.focus({ preventScroll: true });
+    item.scrollIntoView({ block: "nearest" });
+    return item;
+  }
+  // Shortcuts narrow this opening only. Ordinary pouch filters stay put.
   pouch.addEventListener("toggle", () => {
     if (pouch.open || previousFilter === undefined) return;
-    if (pouch.querySelector("select").value === "snacks") refreshPouchFilter(previousFilter);
+    if (pouch.querySelector("select").value === temporaryFilter) refreshPouchFilter(previousFilter);
     previousFilter = undefined;
   });
   this.hasOffer = () => !!held && count(held) > 0;

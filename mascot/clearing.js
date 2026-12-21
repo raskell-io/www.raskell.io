@@ -736,23 +736,52 @@ document.addEventListener("DOMContentLoaded", () => {
     return arrival;
   }
 
+  // Complete the current trip through the usual arrival callbacks, including multi-leg walks.
+  const skip = document.createElement("button");
+  skip.type = "button";
+  skip.hidden = true;
+  skip.className = "clearing__skip";
+  skip.textContent = T("Skip animation");
+  skip.setAttribute("aria-keyshortcuts", "F");
+  nearby.after(skip);
+  skip.addEventListener("click", () => {
+    if (!travelling || !menu.hidden || skip.hidden) return;
+    actor.finishMotion = true;
+    actor.render();
+  });
+  let skipTimer;
+  function resetJourney() {
+    clearTimeout(skipTimer);
+    actor.finishMotion = false;
+    travelling = false;
+    nearby.inert = false;
+    nearby.hidden = false;
+    skip.hidden = true;
+    scene.removeAttribute("aria-busy");
+  }
+
   async function journey(action) {
     if (travelling) return;
     const currentVisit = visit;
     travelling = true;
     nearby.open = false;
     nearby.inert = true;
+    skipTimer = setTimeout(() => {
+      if (reducedMotion.matches || (!walkDone && !actor.onEnd)) return;
+      nearby.hidden = true;
+      skip.hidden = false;
+    }, 400);
     scene.setAttribute("aria-busy", "true");
     actor.lastActive = performance.now();
     try {
       await action();
     } finally {
       if (visit === currentVisit) {
-        travelling = false;
+        const refocus = document.activeElement === skip;
+        resetJourney();
+        if (refocus) animal.focus({ preventScroll: true });
         watchScenery.hidden = room.dataset.activity !== "care";
-        nearby.inert = false;
         if (hearts.open) drawRest();
-        scene.removeAttribute("aria-busy");
         nextStroll = performance.now() + 4400;
         if (!menu.hidden) drawShelf();
       }
@@ -1269,9 +1298,7 @@ document.addEventListener("DOMContentLoaded", () => {
     napCreditAt = null;
     for (const panel of headerPanels) panel.open = false;
     closeMenu(false);
-    travelling = false;
-    nearby.inert = false;
-    scene.removeAttribute("aria-busy");
+    resetJourney();
     delete room.dataset.friend;
     world.guestProgress = 0;
     showChat(false);
@@ -1426,6 +1453,118 @@ document.addEventListener("DOMContentLoaded", () => {
       else menuOpener.focus();
     }
   }
+  // The album is the source of progress, including for players with older saves.
+  const steps = document.createElement("details");
+  steps.className = "clearing__steps";
+  const stepTitle = document.createElement("summary");
+  const stepNote = document.createElement("p");
+  const stepList = document.createElement("div");
+  steps.append(stepTitle, stepNote, stepList);
+  menu.querySelector(".clearing__manual h4").after(steps);
+  const help = document.createElement("button");
+  help.type = "button";
+  help.dataset.firstSteps = "";
+  help.setAttribute("aria-keyshortcuts", "?");
+  const shortcuts = document.createElement("div");
+  shortcuts.className = "clearing__shortcuts";
+  const highlights = nearby.querySelector("[data-highlights]");
+  highlights.before(shortcuts);
+  shortcuts.append(highlights, help);
+
+  function firstSteps() {
+    const state = field.snapshot();
+    const mail = state.postcard;
+    const away = !mail && state.bushAt > Date.now();
+    const leaf = ["leaf", "broad"].includes(state.held);
+    const packed = state.bag.leaf || state.bag.broad;
+    const bush = away ? "Your friends are out. The bush will rustle again soon." :
+      mail ? "Read the postcard in the bush" : null;
+    let disguise = ["Pick up a leaf, then offer it to the tanuki.", "leaf"];
+    if (energy < 1) disguise = ["A berry or a nap will give the tanuki energy to play.", "energy"];
+    else if (leaf) disguise = [T("Touch the tanuki to offer {item}.").replace("{item}", T(itemNames[state.held])), "animal"];
+    else if (packed) disguise = ["Choose a leaf from your pouch.", "pouch"];
+    else if (!state.leaf || state.leafLandsAt > Date.now()) disguise = ["Wait for a leaf to settle on the path.", "wait"];
+    const snack = field.hasSnacks();
+    return [
+      ["wonder", "Hear a story", codex.conversations.size, bush || "Visit the rustling bush and choose a topic.", "bush"],
+      ["leaf", "Guess a disguise", found.size, ...disguise],
+      ["berry", "Share a picnic", codex.picnics.size || codex.outings.has("picnic"),
+        snack ? bush || "Spread a picnic leaf during a visit and share a snack." : "Find the ripe berries among the leaves.",
+        snack ? "bush" : state.fruit ? "fruit" : state.place === "home" ? "forage" : "wait"],
+      ["page", "Read a postcard", codex.postcards.size, bush || "Say goodbye after a story or a picnic. Check the bush for mail.", "bush"],
+      ["spark", "Get a day pass", codex.outings.has("bus"), "Visit the Konbini Bus Stop and check the timetable.",
+        state.place === "bus" ? "landmark" : "bus"]
+    ];
+  }
+  function drawSteps() {
+    const tasks = firstSteps();
+    const count = tasks.filter(task => task[2]).length;
+    const title = T("First steps") + " " + count + "/" + tasks.length;
+    help.textContent = stepTitle.textContent = title;
+    help.hidden = count === tasks.length;
+    stepNote.textContent = T(help.hidden ? "All five memories are in your album." : "Start anywhere. Pick a hint to see where to go.");
+    stepList.replaceChildren();
+    tasks.forEach(([image, name, done, clue], index) => {
+      const button = document.createElement("button"), text = document.createElement("span");
+      button.type = "button";
+      button.dataset.step = index;
+      button.disabled = !!done || travelling || restoring || room.dataset.activity !== "care";
+      button.toggleAttribute("data-complete", !!done);
+      text.textContent = T(name);
+      const detail = document.createElement("small");
+      detail.textContent = T(done ? "Completed" : clue);
+      text.append(detail);
+      button.append(icon(image), text);
+      stepList.append(button);
+    });
+  }
+  nearby.addEventListener("toggle", () => { if (nearby.open) drawSteps(); });
+  function openSteps() {
+    openMenu("manual", nearby.querySelector("summary"));
+    steps.open = true;
+    menuPages.scrollTop = 0;
+    stepTitle.focus({ preventScroll: true });
+  }
+  help.addEventListener("click", openSteps);
+  let pointed;
+  function clearPointer() {
+    pointed?.removeAttribute("data-guided");
+    pointed = null;
+  }
+  dialog.addEventListener("pointerdown", clearPointer, true);
+  dialog.addEventListener("keydown", clearPointer, true);
+  stepList.addEventListener("click", event => {
+    const row = event.target.closest("button");
+    if (!row || row.disabled || travelling || room.dataset.activity !== "care") return;
+    const [, , done, clue, target] = firstSteps()[row.dataset.step];
+    if (done) return drawSteps();
+    if (target === "bus") {
+      sound.page();
+      showPage("paths", "bus");
+      return;
+    }
+    closeMenu(false);
+    sound.page();
+    let control;
+    if (target === "energy") {
+      hearts.open = true;
+      drawRest();
+      control = snacks.hidden ? nest : snacks;
+    } else if (target === "pouch") control = field.chooseLeaf();
+    else if (target === "animal" || target === "wait") {
+      showMessage(T(clue));
+      control = target === "animal" ? animal : nearby.querySelector("summary");
+    } else {
+      nearby.open = true;
+      control = nearby.querySelector(target === "forage" ? "[data-forage]" : '[data-nearby="' + target + '"]');
+    }
+    if (!control || control.hidden) control = nearby.querySelector("summary");
+    pointed = control;
+    control.setAttribute("data-guided", "");
+    control.focus({ preventScroll: true });
+    control.scrollIntoView({ block: "nearest" });
+  });
+
   function showPage(page, destination, from) {
     pageScroll.set(currentPage, menuPages.scrollTop);
     currentPage = page;
@@ -1437,6 +1576,7 @@ document.addEventListener("DOMContentLoaded", () => {
       menuButton.title = "";
       drawShelf();
     }
+    if (page === "manual") drawSteps();
     if (page === "almanac") drawForecast();
     if (page === "paths") {
       const place = room.dataset.place;
@@ -1859,9 +1999,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.key === "/") event.stopPropagation();
     if (event.key === "Escape") return dismissActivity(event);
     if (event.defaultPrevented || event.repeat || event.isComposing || event.ctrlKey || event.altKey || event.metaKey ||
-        event.target.closest("input, select, textarea, [contenteditable]") || restoring || travelling ||
+        event.target.closest("input, select, textarea, [contenteditable]") || restoring ||
         !watchTools.hidden || !map.hidden || !menu.hidden) return;
     const key = event.key.toLowerCase();
+    if (travelling) {
+      if (key === "f" && !skip.hidden && !headerPanels.some(panel => panel.open)) {
+        event.preventDefault();
+        event.stopPropagation();
+        skip.click();
+      }
+      return;
+    }
     const activity = room.dataset.activity;
     if (activity !== "care") {
       if (!["guess", "forage"].includes(activity) || headerPanels.some(panel => panel.open)) return;
@@ -1880,6 +2028,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (key === "g" && !pouch.open && !hearts.open) field.gather();
     else if (key === "m") approachMap(sign, animal);
     else if (key === "a") openMenu("album");
+    else if (key === "?") openSteps();
     else return;
     event.preventDefault();
     event.stopPropagation();
@@ -1890,6 +2039,7 @@ document.addEventListener("DOMContentLoaded", () => {
     clearTimeout(arrivalTimeout);
     arrival.hidden = true;
     ++visit;
+    resetJourney();
     ++turn;
     clearInterval(watch);
     walkDone = null;

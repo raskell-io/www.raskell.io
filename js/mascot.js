@@ -202,7 +202,7 @@
       if (this.mode === "walk" && this.advanceWalk) {
         const elapsedMs = this.walkAt == null ? 0 : Math.min(now - this.walkAt, 64);
         this.walkAt = now;
-        const phase = this.advanceWalk(elapsedMs, motion.matches);
+        const phase = this.advanceWalk(elapsedMs, motion.matches || !!this.finishMotion);
         if (phase == null) return this.play("idle");
         const pose = outfit ? this.data.clips["walk-" + this.wornForm] || outfit : clip;
         this.draw(pose.sheet, pose.frames[Math.floor(phase * pose.frames.length)]);
@@ -212,7 +212,7 @@
 
       // Scripted one-shots hand control back on their last frame, including a motion preference change.
       if (this.onEnd) {
-        const finished = motion.matches || elapsed >= duration;
+        const finished = motion.matches || this.finishMotion || elapsed >= duration;
         this.onProgress?.(finished ? 1 : elapsed / duration);
         if (finished) {
           const done = this.onEnd;
