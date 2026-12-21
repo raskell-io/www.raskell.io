@@ -31,12 +31,21 @@
         </details>
         <details class="clearing__nearby">
           <summary>{{ i18n::t(text="Nearby", lang=locale, config=config) }}</summary>
-          <div class="clearing__inventory clearing__nearby-list"><strong></strong><div data-nearby-actions></div></div>
+          <div class="clearing__inventory clearing__nearby-list">
+            <div class="clearing__local-head">
+              <strong></strong>
+              <button type="button" data-local-guide></button>
+            </div>
+            <div data-nearby-actions></div>
+            <button type="button" data-highlights aria-pressed="false">{{ i18n::t(text="Show hotspots", lang=locale, config=config) }}</button>
+          </div>
         </details>
+        <span class="clearing__round" hidden></span>
         <details class="clearing__pouch">
           <summary title="{{ i18n::t(text='Pouch', lang=locale, config=config) }}"><span class="clearing__bag-icon" aria-hidden="true"></span><span class="clearing__sr">{{ i18n::t(text="Pouch", lang=locale, config=config) }}</span><span class="clearing__stock">0</span><i class="field-icon clearing__held" hidden></i></summary>
           <div class="clearing__inventory">
             <strong>{{ i18n::t(text="Pouch", lang=locale, config=config) }}</strong>
+            <button type="button" data-put-away hidden></button>
             <div class="clearing__slots"></div>
             <p>{{ i18n::t(text="Your pouch is empty. Look for berries in the clearing.", lang=locale, config=config) }}</p>
           </div>
@@ -189,6 +198,7 @@
             <p>{{ i18n::t(text="Tap the path beside the tanuki to invite it a few steps closer. With the tanuki focused, use the left and right arrow keys.", lang=locale, config=config) }}</p>
             <p>{{ i18n::t(text="Explore the countryside from the wooden signpost. Each city route needs a konbini day pass and a discovery from your travels. Check Footpaths for details.", lang=locale, config=config) }}</p>
             <p>{{ i18n::t(text="Pick a topic when a friend visits, or spread a leaf to share food from your pouch. Keep an eye out for things another friend has lost.", lang=locale, config=config) }}</p>
+            <p>{{ i18n::t(text="Press N for Nearby, P for the pouch, M to walk to the signpost and A for the album.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Energy", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Guessing a disguise costs one heart. A snack restores one heart. Each full minute asleep restores half a heart, up to three hearts.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Leaves and disguises", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Pick up a fallen leaf and touch the tanuki to offer it. A small leaf brings back a shape it knows; a broad leaf is for one you have never seen. Name the disguise and it joins your album. The tanuki keeps wearing it until it changes again or settles down to sleep.", lang=locale, config=config) }}</p>
             <h5>{{ i18n::t(text="Foraging and friends", lang=locale, config=config) }}</h5><p>{{ i18n::t(text="Watch for falling fruit and drifting leaves. Chestnuts roll in, bamboo shoots break through the soil in spring, and little mushrooms come up in autumn. Once a find settles, you can pick it up. Listen to the rustling bush for a friend who might bring you a broad leaf.", lang=locale, config=config) }}</p>
