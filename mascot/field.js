@@ -41,6 +41,15 @@ window.RaskellField = function (room, game) {
     spots[key].append(marker);
     nearbyActions.append(button);
   }
+  const gather = document.createElement("button");
+  gather.type = "button";
+  gather.dataset.gather = "";
+  gather.setAttribute("aria-keyshortcuts", "G");
+  gather.textContent = T("Gather both");
+  gather.hidden = true;
+  nearbyActions.after(gather);
+  gather.addEventListener("click", () => this.gather());
+
   const forage = document.createElement("button");
   forage.type = "button";
   forage.dataset.forage = "";
@@ -74,6 +83,7 @@ window.RaskellField = function (room, game) {
     }
     nearby.querySelector("strong").textContent = T(places[state.place].name);
     forage.hidden = state.place !== "home";
+    gather.hidden = !canGather();
     for (const button of nearbyActions.querySelectorAll("[data-nearby]")) {
       const spot = spots[button.dataset.nearby];
       button.hidden = spot.hidden;
@@ -691,19 +701,49 @@ window.RaskellField = function (room, game) {
       else if (mode === "care") muse();
     }
   }
-  function pick(slot) {
+  function ready(slot) {
+    return state[slot] && state[slot + "LandsAt"] <= Date.now();
+  }
+  function hasSpace(id) {
+    return count(id) < (id === "berry" ? 3 : 9);
+  }
+  function canGather() {
+    return ["fruit", "leaf"].every(slot => ready(slot) && hasSpace(state[slot]));
+  }
+  function pocket(slot) {
     const id = state[slot];
-    if (!id || state[slot + "LandsAt"] > Date.now()) return;
-    if (count(id) >= (id === "berry" ? 3 : 9)) {
-      message(T("There is plenty in your pouch. Offer some to the tanuki."));
-      return;
-    }
     game.effect(slot === "leaf" ? "leaf" : "pick");
     game.pocketItem(id, spots[slot]);
     change(id, 1);
     game.collect?.("items", id);
     state[slot] = null;
     state[slot + "At"] = Date.now() + (slot === "fruit" ? between(32, 65) : between(48, 94)) * 1000;
+    return id;
+  }
+  // Store each find as soon as the tanuki reaches it. Leave the current offer alone.
+  this.gather = () => {
+    if (game.busy() || habitat.hidden || !canGather()) return;
+    nearby.open = false;
+    nearby.querySelector("summary").focus({ preventScroll: true });
+    const food = T(names[state.fruit]), leaf = T(names[state.leaf]);
+    game.whenAwake(() => game.gather(slot => {
+      if (!ready(slot) || !hasSpace(state[slot])) return false;
+      pocket(slot);
+      drawField();
+      remember();
+      return true;
+    }, () => {
+      message(T("Packed {food} and {leaf}.").replace("{food}", food).replace("{leaf}", leaf));
+      say("heart");
+    }));
+  };
+  function pick(slot) {
+    if (!ready(slot)) return;
+    if (!hasSpace(state[slot])) {
+      message(T("There is plenty in your pouch. Offer some to the tanuki."));
+      return;
+    }
+    const id = pocket(slot);
     held = id;
     drawField();
     message(T("Picked up {item}. Touch the tanuki to offer it.").replace("{item}", T(names[id])));

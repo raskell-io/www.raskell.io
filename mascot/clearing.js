@@ -46,7 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const shelf = menu.querySelector(".clearing__shelf");
   const shelfNote = menu.querySelector(".clearing__shelf-note");
   const albumFilter = menu.querySelector(".clearing__album-filter");
-  const discoveredOnly = albumFilter.querySelector("input");
+  const cardPicker = menu.querySelector(".clearing__card-picker select");
+  let albumView = "all";
   const menuPages = menu.querySelector(".clearing__menu-pages");
   const pageScroll = new Map();
   const albumTrail = [];
@@ -91,6 +92,15 @@ document.addEventListener("DOMContentLoaded", () => {
     ...Object.fromEntries(Object.entries(places).filter(([, place]) => place.feature)
       .map(([id, place]) => [id, [place.feature.memory, place.feature.icon]]))
   };
+  const outingClues = {
+    ferry: ["lake", "Bring a leaf and come back for the return crossing."],
+    picnic: ["", "Share food with a friend at a picnic."],
+    button: ["home", "Ask the crow, then visit the field mouse."],
+    tracks: ["home", "Look for tracks in fresh snow."],
+    glass: ["shore", "Explore the tide pool between showers."],
+    rainbow: ["shore", "Check the tide pool during a sunshower."],
+    roast: ["town", "Bring a sweet potato to the coals."]
+  };
   const moods = {
     heart: "Fond", spark: "Inspired", wonder: "Curious", sleep: "Sleepy", steam: "Simmering", glow: "Brave",
     drop: "Sociable", still: "Patient", breeze: "Restless", page: "Bookish", wink: "Sly", gear: "Methodical"
@@ -121,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const field = new window.RaskellField(room, {
     T, remember, message: showMessage,
     effect: id => sound.effect(id), replySound: id => sound.reply(id),
-    round: beginRound, forage: beginForage, pocketItem, rest, feed, conditions: world.conditions,
+    gather, round: beginRound, forage: beginForage, pocketItem, rest, feed, conditions: world.conditions,
     currentForm: () => actor.wornForm,
     whenAwake, meet, farewell, friendPortrait,
     heardStory: (friend, index) => codex.conversations.has(friend + "/" + index),
@@ -216,22 +226,95 @@ document.addEventListener("DOMContentLoaded", () => {
     markNew();
     remember();
   }
+  const automatic = () => Array.from(almanac.querySelectorAll("select")).every(select => select.value === "Automatic");
+  const matchesSky = (sticker, sky) => (!sticker.season || sticker.season === sky.season) &&
+    (!sticker.weather || sticker.weather === sky.weather) && (!sticker.period || sticker.period.includes(sky.period));
+
+  // One suggestion per missing sticker. Prefer staying here on ties.
+  let forecastKey, suggestions;
+  function stickerForecast() {
+    const now = new Date();
+    const paths = Object.keys(places).filter(id => id !== room.dataset.place && routeAccess(id).open);
+    const missing = stickers.filter(s => !codex.stickers[s.id]);
+    const key = [Math.floor(now.getTime() / 60000), room.dataset.place, ...paths, ...missing.map(s => s.id)].join("/");
+    if (key === forecastKey) return suggestions;
+    const first = new Map();
+    const noon = new Date(now);
+    noon.setHours(12, 0, 0, 0);
+    if (noon < now) noon.setDate(noon.getDate() + 1);
+    for (const id of [room.dataset.place, ...paths]) {
+      for (const { at, sky } of world.automaticSkies(id, now)) {
+        for (const sticker of missing) {
+          if (first.get(sticker.id)?.at <= at || !matchesSky(sticker, sky)) continue;
+          // The lighting blend can start "Noon" well before 12. Suggest lunch at
+          // twelve unless this sticker is already within reach right now.
+          if (sticker.id === "noon" && at > now && at < noon && noon - now < 86400000) continue;
+          const time = at.getTime() === now.getTime() ? T("Now") :
+            (at.getDate() !== now.getDate() ? T("Tomorrow") + " " : "") +
+            at.toLocaleTimeString(document.documentElement.lang, { hour: "2-digit", minute: "2-digit" });
+          first.set(sticker.id, { sticker, at, time, id });
+        }
+      }
+    }
+    forecastKey = key;
+    suggestions = [...first.values()].sort((a, b) => a.at - b.at);
+    return suggestions;
+  }
+
+  function drawForecast() {
+    const live = automatic();
+    const status = almanac.querySelector(".clearing__sky-status");
+    status.dataset.live = String(live);
+    const text = T(live ? "Automatic · Collecting stickers" : "Preview · Stickers paused");
+    if (status.textContent !== text) status.textContent = text;
+    almanac.querySelector("[data-now]").hidden = live;
+    const panel = almanac.querySelector(".clearing__forecast");
+    panel.hidden = !live;
+    if (!live) return;
+    const list = panel.querySelector("[data-sticker-list]");
+    const rows = stickerForecast();
+    if (list.dataset.key === forecastKey) return;
+    list.dataset.key = forecastKey;
+    const focus = list.contains(document.activeElement) && document.activeElement.dataset.sticker;
+    list.replaceChildren();
+    if (!rows.length) {
+      list.textContent = T(stickers.every(s => codex.stickers[s.id]) ?
+        "Your sticker collection is complete!" : "No new stickers in the forecast.");
+    }
+    for (const { sticker, time, id } of rows) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.guideDestination = id;
+      button.dataset.sticker = sticker.id;
+      const place = document.createElement("span"), clue = document.createElement("small");
+      place.textContent = time + " · " + T(places[id].name);
+      clue.textContent = T(sticker.hint);
+      button.append(icon(sticker.icon), place, clue);
+      list.append(button);
+      if (focus === sticker.id) button.focus({ preventScroll: true });
+    }
+  }
+
   function notice(announce = true) {
     const scene = world.conditions();
-    if (!scene || restoring || !dialog.open) return;
-    if (!Array.from(almanac.querySelectorAll("select")).every(select => select.value === "Automatic")) return;
-    const fresh = stickers.filter(s => !codex.stickers[s.id] && (!s.season || s.season === scene.season) &&
-      (!s.weather || s.weather === scene.weather) && (!s.period || s.period.includes(scene.period)));
+    if (!scene || restoring || !dialog.open || !automatic()) return;
+    const fresh = stickers.filter(s => !codex.stickers[s.id] && matchesSky(s, scene));
     if (!fresh.length) return;
     for (const s of fresh) codex.stickers[s.id] = today();
     if (announce) showMessage(T("New sticker: {name}").replace("{name}", fresh.map(s => T(s.name)).join(", ")));
     markNew();
-    if (!menu.hidden && currentShelf === "stickers") drawShelf();
+    remember();
+    if (!menu.hidden && currentPage === "almanac") drawForecast();
+    if (!menu.hidden && currentPage === "album" && currentShelf === "stickers") drawShelf();
   }
 
   // One slot of a shelf: a picture and a name when found, a question mark before.
+  function matchesView(known) {
+    return albumView === "all" || known === (albumView === "found");
+  }
   function slot(known, label, detail, picture, extra = {}) {
-    if (!known && discoveredOnly.checked) return null;
+    if (!matchesView(known)) return null;
+    if (currentShelf === "finds" && findGroup.value === "here" && extra.origin !== room.dataset.place) return null;
     const li = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
@@ -244,8 +327,17 @@ document.addEventListener("DOMContentLoaded", () => {
       button.append(name);
     } else {
       li.className = "clearing__unknown";
-      button.textContent = "?";
-      button.setAttribute("aria-label", T("Not found yet") + ". " + detail);
+      if (picture && (currentShelf === "finds" || currentShelf === "stickers")) {
+        picture.classList.add("clearing__silhouette");
+        button.append(picture);
+      } else button.textContent = "?";
+      const location = extra.origin && T(places[extra.origin].name);
+      if (location && findGroup.value !== "here") {
+        const place = document.createElement("small");
+        place.textContent = location;
+        button.append(place);
+      }
+      button.setAttribute("aria-label", [T("Not found yet"), location, detail].filter(Boolean).join(". "));
     }
     li.append(button);
     return li;
@@ -349,6 +441,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (name !== currentShelf) menuPages.scrollTop = 0;
     currentShelf = name;
     albumFilter.hidden = name === "postcards";
+    for (const button of albumFilter.children) {
+      button.setAttribute("aria-pressed", String(button.dataset.view === albumView));
+    }
+    cardPicker.parentElement.hidden = name !== "postcards" || codex.postcards.size < 2;
     findGroup.parentElement.hidden = name !== "finds";
     const focused = shelf.contains(document.activeElement) ? document.activeElement.dataset.key : null;
     for (const tab of shelfTabs) {
@@ -389,7 +485,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return li;
       }), "clearing__grid--disguises"));
     } else if (name === "stickers") {
-      const manual = !Array.from(almanac.querySelectorAll("select")).every(select => select.value === "Automatic");
+      const manual = !automatic();
       shelfNote.textContent = T(manual ? "Stickers only come while the almanac is on Automatic." :
         "Stickers appear as local conditions change. Visit again at another time.");
       shelf.append(list(stickers.map(s => {
@@ -401,11 +497,14 @@ document.addEventListener("DOMContentLoaded", () => {
           picture.dataset.tint = s.id;
           picture.append(icon(s.icon));
         }
-        return slot(!!day, T(s.name), day ? T("Found on {date}").replace("{date}", longDate(day)) : T(s.hint), picture, { key: s.id });
+        if (!day) picture = icon(s.icon);
+        return slot(!!day, T(s.name), day ? T("Found on {date}").replace("{date}", longDate(day)) : T(s.hint), picture, { key: s.id, sticker: day ? "" : s.id });
       }), "clearing__grid--stickers"));
     } else if (name === "postcards") {
       shelfNote.textContent = T(codex.postcards.size ? "For Tanuki, at the straw nest" : "After a chat or a picnic, look in the bush for a postcard from your friend.");
+      cardPicker.replaceChildren(new Option(T("Choose a postcard"), ""));
       for (const id of [...codex.postcards].reverse()) {
+        cardPicker.add(new Option(T(guests[id].name), id));
         const { name, postcard } = guests[id];
         const card = document.createElement("article");
         card.className = "clearing__postcard";
@@ -441,23 +540,32 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (name === "finds") {
       shelfNote.textContent = T("Picnics, ferry crossings and other things you did together.");
       const group = findGroup.value;
-      if (group === "all" || group === "outings") shelf.append(heading(T("Outing memories")), list(Object.entries(outingMemories).map(([id, [name, image]]) =>
-        slot(codex.outings.has(id), T(name), codex.outings.has(id) ? T(name) : T("Something to discover along the footpaths."), icon(image), { key: "outing-" + id }))));
-      if (group === "all" || group === "items") {
+      const include = section => group === "all" || group === "here" || group === section;
+      const sections = { items: "Pouch finds", friends: "Friends", here: places[room.dataset.place].name };
+      if (sections[group]) shelfNote.textContent = T(sections[group]);
+      if (include("outings")) {
+        const memories = Object.entries(outingMemories).map(([id, [name, image]]) => {
+          const [origin, clue] = outingClues[id] || [id, places[id].feature.action];
+          const known = codex.outings.has(id);
+          return slot(known, T(name), T(known ? name : clue), icon(image), { key: "outing-" + id, origin });
+        });
+        shelf.append(heading(T("Outing memories")), list(memories));
+      }
+      if (include("items")) {
         const items = Object.entries(itemNames).map(([id, label]) => {
           const known = codex.items.has(id);
           const detail = known ? label : "Something to pick up in the clearing.";
-          return slot(known, T(label), T(detail), icon(id), { key: id, origin: known ? field.catalogue.origins[id] || "" : "" });
+          return slot(known, T(label), T(detail), icon(id), { key: id, origin: field.catalogue.origins[id] || "" });
         });
         shelf.append(heading(T("Pouch finds")), list(items));
       }
-      if (group === "all" || group === "friends") {
+      if (include("friends")) {
         const friends = Object.entries(guests).map(([id, guest]) => {
           const known = codex.friends.has(id);
           const detail = known ? guest.hello : "Someone who lives beyond the rustling bush.";
-          const origin = known && Object.keys(places).find(place => places[place].locals.includes(id));
+          const origin = Object.keys(places).find(place => places[place].locals.includes(id));
           return slot(known, T(guest.name), T(detail), friendPortrait(id), {
-            key: id, origin: origin || "", postcard: known && codex.postcards.has(id) ? id : ""
+            key: id, origin: origin || "", greeting: known ? id : "", postcard: known && codex.postcards.has(id) ? id : ""
           });
         });
         shelf.append(heading(T("Friends")), list(friends));
@@ -469,7 +577,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const lines = document.createElement("ol");
       lines.className = "clearing__sayings";
       const group = (title, entries) => {
-        if (discoveredOnly.checked) entries = entries.filter(([, line]) => codex.thoughts.has(line));
+        entries = entries.filter(([, line]) => matchesView(codex.thoughts.has(line)));
         if (!entries.length) return;
         lines.append(Object.assign(document.createElement("li"), { className: "clearing__saying-group", textContent: title }));
         for (const [mood, line] of entries) {
@@ -484,12 +592,12 @@ document.addEventListener("DOMContentLoaded", () => {
         group(found.has(id) ? T(forms[id][0]) : T("Undiscovered disguise"), said(voice).map(line => [voice.mood, line]));
       shelf.append(heading(T("Thoughts")), lines);
     }
-    if (discoveredOnly.checked && !albumFilter.hidden) {
+    if (!albumFilter.hidden) {
       for (const empty of shelf.querySelectorAll("ol:empty")) {
         if (empty.previousElementSibling?.matches("h5")) empty.previousElementSibling.remove();
         empty.remove();
       }
-      if (!shelf.children.length) shelf.textContent = T("No discoveries on this shelf yet.");
+      if (!shelf.children.length) shelf.textContent = T(albumView === "missing" ? "Nothing left to find here." : "No discoveries on this shelf yet.");
     }
     if (focused) shelf.querySelector(`[data-key="${focused}"]`)?.focus();
   }
@@ -576,7 +684,13 @@ document.addEventListener("DOMContentLoaded", () => {
     scene.style.setProperty("--trail", trail);
     scene.toggleAttribute("data-trail-left", trail < 0);
   }
-  world.onLayout = () => { if (landmark) placeOnTrail(landmark); };
+  world.onLayout = () => {
+    const edge = world.trailAt("bed");
+    const clampTrail = x => Math.max(-edge, Math.min(edge, x));
+    if (typeof walkGoal === "number") walkGoal = clampTrail(walkGoal);
+    homeTrail = clampTrail(homeTrail);
+    placeOnTrail(landmark || clampTrail(trail));
+  };
   function face(right) {
     actor.facingRight = right;
     animal.toggleAttribute("data-facing-right", right);
@@ -590,7 +704,8 @@ document.addEventListener("DOMContentLoaded", () => {
   actor.advanceWalk = (elapsedMs, immediate) => {
     const goal = typeof walkGoal === "string" ? world.trailAt(walkGoal) : walkGoal;
     const remaining = goal - trail;
-    const advance = Math.min(Math.abs(remaining), walkingSpeed * elapsedMs / 1000);
+    const fetching = walkGoal === "fruit" || walkGoal === "leaf";
+    const advance = Math.min(Math.abs(remaining), walkingSpeed * (fetching ? 1.6 : 1) * elapsedMs / 1000);
     if (remaining) face(remaining > 0);
     const lastStep = Math.floor(walked / stepLength);
     walked += advance;
@@ -607,6 +722,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function walkTo(destination, wait = true) {
     if (!actor.data || reducedMotion.matches) {
+      const goal = typeof destination === "string" ? world.trailAt(destination) : destination;
+      if (goal !== trail) face(goal > trail);
       placeOnTrail(destination);
       return;
     }
@@ -642,18 +759,50 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function stroll(right, invited) {
+  function gather(pick, finish) {
+    const currentVisit = visit;
+    return journey(async () => {
+      const slots = ["fruit", "leaf"].sort((a, b) =>
+        Math.abs(world.trailAt(a) - trail) - Math.abs(world.trailAt(b) - trail));
+      for (const slot of slots) {
+        await walkTo(slot);
+        if (currentVisit !== visit || !dialog.open) return;
+        placeOnTrail(trail);
+        if (!pick(slot)) return;
+      }
+      finish();
+      if (menu.hidden) animal.focus({ preventScroll: true });
+    });
+  }
+
+  const paw = document.createElement("i");
+  paw.className = "clearing__trail-mark";
+  paw.setAttribute("aria-hidden", "true");
+  scene.append(paw);
+  let hidePaw;
+  function markStep(goal) {
+    paw.style.setProperty("--goal", goal);
+    paw.hidden = false;
+    clearTimeout(hidePaw);
+    hidePaw = setTimeout(() => { paw.hidden = true; }, 850);
+  }
+  paw.hidden = true;
+
+  function stroll(right, invited, destination) {
     if (!dialog.open || restoring || travelling || !menu.hidden || room.dataset.activity !== "care" ||
         document.hidden || headerPanels.some(panel => panel.open)) return;
     if (sleeping) {
-      if (invited) whenAwake(() => stroll(right, true));
+      if (invited) whenAwake(() => stroll(right, true, destination));
       return;
     }
     if (!actor.data) return;
     if (!actor.attentive && !(invited && actor.mode === "walk")) return;
     if (invited) actor.lastActive = performance.now();
-    const edge = Math.min(18, Math.abs(world.trailAt("bed")));
-    const goal = invited ? Math.max(-edge, Math.min(edge, trail + (right ? 9 : -9))) : (right ? edge : -edge);
+    const limit = Math.abs(world.trailAt("bed"));
+    const edge = invited ? limit : Math.min(18, limit);
+    const step = destination ?? (trail + (right ? 9 : -9));
+    const goal = invited ? Math.max(-edge, Math.min(edge, step)) : (right ? edge : -edge);
+    if (invited) markStep(goal);
     nextStroll = performance.now() + 9000 + Math.random() * 4500;
     walkTo(goal, false);
   }
@@ -1229,7 +1378,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   watchScenery.addEventListener("click", enterScenery);
   showControls.addEventListener("click", () => leaveScenery());
-  watchSound.addEventListener("click", () => openMenu("sound", watchSound));
+  let pausedPan;
+  watchSound.addEventListener("click", () => {
+    pausedPan = world.pausePan();
+    openMenu("sound", watchSound);
+  });
   room.addEventListener("pointermove", event => {
     if (event.pointerType === "mouse") revealWatchTools();
   });
@@ -1265,7 +1418,11 @@ document.addEventListener("DOMContentLoaded", () => {
     hopAnimation?.play();
     if (focus) {
       sound.page();
-      if (menuOpener === watchSound) enterScenery();
+      if (menuOpener === watchSound) {
+        enterScenery();
+        world.resumePan(pausedPan);
+        pausedPan = null;
+      }
       else menuOpener.focus();
     }
   }
@@ -1280,6 +1437,7 @@ document.addEventListener("DOMContentLoaded", () => {
       menuButton.title = "";
       drawShelf();
     }
+    if (page === "almanac") drawForecast();
     if (page === "paths") {
       const place = room.dataset.place;
       const samePlace = guide.dataset.place === place;
@@ -1304,6 +1462,7 @@ document.addEventListener("DOMContentLoaded", () => {
   world.onConditions = conditions => {
     sound.conditions(conditions);
     field.conditionsChanged();
+    if (!menu.hidden && currentPage === "almanac") drawForecast();
     foldout.refreshForecast(!menu.hidden && currentPage === "paths" ? guide : null);
   };
 
@@ -1374,8 +1533,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const tile = card || shelf.querySelector('[aria-current="true"]');
     if (!tile) return;
     albumTrail.push({
-      shelf: currentShelf, group: findGroup.value, discovered: discoveredOnly.checked,
-      key: tile.dataset.key, label: card ? T("Postcards") : tile.textContent.trim(),
+      shelf: currentShelf, group: findGroup.value, view: albumView,
+      key: tile.dataset.key, label: card ? T("Postcards") : tile.closest(".clearing__unknown") ? T(currentShelf === "stickers" ? "Stickers" : "Finds") : tile.textContent.trim(),
       action: button.hasAttribute("data-read-card") ? "[data-read-card]" : "[data-guide-destination]",
       notesOpen: !!card?.querySelector(".clearing__visit-notes")?.open,
       scroll: menuPages.scrollTop
@@ -1387,7 +1546,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateAlbumBack();
     currentShelf = last.shelf;
     findGroup.value = last.group;
-    discoveredOnly.checked = last.discovered;
+    albumView = last.view;
     showPage("album");
     const tile = shelf.querySelector(`[data-key="${last.key}"]`);
     if (tile) {
@@ -1402,8 +1561,34 @@ document.addEventListener("DOMContentLoaded", () => {
     shelf.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
     button.setAttribute("aria-current", "true");
     entry.textContent = button.dataset.detail;
-    const { origin, postcard } = button.dataset;
-    if (!origin && !postcard) return;
+    entry.scrollTop = 0;
+    // The sticky clue can grow over the very tile that opened it.
+    requestAnimationFrame(() => {
+      if (!button.isConnected || !button.hasAttribute("aria-current") || currentPage !== "album" || menu.hidden) return;
+      const below = button.getBoundingClientRect().bottom - entry.getBoundingClientRect().top;
+      if (below > 0) menuPages.scrollTop += below + 4;
+    });
+    let { origin, postcard, sticker } = button.dataset;
+    if (sticker) {
+      if (!automatic()) {
+        const now = document.createElement("button");
+        now.type = "button";
+        now.dataset.resetSky = "";
+        now.textContent = T("Return to now");
+        entry.append(document.createElement("div"));
+        entry.lastChild.append(now);
+        return;
+      }
+      const match = stickerForecast().find(row => row.sticker.id === sticker);
+      if (!match) {
+        entry.append(" " + T("No match on open paths in the next 24 hours."));
+        return;
+      }
+      origin = match.id;
+      entry.append(" " + match.time);
+    }
+    const greeting = button.dataset.greeting;
+    if (!origin && !postcard && !greeting) return;
     const actions = document.createElement("div");
     if (origin) {
       const guide = document.createElement("button");
@@ -1411,6 +1596,13 @@ document.addEventListener("DOMContentLoaded", () => {
       guide.dataset.guideDestination = origin;
       guide.textContent = T("View {place} in Footpaths").replace("{place}", T(places[origin].name));
       actions.append(guide);
+    }
+    if (greeting && sound.canPreview(greeting)) {
+      const listen = document.createElement("button");
+      listen.type = "button";
+      listen.dataset.listen = greeting;
+      listen.textContent = T("Play greeting");
+      actions.append(listen);
     }
     if (postcard) {
       const card = document.createElement("button");
@@ -1422,7 +1614,21 @@ document.addEventListener("DOMContentLoaded", () => {
     entry.append(actions);
   }
   findGroup.addEventListener("change", () => { sound.page(); drawShelf(); });
-  discoveredOnly.addEventListener("change", () => { sound.page(); drawShelf(); });
+  albumFilter.addEventListener("click", event => {
+    const view = event.target.closest("[data-view]")?.dataset.view;
+    if (!view || view === albumView) return;
+    albumView = view;
+    sound.page();
+    drawShelf();
+  });
+  cardPicker.addEventListener("change", () => {
+    if (!cardPicker.value) return;
+    const card = shelf.querySelector('[data-key="' + cardPicker.value + '"]');
+    cardPicker.value = "";
+    sound.page();
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ block: "start" });
+  });
   menu.addEventListener("click", event => {
     if (event.target.closest(".footpath-guide summary, [data-route-step], [data-mark-route], [data-detail], [data-shelf], .clearing__menu-nav button, [data-guide-destination]")) sound.page();
     if (event.target === menu) return closeMenu();
@@ -1430,6 +1636,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!button || !menu.contains(button)) return;
     if (button.hasAttribute("data-resume")) closeMenu();
     else if (button.hasAttribute("data-quit")) dialog.close();
+    else if (button.hasAttribute("data-reset-sky")) {
+      almanac.querySelector("[data-now]").click();
+      drawShelf();
+      shelfTabs.find(tab => tab.dataset.shelf === "stickers").focus();
+    }
+    else if (button.dataset.listen) sound.preview(button.dataset.listen);
     else if (button.dataset.routeStep) showPage("paths", button.dataset.routeStep, button.closest("details").dataset.route);
     else if (button.dataset.guideDestination) {
       if (currentPage === "album") rememberAlbumLink(button);
@@ -1520,7 +1732,9 @@ document.addEventListener("DOMContentLoaded", () => {
   scene.addEventListener("click", event => {
     if (!watchTools.hidden || event.target !== scene || !event.detail) return;
     const body = animal.getBoundingClientRect();
-    if (event.clientY >= body.top + body.height * .56) stroll(event.clientX > body.left + body.width / 2, true);
+    if (event.clientY < body.top + body.height * .56) return;
+    const offset = event.clientX - body.left - body.width / 2;
+    stroll(offset > 0, true, Math.round(trail + offset * 48 / body.width));
   });
   function hop() {
     if (room.dataset.activity !== "care" || travelling || restoring || sleeping || !map.hidden || !menu.hidden) return;
@@ -1543,6 +1757,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
   animal.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "Home" && room.dataset.activity === "care") {
+      event.preventDefault();
+      if (!event.repeat) stroll(trail < 0, true, 0);
+      return;
+    }
     if (event.key === "ArrowUp" && room.dataset.activity === "care") {
       event.preventDefault();
       if (!event.repeat) hop();
@@ -1657,7 +1877,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const summary = (key === "n" ? nearby : pouch).querySelector("summary");
       summary.focus({ preventScroll: true });
       summary.click();
-    } else if (key === "m") approachMap(sign, animal);
+    } else if (key === "g" && !pouch.open && !hearts.open) field.gather();
+    else if (key === "m") approachMap(sign, animal);
     else if (key === "a") openMenu("album");
     else return;
     event.preventDefault();
