@@ -167,6 +167,7 @@ dialog.clearing {
 .clearing__nearby[open] summary::after { transform: rotate(225deg); }
 .clearing__nearby-list {
   inset-inline: 0; margin-inline: auto; width: min(27rem, 100%); overscroll-behavior: contain;
+  max-height: min(32rem, calc(100dvh - 6rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
 }
 [data-nearby-actions] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 /* Keep pickups arriving at the bottom of an open list, clear of the action under a paw. */
@@ -211,9 +212,14 @@ dialog.clearing {
 .clearing :is([data-local-guide], [data-highlights], [data-put-away]):focus-visible { outline-color: #38563f; outline-offset: -3px; }
 .clearing [data-nearby][data-ready]:not([hidden]) { background: #ffebb1; border-color: #c89c54; }
 .clearing__room[data-place="home"]:has([data-nearby="landmark"][hidden]) [data-forage] { grid-area: 3 / 2; }
-.clearing [data-nearby="sign"] small { display: block; margin-top: .18em; color: #4a604d; font-size: .85em; }
+.clearing [data-nearby="bush"] .clearing__friend { width: 2rem; height: 2rem; flex: none; }
+.clearing :is([data-nearby="sign"], [data-nearby="bush"]) small { display: block; margin-top: .18em; color: #4a604d; font-size: .85em; }
 .clearing :is([data-nearby], [data-forage]):is(:hover, :focus-visible) { background: #d2ddbd; outline-color: #38563f; }
 
+@media (max-width: 25rem) {
+  .clearing__nearby-list { font-size: 1.125rem; }
+  .clearing .clearing__nearby-list :is([data-nearby], [data-forage]) { padding: .16rem .3rem; gap: .25rem; }
+}
 /* Keep landed finds and their actions together on short landscape screens. */
 @media (orientation: landscape) and (min-width: 43rem) and (max-height: 32rem) {
   .clearing__nearby-list {
@@ -401,7 +407,9 @@ dialog.clearing {
 .clearing__scenery {
   transform: translate(-50%, -50%); border: 0; padding: 0; background: transparent;
 }
-.clearing__room:not([data-friend]) [data-postcard]::before {
+.clearing__room:not([data-friend]) [data-postcard]::before,
+.clearing__nearby summary[data-mail]::before,
+.foldout__mail::before, .footpath-mail::before, .foldout__stops [data-mail]::after {
   --u: var(--field-pixel);
   content: ""; position: absolute; bottom: calc(5 * var(--u)); width: calc(12 * var(--u)); height: calc(8 * var(--u));
   background: linear-gradient(#b26042 0 0) 90% 20% / 25% 35%, linear-gradient(#858369 0 0) 23% 53% / 36% 12.5%,
@@ -410,6 +418,10 @@ dialog.clearing {
   filter: brightness(var(--daylight, 1)); pointer-events: none;
 }
 
+.clearing__nearby summary[data-mail] { position: relative; padding-bottom: 8px; }
+.clearing__nearby summary[data-mail]::before {
+  --u: 1.5px; bottom: 0; left: calc(50% - 9px); filter: none;
+}
 .clearing__spot::after {
   content: attr(data-label); position: absolute; bottom: calc(100% + .25rem); width: max-content;
   max-width: 9rem; padding: .28rem .55rem; border-radius: .25rem; pointer-events: none;
@@ -797,6 +809,16 @@ dialog.clearing {
   font: inherit; color: #56422f; background: transparent; }
 .clearing .foldout :focus-visible { outline: 2px dashed #496557; outline-offset: -2px; }
 .clearing .foldout [data-fold] { margin-left: auto; width: 44px; height: 44px; font: 400 2rem/1 var(--dialogue-type); }
+.clearing .foldout__mail:not([hidden]) {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  flex: none; padding-inline: .5rem; color: #64442c; background-color: #e8cf97;
+}
+.clearing .footpath-mail:not([hidden]) {
+  display: flex; align-items: center; gap: .5rem; margin-block: .25em; color: #804320; font-size: 1.1rem;
+}
+.foldout__mail::before, .footpath-mail::before, .foldout__stops [data-mail]::after {
+  --u: 1.5px; position: static; flex: none; filter: none; outline: 1px solid #9e7549;
+}
 .foldout__panorama { position: relative; margin-block: .1rem .55rem; }
 .foldout__track { display: flex; width: 100%; overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; touch-action: pan-x pan-y pinch-zoom; }
@@ -838,6 +860,7 @@ dialog.clearing {
 @keyframes unfold-map { from { opacity: .3; } }
 @keyframes lift-paws { from { translate: 0 1.25rem; } }
 @media (max-width: 540px) {
+  .foldout__mail span { display: none; }
   .foldout__paper { width: 92%; padding: .7rem 1.1rem 1.4rem; font-size: 1.12rem; }
   .foldout__head { padding-left: 1rem; } .foldout dl { display: grid; gap: .15rem; }
   .foldout__slide { height: auto; }
