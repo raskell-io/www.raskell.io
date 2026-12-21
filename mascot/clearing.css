@@ -404,14 +404,21 @@ dialog.clearing {
   display: none; position: absolute; top: 34%; width: 44px; height: 48px; padding: 0;
   border: none; border-radius: 0; background: transparent; touch-action: manipulation;
 }
-.clearing__room[data-show-spots][data-activity="care"]:not([data-watching], [data-menu], [data-map-open], :has(.clearing__header details[open]))
-  .clearing__scene:not([aria-busy]) .clearing__edge:not([hidden]) { display: grid; place-items: center; }
+.clearing__room[data-activity="care"]:not([data-watching], [data-menu], [data-map-open], :has(.clearing__header details[open]))
+  .clearing__scene:not([aria-busy]) .clearing__edge:is([data-show-spots] *, [data-food]):not([hidden]) {
+  display: flex; align-items: center; justify-content: center;
+}
+.clearing .clearing__edge[data-food] { width: 60px; gap: 3px; }
+.clearing__edge:not([data-food]) .field-icon { display: none; }
+.clearing__edge .field-icon { pointer-events: none; }
+.clearing__scenery[data-cropped] .clearing__specialty { visibility: hidden; }
 .clearing__edge::before {
   content: ""; width: 12px; height: 12px; border: solid #ffe183; border-width: 0 0 5px 5px;
   transform: rotate(45deg); filter: drop-shadow(1px 1px 1px #2c3421) drop-shadow(-1px -1px 1px #2c3421);
 }
 .clearing__edge[data-edge="left"] { left: 0; }
-.clearing__edge[data-edge="right"] { right: 0; transform: scaleX(-1); }
+.clearing__edge[data-edge="right"] { right: 0; flex-direction: row-reverse; }
+.clearing__edge[data-edge="right"]::before { transform: rotate(225deg); }
 .clearing__spot:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
 .clearing__scenery {
   transform: translate(-50%, -50%); border: 0; padding: 0; background: transparent;
@@ -433,7 +440,10 @@ dialog.clearing {
 }
 .clearing__scenery .clearing__specialty:not([hidden]) {
   position: absolute; bottom: calc(100% - 6px); left: calc(50% - 16px);
-  width: 32px; height: 32px; pointer-events: auto;
+  pointer-events: auto;
+}
+.clearing__edge[data-food] .field-icon, .clearing__scenery .clearing__specialty:not([hidden]) {
+  width: 32px; height: 32px;
   background-color: #fff1c8; outline: 2px solid #55452e; box-shadow: 0 4px #55452e;
 }
 .clearing__scenery .clearing__specialty::after {
