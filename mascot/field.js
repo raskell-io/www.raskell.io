@@ -74,6 +74,47 @@ window.RaskellField = function (room, game) {
     nearby.querySelector("summary").focus({ preventScroll: true });
   });
   localGuide.addEventListener("click", () => game.localGuide(nearby.querySelector("summary")));
+  const nearbyTitle = nearby.querySelector("summary");
+  const bushAction = nearbyActions.querySelector('[data-nearby="bush"]');
+  const bushIcon = bushAction.firstElementChild;
+  const bushLabel = bushAction.lastElementChild;
+  const visitNote = document.createElement("small");
+  let visitTimer;
+  function showWait() {
+    clearTimeout(visitTimer);
+    if (!active || !nearby.open || state.postcard) return;
+    const left = state.bushAt - Date.now();
+    if (left <= 0) return drawField();
+    const seconds = Math.ceil(left / 1000);
+    visitNote.textContent = T("Friends") + " · " + Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+    visitTimer = setTimeout(showWait, (left - 1) % 1000 + 1);
+  }
+  function updateBush() {
+    clearTimeout(visitTimer);
+    const sender = state.postcard;
+    const ready = state.bushAt <= Date.now();
+    const familiar = ready && game.metFriend(state.nextFriend) ? state.nextFriend : null;
+    const friend = sender || familiar || undefined;
+    const mail = sender && T("Postcard from {friend}").replace("{friend}", T(friends[sender].name));
+    nearbyTitle.toggleAttribute("data-mail", !!sender);
+    if (sender) nearbyTitle.setAttribute("aria-label", T("Nearby") + " · " + mail);
+    else nearbyTitle.removeAttribute("aria-label");
+    bushAction.toggleAttribute("data-ready", !!sender || ready);
+    if (bushAction.firstElementChild.dataset.friend !== friend) {
+      bushAction.firstElementChild.replaceWith(friend ? game.friendPortrait(friend) : bushIcon);
+    }
+    bushLabel.textContent = mail || (familiar ? T(friends[familiar].name) : spots.bush.dataset.label);
+    if (sender) return;
+    if (familiar) {
+      const topics = friends[familiar].topics;
+      const heard = topics.filter((_, i) => game.heardStory(familiar, i)).length;
+      visitNote.textContent = T("Stories heard") + " " + heard + "/" + topics.length;
+      bushLabel.append(visitNote);
+    } else if (!ready && nearby.open) {
+      bushLabel.append(visitNote);
+      showWait();
+    }
+  }
   function updateNearby() {
     if (nearby.open) {
       localGuide.textContent = T("Finds") + " " + game.localProgress(state.place);
@@ -83,10 +124,12 @@ window.RaskellField = function (room, game) {
     nearby.querySelector("strong").textContent = T(places[state.place].name);
     forage.hidden = state.place !== "home";
     const available = gatherable();
+    updateBush();
     gather.hidden = !available.length;
     if (available.length) gather.textContent = available.length === 2 ? T("Gather both") :
       T("Pack {item}").replace("{item}", T(names[state[available[0]]]));
     for (const button of nearbyActions.querySelectorAll("[data-nearby]")) {
+      if (button === bushAction) continue;
       const spot = spots[button.dataset.nearby];
       button.hidden = spot.hidden;
       if (spot.hidden) continue;
@@ -96,7 +139,7 @@ window.RaskellField = function (room, game) {
       const pickup = key === "fruit" || key === "leaf";
       const full = pickup && !hasSpace(state[key]);
       button.lastElementChild.textContent = full ? fullLabel(state[key]) : spot.dataset.label;
-      button.toggleAttribute("data-ready", ready || spot.hasAttribute("data-postcard") || (pickup && !full));
+      button.toggleAttribute("data-ready", ready || (pickup && !full));
       if (button.dataset.nearby === "sign") {
         const route = game.bookmarkedStop();
         if (route) {
@@ -107,7 +150,10 @@ window.RaskellField = function (room, game) {
       }
     }
   }
-  nearby.addEventListener("toggle", () => { if (nearby.open) updateNearby(); });
+  nearby.addEventListener("toggle", () => {
+    if (nearby.open) drawField();
+    else clearTimeout(visitTimer);
+  });
   nearbyActions.addEventListener("click", event => {
     const key = event.target.closest("[data-nearby]")?.dataset.nearby;
     if (!key || spots[key].hidden || habitat.hidden || game.busy()) return;
@@ -1307,6 +1353,10 @@ window.RaskellField = function (room, game) {
     if (places[place].locals.includes(queued)) ground.nextFriend = queued;
     return ground;
   }
+  this.pendingPostcard = place => {
+    const sender = (place === state.place ? state : state.grounds[place])?.postcard;
+    return sender && !game.hasPostcard(sender) ? sender : null;
+  };
   this.snapshot = () => ({ ...state, held });
   this.open = (saved, almanac) => {
     state = fresh(); held = null;
@@ -1369,7 +1419,7 @@ window.RaskellField = function (room, game) {
     game.meet(state.visit.friend, paintVisit);
     return true;
   };
-  this.close = () => { active = false; clearInterval(timer); clearTimeout(landingTimer); };
+  this.close = () => { active = false; clearTimeout(visitTimer); clearInterval(timer); clearTimeout(landingTimer); };
   reducedMotion.addEventListener("change", () => {
     if (!active || !reducedMotion.matches) return;
     state.fruitLandsAt = state.leafLandsAt = 0;

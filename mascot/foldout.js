@@ -1,11 +1,46 @@
 // A fold-out field map. Browsing a panel never takes the tanuki away from its signpost.
-window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, travel, fold, routeAccess, forecast, turnPage }) {
+window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, travel, fold, routeAccess, pendingPostcard, forecast, turnPage }) {
   const track = map.querySelector(".foldout__track"), stops = map.querySelector(".foldout__stops");
   const go = map.querySelector("[data-map-go]"), prev = map.querySelector("[data-map-prev]"), next = map.querySelector("[data-map-next]");
   const ids = Object.keys(places), atlasHeight = (ids.length - 1) * 156;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const back = map.querySelector("[data-map-back]"), sky = map.querySelector("[data-map-forecast]");
   let index = 0, origin, returnTo, aiming = false, drag = null;
+
+  // Mail belongs to a stop. Previewing it never collects it or changes the bookmark.
+  const mailJump = document.createElement("button");
+  mailJump.type = "button";
+  mailJump.className = "foldout__mail";
+  mailJump.hidden = true;
+  const mailTitle = document.createElement("span");
+  mailTitle.textContent = T("Postcards");
+  const mailCount = document.createTextNode("");
+  mailJump.append(mailTitle, mailCount);
+  back.before(mailJump);
+  const mailNote = document.createElement("p");
+  mailNote.className = "footpath-mail";
+  map.querySelector("[data-map-description]").before(mailNote);
+  function mailLabel(id, full = false) {
+    const sender = pendingPostcard(id);
+    return sender ? T(full ? "A postcard from {friend} is waiting in the bush." : "Postcard from {friend}")
+      .replace("{friend}", T(guests[sender].name)) : "";
+  }
+  function showMail(id) {
+    const waiting = ids.filter(pendingPostcard);
+    mailNote.textContent = mailLabel(id, true);
+    mailNote.hidden = !mailNote.textContent;
+    mailJump.hidden = !waiting.length || !!returnTo;
+    if (mailJump.hidden) return;
+    const nextStop = waiting.find(stop => ids.indexOf(stop) > index) || waiting[0];
+    mailJump.dataset.mailStop = nextStop;
+    mailCount.data = waiting.length + " ›";
+    mailJump.title = T(places[nextStop].name) + " · " + mailLabel(nextStop);
+    mailJump.setAttribute("aria-label", T("Postcards") + " " + waiting.length + " · " + mailJump.title);
+  }
+  mailJump.addEventListener("click", () => {
+    turnTo(ids.indexOf(mailJump.dataset.mailStop));
+    if (ids.filter(pendingPostcard).length === 1) map.querySelector(".foldout__notes").focus({ preventScroll: true });
+  });
 
   function updateForecast(el, id) {
     const text = forecast(id);
@@ -101,6 +136,7 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
     position.textContent = (index + 1) + "/" + ids.length;
     position.setAttribute("aria-label", T("Stop {number} of {total}").replace("{number}", index + 1).replace("{total}", ids.length));
     title.append(position);
+    showMail(id);
     updateForecast(sky, id);
     back.hidden = !returnTo;
     if (returnTo) back.textContent = backLabel(returnTo);
@@ -119,7 +155,10 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
       const locked = !routeAccess(stop).open;
       pin.toggleAttribute("data-locked", locked);
       pin.toggleAttribute("data-here", stop === origin);
-      pin.setAttribute("aria-label", T(places[stop].name) + " · " + T(stop === origin ? "You are here" : locked ? "Route locked" : "Route open"));
+      const letter = mailLabel(stop);
+      pin.toggleAttribute("data-mail", !!letter);
+      const status = T(stop === origin ? "You are here" : locked ? "Route locked" : "Route open");
+      pin.setAttribute("aria-label", [T(places[stop].name), status, letter].filter(Boolean).join(" · "));
       pin.setAttribute("aria-pressed", String(i === index));
       pin.tabIndex = i === index ? 0 : -1;
     }
@@ -208,6 +247,16 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
       row.open = id === selected;
       row.dataset.route = id;
       name.textContent = T(place.name);
+      const letter = mailLabel(id);
+      if (letter) {
+        const note = document.createElement("span");
+        note.className = "footpath-mail";
+        note.textContent = T(guests[pendingPostcard(id)].name);
+        note.setAttribute("role", "img");
+        note.setAttribute("aria-label", letter);
+        note.title = letter;
+        name.append(note);
+      }
       status.textContent = T(id === current ? "You are here" : access.open ? "Route open" : "Route locked");
       const count = document.createElement("span");
       count.className = "footpath-count";

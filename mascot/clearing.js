@@ -148,6 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
     bookmarkedStop: () => markedRoute && { name: T(places[markedRoute].name), open: routeAccess(markedRoute).open },
     hasOuting: id => codex.outings.has(id),
     hasPostcard: friend => codex.postcards.has(friend),
+    metFriend: friend => codex.friends.has(friend),
     readPostcard(friend, opener) {
       currentShelf = "postcards";
       openMenu("album", opener);
@@ -1598,7 +1599,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return { open: needs.every(task => task.done), needs };
   }
   const foldout = new window.RaskellFootpaths(map, { T, places, guests, itemNames, codex, travel, fold: closeMap,
-    routeAccess, forecast: world.forecast, turnPage: () => sound.page() });
+    routeAccess, pendingPostcard: field.pendingPostcard, forecast: world.forecast, turnPage: () => sound.page() });
   world.onConditions = conditions => {
     sound.conditions(conditions);
     field.conditionsChanged();
