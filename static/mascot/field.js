@@ -45,7 +45,6 @@ window.RaskellField = function (room, game) {
   gather.type = "button";
   gather.dataset.gather = "";
   gather.setAttribute("aria-keyshortcuts", "G");
-  gather.textContent = T("Gather both");
   gather.hidden = true;
   nearbyActions.after(gather);
   gather.addEventListener("click", () => this.gather());
@@ -83,7 +82,10 @@ window.RaskellField = function (room, game) {
     }
     nearby.querySelector("strong").textContent = T(places[state.place].name);
     forage.hidden = state.place !== "home";
-    gather.hidden = !canGather();
+    const available = gatherable();
+    gather.hidden = !available.length;
+    if (available.length) gather.textContent = available.length === 2 ? T("Gather both") :
+      T("Pack {item}").replace("{item}", T(names[state[available[0]]]));
     for (const button of nearbyActions.querySelectorAll("[data-nearby]")) {
       const spot = spots[button.dataset.nearby];
       button.hidden = spot.hidden;
@@ -91,8 +93,10 @@ window.RaskellField = function (room, game) {
       const key = button.dataset.nearby;
       const ready = key === "counter" && state.specialtyReady;
       button.firstElementChild.dataset.icon = ready ? discoveries[state.place].food : spot.dataset.icon || symbols[key];
-      button.lastElementChild.textContent = spot.dataset.label;
-      button.toggleAttribute("data-ready", ready || spot.hasAttribute("data-postcard") || key === "fruit" || key === "leaf");
+      const pickup = key === "fruit" || key === "leaf";
+      const full = pickup && !hasSpace(state[key]);
+      button.lastElementChild.textContent = full ? fullLabel(state[key]) : spot.dataset.label;
+      button.toggleAttribute("data-ready", ready || spot.hasAttribute("data-postcard") || (pickup && !full));
       if (button.dataset.nearby === "sign") {
         const route = game.bookmarkedStop();
         if (route) {
@@ -164,17 +168,19 @@ window.RaskellField = function (room, game) {
         keys.unshift("unshared", "familiar");
       }
       select.hidden = keys.length < 2 || (ids.length <= 6 && !requested && !select.value);
-      const signature = keys.join(",");
+      const totals = ["", ...keys].map(key => ids.reduce((sum, id) =>
+        sum + (matchesGroup(id, key) ? count(id) : 0), 0));
+      const signature = keys.join(",") + ":" + totals.join(",");
       const previous = requested ?? select.value;
       if (select.dataset.groups !== signature) {
-        select.replaceChildren(new Option(T(allLabel), ""));
-        for (const key of keys) {
+        select.replaceChildren(new Option(totals[0] + " · " + T(allLabel), ""));
+        for (const [index, key] of keys.entries()) {
           const filters = {
             unshared: "Not shared yet", familiar: "Shared before", snacks: "Snacks only",
             leaves: "Leaves only", specialties: "Regional specialties", trail: "Trail items"
           };
           const name = filters[key] || places[key].name;
-          select.add(new Option(T(name), key));
+          select.add(new Option(totals[index + 1] + " · " + T(name), key));
         }
         select.dataset.groups = signature;
       }
@@ -707,8 +713,15 @@ window.RaskellField = function (room, game) {
   function hasSpace(id) {
     return count(id) < (id === "berry" ? 3 : 9);
   }
-  function canGather() {
-    return ["fruit", "leaf"].every(slot => ready(slot) && hasSpace(state[slot]));
+  function gatherable() {
+    return ["fruit", "leaf"].filter(slot => ready(slot) && hasSpace(state[slot]));
+  }
+  function fullLabel(id) {
+    return T("{item} full ({count})").replace("{item}", T(names[id])).replace("{count}", count(id));
+  }
+  function showFullStack(slot) {
+    message(T("There is plenty in your pouch. Offer some to the tanuki."));
+    openGroup(slot === "leaf" ? "leaves" : "snacks", state[slot]);
   }
   function pocket(slot) {
     const id = state[slot];
@@ -722,27 +735,33 @@ window.RaskellField = function (room, game) {
   }
   // Store each find as soon as the tanuki reaches it. Leave the current offer alone.
   this.gather = () => {
-    if (game.busy() || habitat.hidden || !canGather()) return;
+    if (game.busy() || habitat.hidden) return;
+    const available = gatherable();
     nearby.open = false;
     nearby.querySelector("summary").focus({ preventScroll: true });
-    const food = T(names[state.fruit]), leaf = T(names[state.leaf]);
-    game.whenAwake(() => game.gather(slot => {
+    if (!available.length) {
+      const full = ["fruit", "leaf"].find(ready);
+      if (full) showFullStack(full);
+      else message(T("Wait for something to land."));
+      return;
+    }
+    const packed = {};
+    game.whenAwake(() => game.gather(available, slot => {
       if (!ready(slot) || !hasSpace(state[slot])) return false;
-      pocket(slot);
+      packed[slot] = T(names[pocket(slot)]);
       drawField();
       remember();
       return true;
     }, () => {
-      message(T("Packed {food} and {leaf}.").replace("{food}", food).replace("{leaf}", leaf));
+      message(packed.fruit && packed.leaf ?
+        T("Packed {food} and {leaf}.").replace("{food}", packed.fruit).replace("{leaf}", packed.leaf) :
+        T("Packed {item}.").replace("{item}", packed.fruit || packed.leaf));
       say("heart");
     }));
   };
   function pick(slot) {
     if (!ready(slot)) return;
-    if (!hasSpace(state[slot])) {
-      message(T("There is plenty in your pouch. Offer some to the tanuki."));
-      return;
-    }
+    if (!hasSpace(state[slot])) return showFullStack(slot);
     const id = pocket(slot);
     held = id;
     drawField();
@@ -1071,6 +1090,32 @@ window.RaskellField = function (room, game) {
     message(T("Put away {item}.").replace("{item}", T(names[item])));
     pouch.open = false;
     pouch.querySelector("summary").focus({ preventScroll: true });
+  });
+  // Use the rendered columns so rotation and filtering never leave an invisible target.
+  pouch.addEventListener("keydown", event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || !pouch.open) return;
+    const fromSummary = event.target.matches("summary");
+    if (fromSummary ? event.key !== "ArrowDown" : !slots.contains(event.target)) return;
+    const items = Array.from(slots.querySelectorAll("button:not([hidden])"));
+    if (!items.length) return;
+    const index = items.indexOf(event.target);
+    const columns = getComputedStyle(slots).gridTemplateColumns.split(" ").length;
+    let next;
+    if (fromSummary) next = Math.max(0, items.findIndex(item => item.getAttribute("aria-pressed") === "true"));
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = items.length - 1;
+    else if (event.key === "ArrowLeft") next = index - 1;
+    else if (event.key === "ArrowRight") next = index + 1;
+    else if (event.key === "ArrowUp") next = index - columns;
+    else if (event.key === "ArrowDown") next = Math.min(index + columns, items.length - 1);
+    else return;
+    event.preventDefault();
+    const direction = event.key === "Home" ? 1 : event.key === "End" ? -1 : Math.sign(next - index);
+    if (!direction) return;
+    while (items[next]?.disabled) next += direction;
+    if (!items[next]) return;
+    items[next].focus({ preventScroll: true });
+    items[next].scrollIntoView({ block: "nearest" });
   });
   slots.addEventListener("click", event => {
     const id = event.target.closest("[data-item]")?.dataset.item;

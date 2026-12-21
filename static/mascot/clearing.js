@@ -755,7 +755,7 @@ document.addEventListener("DOMContentLoaded", () => {
     actor.finishMotion = false;
     travelling = false;
     nearby.inert = false;
-    nearby.hidden = false;
+    nearby.hidden = room.dataset.activity !== "care";
     skip.hidden = true;
     scene.removeAttribute("aria-busy");
   }
@@ -788,10 +788,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function gather(pick, finish) {
+  function gather(slots, pick, finish) {
     const currentVisit = visit;
     return journey(async () => {
-      const slots = ["fruit", "leaf"].sort((a, b) =>
+      slots.sort((a, b) =>
         Math.abs(world.trailAt(a) - trail) - Math.abs(world.trailAt(b) - trail));
       for (const slot of slots) {
         await walkTo(slot);
