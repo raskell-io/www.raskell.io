@@ -696,9 +696,14 @@ figure.globe .globe__land { fill: var(--g-land); }
   --bottom: max(var(--gap), env(safe-area-inset-bottom), var(--perch, 0px));
   position: fixed; right: max(var(--gap), env(safe-area-inset-right)); bottom: var(--bottom); z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; pointer-events: none; }
 .companion[hidden] { display: none; }
-.companion__bot { pointer-events: auto; display: block; width: var(--bot); height: var(--bot); color: var(--ink); border-radius: 50%; -webkit-tap-highlight-color: transparent; transition: transform .2s ease; }
+.companion__bot { position: relative; pointer-events: auto; display: block; width: var(--bot); height: var(--bot); color: var(--ink); border-radius: 50%; -webkit-tap-highlight-color: transparent; transition: transform .2s ease; }
 .companion__bot canvas { display: block; width: 100%; height: 100%; }
 .companion__bot:hover { transform: translateY(-2px); }
+.companion__bot .companion__lens {
+  display: none; position: absolute; top: 0; right: 0; width: 1.4rem; height: 1.4rem;
+  padding: .2rem; border-radius: 50%; color: var(--paper); background: var(--ink); pointer-events: none;
+}
+.companion[data-lookup] .companion__bot[aria-expanded="false"] .companion__lens { display: block; }
 .companion__bot:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .companion__say { position: relative; margin: 0 .4rem 0 0; max-width: 15rem; padding: .55rem .8rem; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
   border-radius: .9rem .9rem .25rem .9rem; background: var(--paper); color: var(--ink); font-size: .85rem; line-height: 1.35;
@@ -732,11 +737,15 @@ figure.globe .globe__land { fill: var(--g-land); }
 .companion__menu .companion__jump { background: var(--tint-bar); }
 .companion__menu small { font: .74rem/1.35 var(--font-mono); color: var(--muted); }
 .companion__jump small { margin-inline-start: auto; }
-.companion__menu .companion__next {
+.companion__menu .companion__next, .companion__menu .companion__lookup {
   flex-direction: column; align-items: flex-start; gap: .15rem;
   border-bottom: 1px solid var(--line); border-radius: .55rem .55rem 0 0; margin-bottom: .2rem;
 }
-.companion__next span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.companion__menu .companion__lookup { background: var(--tint-bar); border-radius: .55rem; border-bottom: 0; }
+.companion__lookup bdi { font-weight: 600; }
+.companion__lookup bdi::before { content: "“"; }
+.companion__lookup bdi::after { content: "”"; }
+.companion__next span, .companion__lookup bdi { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .companion__menu .companion__speech { justify-content: space-between; font-size: .82rem; color: var(--muted); }
 .companion__speech::after {
   content: ""; width: 2rem; height: 1.15rem; border-radius: 1rem; flex: none;
@@ -768,8 +777,8 @@ figure.globe .globe__land { fill: var(--g-land); }
 // On phones it steps aside with the bar while the reader scrolls on, unless it is talking or its menu is open.
 @media (max-width: 48rem), (max-height: 32rem) {
   .companion { transition: opacity .26s ease, transform .32s cubic-bezier(.4, 0, .2, 1); }
-  .nav-collapsed .companion:not([data-perched]):not(:has(.companion__say.is-on, .companion__menu:not([hidden]), :focus-visible)) { opacity: 0; transform: translateY(1.5rem); }
-  .nav-collapsed .companion:not([data-perched]):not(:has(.companion__say.is-on, .companion__menu:not([hidden]), :focus-visible)) .companion__bot { pointer-events: none; }
+  .nav-collapsed .companion:not([data-perched], [data-lookup]):not(:has(.companion__bot:active, .companion__say.is-on, .companion__menu:not([hidden]), :focus-visible)) { opacity: 0; transform: translateY(1.5rem); }
+  .nav-collapsed .companion:not([data-perched], [data-lookup]):not(:has(.companion__bot:active, .companion__say.is-on, .companion__menu:not([hidden]), :focus-visible)) .companion__bot { pointer-events: none; }
 }
 @media (max-width: 48rem) and (prefers-reduced-motion: reduce) { .companion { transition: none; } }
 // On the map it would sit on the dots and the buttons, where every corner is in use.

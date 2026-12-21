@@ -17,7 +17,7 @@
 
   var quietKey = "raskell-companion-quiet", quiet = load(quietKey) === "on";
   function canTalk() {
-    return !quiet && !root.hidden && !document.hidden && menu.hidden && !document.querySelector("dialog[open]");
+    return !quiet && !root.hasAttribute("data-lookup") && !root.hidden && !document.hidden && menu.hidden && !document.querySelector("dialog[open]");
   }
 
   // Talking. A line stays as long as it takes to read; the mouth moves for the first part of it.
@@ -132,6 +132,55 @@
     caption.textContent = root.dataset.next + " · " + (index + 1) + "/" + headings.length;
     next.hidden = false;
   }
+  // Capture a short selection before tapping the robot collapses it. Never
+  // take text from a form, editor, dialog or the companion itself.
+  var main = document.getElementById("main-content");
+  var searchTrigger = document.querySelector("button[data-search-open]");
+  var searchDialog = document.getElementById("search");
+  var canLookup = searchTrigger && searchDialog?.showModal && !document.querySelector(".garden--page");
+  var selected = "";
+  function selectedText() {
+    var selection = window.getSelection();
+    if (!canLookup || !main || !selection || selection.isCollapsed || !selection.rangeCount) return "";
+    var range = selection.getRangeAt(0);
+    if (!main.contains(range.commonAncestorContainer)) return "";
+    for (var node of [range.startContainer, range.endContainer]) {
+      var element = node.nodeType === 1 ? node : node.parentElement;
+      if (element.closest("form, input, textarea, [contenteditable], dialog, .garden")) return "";
+    }
+    var text = selection.toString().trim().replace(/\s+/g, " ");
+    return text.length <= 80 ? text : "";
+  }
+  function reflectSelection() {
+    if (root.hidden) return;
+    var available = !!selectedText();
+    root.toggleAttribute("data-lookup", available);
+    if (available) hush();
+  }
+  document.addEventListener("selectionchange", reflectSelection);
+  function openSearch(query) {
+    dismiss();
+    searchTrigger.click();
+    if (!query) return;
+    var field = searchDialog.querySelector("input[type=search]");
+    field.value = query;
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    if (document.activeElement === field) field.select();
+  }
+  var lookup = control("companion__lookup", "", function () { openSearch(phrase.textContent); });
+  var phrase = document.createElement("bdi"), lookupLabel = document.createElement("small");
+  lookupLabel.textContent = D.search;
+  lookup.append(lookupLabel, phrase);
+  btn.addEventListener("pointerdown", function (event) {
+    selected = !event.button && menu.hidden ? selectedText() : "";
+  });
+  btn.addEventListener("pointercancel", function () { selected = ""; });
+  function updateLookup(keyboard) {
+    var query = keyboard ? selectedText() : selected || selectedText();
+    selected = "";
+    lookup.hidden = !query;
+    phrase.textContent = lookup.hidden ? "" : query;
+  }
   var speech = control("companion__speech", root.dataset.speech, function () {
     quiet = !quiet;
     store(quietKey, quiet ? "on" : null);
@@ -146,7 +195,7 @@
     var exit = control("companion__close", "×", dismiss);
     exit.setAttribute("aria-label", root.dataset.close);
     head.appendChild(exit);
-    menu.appendChild(head);
+    menu.append(head, lookup);
     if (prose) menu.append(jump, next);
     (D.tips || []).forEach(function (t) { menu.appendChild(item(t.k, t.t, t.href)); });
     var play = item("play", root.dataset.playLabel, root.dataset.playUrl);
@@ -158,10 +207,14 @@
     var s = item("search", D.search || "Search", btn.getAttribute("href"));
     s.className = "companion__menu-search";
     s.insertAdjacentHTML("afterbegin", '<svg class="kicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
+    var badge = s.querySelector("svg").cloneNode(true);
+    badge.classList.add("companion__lens");
+    btn.appendChild(badge);
     s.insertAdjacentHTML("beforeend", ' <kbd>/</kbd>');
     s.addEventListener("click", function (ev) {
-      var dialog = document.getElementById("search");
-      if (dialog && typeof dialog.showModal === "function") { ev.preventDefault(); dismiss(); document.dispatchEvent(new KeyboardEvent("keydown", { key: "/", bubbles: true })); }
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || !searchTrigger || !searchDialog?.showModal) return;
+      ev.preventDefault();
+      openSearch();
     });
     menu.appendChild(s);
     menu.appendChild(speech);
@@ -172,13 +225,17 @@
   btn.title = D.menu;
   btn.setAttribute("aria-controls", menu.id); btn.setAttribute("aria-expanded", "false");
   function open(keyboard) {
-    clearTimeout(greetingTimer); hush(); updateJump(); menu.hidden = false; menu.scrollTop = 0; btn.setAttribute("aria-expanded", "true");
+    clearTimeout(greetingTimer); hush(); updateLookup(keyboard); updateJump(); menu.hidden = false; menu.scrollTop = 0; btn.setAttribute("aria-expanded", "true");
     if (!actor.wake()) { actor.wave(true); }
-    if (keyboard) { menu.querySelector(".companion__jump:not([hidden]), a:not([hidden])").focus({ preventScroll: true }); }
+    if (keyboard) { menu.querySelector(".companion__lookup:not([hidden]), .companion__jump:not([hidden]), a:not([hidden])").focus({ preventScroll: true }); }
   }
-  function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+  function close() {
+    menu.hidden = true;
+    phrase.textContent = "";
+    btn.setAttribute("aria-expanded", "false");
+  }
   btn.addEventListener("click", function (ev) {
-    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) { return; }
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) { selected = ""; return; }
     ev.preventDefault();
     if (menu.hidden) { open(ev.detail === 0); } else { close(); }
   });
@@ -262,6 +319,7 @@
   var greetingTimer;
   function show(greet) {
     root.hidden = false;
+    reflectSelection();
     actor.start(true);
     perch();
     if (greet) { greetingTimer = setTimeout(function () { say(D.greet); }, 900); }
