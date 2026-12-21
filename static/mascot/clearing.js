@@ -143,6 +143,11 @@ document.addEventListener("DOMContentLoaded", () => {
     openPaths: approachMap,
     localProgress: id => foldout.progress(id),
     localGuide: opener => openMenu("paths", opener, room.dataset.place),
+    shoreForecast,
+    openWeather(opener) {
+      openMenu("almanac", opener);
+      almanac.querySelector(world.conditions().available.includes("Sunshower") ? "[name=weather]" : "[name=light]").focus();
+    },
     shareSnack: world.shareSnack, shakeBush: world.shakeBush, touchScenery: world.touchScenery, revealSpot: world.revealSpot,
     inspectPlace(id) { world.inspect(); sound.landmark(id); },
     bookmarkedStop: () => markedRoute && { name: T(places[markedRoute].name), ...routeAccess(markedRoute) },
@@ -231,6 +236,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const matchesSky = (sticker, sky) => (!sticker.season || sticker.season === sky.season) &&
     (!sticker.weather || sticker.weather === sky.weather) && (!sticker.period || sticker.period.includes(sky.period));
 
+  function forecastTime(at, now) {
+    if (at.getTime() === now.getTime()) return T("Now");
+    return (at.getDate() !== now.getDate() ? T("Tomorrow") + " " : "") +
+      at.toLocaleTimeString(document.documentElement.lang, { hour: "2-digit", minute: "2-digit" });
+  }
+  function shoreForecast(wantShower) {
+    if (!automatic()) {
+      const daylight = wantShower && !world.conditions().available.includes("Sunshower");
+      return (daylight ? T("Noon") : T("Weather")) + " · " + T(wantShower ? "Sunshower" : "Clear");
+    }
+    const now = new Date();
+    for (const { at, sky } of world.automaticSkies("shore", now)) {
+      if ((sky.weather === "Sunshower") !== wantShower) continue;
+      return T(wantShower ? "Next sunshower · {time}" : "Sunshower ends · {time}").replace("{time}", forecastTime(at, now));
+    }
+    return wantShower ? T("No sunshowers in the next 24 hours.") : "";
+  }
+
   // One suggestion per missing sticker. Prefer staying here on ties.
   let forecastKey, suggestions;
   function stickerForecast() {
@@ -250,9 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
           // The lighting blend can start "Noon" well before 12. Suggest lunch at
           // twelve unless this sticker is already within reach right now.
           if (sticker.id === "noon" && at > now && at < noon && noon - now < 86400000) continue;
-          const time = at.getTime() === now.getTime() ? T("Now") :
-            (at.getDate() !== now.getDate() ? T("Tomorrow") + " " : "") +
-            at.toLocaleTimeString(document.documentElement.lang, { hour: "2-digit", minute: "2-digit" });
+          const time = forecastTime(at, now);
           first.set(sticker.id, { sticker, at, time, id });
         }
       }

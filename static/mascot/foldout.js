@@ -62,7 +62,7 @@ window.RaskellFootpaths = function (map, { T, places, guests, itemNames, codex, 
     if (mailJump.hidden) return;
     const nextStop = waiting.find(stop => ids.indexOf(stop) > index) || waiting[0];
     mailJump.dataset.mailStop = nextStop;
-    mailCount.data = waiting.length + " ›";
+    mailCount.data = String(waiting.length);
     mailJump.title = T(places[nextStop].name) + " · " + mailLabel(nextStop);
     mailJump.setAttribute("aria-label", T("Postcards") + " " + waiting.length + " · " + mailJump.title);
   }
