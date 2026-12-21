@@ -176,6 +176,10 @@ window.RaskellLandscape = function (room) {
     button.type = "button";
     button.className = "clearing__edge";
     button.dataset.edge = side;
+    const icon = document.createElement("i");
+    icon.className = "field-icon";
+    icon.setAttribute("aria-hidden", "true");
+    button.append(icon);
     button.hidden = true;
     button.setAttribute("aria-label", T("Look around"));
     button.addEventListener("click", () => {
@@ -201,9 +205,16 @@ window.RaskellLandscape = function (room) {
       Object.assign(el.style, { left: cx + "px", top: camera.originY + y * camera.pixel + "px",
         width: Math.max(44, w * camera.pixel) + "px", height: Math.max(44, h * camera.pixel) + "px" });
     });
+    spots.counter.toggleAttribute("data-cropped", !!camera.travel && cropped.includes(spots.counter));
     edges.forEach((button, i) => {
       const target = cropped[i];
       button.hidden = !target || !camera.travel;
+      const ready = target === spots.counter && target.hasAttribute("data-ready-to-pick");
+      button.toggleAttribute("data-food", ready);
+      if (ready) {
+        const food = target.querySelector(".clearing__specialty").dataset.icon;
+        if (button.firstElementChild.dataset.icon !== food) button.firstElementChild.dataset.icon = food;
+      }
       if (target) {
         button.dataset.target = target.dataset.spot;
         button.setAttribute("aria-label", T("Look around") + " · " + target.dataset.label);
