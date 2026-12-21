@@ -79,18 +79,31 @@ window.RaskellField = function (room, game) {
   const bushIcon = bushAction.firstElementChild;
   const bushLabel = bushAction.lastElementChild;
   const visitNote = document.createElement("small");
-  let visitTimer;
-  function showWait() {
-    clearTimeout(visitTimer);
-    if (!active || !nearby.open || state.postcard) return;
-    const left = state.bushAt - Date.now();
-    if (left <= 0) return drawField();
-    const seconds = Math.ceil(left / 1000);
-    visitNote.textContent = T("Friends") + " · " + Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
-    visitTimer = setTimeout(showWait, (left - 1) % 1000 + 1);
+  const refillNote = document.createElement("small");
+  const specialtyIcon = document.createElement("span");
+  specialtyIcon.className = "field-icon clearing__specialty";
+  specialtyIcon.setAttribute("aria-hidden", "true");
+  spots.counter.append(specialtyIcon);
+
+  // Both waits use the saved deadlines. Only the open panel needs a running clock.
+  let nearbyTimer;
+  function updateWaits() {
+    clearTimeout(nearbyTimer);
+    if (!active || !nearby.open) return;
+    const now = Date.now();
+    let next = Infinity;
+    for (const [note, until, label] of [[visitNote, state.bushAt, "Friends"], [refillNote, state.refillAt, "Regional specialty"]]) {
+      if (!note.hasAttribute("data-waiting")) continue;
+      const left = until - now;
+      if (left <= 0) return drawField();
+      const seconds = Math.ceil(left / 1000);
+      note.textContent = T(label) + " ·\u00a0" + Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+      next = Math.min(next, (left - 1) % 1000 + 1);
+    }
+    if (Number.isFinite(next)) nearbyTimer = setTimeout(updateWaits, next);
   }
   function updateBush() {
-    clearTimeout(visitTimer);
+    visitNote.removeAttribute("data-waiting");
     const sender = state.postcard;
     const ready = state.bushAt <= Date.now();
     const familiar = ready && game.metFriend(state.nextFriend) ? state.nextFriend : null;
@@ -112,7 +125,7 @@ window.RaskellField = function (room, game) {
       bushLabel.append(visitNote);
     } else if (!ready && nearby.open) {
       bushLabel.append(visitNote);
-      showWait();
+      visitNote.dataset.waiting = "";
     }
   }
   const routeNote = document.createElement("div");
@@ -188,6 +201,8 @@ window.RaskellField = function (room, game) {
     forage.hidden = state.place !== "home";
     const available = gatherable();
     updateBush();
+    const local = discoveries[state.place];
+    refillNote.removeAttribute("data-waiting");
     const route = game.bookmarkedStop();
     const hint = routeHint(route);
     gather.hidden = !available.length;
@@ -205,9 +220,14 @@ window.RaskellField = function (room, game) {
       const ready = key === "counter" && state.specialtyReady;
       button.firstElementChild.dataset.icon = ready ? discoveries[state.place].food : spot.dataset.icon || symbols[key];
       const pickup = key === "fruit" || key === "leaf";
-      const full = pickup && !hasSpace(state[key]);
-      button.lastElementChild.textContent = full ? fullLabel(state[key]) : spot.dataset.label;
-      button.toggleAttribute("data-ready", ready || (pickup && !full));
+      const item = ready ? local.food : pickup ? state[key] : null;
+      const full = item && !hasSpace(item);
+      button.lastElementChild.textContent = full ? fullLabel(item) : spot.dataset.label;
+      button.toggleAttribute("data-ready", !!item && !full);
+      if (key === "counter" && !ready && state.refillAt > Date.now()) {
+        refillNote.dataset.waiting = "";
+        button.lastElementChild.append(refillNote);
+      }
       if (key === "sign" && route) {
         const note = document.createElement("small");
         const progress = route.open ? "" : " " + route.needs.filter(task => task.done).length + "/" + route.needs.length;
@@ -215,10 +235,11 @@ window.RaskellField = function (room, game) {
         button.lastElementChild.append(note);
       }
     }
+    updateWaits();
   }
   nearby.addEventListener("toggle", () => {
     if (nearby.open) drawField();
-    else clearTimeout(visitTimer);
+    else clearTimeout(nearbyTimer);
   });
   nearbyActions.addEventListener("click", event => {
     const key = event.target.closest("[data-nearby]")?.dataset.nearby;
@@ -760,6 +781,8 @@ window.RaskellField = function (room, game) {
     const local = discoveries[state.place];
     describe(spots.scenery, T(local.play));
     describe(spots.counter, state.specialtyReady ? T("Pick up {item}").replace("{item}", T(names[local.food])) : T(local.inspect));
+    specialtyIcon.dataset.icon = local.food;
+    specialtyIcon.hidden = !state.specialtyReady;
     spots.counter.toggleAttribute("data-ready-to-pick", state.specialtyReady);
     drawLandmark();
     drawPouch();
@@ -940,13 +963,18 @@ window.RaskellField = function (room, game) {
     if (playing) {
       const sky = game.conditions();
       const rainy = ["Light rain", "Sunshower"].includes(sky.weather);
-      if (now >= state.refillAt && (!local.outing || game.hasOuting(local.outing)) &&
-          (!local.periods || local.periods.includes(sky.period)) && (!local.afterRain || rainy || now < state.wetUntil)) {
-        state.specialtyReady = true;
-      }
-      message(T(local.response));
+      const waiting = now < state.refillAt;
+      const available = (!local.outing || game.hasOuting(local.outing)) &&
+        (!local.periods || local.periods.includes(sky.period)) && (!local.afterRain || rainy || now < state.wetUntil);
+      if (!waiting && available) state.specialtyReady = true;
+      if (state.specialtyReady) message(T(local.response));
+      else message(T(waiting ? "Another helping will be ready in a little while." : local.clue));
     } else if (state.specialtyReady) {
-      if (count(local.food) >= 9) return message(T("Make room in your pouch first."));
+      if (!hasSpace(local.food)) {
+        message(T("Make room in your pouch first."));
+        openGroup("snacks", local.food);
+        return;
+      }
       game.pocketItem(local.food, spots.counter);
       change(local.food, 1);
       held = local.food;
@@ -1488,7 +1516,7 @@ window.RaskellField = function (room, game) {
     game.meet(state.visit.friend, paintVisit);
     return true;
   };
-  this.close = () => { active = false; clearTimeout(visitTimer); clearInterval(timer); clearTimeout(landingTimer); };
+  this.close = () => { active = false; clearTimeout(nearbyTimer); clearInterval(timer); clearTimeout(landingTimer); };
   reducedMotion.addEventListener("change", () => {
     if (!active || !reducedMotion.matches) return;
     state.fruitLandsAt = state.leafLandsAt = 0;
