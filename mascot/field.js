@@ -119,6 +119,9 @@ window.RaskellField = function (room, game) {
   // Both pickers use the same regions, including prepared foods and the friends' specialties.
   function matchesGroup(id, group) {
     if (!group) return true;
+    if (group === "unshared" || group === "familiar") {
+      return game.sharedBefore(state.visit.friend, id) === (group === "familiar");
+    }
     if (group === "snacks") return Object.hasOwn(tastes, id);
     if (group === "leaves") return id === "leaf" || id === "broad";
     if (group === "specialties") return specialties.has(id);
@@ -147,13 +150,19 @@ window.RaskellField = function (room, game) {
           if (ids.some(id => matchesGroup(id, type)) && ids.some(id => !matchesGroup(id, type))) keys.unshift(type);
         }
       }
+      if (grid !== slots && ids.some(id => matchesGroup(id, "unshared")) && ids.some(id => matchesGroup(id, "familiar"))) {
+        keys.unshift("unshared", "familiar");
+      }
       select.hidden = keys.length < 2 || (ids.length <= 6 && !requested && !select.value);
       const signature = keys.join(",");
       const previous = requested ?? select.value;
       if (select.dataset.groups !== signature) {
         select.replaceChildren(new Option(T(allLabel), ""));
         for (const key of keys) {
-          const filters = { snacks: "Snacks only", leaves: "Leaves only", specialties: "Regional specialties", trail: "Trail items" };
+          const filters = {
+            unshared: "Not shared yet", familiar: "Shared before", snacks: "Snacks only",
+            leaves: "Leaves only", specialties: "Regional specialties", trail: "Trail items"
+          };
           const name = filters[key] || places[key].name;
           select.add(new Option(T(name), key));
         }
@@ -811,8 +820,8 @@ window.RaskellField = function (room, game) {
     if (all.every(i => talked.includes(i))) talked = [];
     state.talked[friend] = talked;
     const open = all.filter(i => !talked.includes(i) && (talked.length || i !== state.memories[friend]));
-    const first = open[0];
-    const rest = open.length > 1 ? open.slice(1) : all.filter(i => i !== first && i !== state.memories[friend]);
+    const first = open.find(i => !game.heardStory(friend, i)) ?? open[0];
+    const rest = open.length > 1 ? open.filter(i => i !== first) : all.filter(i => i !== first && i !== state.memories[friend]);
     return [first, rest[between(0, rest.length - 1)]];
   }
   function replyButton(label, value, parent = replies) {
@@ -823,11 +832,24 @@ window.RaskellField = function (room, game) {
     parent.append(button);
     return button;
   }
+  // Sharing one snack opens the other offered story, in either order.
+  function availableStories(visit) {
+    if (visit.reply === null) return visit.offer;
+    if (!visit.snack || visit.firstReply !== undefined) return [];
+    return visit.offer.filter(index => index !== visit.reply);
+  }
+
   function paintVisit() {
     const { friend, last, reply } = state.visit;
     const guest = friends[friend];
     const speaker = chat.querySelector("strong");
     speaker.replaceChildren(game.friendPortrait(friend), T(guest.name));
+    const progress = document.createElement("small");
+    const heard = guest.topics.filter((_, index) => game.heardStory(friend, index)).length;
+    progress.textContent = heard + "/" + guest.topics.length;
+    progress.title = T("Stories heard");
+    progress.setAttribute("aria-label", progress.title + " " + progress.textContent);
+    speaker.append(progress);
     visitCard.hidden = !game.hasPostcard(friend);
     const greeting = friend === "mouse" && state.button === "carried"
       ? "This grass belt keeps slipping. I think my coat used to have a button here."
@@ -854,7 +876,9 @@ window.RaskellField = function (room, game) {
       tray.append(foods);
       replies.append(tray);
       const snacks = Object.keys(tastes).filter(id => count(id));
-      const ordered = new Set([visit.packed, ...snacks.filter(id => origins[id] === state.place), ...snacks]);
+      // Keep a packed treat first, then suggest new tastes from this stop.
+      const score = id => (game.sharedBefore(friend, id) ? 2 : 0) + (origins[id] === state.place ? 0 : 1);
+      const ordered = new Set([visit.packed, ...snacks.sort((a, b) => score(a) - score(b))]);
       for (const id of ordered) {
         if (!id || !count(id)) continue;
         const choice = replyButton(names[id], "eat-" + id, foods);
@@ -884,9 +908,18 @@ window.RaskellField = function (room, game) {
       refresh();
       replyButton("Fold the picnic leaf", "fold");
     } else {
-      if (reply === null) for (const index of visit.offer) replyButton(guest.topics[index][0], index);
+      for (const index of availableStories(visit)) {
+        const topic = replyButton(guest.topics[index][0], index);
+        if (!game.heardStory(friend, index)) {
+          topic.dataset.unheard = "";
+          topic.title = T("New story");
+          topic.setAttribute("aria-label", topic.textContent + " · " + topic.title);
+        }
+      }
       if (friend === local.friend && visit.show !== "clue") replyButton("Ask about the local specialty", "clue");
-      if (!visit.snack && Object.keys(tastes).some(id => count(id))) replyButton("Spread a picnic leaf", "picnic");
+      if (!visit.snack && Object.keys(tastes).some(id => count(id))) {
+        replyButton(reply === null ? "Spread a picnic leaf" : "Share a snack to hear another story.", "picnic");
+      }
       if (friend === "crow" && !state.button) replyButton("Take the brass button", "button");
       if (friend === "mouse" && state.button === "carried") replyButton("Return the brass button", "button");
     }
@@ -948,7 +981,8 @@ window.RaskellField = function (room, game) {
       return;
     }
     const index = Number(choice);
-    if (visit.reply !== null || !visit.offer.includes(index)) return;
+    if (!availableStories(visit).includes(index)) return;
+    if (visit.reply !== null) visit.firstReply = visit.reply;
     game.replySound(visit.friend);
     visit.reply = index;
     game.collect("conversations", visit.friend + "/" + index);
@@ -956,9 +990,11 @@ window.RaskellField = function (room, game) {
     const first = Object.keys(state.memories).length === 0;
     state.memories[visit.friend] = index;
     if (!state.talked[visit.friend]?.includes(index)) (state.talked[visit.friend] ||= []).push(index);
-    const gift = first || between(1, 12) === 1 ? "broad" : null;
+    // Roll for a gift once per visit, even when a picnic extends the chat.
+    const gift = visit.firstReply === undefined && (first || between(1, 12) === 1) ? "broad" : null;
     if (gift && count(gift) < 9) {
       change(gift, 1);
+      drawPouch();
       game.collect?.("items", gift);
       message(T("Your friend tucks a broad leaf into your pouch."));
     }
@@ -1147,6 +1183,9 @@ window.RaskellField = function (room, game) {
           snack: Object.hasOwn(tastes, v.snack) ? v.snack : null,
           beforePicnic: v.show === "menu" && ["clue", "carried", "returned"].includes(v.beforePicnic) ? v.beforePicnic : null,
           heardClue: v.heardClue === true, show: ["carried", "returned", "snack", "menu", "clue"].includes(v.show) ? v.show : null };
+        if (state.visit?.snack && v.reply !== null && offer.includes(v.firstReply) && v.firstReply !== v.reply) {
+          state.visit.firstReply = v.firstReply;
+        }
       } else if (saved.debate) {
         // A visitor already on the old path stays for a friendly conversation.
         state.visit = { friend: "moth", reply: null, last: null, offer: [0, 1] };

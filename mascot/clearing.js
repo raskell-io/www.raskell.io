@@ -124,6 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
     round: beginRound, forage: beginForage, pocketItem, rest, feed, conditions: world.conditions,
     currentForm: () => actor.wornForm,
     whenAwake, meet, farewell, friendPortrait,
+    heardStory: (friend, index) => codex.conversations.has(friend + "/" + index),
     sharedBefore: (friend, food) => codex.picnics.has(friend + "/" + food),
     busy: () => travelling || !map.hidden,
     berries: () => berries, addBerries(n) { berries += n; saveSupplies(); },
