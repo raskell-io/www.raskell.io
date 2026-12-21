@@ -92,7 +92,7 @@ dialog.clearing {
 .clearing__bag-icon { width: 48px; height: 48px; background: url("pouch.png") center / contain no-repeat; image-rendering: pixelated; }
 .clearing__pouch summary:is(:hover, :focus-visible) .clearing__bag-icon, .clearing__pouch[open] .clearing__bag-icon { filter: brightness(1.18); }
 .clearing__stock { min-width: 1ch; text-shadow: -1px 0 #263227, 1px 0 #263227, 0 -1px #263227, 0 2px #263227; }
-.clearing__pouch .clearing__held { position: absolute; left: 27px; bottom: 0; width: 32px; height: 32px; pointer-events: none; }
+.clearing__pouch .clearing__held { position: absolute; left: 20px; bottom: 0; width: 32px; height: 32px; pointer-events: none; }
 .clearing__inventory {
   position: absolute; top: calc(100% + 4px); inset-inline-end: 0; box-sizing: border-box;
   width: min(21rem, 100%); max-height: 60dvh; overflow: auto;
@@ -113,13 +113,22 @@ dialog.clearing {
 .clearing__slots:not(:empty) + p { display: none; }
 .clearing__inventory p { padding-inline: 4px; }
 .clearing .clearing__slots button {
-  position: relative; display: grid; align-content: start; justify-items: center; padding: 2px 2px 5px;
+  position: relative; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding: 2px 2px 5px;
   overflow-wrap: anywhere; background: #e3e5cc; border: 2px solid #c2c6aa; border-radius: 0;
   color: #304436; font: 400 1.125rem/1.1 var(--dialogue-type);
 }
 .clearing__slots .field-icon { width: 32px; height: 32px; }
 .clearing__slots small { position: absolute; top: 3px; right: 4px; color: #455c46; font: 400 1rem/1 var(--dialogue-type); }
 .clearing__slots small::before { content: "×"; }
+/* Each segment represents one item. Berries fit three to a stack. */
+.clearing__slots [data-item]:not([data-item="button"])::after {
+  content: ""; width: 35px; height: 4px; margin: 4px 0 1px;
+  background: linear-gradient(to right, var(--fill, #58704b) calc(var(--quantity) * var(--step, 4px)), #b2b99a 0);
+  mask: repeating-linear-gradient(to right, black 0 calc(var(--step, 4px) - 1px), transparent 0 var(--step, 4px));
+}
+.clearing__slots [data-item="berry"]::after { --step: 12px; }
+.clearing__slots [data-item][data-full]::after { --fill: #a55b25; }
+.clearing__slots [data-full] small { background: #ffebb1; color: #703b1b; padding: 0 2px; }
 .clearing__slots button:enabled:is(:hover, :focus-visible) { border-color: #597257; outline-color: #38563f; }
 .clearing__slots button[aria-pressed="true"] { background-color: #d2ddbd; border-color: #526e53; }
 .clearing__slots button:disabled { opacity: .65; cursor: default; }

@@ -730,10 +730,13 @@ window.RaskellField = function (room, game) {
         slot.append(icon, label, document.createElement("small"));
         slots.append(slot);
       }
+      const full = id !== "button" && !hasSpace(id);
+      slot.toggleAttribute("data-full", full);
+      slot.style.setProperty("--quantity", n);
       slot.lastElementChild.textContent = n;
       slot.disabled = id === "button" || room.dataset.activity !== "care";
       slot.setAttribute("aria-pressed", String(held === id));
-      slot.title = T(name) + " × " + n;
+      slot.title = full ? fullLabel(id) : T(name) + " × " + n;
       slot.setAttribute("aria-label", slot.title);
     }
     refreshPouchFilter();
@@ -1289,7 +1292,7 @@ window.RaskellField = function (room, game) {
       if (!event.repeat) event.target.click();
     }
   });
-  putAway.addEventListener("click", () => {
+  function putAwayItem() {
     if (!held || game.busy()) return;
     const item = held;
     held = null;
@@ -1298,7 +1301,8 @@ window.RaskellField = function (room, game) {
     message(T("Put away {item}.").replace("{item}", T(names[item])));
     pouch.open = false;
     pouch.querySelector("summary").focus({ preventScroll: true });
-  });
+  }
+  putAway.addEventListener("click", putAwayItem);
   // Use the rendered columns so rotation and filtering never leave an invisible target.
   pouch.addEventListener("keydown", event => {
     if (!pouch.open) return;
@@ -1318,7 +1322,12 @@ window.RaskellField = function (room, game) {
     else if (event.key === "End") next = items.length - 1;
     else if (event.key === "ArrowLeft") next = index - 1;
     else if (event.key === "ArrowRight") next = index + 1;
-    else if (event.key === "ArrowUp") next = index - columns;
+    else if (event.key === "ArrowUp" && grid === slots && index < columns) {
+      event.preventDefault();
+      const filter = pouch.querySelector("select");
+      (filter.hidden ? pouch.querySelector("summary") : filter).focus({ preventScroll: true });
+      return;
+    } else if (event.key === "ArrowUp") next = index - columns;
     else if (event.key === "ArrowDown") next = Math.min(index + columns, items.length - 1);
     else return;
     event.preventDefault();
@@ -1332,15 +1341,14 @@ window.RaskellField = function (room, game) {
   slots.addEventListener("click", event => {
     const id = event.target.closest("[data-item]")?.dataset.item;
     if (!id || game.busy() || room.dataset.activity !== "care" || !count(id)) return;
+    if (held === id) return putAwayItem();
     game.effect("pouch");
-    held = held === id ? null : id;
+    held = id;
     remember();
     drawPouch();
     pouch.open = false;
-    if (held) {
-      message(T("Touch the tanuki to offer {item}.").replace("{item}", T(names[id])));
-      animal.focus({ preventScroll: true });
-    } else pouch.querySelector("summary").focus();
+    message(T("Touch the tanuki to offer {item}.").replace("{item}", T(names[id])));
+    animal.focus({ preventScroll: true });
   });
 
   this.offer = () => {
