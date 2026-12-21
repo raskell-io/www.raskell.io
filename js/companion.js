@@ -69,31 +69,68 @@
     button.addEventListener("click", action);
     return button;
   }
-  // Keep a reading position only for the current page. Anchor it to the text
-  // so a change in line wrapping or an image loading above it doesn't lose it.
+  // Keep the bookmark on this page. In a long paragraph, preserve the fraction
+  // above the viewport when rotation changes its line wrapping.
   var prose = document.querySelector(".post__body > .prose"), mark = null;
-  var jump = control("companion__jump", root.dataset.top, function () {
+  var headings = prose ? Array.from(prose.querySelectorAll(":scope > h2[id]")) : [];
+  function bookmark() {
+    var node = prose;
+    for (var child of prose.children) {
+      var box = child.getBoundingClientRect();
+      if (!box.height) continue;
+      if (box.top > 0) break;
+      node = child;
+    }
+    var bounds = node.getBoundingClientRect();
+    return { node: node, offset: -bounds.top, height: bounds.height, progress: progress.textContent };
+  }
+  var jump = control("companion__jump", "", function () {
     var y = 0;
     if (mark) {
-      y = mark.node.getBoundingClientRect().top + window.scrollY - mark.offset;
+      var box = mark.node.getBoundingClientRect();
+      var within = mark.offset > 0 && mark.offset < mark.height;
+      y = box.top + window.scrollY + (within ? mark.offset * box.height / mark.height : mark.offset);
       mark = null;
     } else {
-      var node = prose;
-      for (var child of prose.children) {
-        if (child.getBoundingClientRect().top > 0) break;
-        node = child;
-      }
-      mark = { node: node, offset: node.getBoundingClientRect().top };
+      mark = bookmark();
     }
     dismiss();
     window.scrollTo({ top: y, behavior: "instant" });
   });
+  var jumpLabel = document.createElement("span"), progress = document.createElement("small");
+  jump.append(jumpLabel, progress);
+  var next = document.createElement("a"), caption = document.createElement("small"), title = document.createElement("span");
+  next.className = "companion__next";
+  next.append(caption, title);
+  next.addEventListener("click", function (event) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    mark = null;
+    close();
+  });
   function updateJump() {
     if (!prose) return;
-    if (window.scrollY > window.innerHeight / 2) mark = null;
-    jump.hidden = !mark && window.scrollY <= window.innerHeight / 2;
-    jump.textContent = mark ? root.dataset.return : root.dataset.top;
+    var bounds = prose.getBoundingClientRect();
+    var height = window.innerHeight;
+    if (window.scrollY > height / 2) mark = null;
+    jump.hidden = !mark && window.scrollY <= height / 2;
+    jumpLabel.textContent = mark ? root.dataset.return : root.dataset.top;
     jump.classList.toggle("is-return", !!mark);
+    // Only measure the article, excluding the hero, recommendations and footer.
+    var range = bounds.height - height;
+    var percent = range > 0 && bounds.top < 0 ? Math.min(100, Math.round(-100 * bounds.top / range)) + "%" : "";
+    progress.textContent = mark ? mark.progress : percent;
+    next.hidden = true;
+    if (jump.hidden || mark || headings.length < 2 || bounds.bottom <= height) return;
+    // A fragment jump leaves room for the fixed header, even in landscape.
+    var anchorLine = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) || 0;
+    var line = Math.max(height * .3, anchorLine + 1);
+    var index = headings.findIndex(function (heading) { return heading.getBoundingClientRect().top > line; });
+    if (index < 0) return;
+    var heading = headings[index];
+    next.href = "#" + encodeURIComponent(heading.id);
+    title.textContent = heading.textContent.trim();
+    caption.textContent = root.dataset.next + " · " + (index + 1) + "/" + headings.length;
+    next.hidden = false;
   }
   var speech = control("companion__speech", root.dataset.speech, function () {
     quiet = !quiet;
@@ -110,7 +147,7 @@
     exit.setAttribute("aria-label", root.dataset.close);
     head.appendChild(exit);
     menu.appendChild(head);
-    if (prose) menu.appendChild(jump);
+    if (prose) menu.append(jump, next);
     (D.tips || []).forEach(function (t) { menu.appendChild(item(t.k, t.t, t.href)); });
     var play = item("play", root.dataset.playLabel, root.dataset.playUrl);
     play.insertAdjacentHTML("afterbegin", '<svg class="kicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
@@ -137,7 +174,7 @@
   function open(keyboard) {
     clearTimeout(greetingTimer); hush(); updateJump(); menu.hidden = false; menu.scrollTop = 0; btn.setAttribute("aria-expanded", "true");
     if (!actor.wake()) { actor.wave(true); }
-    if (keyboard) { menu.querySelector(".companion__jump:not([hidden]), a").focus({ preventScroll: true }); }
+    if (keyboard) { menu.querySelector(".companion__jump:not([hidden]), a:not([hidden])").focus({ preventScroll: true }); }
   }
   function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
   btn.addEventListener("click", function (ev) {
@@ -173,7 +210,7 @@
     if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
     var keys = ["ArrowDown", "ArrowUp", "Home", "End"];
     if (!keys.includes(ev.key)) return;
-    var links = Array.from(menu.querySelectorAll("a, button:not([hidden])"));
+    var links = Array.from(menu.querySelectorAll("a:not([hidden]), button:not([hidden])"));
     var at = links.indexOf(document.activeElement);
     var next = ev.key === "Home" ? 0 : ev.key === "End" ? links.length - 1 :
       (at + (ev.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
@@ -196,7 +233,14 @@
   // The end of a page that took a while to read.
   window.addEventListener("scroll", function () {
     if (saidEnd || (D.mins || 0) < 3 || !canTalk()) { return; }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 400) { saidEnd = true; actor.wake(); var near = D.tips || [], next = near.filter(function (t) { return t.k === "after"; })[0] || near.filter(function (t) { return t.k === "near" || t.k === "before"; })[0]; if (next) { say(next.t, next.href); } else { say(D.end, D.map); } }
+    if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 400) return;
+    saidEnd = true;
+    actor.wake();
+    var near = D.tips || [];
+    var suggestion = near.find(function (t) { return t.k === "after"; }) ||
+      near.find(function (t) { return t.k === "near" || t.k === "before"; });
+    if (suggestion) say(suggestion.t, suggestion.href);
+    else say(D.end, D.map);
   }, { passive: true });
 
   // At the bottom of the page it climbs on top of the footer's last row, so that it never sits on its switches.
