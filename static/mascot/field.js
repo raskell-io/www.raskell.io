@@ -115,6 +115,25 @@ window.RaskellField = function (room, game) {
       showWait();
     }
   }
+  function routeHint(route) {
+    if (!route) return null;
+    if (route.open) return "sign";
+    const task = route.needs.find(step => !step.done && step.place === state.place);
+    if (!task) {
+      if (!route.needs.some(step => !step.done && step.memory === "picnic")) return null;
+      if (!hasSnacks()) return ready("fruit") ? "fruit" : null;
+      return !state.postcard && state.bushAt <= Date.now() ? "bush" : null;
+    }
+    // Point at an available ingredient before suggesting the landmark that uses it.
+    if (task.memory === "roast" && !count("potato")) return state.fruit === "potato" && ready("fruit") ? "fruit" : null;
+    if (task.memory === "ferry") {
+      if (state.ferry === "across") return "sign";
+      if (state.ferry !== "waiting" && !count("leaf") && !count("broad")) return ready("leaf") ? "leaf" : null;
+    }
+    if (task.memory === "rainbow" && game.conditions().weather !== "Sunshower") return null;
+    if (task.memory === "glass" && game.conditions().weather === "Sunshower") return null;
+    return "landmark";
+  }
   function updateNearby() {
     if (nearby.open) {
       localGuide.textContent = T("Finds") + " " + game.localProgress(state.place);
@@ -125,28 +144,31 @@ window.RaskellField = function (room, game) {
     forage.hidden = state.place !== "home";
     const available = gatherable();
     updateBush();
+    const route = game.bookmarkedStop();
+    const hint = routeHint(route);
     gather.hidden = !available.length;
     if (available.length) gather.textContent = available.length === 2 ? T("Gather both") :
       T("Pack {item}").replace("{item}", T(names[state[available[0]]]));
     for (const button of nearbyActions.querySelectorAll("[data-nearby]")) {
+      const key = button.dataset.nearby;
+      button.toggleAttribute("data-route-hint", key === hint);
+      if (key === hint) button.setAttribute("aria-description", T("Bookmarked") + " · " + route.name);
+      else button.removeAttribute("aria-description");
       if (button === bushAction) continue;
-      const spot = spots[button.dataset.nearby];
+      const spot = spots[key];
       button.hidden = spot.hidden;
       if (spot.hidden) continue;
-      const key = button.dataset.nearby;
       const ready = key === "counter" && state.specialtyReady;
       button.firstElementChild.dataset.icon = ready ? discoveries[state.place].food : spot.dataset.icon || symbols[key];
       const pickup = key === "fruit" || key === "leaf";
       const full = pickup && !hasSpace(state[key]);
       button.lastElementChild.textContent = full ? fullLabel(state[key]) : spot.dataset.label;
       button.toggleAttribute("data-ready", ready || (pickup && !full));
-      if (button.dataset.nearby === "sign") {
-        const route = game.bookmarkedStop();
-        if (route) {
-          const note = document.createElement("small");
-          note.textContent = route.name + " · " + T(route.open ? "Route open" : "Route locked");
-          button.lastElementChild.append(note);
-        }
+      if (key === "sign" && route) {
+        const note = document.createElement("small");
+        const progress = route.open ? "" : " " + route.needs.filter(task => task.done).length + "/" + route.needs.length;
+        note.textContent = route.name + " · " + T(route.open ? "Route open" : "Route locked") + progress;
+        button.lastElementChild.append(note);
       }
     }
   }
@@ -1270,7 +1292,8 @@ window.RaskellField = function (room, game) {
   // The album lists everything the field can show, in the order a player meets it.
   this.catalogue = { names, friends, thoughts, voices, origins };
   this.linkTo = linkTo;
-  this.hasSnacks = () => Object.keys(tastes).some(id => count(id));
+  function hasSnacks() { return Object.keys(tastes).some(id => count(id)); }
+  this.hasSnacks = hasSnacks;
   let previousFilter, temporaryFilter;
   this.chooseSnack = preferred => openGroup("snacks", preferred);
   this.chooseLeaf = () => openGroup("leaves", count("leaf") ? "leaf" : "broad");

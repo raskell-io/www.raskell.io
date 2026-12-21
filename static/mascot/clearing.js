@@ -145,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
     localGuide: opener => openMenu("paths", opener, room.dataset.place),
     shareSnack: world.shareSnack, shakeBush: world.shakeBush, touchScenery: world.touchScenery, revealSpot: world.revealSpot,
     inspectPlace(id) { world.inspect(); sound.landmark(id); },
-    bookmarkedStop: () => markedRoute && { name: T(places[markedRoute].name), open: routeAccess(markedRoute).open },
+    bookmarkedStop: () => markedRoute && { name: T(places[markedRoute].name), ...routeAccess(markedRoute) },
     hasOuting: id => codex.outings.has(id),
     hasPostcard: friend => codex.postcards.has(friend),
     metFriend: friend => codex.friends.has(friend),
@@ -1598,8 +1598,13 @@ document.addEventListener("DOMContentLoaded", () => {
       .map(task => ({ ...task, done: codex.outings.has(task.memory) }));
     return { open: needs.every(task => task.done), needs };
   }
+  function toggleBookmark(id) {
+    markedRoute = markedRoute === id ? null : id;
+    remember();
+  }
   const foldout = new window.RaskellFootpaths(map, { T, places, guests, itemNames, codex, travel, fold: closeMap,
-    routeAccess, pendingPostcard: field.pendingPostcard, forecast: world.forecast, turnPage: () => sound.page() });
+    routeAccess, toggleBookmark, bookmark: () => markedRoute, pendingPostcard: field.pendingPostcard,
+    forecast: world.forecast, turnPage: () => sound.page() });
   world.onConditions = conditions => {
     sound.conditions(conditions);
     field.conditionsChanged();
@@ -1796,9 +1801,8 @@ document.addEventListener("DOMContentLoaded", () => {
       approachMap(room.querySelector('[data-spot="sign"]'), button, button.dataset.viewRoute);
     }
     else if (button.dataset.markRoute) {
-      markedRoute = markedRoute === button.dataset.markRoute ? null : button.dataset.markRoute;
+      toggleBookmark(button.dataset.markRoute);
       foldout.mark(button.closest(".footpath-guide"), markedRoute);
-      remember();
     }
     else if (button === albumBack) returnToAlbumLink();
     else if (button.dataset.page && button.closest(".clearing__menu-nav")) { clearAlbumTrail(); showPage(button.dataset.page); }
