@@ -222,7 +222,7 @@ dialog.clearing {
 .clearing [data-nearby][data-ready]:not([hidden]) { background: #ffebb1; border-color: #c89c54; }
 .clearing__room[data-place="home"]:has([data-nearby="landmark"][hidden]) [data-forage] { grid-area: 3 / 2; }
 .clearing [data-nearby="bush"] .clearing__friend { width: 2rem; height: 2rem; flex: none; }
-.clearing :is([data-nearby="sign"], [data-nearby="bush"]) small { display: block; margin-top: .18em; color: #4a604d; font-size: .85em; }
+.clearing :is([data-nearby="sign"], [data-nearby="bush"], [data-nearby="counter"]) small { display: block; margin-top: .18em; color: #4a604d; font-size: .85em; }
 .clearing :is([data-nearby], [data-forage]):is(:hover, :focus-visible) { background: #d2ddbd; outline-color: #38563f; }
 
 @media (max-width: 25rem) {
@@ -431,6 +431,17 @@ dialog.clearing {
 .clearing__nearby summary[data-mail]::before {
   --u: 1.5px; bottom: 0; left: calc(50% - 9px); filter: none;
 }
+.clearing__scenery .clearing__specialty:not([hidden]) {
+  position: absolute; bottom: calc(100% - 6px); left: calc(50% - 16px);
+  width: 32px; height: 32px; pointer-events: auto;
+  background-color: #fff1c8; outline: 2px solid #55452e; box-shadow: 0 4px #55452e;
+}
+.clearing__scenery .clearing__specialty::after {
+  content: ""; position: absolute; top: calc(100% + 4px); left: 12px;
+  width: 8px; height: 3px; background: #55452e; box-shadow: 0 3px 0 -1px #55452e;
+}
+.clearing__specialty::before { content: ""; position: absolute; inset: -6px; }
+.clearing__scenery[data-ready-to-pick]::after { top: calc(100% + .25rem); bottom: auto; }
 .clearing__spot::after {
   content: attr(data-label); position: absolute; bottom: calc(100% + .25rem); width: max-content;
   max-width: 9rem; padding: .28rem .55rem; border-radius: .25rem; pointer-events: none;
@@ -1117,7 +1128,7 @@ dialog.clearing {
   .clearing__arrival:not([hidden]) { animation: clearing-arrival 4.2s both; }
   @keyframes clearing-arrival { 0%, 100% { opacity: 0; } 12%, 80% { opacity: 1; } }
 }
-.clearing__room:has(.clearing__header details[open]) .clearing__arrival,
+.clearing__room:has(.clearing__header details[open], [data-ready-to-pick]) .clearing__arrival,
 .clearing__room:is([data-menu], [data-map-open], [data-chat]) .clearing__arrival { visibility: hidden; }
 .clearing__room[data-watching] :is(.clearing__footer, .clearing__header, .clearing__balloons) { opacity: 0; pointer-events: none; }
 .clearing__room[data-watching]::before { background-image: none; }

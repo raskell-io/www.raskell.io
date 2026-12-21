@@ -1090,8 +1090,11 @@ window.RaskellLandscape = function (room) {
     stamp = "";
     refresh();
   }
-  const fieldChanges = new MutationObserver(() => {
+  const fieldChanges = new MutationObserver(changes => {
     if (!active) return;
+    if (camera && changes.some(change => change.attributeName === "data-ready-to-pick")) {
+      showView(viewpoint ?? camera.home);
+    }
     positionSpots();
     refresh();
   });
