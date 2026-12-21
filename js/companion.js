@@ -15,10 +15,15 @@
   })(D);
   var actor = new window.RaskellMascot(btn.querySelector("canvas"), "robot");
 
+  var quietKey = "raskell-companion-quiet", quiet = load(quietKey) === "on";
+  function canTalk() {
+    return !quiet && !root.hidden && !document.hidden && menu.hidden && !document.querySelector("dialog[open]");
+  }
+
   // Talking. A line stays as long as it takes to read; the mouth moves for the first part of it.
   var lastSay = -1e9, lastLine = -1, hushAt = 0, chatted = 0, saidEnd = false;
   function say(text, href) {
-    if (!text || root.hidden) { return; }
+    if (!text || !canTalk()) { return; }
     bubble.textContent = "";
     if (href) { var a = document.createElement("a"); a.href = href; a.tabIndex = -1; a.textContent = text; bubble.appendChild(a); }
     else { bubble.textContent = text; }
@@ -27,7 +32,10 @@
     actor.talk(Math.min(2200, 70 * text.length));
     clearTimeout(hushAt); hushAt = setTimeout(hush, 2600 + 55 * text.length);
   }
-  function hush() { bubble.classList.remove("is-on"); }
+  function hush() { clearTimeout(hushAt); bubble.classList.remove("is-on"); }
+  bubble.addEventListener("pointerenter", function () { clearTimeout(hushAt); });
+  bubble.addEventListener("pointerleave", function () { hushAt = setTimeout(hush, 1500); });
+  bubble.addEventListener("click", hush);
   // What to say: mostly a tip for this page (worked out at build time: its topic, the pages next to it, the book it
   // draws on, its place on the map), each at most once a page, and in between one of the small jokes.
   var tips = (D.tips || []).slice(), told = 0;
@@ -55,8 +63,54 @@
     a.appendChild(document.createTextNode(text));
     return a;
   }
+  function control(className, label, action) {
+    var button = document.createElement("button");
+    button.type = "button"; button.className = className; button.textContent = label;
+    button.addEventListener("click", action);
+    return button;
+  }
+  // Keep a reading position only for the current page. Anchor it to the text
+  // so a change in line wrapping or an image loading above it doesn't lose it.
+  var prose = document.querySelector(".post__body > .prose"), mark = null;
+  var jump = control("companion__jump", root.dataset.top, function () {
+    var y = 0;
+    if (mark) {
+      y = mark.node.getBoundingClientRect().top + window.scrollY - mark.offset;
+      mark = null;
+    } else {
+      var node = prose;
+      for (var child of prose.children) {
+        if (child.getBoundingClientRect().top > 0) break;
+        node = child;
+      }
+      mark = { node: node, offset: node.getBoundingClientRect().top };
+    }
+    dismiss();
+    window.scrollTo({ top: y, behavior: "instant" });
+  });
+  function updateJump() {
+    if (!prose) return;
+    if (window.scrollY > window.innerHeight / 2) mark = null;
+    jump.hidden = !mark && window.scrollY <= window.innerHeight / 2;
+    jump.textContent = mark ? root.dataset.return : root.dataset.top;
+    jump.classList.toggle("is-return", !!mark);
+  }
+  var speech = control("companion__speech", root.dataset.speech, function () {
+    quiet = !quiet;
+    store(quietKey, quiet ? "on" : null);
+    speech.setAttribute("aria-checked", String(!quiet));
+    hush();
+  });
+  speech.setAttribute("role", "switch");
+  speech.setAttribute("aria-checked", String(!quiet));
   (function build() {
-    if (D.menu) { var h = document.createElement("p"); h.className = "companion__menu-head"; h.textContent = D.menu; menu.appendChild(h); }
+    var head = document.createElement("div");
+    head.className = "companion__menu-head"; head.textContent = D.menu;
+    var exit = control("companion__close", "×", dismiss);
+    exit.setAttribute("aria-label", root.dataset.close);
+    head.appendChild(exit);
+    menu.appendChild(head);
+    if (prose) menu.appendChild(jump);
     (D.tips || []).forEach(function (t) { menu.appendChild(item(t.k, t.t, t.href)); });
     var play = item("play", root.dataset.playLabel, root.dataset.playUrl);
     play.insertAdjacentHTML("afterbegin", '<svg class="kicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
@@ -70,16 +124,20 @@
     s.insertAdjacentHTML("beforeend", ' <kbd>/</kbd>');
     s.addEventListener("click", function (ev) {
       var dialog = document.getElementById("search");
-      if (dialog && typeof dialog.showModal === "function") { ev.preventDefault(); close(); document.dispatchEvent(new KeyboardEvent("keydown", { key: "/", bubbles: true })); }
+      if (dialog && typeof dialog.showModal === "function") { ev.preventDefault(); dismiss(); document.dispatchEvent(new KeyboardEvent("keydown", { key: "/", bubbles: true })); }
     });
     menu.appendChild(s);
+    menu.appendChild(speech);
   })();
-  root.insertBefore(menu, btn);
+  root.appendChild(menu);
+  btn.setAttribute("role", "button");
+  btn.setAttribute("aria-label", D.menu);
+  btn.title = D.menu;
   btn.setAttribute("aria-controls", menu.id); btn.setAttribute("aria-expanded", "false");
   function open(keyboard) {
-    hush(); menu.hidden = false; btn.setAttribute("aria-expanded", "true");
+    clearTimeout(greetingTimer); hush(); updateJump(); menu.hidden = false; menu.scrollTop = 0; btn.setAttribute("aria-expanded", "true");
     if (!actor.wake()) { actor.wave(true); }
-    if (keyboard) { var f = menu.querySelector("a"); if (f) { f.focus(); } }
+    if (keyboard) { menu.querySelector(".companion__jump:not([hidden]), a").focus({ preventScroll: true }); }
   }
   function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
   btn.addEventListener("click", function (ev) {
@@ -87,29 +145,57 @@
     ev.preventDefault();
     if (menu.hidden) { open(ev.detail === 0); } else { close(); }
   });
-  document.addEventListener("click", function (ev) { if (!menu.hidden && !root.contains(ev.target)) { close(); } });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !menu.hidden) { close(); btn.focus(); } });
+  function dismiss() { close(); btn.focus({ preventScroll: true }); }
+  btn.addEventListener("keydown", function (ev) {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ![" ", "ArrowDown", "ArrowUp"].includes(ev.key)) return;
+    ev.preventDefault();
+    if (ev.repeat) return;
+    if (ev.key === " " && !menu.hidden) return dismiss();
+    open(true);
+    if (ev.key === "ArrowUp") speech.focus();
+  });
+  document.addEventListener("click", function (ev) {
+    if (!root.contains(ev.target)) {
+      if (!menu.hidden) close();
+      hush();
+    }
+  });
+  document.addEventListener("focusin", function (ev) {
+    if (!menu.hidden && !root.contains(ev.target)) close();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") {
+      if (!menu.hidden) dismiss();
+      else hush();
+    }
+  });
   menu.addEventListener("keydown", function (ev) {
-    if (ev.key !== "ArrowDown" && ev.key !== "ArrowUp") { return; }
-    var links = [].slice.call(menu.querySelectorAll("a")), at = links.indexOf(document.activeElement);
-    ev.preventDefault(); (links[(at + (ev.key === "ArrowDown" ? 1 : links.length - 1)) % links.length] || links[0]).focus();
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var keys = ["ArrowDown", "ArrowUp", "Home", "End"];
+    if (!keys.includes(ev.key)) return;
+    var links = Array.from(menu.querySelectorAll("a, button:not([hidden])"));
+    var at = links.indexOf(document.activeElement);
+    var next = ev.key === "Home" ? 0 : ev.key === "End" ? links.length - 1 :
+      (at + (ev.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
+    ev.preventDefault();
+    links[next].focus();
   });
   btn.addEventListener("pointerenter", function (ev) {
     if (ev.pointerType === "touch") { return; }
     if (actor.wake()) { say(D.wake); return; }
     actor.wave();
-    if (performance.now() - lastSay > 12000 && menu.hidden) { chatter(); }
+    if (performance.now() - lastSay > 12000 && canTalk()) { chatter(); }
   });
 
   // Now and then, unasked: at most two lines a page, never while asleep, never over another line.
   setInterval(function () {
     var now = performance.now();
-    if (root.hidden || document.hidden || actor.asleep || chatted >= 2 || now - lastSay < 45000) { return; }
+    if (!canTalk() || actor.asleep || chatted >= 2 || now - lastSay < 45000) { return; }
     if (Math.random() < .5) { chatted++; chatter(); }
   }, 20000);
   // The end of a page that took a while to read.
   window.addEventListener("scroll", function () {
-    if (saidEnd || root.hidden || (D.mins || 0) < 3) { return; }
+    if (saidEnd || (D.mins || 0) < 3 || !canTalk()) { return; }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 400) { saidEnd = true; actor.wake(); var near = D.tips || [], next = near.filter(function (t) { return t.k === "after"; })[0] || near.filter(function (t) { return t.k === "near" || t.k === "before"; })[0]; if (next) { say(next.t, next.href); } else { say(D.end, D.map); } }
   }, { passive: true });
 
@@ -118,7 +204,9 @@
   function perch() {
     if (!meta || root.hidden) { return; }
     var lift = window.innerHeight - meta.getBoundingClientRect().top + 8;
-    root.style.bottom = lift > 16 ? lift + "px" : "";
+    root.toggleAttribute("data-perched", lift > 8);
+    var bottom = Math.max(0, Math.ceil(lift)) + "px";
+    if (root.style.getPropertyValue("--perch") !== bottom) root.style.setProperty("--perch", bottom);
   }
   window.addEventListener("scroll", perch, { passive: true });
   window.addEventListener("resize", perch);
