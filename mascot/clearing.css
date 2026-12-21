@@ -123,6 +123,30 @@ dialog.clearing {
 .clearing__slots button:enabled:is(:hover, :focus-visible) { border-color: #597257; outline-color: #38563f; }
 .clearing__slots button[aria-pressed="true"] { background-color: #d2ddbd; border-color: #526e53; }
 .clearing__slots button:disabled { opacity: .65; cursor: default; }
+.clearing .clearing__slots button:focus-visible { outline: 2px solid #38563f; outline-offset: 0; }
+.clearing__slots button { scroll-margin-block: 3px; }
+@media (max-width: 22rem) {
+  .clearing .clearing__slots button { font-size: 1rem; }
+}
+/* Keep the filter and held item above a scrollable grid on short screens. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .clearing__pouch .clearing__inventory {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5px;
+    grid-template-rows: auto minmax(0, 1fr);
+    width: min(42rem, 100%); max-height: calc(100dvh - 5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  .clearing__pouch .clearing__inventory > strong { display: none; }
+  .clearing__pouch :is(.clearing__slots, p, [data-put-away], .clearing__stock-filter) { grid-column: 1 / -1; }
+  .clearing__pouch [data-put-away]:not([hidden]):has(+ select:not([hidden])) { grid-column: 1; }
+  .clearing__pouch [data-put-away]:not([hidden]) + select { grid-column: 2; }
+  .clearing__pouch .clearing__slots {
+    grid-template-columns: repeat(auto-fit, minmax(min(6.5rem, 100%), 1fr));
+  }
+  .clearing__pouch .clearing__inventory:not(:has(select:not([hidden]))) { width: min(26rem, 100%); }
+  .clearing__pouch .clearing__slots:not(:empty) { grid-row: 2; }
+  .clearing__pouch .clearing__slots:empty { display: none; }
+  .clearing__pouch .clearing__inventory p { margin: .4rem; }
+}
 .clearing .clearing__nearby summary {
   display: flex; align-items: center; gap: .35em; padding-inline: .5rem; list-style: none;
   color: inherit; font: 400 1.25rem/1 var(--dialogue-type); text-shadow: 0 2px 2px #15221e;
@@ -583,8 +607,8 @@ dialog.clearing {
 }
 @media (max-height: 33rem) and (min-width: 46rem) {
   .clearing__picnic-tray { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .clearing__picnic-tray:has(select:not([hidden])) { grid-template-columns: 30% minmax(0, 1fr); gap: .25rem; }
-  .clearing__picnic-tray select { align-self: center; }
+  .clearing__picnic-tray:has(select:not([hidden])) { grid-template-columns: min(11.5rem, 36%) minmax(0, 1fr); gap: .25rem; }
+  .clearing .clearing__picnic-tray select { align-self: center; font-size: 1rem; }
 }
 
 [data-icon="steam"] { --icon: 0.0%; --row: 50%; }
