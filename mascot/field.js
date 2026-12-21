@@ -881,7 +881,9 @@ window.RaskellField = function (room, game) {
     const open = all.filter(i => !talked.includes(i) && (talked.length || i !== state.memories[friend]));
     const first = open.find(i => !game.heardStory(friend, i)) ?? open[0];
     const rest = open.length > 1 ? open.filter(i => i !== first) : all.filter(i => i !== first && i !== state.memories[friend]);
-    return [first, rest[between(0, rest.length - 1)]];
+    const unheard = rest.filter(i => !game.heardStory(friend, i));
+    const pool = unheard.length ? unheard : rest;
+    return [first, pool[between(0, pool.length - 1)]];
   }
   function replyButton(label, value, parent = replies) {
     const button = document.createElement("button");
@@ -898,17 +900,69 @@ window.RaskellField = function (room, game) {
     return visit.offer.filter(index => index !== visit.reply);
   }
 
+  const stories = document.createElement("button");
+  stories.type = "button";
+  stories.className = "clearing__stories";
+  const pageIcon = document.createElement("i");
+  pageIcon.className = "field-icon";
+  pageIcon.dataset.icon = "page";
+  pageIcon.setAttribute("aria-hidden", "true");
+  const closeStories = document.createElement("button");
+  closeStories.type = "button";
+  closeStories.textContent = T("Close");
+  closeStories.hidden = true;
+  visitCard.before(stories, closeStories);
+
+  // Rereading changes only the visible dialogue. The live offer and rewards stay intact.
+  this.closeStories = () => {
+    if (!state.visit || stories.getAttribute("aria-expanded") !== "true") return false;
+    paintVisit();
+    stories.focus();
+    return true;
+  };
+  closeStories.addEventListener("click", this.closeStories);
+  stories.addEventListener("click", () => {
+    if (!state.visit || game.busy() || this.closeStories()) return;
+    const { friend, reply, last } = state.visit;
+    const topics = friends[friend].topics;
+    stories.setAttribute("aria-expanded", "true");
+    visitCard.hidden = true;
+    closeStories.hidden = false;
+    replies.replaceChildren();
+    const choices = new Map();
+    function read(index) {
+      for (const [id, button] of choices) button.setAttribute("aria-pressed", String(index === id));
+      chat.querySelector(".clearing__dialogue").textContent = T(topics[index][1]);
+      linkTo(chat.querySelector("a"), topics[index][2]);
+      game.effect("page");
+    }
+    topics.forEach(([label], index) => {
+      if (!game.heardStory(friend, index)) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = T(label);
+      button.addEventListener("click", () => read(index));
+      choices.set(index, button);
+      replies.append(button);
+    });
+    const selected = choices.has(reply) ? reply : choices.has(last) ? last : choices.keys().next().value;
+    read(selected);
+    choices.get(selected).focus();
+  });
+
   function paintVisit() {
     const { friend, last, reply } = state.visit;
     const guest = friends[friend];
     const speaker = chat.querySelector("strong");
     speaker.replaceChildren(game.friendPortrait(friend), T(guest.name));
-    const progress = document.createElement("small");
     const heard = guest.topics.filter((_, index) => game.heardStory(friend, index)).length;
-    progress.textContent = heard + "/" + guest.topics.length;
-    progress.title = T("Stories heard");
-    progress.setAttribute("aria-label", progress.title + " " + progress.textContent);
-    speaker.append(progress);
+    const total = heard + "/" + guest.topics.length;
+    stories.disabled = !heard || state.visit.show === "menu";
+    stories.replaceChildren(pageIcon, total);
+    stories.title = T("Stories heard");
+    stories.setAttribute("aria-label", stories.title + " " + total);
+    stories.setAttribute("aria-expanded", "false");
+    closeStories.hidden = true;
     visitCard.hidden = !game.hasPostcard(friend);
     const greeting = friend === "mouse" && state.button === "carried"
       ? "This grass belt keeps slipping. I think my coat used to have a button here."
@@ -932,6 +986,7 @@ window.RaskellField = function (room, game) {
       foods.className = "clearing__picnic-foods";
       foods.setAttribute("role", "group");
       foods.setAttribute("aria-label", T("Choose a snack to put on the leaf."));
+      foods.addEventListener("keydown", event => navigateItems(event, foods));
       tray.append(foods);
       replies.append(tray);
       const snacks = Object.keys(tastes).filter(id => count(id));
@@ -998,6 +1053,17 @@ window.RaskellField = function (room, game) {
     game.farewell(spots.bush, state.postcard);
     drawField();
   }
+  // Holding Enter while opening the leaf must not share the newly focused snack.
+  replies.addEventListener("keydown", event => {
+    if (event.repeat && event.key === "Enter" && event.target.matches("button")) event.preventDefault();
+    if (!event.target.matches("button[aria-pressed]") || event.altKey || event.ctrlKey || event.metaKey) return;
+    const next = event.key === "ArrowRight" ? event.target.nextElementSibling :
+      event.key === "ArrowLeft" ? event.target.previousElementSibling : null;
+    if (!next) return;
+    event.preventDefault();
+    next.focus();
+    next.click();
+  });
   replies.addEventListener("click", event => {
     const button = event.target.closest("[data-reply]");
     const visit = state.visit;
@@ -1093,13 +1159,17 @@ window.RaskellField = function (room, game) {
   });
   // Use the rendered columns so rotation and filtering never leave an invisible target.
   pouch.addEventListener("keydown", event => {
-    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || !pouch.open) return;
+    if (!pouch.open) return;
     const fromSummary = event.target.matches("summary");
     if (fromSummary ? event.key !== "ArrowDown" : !slots.contains(event.target)) return;
-    const items = Array.from(slots.querySelectorAll("button:not([hidden])"));
+    navigateItems(event, slots, fromSummary);
+  });
+  function navigateItems(event, grid, fromSummary = false) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    const items = Array.from(grid.querySelectorAll("button:not([hidden])"));
     if (!items.length) return;
     const index = items.indexOf(event.target);
-    const columns = getComputedStyle(slots).gridTemplateColumns.split(" ").length;
+    const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
     let next;
     if (fromSummary) next = Math.max(0, items.findIndex(item => item.getAttribute("aria-pressed") === "true"));
     else if (event.key === "Home") next = 0;
@@ -1116,7 +1186,7 @@ window.RaskellField = function (room, game) {
     if (!items[next]) return;
     items[next].focus({ preventScroll: true });
     items[next].scrollIntoView({ block: "nearest" });
-  });
+  }
   slots.addEventListener("click", event => {
     const id = event.target.closest("[data-item]")?.dataset.item;
     if (!id || game.busy() || room.dataset.activity !== "care" || !count(id)) return;

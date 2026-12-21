@@ -1977,6 +1977,7 @@ document.addEventListener("DOMContentLoaded", () => {
       panel.querySelector("summary").focus();
     } else if (!map.hidden) closeMap();
     else if (!menu.hidden) closeMenu();
+    else if (room.dataset.activity === "visit" && field.closeStories()) return;
     else if (room.dataset.picnic === "leaf" && !travelling) room.querySelector('[data-reply="fold"]')?.click();
     else if (room.dataset.activity !== "care" && !travelling) back.click();
     else openMenu();

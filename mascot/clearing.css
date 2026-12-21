@@ -486,6 +486,8 @@ dialog.clearing {
 }
 /* The guest waits across the path. Both animals keep the field's native pixel size. */
 .clearing__room[data-chat] { height: 100dvh; grid-template-rows: auto minmax(0, 1fr) auto; }
+.clearing__room[data-chat] .clearing__scene { container-type: size; }
+.clearing__room[data-chat] .clearing__animal { width: min(var(--actor-size), 100cqh); }
 .clearing__room[data-chat] .clearing__messages { display: block; grid-column: 1; grid-row: 2; text-align: center; mask: none; }
 .clearing__room[data-chat] .clearing__messages p:not(:last-child) { display: none; }
 .clearing__room[data-chat] .clearing__message { max-width: none; min-height: 0; font: .85rem/1.2 var(--font-prose); }
@@ -522,9 +524,17 @@ dialog.clearing {
   background: #f2d9aa; border: 2px solid #89683f; color: #493721;
   box-shadow: inset 0 -.12em #d1af78;
 }
-.clearing__speaker strong small {
-  display: inline-block; vertical-align: middle; margin-inline-start: .5em; padding: .1em .3em;
-  font-size: .85em; color: #355340; background: #dde3bc; border: 1px solid #99aa7c;
+.clearing .clearing__speaker .clearing__stories {
+  display: inline-flex; align-items: center; gap: .2rem; min-height: 40px; margin-inline-end: auto;
+  padding: .15rem .4rem; color: #355340; background: #dde3bc; border: 1px solid #99aa7c;
+  text-decoration: none;
+}
+.clearing .clearing__speaker:has([aria-expanded="true"]) + .clearing__shared-snack { display: none; }
+.clearing__stories:disabled { cursor: default; }
+.clearing__stories:disabled i { display: none; }
+.clearing .clearing__stories:enabled:is(:hover, :focus-visible, [aria-expanded="true"]),
+.clearing .clearing__replies button[aria-pressed="true"] {
+  color: #fff6d6; background: #405743; box-shadow: inset 0 -3px #2b4332;
 }
 .clearing .clearing__replies [data-unheard] { background: #f7e6ae; box-shadow: inset 0 -.12em #c89c54; }
 .clearing__replies [data-unheard]::before {
@@ -549,8 +559,6 @@ dialog.clearing {
 @media (max-width: 29rem) {
   .clearing__room { --pad-start: max(.65rem, env(safe-area-inset-left)); --pad-end: max(.65rem, env(safe-area-inset-right)); }
   .clearing__room[data-chat] { --pad-bottom: max(.7rem, env(safe-area-inset-bottom)); }
-  .clearing__room[data-chat] .clearing__scene { container-type: size; }
-  .clearing__room[data-chat] .clearing__animal { width: min(var(--actor-size), 100cqh); }
   .clearing__room[data-chat] .clearing__dialogue { max-height: 23dvh; overflow-y: auto; }
   .clearing__replies:not(:has(.clearing__picnic-tray)) { max-height: 32dvh; overflow-y: auto; }
   .clearing__chat { padding: 0 var(--px); }
@@ -593,22 +601,24 @@ dialog.clearing {
   .clearing__room[data-chat] .clearing__menu-button { grid-row: 1 / span 2; }
 }
 
-/* Give the tray its own scroll area and keep both exit controls within reach. */
-@media (max-height: 33rem) and (min-aspect-ratio: 4/3) {
+/* Leave the path visible above the tray, with the exit controls outside the snack list. */
+@media (min-width: 42rem), (max-height: 33rem) and (min-aspect-ratio: 4/3) {
   .clearing__room[data-picnic="leaf"] .clearing__replies {
     display: grid; grid-template-columns: minmax(0, 1fr) min(24vw, 11rem); gap: 4px;
   }
+  .clearing__room[data-picnic="leaf"] .clearing__replies > button { grid-column: 2; padding: .1rem .35rem; }
+  .clearing__picnic-tray { grid-area: 1 / 1 / 3 / 2; }
+}
+@media (max-height: 33rem) and (min-aspect-ratio: 4/3) {
   .clearing__picnic-tray {
-    grid-area: 1 / 1 / 3 / 2; max-height: none; height: max(92px, 27dvh);
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+    max-height: none; height: max(92px, 27dvh);
   }
   .clearing__picnic-foods { max-height: none; }
   .clearing__room[data-picnic="leaf"] .clearing__chat { max-height: 59dvh; }
-  .clearing__room[data-picnic="leaf"] .clearing__replies > button { grid-column: 2; padding: .1rem .35rem; }
-}
-@media (max-height: 33rem) and (min-width: 46rem) {
-  .clearing__picnic-tray { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .clearing__picnic-tray:has(select:not([hidden])) { grid-template-columns: min(11.5rem, 36%) minmax(0, 1fr); gap: .25rem; }
-  .clearing .clearing__picnic-tray select { align-self: center; font-size: 1rem; }
+  .clearing__picnic-tray:has(select:not([hidden])) { grid-template-columns: min(11.5rem, 50%) minmax(0, 1fr); gap: .25rem; }
+  .clearing .clearing__picnic-tray select { align-self: center; font-size: 1rem; padding-inline: .1rem; }
+  .clearing .clearing__replies .clearing__picnic-foods button { padding: .15rem .25rem; font-size: 1.1rem; }
 }
 
 [data-icon="steam"] { --icon: 0.0%; --row: 50%; }
@@ -1124,7 +1134,7 @@ dialog.clearing {
 .clearing .clearing__visit-notes h5 { font-size: 1.2rem; margin-bottom: .2rem; }
 .clearing .clearing__visit-notes ul { display: flex; flex-wrap: wrap; gap: .25rem .8rem; list-style: none; margin: 0; padding: 0; }
 .clearing__visit-notes li { display: flex; align-items: center; gap: .22em; font: 400 1.15rem/1.1 var(--dialogue-type); }
-.clearing__speaker { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.clearing__speaker { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; }
 .clearing .clearing__speaker button {
   flex: none; padding: .25rem; border: 0; border-radius: 0; background: transparent; color: #405b43;
   font: 400 1.1rem/1.1 var(--dialogue-type); text-decoration: underline; text-underline-offset: .15em;
