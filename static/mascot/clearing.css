@@ -26,6 +26,7 @@ dialog.clearing {
 }
 .clearing::backdrop { background: #0b1412; }
 .clearing__room {
+  --path-fade: clamp(18px, 4vh, 40px);
   --pad-start: max(var(--gutter), env(safe-area-inset-left));
   --pad-end: max(var(--gutter), env(safe-area-inset-right));
   --pad-bottom: max(clamp(1rem, 5vh, 3.25rem), env(safe-area-inset-bottom));
@@ -126,6 +127,15 @@ dialog.clearing {
   display: flex; align-items: center; gap: .35em; padding-inline: .5rem; list-style: none;
   color: inherit; font: 400 1.25rem/1 var(--dialogue-type); text-shadow: 0 2px 2px #15221e;
 }
+.clearing .clearing__skip:not([hidden]) {
+  display: flex; gap: .35em; align-items: center; justify-content: center; min-height: 44px;
+  padding: 0 .25rem; border: 0; background: transparent; color: #ffe49c;
+  font: 400 1.2rem/1 var(--dialogue-type); text-shadow: 0 2px #15221e;
+}
+.clearing__skip::before {
+  content: ""; width: 12px; height: 12px; flex: none; background: currentColor;
+  clip-path: polygon(0 0, 50% 50%, 50% 0, 100% 50%, 50% 100%, 50% 50%, 0 100%);
+}
 .clearing__nearby summary::-webkit-details-marker { display: none; }
 .clearing__nearby summary::after {
   content: ""; width: .32em; height: .32em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
@@ -162,10 +172,17 @@ dialog.clearing {
 @media (hover: hover) {
   .clearing [data-gather]::after { content: " G"; margin-left: .5em; font-size: .85em; color: #f4d881; }
 }
+.clearing__shortcuts { display: flex; gap: 4px; }
+.clearing .clearing__shortcuts button {
+  flex: 1; min-width: 0; margin-top: 5px; padding: .25rem .15rem;
+  color: #34503c; border: 1px solid #97a17b; background: #f8f3da; font: inherit; font-size: 1.1rem;
+}
+.clearing .clearing__shortcuts [data-first-steps] { border-radius: 0; }
+.clearing .clearing__shortcuts button:focus-visible { outline-color: #38563f; outline-offset: -3px; }
 .clearing [data-put-away] { margin-bottom: 4px; flex: none; }
 .clearing [data-highlights]::before { content: ""; display: inline-block; width: .48em; height: .48em;
   transform: rotate(45deg); border: 2px solid currentColor; margin-right: .65em; }
-.clearing [data-highlights][aria-pressed="true"] { background: #405743; color: #fff4ca; }
+.clearing .clearing__shortcuts [data-highlights][aria-pressed="true"] { background: #405743; color: #fff4ca; }
 .clearing [data-highlights][aria-pressed="true"]::before { background: #ffdb71; }
 .clearing :is([data-local-guide], [data-highlights], [data-put-away]):focus-visible { outline-color: #38563f; outline-offset: -3px; }
 .clearing [data-nearby][data-ready]:not([hidden]) { background: #ffebb1; border-color: #c89c54; }
@@ -179,7 +196,7 @@ dialog.clearing {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(48rem, 100%);
     max-height: calc(100dvh - 5rem - env(safe-area-inset-bottom)); column-gap: 4px; font-size: 1.125rem;
   }
-  .clearing__local-head, [data-nearby-actions], .clearing [data-gather][hidden] + [data-highlights] { grid-column: 1 / -1; }
+  .clearing__local-head, [data-nearby-actions], .clearing [data-gather][hidden] + .clearing__shortcuts { grid-column: 1 / -1; }
   [data-nearby-actions] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .clearing .clearing__room[data-place] .clearing__nearby-list :is([data-nearby], [data-forage]) { grid-area: auto; padding: .14rem .3rem; }
   .clearing__nearby-list [data-forage] { order: 1; }
@@ -194,19 +211,18 @@ dialog.clearing {
   padding: 0; border: 0; border-radius: .5rem; background: none; transform-origin: bottom center; touch-action: none;
   transform: translateX(calc(var(--trail, 0) * var(--field-pixel)));
 }
-/* A small paw print on the path confirms where the invitation will take the tanuki. */
+/* The lower pickup lands seven sprite pixels below the actor box. Keep it above the footer fade. */
+.clearing__room[data-activity="care"] .clearing__scene {
+  --floor: calc(var(--path-fade) + var(--actor-size) * .16);
+}
 .clearing__trail-mark {
-  --u: clamp(2px, calc(var(--field-pixel) * .65), 4px);
+  --u: 2px;
   position: absolute; bottom: calc(var(--floor) + var(--field-pixel)); pointer-events: none;
   left: calc(50% + var(--goal) * var(--field-pixel)); translate: -50% 0;
-  width: calc(4 * var(--u)); height: calc(3 * var(--u)); background: #ffe49c;
-  border-radius: 45% 45% 30% 30%; filter: drop-shadow(0 1px 1px #372f21);
+  width: calc(12 * var(--u)); aspect-ratio: 1;
+  background: url("trail-paw.svg") center / contain no-repeat; image-rendering: pixelated;
 }
-.clearing__trail-mark::before {
-  content: ""; position: absolute; height: calc(2 * var(--u)); width: calc(1.5 * var(--u)); border-radius: 50%;
-  bottom: calc(100% + var(--u)); left: 31%; background: inherit;
-  box-shadow: calc(-2.3 * var(--u)) var(--u) #ffe49c, calc(2.3 * var(--u)) var(--u) #ffe49c;
-}
+@media (min-height: 720px) and (min-width: 640px) { .clearing__trail-mark { --u: 3px; } }
 .clearing__room:not([data-activity="care"]) .clearing__trail-mark,
 .clearing__scene[aria-busy] .clearing__trail-mark { display: none; }
 .clearing__animal:disabled { cursor: default; }
@@ -266,7 +282,7 @@ dialog.clearing {
 }
 .clearing__controls { display: contents; }
 .clearing__footer::before {
-  --fade: clamp(2rem, 6vmin, 3.5rem);
+  --fade: var(--path-fade);
   content: ""; position: absolute; z-index: -1;
   inset: calc(-1 * var(--fade)) calc(-1 * var(--pad-end)) calc(-1 * var(--pad-bottom)) calc(-1 * var(--pad-start));
   background: linear-gradient(to top, rgb(11 20 18 / .96), rgb(11 20 18 / .8) calc(100% - var(--fade)), transparent);
@@ -937,6 +953,30 @@ dialog.clearing {
 }
 .clearing .clearing__forecast button:is(:hover, :focus-visible) { background: #d0ddb6; }
 .clearing__almanac input[type="range"] { width: 100%; accent-color: #49634b; }
+/* First steps is optional. Its hints point to controls in the existing scene. */
+.clearing__steps { border-block: 2px solid var(--rule); padding-block: .25rem; }
+.clearing .clearing__steps summary {
+  cursor: pointer; min-height: 44px; box-sizing: border-box; padding-block: .55rem;
+  font: 400 1.35rem/1.1 var(--dialogue-type); color: #365137;
+}
+.clearing .clearing__steps p { font-size: 1.15rem; color: #5f5a48; }
+.clearing__steps > div { display: grid; gap: 5px; margin-block: .5rem; }
+.clearing .clearing__steps button {
+  display: grid; grid-template-columns: 2rem minmax(0, 1fr) 1rem; align-items: center; gap: .6rem;
+  padding: .45rem; text-align: left; color: var(--ink); font: inherit;
+  background: var(--slot); border: 1px solid var(--slot-edge); border-radius: 0;
+}
+.clearing__steps button small { display: block; margin-top: .2em; color: #565840; font-size: 1.1rem; }
+.clearing__steps .field-icon { width: 2rem; height: 2rem; }
+.clearing__steps button:enabled::after, .clearing__steps button[data-complete]::after {
+  content: ""; width: .42rem; height: .42rem; border: solid #436447; border-width: 2px 2px 0 0; transform: rotate(45deg);
+}
+.clearing .clearing__steps button[data-complete] { background: #dfe7ca; border-color: #a4b38d; opacity: 1; }
+.clearing__steps button[data-complete]::after { height: .82rem; border-width: 0 3px 3px 0; }
+.clearing .clearing__steps button:enabled:is(:hover, :focus-visible) { background: #ffedb6; }
+.clearing .clearing__room :is([data-nearby], [data-item], [data-forage])[data-guided] { background-color: #ffebb1; }
+.clearing .clearing__room [data-guided] { outline: 3px solid #95632b; outline-offset: -3px; box-shadow: inset 0 0 0 5px #ffe389; }
+.clearing .clearing__room .clearing__animal[data-guided] { outline: none; box-shadow: none; filter: drop-shadow(0 0 .5rem #ffe389); }
 .clearing__manual p { font-size: 1.25rem; line-height: 1.25; max-width: 42em; }
 
 @media (max-width: 42rem) {
