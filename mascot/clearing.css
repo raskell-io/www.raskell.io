@@ -169,6 +169,15 @@ dialog.clearing {
   inset-inline: 0; margin-inline: auto; width: min(27rem, 100%); overscroll-behavior: contain;
   max-height: min(32rem, calc(100dvh - 6rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
 }
+.clearing__route-note:not([hidden]) {
+  display: flex; align-items: center; gap: .5rem; grid-column: 1 / -1; margin-bottom: 5px;
+  padding-inline-start: .45rem; border-left: 3px solid #a64b2b; font-size: .93em; color: #59432b;
+}
+.clearing__route-note span { white-space: pre-line; }
+.clearing .clearing__route-note button {
+  flex: none; margin-inline-start: auto; border: 1px solid #97a17b; border-radius: 0;
+  background: #f8f3da; color: #34503c; font: inherit; padding: .2em .4em;
+}
 [data-nearby-actions] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 /* Keep pickups arriving at the bottom of an open list, clear of the action under a paw. */
 [data-nearby="fruit"] { grid-area: 4 / 1; }
@@ -815,6 +824,10 @@ dialog.clearing {
 .clearing .foldout__mail:not([hidden]) {
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
   flex: none; padding-inline: .5rem; color: #64442c; background-color: #e8cf97;
+}
+.foldout__mail::after {
+  content: ""; width: .33em; height: .33em; border: solid currentColor;
+  border-width: 2px 2px 0 0; transform: rotate(45deg);
 }
 .clearing .footpath-mail:not([hidden]) {
   display: flex; align-items: center; gap: .5rem; margin-block: .25em; color: #804320; font-size: 1.1rem;

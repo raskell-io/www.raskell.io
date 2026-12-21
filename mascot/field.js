@@ -115,8 +115,32 @@ window.RaskellField = function (room, game) {
       showWait();
     }
   }
+  const routeNote = document.createElement("div");
+  routeNote.className = "clearing__route-note";
+  routeNote.hidden = true;
+  const instruction = document.createElement("span");
+  const weatherButton = document.createElement("button");
+  weatherButton.type = "button";
+  weatherButton.textContent = T("Almanac");
+  weatherButton.addEventListener("click", () => game.openWeather(nearbyTitle));
+  routeNote.append(instruction, weatherButton);
+  nearbyActions.before(routeNote);
+  function needsPotato(route) {
+    return state.place === "town" && !count("potato") &&
+      route?.needs.some(step => step.memory === "roast" && !step.done);
+  }
   function routeHint(route) {
-    if (!route) return null;
+    let show = false;
+    const hint = findHint(route, (text, weather = false) => {
+      if (instruction.textContent !== text) instruction.textContent = text;
+      weatherButton.hidden = !weather;
+      show = true;
+    });
+    routeNote.hidden = !show;
+    return hint;
+  }
+  function findHint(route, advise) {
+    if (!nearby.open || !route) return null;
     if (route.open) return "sign";
     const task = route.needs.find(step => !step.done && step.place === state.place);
     if (!task) {
@@ -125,13 +149,33 @@ window.RaskellField = function (room, game) {
       return !state.postcard && state.bushAt <= Date.now() ? "bush" : null;
     }
     // Point at an available ingredient before suggesting the landmark that uses it.
-    if (task.memory === "roast" && !count("potato")) return state.fruit === "potato" && ready("fruit") ? "fruit" : null;
-    if (task.memory === "ferry") {
-      if (state.ferry === "across") return "sign";
-      if (state.ferry !== "waiting" && !count("leaf") && !count("broad")) return ready("leaf") ? "leaf" : null;
+    if (needsPotato(route)) {
+      if (state.fruit && !ready("fruit")) return null;
+      if (!state.fruit) advise(T("A sweet potato will be the next find here."));
+      else if (state.fruit !== "potato") {
+        advise(hasSpace(state.fruit) ? T("Pick up {item} to make room for a sweet potato.").replace("{item}", T(names[state.fruit])) :
+          T("There is plenty in your pouch. Offer some to the tanuki."));
+      }
+      return ready("fruit") ? "fruit" : null;
     }
-    if (task.memory === "rainbow" && game.conditions().weather !== "Sunshower") return null;
-    if (task.memory === "glass" && game.conditions().weather === "Sunshower") return null;
+    if (task.memory === "ferry") {
+      if (state.ferry === "across") {
+        advise(T("Leave the lake and come back for the ant."));
+        return "sign";
+      }
+      if (state.ferry !== "waiting" && !count("leaf") && !count("broad")) {
+        advise(T("Bring a fallen leaf to the landing."));
+        return ready("leaf") ? "leaf" : null;
+      }
+    }
+    if (task.memory === "rainbow" || task.memory === "glass") {
+      const wantShower = task.memory === "rainbow";
+      if ((game.conditions().weather === "Sunshower") !== wantShower) {
+        const clue = T(wantShower ? "Check the tide pool during a sunshower." : "Look for sea glass after the sunshower.");
+        advise(clue + "\n" + game.shoreForecast(wantShower), true);
+        return null;
+      }
+    }
     return "landmark";
   }
   function updateNearby() {
@@ -731,6 +775,8 @@ window.RaskellField = function (room, game) {
   }
   function foodInSeason() {
     const { season, weather, dark } = game.conditions();
+    // A booked trip only affects the next spawn. Never replace a find already on the ground.
+    if (needsPotato(game.bookmarkedStop())) return "potato";
     const [first, second] = places[state.place].harvest;
     if (Math.random() < .28) return places[state.place].harvest.at(-1);
     if (state.place === "lake") return weather === "Light rain" || weather === "Sunshower" || Math.random() < .38 ? first : second;
