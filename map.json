@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-22T00:10:56+00:00",
+ "generated": "2026-12-22T00:14:28+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 804,
-  "links": 3857,
+  "nodes": 805,
+  "links": 3860,
   "kinds": {
    "article": 69,
-   "note": 120,
+   "note": 121,
    "talk": 1,
    "dataset": 2,
    "tag": 234,
@@ -24,12 +24,12 @@
    "hub": 6
   },
   "relations": {
-   "about": 2208,
+   "about": 2210,
    "broader": 351,
    "defined_in": 11,
    "first_used_in": 21,
    "part_of": 15,
-   "in_category": 26,
+   "in_category": 27,
    "portrays": 1,
    "mascot_of": 1,
    "links_to": 618,
@@ -926,6 +926,17 @@
    "minutes": 1,
    "markdown": "https://raskell.io/articles/hello-and-outlook.md",
    "degree": 4
+  },
+  {
+   "id": "a:/notes/wasabi-in-switzerland/",
+   "kind": "note",
+   "label": "Wasabi in Switzerland",
+   "url": "https://raskell.io/notes/wasabi-in-switzerland/",
+   "meta": "2026-12-22",
+   "description": "An unbuilt wasabi farm in the Swiss Jura, starting with a cold spring, a small growing trial, and a few restaurant kitchens.",
+   "date": "2026-12-22",
+   "markdown": "https://raskell.io/notes/wasabi-in-switzerland.md",
+   "degree": 3
   },
   {
    "id": "a:/notes/a-tea-house-composed-like-a-perfume/",
@@ -3194,11 +3205,11 @@
    "kind": "tag",
    "label": "Food",
    "url": "https://raskell.io/tags/food/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 2 pages",
    "description": "What people cook, eat, and drink, and what a dish carries with it: ingredients and technique, the place it comes from, and the rooms in which it is served.",
    "topic_kind": "concept",
-   "pages": 1,
-   "degree": 3
+   "pages": 2,
+   "degree": 4
   },
   {
    "id": "t:forecasting",
@@ -4548,11 +4559,11 @@
    "kind": "tag",
    "label": "Switzerland",
    "url": "https://raskell.io/tags/switzerland/",
-   "meta": "Concept · 5 pages",
+   "meta": "Concept · 6 pages",
    "description": "The country this site is written from: CERN in Geneva, Basel, Swiss innovation as measured and as lived, and Die Zukunft, the Swiss political party I founded.",
    "topic_kind": "concept",
-   "pages": 5,
-   "degree": 14
+   "pages": 6,
+   "degree": 15
   },
   {
    "id": "t:synthetic-biology",
@@ -4924,9 +4935,9 @@
    "kind": "category",
    "label": "Unbuilt",
    "url": "https://raskell.io/categories/unbuilt/",
-   "meta": "2 entries",
+   "meta": "3 entries",
    "description": "Things I designed and have not built: shops, places, and products worked out far enough to judge, with their story, what they offer, and what would probably go wrong. Some may be built one day; none has to be.",
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "p:archipelag-io",
@@ -12243,6 +12254,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/wasabi-in-switzerland/",
+   "target": "t:food",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/chad/",
    "target": "t:food",
    "rel": "about"
@@ -15823,6 +15839,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/wasabi-in-switzerland/",
+   "target": "t:switzerland",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-basel-school/",
    "target": "t:switzerland",
    "rel": "about"
@@ -16860,6 +16881,11 @@
   {
    "source": "a:/notes/goat-games/",
    "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/wasabi-in-switzerland/",
+   "target": "c:unbuilt",
    "rel": "in_category"
   },
   {

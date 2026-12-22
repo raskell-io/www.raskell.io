@@ -24,4 +24,5 @@ What people cook, eat, and drink, and what a dish carries with it: ingredients a
 
 ## Notes
 
+- [Wasabi in Switzerland](https://raskell.io/notes/wasabi-in-switzerland.md) (2026-12-22): An unbuilt wasabi farm in the Swiss Jura, starting with a cold spring, a small growing trial, and a few restaurant kitchens.
 - [Chad](https://raskell.io/notes/chad.md) (2026-12-20): A protein-focused sandwich bar that does not exist: meat, bread, and no sauce, in a white-tiled room with a workout bench and Chads on the wall.
