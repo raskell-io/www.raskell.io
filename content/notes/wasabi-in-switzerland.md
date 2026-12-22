@@ -1,8 +1,7 @@
 +++
 title = "Wasabi in Switzerland"
-date = 2026-12-20
+date = 2026-12-22
 description = "An unbuilt wasabi farm in the Swiss Jura, starting with a cold spring, a small growing trial, and a few restaurant kitchens."
-draft = true
 
 [taxonomies]
 tags = ["food", "switzerland"]
@@ -18,7 +17,7 @@ I first thought about growing wasabi while looking at citrus, chillies, and spec
 
 ## A spring in the Jura {#spring}
 
-I would look around Saint-Ursanne, Montmelon, Seleute, and Ocourt, starting with a shaded slope and a spring that still runs cold in August. The idea is to lease a small plot with access to that water, somewhere in the range of 500–2,000 square metres. I would start by asking the Clos du Doubs commune and local farmers about possible sites. The lease size is a search brief for the site. The plants would take up a much smaller patch.
+I would look around Saint-Ursanne, Montmelon, Seleute, and Ocourt, starting with a shaded slope and a spring that still runs cold in August. The idea is to lease a small plot with access to that water, somewhere in the range of 500 to 2,000 square metres. I would start by asking the Clos du Doubs commune and local farmers about possible sites. The lease size is a search brief for the site. The plants would take up a much smaller patch.
 
 The design borrows from *sawa*, the Japanese method that grows wasabi in shallow running water. I picture a few stepped gravel beds, fed by gravity, with enough shade for summer and protection against hard frost. Before laying gravel, I would measure the spring's flow and temperature through the dry part of summer and check whether the site can use and discharge the water. [Washington State University Extension](https://wpcdn.web.wsu.edu/extension/uploads/sites/25/PNW605.pdf)
 
@@ -26,7 +25,7 @@ There is a Swiss precedent. In 2020, *GaultMillau* reported that vegetable growe
 
 ## The first hundred plants {#trial}
 
-The first trial would be 50–100 plants on roughly 15–30 square metres. I would compare a few cultivars, such as Daruma, Mazuma, and Midori, if I could source them, and give the trial about two years. I would record water temperature and flow, plant losses, and how many stems reach a size worth harvesting. At the end I would grate them side by side and see what survived well enough to be worth growing again.
+The first trial would be 50 to 100 plants on roughly 15 to 30 square metres. I would compare a few cultivars, such as Daruma, Mazuma, and Midori, if I could source them, and give the trial about two years. I would record water temperature and flow, plant losses, and how many stems reach a size worth harvesting. At the end I would grate them side by side and see what survived well enough to be worth growing again.
 
 <figure>
 <a href="/images/unbuilt/wasabi-plan.svg"><img src="/images/unbuilt/wasabi-plan.svg" alt="Plan of three beds, each six metres by one metre with two rows of twelve plants. A basin sits uphill and a path runs beside the beds." width="900" height="768" loading="lazy"></a>
