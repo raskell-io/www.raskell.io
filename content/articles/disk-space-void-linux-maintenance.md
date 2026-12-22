@@ -1,8 +1,8 @@
 +++
-title = "Disk space maintenance on Void Linux"
+title = "Freeing disk space on Void Linux: cache, orphans, kernels"
 date = 2024-05-01
-updated = 2026-03-08
-description = "Cleaning old kernels, pruning xbps package cache, and reclaiming disk space on Void Linux without breaking your system."
+updated = 2026-12-22
+description = "Three commands took my Void Linux root partition from 85 to 33 percent full: xbps-remove -O for the cache, -o for orphans, and vkpurge for old kernels."
 
 [taxonomies]
 tags = ["operating-systems", "linux"]
@@ -19,11 +19,21 @@ in_short = [
 ]
 +++
 
+If your Void Linux root partition is filling up, three commands usually fix it:
+
+```bash
+# xbps-remove -yO     # remove outdated packages from the cache
+# xbps-remove -yo     # remove orphaned dependencies
+# vkpurge rm all      # remove old kernels (never the running one)
+```
+
+Together they took my root partition from 85 percent full to 33 percent. The rest of this page explains what each one does and when to be careful.
+
 ## Monday morning surprise
 
-As I spent most time doing stuff with my computer rather than configuring my beloved Linux distribution, Void Linux (the same machine that runs the OpenBSD guests from [my OpenBSD journey](/articles/my-openbsd-journey-getting-it-virtualized-with-libvirt-1/)), I have developed the tendency to not really bother about Void at all until something crucial becomes unusable. After almost two years of having switched from Arch to Void, I have actually never encountered any major problem and felt I had made the right decision.
+I spend most of my time doing things with my computer rather than configuring my Linux distribution, Void Linux (the same machine that runs the OpenBSD guests from [my OpenBSD journey](/articles/my-openbsd-journey-getting-it-virtualized-with-libvirt-1/)). So I tend not to think about Void at all until something stops working. Almost two years after switching from Arch to Void, I had not run into a single major problem and felt I had made the right decision.
 
-I checked my disk usage out of curiosity if the 250GB solid-state disk would be enough. And there came the surprise:
+Out of curiosity I checked whether the 250 GB solid-state disk would be enough, and there came the surprise:
 
 ```bash
 $ df -H
@@ -39,21 +49,19 @@ cgroup          8.4G     0  8.4G   0% /sys/fs/cgroup
 tmpfs           8.4G   25k  8.4G   1% /tmp
 ```
 
-My root partition was full, way too full in my opinion. Did I miss something? Is Void not what I was looking for after all? I don't enjoy baby sitting my OS _du jour_.
+The root partition was far fuller than it had any reason to be. Had I missed something? Was Void not what I was looking for after all? I do not enjoy babysitting my operating system.
 
-## The painless solution
+## The fix
 
-After a quick Brave search, I ended up finding what I was looking for. Some kind fellow software engineer from China didn't shy away to make a blog post about his journey when he faced the very same problem. Out of annoyance of having to deal with that, I copy-pasted as quickly as possible, not minding what kind of side-effects I might run into, these three commands.
+A quick search led me to a blog post by a fellow engineer in China who had faced the same problem and written up the solution. I was annoyed enough to copy the three commands without much thought about side effects. Looking back, all of it was in the man page of `xbps-remove`, and you should read what each command does before you run it.
 
 ### 1. Cleaning the package cache
-
-All the knowledge I was lacking was to be found with the man page of `xbps-remove`.
 
 ```bash
 # xbps-remove -yO
 ```
 
-The [man page](https://man.voidlinux.org/xbps-remove.1#O,) of `xbps-remove` tells us the `-O` parameter takes care of _cleaning the cache directory removing obsolete binary packages._ Obsolete binary packages? Good riddance! I was surprised this to learn that solely this step freed up almost half of my used root partition disk space.
+The [man page](https://man.voidlinux.org/xbps-remove.1) says that `-O` *"cleans cache directory removing outdated binary packages."* Every update leaves the previous version of each package in the cache, and nothing removes it unless you ask. This step alone freed almost half of the used space on my root partition. Given twice, as `-OO`, it also removes cached packages that are not installed at all.
 
 ### 2. Removing orphaned packages
 
@@ -61,21 +69,27 @@ The [man page](https://man.voidlinux.org/xbps-remove.1#O,) of `xbps-remove` tell
 # xbps-remove -yo
 ```
 
-Here the same [man page](https://man.voidlinux.org/xbps-remove.1#o,) tells us that the `-o` parameter takes care of _removing installed package orphans that were installed automatically (as dependencies) and are not currently dependencies of any installed package._ As before, good riddance!
+The same [man page](https://man.voidlinux.org/xbps-remove.1) says that `-o` *"removes installed package orphans that were installed automatically (as dependencies) and are not currently dependencies of any installed package."* These are libraries that something you uninstalled once needed. The `-y` in both commands answers yes to every question, so leave it out the first time if you want to see the list before anything is removed.
 
-### 3. Purging old, unused kernels 
+### 3. Purging old kernels
 
-This one is interesting. While I knew about the circumstance that the people behind Void had developed their own package management ecosystem, I hadn't fully realized there were other utilities that came along with the upstream Void installation which were there for me to manage my beloved OS. So, apparently, one of these is a [shell script](https://github.com/void-linux/void-packages/blob/master/srcpkgs/base-files/files/vkpurge) name `vkpurge`, I must assume as a short name for `Void's Kernel purging` tool. I like this type of naming heavily implying its functionality.
+Void ships its own small tools next to the package manager, and one of them is `vkpurge`, a [shell script](https://github.com/void-linux/void-packages/blob/master/srcpkgs/base-files/files/vkpurge) that removes old kernels. Kernel updates install the new version beside the old ones, and each one keeps its modules under `/usr/lib/modules`, which adds up.
+
+See first what it would remove:
+
+```bash
+# vkpurge list
+```
+
+The list never contains the kernel you are running, nor a kernel that an installed package still owns. Then remove them:
 
 ```bash
 # vkpurge rm all
 ```
 
-It performed as expected. Old kernel files (and modules?) were indeed purged and freed up even more disk space. I should add that this step is optional as it is always useful to have some old kernels at hand when things hit the fan (which for me, they haven't in a very, very long time).
+It deletes each listed kernel with its configuration, its System.map, and its modules, and it runs the kernel hooks in `/etc/kernel.d`, which on most systems update the boot loader. This step is optional: an older kernel to fall back on is useful when an update goes wrong. You can also remove one version at a time with `vkpurge rm <version>`.
 
 ## Result
-
-I couldn't be happier.
 
 ```bash
 $ df -H
@@ -85,11 +99,11 @@ Filesystem      Size  Used Avail Use% Mounted on
 ...
 ```
 
-## Renewal of faith
+From 117 GB used to 45 GB, without breaking anything.
 
-Overall, why am I even writing this if some other fellow engineer already figured this out? Simply, because I would therefore be able to explain why I have enjoyed my journey with Void as my go-to Linux distribution. It keeps things simple. Some well-documented utilities. As simple that a simple Brave search suffices to find the answer to my problems.
+## Why I still like Void
 
-This very aspect of Void is worthwhile highlighing. I remember more arcane Linux distributions that had me in their grip in figuring things out. Many Googles searches were necessary and even more trial and errors attempts to get simple things fixed.
+Why write this up if another engineer already had? Because it shows what I enjoy about Void as my everyday distribution. It keeps things simple: a few well-documented tools, and a problem like this one is solved with a single search and a man page. I remember distributions that took many searches and much more trial and error to fix simple things.
 
 Now back to my Monday morning.
 
@@ -101,6 +115,4 @@ Now back to my Monday morning.
 - [vkpurge source](https://github.com/void-linux/void-packages/blob/master/srcpkgs/base-files/files/vkpurge) - Shell script for purging old kernels on Void Linux
 - [Void Linux FAQ](https://docs.voidlinux.org/about/faq.html) - Common questions about running and maintaining Void
 
----
-
-[^1]: Painting in header image is "Seaside" by Aleksandr Deyneka
+The painting in the header image is *Seaside* by Aleksandr Deyneka.

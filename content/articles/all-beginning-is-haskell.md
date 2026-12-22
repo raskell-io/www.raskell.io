@@ -1,8 +1,8 @@
 +++
-title = "All beginning is Haskell"
+title = "All beginning is Haskell: what the language teaches you"
 date = 2023-03-06
-updated = 2026-03-09
-description = "How Haskell shaped the way I think about building systems, and why I am still building Haskell tooling years after writing my first monad."
+updated = 2026-12-22
+description = "Haskell is a purely functional language built on lambda calculus and type theory. What it teaches: types as design, explicit effects, programs as pipelines."
 
 [taxonomies]
 tags = ["programming-languages", "haskell", "developer-tooling", "compilers", "type-systems"]
@@ -24,15 +24,19 @@ This site is called raskell.io. That is not an accident.
 
 I started learning Haskell because I liked mathematics and someone told me there was a programming language built on top of it. Not "inspired by" in the loose way that every language claims some mathematical foundation. Actually built on lambda calculus, category theory, and type theory, in a way where the math is not decoration but structure.
 
-What I did not expect was how thoroughly it would rewire the way I think about building software. Not because Haskell is the best language for every task. It is not, and I write far more Rust than Haskell these days. But because Haskell teaches you to think about programs in a way that makes you better at everything else.
+What I did not expect was how thoroughly it would rewire the way I think about building software. Haskell is not the best language for every task, and I write far more Rust than Haskell these days. What it gave me is a way of thinking about programs that improves everything else I write.
+
+## What Haskell is
+
+Haskell is a general-purpose programming language that is purely functional, statically typed, and lazy. Purely functional means that a function always returns the same result for the same input and changes nothing else, so values are immutable. Statically typed means that every expression has a type the compiler checks before the program runs, and type inference means you rarely have to write those types out yourself. Lazy means that a value is computed only when something needs it. The language is named after the logician Haskell Curry, its main implementation is the Glasgow Haskell Compiler (GHC), and it pioneered type classes and input and output through monads, ideas that other languages have since borrowed.
 
 ## What Haskell actually teaches you
 
-Most introductions to Haskell talk about pure functions, immutability, and monads. They are not wrong, but they miss the point. The point is not any single feature. It is how those features combine into a way of thinking about programs as compositions of well-typed transformations.
+Each of those features is useful on its own, but what changed my thinking is how they combine: a program becomes a composition of well-typed transformations.
 
 In an imperative language, you think about sequences of steps. Do this, then that, then check a condition, then loop. The program is a recipe. In Haskell, you think about transformations. What goes in, what comes out, what shape does the data have at each stage. The program is a pipeline.
 
-This sounds abstract until you see it in practice. Suppose you need to process a list of user records: filter out inactive users, extract their email addresses, and normalize them to lowercase.
+An example makes this concrete. Suppose you need to process a list of user records: filter out inactive users, extract their email addresses, and normalize them to lowercase.
 
 In an imperative style, you write a loop with conditions and mutations. In Haskell:
 
@@ -41,13 +45,13 @@ activeEmails :: [User] -> [Email]
 activeEmails = map (normalize . email) . filter isActive
 ```
 
-One line. Read it right to left: filter active users, then map over the result, extracting and normalizing emails. The type signature tells you what goes in (`[User]`) and what comes out (`[Email]`). No mutation. No intermediate variables. No place for off-by-one errors or null pointer exceptions.
+Read it from right to left: filter active users, then map over the result, extracting and normalizing emails. The type signature tells you what goes in (`[User]`) and what comes out (`[Email]`). There is no mutation and no intermediate variable, so there is nowhere for an off-by-one error or a null pointer to hide.
 
 The type signature is not just documentation. It is a contract enforced by the compiler. If `isActive` expects a `User` and you pass it a `String`, the program will not compile. If `normalize` returns an `Email` but you try to use it as a `String`, the program will not compile. The compiler is your first reviewer, and it is tireless.
 
 ## Types as design tools
 
-The deeper lesson is that types are not just error catchers. They are design tools.
+Types do more than catch errors: they are design tools.
 
 When I design a system in Haskell, I start with the types. What are the entities? What are the relationships? What transformations are valid? The type system forces you to be precise about these questions before you write any logic. This precision surfaces design problems early, when they are cheap to fix.
 
@@ -80,7 +84,7 @@ lookupUser uid = do
 
 The `IO` monad here sequences database operations. The `Maybe` handles the case where no user is found. The types tell you both things at a glance: this function does I/O and might not return a result.
 
-The point of monads is not that they are clever. The point is that they make effects explicit and composable. In most languages, a function can do I/O, throw exceptions, mutate global state, or launch missiles, and you cannot tell from its signature. In Haskell, the type signature tells you exactly what effects a function can have. `Int -> Int` is pure. `Int -> IO Int` does I/O. `Int -> Maybe Int` can fail. The information is right there, enforced by the compiler.
+What makes monads useful is that they make effects explicit and composable. In most languages, a function can do I/O, throw exceptions, mutate global state, or launch missiles, and you cannot tell from its signature. In Haskell, the type signature tells you exactly what effects a function can have. `Int -> Int` is pure. `Int -> IO Int` does I/O. `Int -> Maybe Int` can fail. The information is right there, enforced by the compiler.
 
 This discipline, making effects explicit, changed how I design APIs even in languages that do not enforce it. When I write a Rust function that returns `Result<T, E>`, I am using the same pattern: making failure explicit in the type rather than hiding it behind an exception. Rust learned this from Haskell, and so did I.
 
@@ -88,7 +92,7 @@ This discipline, making effects explicit, changed how I design APIs even in lang
 
 If Haskell taught me so much, why do I mostly write Rust?
 
-The honest answer: Haskell's ecosystem has gaps. The language itself is excellent. GHC is one of the most sophisticated compilers ever built. The type system is unmatched in its expressiveness among production languages. But the surrounding infrastructure, the package management, the build tooling, the deployment story, has not kept pace.
+Because Haskell's ecosystem has gaps. The language itself is excellent. GHC is one of the most sophisticated compilers ever built. The type system is unmatched in its expressiveness among production languages. But the surrounding infrastructure, the package management, the build tooling, the deployment story, has not kept pace.
 
 Dependency management in Haskell is fragmented. Cabal and Stack coexist with overlapping but incompatible approaches. Build times are long. Cross-compilation is painful. Setting up a Haskell development environment from scratch still involves more friction than it should in 2026.
 
@@ -122,6 +126,7 @@ All beginning is Haskell. The rest is implementation.
 
 ### Learning Haskell
 - [Haskell Language](https://www.haskell.org/) - Official site with documentation and community links
+- [Haskell (programming language)](https://en.wikipedia.org/wiki/Haskell) - Wikipedia's overview of the language, its history, and its features
 - [Learn You a Haskell for Great Good!](https://learnyouahaskell.com/) - Approachable illustrated introduction
 - [Real World Haskell](https://book.realworldhaskell.org/) - Practical Haskell for production use
 - [Haskell Wiki](https://wiki.haskell.org/) - Community-maintained reference and tutorials
