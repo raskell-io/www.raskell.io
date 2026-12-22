@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-21T13:49:01+00:00",
+ "generated": "2026-12-22T00:10:56+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
@@ -14,7 +14,7 @@
   "photo": 19,
   "radar": 38,
   "topic": 234,
-  "link": 1487
+  "link": 1486
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -1174,9 +1174,9 @@
   },
   {
    "kind": "article",
-   "title": "Disk space maintenance on Void Linux",
+   "title": "Freeing disk space on Void Linux: cache, orphans, kernels",
    "url": "https://raskell.io/articles/disk-space-void-linux-maintenance/",
-   "description": "Cleaning old kernels, pruning xbps package cache, and reclaiming disk space on Void Linux without breaking your system.",
+   "description": "Three commands took my Void Linux root partition from 85 to 33 percent full: xbps-remove -O for the cache, -o for orphans, and vkpurge for old kernels.",
    "date": "2024-05-01",
    "topics": [
     "operating-systems",
@@ -1186,9 +1186,9 @@
   },
   {
    "kind": "article",
-   "title": "All beginning is Haskell",
+   "title": "All beginning is Haskell: what the language teaches you",
    "url": "https://raskell.io/articles/all-beginning-is-haskell/",
-   "description": "How Haskell shaped the way I think about building systems, and why I am still building Haskell tooling years after writing my first monad.",
+   "description": "Haskell is a purely functional language built on lambda calculus and type theory. What it teaches: types as design, explicit effects, programs as pipelines.",
    "date": "2023-03-06",
    "topics": [
     "programming-languages",
@@ -8427,7 +8427,7 @@
      "url": "https://raskell.io/articles/mise-ate-my-makefile/"
     },
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     },
     {
@@ -8697,7 +8697,7 @@
      "url": "https://raskell.io/articles/mise-ate-my-makefile/"
     },
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -8975,7 +8975,7 @@
      "url": "https://raskell.io/articles/mise-ate-my-makefile/"
     },
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -9038,7 +9038,7 @@
    "reference": true,
    "cited_in": [
     {
-     "title": "Disk space maintenance on Void Linux",
+     "title": "Freeing disk space on Void Linux: cache, orphans, kernels",
      "url": "https://raskell.io/articles/disk-space-void-linux-maintenance/"
     },
     {
@@ -9976,7 +9976,7 @@
      "url": "https://raskell.io/articles/almost-irrelevant/"
     },
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -10091,7 +10091,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "Disk space maintenance on Void Linux",
+     "title": "Freeing disk space on Void Linux: cache, orphans, kernels",
      "url": "https://raskell.io/articles/disk-space-void-linux-maintenance/"
     },
     {
@@ -10639,7 +10639,7 @@
      "url": "https://raskell.io/articles/mise-ate-my-makefile/"
     },
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -11485,7 +11485,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     },
     {
@@ -13711,7 +13711,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -15674,7 +15674,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -15921,7 +15921,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "Disk space maintenance on Void Linux",
+     "title": "Freeing disk space on Void Linux: cache, orphans, kernels",
      "url": "https://raskell.io/articles/disk-space-void-linux-maintenance/"
     }
    ]
@@ -18216,13 +18216,26 @@
   },
   {
    "kind": "link",
+   "title": "Haskell (programming language)",
+   "url": "https://en.wikipedia.org/wiki/Haskell",
+   "domain": "en.wikipedia.org",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "All beginning is Haskell: what the language teaches you",
+     "url": "https://raskell.io/articles/all-beginning-is-haskell/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Haskell Curry",
    "url": "https://en.wikipedia.org/wiki/Haskell_Curry",
    "domain": "en.wikipedia.org",
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -18287,7 +18300,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -18677,7 +18690,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -21979,7 +21992,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "Disk space maintenance on Void Linux",
+     "title": "Freeing disk space on Void Linux: cache, orphans, kernels",
      "url": "https://raskell.io/articles/disk-space-void-linux-maintenance/"
     }
    ]
@@ -22369,7 +22382,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -22902,7 +22915,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -23136,33 +23149,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "Disk space maintenance on Void Linux",
-     "url": "https://raskell.io/articles/disk-space-void-linux-maintenance/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "man page",
-   "url": "https://man.voidlinux.org/xbps-remove.1#O,",
-   "domain": "man.voidlinux.org",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "Disk space maintenance on Void Linux",
-     "url": "https://raskell.io/articles/disk-space-void-linux-maintenance/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "man page",
-   "url": "https://man.voidlinux.org/xbps-remove.1#o,",
-   "domain": "man.voidlinux.org",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "Disk space maintenance on Void Linux",
+     "title": "Freeing disk space on Void Linux: cache, orphans, kernels",
      "url": "https://raskell.io/articles/disk-space-void-linux-maintenance/"
     }
    ]
@@ -25606,7 +25593,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -25619,7 +25606,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -25632,7 +25619,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -25645,7 +25632,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -27231,7 +27218,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]
@@ -27244,7 +27231,7 @@
    "reference": false,
    "cited_in": [
     {
-     "title": "All beginning is Haskell",
+     "title": "All beginning is Haskell: what the language teaches you",
      "url": "https://raskell.io/articles/all-beginning-is-haskell/"
     }
    ]

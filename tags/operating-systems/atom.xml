@@ -5,7 +5,7 @@
     <link rel="self" type="application/atom+xml" href="https://raskell.io/tags/operating-systems/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://raskell.io"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-04-19T00:00:00+00:00</updated>
+    <updated>2026-12-22T00:00:00+00:00</updated>
     <id>https://raskell.io/tags/operating-systems/atom.xml</id>
     <entry xml:lang="en">
         <title>What Comes After the Last Programming Language</title>
@@ -163,9 +163,9 @@ unambiguous      by types          execution         inference&lt;&#x2F;code&gt;
         
     </entry>
     <entry xml:lang="en">
-        <title>Disk space maintenance on Void Linux</title>
+        <title>Freeing disk space on Void Linux: cache, orphans, kernels</title>
         <published>2024-05-01T00:00:00+00:00</published>
-        <updated>2026-03-08T00:00:00+00:00</updated>
+        <updated>2026-12-22T00:00:00+00:00</updated>
         
         <author>
           <name>
@@ -178,9 +178,14 @@ unambiguous      by types          execution         inference&lt;&#x2F;code&gt;
         <link rel="alternate" type="text/html" href="https://raskell.io/articles/disk-space-void-linux-maintenance/"/>
         <id>https://raskell.io/articles/disk-space-void-linux-maintenance/</id>
         
-        <content type="html" xml:base="https://raskell.io/articles/disk-space-void-linux-maintenance/">&lt;h2 id=&quot;monday-morning-surprise&quot;&gt;Monday morning surprise&lt;&#x2F;h2&gt;
-&lt;p&gt;As I spent most time doing stuff with my computer rather than configuring my beloved Linux distribution, Void Linux (the same machine that runs the OpenBSD guests from &lt;a href=&quot;&#x2F;articles&#x2F;my-openbsd-journey-getting-it-virtualized-with-libvirt-1&#x2F;&quot;&gt;my OpenBSD journey&lt;&#x2F;a&gt;), I have developed the tendency to not really bother about Void at all until something crucial becomes unusable. After almost two years of having switched from Arch to Void, I have actually never encountered any major problem and felt I had made the right decision.&lt;&#x2F;p&gt;
-&lt;p&gt;I checked my disk usage out of curiosity if the 250GB solid-state disk would be enough. And there came the surprise:&lt;&#x2F;p&gt;
+        <content type="html" xml:base="https://raskell.io/articles/disk-space-void-linux-maintenance/">&lt;p&gt;If your Void Linux root partition is filling up, three commands usually fix it:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;# xbps-remove -yO     # remove outdated packages from the cache&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;# xbps-remove -yo     # remove orphaned dependencies&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;# vkpurge rm all      # remove old kernels (never the running one)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Together they took my root partition from 85 percent full to 33 percent. The rest of this page explains what each one does and when to be careful.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;monday-morning-surprise&quot;&gt;Monday morning surprise&lt;&#x2F;h2&gt;
+&lt;p&gt;I spend most of my time doing things with my computer rather than configuring my Linux distribution, Void Linux (the same machine that runs the OpenBSD guests from &lt;a href=&quot;&#x2F;articles&#x2F;my-openbsd-journey-getting-it-virtualized-with-libvirt-1&#x2F;&quot;&gt;my OpenBSD journey&lt;&#x2F;a&gt;). So I tend not to think about Void at all until something stops working. Almost two years after switching from Arch to Void, I had not run into a single major problem and felt I had made the right decision.&lt;&#x2F;p&gt;
+&lt;p&gt;Out of curiosity I checked whether the 250 GB solid-state disk would be enough, and there came the surprise:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;$&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt; df -H&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;Filesystem&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;      Size  Used Avail Use% Mounted on&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;devtmpfs&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;        8.4G&lt;&#x2F;span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;     0&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;  8.4G   0% &#x2F;dev&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
@@ -192,29 +197,31 @@ unambiguous      by types          execution         inference&lt;&#x2F;code&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;&#x2F;dev&#x2F;nvme0n1p4&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;  366G   34G  332G  10% &#x2F;home&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;&#x2F;dev&#x2F;nvme0n1p1&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;  536M  152k  536M   1% &#x2F;boot&#x2F;efi&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;tmpfs&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;           8.4G   25k  8.4G   1% &#x2F;tmp&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;My root partition was full, way too full in my opinion. Did I miss something? Is Void not what I was looking for after all? I don’t enjoy baby sitting my OS &lt;em&gt;du jour&lt;&#x2F;em&gt;.&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;the-painless-solution&quot;&gt;The painless solution&lt;&#x2F;h2&gt;
-&lt;p&gt;After a quick Brave search, I ended up finding what I was looking for. Some kind fellow software engineer from China didn’t shy away to make a blog post about his journey when he faced the very same problem. Out of annoyance of having to deal with that, I copy-pasted as quickly as possible, not minding what kind of side-effects I might run into, these three commands.&lt;&#x2F;p&gt;
+&lt;p&gt;The root partition was far fuller than it had any reason to be. Had I missed something? Was Void not what I was looking for after all? I do not enjoy babysitting my operating system.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-fix&quot;&gt;The fix&lt;&#x2F;h2&gt;
+&lt;p&gt;A quick search led me to a blog post by a fellow engineer in China who had faced the same problem and written up the solution. I was annoyed enough to copy the three commands without much thought about side effects. Looking back, all of it was in the man page of &lt;code&gt;xbps-remove&lt;&#x2F;code&gt;, and you should read what each command does before you run it.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;1-cleaning-the-package-cache&quot;&gt;1. Cleaning the package cache&lt;&#x2F;h3&gt;
-&lt;p&gt;All the knowledge I was lacking was to be found with the man page of &lt;code&gt;xbps-remove&lt;&#x2F;code&gt;.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;# xbps-remove -yO&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;The &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;man.voidlinux.org&#x2F;xbps-remove.1#O,&quot;&gt;man page&lt;&#x2F;a&gt; of &lt;code&gt;xbps-remove&lt;&#x2F;code&gt; tells us the &lt;code&gt;-O&lt;&#x2F;code&gt; parameter takes care of &lt;em&gt;cleaning the cache directory removing obsolete binary packages.&lt;&#x2F;em&gt; Obsolete binary packages? Good riddance! I was surprised this to learn that solely this step freed up almost half of my used root partition disk space.&lt;&#x2F;p&gt;
+&lt;p&gt;The &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;man.voidlinux.org&#x2F;xbps-remove.1&quot;&gt;man page&lt;&#x2F;a&gt; says that &lt;code&gt;-O&lt;&#x2F;code&gt; &lt;em&gt;“cleans cache directory removing outdated binary packages.”&lt;&#x2F;em&gt; Every update leaves the previous version of each package in the cache, and nothing removes it unless you ask. This step alone freed almost half of the used space on my root partition. Given twice, as &lt;code&gt;-OO&lt;&#x2F;code&gt;, it also removes cached packages that are not installed at all.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;2-removing-orphaned-packages&quot;&gt;2. Removing orphaned packages&lt;&#x2F;h3&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;# xbps-remove -yo&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;Here the same &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;man.voidlinux.org&#x2F;xbps-remove.1#o,&quot;&gt;man page&lt;&#x2F;a&gt; tells us that the &lt;code&gt;-o&lt;&#x2F;code&gt; parameter takes care of &lt;em&gt;removing installed package orphans that were installed automatically (as dependencies) and are not currently dependencies of any installed package.&lt;&#x2F;em&gt; As before, good riddance!&lt;&#x2F;p&gt;
-&lt;h3 id=&quot;3-purging-old-unused-kernels&quot;&gt;3. Purging old, unused kernels&lt;&#x2F;h3&gt;
-&lt;p&gt;This one is interesting. While I knew about the circumstance that the people behind Void had developed their own package management ecosystem, I hadn’t fully realized there were other utilities that came along with the upstream Void installation which were there for me to manage my beloved OS. So, apparently, one of these is a &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;void-linux&#x2F;void-packages&#x2F;blob&#x2F;master&#x2F;srcpkgs&#x2F;base-files&#x2F;files&#x2F;vkpurge&quot;&gt;shell script&lt;&#x2F;a&gt; name &lt;code&gt;vkpurge&lt;&#x2F;code&gt;, I must assume as a short name for &lt;code&gt;Void&#x27;s Kernel purging&lt;&#x2F;code&gt; tool. I like this type of naming heavily implying its functionality.&lt;&#x2F;p&gt;
+&lt;p&gt;The same &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;man.voidlinux.org&#x2F;xbps-remove.1&quot;&gt;man page&lt;&#x2F;a&gt; says that &lt;code&gt;-o&lt;&#x2F;code&gt; &lt;em&gt;“removes installed package orphans that were installed automatically (as dependencies) and are not currently dependencies of any installed package.”&lt;&#x2F;em&gt; These are libraries that something you uninstalled once needed. The &lt;code&gt;-y&lt;&#x2F;code&gt; in both commands answers yes to every question, so leave it out the first time if you want to see the list before anything is removed.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;3-purging-old-kernels&quot;&gt;3. Purging old kernels&lt;&#x2F;h3&gt;
+&lt;p&gt;Void ships its own small tools next to the package manager, and one of them is &lt;code&gt;vkpurge&lt;&#x2F;code&gt;, a &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;void-linux&#x2F;void-packages&#x2F;blob&#x2F;master&#x2F;srcpkgs&#x2F;base-files&#x2F;files&#x2F;vkpurge&quot;&gt;shell script&lt;&#x2F;a&gt; that removes old kernels. Kernel updates install the new version beside the old ones, and each one keeps its modules under &lt;code&gt;&#x2F;usr&#x2F;lib&#x2F;modules&lt;&#x2F;code&gt;, which adds up.&lt;&#x2F;p&gt;
+&lt;p&gt;See first what it would remove:&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;# vkpurge list&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The list never contains the kernel you are running, nor a kernel that an installed package still owns. Then remove them:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #616E88;&quot;&gt;# vkpurge rm all&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;It performed as expected. Old kernel files (and modules?) were indeed purged and freed up even more disk space. I should add that this step is optional as it is always useful to have some old kernels at hand when things hit the fan (which for me, they haven’t in a very, very long time).&lt;&#x2F;p&gt;
+&lt;p&gt;It deletes each listed kernel with its configuration, its System.map, and its modules, and it runs the kernel hooks in &lt;code&gt;&#x2F;etc&#x2F;kernel.d&lt;&#x2F;code&gt;, which on most systems update the boot loader. This step is optional: an older kernel to fall back on is useful when an update goes wrong. You can also remove one version at a time with &lt;code&gt;vkpurge rm &amp;lt;version&amp;gt;&lt;&#x2F;code&gt;.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;result&quot;&gt;Result&lt;&#x2F;h2&gt;
-&lt;p&gt;I couldn’t be happier.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;$&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt; df -H&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;Filesystem&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;      Size  Used Avail Use% Mounted on&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;...&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;&#x2F;dev&#x2F;nvme0n1p3&lt;&#x2F;span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;  138G   45G   93G  33% &#x2F;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
-&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;...&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;&lt;h2 id=&quot;renewal-of-faith&quot;&gt;Renewal of faith&lt;&#x2F;h2&gt;
-&lt;p&gt;Overall, why am I even writing this if some other fellow engineer already figured this out? Simply, because I would therefore be able to explain why I have enjoyed my journey with Void as my go-to Linux distribution. It keeps things simple. Some well-documented utilities. As simple that a simple Brave search suffices to find the answer to my problems.&lt;&#x2F;p&gt;
-&lt;p&gt;This very aspect of Void is worthwhile highlighing. I remember more arcane Linux distributions that had me in their grip in figuring things out. Many Googles searches were necessary and even more trial and errors attempts to get simple things fixed.&lt;&#x2F;p&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;...&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;From 117 GB used to 45 GB, without breaking anything.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;why-i-still-like-void&quot;&gt;Why I still like Void&lt;&#x2F;h2&gt;
+&lt;p&gt;Why write this up if another engineer already had? Because it shows what I enjoy about Void as my everyday distribution. It keeps things simple: a few well-documented tools, and a problem like this one is solved with a single search and a man page. I remember distributions that took many searches and much more trial and error to fix simple things.&lt;&#x2F;p&gt;
 &lt;p&gt;Now back to my Monday morning.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;references-and-further-reading&quot;&gt;References and further reading&lt;&#x2F;h2&gt;
 &lt;ul&gt;
@@ -224,10 +231,7 @@ unambiguous      by types          execution         inference&lt;&#x2F;code&gt;
 &lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;void-linux&#x2F;void-packages&#x2F;blob&#x2F;master&#x2F;srcpkgs&#x2F;base-files&#x2F;files&#x2F;vkpurge&quot;&gt;vkpurge source&lt;&#x2F;a&gt; - Shell script for purging old kernels on Void Linux&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;docs.voidlinux.org&#x2F;about&#x2F;faq.html&quot;&gt;Void Linux FAQ&lt;&#x2F;a&gt; - Common questions about running and maintaining Void&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;hr &#x2F;&gt;
-&lt;div class=&quot;footnote-definition&quot; id=&quot;1&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;1&lt;&#x2F;sup&gt;
-&lt;p&gt;Painting in header image is “Seaside” by Aleksandr Deyneka&lt;&#x2F;p&gt;
-&lt;&#x2F;div&gt;
+&lt;p&gt;The painting in the header image is &lt;em&gt;Seaside&lt;&#x2F;em&gt; by Aleksandr Deyneka.&lt;&#x2F;p&gt;
 </content>
         
     </entry>
