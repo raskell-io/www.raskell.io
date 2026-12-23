@@ -24,6 +24,10 @@ Designs for a better society, imagined or attempted: colonies, planned economies
 - [Cyberparadism](https://raskell.io/tags/cyberparadism.md): What comes after cyberpunk when the future turns out well: a world in which technology made a paradise, a Garden of Eden rather than a sprawl.
 - [Solarpunk](https://raskell.io/tags/solarpunk.md): Speculative art and fiction centred on ecologically sustainable futures, and the look that goes with it: green cities, solar glass, and gardens on roofs.
 
+## Articles
+
+- [Stories Without an Enemy](https://raskell.io/articles/stories-without-an-enemy.md) (2026-12-23): I am tired of stories that are settled by killing. What I would rather read and play, from Le Guin and Anno to a game set in Sakai in 1580.
+
 ## Notes
 
 - [Shanshui Paradise](https://raskell.io/notes/shanshui-paradise.md) (2026-12-16): The look of several heroes on this site, named: a shan shui scroll in which calm white architecture sits beside the wild without replacing it.

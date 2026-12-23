@@ -24,6 +24,7 @@ Films I keep returning to, from Kurosawa and Kubrick to Villeneuve, and what the
 
 ## Articles
 
+- [Stories Without an Enemy](https://raskell.io/articles/stories-without-an-enemy.md) (2026-12-23): I am tired of stories that are settled by killing. What I would rather read and play, from Le Guin and Anno to a game set in Sakai in 1580.
 - [Lucky Every Time](https://raskell.io/articles/review-the-rise-and-fall-of-the-dinosaurs.md) (2026-12-06): Steve Brusatte's The Rise and Fall of the Dinosaurs is full of good science and good company, not always easy to follow, and leans on luck too often.
 
 ## Notes

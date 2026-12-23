@@ -1,0 +1,3 @@
+/* seijaku: the copy buttons of the copy shortcode. Loaded from a file, not inline: Zola 0.23 runs a page's
+   Markdown over component output, and its typographic quotes would break inline script. */
+(function(){document.querySelectorAll(".copyable__btn").forEach(function(b){if(b.dataset.bound||!navigator.clipboard){return}b.dataset.bound=1;var label=b.getAttribute("aria-label");b.addEventListener("click",function(){var v=b.dataset.copy.replace(/\s*\[at\]\s*/g,"@").replace(/\s*\[dot\]\s*/g,".");navigator.clipboard.writeText(v).then(function(){b.classList.add("is-done");b.setAttribute("aria-label",b.dataset.copied);setTimeout(function(){b.classList.remove("is-done");b.setAttribute("aria-label",label)},1500)},function(){})})})})();

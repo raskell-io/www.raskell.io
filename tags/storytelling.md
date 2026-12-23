@@ -25,6 +25,7 @@ How stories are built and what moves them forward: conflict, the turn, accumulat
 
 ## Articles
 
+- [Stories Without an Enemy](https://raskell.io/articles/stories-without-an-enemy.md) (2026-12-23): I am tired of stories that are settled by killing. What I would rather read and play, from Le Guin and Anno to a game set in Sakai in 1580.
 - [Choose With Care](https://raskell.io/articles/review-infinite-jest.md) (2026-12-08): Infinite Jest warns about entertainment and is the best entertainment I have read. Why I think stories are for widening the mind, escapism included.
 
 ## Notes

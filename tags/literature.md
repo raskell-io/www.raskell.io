@@ -26,6 +26,10 @@ Fiction and writing about fiction: novels read for their own sake, and the forms
 - [Science fiction](https://raskell.io/tags/science-fiction.md): Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcity civilisations, singularities, and stories from the internet read in the same spirit.
 - [Storytelling](https://raskell.io/tags/storytelling.md): How stories are built and what moves them forward: conflict, the turn, accumulation, and the frames they leave in the people who hear them.
 
+## Articles
+
+- [Stories Without an Enemy](https://raskell.io/articles/stories-without-an-enemy.md) (2026-12-23): I am tired of stories that are settled by killing. What I would rather read and play, from Le Guin and Anno to a game set in Sakai in 1580.
+
 ## Notes
 
 - [People who shaped how I think](https://raskell.io/notes/people-who-shaped-how-i-think.md) (2026-12-11): With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others.
