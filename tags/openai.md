@@ -26,6 +26,7 @@ OpenAI, the company behind ChatGPT and the GPT models: its history, releases, an
 
 ## Notes
 
+- [The End of Anna's Archive](https://raskell.io/notes/the-end-of-annas-archive.md) (2026-12-23): Anna's Archive has been offline since 16 December 2026. A note to remember it, and what the record says about AI labs and shadow libraries.
 - [Thank You, Anthropic](https://raskell.io/notes/thank-you-anthropic.md) (2026-12-23): A Christmas card in the terminal, with twice the usage inside. A short thank you to the people behind Claude Code.
 
 ## Reading

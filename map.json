@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-23T03:07:48+00:00",
+ "generated": "2026-12-23T05:31:52+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 807,
-  "links": 3880,
+  "nodes": 809,
+  "links": 3889,
   "kinds": {
    "article": 70,
-   "note": 122,
+   "note": 123,
    "talk": 1,
    "dataset": 2,
    "tag": 234,
@@ -18,13 +18,13 @@
    "category": 3,
    "project": 32,
    "work": 186,
-   "author": 92,
+   "author": 93,
    "photo": 19,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 2220,
+   "about": 2226,
    "broader": 351,
    "defined_in": 11,
    "first_used_in": 21,
@@ -32,11 +32,11 @@
    "in_category": 27,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 625,
+   "links_to": 627,
    "mentions": 175,
    "in_group": 35,
    "related": 8,
-   "names": 69,
+   "names": 70,
    "discusses": 159,
    "by": 82,
    "reviews": 9,
@@ -568,7 +568,7 @@
    "date": "2026-06-30",
    "minutes": 29,
    "markdown": "https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it.md",
-   "degree": 19
+   "degree": 20
   },
   {
    "id": "a:/articles/brain-emulation-as-an-infrastructure-problem/",
@@ -940,6 +940,17 @@
    "degree": 4
   },
   {
+   "id": "a:/notes/the-end-of-annas-archive/",
+   "kind": "note",
+   "label": "The End of Anna's Archive",
+   "url": "https://raskell.io/notes/the-end-of-annas-archive/",
+   "meta": "2026-12-23",
+   "description": "Anna's Archive has been offline since 16 December 2026. A note to remember it, and what the record says about AI labs and shadow libraries.",
+   "date": "2026-12-23",
+   "markdown": "https://raskell.io/notes/the-end-of-annas-archive.md",
+   "degree": 9
+  },
+  {
    "id": "a:/notes/thank-you-anthropic/",
    "kind": "note",
    "label": "Thank You, Anthropic",
@@ -948,7 +959,7 @@
    "description": "A Christmas card in the terminal, with twice the usage inside. A short thank you to the people behind Claude Code.",
    "date": "2026-12-23",
    "markdown": "https://raskell.io/notes/thank-you-anthropic.md",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "a:/notes/wasabi-in-switzerland/",
@@ -2495,11 +2506,11 @@
    "kind": "tag",
    "label": "Anthropic",
    "url": "https://raskell.io/tags/anthropic/",
-   "meta": "Domain · 10 pages",
+   "meta": "Domain · 11 pages",
    "description": "Anthropic, the AI company behind the Claude models: its releases, research, and tools, where a page here discusses them.",
    "topic_kind": "domain",
-   "pages": 10,
-   "degree": 11
+   "pages": 11,
+   "degree": 12
   },
   {
    "id": "t:antiquity",
@@ -2740,11 +2751,11 @@
    "kind": "tag",
    "label": "The commons",
    "url": "https://raskell.io/tags/commons/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 5 pages",
    "description": "Resources held in common and the rules that keep them so: common land, open protocols, open data, and the web before the platforms.",
    "topic_kind": "concept",
-   "pages": 4,
-   "degree": 16
+   "pages": 5,
+   "degree": 17
   },
   {
    "id": "t:compilers",
@@ -3537,11 +3548,11 @@
    "kind": "tag",
    "label": "Intellectual property",
    "url": "https://raskell.io/tags/intellectual-property/",
-   "meta": "Concept · 3 pages",
+   "meta": "Concept · 4 pages",
    "description": "Patents, copyright, and licences: who owns an invention or a text, from the web given to the public domain to books scraped for training data.",
    "topic_kind": "concept",
-   "pages": 3,
-   "degree": 7
+   "pages": 4,
+   "degree": 8
   },
   {
    "id": "t:intelligence",
@@ -3827,11 +3838,11 @@
    "kind": "tag",
    "label": "Meta",
    "url": "https://raskell.io/tags/meta-platforms/",
-   "meta": "Domain · 1 page",
+   "meta": "Domain · 2 pages",
    "description": "Meta, the company behind Facebook and the Llama models: its AI work and the questions around it, such as how its training data was gathered.",
    "topic_kind": "domain",
-   "pages": 1,
-   "degree": 2
+   "pages": 2,
+   "degree": 3
   },
   {
    "id": "t:metrics",
@@ -4003,11 +4014,11 @@
    "kind": "tag",
    "label": "OpenAI",
    "url": "https://raskell.io/tags/openai/",
-   "meta": "Domain · 5 pages",
+   "meta": "Domain · 6 pages",
    "description": "OpenAI, the company behind ChatGPT and the GPT models: its history, releases, and research, where a page here discusses them.",
    "topic_kind": "domain",
-   "pages": 5,
-   "degree": 7
+   "pages": 6,
+   "degree": 8
   },
   {
    "id": "t:openbsd",
@@ -4637,11 +4648,11 @@
    "kind": "tag",
    "label": "Training data",
    "url": "https://raskell.io/tags/training-data/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 7 pages",
    "description": "What models learn from: web crawls, books, and licensed or unlicensed corpora; who holds what has not been scraped yet, and on what terms.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 11
+   "pages": 7,
+   "degree": 12
   },
   {
    "id": "t:transhumanism",
@@ -8117,6 +8128,16 @@
    "degree": 3
   },
   {
+   "id": "u:aaron-swartz",
+   "kind": "author",
+   "label": "Aaron Swartz",
+   "url": "https://raskell.io/search/?q=Aaron%20Swartz",
+   "meta": "Person",
+   "works": 0,
+   "image": "https://raskell.io/images/people/aaron-swartz.avif",
+   "degree": 1
+  },
+  {
    "id": "u:albrecht-durer",
    "kind": "author",
    "label": "Albrecht Dürer",
@@ -10167,6 +10188,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/the-end-of-annas-archive/",
+   "target": "t:anthropic",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/thank-you-anthropic/",
    "target": "t:anthropic",
    "rel": "about"
@@ -10800,6 +10826,11 @@
    "source": "t:cold-start-test",
    "target": "t:evaluation",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-end-of-annas-archive/",
+   "target": "t:commons",
+   "rel": "about"
   },
   {
    "source": "a:/notes/tenants-of-the-earth/",
@@ -13307,6 +13338,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/the-end-of-annas-archive/",
+   "target": "t:intellectual-property",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/the-web-was-the-training-set/",
    "target": "t:intellectual-property",
    "rel": "about"
@@ -14067,6 +14103,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/the-end-of-annas-archive/",
+   "target": "t:meta-platforms",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/",
    "target": "t:meta-platforms",
    "rel": "about"
@@ -14459,6 +14500,11 @@
   {
    "source": "a:/articles/hello-and-outlook/",
    "target": "t:open-web",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/the-end-of-annas-archive/",
+   "target": "t:openai",
    "rel": "about"
   },
   {
@@ -16050,6 +16096,11 @@
    "source": "t:technology-radar",
    "target": "t:knowledge-management",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/the-end-of-annas-archive/",
+   "target": "t:training-data",
+   "rel": "about"
   },
   {
    "source": "a:/articles/review-empire-of-ai/",
@@ -18559,6 +18610,16 @@
   {
    "source": "a:/articles/all-beginning-is-haskell/",
    "target": "a:/articles/mise-ate-my-makefile/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-end-of-annas-archive/",
+   "target": "a:/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/the-end-of-annas-archive/",
+   "target": "a:/notes/thank-you-anthropic/",
    "rel": "links_to"
   },
   {
@@ -21985,6 +22046,11 @@
    "source": "p:hotaru",
    "target": "h:apps-play",
    "rel": "in_group"
+  },
+  {
+   "source": "a:/notes/the-end-of-annas-archive/",
+   "target": "u:aaron-swartz",
+   "rel": "names"
   },
   {
    "source": "a:/notes/jungian-cognitive-functions/",

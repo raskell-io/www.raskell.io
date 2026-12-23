@@ -24,6 +24,10 @@ Patents, copyright, and licences: who owns an invention or a text, from the web 
 - [The Bottleneck Is Data, and Europe Is Sitting on It](https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it.md) (2026-06-30): Frontier AI is running short on public text, not compute. Europe's edge is the high-quality data it never put online. Capturing it needs coordination.
 - [Patents Per Capita Is a Vanity Metric](https://raskell.io/articles/patents-per-capita-is-a-vanity-metric.md) (2026-05-01): Switzerland tops the Global Innovation Index for the fifteenth year running. As an engineer, that should make you suspicious of the metric, not proud of the country.
 
+## Notes
+
+- [The End of Anna's Archive](https://raskell.io/notes/the-end-of-annas-archive.md) (2026-12-23): Anna's Archive has been offline since 16 December 2026. A note to remember it, and what the record says about AI labs and shadow libraries.
+
 ## Reading
 
 - [The Recognitions](https://raskell.io/reading/#the-recognitions) (William Gaddis, backlog): Forgery, authenticity, and money in the art world, which reads differently now that machines produce convincing copies.

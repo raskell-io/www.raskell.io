@@ -31,6 +31,7 @@ What models learn from: web crawls, books, and licensed or unlicensed corpora; w
 
 ## Notes
 
+- [The End of Anna's Archive](https://raskell.io/notes/the-end-of-annas-archive.md) (2026-12-23): Anna's Archive has been offline since 16 December 2026. A note to remember it, and what the record says about AI labs and shadow libraries.
 - [Who built the web](https://raskell.io/notes/who-built-the-web.md) (2026-11-03): A companion piece to Tim Berners-Lee's This Is for Everyone: who built the web, where they worked, and which idea led to which product.
 
 ## Datasets
