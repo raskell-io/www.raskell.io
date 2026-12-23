@@ -20,6 +20,7 @@ Being inside a world rather than looking at it: atmosphere, presence, and the de
 
 ## Articles
 
+- [Scientific Fiction: Ten Futures, Few People](https://raskell.io/articles/review-ai-2041.md) (2026-12-23): AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why.
 - [Choose With Care](https://raskell.io/articles/review-infinite-jest.md) (2026-12-08): Infinite Jest warns about entertainment and is the best entertainment I have read. Why I think stories are for widening the mind, escapism included.
 
 ## Notes

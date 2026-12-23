@@ -25,6 +25,7 @@ How models learn from data: the mathematics, the training methods, and what the 
 
 ## Articles
 
+- [Scientific Fiction: Ten Futures, Few People](https://raskell.io/articles/review-ai-2041.md) (2026-12-23): AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why.
 - [Solved Enough](https://raskell.io/articles/solved-enough.md) (2026-12-14): In 2026 I came to think that software engineering is largely solved. What I mean by that, where the interesting work goes next, and how I could be wrong.
 - [The Original Data Company](https://raskell.io/articles/the-original-data-company.md) (2026-11-01): Insurers say they are not tech companies. Yet an insurer sells a prediction wrapped in a promise, and has since a 1693 life table: the original data company.
 - [An Evaluation You Can Learn](https://raskell.io/articles/an-evaluation-you-can-learn.md) (2026-10-27): NNUE from scratch: a piece-square table with a hidden layer, updated two rows at a time, quantised to integers, fast enough for a million calls a second.
@@ -45,7 +46,6 @@ How models learn from data: the mathematics, the training methods, and what the 
 
 ## Reading
 
-- [AI 2041](https://raskell.io/reading/#ai-2041) (Kai-Fu Lee and Chen Qiufan, reading): Ten Visions for Our Future
 - [AI Snake Oil](https://raskell.io/reading/#ai-snake-oil) (Arvind Narayanan and Sayash Kapoor, backlog): Which kinds of AI work and which are sold as working, with tools to tell the difference.
 - [Artificial Intelligence](https://raskell.io/reading/#ai-a-guide-for-thinking-humans) (Melanie Mitchell, backlog): What AI can and cannot do, from vision to language, by a researcher who studies analogy and abstraction.
 - [Deep Learning](https://raskell.io/reading/#deep-learning-foundations-and-concepts) (Christopher M. Bishop and Hugh Bishop, backlog): A textbook on the core ideas of deep learning, from probability and neural networks to transformers and diffusion.
@@ -54,3 +54,4 @@ How models learn from data: the mathematics, the training methods, and what the 
 - [The Scaling Era](https://raskell.io/reading/#the-scaling-era) (Dwarkesh Patel, with Gavin Leech, backlog): An oral history of the years when scaling models became the path to AI, in the words of the people building them.
 - [Understanding Deep Learning](https://raskell.io/reading/#understanding-deep-learning) (Simon J. D. Prince, backlog): A modern textbook on deep learning, from the basics through transformers, diffusion models, and reinforcement learning.
 - [Why Machines Learn](https://raskell.io/reading/#why-machines-learn) (Anil Ananthaswamy, backlog): The mathematics behind machine learning, from the perceptron to deep networks, with the people who found it.
+- [AI 2041](https://raskell.io/articles/review-ai-2041.md) (Kai-Fu Lee and Chen Qiufan, read, rated 6.5/10): Ten stories from 2041, each with an essay on the technology in it. The essays hold up better than the people.

@@ -43,7 +43,6 @@ Right and wrong under pressure: guilt and freedom in novels, the responsibility 
 
 ## Reading
 
-- [AI 2041](https://raskell.io/reading/#ai-2041) (Kai-Fu Lee and Chen Qiufan, reading): Ten Visions for Our Future
 - [Deep Utopia](https://raskell.io/reading/#deep-utopia) (Nick Bostrom, next): What people would live for once superintelligence has solved every practical problem.
 - [The Alignment Problem](https://raskell.io/reading/#the-alignment-problem) (Brian Christian, backlog): How machine learning systems come to do what we did not intend, and the research trying to fix it.
 - [The Making of the Atomic Bomb](https://raskell.io/reading/#the-making-of-the-atomic-bomb) (Richard Rhodes, backlog): The history of the atomic bomb from the physics of the atom to Hiroshima, and the scientists who built it.
@@ -62,3 +61,4 @@ Right and wrong under pressure: guilt and freedom in novels, the responsibility 
 - [Beyond Order](https://raskell.io/reading/#beyond-order) (Jordan B. Peterson, read): Twelve more rules, this time about the risk of too much order rather than too little.
 - [Skin in the Game](https://raskell.io/articles/review-skin-in-the-game.md) (Nassim Nicholas Taleb, read, rated 8.5/10): Why whoever takes risks for others should carry the consequences, from Hammurabi's builders to bankers and insurers.
 - [The Code Breaker](https://raskell.io/articles/review-the-code-breaker.md) (Walter Isaacson, read, rated 7.5/10): How CRISPR became a gene editing tool, told through Jennifer Doudna and the scientists racing alongside her.
+- [AI 2041](https://raskell.io/articles/review-ai-2041.md) (Kai-Fu Lee and Chen Qiufan, read, rated 6.5/10): Ten stories from 2041, each with an essay on the technology in it. The essays hold up better than the people.

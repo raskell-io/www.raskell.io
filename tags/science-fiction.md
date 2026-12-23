@@ -17,6 +17,10 @@ Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcit
 
 - [Literature](https://raskell.io/tags/literature.md): Fiction and writing about fiction: novels read for their own sake, and the forms they take.
 
+## Articles
+
+- [Scientific Fiction: Ten Futures, Few People](https://raskell.io/articles/review-ai-2041.md) (2026-12-23): AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why.
+
 ## Notes
 
 - [My GOAT novels](https://raskell.io/notes/goat-novels.md) (2026-12-11): My twenty greatest novels of all time as one chart, from The Brothers Karamazov to The Odyssey.
@@ -26,7 +30,6 @@ Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcit
 ## Reading
 
 - [A Canticle for Leibowitz](https://raskell.io/reading/#a-canticle-for-leibowitz) (Walter M. Miller Jr., backlog): How knowledge survives a collapse, turns into relics, and returns with the same dangers.
-- [AI 2041](https://raskell.io/reading/#ai-2041) (Kai-Fu Lee and Chen Qiufan, reading): Ten Visions for Our Future
 - [Accelerando](https://raskell.io/reading/#accelerando) (Charles Stross, backlog): The singularity across three generations of one family, from present-day hackers to post-human minds.
 - [Solaris](https://raskell.io/reading/#solaris) (Stanisław Lem, backlog): An intelligence that resists every attempt at interpretation, and what that failure reveals about the people trying.
 - [The Andromeda Strain](https://raskell.io/reading/#the-andromeda-strain) (Michael Crichton, backlog): A scientific investigation of an unknown organism, told almost as a case file.
@@ -36,3 +39,4 @@ Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcit
 - [Brave New World](https://raskell.io/reading/#brave-new-world) (Aldous Huxley, read): A World State that keeps everyone content by design, and the one outsider who asks for the right to be unhappy.
 - [Dune](https://raskell.io/reading/#dune) (Frank Herbert, read): A desert planet holds the one resource the empire cannot do without, and whoever rules it rules everything.
 - [Jurassic Park](https://raskell.io/reading/#jurassic-park) (Michael Crichton, read): A park of cloned dinosaurs, and a mathematician who uses chaos theory to explain why it cannot stay under control.
+- [AI 2041](https://raskell.io/articles/review-ai-2041.md) (Kai-Fu Lee and Chen Qiufan, read, rated 6.5/10): Ten stories from 2041, each with an essay on the technology in it. The essays hold up better than the people.

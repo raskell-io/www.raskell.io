@@ -2,14 +2,14 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-23T07:00:47+00:00",
+ "generated": "2026-12-23T14:08:40+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 809,
-  "links": 3889,
+  "nodes": 812,
+  "links": 3907,
   "kinds": {
-   "article": 70,
+   "article": 71,
    "note": 123,
    "talk": 1,
    "dataset": 2,
@@ -19,30 +19,30 @@
    "project": 32,
    "work": 186,
    "author": 93,
-   "photo": 19,
+   "photo": 21,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 2226,
+   "about": 2235,
    "broader": 351,
    "defined_in": 11,
    "first_used_in": 21,
    "part_of": 15,
-   "in_category": 27,
+   "in_category": 28,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 627,
+   "links_to": 630,
    "mentions": 175,
    "in_group": 35,
    "related": 8,
    "names": 70,
+   "reviews": 10,
    "discusses": 159,
    "by": 82,
-   "reviews": 9,
    "cites": 5,
-   "illustrates": 19,
-   "depicts": 2,
+   "illustrates": 21,
+   "depicts": 4,
    "evidence": 45
   }
  },
@@ -79,7 +79,21 @@
    "date": "2026-12-23",
    "minutes": 16,
    "markdown": "https://raskell.io/articles/stories-without-an-enemy.md",
-   "degree": 16
+   "degree": 17
+  },
+  {
+   "id": "a:/articles/review-ai-2041/",
+   "kind": "article",
+   "label": "Scientific Fiction: Ten Futures, Few People",
+   "url": "https://raskell.io/articles/review-ai-2041/",
+   "meta": "2026-12-23 · 15 min",
+   "description": "AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why.",
+   "review": true,
+   "date": "2026-12-23",
+   "minutes": 15,
+   "review_of": "ai-2041",
+   "markdown": "https://raskell.io/articles/review-ai-2041.md",
+   "degree": 14
   },
   {
    "id": "a:/articles/worlds-that-talk-back/",
@@ -1733,7 +1747,7 @@
    "description": "An insurance policy is a prediction about the world, wrapped in a contract that promises what happens if it goes wrong for you. That is a data product.",
    "date": "2026-11-14",
    "markdown": "https://raskell.io/notes/a-prediction-wrapped-in-a-promise.md",
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "a:/notes/the-factory-is-the-only-permanent-thing/",
@@ -2118,7 +2132,7 @@
    "description": "If AI ends in post-scarcity, the dangerous part is the interval: jobs going before goods become nearly free, with no agreed idea of where the ship steers.",
    "date": "2026-10-25",
    "markdown": "https://raskell.io/notes/the-tumult-in-between.md",
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "a:/notes/the-move-to-the-city/",
@@ -2717,11 +2731,11 @@
    "kind": "tag",
    "label": "China",
    "url": "https://raskell.io/tags/china/",
-   "meta": "Concept · 5 pages",
+   "meta": "Concept · 6 pages",
    "description": "China in history and in technology: the Silk Roads and Sun Tzu, its share of patents and research, its race with the United States, and its language.",
    "topic_kind": "concept",
-   "pages": 5,
-   "degree": 14
+   "pages": 6,
+   "degree": 15
   },
   {
    "id": "t:cities",
@@ -3250,11 +3264,11 @@
    "kind": "tag",
    "label": "Forecasting",
    "url": "https://raskell.io/tags/forecasting/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 7 pages",
    "description": "Saying what will happen and how sure you are: scenarios, predictions that fail, and the events nobody priced in.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 19
+   "pages": 7,
+   "degree": 20
   },
   {
    "id": "t:formal-methods",
@@ -3294,11 +3308,11 @@
    "kind": "tag",
    "label": "Future of work",
    "url": "https://raskell.io/tags/future-of-work/",
-   "meta": "Concept · 15 pages",
+   "meta": "Concept · 16 pages",
    "description": "What AI does to jobs and livelihoods: the interval before any post-scarcity economy, basic income against basic access, and who gets through the middle.",
    "topic_kind": "concept",
-   "pages": 15,
-   "degree": 24
+   "pages": 16,
+   "degree": 25
   },
   {
    "id": "t:game-ai",
@@ -3503,11 +3517,11 @@
    "kind": "tag",
    "label": "Immersion",
    "url": "https://raskell.io/tags/immersion/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 5 pages",
    "description": "Being inside a world rather than looking at it: atmosphere, presence, and the details that make a place feel real.",
    "topic_kind": "concept",
-   "pages": 4,
-   "degree": 7
+   "pages": 5,
+   "degree": 8
   },
   {
    "id": "t:inference",
@@ -3759,11 +3773,11 @@
    "kind": "tag",
    "label": "Machine learning",
    "url": "https://raskell.io/tags/machine-learning/",
-   "meta": "Domain · 11 pages",
+   "meta": "Domain · 12 pages",
    "description": "How models learn from data: the mathematics, the training methods, and what the results can and cannot do.",
    "topic_kind": "domain",
-   "pages": 11,
-   "degree": 31
+   "pages": 12,
+   "degree": 32
   },
   {
    "id": "t:mathematics",
@@ -4382,11 +4396,11 @@
    "kind": "tag",
    "label": "Science fiction",
    "url": "https://raskell.io/tags/science-fiction/",
-   "meta": "Concept · 3 pages",
+   "meta": "Concept · 4 pages",
    "description": "Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcity civilisations, singularities, and stories from the internet read in the same spirit.",
    "topic_kind": "concept",
-   "pages": 3,
-   "degree": 15
+   "pages": 4,
+   "degree": 18
   },
   {
    "id": "t:scientific-revolutions",
@@ -4560,11 +4574,11 @@
    "kind": "tag",
    "label": "Storytelling",
    "url": "https://raskell.io/tags/storytelling/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 5 pages",
    "description": "How stories are built and what moves them forward: conflict, the turn, accumulation, and the frames they leave in the people who hear them.",
    "topic_kind": "concept",
-   "pages": 4,
-   "degree": 11
+   "pages": 5,
+   "degree": 12
   },
   {
    "id": "t:strategy",
@@ -4950,9 +4964,9 @@
    "kind": "category",
    "label": "Reviews",
    "url": "https://raskell.io/categories/reviews/",
-   "meta": "9 entries",
+   "meta": "10 entries",
    "description": "Reviews of books, papers, and long articles from the reading log: what the work argues, where I was persuaded, and what I made of it.",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "c:self-portrait",
@@ -5329,14 +5343,17 @@
    "id": "w:ai-2041",
    "kind": "work",
    "label": "AI 2041",
-   "url": "https://raskell.io/reading/#ai-2041",
-   "meta": "Book · Kai-Fu Lee and Chen Qiufan · reading now",
-   "description": "Ten Visions for Our Future",
-   "status": "reading",
+   "url": "https://raskell.io/articles/review-ai-2041/",
+   "meta": "Book · Kai-Fu Lee and Chen Qiufan · read December 2026",
+   "description": "Ten stories from 2041, each with an essay on the technology in it. The essays hold up better than the people.",
+   "status": "read",
    "author": "Kai-Fu Lee and Chen Qiufan",
    "work_kind": "book",
    "year": 2021,
-   "degree": 5
+   "finished": "2026-12",
+   "rating": 6.5,
+   "markdown": "https://raskell.io/articles/review-ai-2041.md",
+   "degree": 8
   },
   {
    "id": "w:the-law-of-the-sublime",
@@ -8991,6 +9008,30 @@
    "degree": 2
   },
   {
+   "id": "g:review-ai-2041-airport",
+   "kind": "photo",
+   "label": "My copy of AI 2041 lying open, face down, on a grey seat in a departur…",
+   "url": "https://raskell.io/gallery/#review-ai-2041-airport",
+   "meta": "Hong Kong · December 2026",
+   "description": "AI 2041 at the airport in Hong Kong, where I bought it.",
+   "image": "https://raskell.io/gallery/thumbs/review-ai-2041-airport.avif",
+   "taken": "2026-12",
+   "place": "Hong Kong",
+   "degree": 3
+  },
+  {
+   "id": "g:review-ai-2041-copy",
+   "kind": "photo",
+   "label": "My copy of AI 2041 on a wooden café table behind a cup of matcha latte…",
+   "url": "https://raskell.io/gallery/#review-ai-2041-copy",
+   "meta": "Jeju · December 2026",
+   "description": "My copy of AI 2041, in a café on Jeju, two days before Christmas.",
+   "image": "https://raskell.io/gallery/thumbs/review-ai-2041-copy.avif",
+   "taken": "2026-12",
+   "place": "Jeju",
+   "degree": 3
+  },
+  {
    "id": "r:claude-code",
    "kind": "radar",
    "label": "Claude Code",
@@ -10768,6 +10809,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "t:china",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/shanshui-paradise/",
    "target": "t:china",
    "rel": "about"
@@ -12348,6 +12394,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "t:forecasting",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/solved-enough/",
    "target": "t:forecasting",
    "rel": "about"
@@ -12491,6 +12542,11 @@
    "source": "t:frutiger-aero",
    "target": "t:aesthetics",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "t:future-of-work",
+   "rel": "about"
   },
   {
    "source": "a:/notes/twelve-roles-three-teams/",
@@ -13211,6 +13267,11 @@
    "source": "t:hypertext",
    "target": "t:open-web",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "t:immersion",
+   "rel": "about"
   },
   {
    "source": "a:/notes/soundscapes/",
@@ -13946,6 +14007,11 @@
    "source": "t:local-first",
    "target": "t:distributed-systems",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "t:machine-learning",
+   "rel": "about"
   },
   {
    "source": "a:/notes/the-most-from-the-least/",
@@ -15513,6 +15579,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "t:science-fiction",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/goat-novels/",
    "target": "t:science-fiction",
    "rel": "about"
@@ -15889,6 +15960,11 @@
   },
   {
    "source": "a:/articles/stories-without-an-enemy/",
+   "target": "t:storytelling",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/review-ai-2041/",
    "target": "t:storytelling",
    "rel": "about"
   },
@@ -16893,6 +16969,11 @@
    "rel": "part_of"
   },
   {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "c:reviews",
+   "rel": "in_category"
+  },
+  {
    "source": "a:/articles/review-infinite-jest/",
    "target": "c:reviews",
    "rel": "in_category"
@@ -17070,6 +17151,21 @@
   {
    "source": "a:/articles/stories-without-an-enemy/",
    "target": "a:/notes/goat-games/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "a:/articles/stories-without-an-enemy/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "a:/notes/a-prediction-wrapped-in-a-promise/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "a:/notes/the-tumult-in-between/",
    "rel": "links_to"
   },
   {
@@ -22608,6 +22704,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "w:ai-2041",
+   "rel": "reviews"
+  },
+  {
    "source": "w:the-law-of-the-sublime",
    "target": "t:psychology",
    "rel": "about"
@@ -28131,6 +28232,36 @@
    "source": "g:rsac-2026-grand-canyon",
    "target": "a:/articles/notes-from-rsac-2026/",
    "rel": "illustrates"
+  },
+  {
+   "source": "g:review-ai-2041-airport",
+   "target": "t:science-fiction",
+   "rel": "about"
+  },
+  {
+   "source": "g:review-ai-2041-airport",
+   "target": "a:/articles/review-ai-2041/",
+   "rel": "illustrates"
+  },
+  {
+   "source": "g:review-ai-2041-airport",
+   "target": "w:ai-2041",
+   "rel": "depicts"
+  },
+  {
+   "source": "g:review-ai-2041-copy",
+   "target": "t:science-fiction",
+   "rel": "about"
+  },
+  {
+   "source": "g:review-ai-2041-copy",
+   "target": "a:/articles/review-ai-2041/",
+   "rel": "illustrates"
+  },
+  {
+   "source": "g:review-ai-2041-copy",
+   "target": "w:ai-2041",
+   "rel": "depicts"
   },
   {
    "source": "r:claude-code",

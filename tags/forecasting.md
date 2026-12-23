@@ -19,6 +19,7 @@ Saying what will happen and how sure you are: scenarios, predictions that fail, 
 
 ## Articles
 
+- [Scientific Fiction: Ten Futures, Few People](https://raskell.io/articles/review-ai-2041.md) (2026-12-23): AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why.
 - [Solved Enough](https://raskell.io/articles/solved-enough.md) (2026-12-14): In 2026 I came to think that software engineering is largely solved. What I mean by that, where the interesting work goes next, and how I could be wrong.
 
 ## Notes
@@ -31,7 +32,6 @@ Saying what will happen and how sure you are: scenarios, predictions that fail, 
 
 ## Reading
 
-- [AI 2041](https://raskell.io/reading/#ai-2041) (Kai-Fu Lee and Chen Qiufan, reading): Ten Visions for Our Future
 - [AI Snake Oil](https://raskell.io/reading/#ai-snake-oil) (Arvind Narayanan and Sayash Kapoor, backlog): Which kinds of AI work and which are sold as working, with tools to tell the difference.
 - [Chaos](https://raskell.io/reading/#chaos-making-a-new-science) (James Gleick, backlog): The scientists who found order in turbulence, weather, and dripping taps, and founded the science of chaos.
 - [Economic Possibilities for our Grandchildren](https://raskell.io/reading/#economic-possibilities-for-our-grandchildren) (John Maynard Keynes, backlog): Keynes's 1930 prediction that a century of growth would solve the economic problem and leave us with leisure.
@@ -43,3 +43,4 @@ Saying what will happen and how sure you are: scenarios, predictions that fail, 
 - [Chronik einer angekündigten Krise](https://raskell.io/reading/#chronik-einer-angekuendigten-krise) (Paul Schreyer, read): The pandemic response as a scenario rehearsed for twenty years before the virus arrived.
 - [AI 2027](https://raskell.io/reading/#ai-2027) (Daniel Kokotajlo, Scott Alexander, Thomas Larsen, Eli Lifland, and Romeo Dean, read): A month-by-month scenario of AI progress to superintelligence by 2027, with two endings: a race and a slowdown.
 - [AI 2040: Plan A](https://raskell.io/reading/#ai-2040-plan-a) (Thomas Larsen, Romeo Dean, Brendan Halstead, Eli Lifland, Ryan Greenblatt, and Daniel Kokotajlo, read): A recommended path rather than a forecast: the United States and China slow down, verify each other, and make a deal.
+- [AI 2041](https://raskell.io/articles/review-ai-2041.md) (Kai-Fu Lee and Chen Qiufan, read, rated 6.5/10): Ten stories from 2041, each with an essay on the technology in it. The essays hold up better than the people.
