@@ -1,7 +1,6 @@
 +++
 title = "Stories Without an Enemy"
 date = 2026-12-23
-draft = true
 description = "I am tired of stories that are settled by killing. What I would rather read and play, from Le Guin and Anno to a game set in Sakai in 1580."
 
 [taxonomies]
