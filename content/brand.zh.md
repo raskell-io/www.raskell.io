@@ -17,7 +17,7 @@ raskell.io 是个人网站，不是公司。请把文字署名为 Raffael Schnei
 
 标志是一张单色的狸猫脸。在网站上它会眨眼、四处张望；这里的文件用的是它静止时的表情。组合标志把它放在字标旁边，是默认用法。空间小或呈方形时，单独使用标志。
 
-{{ brand_logos() }}
+{{ <brand_logos /> }}
 
 - ink 文件是黑色的，用在浅色底上。paper 文件是米白色（`#f6f5f2`），用在深色底上。
 - 标志四周至少留出其高度一半的空白。
@@ -28,19 +28,19 @@ raskell.io 是个人网站，不是公司。请把文字署名为 Raffael Schnei
 
 背着背包的狸猫是吉祥物，用在放得下一个角色而不只是一个标志的地方。肖像用于讲者页面和署名。
 
-{{ brand_people(mascot="raskell 吉祥物：一只背着青色背包的橙色狸猫", portrait="Raffael Schneider 的肖像") }}
+{{ <brand_people mascot="raskell 吉祥物：一只背着青色背包的橙色狸猫" portrait="Raffael Schneider 的肖像" /> }}
 
 ## 配色 {#colours}
 
 纸色和墨色承载页面。强调色从香槟色经珍珠色、冰色到青色和海青色，这一段也就是用于光环和高亮的渐变。网站上的照片和封面用同一组颜色调色，从墨绿经海青到香槟色和珍珠色。
 
-{{ brand_palette() }}
+{{ <brand_palette /> }}
 
 ## 字体 {#type}
 
 正文和标题用 Geist。日期、标签和代码用 IBM Plex Mono。作品标题和引文用 Computer Modern Italic。Unbounded 只用于字标。四种都是采用 SIL Open Font License 的开放字体。
 
-{{ brand_type(sample="Tech that serves humans.") }}
+{{ <brand_type sample="Tech that serves humans." /> }}
 
 ## 简介 {#bio}
 

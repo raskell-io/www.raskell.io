@@ -1,4 +1,6 @@
-{#- A row of colour swatches, inline after a name: {{ palette(name="Y2K", colors="#c9d3dc #8fb6d9 #e9edf1") }}
+{#- A row of colour swatches, inline after a name: {{ <palette name="Y2K" colors="#c9d3dc #8fb6d9 #e9edf1" /> }}
     Each swatch shows its hex code on hover. The Markdown copy writes the codes out. -#}
+{% component palette(colors, name="") -%}
 {%- set cs = colors | split(pat=" ") -%}
-<span class="palette" role="img" aria-label="{{ name | default(value='') }} palette: {{ cs | join(sep=', ') }}">{% for c in cs %}<span class="palette__chip" style="background: {{ c }}" title="{{ c }}"></span>{% endfor %}</span>
+<span class="palette" role="img" aria-label="{{ name }} palette: {{ cs | join(sep=', ') }}">{% for c in cs %}<span class="palette__chip" style="background: {{ c }}" title="{{ c }}"></span>{% endfor %}</span>
+{%- endcomponent palette %}

@@ -30,7 +30,7 @@ Most of my ideas start with reading: books, papers, and long articles, many of t
 
 ## What I do
 
-{% tiles(cols=2) %}
+{% <tiles cols={2}> %}
 - <img class="tile-art" src="/images/what-i-do/agents.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[AI and agent platforms](/tags/ai-platforms/)** Model gateways, orchestration, context, memory, tool use, governance, and observability.
 - <img class="tile-art" src="/images/what-i-do/automation.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[Platform automation](/tags/platform-automation/)** Workflows, guardrails, self-service, operability.
 - <img class="tile-art" src="/images/what-i-do/edge.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[Edge systems](/tags/edge-systems/)** Reverse proxies, policy, observability, safe change.
@@ -41,21 +41,21 @@ Most of my ideas start with reading: books, papers, and long articles, many of t
 - <img class="tile-art" src="/images/what-i-do/simulations.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[Simulations and games](/tags/games/)** Interactive worlds, some that mimic real ones and some made for play.
 - <img class="tile-art" src="/images/what-i-do/stories.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[Stories and culture](/tags/storytelling/)** The games, books, and films I keep returning to, and what stories do to people.
 - <img class="tile-art" src="/images/what-i-do/open-standards.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[Open standards](/tags/open-standards/)** Sustainable solutions over vendor lock-in.
-{% end %}
+{% </tiles> %}
 
 ## Projects
 
 I run several early-stage ventures and flagship builds, alongside a steady stream of experiments. The main ones:
 
-{{ project_cards(slugs=["zentinel", "archipelag-io", "cyanea", "arcanist"]) }}
+{{ <project_cards slugs={["zentinel", "archipelag-io", "cyanea", "arcanist"]} /> }}
 
 [All projects →](/projects/) · Several of them are [open to investment](/invest/).
 
 ## Speaking
 
-{% panel(eyebrow="Talks, panels, podcasts", title="Most recently at RSAC 2026 and in Basel.", links=["Talks and availability|@/speaking.md"]) %}
+{% <panel eyebrow="Talks, panels, podcasts" title="Most recently at RSAC 2026 and in Basel." links={["Talks and availability|@/speaking.md"]}> %}
 Platform automation, edge systems, applied security, and what changes when AI writes most of the code.
-{% end %}
+{% </panel> %}
 
 I also founded and organised [Cloud Native Basel](https://www.meetup.com/cloudnativebasel/), a meetup for people building on Kubernetes and cloud native infrastructure in and around Basel.
 
@@ -67,8 +67,8 @@ And there is culture in the plainest sense. I am a media nerd, and always have b
 
 ## Contact
 
-{{ contact() }}
+{{ <contact /> }}
 
-To write to me privately, send mail to {{ copy(text="raffael.schneider [at] protonmail.com") }} and encrypt it to the PGP key above, fingerprint {{ copy(text="5D02 29F9 A2F5 6DAE 792A C458 EB53 0F5C FBC2 1A8B", value="5D0229F9A2F56DAE792AC458EB530F5CFBC21A8B", code=true) }}. My commits are signed, and GitHub marks them as verified.
+To write to me privately, send mail to {{ <copy text="raffael.schneider [at] protonmail.com" /> }} and encrypt it to the PGP key above, fingerprint {{ <copy text="5D02 29F9 A2F5 6DAE 792A C458 EB53 0F5C FBC2 1A8B" value="5D0229F9A2F56DAE792AC458EB530F5CFBC21A8B" code={true} /> }}. My commits are signed, and GitHub marks them as verified.
 
 Everything I write here is free to reuse under [CC BY 4.0](/license/), and the code samples under MIT. Credit me and link the page.

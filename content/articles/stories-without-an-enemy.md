@@ -60,9 +60,9 @@ So the rule began as advice about plays, a little over 160 years ago, and it sui
 
 I thought this was a private irritation until I read Ursula K. Le Guin's short essay "The Carrier Bag Theory of Fiction", written in 1986. She starts from Elizabeth Fisher's account of early humans, in which the first cultural device was probably a container and not a weapon, and applies it to stories. The story we are used to is shaped like a spear: it starts here, flies straight, and hits something, which dies. Le Guin thinks the natural shape of a novel is a bag, which holds things in relation to each other. Conflict may be one of those relations.
 
-{% quote(source="Ursula K. Le Guin, *The Carrier Bag Theory of Fiction*, 1986") %}
+{% <quote source="Ursula K. Le Guin, *The Carrier Bag Theory of Fiction*, 1986"> %}
 [T]he reduction of narrative to conflict is absurd.
-{% end %}
+{% </quote> %}
 
 She adds that she likes novels because they have people in them instead of heroes, and that a hero does not look good in a bag.
 

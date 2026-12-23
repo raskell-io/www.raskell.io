@@ -24,7 +24,7 @@ A word on what this is. The functions come from C. G. Jung's *Psychological Type
 
 Each function has a symbol. The metaphors are Personality Hacker's, drawn here in this site's own line: a magic wand for Perspectives, a light bulb for Exploration, a puzzle piece for Memory, a picture for Sensation, gears for Accuracy, a trophy for Effectiveness, a heart for Authenticity, and a globe for Harmony.
 
-{% type_cards(icons=["ni", "ne", "si", "se", "ti", "te", "fi", "fe"], cols=2) %}
+{% <type_cards icons={["ni", "ne", "si", "se", "ti", "te", "fi", "fe"]} cols={2}> %}
 - *Ni · Introverted intuition* **Perspectives** The pattern under things, and where they are going.
 - *Ne · Extraverted intuition* **Exploration** What else this could be, and what it connects to.
 - *Si · Introverted sensing* **Memory** How this compares with what has been lived before.
@@ -33,7 +33,7 @@ Each function has a symbol. The metaphors are Personality Hacker's, drawn here i
 - *Te · Extraverted thinking* **Effectiveness** What works, measured, and how to get it done.
 - *Fi · Introverted feeling* **Authenticity** What is true to me, and what I will not betray.
 - *Fe · Extraverted feeling* **Harmony** How the people here are doing, and what the group needs.
-{% end %}
+{% </type_cards> %}
 
 The pairs belong together. Perspectives and Exploration are the two faces of intuition, the perception of what is not yet there. Memory and Sensation are the two faces of sensing, the perception of what is. Accuracy and Effectiveness are the two kinds of thinking, judging by logic; Authenticity and Harmony the two kinds of feeling, judging by value. Every type leads with one perceiving and one judging function, one facing in and one facing out.
 

@@ -34,27 +34,27 @@ I no longer go to the wiki. Aesthetics Wiki has catalogued aesthetics since 2018
 
 ## The three I like {#three}
 
-- **Y2K.**{{ palette(name="Y2K", colors="#c8d0d8 #8fb3d9 #3d7fd1 #e6e9ef #b9a7e0") }} The products, styles, and fashion of the late 1990s and early 2000s: chrome, translucent plastic, silver and icy blue, and a future that was going to be fun. Evan Collins began collecting it in 2014, for the period of roughly 1996 to 2003, in the project that became the Consumer Aesthetics Research Institute (CARI).
-- **Solarpunk.**{{ palette(name="Solarpunk", colors="#3f7d3a #8cc152 #f2c94c #e8f1e4 #2f6f8f") }} In Wikipedia's words, *"a genre of speculative art and fiction which centers on depictions of ecologically sustainable futures"*: green cities, solar glass, gardens on roofs. The word goes back to a blog post of April 2008, *From Steampunk to Solarpunk*.
-- **Cyberparadism.**{{ palette(name="Cyberparadism", colors="#f7fbfc #9ed9e6 #3fb3a8 #2e8b57 #f4e3b5") }} What comes after cyberpunk when the future turns out well: a world in which technology made a paradise, a Garden of Eden rather than a sprawl. The name comes from Aesthetics Wiki, and I have found little written about it anywhere else. My own take on it, painted as a shan shui scroll, has a page of its own: [Shanshui Paradise](@/notes/shanshui-paradise.md).
+- **Y2K.**{{ <palette name="Y2K" colors="#c8d0d8 #8fb3d9 #3d7fd1 #e6e9ef #b9a7e0" /> }} The products, styles, and fashion of the late 1990s and early 2000s: chrome, translucent plastic, silver and icy blue, and a future that was going to be fun. Evan Collins began collecting it in 2014, for the period of roughly 1996 to 2003, in the project that became the Consumer Aesthetics Research Institute (CARI).
+- **Solarpunk.**{{ <palette name="Solarpunk" colors="#3f7d3a #8cc152 #f2c94c #e8f1e4 #2f6f8f" /> }} In Wikipedia's words, *"a genre of speculative art and fiction which centers on depictions of ecologically sustainable futures"*: green cities, solar glass, gardens on roofs. The word goes back to a blog post of April 2008, *From Steampunk to Solarpunk*.
+- **Cyberparadism.**{{ <palette name="Cyberparadism" colors="#f7fbfc #9ed9e6 #3fb3a8 #2e8b57 #f4e3b5" /> }} What comes after cyberpunk when the future turns out well: a world in which technology made a paradise, a Garden of Eden rather than a sprawl. The name comes from Aesthetics Wiki, and I have found little written about it anywhere else. My own take on it, painted as a shan shui scroll, has a page of its own: [Shanshui Paradise](@/notes/shanshui-paradise.md).
 
 All three are optimistic, and all three put the future outdoors, under a blue sky.
 
-{% graded_figure(src="bwwp-imac.avif, bwwp-supertrees.avif, bwwp-eden.avif", alt="The top of a Bondi Blue iMac G3, its translucent blue and white plastic showing the parts inside | Tall steel supertrees covered in plants, rising out of a garden in Singapore | Large geodesic domes of glass hexagons set into a green hillside", grid=true) %}
+{% <graded_figure src="bwwp-imac.avif, bwwp-supertrees.avif, bwwp-eden.avif" alt="The top of a Bondi Blue iMac G3, its translucent blue and white plastic showing the parts inside | Tall steel supertrees covered in plants, rising out of a garden in Singapore | Large geodesic domes of glass hexagons set into a green hillside" grid={true}> %}
 Translucent plastic on an iMac G3 in Bondi Blue; the Supertree Grove at Gardens by the Bay in Singapore; the biomes of the Eden Project in Cornwall.
-{% end %}
+{% </graded_figure> %}
 
-{% graded_figure(src="bwwp-board-y2k.avif, bwwp-board-solarpunk.avif, bwwp-board-cyberparadism.avif", alt="A mood board in silver, icy blue, and lilac: a flip phone and a disc player in frosted plastic, a chrome blob, a chrome sphere over a grid, an inflatable chair, a bubble chair, holographic foil, and translucent blue electronics | A mood board in greens and sun yellow: a street overgrown with gardens, leaf-shaped solar panels, a rooftop garden, a tram running through grass, wind turbines, hands planting a seedling, and a canal lined with plants | A mood board in white, aqua, and green: white villas over a lagoon, waterfalls past white towers, a jungle under a glass dome, a small white robot among flowers, a monorail over a valley, and floating garden platforms", grid=true) %}
+{% <graded_figure src="bwwp-board-y2k.avif, bwwp-board-solarpunk.avif, bwwp-board-cyberparadism.avif" alt="A mood board in silver, icy blue, and lilac: a flip phone and a disc player in frosted plastic, a chrome blob, a chrome sphere over a grid, an inflatable chair, a bubble chair, holographic foil, and translucent blue electronics | A mood board in greens and sun yellow: a street overgrown with gardens, leaf-shaped solar panels, a rooftop garden, a tram running through grass, wind turbines, hands planting a seedling, and a canal lined with plants | A mood board in white, aqua, and green: white villas over a lagoon, waterfalls past white towers, a jungle under a glass dome, a small white robot among flowers, a monorail over a valley, and floating garden platforms" grid={true}> %}
 The three as mood boards: Y2K, Solarpunk, and Cyberparadism. Generated with ChatGPT for this page, in the palettes above.
-{% end %}
+{% </graded_figure> %}
 
 ## The sea of the Dreamcast and the GameCube {#sea}
 
-The aesthetic that formed me has no settled name that I know of. It is the oceanic, tropical look of the Dreamcast and GameCube years: open water, white beaches, bright sky, ports and islands, rendered with the slight softness of the hardware of the time.{{ palette(name="The Dreamcast and GameCube sea", colors="#0b4f7a #1f8fc2 #5fd0e0 #f3ead3 #ffffff") }}
+The aesthetic that formed me has no settled name that I know of. It is the oceanic, tropical look of the Dreamcast and GameCube years: open water, white beaches, bright sky, ports and islands, rendered with the slight softness of the hardware of the time.{{ <palette name="The Dreamcast and GameCube sea" colors="#0b4f7a #1f8fc2 #5fd0e0 #f3ead3 #ffffff" /> }}
 
-{% graded_figure(src="bwwp-dreamcast.avif, bwwp-gamecube.avif", alt="A white Sega Dreamcast console with its controller and memory card | A purple Nintendo GameCube console with its controller and memory card") %}
+{% <graded_figure src="bwwp-dreamcast.avif, bwwp-gamecube.avif" alt="A white Sega Dreamcast console with its controller and memory card | A purple Nintendo GameCube console with its controller and memory card"> %}
 The two consoles: the Dreamcast, launched in Japan in November 1998, and the GameCube, launched there in September 2001.
-{% end %}
+{% </graded_figure> %}
 
 | Game | Console | Year |
 |---|---|---|
@@ -70,23 +70,23 @@ The two consoles: the Dreamcast, launched in Japan in November 1998, and the Gam
 
 *Super Mario Sunshine* is a holiday on Isle Delfino. *The Wind Waker* is a whole world drowned under the Great Sea, crossed by boat. *Sonic Adventure* runs Sonic along the beaches of Emerald Coast. *Shenmue* is set in the harbour town of Yokosuka. And *Phantasy Star Online*, the first game on [my GOAT list](@/notes/goat-games.md), is the one I come back to most: forests, caves, mines, and ruins on the planet Ragol, reached from the spaceship Pioneer 2.
 
-{% graded_figure(src="bwwp-sonic.avif, bwwp-waverace.avif, bwwp-sunshine.avif, bwwp-windwaker.avif, bwwp-pso.avif, bwwp-monkeyball.avif", alt="Sonic on a grassy cliff above a white beach, palm trees, and a turquoise sea | Jet skis racing across shallow green water towards a sandy shore under a bright sky | Mario with his water pack walking through a seaside plaza with parasols and palm trees | Link on the deck of a ship on a blue sea | A hunter fighting a wolf among ferns and crates in a dense forest | A monkey in a ball rolling across a chequered green platform floating in the sky", grid=true) %}
+{% <graded_figure src="bwwp-sonic.avif, bwwp-waverace.avif, bwwp-sunshine.avif, bwwp-windwaker.avif, bwwp-pso.avif, bwwp-monkeyball.avif" alt="Sonic on a grassy cliff above a white beach, palm trees, and a turquoise sea | Jet skis racing across shallow green water towards a sandy shore under a bright sky | Mario with his water pack walking through a seaside plaza with parasols and palm trees | Link on the deck of a ship on a blue sea | A hunter fighting a wolf among ferns and crates in a dense forest | A monkey in a ball rolling across a chequered green platform floating in the sky" grid={true}> %}
 *Sonic Adventure*, *Wave Race: Blue Storm*, *Super Mario Sunshine*, *The Wind Waker*, *Phantasy Star Online*, and *Super Monkey Ball*.
-{% end %}
+{% </graded_figure> %}
 
 Further out I would put *Final Fantasy VIII* (PlayStation, 1999) and *Final Fantasy X* (PlayStation 2, 2001), which washes its hero up on the tropical island of Besaid. I am sure there are more.
 
-{% graded_figure(src="bwwp-board-sea.avif", alt="A mood board of a sunny game world by the sea: a white harbour town with a lighthouse, a jet ski on blue water, a palm beach, floating platforms over a lagoon, a pier at sunset, dolphins beside a ferry, a seaside plaza with a fountain, and a moonlit sea") %}
+{% <graded_figure src="bwwp-board-sea.avif" alt="A mood board of a sunny game world by the sea: a white harbour town with a lighthouse, a jet ski on blue water, a palm beach, floating platforms over a lagoon, a pier at sunset, dolphins beside a ferry, a seaside plaza with a fountain, and a moonlit sea"> %}
 The sea as a mood board, of places from no game in particular. Generated with ChatGPT for this page.
-{% end %}
+{% </graded_figure> %}
 
 ## Frutiger Aero and the Wii {#aero}
 
-A few years later the same water and sky came indoors. Frutiger Aero is the name CARI gave in 2018, after the fact, to the look of roughly 2005 to 2013: glossy, glassy, and transparent interfaces, skeuomorphic buttons, bokeh, aurora, and close-ups of grass, with *"optimistic themes of technology in harmony with nature"*, as Wikipedia puts it. The Wii belongs to it, with its white plastic and its clean menus. I count it as the same aesthetic, grown up and moved onto the desktop.{{ palette(name="Frutiger Aero", colors="#1a73c8 #59b8ec #b8e6f7 #7ccf54 #f5fbff") }}
+A few years later the same water and sky came indoors. Frutiger Aero is the name CARI gave in 2018, after the fact, to the look of roughly 2005 to 2013: glossy, glassy, and transparent interfaces, skeuomorphic buttons, bokeh, aurora, and close-ups of grass, with *"optimistic themes of technology in harmony with nature"*, as Wikipedia puts it. The Wii belongs to it, with its white plastic and its clean menus. I count it as the same aesthetic, grown up and moved onto the desktop.{{ <palette name="Frutiger Aero" colors="#1a73c8 #59b8ec #b8e6f7 #7ccf54 #f5fbff" /> }}
 
-{% graded_figure(src="bwwp-wii.avif", narrow=true, alt="A white Nintendo Wii console standing upright with a white Wii Remote beside it") %}
+{% <graded_figure src="bwwp-wii.avif" narrow={true} alt="A white Nintendo Wii console standing upright with a white Wii Remote beside it"> %}
 The Wii, released in North America in November 2006.
-{% end %}
+{% </graded_figure> %}
 
 ## Three films {#films}
 

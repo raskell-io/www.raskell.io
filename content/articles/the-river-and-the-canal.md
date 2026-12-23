@@ -48,9 +48,9 @@ My thinking tends to work like this: syncretic and convergent, pulling ideas fro
 
 I have been reading Sebastian Mallaby's *The Infinity Machine*, his book about Demis Hassabis and DeepMind, which I [reviewed here](/articles/win-everything-control-no-one/). In chapter 13, after the Go and chess triumphs, DeepMind turns to StarCraft II, and Mallaby describes why it was a different kind of problem:
 
-{% quote(source="Sebastian Mallaby, *The Infinity Machine*, chapter 13") %}
+{% <quote source="Sebastian Mallaby, *The Infinity Machine*, chapter 13"> %}
 StarCraft is less like a board game than like the human experience of life: an unbroken stream of choices and sub-choices, some involving long-term planning and some more immediate, all rendered more bewildering by the fog of imperfect information.
-{% end %}
+{% </quote> %}
 
 Chess is the purest closed game there is. The board is fully visible, the rules never change, the moves alternate, and the end is defined: checkmate, or a draw. Everything that can happen is, in principle, known in advance. StarCraft is the opposite. You see only what your units see, and the rest is literally called the [fog of war](https://en.wikipedia.org/wiki/Fog_of_war). Nothing waits for your turn, and what counts as winning depends on what the other player is doing right now. DeepMind did eventually build [AlphaStar](https://en.wikipedia.org/wiki/AlphaStar_(software)), which by Mallaby's account won 99.8 percent of its games against ranked human players by October 2019, but it took a different kind of machine: one that learned to act under uncertainty rather than one that searched a known tree.
 
@@ -176,7 +176,7 @@ That, I think, is the deepest reason the story convinces me: it is fractal. The 
 
 Put the pieces together. Agents are explorers: they are at their best in the fog, finding a path through problems that nobody has solved before. Workflows are routines: they are at their best on known ground, doing the same thing every time, with a history anyone can read. Choosing one of them is the mistake. The better design connects them, so that what the explorer finds becomes a routine.
 
-{% diagram(title="The meta-factory") %}
+{% <diagram title="The meta-factory"> %}
    ┌──────────────────────────────┐
    │ the rugged world:            │
    │ open, foggy, changing        │
@@ -203,7 +203,7 @@ Put the pieces together. Agents are explorers: they are at their best in the fog
            ▼              ▼
         repaired         retired
        by an agent      when the mission is over
-{% end %}
+{% </diagram> %}
 
 In von Neumann's terms, the workflow definition is the description, the engine is the constructor, and versioning is the copier. In the terms of the story, the agent is the factory under the sea and workflows are its craft.
 

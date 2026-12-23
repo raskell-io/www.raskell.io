@@ -47,7 +47,7 @@ in_short = [
 +++
 ```
 
-Keep the server running while you write: `mise exec zola@0.22.1 -- zola serve --drafts --port 1111`.
+Keep the server running while you write: `mise exec zola@0.23.6 -- zola serve --drafts --port 1111`.
 
 ### 2. Topics
 
@@ -80,17 +80,17 @@ under `[extra]`.
 - A quotation is exact, in italics with quotation marks, with its source. Keep apart what the source says, what
   evidence it offers, and what you infer.
 - A longer quotation set apart from the text goes in the `quote` shortcode, with its source as a parameter:
-  `{% quote(source="Steve Brusatte, *The Rise and Fall of the Dinosaurs*, chapter 3") %} ... {% end %}`. It is set
+  `{% <quote source="Steve Brusatte, *The Rise and Fall of the Dinosaurs*, chapter 3"> %} ... {% </quote> %}`. It is set
   in italics with the source under it after a dash; `url` makes the source a link.
 - A post on X goes in the `x_post` shortcode, its text copied exactly as the body:
-  `{% x_post(name="...", handle="...", url="https://x.com/.../status/...", date="2026-12-11T02:51:00", views="1.5M") %} ... {% end %}`.
+  `{% <x_post name="..." handle="..." url="https://x.com/.../status/..." date="2026-12-11T02:51:00" views="1.5M"> %} ... {% </x_post> %}`.
   It is drawn as X shows a post (avatar, name, handle, text, time, views) without loading anything from X; `avatar`
   takes a small picture under `static/`, and `more = true` ends a post quoted in part with "Show more".
 - A passage in another language goes in the `excerpt` shortcode:
-  `{% excerpt(language="zh-Hans", translation="...", source="Confucius, *Analects* 1.1") %} ... {% end %}`. The original
+  `{% <excerpt language="zh-Hans" translation="..." source="Confucius, *Analects* 1.1"> %} ... {% </excerpt> %}`. The original
   is set upright in its own script (Mincho for Japanese, Song for Chinese, right to left for Hebrew), with the
   translation and the source under it. Name the parameter `language`: `lang` is Zola's own variable.
-- A small round portrait in front of a person's name: `{{ portrait(name="C. G. Jung") }}**C. G. Jung.**`. The picture is
+- A small round portrait in front of a person's name: `{{ <portrait name="C. G. Jung" /> }}**C. G. Jung.**`. The picture is
   `static/images/people/<slug of the name>.avif` (80x80, cropped to the face, no metadata; the folder is `portraits`
   under `[extra.seijaku]`); without one the circle carries the initials. It sits in the tritone and shows its colours
   on hover, and the same file becomes the person's node on the map. Credit each picture (author, licence, Commons

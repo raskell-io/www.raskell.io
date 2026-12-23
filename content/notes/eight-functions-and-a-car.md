@@ -41,12 +41,12 @@ The second thing Personality Hacker did well is a picture for the order of the f
 
 The 10 Year Old is the opposite of the Co-Pilot, and the 3 Year Old the opposite of the Driver. Applied to my type, that gives this car:
 
-{% type_cards(cols=2) %}
+{% <type_cards cols={2}> %}
 - *Driver* **Perspectives** Introverted intuition (Ni). The one I identify with.
 - *Co-Pilot* **Harmony** Extraverted feeling (Fe). The one that shows up when I help someone.
 - *10 Year Old* **Accuracy** Introverted thinking (Ti). Push and pull.
 - *3 Year Old* **Sensation** Extraverted sensing (Se). Uncertain, and steering from the shadows.
-{% end %}
+{% </type_cards> %}
 
 It fits better than I would like. Perspectives drives: I see where something is going before I can say why. Harmony rides beside it and makes the trip pleasant for everyone else. Accuracy in the back wants to check every one of those hunches, and I am never quite sure whether to let it. And Sensation, the three-year-old, is the seat I understand least, which, if the model is right, is exactly the point.
 

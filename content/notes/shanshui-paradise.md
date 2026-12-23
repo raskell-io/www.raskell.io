@@ -21,7 +21,7 @@ A few heroes on this site share a look that I kept asking for without a word for
 - **Morning light.** A pale sky, warm haze on the horizon, soft watercolour shadows. The pictures are serene, spacious and precise rather than dramatic.
 - **People and robots, small.** A scholar on a stair, two people reading in a pavilion, a fisherman with his cormorant, and now and then a small white robot tending a terrace or watering a pine. As in a scroll, nobody is in the foreground; the landscape is the subject.
 
-The palette, taken from the two heroes that started it: white stone, morning haze, pale sky, river jade, granite, and pine. {{ palette(name="Shanshui Paradise", colors="#FCFBFA #F5E9D8 #CAD7E2 #79A7B4 #8F9290 #3C4331") }}
+The palette, taken from the two heroes that started it: white stone, morning haze, pale sky, river jade, granite, and pine. {{ <palette name="Shanshui Paradise" colors="#FCFBFA #F5E9D8 #CAD7E2 #79A7B4 #8F9290 #3C4331" /> }}
 
 ## Where it comes from {#lineage}
 

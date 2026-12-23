@@ -29,9 +29,9 @@ in_short = [
 
 오늘날 그 기록이 어떻게 만들어지는지는 들리는 것만큼 신비롭지 않고, 대부분의 사람들이 생각하는 것만큼 공개적이지도 않습니다. 2014년 영란은행은 분기 회보(Quarterly Bulletin)에 짧은 글 [“Money creation in the modern economy”](https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy)(현대 경제에서의 화폐 창출)를 실었습니다. 현대 경제에서 돈의 대부분은 은행 예금의 형태를 띠며, 그 예금이 만들어지는 주된 방식은 시중 은행의 대출이라는 설명이었습니다. 스위스의 경제학자 [Mathias Binswanger](https://www.fhnw.ch/de/personen/mathias-binswanger)는 그 결과를 다룬 책 한 권을 썼습니다. *Geld aus dem Nichts*(무에서 나온 돈, 2015)입니다. 시중 은행이 어떻게 돈을 만드는지 다루는 첫 장은 모든 것을 말해 주는 제목 아래에서 시작합니다. “금융 중개자로서의 은행이라는 잘못된 관념”(*"Die falsche Vorstellung von Banken als Finanzintermediäre"*)입니다. 저널리스트 Paul Schreyer는 *Wer regiert das Geld?*(누가 돈을 다스리는가?, 2016)에서 이 주장을 더 밀고 나갑니다.
 
-{% excerpt(language="de", translation="한 사회의 모든 결정권과 주권은 두 가지 단순한 질문으로 귀결된다. 누가 돈을 만들어도 되는가? 그리고 누가 그 쓰임을 결정하는가?", source="Paul Schreyer, *Wer regiert das Geld?*, 2016") %}
+{% <excerpt language="de" translation="한 사회의 모든 결정권과 주권은 두 가지 단순한 질문으로 귀결된다. 누가 돈을 만들어도 되는가? 그리고 누가 그 쓰임을 결정하는가?" source="Paul Schreyer, *Wer regiert das Geld?*, 2016"> %}
 Alle Entscheidungsgewalt und Souveränität einer Gesellschaft läuft auf zwei simple Fragen hinaus: Wer darf das Geld erschaffen? Und wer entscheidet über seine Verwendung?
-{% end %}
+{% </excerpt> %}
 
 이것이 국가와 민주주의에 무엇을 뜻하는지를 두고 크고 뜨거운 논쟁이 있습니다. 저는 그 논쟁이 중요하다고 생각하지만, 여기서의 주제는 아닙니다. 제게 필요한 요점은 더 단순합니다. 금융 산업의 가장 기본적인 상품조차 추상화이며, 세심하게 유지되는 신뢰의 기록이라는 점입니다.
 
@@ -95,7 +95,7 @@ Nassim Nicholas Taleb은 일련의 책을 이 기능들의 가장자리에서 �
 
 그리고 여기에는 제가 지나칠 수 없는 프랙털이 있습니다. 보험사는 세계를 모델링합니다. 보험사의 보험사인 재보험사는 보험사의 모델을 모델링합니다. 규제 당국은 시스템 전체에 얼마나 많은 자본이 필요한지 정하기 위해 재보험사와 보험사를 모델링합니다. 각 계층은 한 단계 위 규모에서 하는 같은 활동입니다. 아래 계층의 모델을 만들고, 그것이 어디에서 틀렸는지 찾고, 그 오류에 가격을 매기는 것입니다.
 
-{% diagram(title="An insurer as a prediction pipeline") %}
+{% <diagram title="An insurer as a prediction pipeline"> %}
    ┌────────────────────────────┐
    │ data about the world       │  claims history, exposure, weather,
    │                            │  vehicles, buildings, health
@@ -119,7 +119,7 @@ Nassim Nicholas Taleb은 일련의 책을 이 기능들의 가장자리에서 �
    ┌────────────────────────────┐
    │ outcomes                   │  feed the next model
    └────────────────────────────┘
-{% end %}
+{% </diagram> %}
 
 이 파이프라인의 모든 단계는 제가 정의한 의미에서의 기술입니다. 예측을 하는 모델이거나, 매번 같은 방식으로 약속을 지키는 절차입니다. 대차대조표는 그 아래에 놓여 약속을 믿을 만하게 만드는 최후의 안전장치입니다. 그것은 상품이 아닙니다.
 

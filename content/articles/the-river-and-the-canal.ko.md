@@ -45,9 +45,9 @@ in_short = [
 
 저는 Sebastian Mallaby(서배스천 맬러비)의 『무한 기계』(*The Infinity Machine*)를 읽고 있습니다. Demis Hassabis(데미스 허사비스)와 DeepMind에 관한 책으로, [이곳에 서평을 썼습니다](/articles/win-everything-control-no-one/). 13장에서 바둑과 체스의 승리 이후 DeepMind는 스타크래프트 II로 눈을 돌리고, 맬러비는 그것이 왜 다른 종류의 문제였는지 이렇게 설명합니다.
 
-{% quote(source="Sebastian Mallaby, *The Infinity Machine*, chapter 13") %}
+{% <quote source="Sebastian Mallaby, *The Infinity Machine*, chapter 13"> %}
 스타크래프트는 보드게임이라기보다 인간이 삶을 경험하는 방식에 가깝다. 선택과 하위 선택이 끊임없이 이어지는 흐름이며, 어떤 것은 장기적인 계획을, 어떤 것은 더 즉각적인 대응을 필요로 하고, 그 모든 것이 불완전한 정보라는 안개 때문에 더욱 당혹스러워진다.
-{% end %}
+{% </quote> %}
 
 체스는 존재하는 가장 순수한 닫힌 게임입니다. 판 전체가 보이고, 규칙은 결코 바뀌지 않으며, 수는 번갈아 두어지고, 끝은 정의되어 있습니다. 체크메이트이거나 무승부입니다. 일어날 수 있는 모든 일은 원리상 미리 알려져 있습니다. 스타크래프트는 그 반대입니다. 여러분은 자기 유닛이 보는 것만 볼 수 있고, 나머지는 말 그대로 [전장의 안개(fog of war)](https://en.wikipedia.org/wiki/Fog_of_war)라고 불립니다. 무엇도 여러분의 차례를 기다려 주지 않으며, 무엇이 승리인지는 상대가 지금 이 순간 무엇을 하고 있는지에 달려 있습니다. DeepMind는 결국 [AlphaStar](https://en.wikipedia.org/wiki/AlphaStar_(software))를 만들었고, 맬러비의 설명에 따르면 AlphaStar는 2019년 10월까지 순위에 오른 인간 플레이어를 상대로 99.8퍼센트의 게임에서 이겼습니다. 하지만 그러려면 다른 종류의 기계가 필요했습니다. 알려진 트리를 탐색하는 기계가 아니라, 불확실성 속에서 행동하는 법을 배운 기계였습니다.
 
@@ -173,7 +173,7 @@ Richard Nelson(리처드 넬슨)과 [Sidney Winter(시드니 윈터)](https://en
 
 조각들을 맞춰 보겠습니다. 에이전트는 탐험가입니다. 안개 속에서, 아무도 풀어 본 적 없는 문제들 사이로 길을 찾을 때 가장 빛납니다. 워크플로는 루틴입니다. 알려진 땅 위에서 매번 같은 일을 하며 누구나 읽을 수 있는 이력을 남길 때 가장 빛납니다. 둘 중 하나를 고르는 것이 실수입니다. 더 나은 설계는 둘을 연결해서, 탐험가가 찾아낸 것이 루틴이 되게 합니다.
 
-{% diagram(title="The meta-factory") %}
+{% <diagram title="The meta-factory"> %}
    ┌──────────────────────────────┐
    │ the rugged world:            │
    │ open, foggy, changing        │
@@ -200,7 +200,7 @@ Richard Nelson(리처드 넬슨)과 [Sidney Winter(시드니 윈터)](https://en
            ▼              ▼
         repaired         retired
        by an agent      when the mission is over
-{% end %}
+{% </diagram> %}
 
 폰 노이만의 용어로 말하면, 워크플로 정의는 기술이고, 엔진은 생성자이며, 버전 관리는 복사기입니다. 그 이야기의 용어로 말하면, 에이전트는 바닷속 공장이고 워크플로는 그 공장의 비행체입니다.
 

@@ -66,7 +66,7 @@ The other way has been described for a while. Andrej Karpathy called it Software
 
 Weather is the cleanest example I know. Numerical weather prediction is one of the great achievements of rule-writing: the physics of the atmosphere, in code, on some of the largest computers there are. In 2023 Google DeepMind published GraphCast, a model that learned from four decades of recorded weather and produces a ten-day forecast in under a minute. On 25 February 2025 the European Centre for Medium-Range Weather Forecasts put its own learned model, AIFS, into operation, reporting gains of up to 20% on many measures at roughly a thousandth of the energy. Nobody typed in a better equation. The model was fitted to data that already existed.
 
-{% diagram(title="Two ways to get a forecast") %}
+{% <diagram title="Two ways to get a forecast"> %}
   RULES     a person understands the world
                -> writes the equations as code
                -> the processor runs them
@@ -76,7 +76,7 @@ Weather is the cleanest example I know. Numerical weather prediction is one of t
                -> a model is fitted to the measurements
                -> the model is asked
             better result = better data, or more of it
-{% end %}
+{% </diagram> %}
 
 The caveat matters. ECMWF says its learned forecast still depends on physics-based data assimilation to produce the starting conditions. The old code did not disappear; it moved to the place where rules are known and exact. I expect that pattern everywhere: rules where we have them, learning where we do not.
 

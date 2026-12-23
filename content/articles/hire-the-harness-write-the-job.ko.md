@@ -49,7 +49,7 @@ in_short = [
 
 루프가 범용이라면, 전문화는 다른 어딘가에 살아야 합니다. 그것은 텍스트에 삽니다.
 
-{% diagram(title="One employee, as files") %}
+{% <diagram title="One employee, as files"> %}
   claims-triage/
   ├── AGENTS.md              who you are here, what the work is, what done means
   ├── .claude/
@@ -61,7 +61,7 @@ in_short = [
   │   └── settings.json                    hooks: what runs before and after a tool call
   ├── .mcp.json              the systems this job may reach
   └── work/                  the files the job is about
-{% end %}
+{% </diagram> %}
 
 그 모든 부분에는 사람의 직무에 대응하는 것이 있습니다. 지시 파일은 직무 기술서이자 사내 규칙입니다. 스킬은 누군가 세 번 해 본 뒤 적어 둔 절차입니다. 서브에이전트는 좁은 질문을 넘기면 책상 전체가 아니라 답을 들고 돌아오는 동료입니다. 훅은 누군가 기억하는 데 기대지 않는 통제입니다. 도구 서버는 그 역할이 접근할 수 있는 시스템입니다.
 
@@ -153,9 +153,9 @@ Code Mode, 그리고 6월에 들어온 동적 워크플로는 하네스가 자�
 
 첫 번째 [Shiioo](/articles/what-sixteen-ai-agents-taught-me-about-management/)는 회사를 모델로 삼았습니다. 스킬 파일을 가진 직원으로서의 에이전트, 스쿼드와 리드, 메시지로 하는 조율, 그리고 그 아래에 제가 쓴 워크플로 엔진이었습니다. 그것은 하네스이자 프레임워크이자 플랫폼이었고, 어느 것도 잘하지 못했습니다. [두 번째](/articles/shiioo-reimagined-and-a-home-ai-lab/)는 한 결정 기록에서 출발했고, 그 일부는 이렇습니다.
 
-{% quote(source="Shiioo's decision record") %}
+{% <quote source="Shiioo's decision record"> %}
 하네스가 주된 직원입니다. Claude Code와 Codex는 노드에서 하위 프로세스로 돌며, 헤드리스 / JSON 인터페이스나 Agent Client Protocol을 통해 구동되고, Shiioo는 그 단계를 이벤트로 기록하며 그들의 권한 요청을 Shiioo의 규칙으로 보냅니다.
-{% end %}
+{% </quote> %}
 
 그것이 드는 이유는 실용적입니다. 제 역량은 구독에 있고, 구독은 벤더 자신의 프로그램을 통해서만 작동합니다. 그리고 그 프로그램들은 “Shiioo 쪽에서 아무 일도 하지 않아도 나아집니다”. 새 Shiioo의 직원 한 명은 다섯 줄입니다.
 
@@ -216,7 +216,7 @@ Shiioo 자신이 하는 일은 그 나머지입니다.
 
 이것은 범용 하네스를 통제할 수 없다는 뜻이 아닙니다. 그 거버넌스가 하네스 안에서 나올 수 없고, 각 층이 위층이 열어 둔 것을 덮는 식으로 여러 층으로 쌓아야 한다는 뜻입니다.
 
-{% diagram(title="Five layers around a general harness") %}
+{% <diagram title="Five layers around a general harness"> %}
    the operator's clauses
           │
    1  contain    sandbox, worktree, network allow list, scoped credentials     what is possible at all
@@ -226,7 +226,7 @@ Shiioo 자신이 하는 일은 그 나머지입니다.
    5  verify     checks on the output: tests, linters, policy on the diff      whether the result complies
           │
    the evidence: the configuration of 1 to 3, the log of 4, the results of 5
-{% end %}
+{% </diagram> %}
 
 **봉쇄**(contain)는 에이전트가 무엇을 의도하든 상관없이, 애초에 무엇이 가능한지를 정합니다. 파일 시스템을 위한 샌드박스, 네트워크를 위한 허용 목록, 이 일에 필요한 것에만 닿는 자격 증명입니다. 이 층은 에이전트가 읽은 문서에 설득당해 무언가를 하게 된 경우에도 버티는 유일한 층입니다. 시도를 알아보는 데 기대지 않기 때문입니다. 개인 데이터, 신뢰할 수 없는 콘텐츠, 데이터를 밖으로 보낼 방법이라는 치명적 삼요소(lethal trifecta)에 이름을 붙인 Simon Willison은 보안 연구자 Johann Rehberger와 교훈에 동의했습니다. “적대적 공격의 주의를 끌 위험이 조금이라도 있다면, 에이전트를 돌리는 유일하게 안전한 방법은 샌드박스입니다”. Meta의 "Agents Rule of Two"는 같은 생각을 설계 규칙으로 바꿉니다. 에이전트는 “한 세션 안에서 다음 세 가지 속성 중 둘을 넘게 가져서는 안 됩니다”.
 

@@ -318,7 +318,7 @@ struct Finding {
 
 数据库很久以前就解决了这个问题。读扩展到副本上；写通过一个主节点。我对智能体的建议也一样。
 
-{% diagram(title="Fan out the reading, keep the writing in one thread") %}
+{% <diagram title="Fan out the reading, keep the writing in one thread"> %}
               ┌──────────────────────────────────┐
               │ the writer: one agent, one log   │
               │ owns the branch, makes every     │
@@ -334,7 +334,7 @@ struct Finding {
   │ the code ││ tickets  ││ the diff ││ the docs ││ logs     │
   └──────────┘└──────────┘└──────────┘└──────────┘└──────────┘
      the readers: many, parallel, disposable, read-only
-{% end %}
+{% </diagram> %}
 
 把阅读扇出：让十个智能体去搜索代码库、读工单、评审差异、检查文档。把写入留在一条看过所有这些内容的线程里。当工作大到一条线程装不下时，就对它分区，让写入者之间不共享状态，并给边界指定一个所有者。
 

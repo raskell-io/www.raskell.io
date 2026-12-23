@@ -17,7 +17,7 @@ This note shows the typefaces I chose, each set in itself, rather than describin
 
 ## The specimens {#specimens}
 
-{{ type_specimens(data="static/data/typefaces.json") }}
+{{ <type_specimens data="static/data/typefaces.json" /> }}
 
 The specimens are set in the real fonts. The ones this site uses anyway load with every page; the others are small cuts, one weight and the basic Latin letters, served from this site and fetched only on this page.
 

@@ -67,7 +67,7 @@ HackerNews는 지금도 베이 에어리어, 기술, 과학, 그리고 밤사이
 
 파이프라인은 다음과 같습니다.
 
-{% diagram(title="Explicit language feedback loop") %}
+{% <diagram title="Explicit language feedback loop"> %}
 ┌───────┐     prompt      ┌───────┐    explicit     ┌───────────┐
 │ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Verifying │
 └───────┘                 └───────┘    source       │ Compiler  │
@@ -81,13 +81,13 @@ HackerNews는 지금도 베이 에어리어, 기술, 과학, 그리고 밤사이
                                                          │
                                                          ▼
                                                   [correct program]
-{% end %}
+{% </diagram> %}
 
 핵심은 피드백 루프입니다. 컴파일러는 나쁜 코드를 거부하는 데서 그치지 않습니다. 무엇이 잘못되었는지를 모델이 행동으로 옮길 수 있는 말로, 구체적인 수정 제안과 함께 설명합니다. 모델은 다시 생성합니다. 컴파일러는 다시 검사합니다. 반복을 통해 올바른 코드로 수렴하며, 그 루프가 얼마나 촘촘한지는 언어가 얼마나 모호하지 않은지, 오류가 얼마나 행동으로 옮기기 쉬운지에 달려 있습니다.
 
 Vera는 바로 이 아이디어를 확신을 가지고 실행한 것입니다. 함수는 이렇게 생겼습니다.
 
-{% vera() %}
+{% <vera> %}
 public fn safe_divide(@Int, @Int -> @Int)
   requires(@Int.1 != 0)
   ensures(@Int.result == @Int.0 / @Int.1)
@@ -95,7 +95,7 @@ public fn safe_divide(@Int, @Int -> @Int)
 {
   @Int.0 / @Int.1
 }
-{% end %}
+{% </vera> %}
 
 변수 이름이 아예 없습니다. 매개변수는 De Bruijn 슬롯 표기법을 써서 타입과 위치 인덱스로 참조합니다. `@Int.0`은 가장 최근에 바인딩된 정수이고, `@Int.1`은 그 앞의 것입니다. 모든 함수는 사전 조건(`requires`), 사후 조건(`ensures`), 부수 효과(`effects`)를 선언해야 합니다. 컴파일러는 가능한 곳에서는 Z3로 계약을 정적으로 검증하고, 컴파일 시점에 판정할 수 없는 것은 런타임 검사로 넘깁니다.
 
@@ -147,7 +147,7 @@ recentErrors =
 
 이 차이는 AI에게 엄청나게 중요합니다. 각 경우에 LLM이 실제로 무엇을 추적해야 하는지 생각해 보십시오.
 
-{% diagram(title="Procedural vs declarative complexity") %}
+{% <diagram title="Procedural vs declarative complexity"> %}
 Procedural (Vera, Python, Go)          Declarative (Haskell)
 ================================       ================================
 - mutable variables and their          - input type
@@ -157,13 +157,13 @@ Procedural (Vera, Python, Go)          Declarative (Haskell)
 - order of side effects
 - implicit language behaviors
 - names and what they refer to
-{% end %}
+{% </diagram> %}
 
 절차적 모델은 AI에게 머릿속으로 실행을 시뮬레이션하라고 요구합니다. 선언적 모델은 AI에게 변환을 기술하고 그 검증은 컴파일러에게 맡기라고 요구합니다. 하나는 LLM의 약점(여러 단계에 걸친 상태 추적)을 시험하고, 다른 하나는 강점(형식적 제약을 만족하는 패턴을 알아보고 생성하는 일)을 살립니다.
 
 파이프라인은 근본적으로 바뀝니다.
 
-{% diagram(title="Type-driven proof pipeline") %}
+{% <diagram title="Type-driven proof pipeline"> %}
 ┌───────┐     prompt      ┌───────┐    type sigs    ┌───────────┐
 │ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Compiler  │
 └───────┘                 └───────┘   pure exprs    └─────┬─────┘
@@ -176,7 +176,7 @@ Procedural (Vera, Python, Go)          Declarative (Haskell)
                                          [proven correct]   [precise type error:
                                                              "Expected LogEntry,
                                                               got String at ...]
-{% end %}
+{% </diagram> %}
 
 순조로운 경로에서는 피드백 루프가 필요 없습니다. 타입이 맞으면, 타입 시스템이 추적하는 속성에 관한 한 그 프로그램은 구성상 올바릅니다(correct by construction). 컴파일러는 모델과 함께 반복하고 있는 것이 아닙니다. 증명을 검사하고 있는 것입니다.
 
@@ -235,7 +235,7 @@ AI가 소스 코드를 아예 쓰지 않게 된다면 어떨까요?
 
 컴파일러가 하는 일을 생각해 보십시오. 컴파일러는 소스 코드를 받아 잘 정의된 결정론적 규칙에 따라 기계 명령으로 변환합니다. 소스 패턴과 출력 패턴 사이에는 대응 관계가 있습니다. C의 `for` 루프는 x86에서 비교, 분기, 증가 명령의 특정한 순서가 됩니다. 함수 호출은 특정한 호출 규약을 따릅니다. 메모리 할당은 특정한 시스템 콜 패턴을 따릅니다. 이런 대응 관계는 학습할 수 있습니다. 그것들은 패턴이고, 패턴 인식이야말로 LLM이 뛰어난 분야입니다.
 
-{% diagram(title="Skipping the source layer") %}
+{% <diagram title="Skipping the source layer"> %}
 Today:
 human intent → prompt → LLM → source code → compiler → x86/ARM → CPU
 
@@ -243,7 +243,7 @@ Phase one:
 human intent → prompt → LLM → x86/ARM directly → CPU
                                 (trained on source +
                                  compiled artifact pairs)
-{% end %}
+{% </diagram> %}
 
 이 단계에서 모델은 소스 코드 계층을 건너뛰고 기계어를 직접 생성합니다. 전통적인 의미의 “컴파일”을 통해서가 아닙니다. 의도의 설명에서 유효한 실행 파일을 만들어 낼 만큼 패턴을 충분히 잘 학습했기 때문입니다. 유창한 번역가가 문법 규칙을 의식적으로 분석하지 않고 의미에서 곧바로 올바른 문장을 만들어 내는 것과 같은 방식입니다.
 
@@ -253,9 +253,9 @@ human intent → prompt → LLM → x86/ARM directly → CPU
 
 이것이 추측처럼 들린다면, 이번 주에 일어난 일을 생각해 보십시오. Anthropic은 AWS, Apple, Google, Microsoft, NVIDIA, CrowdStrike, Palo Alto Networks, Linux Foundation 등이 참여하는 연합인 [Project Glasswing](https://www.anthropic.com/glasswing)을 발표했습니다. AI를 활용해 세계에서 가장 중요한 소프트웨어를 지키기 위해 결성된 연합입니다. Anthropic의 CEO Dario Amodei는 이렇게 분명히 말했습니다.
 
-{% quote(source="Dario Amodei, announcing Project Glasswing", url="https://www.anthropic.com/glasswing") %}
+{% <quote source="Dario Amodei, announcing Project Glasswing" url="https://www.anthropic.com/glasswing"> %}
 AI 모델은 소프트웨어 취약점을 찾아내고 악용하는 데 있어 가장 숙련된 인간을 제외한 모두를 능가할 수 있는 수준의 코딩 능력에 도달했습니다.
-{% end %}
+{% </quote> %}
 
 그가 제시한 증거는 이것이었습니다. “OpenBSD에서 27년 동안 존재해 온 버그를 찾았습니다.”
 
@@ -269,13 +269,13 @@ AI가 기계가 실행할 코드를 생성하고 인간은 아무도 그것을 �
 
 그런데 실행 타깃이 AI가 생성하는 코드를 위해 처음부터 설계된다면 어떨까요? 새로운 종류의 바이트코드를 소비하는 가상 머신이나 런타임입니다. 사람이 읽기 좋도록 최적화되지도 않았고, 손으로 쓰는 어셈블리에 맞춰 최적화되지도 않았습니다. 오로지 실행 밀도와 기계 생성에만 최적화되어 있습니다.
 
-{% diagram(title="AI-native execution target") %}
+{% <diagram title="AI-native execution target"> %}
 Phase two:
 human intent → prompt → AI → dense symbolic bytecode → AI-native VM
                                (opaque to humans,         │
                                 optimized for machine     ▼
                                 generation + execution)  [result]
-{% end %}
+{% </diagram> %}
 
 저는 정보 밀도에 대해 계속 생각합니다. 한자는 라틴 알파벳 단어보다 훨씬 큰 의미의 무게를 지닌 개별 기호에 의미를 담습니다. 글자 하나가 영어로는 한 구절 전체가 필요한 개념을 나타낼 수 있습니다. 조밀한 기호를 자연스럽게 처리할 수 있는 독자를 위해 시스템이 설계되면, 표현은 압축됩니다. 설계 대상에 속하지 않았던 독자에게는 덜 접근하기 쉬워지는 대가로 더 효율적이 됩니다.
 
@@ -293,7 +293,7 @@ AI 네이티브 바이트코드도 같은 원리를 따를 수 있습니다. 각
 
 저는 이 세 접근법이 서로 경쟁한다고 생각하지 않습니다. 이들은 하나의 시간선 위에 놓인 세 지점이고, 그 시간선은 중간 계층이 줄어드는 이야기입니다.
 
-{% diagram(title="The intermediate layer timeline") %}
+{% <diagram title="The intermediate layer timeline"> %}
 Near term          Medium term           Long term
 (now)              (2-5 years)           (5-15 years)
 
@@ -306,7 +306,7 @@ in the loop        entirely              entirely
 
 HOW, but           WHAT, verified        Intent to
 unambiguous        by types              execution
-{% end %}
+{% </diagram> %}
 
 가까운 시기에는 Vera 같은 명시적인 언어가 생성 공간을 제약하고 기계가 읽을 수 있는 진단을 제공함으로써 AI가 생성한 코드를 더 신뢰할 수 있게 만듭니다. 이것은 오늘 유용합니다. 지금 AI 코딩 파이프라인을 만들고 있고 다음 분기에 출시해야 한다면, 이 접근법은 통합니다.
 

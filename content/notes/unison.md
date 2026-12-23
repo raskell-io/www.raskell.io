@@ -17,9 +17,9 @@ Unison calls itself *"a friendly programming language from the future"*. In [Wha
 
 In Unison, every definition is identified by a hash of its syntax tree. The code is content-addressed: the name you give a function is only a label, and the function itself is the hash. The Unison documentation puts it like this:
 
-{% quote(source="Unison documentation, *The big idea*") %}
+{% <quote source="Unison documentation, *The big idea*"> %}
 Each Unison definition has a unique and deterministic address (its hash) in this vast immutable address space. Names are like pointers to addresses in this space. We can change what address a name points to, but the contents of each address are forever unchanging.
-{% end %}
+{% </quote> %}
 
 Everything else follows from that one decision. Code is not kept in text files but in a database, and text is only how you read and edit it. A definition that never changes never has to be built again, so there are no builds. Renaming a function changes a pointer, not the code, so it breaks nothing. Two libraries that each need a different version of a dependency do not collide, because they refer to different hashes, not the same name. And code can be sent to another machine and run there, since the hash says exactly what it is, which is what Unison Cloud is built on.
 

@@ -30,7 +30,7 @@ portrait_alt = "Raffael"
 
 ## 我做什么 {#what-i-do}
 
-{% tiles(cols=2) %}
+{% <tiles cols={2}> %}
 - <img class="tile-art" src="/images/what-i-do/agents.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[AI 与智能体平台](/zh/tags/ai-platforms/)** 模型网关、编排、上下文、记忆、工具调用、治理和可观测性。
 - <img class="tile-art" src="/images/what-i-do/automation.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[平台自动化](/zh/tags/platform-automation/)** 工作流、护栏、自助服务、可运维性。
 - <img class="tile-art" src="/images/what-i-do/edge.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[边缘系统](/zh/tags/edge-systems/)** 反向代理、策略、可观测性、安全的变更。
@@ -41,21 +41,21 @@ portrait_alt = "Raffael"
 - <img class="tile-art" src="/images/what-i-do/simulations.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[模拟与游戏](/zh/tags/games/)** 互动的世界，有的模仿真实世界，有的只为游戏而生。
 - <img class="tile-art" src="/images/what-i-do/stories.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[故事与文化](/zh/tags/storytelling/)** 我反复回到的游戏、书和电影，以及故事对人的影响。
 - <img class="tile-art" src="/images/what-i-do/open-standards.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[开放标准](/zh/tags/open-standards/)** 可持续的方案，而不是厂商锁定。
-{% end %}
+{% </tiles> %}
 
 ## 项目 {#projects}
 
 我在运营几个早期创业项目和旗舰作品，同时还有源源不断的实验。主要的几个：
 
-{{ project_cards(slugs=["zentinel", "archipelag-io", "cyanea", "arcanist"]) }}
+{{ <project_cards slugs={["zentinel", "archipelag-io", "cyanea", "arcanist"]} /> }}
 
 [全部项目 →](/zh/projects/) · 其中几个[开放投资](/zh/invest/)。
 
 ## 演讲 {#speaking}
 
-{% panel(eyebrow="演讲、圆桌、播客", title="最近一次在 RSAC 2026 和巴塞尔。", links=["演讲与档期|@/speaking.zh.md"]) %}
+{% <panel eyebrow="演讲、圆桌、播客" title="最近一次在 RSAC 2026 和巴塞尔。" links={["演讲与档期|@/speaking.zh.md"]}> %}
 平台自动化、边缘系统、应用安全，以及当 AI 写下大部分代码之后会发生什么变化。
-{% end %}
+{% </panel> %}
 
 我还创办并组织过 [Cloud Native Basel](https://www.meetup.com/cloudnativebasel/)，一个面向巴塞尔及周边、基于 Kubernetes 和云原生基础设施进行构建的人的聚会。
 
@@ -67,8 +67,8 @@ portrait_alt = "Raffael"
 
 ## 联系 {#contact}
 
-{{ contact() }}
+{{ <contact /> }}
 
-如需私下联系，请发邮件至 {{ copy(text="raffael.schneider [at] protonmail.com") }}，并用上面的 PGP 公钥加密，指纹为 {{ copy(text="5D02 29F9 A2F5 6DAE 792A C458 EB53 0F5C FBC2 1A8B", value="5D0229F9A2F56DAE792AC458EB530F5CFBC21A8B", code=true) }}。我的提交都经过签名，GitHub 会将其标为已验证。
+如需私下联系，请发邮件至 {{ <copy text="raffael.schneider [at] protonmail.com" /> }}，并用上面的 PGP 公钥加密，指纹为 {{ <copy text="5D02 29F9 A2F5 6DAE 792A C458 EB53 0F5C FBC2 1A8B" value="5D0229F9A2F56DAE792AC458EB530F5CFBC21A8B" code={true} /> }}。我的提交都经过签名，GitHub 会将其标为已验证。
 
 我在这里写的一切都可以按 [CC BY 4.0](/zh/license/) 自由转载，代码示例采用 MIT 许可。请注明作者并附上页面链接。

@@ -318,7 +318,7 @@ struct Finding {
 
 데이터베이스는 이것을 오래전에 정리했습니다. 읽기는 복제본으로 확장하고, 쓰기는 주 서버 하나를 거칩니다. 에이전트에 대한 제 조언도 같습니다.
 
-{% diagram(title="Fan out the reading, keep the writing in one thread") %}
+{% <diagram title="Fan out the reading, keep the writing in one thread"> %}
               ┌──────────────────────────────────┐
               │ the writer: one agent, one log   │
               │ owns the branch, makes every     │
@@ -334,7 +334,7 @@ struct Finding {
   │ the code ││ tickets  ││ the diff ││ the docs ││ logs     │
   └──────────┘└──────────┘└──────────┘└──────────┘└──────────┘
      the readers: many, parallel, disposable, read-only
-{% end %}
+{% </diagram> %}
 
 읽기는 펼치십시오. 열 개의 에이전트가 코드베이스를 검색하고, 티켓을 읽고, 디프를 리뷰하고, 문서를 확인하게 하십시오. 쓰기는 그 모두를 본 스레드 하나에 두십시오. 일이 스레드 하나에 너무 크다면, 쓰는 쪽들이 상태를 공유하지 않도록 나누고, 그 경계에 소유자를 두십시오.
 

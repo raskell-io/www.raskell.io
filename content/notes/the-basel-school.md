@@ -21,9 +21,9 @@ note = "A cousin: Futura, my favourite typeface, and the New Typography that it 
 
 In [About art and skill](@/notes/about-art-and-skill.md) I wrote about the history: Basel as a city of print since the 1460s, and the school of design that made it one of the two centres of Swiss graphic design in the twentieth century. This note is about the look itself. The Basel school, as I read it, taught three lessons, one per teacher, and this site tries to follow all three, including the one that contradicts the other two.
 
-{% graded_figure(src="basel-school-lessons.avif", alt="Three square panels of type. Order: the word Ordnung and two short paragraphs set flush left on a faint grid. Contrast: a huge pale letter K on black, cutting through a large pale circle, with a small line of text beside it. The break: the letters of Bruch stacked, rotated, and coloured, the word Basel spaced out and repeated in a monospaced face, and Weingart, 1968 in slanted type.") %}
+{% <graded_figure src="basel-school-lessons.avif" alt="Three square panels of type. Order: the word Ordnung and two short paragraphs set flush left on a faint grid. Contrast: a huge pale letter K on black, cutting through a large pale circle, with a small line of text beside it. The break: the letters of Bruch stacked, rotated, and coloured, the word Basel spaced out and repeated in a monospaced face, and Weingart, 1968 in slanted type."> %}
 The three lessons as I understand them, set by me in the site's own typefaces: order, contrast, and the break. An exercise, not a copy of anyone's poster.
-{% end %}
+{% </graded_figure> %}
 
 ## Order: Emil Ruder {#order}
 
@@ -37,9 +37,9 @@ Armin Hofmann began teaching at the same school in 1947, and his lesson was cont
 
 The school's own building is a lesson in the same contrast. In 1961 it moved into new buildings by the architect Hermann Baur on the Vogelsangstrasse, bare concrete with long bands of windows, planned together with the artist Hans Arp and with Hofmann. In front of the arts and crafts wing stands Arp's column of stacked concrete forms.
 
-{% graded_figure(src="basel-school-building.avif", alt="A tall concrete school building with long horizontal bands of dark windows under a blue sky, and in front of it a column of stacked concrete blocks and rounded forms.", narrow=true) %}
+{% <graded_figure src="basel-school-building.avif" alt="A tall concrete school building with long horizontal bands of dark windows under a blue sky, and in front of it a column of stacked concrete blocks and rounded forms." narrow={true}> %}
 The arts and crafts wing of the Allgemeine Gewerbeschule in Basel, by Hermann Baur, with Hans Arp's column in front.
-{% end %}
+{% </graded_figure> %}
 
 This site borrows the scale of it. The headings are very large and the labels around them very small, set in a monospaced face; a page title can be ten times the size of the date above it. Colour is held back, so that when it appears, on hover, in a [palette](@/notes/seijaku.md), it is the strongest thing on the page.
 

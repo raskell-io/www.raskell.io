@@ -10,13 +10,13 @@ You need [mise](https://mise.jdx.dev/), git, and Python 3 (the tasks use only th
 ```sh
 git clone --recurse-submodules <this repository>
 cd www.raskell.io
-mise install                                             # Zola 0.22.1, pinned in mise.toml
-mise exec zola@0.22.1 -- zola serve --drafts --port 1111
+mise install                                             # Zola 0.23.6, pinned in mise.toml
+mise exec zola@0.23.6 -- zola serve --drafts --port 1111
 ```
 
 The site is then at http://127.0.0.1:1111 and reloads on every change.
 
-- **Always run Zola through mise.** The site needs Zola 0.22.1. A newer Zola on the `PATH` is not compatible.
+- **Always run Zola through mise.** The site needs Zola 0.23.6 (Tera 2); older versions cannot read its templates or its shortcode calls.
 - **The theme is a submodule.** Without `--recurse-submodules`, run `git submodule update --init`.
 - **Optional tools**, each needed by a few tasks only: ImageMagick 7 (`magick`) for pictures, Chrome or Chromium
   for social cards, `fonttools` and `brotli` for the media kit, Node with `npx wrangler` for the MCP server.
@@ -118,9 +118,9 @@ A successful build is not the check. Look at the result.
 ```sh
 mise run tags-check
 mise run llms && mise run topic-pages
-mise exec zola@0.22.1 -- zola build                     # --drafts to include drafts
+mise exec zola@0.23.6 -- zola build                     # --drafts to include drafts
 mise run map-json && mise run garden-json
-mise exec zola@0.22.1 -- zola check --skip-external-links
+mise exec zola@0.23.6 -- zola check --skip-external-links
 ```
 
 Then open the page in light and dark and at phone width, find it on `/map/`, search for it on `/search/`, and

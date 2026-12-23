@@ -20,9 +20,9 @@ Python came first. Guido van Rossum began it in the late 1980s, and its design r
 
 Ruby came next, and Yukihiro Matsumoto, who released it in 1995, put the same idea more radically. In a 2003 interview with Bill Venners, he said:
 
-{% quote(source="Yukihiro Matsumoto, in Bill Venners, *The Philosophy of Ruby*, 2003") %}
+{% <quote source="Yukihiro Matsumoto, in Bill Venners, *The Philosophy of Ruby*, 2003"> %}
 Often people, especially computer engineers, focus on the machines. They think, "By doing this, the machine will run faster. By doing this, the machine will run more effectively. By doing this, the machine will something something something." They are focusing on machines. But in fact we need to focus on humans, on how humans care about doing programming or operating the application of the machines. We are the masters. They are the slaves.
-{% end %}
+{% </quote> %}
 
 Venners answered *"For the time being anyway"*, and Matsumoto agreed: *"until the age of Terminator."* I find the whole exchange visionary. In 2003 it was a design principle for a scripting language. Today I write instructions for [agents](@/articles/what-an-agent-actually-is.md) in plain English, and the machine is finally expected to meet people in their own language rather than the other way round. Matsumoto asked for that twenty years before it was possible.
 

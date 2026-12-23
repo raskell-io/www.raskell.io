@@ -56,7 +56,7 @@ The numbers 16.0 and 8.0 are the dials. Change them and the waves stretch or tig
 
 Here it is running: the same four waves, on a grid of 320 pixels scaled up without smoothing, the way it looked on a VGA screen, with the palette cycling through the site's colours.
 
-{{ demo_fx(fx="sine", label="A plasma of flowing teal, gold, and dark bands, drawn live in low resolution", caption="The classic plasma: four sine waves added up and turned into a colour. A shader of about a dozen lines; adapted from the effects on [arcanist.sh](https://arcanist.sh).") }}
+{{ <demo_fx fx="sine" label="A plasma of flowing teal, gold, and dark bands, drawn live in low resolution" caption="The classic plasma: four sine waves added up and turned into a colour. A shader of about a dozen lines; adapted from the effects on [arcanist.sh](https://arcanist.sh)." /> }}
 
 ## Fractals {#fractals}
 
@@ -64,11 +64,11 @@ There is a second plasma, and it is the bridge to fractals. The *plasma fractal*
 
 The next screen is a plasma that is a fractal. It is not the diamond-square algorithm but its smooth cousin, fractal noise: the same noise added at half the size and half the strength, six times over, and then fed back into itself so that it folds like silk.
 
-{{ demo_fx(fx="silk", label="Soft folds of teal and gold that drift and fold into each other, drawn live", caption="Fractal noise warped through itself: six octaves of the same noise, each half the size of the last, so the roughness repeats at every scale.") }}
+{{ <demo_fx fx="silk" label="Soft folds of teal and gold that drift and fold into each other, drawn live" caption="Fractal noise warped through itself: six octaves of the same noise, each half the size of the last, so the roughness repeats at every scale." /> }}
 
 And the most famous fractal of all, a Julia set, whose one parameter travels along the edge of the Mandelbrot set so that the shape never settles. The whole picture is one line of arithmetic, *z* squared plus *c*, repeated up to 128 times for each pixel.
 
-{{ demo_fx(fx="julia", label="A Julia set, a lacy fractal shape in teal and gold on a dark ground, slowly turning and changing shape", caption="A Julia set: *z* becomes *z*² + *c*, over and over, and the colour says how quickly each point escapes.") }}
+{{ <demo_fx fx="julia" label="A Julia set, a lacy fractal shape in teal and gold on a dark ground, slowly turning and changing shape" caption="A Julia set: *z* becomes *z*² + *c*, over and over, and the colour says how quickly each point escapes." /> }}
 
 I think fractals and the demoscene belong together for one reason: both get endless detail out of a short rule. A few lines describe a coastline at every scale, or a mountain range, or a cloud. It is the idea I have carried longest, the one in [Everything is a fractal](@/notes/everything-is-a-fractal.md), and I suspect the demo effects were where I first felt it, long before I could say it.
 

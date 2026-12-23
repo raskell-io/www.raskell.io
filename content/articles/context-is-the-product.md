@@ -44,7 +44,7 @@ That is the thesis of this post and it determines everything that follows.
 
 An agent gets context from three places, and the engineering decisions you make at each layer are different.
 
-{% diagram(title="Sources of context for an agent turn") %}
+{% <diagram title="Sources of context for an agent turn"> %}
 
    ┌───────────────────────┐        what the operator pre-loads
    │   Static context      │        before the first turn ever runs.
@@ -70,7 +70,7 @@ An agent gets context from three places, and the engineering decisions you make 
    │  session memory       │        in post six. mentioned here only
    │  cross-session memory │        so the diagram is complete.
    └───────────────────────┘
-{% end %}
+{% </diagram> %}
 
 Static context is the layer this post is about. It is the cheapest layer to get right and the one most teams skip because it feels like documentation rather than engineering. It is also the layer that compounds: every other layer of context loads on top of it, and a confused static layer makes every retrieval ambiguous and every tool output harder to interpret.
 
@@ -120,7 +120,7 @@ That is the architecture the rest of this post adds to the harness.
 
 Before the code, the picture.
 
-{% diagram(title="The context layer in the agent harness") %}
+{% <diagram title="The context layer in the agent harness"> %}
 
     repo on disk                       harness                       model
     ───────────                        ───────                       ─────
@@ -143,7 +143,7 @@ Before the code, the picture.
                                   ┌─────────────────┐
                                   │  loop / step    │
                                   └─────────────────┘
-{% end %}
+{% </diagram> %}
 
 Read it left to right. The project owns a directory of markdown files. The harness owns a loader that reads them at startup, applies a byte budget, and produces a `LoadedContext` object. The harness's system-prompt builder takes the core prompt (the agent's role, the toolbox description) and concatenates the rendered context block underneath it. The loop and step functions never know any of this happened. Same `step(messages, system)` call as before, with a different `system` string.
 

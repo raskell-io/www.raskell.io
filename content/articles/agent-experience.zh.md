@@ -142,7 +142,7 @@ Anthropic 在自己的工具上走得更远。10 月，它描述了[重新设计
 
 智能体体验的另一半，是智能体从哪里得到它所知道的东西。我在 [Context Is the Product](/articles/context-is-the-product/) 里写过智能体所依赖的几类上下文，在 [Retrieval Is a Tool, Not a Layer](/articles/retrieval-is-a-tool-not-a-layer/) 里写过为什么检索应该是一个工具。从智能体这一侧看，它的表现就像一条供应链：
 
-{% diagram(title="The context supply chain") %}
+{% <diagram title="The context supply chain"> %}
   sources                  channels                     the agent
   ─────────────────        ───────────────────────      ──────────────
   repository         ──▶   AGENTS.md, docs/, code  ──┐
@@ -152,7 +152,7 @@ Anthropic 在自己的工具上走得更远。10 月，它描述了[重新设计
   people             ──▶   reviews, approvals      ──┘
                                  │
      every link carries: provenance · freshness · a stable contract · a cost in tokens
-{% end %}
+{% </diagram> %}
 
 这条链上的每一环，都具有任何供应链都有的四个属性。**来源**：智能体能否知道一个事实从哪里来，一个人事后能否核查它？**新鲜度**：这个事实是否带有日期，还是智能体只能假设？**稳定的契约**：这个渠道在版本之间是否保持形状，还是每一次改动都会让下游的智能体出错？**成本**：把这个事实放进窗口要花多少 token？Anthropic 关于上下文工程的指南正是这样看待窗口的：「因此，上下文必须被当作一种边际收益递减的有限资源」（[Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)），而把 MCP 服务器作为智能体可以调用的代码呈现给它，而不是一长串工具，让他们的一个工作流「从 150,000 个 token 降到了 2,000 个」（[Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)）。
 

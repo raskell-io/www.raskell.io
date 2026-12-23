@@ -70,7 +70,7 @@ The language would need excellent compiler diagnostics. Not just "type mismatch 
 
 The pipeline looks like this:
 
-{% diagram(title="Explicit language feedback loop") %}
+{% <diagram title="Explicit language feedback loop"> %}
 ┌───────┐     prompt      ┌───────┐    explicit     ┌───────────┐
 │ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Verifying │
 └───────┘                 └───────┘    source       │ Compiler  │
@@ -84,13 +84,13 @@ The pipeline looks like this:
                                                          │
                                                          ▼
                                                   [correct program]
-{% end %}
+{% </diagram> %}
 
 The key insight is the feedback loop. The compiler does not just reject bad code. It explains what is wrong in terms the model can act on, with a concrete fix suggestion. The model re-generates. The compiler re-checks. You converge on correct code through iteration, and the tightness of that loop depends on how unambiguous the language is and how actionable the errors are.
 
 Vera is exactly this idea, executed with conviction. Here is what a function looks like:
 
-{% vera() %}
+{% <vera> %}
 public fn safe_divide(@Int, @Int -> @Int)
   requires(@Int.1 != 0)
   ensures(@Int.result == @Int.0 / @Int.1)
@@ -98,7 +98,7 @@ public fn safe_divide(@Int, @Int -> @Int)
 {
   @Int.0 / @Int.1
 }
-{% end %}
+{% </vera> %}
 
 No variable names at all. Parameters are referenced by type and positional index using De Bruijn slot notation. `@Int.0` is the most recently bound integer, `@Int.1` is the one before that. Every function must declare its preconditions (`requires`), postconditions (`ensures`), and side effects (`effects`). The compiler verifies contracts statically using Z3 where possible and falls back to runtime checks for what it cannot decide at compile time.
 
@@ -150,7 +150,7 @@ The type signature at the top, `[LogEntry] -> [ErrorSummary]`, is a contract the
 
 This distinction matters enormously for AI. Think about what an LLM actually has to track in each case:
 
-{% diagram(title="Procedural vs declarative complexity") %}
+{% <diagram title="Procedural vs declarative complexity"> %}
 Procedural (Vera, Python, Go)          Declarative (Haskell)
 ================================       ================================
 - mutable variables and their          - input type
@@ -160,13 +160,13 @@ Procedural (Vera, Python, Go)          Declarative (Haskell)
 - order of side effects
 - implicit language behaviors
 - names and what they refer to
-{% end %}
+{% </diagram> %}
 
 The procedural model asks the AI to simulate execution in its head. The declarative model asks the AI to describe a transformation and let the compiler verify it. One plays to an LLM's weakness (tracking state across many steps). The other plays to its strength (recognizing and generating patterns that satisfy formal constraints).
 
 The pipeline changes fundamentally:
 
-{% diagram(title="Type-driven proof pipeline") %}
+{% <diagram title="Type-driven proof pipeline"> %}
 ┌───────┐     prompt      ┌───────┐    type sigs    ┌───────────┐
 │ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Compiler  │
 └───────┘                 └───────┘   pure exprs    └─────┬─────┘
@@ -179,7 +179,7 @@ The pipeline changes fundamentally:
                                          [proven correct]   [precise type error:
                                                              "Expected LogEntry,
                                                               got String at ...]
-{% end %}
+{% </diagram> %}
 
 No feedback loop needed in the happy path. If the types align, the program is correct by construction for the properties the type system tracks. The compiler is not iterating with the model. It is checking a proof.
 
@@ -238,7 +238,7 @@ The first phase is closer than most people think, and it is conceptually straigh
 
 Consider what a compiler does. It takes source code and transforms it into machine instructions following well-defined, deterministic rules. There is a mapping between source patterns and output patterns. A `for` loop in C becomes a specific sequence of compare, branch, and increment instructions on x86. A function call follows a specific calling convention. Memory allocation follows specific system call patterns. These mappings are learnable. They are patterns, and pattern recognition is exactly what LLMs excel at.
 
-{% diagram(title="Skipping the source layer") %}
+{% <diagram title="Skipping the source layer"> %}
 Today:
 human intent → prompt → LLM → source code → compiler → x86/ARM → CPU
 
@@ -246,7 +246,7 @@ Phase one:
 human intent → prompt → LLM → x86/ARM directly → CPU
                                 (trained on source +
                                  compiled artifact pairs)
-{% end %}
+{% </diagram> %}
 
 In this phase, the model skips the source code layer and generates machine code directly. Not by "compiling" in the traditional sense. By having learned the patterns well enough to produce valid executables from intent descriptions. The way a fluent translator does not parse grammar rules consciously but produces correct sentences from meaning directly.
 
@@ -256,9 +256,9 @@ The analogy I keep returning to is aviation. Early pilots flew by hand and under
 
 If this sounds speculative, consider what happened this week. Anthropic announced [Project Glasswing](https://www.anthropic.com/glasswing), a coalition including AWS, Apple, Google, Microsoft, NVIDIA, CrowdStrike, Palo Alto Networks, the Linux Foundation, and others, formed to secure the world's most critical software using AI. Dario Amodei, Anthropic's CEO, put it plainly:
 
-{% quote(source="Dario Amodei, announcing Project Glasswing", url="https://www.anthropic.com/glasswing") %}
+{% <quote source="Dario Amodei, announcing Project Glasswing" url="https://www.anthropic.com/glasswing"> %}
 AI models have reached a level of coding capability where they can surpass all but the most skilled humans at finding and exploiting software vulnerabilities.
-{% end %}
+{% </quote> %}
 
 The proof point he offered: "For OpenBSD, we found a bug that's been present for 27 years."
 
@@ -272,13 +272,13 @@ If AI is generating code for machines to execute and no human needs to read it, 
 
 But what if the execution target was designed from scratch for AI-generated code? A virtual machine or runtime that consumes a new kind of bytecode. Not optimized for human readability. Not optimized for hand-authored assembly. Optimized purely for execution density and machine generation.
 
-{% diagram(title="AI-native execution target") %}
+{% <diagram title="AI-native execution target"> %}
 Phase two:
 human intent → prompt → AI → dense symbolic bytecode → AI-native VM
                                (opaque to humans,         │
                                 optimized for machine     ▼
                                 generation + execution)  [result]
-{% end %}
+{% </diagram> %}
 
 I keep thinking about information density. Chinese characters encode meaning in individual symbols that carry far more semantic weight than Latin alphabet words. A single character can represent a concept that takes an entire English phrase to express. When a system is designed for readers who can process dense symbols natively, the representation compresses. It becomes more efficient at the cost of being less accessible to readers who were not part of the design audience.
 
@@ -296,7 +296,7 @@ At some point the intermediate layer becomes optional. And optional things, give
 
 I do not think these three approaches are in competition. They are three points on a timeline, and the timeline is the story of the intermediate layer contracting.
 
-{% diagram(title="The intermediate layer timeline") %}
+{% <diagram title="The intermediate layer timeline"> %}
 Near term          Medium term           Long term
 (now)              (2-5 years)           (5-15 years)
 
@@ -309,7 +309,7 @@ in the loop        entirely              entirely
 
 HOW, but           WHAT, verified        Intent to
 unambiguous        by types              execution
-{% end %}
+{% </diagram> %}
 
 In the near term, explicit languages like Vera make AI-generated code more reliable by constraining the generation space and providing machine-readable diagnostics. This is useful today. If you are building an AI coding pipeline right now and need to ship next quarter, this approach works.
 

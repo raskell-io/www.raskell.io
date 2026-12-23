@@ -8,9 +8,9 @@ for which. `mise tasks` lists them all.
 
 | Task | What it does |
 |---|---|
-| `serve` | Starts the Zola development server. With drafts and a fixed port: `mise exec zola@0.22.1 -- zola serve --drafts --port 1111` |
+| `serve` | Starts the Zola development server. With drafts and a fixed port: `mise exec zola@0.23.6 -- zola serve --drafts --port 1111` |
 | `build` | Builds the site into `public/` |
-| `check` | Checks the site without building. Without external links: `mise exec zola@0.22.1 -- zola check --skip-external-links` |
+| `check` | Checks the site without building. Without external links: `mise exec zola@0.23.6 -- zola check --skip-external-links` |
 | `tags-check` | Validates the registers: topics, the reading log, categories (and their pages and labels in each language), reviews, datasets, photos, translations of the vocabulary; it also notes a self-portrait page not updated for a year. Run it before every commit that touches content; CI runs it first and fails on an error |
 
 ## Starting a piece
@@ -98,7 +98,7 @@ mise run tags-check
 mise run security-txt
 mise run llms
 mise run topic-pages
-mise exec zola@0.22.1 -- zola build
+mise exec zola@0.23.6 -- zola build
 mise run map-layout
 mise run map-json
 mise run garden-json

@@ -14,13 +14,13 @@ After drawing [who contributed to AI](@/notes/who-contributed-to-ai.md), I wante
 
 Each lane is a person, each bar a place they worked. Choose a person to draw their ties to the others; choose an organisation or a place to see everyone who passed through it. The band on top holds the ideas, the products, and the turns that moved the story. It starts in 1945, with Vannevar Bush's essay on linked documents, and squeezes the years before 1989.
 
-{{ people_timeline(data="static/data/web-people.json") }}
+{{ <people_timeline data="static/data/web-people.json" /> }}
 
 ## From idea to product
 
 The second figure sorts the ideas and products into fields, with the eras of the web on top. Each arrow says that one thing built on another. Berners-Lee wrote a program called Enquire at CERN in 1980 and proposed the web nine years later, dropping the fixed categories Enquire had required. The arrows into the web are fewer than you might expect: he says that when he first conceived it he had never heard of Ted Nelson or Douglas Engelbart, so the line from Bush through Xanadu to the 1968 demonstration runs beside the web, and does not lead into it.
 
-{{ idea_lineage(data="static/data/web-people.json") }}
+{{ <idea_lineage data="static/data/web-people.json" /> }}
 
 The figure ends where the AI one begins. The web's text went into Common Crawl, founded in 2008; OpenAI's researchers turned to it to train GPT, and ChatGPT reached the public in 2022. I wrote about that in my [review of the book](@/articles/the-web-was-the-training-set.md).
 

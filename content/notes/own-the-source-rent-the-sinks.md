@@ -28,7 +28,7 @@ The idea is older than my name for it. The IndieWeb calls the practice POSSE, pu
 
 Networking has a vocabulary for this kind of split. In a router, the control plane is the part that configures the data plane, and the data plane is the part that processes the traffic. In 2003, David Clark and colleagues proposed a third, a *knowledge plane* for the Internet, a layer that would know what the network is for and reason about it. I find the planes useful for a person's web presence too, with two of my own added at the edges:
 
-{% diagram(title="Where my context lives and how it travels") %}
+{% <diagram title="Where my context lives and how it travels"> %}
   plane       holds                                 on raskell.io
   ──────────  ────────────────────────────────────  ──────────────────────────────────
   private     the notes my agents and I work from   the brain, read and edited in Kurumi
@@ -45,7 +45,7 @@ Networking has a vocabulary for this kind of split. In a router, the control pla
       │
       ▼
   echo        copies, never the source              social posts, other people's agents
-{% end %}
+{% </diagram> %}
 
 **The private plane** is where context is born. It holds my notes, decisions, lessons, and open questions, in plain Markdown, and I read and correct it in [Kurumi](https://kurumi.raskell.io), which I built for exactly that: a viewer and a way to talk to the second brain. Nothing on this plane is published, and most of it never will be. Its job is to be true, not presentable.
 

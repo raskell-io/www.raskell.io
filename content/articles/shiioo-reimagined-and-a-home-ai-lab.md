@@ -33,9 +33,9 @@ Shiioo (シーイーオー, *shī-ī-ō*, the Japanese reading of CEO, written i
 
 The model behind it was a company: agents as employees with roles and skills, grouped into squads with leads, reporting up a hierarchy to me. That helped sixteen agents stop contradicting each other, but it described my work badly. I do not run one company with departments; I run a dozen unrelated streams of work that share one person, and the unit that matters is a repository and a task. The new design's decision record names the mismatch:
 
-{% quote(source="Shiioo's decision record") %}
+{% <quote source="Shiioo's decision record"> %}
 The first design docs leaned towards a managed agent cloud (organisations, tenants, Postgres clusters, SDKs), where Omnara and Claude Managed Agents already exist and compete on breadth.
-{% end %}
+{% </quote> %}
 
 That leaning was deliberate. In January the idea felt new: I knew of nobody else running coding agents as a company with roles, budgets and an approval board, and I saw a product in it. So the first Shiioo went out under the [Business Source License](https://mariadb.com/bsl11/), a source-available licence MariaDB wrote for this kind of plan. Anyone could read, run and change the code, in production too, except to offer Shiioo as a managed service to third parties, which was the business I had in mind. Four years after each release, the code would have turned into Apache-2.0 on its own.
 
@@ -57,7 +57,7 @@ It is built for one person with many projects, a few always-on machines and subs
 
 That is the vision for Shiioo 2.0. The office is one always-on machine at home, the nodes are whatever else I own, the employees are the best agent harnesses of the moment, run as they are and replaced when something better comes along, and I sit at the phone, later at a desk. What I trust is the log and the rules, whatever the agents do. The positioning document says it shorter: "Single owner. Local-first. Autonomous by default, approvals by exception."
 
-{% diagram(title="The new Shiioo: one office, several machines") %}
+{% <diagram title="The new Shiioo: one office, several machines"> %}
    phone ──Telegram──▶ Telegram API ◀──long-poll──┐
    phone ──Tailscale──▶ https://office.tailnet ───┤
                                                   ▼
@@ -71,7 +71,7 @@ That is the vision for Shiioo 2.0. The office is one always-on machine at home, 
        node in the office    node: DGX Spark     node: DGX Spark     node: the MacBook
        (the Mac Studio)      (/run on:spark)     (maybe, see below)
        runs Claude Code, Codex and local models in git worktrees, per repository
-{% end %}
+{% </diagram> %}
 
 **The event log is the only state.** Every run is an append-only, hash-chained log: each model message, tool call, result, rule verdict and approval. The log is written before anything acts on it. Workers hold leases with fencing tokens, so a crashed worker, a laptop that went to sleep or a lost connection means the run resumes from its log, and a side effect does not happen twice. The store is [redb](https://github.com/cberner/redb), embedded, in one directory. A seeded simulation harness crashes and races workers on purpose, so any failure it finds can be replayed.
 

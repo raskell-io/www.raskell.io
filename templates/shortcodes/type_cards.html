@@ -1,12 +1,15 @@
 {#- A person's types as cards, one per model:
-    {% type_cards(icons=["jung", "enneagram", "zodiac"]) %}
+    {%- <type_cards icons={["jung", "enneagram", "zodiac"]}> %}
     - *MBTI and Jung's functions* **INFJ** Introverted intuition (Ni) first, extraverted feeling (Fe) second.
-    {% end %}
+    {%- </type_cards> %}
     Each list item: the model in italics (set as a small label), the type in bold (set large), then a line of
     detail. `icons` names a line icon per item, in order: mbti (four sliders, one per preference), jung (the cross of the four
     functions), keirsey (four temperaments), enneagram (the nine points with the triangle and the hexad), zodiac (the
     wheel of twelve), disc (four colour quadrants, the yellow one lit), house (a green shield with a silver serpent), ni, ne, si, se, ti, te, fi, fe (the eight cognitive functions, on the metaphors Personality Hacker uses: a magic wand, a light bulb, a puzzle piece, a picture, gears, a trophy, a heart, a globe), element (the four alchemical triangles, water and fire filled), mtg (the five colours of Magic on a pentagon, white, blue, and black in colour). `cols = 2` sets the cards two by two. The Markdown copy keeps the list. -#}
-{%- set icons = icons | default(value=[]) -%}{%- set cols = cols | default(value="") -%}
+{% component type_cards(icons=[], cols=none) -%}
+{#- Zola trimmed a shortcode's body; a component's body keeps its first and last line breaks. -#}
+{%- set body = body | trim %}
+
 {%- set html = body | markdown -%}
 {%- set parts = html | split(pat="<li>") -%}
 <div class="typecards not-prose{% if cols %} typecards--{{ cols }}{% endif %}">
@@ -33,3 +36,4 @@
 {%- if loop.first %}{{ part | safe }}{% else %}<li>{% set i = loop.index - 2 %}{% if i < icons | length %}<svg class="typecards__icon" width="36" height="36" aria-hidden="true"><use href="#ticon-{{ icons | nth(n=i) }}"/></svg>{% endif %}{{ part | safe }}{% endif -%}
 {%- endfor %}
 </div>
+{%- endcomponent type_cards %}

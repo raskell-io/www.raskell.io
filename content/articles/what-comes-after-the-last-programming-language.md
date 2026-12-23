@@ -64,7 +64,7 @@ A CPU is designed for latency. It has a small number of powerful cores (8 to 128
 
 A GPU is designed for throughput. It has thousands of small cores (16,384 CUDA cores on an H100), each simple, each capable of executing one instruction per clock, grouped into blocks that execute the same instruction on different data simultaneously. There is no branch predictor because all threads in a warp (a group of 32) execute the same instruction at the same time. If your program has a branch, both paths execute and the unwanted results are discarded. There is very little cache because the design assumes you are streaming through large data sets, not randomly accessing small ones. The entire design optimizes for one thing: doing the same operation on as many data points as possible simultaneously.
 
-{% diagram(title="CPU vs GPU architecture") %}
+{% <diagram title="CPU vs GPU architecture"> %}
 CPU (latency-optimized)                 GPU (throughput-optimized)
 ═══════════════════════                 ══════════════════════════
 
@@ -91,7 +91,7 @@ CPU (latency-optimized)                 GPU (throughput-optimized)
 
 One instruction at a time,
 very fast
-{% end %}
+{% </diagram> %}
 
 This difference is why matrix multiplication, the core operation in neural network inference, runs three orders of magnitude faster on a GPU. A matrix multiply is thousands of multiply-and-add operations on independent data points. The CPU executes them one at a time (or a few at a time with SIMD), fast but serial. The GPU executes thousands simultaneously, each on its own core. The CPU finishes one row while the GPU finishes the whole matrix.
 
@@ -123,7 +123,7 @@ In a traditional OS, the primitive is a process: an isolated address space runni
 
 In an inference-native OS, the primitive would be a shard: an isolated execution context with dedicated GPU resources, its own VRAM partition, its own compute units, its own inference pipeline. The scheduler does not give shards time on the CPU. It gives them capacity on the GPU. The kernel does not mediate file descriptors. It mediates model weights, token streams, and attention contexts.
 
-{% diagram(title="Traditional OS vs inference-native OS") %}
+{% <diagram title="Traditional OS vs inference-native OS"> %}
 Traditional OS                          Inference-native OS
 ══════════════                          ═══════════════════
 
@@ -146,7 +146,7 @@ Process A  Process B  Process C         Shard A    Shard B    Shard C
                                       │     VRAM partitions           │
                                       │     (isolated per shard)      │
                                       └───────────────────────────────┘
-{% end %}
+{% </diagram> %}
 
 The analogy that keeps coming back to me is mainframes and timesharing. In the 1960s, computers were batch-processing machines. You submitted a job, waited, got results. Then Multics and later Unix introduced timesharing: multiple users, each with the illusion of having the whole machine, isolated from each other by the OS. The transition was not just a performance improvement. It was a conceptual shift in what the machine was for. It went from "a machine that runs one job at a time" to "a machine that runs many jobs concurrently, safely isolated."
 
@@ -208,7 +208,7 @@ The analogy is virtualization. Before Xen and KVM, server multi-tenancy meant tr
 
 Looking back at the original post, the timeline extends further than I initially described:
 
-{% diagram(title="The full timeline") %}
+{% <diagram title="The full timeline"> %}
 Near term        Medium term       Long term         Far horizon
 (now)            (2-5 years)       (5-15 years)      (10-20 years)
 
@@ -221,7 +221,7 @@ in the loop      signal            layer             machine
 
 HOW, but         WHAT, verified    Intent to         Intent to
 unambiguous      by types          execution         inference
-{% end %}
+{% </diagram> %}
 
 The first three futures are about the intermediate layer between human intent and machine execution. The fourth future is about the machine itself. If the primary workload is inference, the machine should be designed for inference. Not adapted. Not extended. Designed.
 

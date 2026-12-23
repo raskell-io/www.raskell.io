@@ -1,4 +1,4 @@
-{#- A globe of places: {{ places_globe(data="static/data/where-i-feel-at-home.json") }}
+{#- A globe of places: {{ <places_globe data="static/data/where-i-feel-at-home.json" /> }}
     An orthographic globe in SVG, drawn by static/js/places-globe.js over Natural Earth's 1:110m land outlines
     (static/data/geo/land-110m.json, public domain). The data file holds `kinds` (id, label, icon: the groups, each
     with a Phosphor icon from partials/globe_icons.html, drawn in a badge on the globe and beside its label), `cultures` (id, label, trait, heat: the heat map over the land, coloured by --g-<id> in
@@ -6,8 +6,9 @@
     The list under the globe is the legend and the fallback: without JavaScript it is all there is; with it, a
     click on a place turns the globe to it. Drag to turn the globe; it turns by itself until touched, unless the
     reader asked for reduced motion. -#}
+{% component places_globe(data) -%}
 {%- set d = load_data(path=data) -%}
-{% include "partials/globe_icons.html" %}
+{%- include "partials/globe_icons.html" %}
 <figure class="globe" data-globe data-land="{{ get_url(path='data/geo/land-110m.json', cachebust=true) | safe }}">
   <div class="globe__stage" data-stage role="img" aria-label="A globe with the places listed below marked on it. Drag to turn it."></div>
   {%- if d.cultures %}
@@ -33,3 +34,4 @@
   <script type="application/json" data-globe-data>{{ d | json_encode | safe }}</script>
 </figure>
 <script src="{{ get_url(path='js/places-globe.js', cachebust=true) | safe }}" defer></script>
+{%- endcomponent places_globe %}

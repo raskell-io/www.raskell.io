@@ -17,9 +17,9 @@ I love scripts. Not only the languages behind them, which I have written about i
 
 Cuneiform is the earliest known writing system, first recorded in Uruk at the end of the fourth millennium BC, and it was developed for the Sumerian language of southern Mesopotamia. Its first job was bookkeeping. A Mesopotamian poem, *Enmerkar and the Lord of Aratta*, gives the oldest known story of how writing was invented, and I like it for how practical it is:
 
-{% quote(source="*Enmerkar and the Lord of Aratta*, about 1800 BC, as quoted on Wikipedia") %}
+{% <quote source="*Enmerkar and the Lord of Aratta*, about 1800 BC, as quoted on Wikipedia"> %}
 Because the messenger's mouth was heavy and he couldn't repeat [the message], the Lord of Kulaba patted some clay and put words on it, like a tablet. Until then, there had been no putting words on clay.
-{% end %}
+{% </quote> %}
 
 <figure><img src="/scripts-cuneiform.avif" alt="A clay tablet covered in pressed signs, among them ears of grain and small round number marks, with a seal impression of figures and animals along the bottom." width="1200" height="675" loading="lazy"><figcaption>A proto-cuneiform tablet, probably from Uruk, about 3100 to 2900 BC: an account of barley rations, with a cylinder seal rolled across it. The Metropolitan Museum of Art.</figcaption></figure>
 

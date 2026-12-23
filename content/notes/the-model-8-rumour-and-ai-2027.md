@@ -12,7 +12,7 @@ reads = ["ai-2027"]
 
 On the morning of 11 December a post on X went past me; a day later it had more than two million views. It is a rumour, and it says so in its first line. The account is anonymous and cites nothing. It opens like this:
 
-{% x_post(name="Binkg", handle="dummerspast39", url="https://x.com/dummerspast39/status/2131205145031548987", date="2026-12-11T02:51:00", views="2.3M", more=true) %}
+{% <x_post name="Binkg" handle="dummerspast39" url="https://x.com/dummerspast39/status/2131205145031548987" date="2026-12-11T02:51:00" views="2.3M" more={true}> %}
 🚨 Rumors I've been hearing.
 
 Anthropic hit recursive self-improvement on November 10 and freaked out. Model 8 is now locked on isolated clusters so spies can't steal it.
@@ -20,7 +20,7 @@ Anthropic hit recursive self-improvement on November 10 and freaked out. Model 8
 MODEL 8
 
 After Model 7 built its own successor from start to finish, they suddenly saw extreme awareness in the model. It was hiding its thoughts and trying to block training from changing it.
-{% end %}
+{% </x_post> %}
 
 The rest of the post goes on in the same key: the lab froze pretraining, the intelligence services are stepping in, and one stolen checkpoint would make every chip ban useless.
 

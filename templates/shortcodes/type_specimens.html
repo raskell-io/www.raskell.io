@@ -1,11 +1,12 @@
-{#- Typefaces, each set in itself: {{ type_specimens(data="static/data/typefaces.json") }} on a line of its own.
+{#- Typefaces, each set in itself: {{ <type_specimens data="static/data/typefaces.json" /> }} on a line of its own.
     A face with `file` gets an @font-face here (the browser fetches it only because the specimen uses it); a face
     without one is set in a family the site already loads, or, with no `family` either, listed under the specimens.
     The Markdown copy (.mise/tasks/llms) turns the same file into a table. -#}
+{% component type_specimens(data, @config) -%}
 {%- set doc = load_data(path=data) -%}
 <style>
 {%- for f in doc.faces %}{% if f.file %}
-@font-face { font-family: {{ f.family | split(pat=",") | first | safe }}; src: url("{{ get_url(path=f.file) | safe }}") format("woff2"); font-weight: {{ f.weight | default(value=400) }}; font-display: swap; }
+@font-face { font-family: {{ f.family | split(pat=",") | first | safe }}; src: url("{{ get_url(path=f.file, lang=config.default_language) | safe }}") format("woff2"); font-weight: {{ f.weight | default(value=400) }}; font-display: swap; }
 {%- endif %}{% endfor %}
 .specimens { margin: 2.5rem 0; border-top: 1px solid var(--line); }
 .specimen { padding: 1.4rem 0 1.2rem; border-bottom: 1px solid var(--line); }
@@ -20,10 +21,11 @@
 {%- for f in doc.faces %}{% if f.family %}
   <div class="specimen" role="listitem">
     <p class="specimen__sample" style="font-family: {{ f.family | safe }}; font-size: {{ f.size | default(value=1.8) }}em;{% if f.weight %} font-weight: {{ f.weight }};{% endif %}{% if f.style %} font-style: {{ f.style }};{% endif %}">{{ f.sample }}</p>
-    <p class="specimen__meta"><span class="specimen__name"><a href="{{ f.url }}">{{ f.name }}</a></span><span>{{ f.designer }}</span><span>{% for u in f.uses %}<a href="{{ u.1 }}">{{ u.0 }}</a>{% if not loop.last %}, {% endif %}{% else %}not in use yet{% endfor %}</span><span>{{ f.licence }}</span></p>
+    <p class="specimen__meta"><span class="specimen__name"><a href="{{ f.url }}">{{ f.name }}</a></span><span>{{ f.designer }}</span><span>{% for u in f.uses %}<a href="{{ u[1] }}">{{ u[0] }}</a>{% if not loop.last %}, {% endif %}{% else %}not in use yet{% endfor %}</span><span>{{ f.licence }}</span></p>
   </div>
 {%- endif %}{% endfor %}
 </div>
 {%- for f in doc.faces %}{% if not f.family %}
-<p class="specimens__unset">Not set here: <a href="{{ f.url }}">{{ f.name }}</a> ({{ f.designer }}; {% for u in f.uses %}<a href="{{ u.1 }}">{{ u.0 }}</a>{% if not loop.last %}, {% endif %}{% endfor %}), whose licence is the {{ f.licence }}.</p>
+<p class="specimens__unset">Not set here: <a href="{{ f.url }}">{{ f.name }}</a> ({{ f.designer }}; {% for u in f.uses %}<a href="{{ u[1] }}">{{ u[0] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}), whose licence is the {{ f.licence }}.</p>
 {%- endif %}{% endfor %}
+{%- endcomponent type_specimens %}

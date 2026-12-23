@@ -171,7 +171,7 @@ Supervisor.start_link(children, strategy: :one_for_one, name: Broodwar.Superviso
 
 broodwar.live runs on one node, with SQLite. On two machines, with the database moved to PostgreSQL so both can reach it, the same tree looks like this:
 
-{% diagram(title="One application on the BEAM, on two nodes") %}
+{% <diagram title="One application on the BEAM, on two nodes"> %}
    node a                                     node b
   ┌────────────────────────────────────┐      ┌──────────────────────┐
   │ Broodwar.Supervisor (one_for_one)  │      │ Broodwar.Supervisor  │
@@ -188,7 +188,7 @@ broodwar.live runs on one node, with SQLite. On two machines, with the database 
                     └─────────────────┬──────────────────┘
                                       ▼
                       PostgreSQL: data, and Oban's jobs
-{% end %}
+{% </diagram> %}
 
 When the throttle process crashes, its supervisor starts a fresh one, and the open connections, the job queues and the other node never notice. A message published on one node reaches subscribers on the other. That is the whole distributed system, and none of it needed a separate piece of infrastructure.
 

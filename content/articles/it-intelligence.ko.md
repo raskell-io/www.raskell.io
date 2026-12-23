@@ -27,7 +27,7 @@ in_short = [
 
 서류상으로는 깔끔한 사슬입니다.
 
-{% diagram(title="The chain as it is drawn") %}
+{% <diagram title="The chain as it is drawn"> %}
    ┌──────────────────────────┐
    │ corporate strategy       │
    └─────────────┬────────────┘
@@ -43,7 +43,7 @@ in_short = [
    ┌──────────────────────────┐
    │ 10+ market units         │  actual systems, actual teams, actual budgets
    └──────────────────────────┘
-{% end %}
+{% </diagram> %}
 
 실제로는 각각의 화살표가 사람이 문서로, 저마다 다른 속도로 하는 번역입니다. 전략은 1년 단위로 움직이고, 역량 맵는 누군가 시간이 날 때 움직이며, 솔루션 설계는 프로젝트마다, 시스템 자체는 매일 움직입니다. 하나의 역량이 열 개의 마켓 유닛에서 해석되고 나면 열 개의 해석이 생기고, 그것들이 어디서 갈라지는지 값싸게 볼 방법은 없습니다.
 
@@ -61,7 +61,7 @@ in_short = [
 
 저는 스쿼드 영역의 모든 데이터 구조를 **매니페스트**(manifest)로 형식화했습니다. 노출, WAF 정책, CDN 구성, DNS 레코드, 그리고 그것들이 서로 어떻게 연결되는지를 선언적으로 기술하고 Git에 저장한 것입니다. 매니페스트 위에는 세 개의 계층이 놓였습니다.
 
-{% diagram(title="The web delivery self-service, one squad's scope") %}
+{% <diagram title="The web delivery self-service, one squad's scope"> %}
    ┌──────────────────────────┐
    │ Web frontend             │  self-service portal: see what is
    │                          │  exposed and how, order changes
@@ -79,7 +79,7 @@ in_short = [
           ▼            ▼
     manifests in Git    WAF, CDN, ingress proxies, DNS
     (source of truth)
-{% end %}
+{% </diagram> %}
 
 포털은 매니페스트를 감싼 파사드였습니다. 팀은 자기 서비스를 찾아서, 그것이 어느 경계를 통해 도달 가능한지, 어떤 WAF 규칙이 적용되는지, CDN이 어떻게 캐시하고 전달하는지, 어떤 DNS 레코드가 어디를 가리키는지를 한곳에서 볼 수 있었고, CDN 벤더의 계정이 전혀 필요하지 않았습니다. 변경이 필요하면 포털에서 주문했습니다. 백엔드가 컨트롤 플레인 역할을 하며 요청을 검증하고 지속형 워크플로를 시작했고, 워크플로는 예전에 사람인 운영자가 하던 일을 했습니다. Git의 매니페스트를 갱신하고, 변경을 WAF, CDN, 프록시, DNS에 적용하고, 결과를 확인하고, 필요하면 롤백했습니다. 시간이 지나면서 워크플로는 전담 운영자가 필요했던 운영 업무를 사실상 전부 넘겨받았습니다.
 
@@ -192,7 +192,7 @@ EA 리포지토리는 아키텍트가 아키텍트를 위해 관리하는, 큐�
 
 제가 만들기 시작한 플랫폼에는 세 개의 계층이 있고, 핵심은 가운데 계층입니다.
 
-{% diagram(title="Enterprise Context Platform") %}
+{% <diagram title="Enterprise Context Platform"> %}
    SOURCES                 CONTEXT MODEL              SURFACES
    EA repository ─────┐
    data catalogue ────┤    ┌────────────────────┐
@@ -206,7 +206,7 @@ EA 리포지토리는 아키텍트가 아키텍트를 위해 관리하는, 큐�
             ingest                   ▼
                             artifacts: analyses, business
                             cases, diagrams, ADRs
-{% end %}
+{% </diagram> %}
 
 **수집(ingestion).** 각 소스에는 커넥터가 하나씩 붙습니다. 그중 일부는 정적이고 결정론적입니다. 컨테이너 플랫폼의 네임스페이스는 네임스페이스이고, 소스 코드 플랫폼의 팀은 팀이며, EA 리포지토리의 애플리케이션에는 ID가 있습니다. 일부는 도움이 필요합니다. `pol-adm-svc-v2`라는 리포지토리를 EA 리포지토리의 애플리케이션 “Policy Administration”에 연결하는 것은 판단의 문제이고, 수집이 AI의 도움을 받는 곳이 바로 여기입니다. 모델이 이름, README, 소유자, 배포 레이블, 설명을 바탕으로 연결을 제안하고, 얼마나 확신하는지와 그 이유를 기록합니다.
 
@@ -285,7 +285,7 @@ Repository:
 
 시간이 지나면서 더 많은 데이터가 2차에서 1차로 옮겨 갑니다. 어떤 데이터 세트가 큐레이션되고, 높은 점수를 받고, 모델을 통해 어디서나 쓰이는데, 원래 도구는 그것을 관리할 두 번째 장소라는 것 말고는 아무것도 더하지 않는다면, 합리적인 일은 컨텍스트 모델을 그 데이터의 권위 있는 원천으로 선언하고 사본을 은퇴시키는 것입니다.
 
-{% diagram(title="How a data set changes standing") %}
+{% <diagram title="How a data set changes standing"> %}
    ┌──────────────────────────┐
    │ ingested from a source   │  secondary: the source wins
    └─────────────┬────────────┘
@@ -304,7 +304,7 @@ Repository:
    │ declared primary in      │  an explicit decision, with
    │ the Context Model        │  an owner and a date
    └──────────────────────────┘
-{% end %}
+{% </diagram> %}
 
 이 이동은 언제나 데이터 세트마다 소유자와 날짜를 붙여 내리는 명시적인 결정이며, 그래서 모두가 사실을 어디서 고쳐야 하는지 압니다.
 

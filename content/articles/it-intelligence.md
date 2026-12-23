@@ -33,7 +33,7 @@ For the last while I was an Enterprise Solution Architect for agentic AI and AI 
 
 On paper that is a clean chain.
 
-{% diagram(title="The chain as it is drawn") %}
+{% <diagram title="The chain as it is drawn"> %}
    ┌──────────────────────────┐
    │ corporate strategy       │
    └─────────────┬────────────┘
@@ -49,7 +49,7 @@ On paper that is a clean chain.
    ┌──────────────────────────┐
    │ 10+ market units         │  actual systems, actual teams, actual budgets
    └──────────────────────────┘
-{% end %}
+{% </diagram> %}
 
 In practice each arrow is a translation done by people, in documents, at different speeds: strategy moves yearly, capability maps when someone has time, solution designs per project, and the systems themselves daily. By the time a capability has been interpreted by ten market units, you have ten interpretations, and no cheap way to see where they diverge.
 
@@ -67,7 +67,7 @@ The other one is, in hindsight, a small Enterprise Context Platform, scoped to t
 
 I formalised every data structure in the squad's domain as a **manifest**: a declarative, Git-persisted description of an exposure, a WAF policy, a CDN configuration, a DNS record, and how they related. On top of the manifests sat three layers:
 
-{% diagram(title="The web delivery self-service, one squad's scope") %}
+{% <diagram title="The web delivery self-service, one squad's scope"> %}
    ┌──────────────────────────┐
    │ Web frontend             │  self-service portal: see what is
    │                          │  exposed and how, order changes
@@ -85,7 +85,7 @@ I formalised every data structure in the squad's domain as a **manifest**: a dec
           ▼            ▼
     manifests in Git    WAF, CDN, ingress proxies, DNS
     (source of truth)
-{% end %}
+{% </diagram> %}
 
 The portal was a facade over the manifests. A team could look up its service and see, in one place, through which perimeter it was reachable, which WAF rules applied, how the CDN cached and forwarded, and which DNS records pointed where, without ever needing an account with the CDN vendor. When they wanted a change, they ordered it in the portal. The backend acted as the control plane, validated the request and started a durable workflow, and the workflow did what a human operator used to do: update the manifest in Git, apply the change to the WAF, the CDN, the proxies and the DNS, check the result and roll back if needed. Over time, the workflows took over practically all of the operational work that had needed dedicated operators.
 
@@ -198,7 +198,7 @@ An EA repository is a curated description of the landscape, maintained by archit
 
 The platform I started building has three layers, and the middle one is the point.
 
-{% diagram(title="Enterprise Context Platform") %}
+{% <diagram title="Enterprise Context Platform"> %}
    SOURCES                 CONTEXT MODEL              SURFACES
    EA repository ─────┐
    data catalogue ────┤    ┌────────────────────┐
@@ -212,7 +212,7 @@ The platform I started building has three layers, and the middle one is the poin
             ingest                   ▼
                             artifacts: analyses, business
                             cases, diagrams, ADRs
-{% end %}
+{% </diagram> %}
 
 **Ingestion.** Each source gets a connector. Some of it is static and deterministic: a namespace on the container platform is a namespace, a team on the source code platform is a team, an application in the EA repository has an ID. Some of it needs help. Mapping a repository called `pol-adm-svc-v2` to the application "Policy Administration" in the EA repository is a judgement call, and that is where the ingestion is AI-assisted: a model proposes the link from names, READMEs, owners, deployment labels and descriptions, and records how confident it is and why.
 
@@ -291,7 +291,7 @@ Some of it is a **primary source**: the Context Model is the authoritative place
 
 Over time, more data moves from secondary to primary. When a data set is curated, scored highly and used everywhere through the model, and the original tool adds nothing but a second place to maintain it, the sensible thing is to declare the Context Model authoritative for it and retire the copy.
 
-{% diagram(title="How a data set changes standing") %}
+{% <diagram title="How a data set changes standing"> %}
    ┌──────────────────────────┐
    │ ingested from a source   │  secondary: the source wins
    └─────────────┬────────────┘
@@ -310,7 +310,7 @@ Over time, more data moves from secondary to primary. When a data set is curated
    │ declared primary in      │  an explicit decision, with
    │ the Context Model        │  an owner and a date
    └──────────────────────────┘
-{% end %}
+{% </diagram> %}
 
 The move is always an explicit decision, made per data set, with an owner and a date, so everyone knows where to correct a fact.
 

@@ -1,7 +1,9 @@
-{#- Context graph: {{ context_graph(kind="layer") }} or {{ context_graph(kind="router") }}
+{#- Context graph: {{ <context_graph kind="layer" /> }} or {{ <context_graph kind="router" /> }}
     Two static SVG figures for Context Is King, drawn in the site's colour tokens (sass/site.scss, .cg) so they follow
     light and dark. Labels come from data/context-graph.toml, by the page language (en, zh, ko). The Markdown copy gets a line instead. -#}
-{%- set l = lang | default(value="en") -%}
+{% component context_graph(kind, @lang="en") -%}
+
+{%- set l = lang -%}
 {%- set t = load_data(path="data/context-graph.toml") -%}
 {%- if l in t %}{% set s = t[l] %}{% else %}{% set s = t.en %}{% endif -%}
 {%- set id = "cg-" ~ kind -%}
@@ -125,3 +127,4 @@
   <figcaption>{{ s.router_caption }}</figcaption>
 </figure>
 {%- endif %}
+{%- endcomponent context_graph %}

@@ -236,7 +236,7 @@ It reads your existing configuration, generates `hx.toml`, creates a lockfile, a
 
 hx is structured as a Rust workspace with 14 crates:
 
-{% diagram(title="hx workspace architecture") %}
+{% <diagram title="hx workspace architecture"> %}
                           hx-cli
                             │
               ┌─────────────┼─────────────┐
@@ -252,7 +252,7 @@ hx-cache  hx-toolchain
 hx-doctor
 
 Separate concerns: hx-plugins, hx-lsp, hx-warnings, hx-telemetry
-{% end %}
+{% </diagram> %}
 
 Each crate has a single responsibility. `hx-solver` knows how to resolve dependencies but nothing about building. `hx-cabal` knows how to invoke Cabal but nothing about configuration. `hx-toolchain` manages GHC installations but nothing about lockfiles. This separation means you can test the resolver without setting up a build environment, and you can change the build backend without touching the resolver.
 

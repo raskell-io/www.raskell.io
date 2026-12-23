@@ -26,7 +26,7 @@ Early on, as a young and very online person, I found an internet forum called Pe
 
 In the subculture you wear your types the way a general wears medals: as many as fit on the chest, each one from a different campaign. I enjoy thinking about all of them, and I have enough distance not to take any of them too seriously. So, with a straight face:
 
-{% type_cards(icons=["mbti", "jung", "keirsey", "enneagram", "zodiac", "disc", "house", "element", "mtg"]) %}
+{% <type_cards icons={["mbti", "jung", "keirsey", "enneagram", "zodiac", "disc", "house", "element", "mtg"]}> %}
 - *MBTI* **INFJ** Introversion, intuition, feeling, judging.
 - *Jungian functions* **Ni Fe Ti Se** Introverted intuition leads, extraverted feeling follows.
 - *Keirsey temperament* **NF** The Idealist, and among them the Counselor.
@@ -36,7 +36,7 @@ In the subculture you wear your types the way a general wears medals: as many as
 - *Hogwarts house* **Slytherin** According to Pottermore.
 - *Element* <strong class="typecards__split"><span><span class="typecards__glyph">▽</span> Water</span><span class="typecards__stack"><span>then</span><span><span class="typecards__glyph">△</span> Fire</span></span></strong> Water first, then fire, of the four: fire, water, air, and earth.
 - *Magic: The Gathering* <strong class="typecards__split"><span>Control</span><span class="typecards__stack"><span>and combo</span><span>W/B + U</span></span></strong> Black, white, or both, usually with blue. Not a typology, but it says something.
-{% end %}
+{% </type_cards> %}
 
 **MBTI and the functions are two different things**, often taken for one. MBTI sorts me on four preferences and hands me a letter for each: INFJ. The cognitive functions are Jung's, and the stack is what the forums built from them: for an INFJ, introverted intuition first, extraverted feeling second, introverted thinking third, extraverted sensing last. The two meet at one letter. In Myers and Briggs's reading, J and P *"indicate a person's most preferred extraverted function"*, which for an introvert is the second one: for me, Fe. You can accept the letters and reject the stack, or the other way round, and in the forums people do both, loudly. I care more about the stack, and I wrote a separate note on [the eight functions and the names Personality Hacker gave them](@/notes/eight-functions-and-a-car.md). Ni is the part I recognise: I take in the world as patterns, and I tend to see where something is going before I can say why. Fe keeps it company, reading the mood of a room and wanting it to be well.
 

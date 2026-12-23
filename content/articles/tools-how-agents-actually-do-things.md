@@ -44,7 +44,7 @@ The lesson from this lineage is one sentence. The model talks JSON now. The work
 
 A tool layer has three pieces. The model picks. The registry resolves. The handler runs.
 
-{% diagram(title="The tool layer of an agent") %}
+{% <diagram title="The tool layer of an agent"> %}
                 ┌───────────────────┐
                 │      Model        │
                 │ "I want to call   │
@@ -72,7 +72,7 @@ A tool layer has three pieces. The model picks. The registry resolves. The handl
                 ┌───────────────────┐
                 │  tool_result      │ ───▶  back into context
                 └───────────────────┘
-{% end %}
+{% </diagram> %}
 
 What the model sees and what the handler runs are decoupled. The model sees a name, a description, and a JSON schema for inputs. The handler sees parsed arguments and returns a result string. The registry is the seam. Every tool engineering decision in this post is about that seam.
 

@@ -1,5 +1,5 @@
 {#- A small round portrait set in front of a name, the size of the text around it:
-    {{ portrait(name="Friedrich Nietzsche") }}**Friedrich Nietzsche.** ...
+    {{ <portrait name="Friedrich Nietzsche" /> }}**Friedrich Nietzsche.** ...
     The picture is <portraits>/<slug of the name>.avif (portraits under [extra.seijaku] in config.toml, a folder
     under static/); the map uses the same file for the person's node. Without a file, the circle carries the
     initials. The picture sits in the theme's tritone (#seijaku-grade) and shows its own colours when the portrait
@@ -7,16 +7,17 @@
     When <portraits>/large/<slug>.avif exists, the portrait is a button that opens the whole picture in a popover
     (the HTML popover attribute: no script, Esc or a click outside closes it), with the name, the caption and the
     credit from data/portraits.toml. -#}
-{%- set name = name | default(value="") %}{%- set dir = config.extra.seijaku.portraits | default(value="images/people") %}
+{% component portrait(name="", @config) -%}
+{%- set dir = config.extra.seijaku.portraits | default(value="images/people") %}
 {%- set pslug = name | slugify %}{% set src = dir ~ "/" ~ pslug ~ ".avif" %}{% set big = dir ~ "/large/" ~ pslug ~ ".avif" %}
 {%- set meta = get_image_metadata(path="static/" ~ src, allow_missing=true) -%}
 {%- set bmeta = get_image_metadata(path="static/" ~ big, allow_missing=true) -%}
 {%- set info = load_data(path="data/portraits.toml", required=false) %}{% set p = false %}
 {%- if info and pslug in info %}{% set p = info[pslug] %}{% endif -%}
 {%- if meta -%}
-{%- set u = get_url(path=src) %}{% set imgs = '<img class="portrait__img" src="' ~ u ~ '" alt="" width="80" height="80" loading="lazy" decoding="async"><img class="portrait__img portrait__grade" src="' ~ u ~ '" alt="" width="80" height="80" loading="lazy" decoding="async">' -%}
+{%- set u = get_url(path=src, lang=config.default_language) %}{% set imgs = '<img class="portrait__img" src="' ~ u ~ '" alt="" width="80" height="80" loading="lazy" decoding="async"><img class="portrait__img portrait__grade" src="' ~ u ~ '" alt="" width="80" height="80" loading="lazy" decoding="async">' -%}
 {%- if bmeta -%}
-<button type="button" class="portrait portrait--open" popovertarget="portrait-{{ pslug }}" aria-label="Show the picture of {{ name }}">{{ imgs | safe }}</button><span class="portrait-pop" id="portrait-{{ pslug }}" popover><span class="portrait-pop__card"><img class="portrait-pop__img" src="{{ get_url(path=big) | safe }}" alt="{{ name }}" width="{{ bmeta.width }}" height="{{ bmeta.height }}" loading="lazy" decoding="async"><span class="portrait-pop__text"><strong class="portrait-pop__name">{{ name }}</strong>{% if p and p.caption %} <span class="portrait-pop__caption">{{ p.caption }}</span>{% endif %}{% if p and p.credit %}<span class="portrait-pop__credit">{% if p.source %}<a href="{{ p.source | safe }}" rel="noopener">{{ p.credit }}</a>{% else %}{{ p.credit }}{% endif %}</span>{% endif %}</span><button type="button" class="portrait-pop__close" popovertarget="portrait-{{ pslug }}" popovertargetaction="hide" aria-label="Close">×</button></span></span>
+<button type="button" class="portrait portrait--open" popovertarget="portrait-{{ pslug }}" aria-label="Show the picture of {{ name }}">{{ imgs | safe }}</button><span class="portrait-pop" id="portrait-{{ pslug }}" popover><span class="portrait-pop__card"><img class="portrait-pop__img" src="{{ get_url(path=big, lang=config.default_language) | safe }}" alt="{{ name }}" width="{{ bmeta.width }}" height="{{ bmeta.height }}" loading="lazy" decoding="async"><span class="portrait-pop__text"><strong class="portrait-pop__name">{{ name }}</strong>{% if p and p.caption %} <span class="portrait-pop__caption">{{ p.caption }}</span>{% endif %}{% if p and p.credit %}<span class="portrait-pop__credit">{% if p.source %}<a href="{{ p.source | safe }}" rel="noopener">{{ p.credit }}</a>{% else %}{{ p.credit }}{% endif %}</span>{% endif %}</span><button type="button" class="portrait-pop__close" popovertarget="portrait-{{ pslug }}" popovertargetaction="hide" aria-label="Close">×</button></span></span>
 {%- else -%}
 <span class="portrait" aria-hidden="true">{{ imgs | safe }}</span>
 {%- endif -%}
@@ -24,3 +25,4 @@
 {%- set words = name | split(pat=" ") %}{% set i1 = words | first | truncate(length=1, end="") %}{% set i2 = words | last | truncate(length=1, end="") %}{% set ini = i1 ~ i2 -%}
 <span class="portrait portrait--initials" aria-hidden="true"><span>{{ ini | upper }}</span></span>
 {%- endif -%}
+{%- endcomponent portrait %}

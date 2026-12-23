@@ -168,7 +168,7 @@ Supervisor.start_link(children, strategy: :one_for_one, name: Broodwar.Superviso
 
 而这是它在两台机器上运行时的样子：
 
-{% diagram(title="One application on the BEAM, on two nodes") %}
+{% <diagram title="One application on the BEAM, on two nodes"> %}
    node a                                     node b
   ┌────────────────────────────────────┐      ┌──────────────────────┐
   │ Broodwar.Supervisor (one_for_one)  │      │ Broodwar.Supervisor  │
@@ -185,7 +185,7 @@ Supervisor.start_link(children, strategy: :one_for_one, name: Broodwar.Superviso
                     └─────────────────┬──────────────────┘
                                       ▼
                       PostgreSQL: data, and Oban's jobs
-{% end %}
+{% </diagram> %}
 
 当限流进程崩溃时，它的监督者会启动一个新的，而打开的连接、作业队列和另一个节点都不会察觉。在一个节点上发布的消息会到达另一个节点上的订阅者。这就是整个分布式系统，其中没有任何一部分需要一件单独的基础设施。
 

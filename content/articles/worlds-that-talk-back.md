@@ -31,9 +31,9 @@ I would like to build worlds that answer that question. [I Stopped Consuming](/a
 
 The games I mean have several names, and none of them fits exactly. The oldest is the city builder. In 1985 Will Wright began work on a game with no enemy to beat and no level to finish: you zone land, lay roads and power lines, set a tax rate, and watch a city grow or decline by rules you can learn but not command. Publishers turned it down, because it had none of the arcade action that sold games in the 1980s, and *SimCity* only came out in 1989, when Broderbund agreed to distribute it. It sold slowly at first and then very well, and it stands at the start of a whole genre, the [construction and management simulation](https://en.wikipedia.org/wiki/Construction_and_management_simulation), in which, as Wikipedia puts it, the goal is *"not to defeat an enemy, but to build something within the context of an ongoing process."*
 
-{% graded_figure(src="worlds-that-talk-back-micropolis.avif", alt="A large city in Micropolis seen from above, with zones, roads, rail and a burnt district, and a message box listing pollution, traffic and crime") %}
+{% <graded_figure src="worlds-that-talk-back-micropolis.avif" alt="A large city in Micropolis seen from above, with zones, roads, rail and a burnt district, and a message box listing pollution, traffic and crime"> %}
 *Micropolis*, the freed source code of the original *SimCity*. The whole city speaks through the box at the top left: *"Pollution very high. Heavy Traffic reported. Crime very high."* Screenshot by Tomhannen and bayo, GPLv3, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Micropolis_-_big_city.png).
-{% end %}
+{% </graded_figure> %}
 
 In the same year the British studio Bullfrog released *Populous*, designed by Peter Molyneux and first tried out as a board game the team built from Lego. It makes you a deity over a people who walk, farm and multiply on their own, and whom you lead through direction, manipulation and divine intervention, never by the hand. It is considered the first [god game](https://en.wikipedia.org/wiki/God_game). Bullfrog went on to *Theme Park*, whose visitors get thirsty when you oversalt the chips and sick when the roller coaster runs too fast; the teenager who built them was Demis Hassabis, who later founded DeepMind. Molyneux's most ambitious god game was *Black & White* (2001), in which you also raise a creature that learns from what you do: according to the [Wikipedia article](https://en.wikipedia.org/wiki/Black_%26_White_(video_game)), it was taught with a reinforcement learning system of slaps and strokes, on top of a model of beliefs, desires and intentions. Hassabis worked on its early design for that reason, as I wrote in [Win Everything, Control No One](@/articles/win-everything-control-no-one.md): it was the first game whose creatures changed their own rules.
 
@@ -41,9 +41,9 @@ Where I grew up, the genre had a German accent and a German name, *Aufbauspiele*
 
 These games grew up next to the German board games, the *Autorenspiele* I wrote about in [Board games already solved agent coordination](@/notes/board-games-already-solved-agent-coordination.md), and they have a lot in common with them: you compete for the same land and the same goods, you hurt each other only indirectly, and nobody is knocked out. In 2020 Martin Wallace even turned *Anno 1800* into a board game for Kosmos.
 
-{% graded_figure(src="worlds-that-talk-back-anno-1602.avif", alt="An island in Anno 1602 seen from above at an angle, built over with houses, squares and a palace to its shores, sailing ships at the quays and a farming colony on a neighbouring island") %}
+{% <graded_figure src="worlds-that-talk-back-anno-1602.avif" alt="An island in Anno 1602 seen from above at an angle, built over with houses, squares and a palace to its shores, sailing ships at the quays and a farming colony on a neighbouring island"> %}
 *Anno 1602*, in the *History Edition* that Ubisoft announced in May 2020: one island built over to its shores, ships at the quays, and the next colony on the island beside it. Press screenshot © Ubisoft, from the [Ubisoft newsroom](https://newsroom.ubisoft-press.com/anno-history-collectionab-dem-25-juni-verfugbar), cropped.
-{% end %}
+{% </graded_figure> %}
 
 ## Why they are a joy
 
@@ -53,9 +53,9 @@ It is also escapism, as I admitted in [Blue water, white plastic](@/notes/blue-w
 
 I also learned from them. As a child I first understood from *Anno* what an economy is: that a town depends on chains of goods, that people accept a tax only up to a point, and that settlers who are not given cloth and spices do not stay quiet. *Anno 1602* put me on islands in a sea that looked to me like the Caribbean, in the century of colonies. *Anno 1404* (2009) split its world into an Occident and an Orient, and the western towns could not grow without spice and indigo shipped from the east, which was my first picture of the trade between East and West that ran along the Silk Road. *Anno 1800* (2019) is the Industrial Revolution, with its factories and its workers. I learned a good deal of history and economics from these games, roughly and with mistakes.
 
-{% graded_figure(src="worlds-that-talk-back-anno-1800.avif", alt="A harbour basin in Anno 1800 surrounded by red-brick warehouses with green roofs, small boats unloading, and factory chimneys smoking behind") %}
+{% <graded_figure src="worlds-that-talk-back-anno-1800.avif" alt="A harbour basin in Anno 1800 surrounded by red-brick warehouses with green roofs, small boats unloading, and factory chimneys smoking behind"> %}
 *Anno 1800* (2019), the seventh game of the series, in its *Speicherstadt* expansion from 2021: warehouses around a harbour basin, chimneys behind them, and a town that needs things. Press screenshot © Ubisoft, from the [Ubisoft newsroom](https://newsroom.ubisoft-press.com/anno-1800-mit-dem-season-3-pass-zuruck-in-die-alte-welt), cropped.
-{% end %}
+{% </graded_figure> %}
 
 ## Two ways into a world
 
@@ -63,9 +63,9 @@ All of these games look down from above. A second family goes in at street level
 
 One game tried to have both views at once. *Dwarf Fortress*, in alpha since 2006, generates a world and [lets its history develop](https://en.wikipedia.org/wiki/Dwarf_Fortress) for as many years as you choose before you arrive, and then lets you run a fortress of dwarves in it or walk through it as a single adventurer. Wikipedia files it as a management simulation and a roguelike at once.
 
-{% graded_figure(src="worlds-that-talk-back-dwarf-fortress.avif", alt="Part of a Dwarf Fortress world map drawn in coloured text characters: grey mountains, green forests, blue sea and rivers") %}
+{% <graded_figure src="worlds-that-talk-back-dwarf-fortress.avif" alt="Part of a Dwarf Fortress world map drawn in coloured text characters: grey mountains, green forests, blue sea and rivers"> %}
 Part of a world generated by *Dwarf Fortress*, every mountain, forest and river a character on the screen. Map by Aaron A. Reed for *50 Years of Text Games*, PNG version by Dabmasterars, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Drawf_Fortress_-_Aaron_A._Reed_world_map.png), cropped.
-{% end %}
+{% </graded_figure> %}
 
 ## What was missing
 
@@ -81,7 +81,7 @@ The first run was called First Winter: ten people on a ten-by-ten map, with too 
 
 All four worlds would be built the same way, in three layers with a gate between them.
 
-{% diagram(title="Rules own the facts, models own the voices") %}
+{% <diagram title="Rules own the facts, models own the voices"> %}
   THE WORLD     plain code, deterministic, saved
                 grain, walls, weather, who is where, who owns what
                    │                                  ▲
@@ -92,7 +92,7 @@ All four worlds would be built the same way, in three layers with a gate between
                    │                                  ▲
                    ▼                                  │
   THE VOICE     a language model: speaks, chooses one proposed action
-{% end %}
+{% </diagram> %}
 
 The world is ordinary code, and it alone decides what is true. The person is data: what they need, what they remember, and what they believe, which is not always what happened. The voice is a language model that is shown only what that person could know, and returns a sentence and one proposed action. The gate checks the proposal against the rules and either applies it or tells the person that it did not work.
 

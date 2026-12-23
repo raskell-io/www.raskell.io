@@ -142,7 +142,7 @@ Anthropic은 자사 도구에서 한 걸음 더 나아갔습니다. 10월에 Ant
 
 에이전트 경험의 나머지 절반은 에이전트가 아는 것을 어디서 얻는가입니다. 에이전트가 기대는 컨텍스트의 종류에 대해서는 [Context Is the Product](/articles/context-is-the-product/)에서, 검색(retrieval)이 왜 도구에 속하는지에 대해서는 [Retrieval Is a Tool, Not a Layer](/articles/retrieval-is-a-tool-not-a-layer/)에서 썼습니다. 에이전트 쪽에서 보면, 이것은 공급망처럼 동작합니다.
 
-{% diagram(title="The context supply chain") %}
+{% <diagram title="The context supply chain"> %}
   sources                  channels                     the agent
   ─────────────────        ───────────────────────      ──────────────
   repository         ──▶   AGENTS.md, docs/, code  ──┐
@@ -152,7 +152,7 @@ Anthropic은 자사 도구에서 한 걸음 더 나아갔습니다. 10월에 Ant
   people             ──▶   reviews, approvals      ──┘
                                  │
      every link carries: provenance · freshness · a stable contract · a cost in tokens
-{% end %}
+{% </diagram> %}
 
 그 사슬의 모든 고리는 어떤 공급망이든 지니는 네 가지 속성을 가집니다. **출처:** 에이전트가 사실이 어디서 왔는지 알 수 있고, 나중에 사람이 그것을 확인할 수 있습니까? **신선도:** 사실에 날짜가 붙어 있습니까, 아니면 에이전트가 짐작해야 합니까? **안정적인 계약:** 채널이 버전이 바뀌어도 형태를 유지합니까, 아니면 바뀔 때마다 하류의 에이전트가 깨집니까? **비용:** 그 사실을 컨텍스트 창에 넣는 데 토큰이 얼마나 듭니까? Anthropic의 컨텍스트 엔지니어링 지침은 컨텍스트 창을 바로 그렇게 다룹니다. “따라서 컨텍스트는 한계 수익이 체감하는 유한한 자원으로 다뤄야 합니다”([Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)). 그리고 MCP 서버를 긴 도구 목록이 아니라 에이전트가 호출할 수 있는 코드로 제시하자, 그들의 워크플로 하나가 “150,000토큰에서 2,000토큰으로” 줄었습니다([Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)).
 

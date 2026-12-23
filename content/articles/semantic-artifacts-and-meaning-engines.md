@@ -231,7 +231,7 @@ If I were to draw the comparison shortly: Vera optimizes the generation loop. BH
 
 The reframing I find most useful is to put the old pipeline next to the new one and look at what changes.
 
-{% diagram(title="From compiler to meaning engine") %}
+{% <diagram title="From compiler to meaning engine"> %}
 Old pipeline
 ════════════
 
@@ -262,7 +262,7 @@ New pipeline
     │
     ▼
   explain     ───▶  provenance graph
-{% end %}
+{% </diagram> %}
 
 Every stage matters, and every stage has explicit outputs. Elaboration produces a fully grounded semantic artifact. Verification produces a graph of discharged and residual obligations. Planning produces a deterministic execution plan with a pinned environment and a capability set. Lowering produces target-specific code as one of several possible outputs. Execution produces results plus a provenance graph. Explanation reads the provenance graph and answers questions about why the system did what it did.
 
@@ -298,7 +298,7 @@ The work that gets more interesting, in this picture, is the work of building me
 
 The migration is staged. The way I think about the timeline:
 
-{% diagram(title="Migration roadmap") %}
+{% <diagram title="Migration roadmap"> %}
 Near term              Medium term            Long term
 (now)                  (2-3 years)            (3-10 years)
 
@@ -317,7 +317,7 @@ sidecars                                      lowering
 Improve auditability   Make the artifact    - infra policy
 without abandoning     the review surface   - audit/compliance
 the current stack
-{% end %}
+{% </diagram> %}
 
 I do not want to leave this post in the air. The trilogy has been escalating, and each step has been more speculative than the last. This post is the most speculative of the three. It is fair to ask what any of this implies for what we should be doing in 2026, not in 2036.
 

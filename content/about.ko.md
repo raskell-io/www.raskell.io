@@ -30,7 +30,7 @@ portrait_alt = "Raffael"
 
 ## 하는 일 {#what-i-do}
 
-{% tiles(cols=2) %}
+{% <tiles cols={2}> %}
 - <img class="tile-art" src="/images/what-i-do/agents.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[AI 및 에이전트 플랫폼](/ko/tags/ai-platforms/)** 모델 게이트웨이, 오케스트레이션, 컨텍스트, 메모리, 도구 사용, 거버넌스, 관측 가능성.
 - <img class="tile-art" src="/images/what-i-do/automation.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[플랫폼 자동화](/ko/tags/platform-automation/)** 워크플로, 가드레일, 셀프서비스, 운영 용이성.
 - <img class="tile-art" src="/images/what-i-do/edge.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[엣지 시스템](/ko/tags/edge-systems/)** 리버스 프록시, 정책, 관측 가능성, 안전한 변경.
@@ -41,21 +41,21 @@ portrait_alt = "Raffael"
 - <img class="tile-art" src="/images/what-i-do/simulations.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[시뮬레이션과 게임](/ko/tags/games/)** 실제 세계를 닮은 것도, 놀이를 위해 만든 것도 있는 상호작용 세계.
 - <img class="tile-art" src="/images/what-i-do/stories.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[이야기와 문화](/ko/tags/storytelling/)** 제가 거듭 돌아가는 게임, 책, 영화, 그리고 이야기가 사람에게 하는 일.
 - <img class="tile-art" src="/images/what-i-do/open-standards.avif" alt="" width="320" height="320" loading="lazy" decoding="async">**[개방형 표준](/ko/tags/open-standards/)** 벤더 종속보다 지속 가능한 해법.
-{% end %}
+{% </tiles> %}
 
 ## 프로젝트 {#projects}
 
 초기 단계의 벤처 몇 개와 대표 프로젝트들을 운영하고 있으며, 실험도 꾸준히 이어 가고 있습니다. 주요 프로젝트는 다음과 같습니다.
 
-{{ project_cards(slugs=["zentinel", "archipelag-io", "cyanea", "arcanist"]) }}
+{{ <project_cards slugs={["zentinel", "archipelag-io", "cyanea", "arcanist"]} /> }}
 
 [모든 프로젝트 →](/ko/projects/) · 그중 몇 개는 [투자를 받고 있습니다](/ko/invest/).
 
 ## 강연 {#speaking}
 
-{% panel(eyebrow="강연, 패널, 팟캐스트", title="최근에는 RSAC 2026과 바젤에서.", links=["강연과 일정|@/speaking.ko.md"]) %}
+{% <panel eyebrow="강연, 패널, 팟캐스트" title="최근에는 RSAC 2026과 바젤에서." links={["강연과 일정|@/speaking.ko.md"]}> %}
 플랫폼 자동화, 엣지 시스템, 응용 보안, 그리고 AI가 코드 대부분을 쓰게 되면서 달라지는 것들.
-{% end %}
+{% </panel> %}
 
 저는 또한 [Cloud Native Basel](https://www.meetup.com/cloudnativebasel/)을 세우고 운영했습니다. 바젤과 그 주변에서 Kubernetes와 클라우드 네이티브 인프라 위에서 무언가를 만드는 사람들을 위한 모임입니다.
 
@@ -67,8 +67,8 @@ portrait_alt = "Raffael"
 
 ## 연락 {#contact}
 
-{{ contact() }}
+{{ <contact /> }}
 
-비공개로 연락하시려면 {{ copy(text="raffael.schneider [at] protonmail.com") }}로 메일을 보내시고 위의 PGP 공개 키로 암호화해 주십시오. 지문은 {{ copy(text="5D02 29F9 A2F5 6DAE 792A C458 EB53 0F5C FBC2 1A8B", value="5D0229F9A2F56DAE792AC458EB530F5CFBC21A8B", code=true) }}입니다. 제 커밋은 서명되어 있으며 GitHub에서 검증됨으로 표시됩니다.
+비공개로 연락하시려면 {{ <copy text="raffael.schneider [at] protonmail.com" /> }}로 메일을 보내시고 위의 PGP 공개 키로 암호화해 주십시오. 지문은 {{ <copy text="5D02 29F9 A2F5 6DAE 792A C458 EB53 0F5C FBC2 1A8B" value="5D0229F9A2F56DAE792AC458EB530F5CFBC21A8B" code={true} /> }}입니다. 제 커밋은 서명되어 있으며 GitHub에서 검증됨으로 표시됩니다.
 
 이곳에 쓴 모든 글은 [CC BY 4.0](/ko/license/)에 따라 자유롭게 재사용할 수 있으며, 코드 예제는 MIT 라이선스입니다. 저를 출처로 밝히고 페이지를 링크해 주십시오.

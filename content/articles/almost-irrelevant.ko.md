@@ -168,7 +168,7 @@ Supervisor.start_link(children, strategy: :one_for_one, name: Broodwar.Superviso
 
 그리고 두 기계에서 실행되면 이런 모습입니다.
 
-{% diagram(title="One application on the BEAM, on two nodes") %}
+{% <diagram title="One application on the BEAM, on two nodes"> %}
    node a                                     node b
   ┌────────────────────────────────────┐      ┌──────────────────────┐
   │ Broodwar.Supervisor (one_for_one)  │      │ Broodwar.Supervisor  │
@@ -185,7 +185,7 @@ Supervisor.start_link(children, strategy: :one_for_one, name: Broodwar.Superviso
                     └─────────────────┬──────────────────┘
                                       ▼
                       PostgreSQL: data, and Oban's jobs
-{% end %}
+{% </diagram> %}
 
 스로틀 프로세스가 크래시하면 슈퍼바이저가 새 프로세스를 시작하고, 열린 연결, 작업 대기열, 다른 노드는 아무것도 알아차리지 못합니다. 한 노드에서 게시한 메시지는 다른 노드의 구독자에게 도달합니다. 이것이 분산 시스템의 전부이고, 그 어느 부분도 별도의 인프라를 필요로 하지 않았습니다.
 

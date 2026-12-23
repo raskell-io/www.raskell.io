@@ -33,9 +33,9 @@ The novel is set in a near-future North America where the United States, Canada 
 
 It opens with Hal at a college admissions interview in Arizona, unable to make anyone hear him, in a sentence that sets the tone for everything after:
 
-{% quote(source="David Foster Wallace, *Infinite Jest*, the opening scene") %}
+{% <quote source="David Foster Wallace, *Infinite Jest*, the opening scene"> %}
 I am seated in an office, surrounded by heads and bodies.
-{% end %}
+{% </quote> %}
 
 It does not tell this as a straight story. There are hundreds of characters, close to four hundred endnotes, and chapters that jump in time and voice. The plot does not resolve so much as stop.
 
@@ -47,9 +47,9 @@ The tennis academy is the part I find hardest to explain. It feels modern and so
 
 Under the jokes the academy is about being watched. The students want rankings, a place in the magazines, a future as a face on a screen. Lyle, a strange guru who lives in the weight room, tells the young LaMont Chu that famous men do not enjoy their photographs so much as fear the day they stop appearing, and then:
 
-{% quote(source="David Foster Wallace, *Infinite Jest*, Lyle to LaMont Chu") %}
+{% <quote source="David Foster Wallace, *Infinite Jest*, Lyle to LaMont Chu"> %}
 The truth will set you free. But not until it is finished with you.
-{% end %}
+{% </quote> %}
 
 ## An encyclopaedia you can open anywhere {#an-encyclopaedia}
 
@@ -65,9 +65,9 @@ One more consequence of the form surprised me. Because the novel does not depend
 
 My favourite example is a list. Somewhere in the Ennet House chapters, Wallace sets down, item after item, the things a person learns by living in a halfway house: street slang, how the twelve steps work in practice, what nobody tells you. Most of it is funny, until it turns:
 
-{% quote(source="David Foster Wallace, *Infinite Jest*, the list of what one learns at Ennet House") %}
+{% <quote source="David Foster Wallace, *Infinite Jest*, the list of what one learns at Ennet House"> %}
 That it is permissible to want. That everybody is identical in their secret unspoken belief that way deep down they are different from everyone else. That this isn't necessarily perverse.
-{% end %}
+{% </quote> %}
 
 ## Sincerity before it had a name {#sincerity}
 
@@ -85,23 +85,23 @@ The novel has two centres, and they move in opposite directions. Hal Incandenza 
 
 Ennet House is where the book is most serious, and it is also where its sincerity lives. The residents arrive sneering at the slogans of the twelve steps, One Day at a Time, Easy Does It, Keep Coming Back. Gately has watched dozens of them leave early and go back out and die, and he knows something they do not yet:
 
-{% quote(source="David Foster Wallace, *Infinite Jest*, Gately on Geoffrey Day") %}
+{% <quote source="David Foster Wallace, *Infinite Jest*, Gately on Geoffrey Day"> %}
 the thing is that the clichéd directives are a lot more deep and hard to actually do. To try and live by instead of just say.
-{% end %}
+{% </quote> %}
 
 That is the argument of the essay on irony, put inside a halfway house: the people who mock the slogans tend to go back out, and the ones who survive are the ones who do what the slogans say.
 
 Near the end Gately is shot, lies in a hospital bed in great pain, and refuses the painkillers he once lived for. How he gets through it is one of the best things in the book. He calls it Abiding: not looking at the hours ahead, only at the second he is in, living between one heartbeat and the next.
 
-{% quote(source="David Foster Wallace, *Infinite Jest*, Gately in the hospital") %}
+{% <quote source="David Foster Wallace, *Infinite Jest*, Gately in the hospital"> %}
 No one single instant of it was unendurable. Here was a second right here: he endured it.
-{% end %}
+{% </quote> %}
 
 What cannot be endured, he realises, is what his own head makes of all the seconds lined up ahead. That is the same trap Kate Gompert is caught in. The book's account of depression, given through her, is painfully exact:
 
-{% quote(source="David Foster Wallace, *Infinite Jest*, on Kate Gompert") %}
+{% <quote source="David Foster Wallace, *Infinite Jest*, on Kate Gompert"> %}
 The person in whom Its invisible agony reaches a certain unendurable level will kill herself the same way a trapped person will eventually jump from the window of a burning high-rise.
-{% end %}
+{% </quote> %}
 
 Wallace knew this material from close up. In his late twenties, after leaving a graduate programme in philosophy at Harvard, Wallace lived for a while at Granada House, a halfway house near Boston, and Ennet House is drawn from it. He played competitive junior tennis, as Hal does. And he took his own life in 2008, twelve years after the book came out. It is hard to read Hal now without thinking of that, or to read Gately's Abiding without hoping it worked for its author longer than it did. I do not think a reader is wrong to read the whole book in that light.
 
@@ -117,9 +117,9 @@ The feed never ends: TikTok, YouTube Shorts, Reels, Reddit, X, each one tuned to
 
 Marathe, the separatist, describes his plan for the film to the American agent in words that could be a product strategy:
 
-{% quote(source="David Foster Wallace, *Infinite Jest*, Marathe to Steeply") %}
+{% <quote source="David Foster Wallace, *Infinite Jest*, Marathe to Steeply"> %}
 Us, we will force nothing on U.S.A. persons in their warm homes. We will make only available. Entertainment. There will be then some choosing, to partake or choose not to.
-{% end %}
+{% </quote> %}
 
 At the other end stands *Grand Theft Auto VI*, which came out on 19 November 2026 and, by Rockstar's estimate, sold 3.79 billion dollars on its first day. It is the opposite of the feed: a world built by hand over many years by thousands of people, with the kind of superfluous detail I described above, the drawers you can open for no reason. I have heard more than one person say it may be the last game of its kind, because nobody will spend that much on one world again once worlds can be generated. I do not know if that is true, but it marks a fork. Entertainment can be a world someone made with care, or a stream that is made for you, of you, without end.
 

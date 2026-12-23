@@ -12,8 +12,9 @@ the fix is in the source file or in the generator, not in the output.
 
 ## Stack, in one paragraph
 
-Zola 0.22.1, always through mise (`mise exec zola@0.22.1 -- zola ...`; the zola on PATH is newer and
-incompatible). The theme is seijaku, a git submodule in `themes/seijaku` (standalone repo
+Zola 0.23.6, pinned in `mise.toml` (`mise exec zola@0.23.6 -- zola ...`). Pages are templates since 0.23: shortcodes are
+Tera components (`{{ <name a="x" /> }}`, `{% <name a="x"> %} ... {% </name> %}`), and Tera syntax shown as text goes
+in `{% raw %}`. The theme is seijaku, a git submodule in `themes/seijaku` (standalone repo
 `raskell-io/seijaku`). Anything another site could use belongs in the theme; raskell-specific things stay
 here (`templates/partials/head_extra.html`, `templates/partials/body_end.html`, `sass/site.scss`,
 `static/`, `.mise/tasks/`). Hosting is the Cloudflare Pages project `raskell-io`: CI
@@ -193,7 +194,7 @@ A chart of covers, such as the games on `/notes/goat-games/`, is one data file a
    Wikipedia's images are small; for sharper box art in the edition the reader knew, the task's header names better
    sources (libretro-thumbnails by console and region, Internet Archive box scans, Steam library artwork). Record
    where each came from in `art_source` and the edition in `edition`, and rebuild the small cover from the artwork.
-3. Put `{{ cover_chart(data="static/data/<chart>.json") }}` on a line of its own in the note. It draws the chart
+3. Put `{{ <cover_chart data="static/data/<chart>.json" /> }}` on a line of its own in the note. It draws the chart
    and the table; a click on a cover opens the overlay, and `#<chart>-<title-slug>` links to an entry. The Markdown
    copy of the note carries the table. Say in the note where the facts come from.
 
@@ -206,7 +207,7 @@ file and one line in a page.
    when the year comes. A chart on two axes: `title`, optionally `subtitle`, `x` and `y`, each
    `{ "label", "low", "high", "ticks" (optional) }`, and `points`, each `{ "label", "x", "y", "url", "note", "image" }`
    with `x` and `y` from -1 to 1. The formats are in the theme's `docs/shortcodes.md`.
-2. Put `{{ tier_list(data="static/data/<chart>.json") }}` or `{{ quadrant(data="static/data/<chart>.json") }}` on a
+2. Put `{{ <tier_list data="static/data/<chart>.json" /> }}` or `{{ <quadrant data="static/data/<chart>.json" /> }}` on a
    line of its own. It draws the chart without JavaScript and the same entries in a table under it;
    `#<chart>-<title-slug>` links to an entry. The Markdown copy carries the table and a link to the file. Say in the
    page where the placements come from and that they are opinion.
@@ -217,7 +218,7 @@ file and one line in a page.
 5. When a forecast comes due, change its `status`, and set `updated` on the page that shows it.
 
 ### Type specimens
-`{{ type_specimens(data="static/data/typefaces.json") }}` on a line of its own sets each typeface in itself, with its
+`{{ <type_specimens data="static/data/typefaces.json" /> }}` on a line of its own sets each typeface in itself, with its
 designer, where it is used, and its licence (on `/notes/typefaces-i-build-with/`). A face is one entry in `faces`; one the site does not
 load already gets a `file`, a small cut under `static/fonts/specimens/` (one weight, basic Latin, made with the fontTools
 instancer and subsetter, never of a font whose licence reserves its name) and a line in `LICENSES.md` there. Write
@@ -419,13 +420,13 @@ names, definitions, and a page per topic in every language.
 mise run tags-check                                   # vocabulary, reading log, categories, reviews
 mise run llms                                         # llms.txt, llms-full.txt, Markdown copies, reading.json (-- --drafts to include drafts locally)
 mise run topic-pages                                  # the topic pages of every translated language
-mise exec zola@0.22.1 -- zola build                   # add --drafts to see drafts
+mise exec zola@0.23.6 -- zola build                   # add --drafts to see drafts
 mise run map-layout                                   # the map's positions, stored in public/map/index.html
 mise run map-json && mise run garden-json             # the data files, from the built pages
 mise run page-data                                    # the graph and the search index out of their pages, into files
 mise run og articles/<slug>                           # one social card, to look at
-mise exec zola@0.22.1 -- zola check --skip-external-links
-mise exec zola@0.22.1 -- zola serve --drafts --port 1111
+mise exec zola@0.23.6 -- zola check --skip-external-links
+mise exec zola@0.23.6 -- zola serve --drafts --port 1111
 ```
 
 After a change to a template, a script, a stylesheet, or `static/_headers`, also run `mise run cache-check` on the build:
@@ -448,22 +449,22 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - Quote sources exactly; say what is sourced and what is opinion.
 - Italics are set in Computer Modern (`sass/site.scss`): use them for foreign words (`*Autorenspiele*`), titles of
   works, and in-text quotes from a source, written `*"..."*`. Not for scare quotes or words mentioned as words.
-- A longer quotation set apart goes in `{% quote(source="Author, *Work*, chapter 3") %} ... {% end %}`, not in a
+- A longer quotation set apart goes in `{% <quote source="Author, *Work*, chapter 3"> %} ... {% </quote> %}`, not in a
   Markdown `>` block (those are for notes and series lines): it is set in the same italic, with its source after a dash
   that the theme draws, so the prose itself still holds none.
-- A passage in another language goes in `{% excerpt(language="ja", translation="...", source="...") %} ... {% end %}`:
+- A passage in another language goes in `{% <excerpt language="ja" translation="..." source="..."> %} ... {% </excerpt> %}`:
   the original upright in its own script (Hebrew right to left), the translation and the source under it. The parameter
   is `language`, not `lang`, which Zola reserves for the page's own language.
-- A post on X goes in `{% x_post(name="...", handle="...", url="...", date="YYYY-MM-DDTHH:MM:00", views="...") %} ... {% end %}`,
+- A post on X goes in `{% <x_post name="..." handle="..." url="..." date="YYYY-MM-DDTHH:MM:00" views="..."> %} ... {% </x_post> %}`,
   its text copied exactly: drawn as X shows it, nothing loaded from X. `more = true` for a post quoted in part. Say in the
   prose what the post is (a rumour, a claim, an announcement); quoting it is not vouching for it.
-- Pictures that should show their colours on request: `{% graded_figure(src="a.avif, b.avif", alt="A | B", grid=true) %}caption{% end %}`
+- Pictures that should show their colours on request: `{% <graded_figure src="a.avif, b.avif" alt="A | B" grid={true}> %}caption{% </graded_figure> %}`
   (paths under `static/`; `grid` lays them out three across, each cropped to 4:3; `narrow` keeps one tall picture small, `tall` gives one with words in it more room). Each
   picture sits in a grade and shows its own colours on hover. The grade is the theme's tritone, or the page's own with
   `grade = "aqua"` under `[extra]` (`templates/partials/grades/`, one branch per grade in `body_end.html`). Colour
-  swatches after a name: `{{ palette(name="Y2K", colors="#c8d0d8 #8fb3d9") }}`. The Markdown copy turns the figure into
+  swatches after a name: `{{ <palette name="Y2K" colors="#c8d0d8 #8fb3d9" /> }}`. The Markdown copy turns the figure into
   images and its caption, and writes the palette's codes out.
-- A small round portrait in front of a person's name: `{{ portrait(name="C. G. Jung") }}**C. G. Jung.**`. The picture is
+- A small round portrait in front of a person's name: `{{ <portrait name="C. G. Jung" /> }}**C. G. Jung.**`. The picture is
   `static/images/people/<slug of the name>.avif` (80x80, cropped to the face, no metadata; the folder is `portraits`
   under `[extra.seijaku]`); without one the circle carries the initials. It sits in the tritone and shows its colours
   on hover, and the same file becomes the person's node on the map. Credit each picture (author, licence, Commons

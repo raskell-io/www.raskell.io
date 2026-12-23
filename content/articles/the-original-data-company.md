@@ -32,9 +32,9 @@ Money itself is the deepest example. The textbook story says that people bartere
 
 How that record is created today is less mysterious than it sounds, and less public than most people assume. In 2014 the Bank of England published a short article in its Quarterly Bulletin, ["Money creation in the modern economy"](https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy), explaining that most money in a modern economy takes the form of bank deposits, and that the principal way those deposits are created is commercial banks making loans. The Swiss economist [Mathias Binswanger](https://www.fhnw.ch/de/personen/mathias-binswanger) built a whole book on the consequences, *Geld aus dem Nichts* (*Money Out of Nothing*, 2015). Its first chapter, on how commercial banks create money, opens under a heading that says it all: "the false idea of banks as financial intermediaries" (*"Die falsche Vorstellung von Banken als Finanzintermediäre"*). The journalist Paul Schreyer takes the argument further in *Wer regiert das Geld?* (*Who Governs Money?*, 2016):
 
-{% excerpt(language="de", translation="All the decision-making power and sovereignty of a society comes down to two simple questions: Who may create money? And who decides how it is used?", source="Paul Schreyer, *Wer regiert das Geld?*, 2016") %}
+{% <excerpt language="de" translation="All the decision-making power and sovereignty of a society comes down to two simple questions: Who may create money? And who decides how it is used?" source="Paul Schreyer, *Wer regiert das Geld?*, 2016"> %}
 Alle Entscheidungsgewalt und Souveränität einer Gesellschaft läuft auf zwei simple Fragen hinaus: Wer darf das Geld erschaffen? Und wer entscheidet über seine Verwendung?
-{% end %}
+{% </excerpt> %}
 
 There is a large and heated debate about what this means for states and democracies, and I find it important, but it is not the subject here. The point I need is simpler: even the most basic product of the financial industry is an abstraction, a carefully maintained record of trust.
 
@@ -98,7 +98,7 @@ None of these rows is a metaphor. Pricing is a model fitted to data. Reserving i
 
 And there is a fractal in it, which I cannot resist. An insurer models the world. A reinsurer, the insurer of insurers, models the insurers' models. A regulator models the reinsurers and insurers to decide how much capital the whole system needs. Each layer is the same activity one scale up: build a model of the layer below, find where it is wrong, and put a price on the error.
 
-{% diagram(title="An insurer as a prediction pipeline") %}
+{% <diagram title="An insurer as a prediction pipeline"> %}
    ┌────────────────────────────┐
    │ data about the world       │  claims history, exposure, weather,
    │                            │  vehicles, buildings, health
@@ -122,7 +122,7 @@ And there is a fractal in it, which I cannot resist. An insurer models the world
    ┌────────────────────────────┐
    │ outcomes                   │  feed the next model
    └────────────────────────────┘
-{% end %}
+{% </diagram> %}
 
 Every step in that pipeline is technology in the sense I defined: either a model that makes a prediction, or a procedure that keeps a promise the same way every time. The balance sheet sits underneath as the backstop that makes the promise credible. It is not the product.
 

@@ -38,6 +38,7 @@ Projects also connect to the topics they are about, so the things I build sit ne
 
 None of this is maintained by hand. The graph is computed when the site is built, in the same template that renders the page. The article-to-article edges are my favorite part, because they come for free from writing:
 
+{% raw %}
 ```jinja
 {%- for a in sec.pages %}{% for b in sec.pages %}
   {%- if a.path != b.path and a.content is containing(b.path) %}
@@ -45,6 +46,7 @@ None of this is maintained by hand. The graph is computed when the site is built
   {%- endif %}
 {%- endfor %}{% endfor %}
 ```
+{% endraw %}
 
 If one post links to another, the template finds the other post's path in the rendered body and emits an edge. Every time I cross-reference something, the map grows a line. That is a quiet incentive to cross-reference more, which is exactly the habit I want.
 

@@ -17,7 +17,7 @@ raskell.io는 회사가 아니라 개인 사이트입니다. 글의 저자는 Ra
 
 마크는 한 가지 색으로 그린 너구리(타누키)의 얼굴입니다. 사이트에서는 눈을 깜빡이고 주위를 둘러보지만, 여기 있는 파일은 가만히 있는 얼굴입니다. 로고 조합은 마크를 워드마크 옆에 둔 것으로, 기본으로 쓰는 형태입니다. 공간이 작거나 정사각형일 때는 마크만 씁니다.
 
-{{ brand_logos() }}
+{{ <brand_logos /> }}
 
 - ink 파일은 검은색이며 밝은 바탕에 씁니다. paper 파일은 미색(`#f6f5f2`)이며 어두운 바탕에 씁니다.
 - 마크 둘레에는 마크 높이의 절반 이상 여백을 둡니다.
@@ -28,19 +28,19 @@ raskell.io는 회사가 아니라 개인 사이트입니다. 글의 저자는 Ra
 
 배낭을 멘 타누키가 마스코트입니다. 마크만이 아니라 캐릭터가 들어갈 자리가 있는 곳에 씁니다. 인물 사진은 연사 페이지와 필자 표기에 씁니다.
 
-{{ brand_people(mascot="raskell 마스코트: 청록색 배낭을 멘 주황색 타누키", portrait="Raffael Schneider의 인물 사진") }}
+{{ <brand_people mascot="raskell 마스코트: 청록색 배낭을 멘 주황색 타누키" portrait="Raffael Schneider의 인물 사진" /> }}
 
 ## 색 {#colours}
 
 종이색과 먹색이 페이지의 바탕입니다. 강조색은 샴페인에서 펄과 아이스를 거쳐 시안과 바다 청록으로 이어지며, 이 흐름이 테두리와 강조에 쓰는 그러데이션입니다. 사이트의 사진과 표지도 같은 계열로, 짙은 녹색에서 바다 청록을 거쳐 샴페인과 펄까지의 색조로 보정합니다.
 
-{{ brand_palette() }}
+{{ <brand_palette /> }}
 
 ## 서체 {#type}
 
 본문과 제목은 Geist로 짭니다. 날짜, 라벨, 코드는 IBM Plex Mono로 짭니다. 작품 제목과 인용문은 Computer Modern Italic으로 짭니다. Unbounded는 워드마크에만 씁니다. 네 가지 모두 SIL Open Font License를 따르는 공개 서체입니다.
 
-{{ brand_type(sample="Tech that serves humans.") }}
+{{ <brand_type sample="Tech that serves humans." /> }}
 
 ## 소개 {#bio}
 

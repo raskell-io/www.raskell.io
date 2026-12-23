@@ -321,7 +321,7 @@ The same holds for agents, and the three reports agree on where the line is. Res
 
 Databases settled this long ago. Reads scale out to replicas; writes go through one primary. My advice for agents is the same.
 
-{% diagram(title="Fan out the reading, keep the writing in one thread") %}
+{% <diagram title="Fan out the reading, keep the writing in one thread"> %}
               ┌──────────────────────────────────┐
               │ the writer: one agent, one log   │
               │ owns the branch, makes every     │
@@ -337,7 +337,7 @@ Databases settled this long ago. Reads scale out to replicas; writes go through 
   │ the code ││ tickets  ││ the diff ││ the docs ││ logs     │
   └──────────┘└──────────┘└──────────┘└──────────┘└──────────┘
      the readers: many, parallel, disposable, read-only
-{% end %}
+{% </diagram> %}
 
 Fan out the reading: let ten agents search the codebase, read the tickets, review the diff, and check the documentation. Keep the writing in one thread that has seen all of it. When the work is too big for one thread, partition it so the writers do not share state, and give the boundaries an owner.
 

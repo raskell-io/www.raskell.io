@@ -22,7 +22,7 @@ Three of the heroes on this site share a look that I kept asking for without a w
 - **An elder who keeps the record.** One human in each scene, old and kind, who does not do the work but writes it down, signs it off, or knows where things are. The record is theirs.
 - **Warmth.** Lanterns, wood, brass, fires, and night outside. It is cosy, and a little funny, the way those games looked on a television in a living room.
 
-The palette, taken from the three heroes: night sky, moss, oak, campfire, lantern, and parchment, and the robots' white. {{ palette(name="Pixel Guild", colors="#242E51 #6A684B #8F4B33 #C86936 #F8D698 #F0E5CB #FEFEFE") }}
+The palette, taken from the three heroes: night sky, moss, oak, campfire, lantern, and parchment, and the robots' white. {{ <palette name="Pixel Guild" colors="#242E51 #6A684B #8F4B33 #C86936 #F8D698 #F0E5CB #FEFEFE" /> }}
 
 ## Where it comes from {#lineage}
 

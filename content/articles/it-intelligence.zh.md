@@ -27,7 +27,7 @@ in_short = [
 
 纸面上，这是一条干净的链条。
 
-{% diagram(title="The chain as it is drawn") %}
+{% <diagram title="The chain as it is drawn"> %}
    ┌──────────────────────────┐
    │ corporate strategy       │
    └─────────────┬────────────┘
@@ -43,7 +43,7 @@ in_short = [
    ┌──────────────────────────┐
    │ 10+ market units         │  actual systems, actual teams, actual budgets
    └──────────────────────────┘
-{% end %}
+{% </diagram> %}
 
 实际上，每一个箭头都是一次翻译，由人在文档里完成，速度各不相同：战略一年一变，能力地图在有人得空时才更新，解决方案设计按项目来，而系统本身每天都在变。等到一项能力被十个市场单元诠释过一遍，你就有了十种诠释，却没有任何低成本的办法看出它们在哪里分道扬镳。
 
@@ -61,7 +61,7 @@ in_short = [
 
 我把这个小队领域里的每一种数据结构都形式化成了一份 **manifest**（清单）：一种声明式的、持久化在 Git 里的描述，描述一次暴露、一条 WAF 策略、一份 CDN 配置、一条 DNS 记录，以及它们之间的关系。在这些清单之上有三层：
 
-{% diagram(title="The web delivery self-service, one squad's scope") %}
+{% <diagram title="The web delivery self-service, one squad's scope"> %}
    ┌──────────────────────────┐
    │ Web frontend             │  self-service portal: see what is
    │                          │  exposed and how, order changes
@@ -79,7 +79,7 @@ in_short = [
           ▼            ▼
     manifests in Git    WAF, CDN, ingress proxies, DNS
     (source of truth)
-{% end %}
+{% </diagram> %}
 
 门户是清单之上的一层外观。一个团队可以查到自己的服务，在一个地方看到：它通过哪个边界可达，哪些 WAF 规则适用，CDN 如何缓存和转发，哪些 DNS 记录指向哪里，完全不需要在 CDN 供应商那里开账号。想要变更时，他们在门户里下单。后端充当控制平面，校验请求并启动一个持久化工作流，工作流做的正是过去人工运维做的事：更新 Git 里的清单，把变更应用到 WAF、CDN、代理和 DNS 上，检查结果，必要时回滚。随着时间推移，这些工作流接管了过去需要专职运维人员承担的几乎全部运维工作。
 
@@ -192,7 +192,7 @@ EA 仓库是对版图的一份精心整理的描述，由架构师为架构师�
 
 我开始构建的这个平台有三层，中间那层才是重点。
 
-{% diagram(title="Enterprise Context Platform") %}
+{% <diagram title="Enterprise Context Platform"> %}
    SOURCES                 CONTEXT MODEL              SURFACES
    EA repository ─────┐
    data catalogue ────┤    ┌────────────────────┐
@@ -206,7 +206,7 @@ EA 仓库是对版图的一份精心整理的描述，由架构师为架构师�
             ingest                   ▼
                             artifacts: analyses, business
                             cases, diagrams, ADRs
-{% end %}
+{% </diagram> %}
 
 **摄取。** 每个来源都有一个连接器。其中一部分是静态且确定的：容器平台上的命名空间就是命名空间，源代码平台上的团队就是团队，EA 仓库里的应用有一个 ID。另一部分则需要帮助。把一个名为 `pol-adm-svc-v2` 的仓库映射到 EA 仓库里的应用「Policy Administration」，是一个需要判断的决定，而摄取正是在这里由 AI 辅助的：模型根据名称、README、所有者、部署标签和描述提出这条链接，并记录它有多大把握以及理由。
 
@@ -285,7 +285,7 @@ Context Model 中并不是所有数据都具有同等地位，模型会明确说
 
 随着时间推移，更多数据会从二手转为一手。当一个数据集经过整理、得分很高、通过模型被到处使用，而原来的工具除了多出一个需要维护的地方之外别无贡献时，明智的做法就是宣布 Context Model 对它具有权威性，并让那份副本退役。
 
-{% diagram(title="How a data set changes standing") %}
+{% <diagram title="How a data set changes standing"> %}
    ┌──────────────────────────┐
    │ ingested from a source   │  secondary: the source wins
    └─────────────┬────────────┘
@@ -304,7 +304,7 @@ Context Model 中并不是所有数据都具有同等地位，模型会明确说
    │ declared primary in      │  an explicit decision, with
    │ the Context Model        │  an owner and a date
    └──────────────────────────┘
-{% end %}
+{% </diagram> %}
 
 这种转变始终是一个明确的决定，按数据集逐一做出，有所有者，有日期，这样每个人都知道该去哪里更正一个事实。
 

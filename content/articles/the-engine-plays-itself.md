@@ -38,7 +38,7 @@ Where do you get five million labelled chess positions when you have no games da
 
 Three programs, all in the Kishi repository under `tools/`, and a shell script that runs them in order.
 
-{% diagram(title="One generation") %}
+{% <diagram title="One generation"> %}
    ┌─────────────┐   positions, scores,   ┌─────────────┐   new network   ┌─────────────┐
    │   datagen   │ ────── results ──────▶ │    train    │ ──────────────▶ │    arena    │
    │  self-play  │                        │ predict the │                 │ vs previous │
@@ -46,7 +46,7 @@ Three programs, all in the Kishi repository under `tools/`, and a shell script t
           ▲                               └─────────────┘                 └──────┬──────┘
           │                                                                      │
           └─────────────── the stronger player plays the next games ─────────────┘
-{% end %}
+{% </diagram> %}
 
 Generation 0 is the hand-written evaluation from [part 2](/articles/three-parts-and-no-brain/). It plays the first games. A network learns from them and becomes generation 1. Generation 1 plays generation 0, and if it wins, it plays the next games, and so on. Each generation's data comes from a slightly better player than the last, and the network learns from the mistakes of the evaluation it replaces.
 

@@ -59,7 +59,7 @@ David Heinemeier Hansson called Rails [*"The One Person Framework"*](https://wor
 
 My claim is narrower. Rails gets one person to a CRUD application. The BEAM gets one person to the parts that usually need a *second system*: thousands of open connections, live state shared between users, a cluster, a pub/sub bus, jobs that survive restarts. Those are the parts where a small stack quietly turns into a large one.
 
-{% diagram(title="What a typical stack runs, and what the BEAM runs") %}
+{% <diagram title="What a typical stack runs, and what the BEAM runs"> %}
   a typical web stack                     the solo stack
   ┌──────────────────────────┐            ┌────────────────────────────────┐
   │ web tier (n instances)   │            │ one release (mix release)      │
@@ -75,7 +75,7 @@ My claim is narrower. Rails gets one person to a CRUD application. The BEAM gets
   │ database                 │
   └──────────────────────────┘
        six things to deploy                    two things to deploy
-{% end %}
+{% </diagram> %}
 
 None of this is new. Joe Armstrong's [2003 thesis](https://erlang.org/download/armstrong_thesis_2003.pdf) describes a research program *"started in 1981 to find better ways of programming Telecom applications"*, and its premise is the one that matters to a solo developer: *"We assume that such programs do contain errors, and investigate methods for building reliable systems despite such errors."* The slogans are in section 4.3: *"Let some other process do the error recovery."* and *"Let it crash."* When you are the only person on call, a runtime that expects failure and restarts the failed part without waking you is not a philosophy. It is a staffing plan.
 

@@ -53,16 +53,16 @@ Write the source file(s) per the recipe in `AGENTS.md`. Checklist:
 mise run tags-check
 mise run llms
 mise run topic-pages
-mise exec zola@0.22.1 -- zola build --drafts
+mise exec zola@0.23.6 -- zola build --drafts
 mise run map-json && mise run garden-json
 mise run og <section>/<slug>
-mise exec zola@0.22.1 -- zola check --drafts --skip-external-links
+mise exec zola@0.23.6 -- zola check --drafts --skip-external-links
 ```
 
 ## 5. Look at every sink
 
 Do not report done on a green build alone. Serve with
-`mise exec zola@0.22.1 -- zola serve --drafts --port 1111` and check:
+`mise exec zola@0.23.6 -- zola serve --drafts --port 1111` and check:
 
 - the page itself (light, dark, phone width) and its social card in `public/og/`
 - its place on `/map/` (`/map/#a:/<section>/<slug>/` selects it) and its "On the map" box

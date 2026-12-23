@@ -18,9 +18,9 @@ I speak a few languages, [unevenly](@/notes/seven-languages-unevenly.md), and I 
 
 The *Tractatus Logico-Philosophicus* tries to say exactly how language can describe the world. Its core is what came to be called the picture theory: a sentence that means something shares a logical form with the fact it depicts, the way a map shares a shape with its territory. I understood little of the book when I first read about it, but one proposition stayed with me for good:
 
-{% excerpt(language="de", translation="The limits of my language mean the limits of my world.", source="Ludwig Wittgenstein, *Tractatus Logico-Philosophicus*, 5.6") %}
+{% <excerpt language="de" translation="The limits of my language mean the limits of my world." source="Ludwig Wittgenstein, *Tractatus Logico-Philosophicus*, 5.6"> %}
 Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.
-{% end %}
+{% </excerpt> %}
 
 I read it as a practical warning as much as a philosophical claim. What I cannot put into words, I cannot reason about well, share with anyone, or hand to a machine. And the attempt itself, to formalise language until it says exactly what can be said, struck me as noble long before I wrote code. Every programming language is a small, strict version of that attempt.
 

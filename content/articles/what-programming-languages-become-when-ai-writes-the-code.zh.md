@@ -67,7 +67,7 @@ in_short = [
 
 流水线是这样的：
 
-{% diagram(title="Explicit language feedback loop") %}
+{% <diagram title="Explicit language feedback loop"> %}
 ┌───────┐     prompt      ┌───────┐    explicit     ┌───────────┐
 │ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Verifying │
 └───────┘                 └───────┘    source       │ Compiler  │
@@ -81,13 +81,13 @@ in_short = [
                                                          │
                                                          ▼
                                                   [correct program]
-{% end %}
+{% </diagram> %}
 
 关键在于反馈循环。编译器不只是拒绝坏代码，它还用模型能据以行动的方式解释错在哪里，并给出具体的修复建议。模型重新生成，编译器重新检查。你通过迭代收敛到正确的代码，而这个循环有多紧，取决于语言有多没有歧义、错误信息有多可操作。
 
 Vera 正是这个想法，而且执行得很坚决。一个函数看起来是这样的：
 
-{% vera() %}
+{% <vera> %}
 public fn safe_divide(@Int, @Int -> @Int)
   requires(@Int.1 != 0)
   ensures(@Int.result == @Int.0 / @Int.1)
@@ -95,7 +95,7 @@ public fn safe_divide(@Int, @Int -> @Int)
 {
   @Int.0 / @Int.1
 }
-{% end %}
+{% </vera> %}
 
 完全没有变量名。参数用 De Bruijn 槽位记法，按类型和位置索引来引用。`@Int.0` 是最近绑定的整数，`@Int.1` 是它之前的那一个。每个函数都必须声明前置条件（`requires`）、后置条件（`ensures`）和副作用（`effects`）。编译器尽可能用 Z3 静态地验证契约，对编译期无法判定的部分则退回到运行时检查。
 
@@ -147,7 +147,7 @@ recentErrors =
 
 这个区别对 AI 来说极其重要。想想 LLM 在两种情况下各自实际需要跟踪什么：
 
-{% diagram(title="Procedural vs declarative complexity") %}
+{% <diagram title="Procedural vs declarative complexity"> %}
 Procedural (Vera, Python, Go)          Declarative (Haskell)
 ================================       ================================
 - mutable variables and their          - input type
@@ -157,13 +157,13 @@ Procedural (Vera, Python, Go)          Declarative (Haskell)
 - order of side effects
 - implicit language behaviors
 - names and what they refer to
-{% end %}
+{% </diagram> %}
 
 过程式的模型要求 AI 在脑子里模拟执行。声明式的模型要求 AI 描述一个变换，再让编译器去验证它。前者撞上的是 LLM 的弱点（跨越许多步骤跟踪状态），后者发挥的是它的长处（识别并生成满足形式约束的模式）。
 
 流水线发生了根本的变化：
 
-{% diagram(title="Type-driven proof pipeline") %}
+{% <diagram title="Type-driven proof pipeline"> %}
 ┌───────┐     prompt      ┌───────┐    type sigs    ┌───────────┐
 │ Human │ ─────────────▶  │  LLM  │ ─────────────▶  │ Compiler  │
 └───────┘                 └───────┘   pure exprs    └─────┬─────┘
@@ -176,7 +176,7 @@ Procedural (Vera, Python, Go)          Declarative (Haskell)
                                          [proven correct]   [precise type error:
                                                              "Expected LogEntry,
                                                               got String at ...]
-{% end %}
+{% </diagram> %}
 
 在一切顺利的情况下，根本不需要反馈循环。如果类型对得上，那么就类型系统所跟踪的那些性质而言，程序在构造上就是正确的。编译器不是在和模型来回迭代，它是在检查一个证明。
 
@@ -235,7 +235,7 @@ Vera 和 arcanist.sh 接受同一个前提：中间层正在改变。它们分�
 
 想想编译器做的事。它接收源代码，按照定义明确的确定性规则，把它转换成机器指令。源代码的模式与输出的模式之间存在映射。C 里的一个 `for` 循环，在 x86 上变成一串特定的比较、分支和递增指令。函数调用遵循特定的调用约定。内存分配遵循特定的系统调用模式。这些映射是可以学会的。它们是模式，而模式识别恰恰是 LLM 最擅长的。
 
-{% diagram(title="Skipping the source layer") %}
+{% <diagram title="Skipping the source layer"> %}
 Today:
 human intent → prompt → LLM → source code → compiler → x86/ARM → CPU
 
@@ -243,7 +243,7 @@ Phase one:
 human intent → prompt → LLM → x86/ARM directly → CPU
                                 (trained on source +
                                  compiled artifact pairs)
-{% end %}
+{% </diagram> %}
 
 在这个阶段，模型跳过源代码层，直接生成机器码。不是传统意义上的「编译」，而是因为它已经把模式学得足够好，能从意图描述产出有效的可执行文件。就像一个流利的译者不会有意识地去解析语法规则，而是直接从意思产出正确的句子。
 
@@ -253,9 +253,9 @@ human intent → prompt → LLM → x86/ARM directly → CPU
 
 如果这听起来像是空想，想想这周发生的事。Anthropic 宣布了 [Project Glasswing](https://www.anthropic.com/glasswing)，一个包括 AWS、Apple、Google、Microsoft、NVIDIA、CrowdStrike、Palo Alto Networks、Linux 基金会等在内的联盟，旨在用 AI 保护世界上最关键的软件。Anthropic 的 CEO Dario Amodei 说得很直白：
 
-{% quote(source="Dario Amodei, announcing Project Glasswing", url="https://www.anthropic.com/glasswing") %}
+{% <quote source="Dario Amodei, announcing Project Glasswing" url="https://www.anthropic.com/glasswing"> %}
 AI 模型的编程能力已经达到这样的水平：在发现和利用软件漏洞方面，除了最顶尖的人类之外，它们可以超越所有人。
-{% end %}
+{% </quote> %}
 
 他给出的证据是：「在 OpenBSD 中，我们发现了一个已经存在 27 年的 bug。」
 
@@ -269,13 +269,13 @@ AI 模型的编程能力已经达到这样的水平：在发现和利用软件�
 
 但如果执行目标是从零开始为 AI 生成的代码设计的呢？一个消费新型字节码的虚拟机或运行时。不为人类可读性优化，不为手写汇编优化，纯粹为执行密度和机器生成优化。
 
-{% diagram(title="AI-native execution target") %}
+{% <diagram title="AI-native execution target"> %}
 Phase two:
 human intent → prompt → AI → dense symbolic bytecode → AI-native VM
                                (opaque to humans,         │
                                 optimized for machine     ▼
                                 generation + execution)  [result]
-{% end %}
+{% </diagram> %}
 
 我一直在想信息密度。汉字把意义编码在单个符号里，每个符号承载的语义分量远远超过拉丁字母的单词。一个字就能表示一个用英语需要一整个短语才能表达的概念。当一个系统是为能原生处理高密度符号的读者设计的，表示就会被压缩。它变得更高效，代价是对不属于设计受众的读者更不友好。
 
@@ -293,7 +293,7 @@ AI 原生字节码可以遵循同样的原则。每条指令可以编码复杂�
 
 我不认为这三种思路在相互竞争。它们是时间线上的三个点，而这条时间线讲的是中间层不断收缩的故事。
 
-{% diagram(title="The intermediate layer timeline") %}
+{% <diagram title="The intermediate layer timeline"> %}
 Near term          Medium term           Long term
 (now)              (2-5 years)           (5-15 years)
 
@@ -306,7 +306,7 @@ in the loop        entirely              entirely
 
 HOW, but           WHAT, verified        Intent to
 unambiguous        by types              execution
-{% end %}
+{% </diagram> %}
 
 近期，像 Vera 这样的显式语言通过约束生成空间、提供机器可读的诊断，让 AI 生成的代码更可靠。这在今天就有用。如果你现在正在构建一条 AI 编程流水线，下个季度就要交付，这种思路行得通。
 

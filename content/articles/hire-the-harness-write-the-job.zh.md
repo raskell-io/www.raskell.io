@@ -49,7 +49,7 @@ Harness（运行框架）是包在模型外面、把模型变成智能体的软�
 
 如果循环是通用的，专门化就必须放在别处。它放在文本里。
 
-{% diagram(title="One employee, as files") %}
+{% <diagram title="One employee, as files"> %}
   claims-triage/
   ├── AGENTS.md              who you are here, what the work is, what done means
   ├── .claude/
@@ -61,7 +61,7 @@ Harness（运行框架）是包在模型外面、把模型变成智能体的软�
   │   └── settings.json                    hooks: what runs before and after a tool call
   ├── .mcp.json              the systems this job may reach
   └── work/                  the files the job is about
-{% end %}
+{% </diagram> %}
 
 其中每一部分在人类的工作里都有对应。指令文件是岗位描述和内部规矩。一个 skill 是某人做过三次之后写下来的一套流程。一个子智能体是你把一个窄问题交给他的同事，他带回来的是一个答案，而不是他的整张桌子。一个 hook 是一项不依赖任何人记得的控制。工具服务器是这个角色有权访问的系统。
 
@@ -153,9 +153,9 @@ Code Mode，以及 6 月到来的动态工作流，意味着 harness 会编写�
 
 第一个 [Shiioo](/articles/what-sixteen-ai-agents-taught-me-about-management/) 模拟了一家公司：智能体是带着 skill 文件的员工，有小组和组长，通过消息协调，运行在我写的一个工作流引擎之上。它同时是一个 harness、一个框架和一个平台，而哪一个都没做好。[第二个](/articles/shiioo-reimagined-and-a-home-ai-lab/)从一份决策记录开始，其中部分内容是：
 
-{% quote(source="Shiioo's decision record") %}
+{% <quote source="Shiioo's decision record"> %}
 Harness 是主要的员工。Claude Code 和 Codex 作为子进程在一个节点上运行，通过它们的 headless / JSON 接口或 Agent Client Protocol 驱动，由 Shiioo 把它们的步骤记录为事件，并把它们的权限请求交给 Shiioo 的规则处理。
-{% end %}
+{% </quote> %}
 
 它给出的理由很实际。我的算力容量在订阅里，而订阅只能通过厂商自己的程序使用。而且这些程序 *「无需 Shiioo 这边做任何工作就会改进」*。在新的 Shiioo 里，一个员工就是五行：
 
@@ -216,7 +216,7 @@ Shiioo 自己做的是其余部分：
 
 这并不意味着通用 harness 无法治理。它意味着它的治理不能来自它的内部，而且必须分层构建，每一层覆盖上一层留下的空缺。
 
-{% diagram(title="Five layers around a general harness") %}
+{% <diagram title="Five layers around a general harness"> %}
    the operator's clauses
           │
    1  contain    sandbox, worktree, network allow list, scoped credentials     what is possible at all
@@ -226,7 +226,7 @@ Shiioo 自己做的是其余部分：
    5  verify     checks on the output: tests, linters, policy on the diff      whether the result complies
           │
    the evidence: the configuration of 1 to 3, the log of 4, the results of 5
-{% end %}
+{% </diagram> %}
 
 **Contain（隔离）** 决定什么是根本可能的，与智能体的意图无关：文件系统的沙箱、网络的允许列表、只能触及这项工作所需之物的凭据。这一层是唯一能抵挡一个被它读到的文档说服去做某事的智能体的一层，因为它不依赖于识别出这个尝试。Simon Willison 把私有数据、不可信内容和向外发送数据的途径这三者的组合命名为致命三要素，他和安全研究员 Johann Rehberger 在教训上达成了一致：*「如果存在任何引来对抗性攻击注意的风险，运行智能体唯一安全的方式就是使用沙箱」*。Meta 的「Agents Rule of Two」把同一个想法变成一条设计规则：一个智能体 *「在一个会话中，下列三种属性最多只能拥有两种」*。
 

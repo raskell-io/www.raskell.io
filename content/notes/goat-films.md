@@ -10,7 +10,7 @@ categories = ["self-portrait"]
 
 These are my twenty-five GOAT films, as one chart. The first five are in order and the rest are not. Pick a poster to see the film.
 
-{{ cover_chart(data="static/data/goat-films.json") }}
+{{ <cover_chart data="static/data/goat-films.json" /> }}
 
 The year is the film's first release anywhere, which for many of them was a festival. Directors, years, countries, genres and running times come from the Wikipedia article linked on each title. The posters are from the [IMP Awards](http://www.impawards.com) archive, with The Holy Mountain from Wikipedia and Ikiru's original Japanese poster from Wikimedia Commons.
 

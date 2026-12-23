@@ -42,9 +42,9 @@ verified ray tracer, nearly all of Lean's Mathlib translated into AnTT, and the 
 The reason is stated plainly: the authors see formal verification as a critical technology for writing software *"when LLMs
 write most code"*, and designed Rattle so that smarter models can take on more of the proofs.
 
-{% graded_figure(src="rattle-code-below-the-surface.avif", alt="Code drawn like an iceberg. Above the line, a short readable function: what you review, the diff on your screen. Below it, four levels of ever less readable code: what you skim, the tests it wrote; what you scroll past, the packages it pulled in; what nobody opens, the generated files; what actually runs, the machine code. At the bottom: Who checks the rest?", tall=true) %}
+{% <graded_figure src="rattle-code-below-the-surface.avif" alt="Code drawn like an iceberg. Above the line, a short readable function: what you review, the diff on your screen. Below it, four levels of ever less readable code: what you skim, the tests it wrote; what you scroll past, the packages it pulled in; what nobody opens, the generated files; what actually runs, the machine code. At the bottom: Who checks the rest?" tall={true}> %}
 What a person reviews, and what lies below it. Rattle's proofs are an attempt to check code all the way down to the machine code. The code in the picture is invented.
-{% end %}
+{% </graded_figure> %}
 
 ## What it does not claim
 

@@ -30,7 +30,7 @@ in_short = [
 
 ## 系统的形态 {#the-shape-of-the-system}
 
-{% diagram(title="it-intelligence, the reference implementation") %}
+{% <diagram title="it-intelligence, the reference implementation"> %}
    ┌────────────────────────┐
    │ seed/ or real sources  │
    └────────────┬───────────┘
@@ -58,7 +58,7 @@ in_short = [
                      coding agents (MCP)   other systems (REST)
 
    ontology/ (LinkML) ──▶ generated types, store vocabulary, JSON Schema, OWL
-{% end %}
+{% </diagram> %}
 
 六个活动部件，外加一个凌驾于它们之上的文件。我会按照你构建它们的顺序逐一讲解，这和数据流经它们的顺序并不相同。本体排在最前，因为其余一切要么由它生成，要么以它为准做校验。
 

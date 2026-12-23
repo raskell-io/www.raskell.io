@@ -37,7 +37,7 @@ in_short = [
 
 重要的问题是这一层归谁所有。今天，记忆大多存在于产品内部。每个智能体工具都保存自己的一份，用自己的格式，一个工具了解到的关于你的东西就留在那里。这很方便，也是一个陷阱：助手对你了解得越多，你就越难离开，你的工作生活也就越多地存放在一个你无法阅读、迁移或更正的地方。另一种选择，是一层属于本人的上下文，以开放格式存放在本人自己的设备上，像代码一样做版本管理，并通过一个小接口提供给本人选择的任何助手。模型是租来的。上下文应当是自己的。
 
-{{ context_graph(kind="layer") }}
+{{ <context_graph kind="layer" /> }}
 
 拥有它也意味着构建它，至少目前如此。下面是我如何构建我的那一层，用笼统的说法和简化过的名字，以及我会保留的那些决定。
 
@@ -99,7 +99,7 @@ change is done. Applies to every project with a UI; see [[rule.no-unverified-cla
 
 用同一个仓库里的文件夹来隔离上下文是行不通的，因为任何能读这个仓库的东西都能读到全部。这个设计改为一个核心仓库，存放对本人在每个上下文中都成立的东西，比如工作风格和通用规则，再为每个上下文各设一个仓库，存放它的项目和教训。一个会话加载核心，外加恰好一个上下文。一个上下文里的笔记可以链接到核心，却根本无法表达指向另一个上下文的链接，因为 id 只在核心和当前上下文之内解析。
 
-{{ context_graph(kind="router") }}
+{{ <context_graph kind="router" /> }}
 
 这是读取时的隔离。更难的问题是写入时的隔离，也就是有东西离开这台机器的时候。告诉智能体不要混用上下文，是一条指令，而指令大多数时候会被遵守。一个拒绝提交的钩子则是一堵墙。于是这堵墙变成了代码：提交、提交信息和推送上的钩子，以及智能体对外发出的 shell 命令上的一个钩子。每一个都会判断仓库属于哪个上下文，并拦下带有另一个上下文识别性词语的内容、作者身份、提交信息和推送目标。它在出错时选择拒绝，并且在启用之前，在一个一次性仓库里针对九种情况做过测试。
 
@@ -119,7 +119,7 @@ change is done. Applies to every project with a UI; see [[rule.no-unverified-cla
 
 每晚，对每个上下文分别进行：
 
-{% diagram(title="One night of dreaming, for one context") %}
+{% <diagram title="One night of dreaming, for one context"> %}
   step            what happens
   ──────────────  ───────────────────────────────────────────────────────────
   1 harvest       session transcripts (text only, capped), new inbox entries,
@@ -139,7 +139,7 @@ change is done. Applies to every project with a UI; see [[rule.no-unverified-cla
                   ▼               ▼
             discard the     commit and push:
             whole run       one dream, one commit
-{% end %}
+{% </diagram> %}
 
 闸门是让这件事在没有人审核的情况下也站得住的原因。会话记录是事实依据，从不被编辑。受保护的路径，包括公理、上下文登记表、工具本身、钩子和做梦自己的提示词，都不能被触碰；一次触碰了其中任何一个的运行会被整个丢弃。linter 和提交钩子对做梦一视同仁，就像对待任何其他写入者。而且因为一次做梦就是一次提交，任何一晚都可以用一条命令回滚。当闸门是机械的、撤销的代价很低时，无人审核的自动化是合理的；当唯一的闸门是模型自己的判断时，它就是鲁莽的。
 

@@ -58,7 +58,7 @@ A journal fixes the first three, and turns the fourth into something a run can d
 
 ## The shape of it
 
-{% diagram(title="A run and its journal") %}
+{% <diagram title="A run and its journal"> %}
    bun agent.ts "<goal>"                    bun agent.ts resume <run-id>
             │                                          │
             ▼                                          ▼
@@ -73,7 +73,7 @@ A journal fixes the first three, and turns the fourth into something a run can d
             ▼                                          │
    record "wait", stop                                 │
                                          bun agent.ts approve <run-id>
-{% end %}
+{% </diagram> %}
 
 The loop is the loop from part one, with every step that touches the outside world routed through one function, `once`. The journal is an append-only file per run. Starting a run creates a journal; resuming one replays it. Approval, which used to be impossible, becomes two lines in the same file: what the run is waiting for, and what a person decided.
 

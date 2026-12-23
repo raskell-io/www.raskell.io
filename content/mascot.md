@@ -3,7 +3,7 @@ title = "The mascot"
 description = "The rascal in raskell is a tanuki: the Japanese raccoon dog, a shapeshifter and trickster in folklore, and the face in this site's mark."
 +++
 
-{{ mascot_egg(alt="The raskell mascot: an orange tanuki with a teal backpack", count="Disguise {n} of 8", last="Eight. The fox only has seven.", secret="Nine. Nobody counts the new one.") }}
+{{ <mascot_egg alt="The raskell mascot: an orange tanuki with a teal backpack" count={"Disguise {n} of 8"} last="Eight. The fox only has seven." secret="Nine. Nobody counts the new one." /> }}
 
 The name of this site is three words folded into one: rascal, Haskell, and Raffael. This page is about the first. The rascal is a tanuki.
 

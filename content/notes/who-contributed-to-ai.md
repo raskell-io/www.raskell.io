@@ -14,7 +14,7 @@ This is a companion piece to two books I read back to back: Karen Hao's [*Empire
 
 Each lane is a person, each bar a place they worked. A ring marks where someone moved on, and hovering it says why. Choose a person to draw their ties to the others at the moment they happened, with a dashed line where the tie ended in conflict; choose an organisation or a place to see everyone who passed through it. The band on top holds the ideas, the products, and the turns that moved the story. It starts in 1955, with McCarthy's proposal that gave the field its name, and squeezes the next fifty years so that the part both books are about has room.
 
-{{ people_timeline(data="static/data/ai-people.json") }}
+{{ <people_timeline data="static/data/ai-people.json" /> }}
 
 ## From idea to product
 
@@ -22,7 +22,7 @@ The people are only half of it. The other half is how one idea made the next one
 
 The second figure sorts the ideas and products into fields, with the paradigms of each period on top. They overlap, because a new way of working never ends the old one at once: AlphaGo in 2016 still searched through moves the way chess programs had since the 1950s, only guided by networks that had learned what a good position looks like. Each arrow says that one thing built on another, and every arrow has a source, most of them a chapter in one of the two books. Choose an idea or a product to trace everything it rests on and everything that came out of it; choose a paradigm to see its years.
 
-{{ idea_lineage(data="static/data/ai-people.json") }}
+{{ <idea_lineage data="static/data/ai-people.json" /> }}
 
 What the figure shows, more than any single arrow, is how few of today's products started out aimed at one. The lines that end in an assistant begin in image recognition, in board games, in machine translation. They converge on language only around 2018, and on the assistant only in 2022.
 

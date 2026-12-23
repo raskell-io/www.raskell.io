@@ -44,7 +44,7 @@ A system with all five properties is an agent. A system with four is something e
 
 The architecture diagram for every agent ever shipped looks like this.
 
-{% diagram(title="The agent loop") %}
+{% <diagram title="The agent loop"> %}
                           ┌──────────────┐
                           │    Goal      │
                           │ (user task)  │
@@ -81,7 +81,7 @@ The architecture diagram for every agent ever shipped looks like this.
                        │   ▼                 │
                        │ return              │
                        └─────────────────────┘
-{% end %}
+{% </diagram> %}
 
 The diagram is small on purpose. Almost every post in this series will redraw it with one component opened up. Post two opens the runtime. Post three opens the tool. Post four opens the context. Post six opens the memory. Post seven opens the model. The capstone at the end of the series assembles all of them into a reference architecture.
 

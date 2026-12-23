@@ -63,7 +63,7 @@ in_short = [
 
 날씨는 제가 아는 가장 깔끔한 사례입니다. 수치 예보는 규칙 쓰기의 위대한 성취 중 하나입니다. 대기의 물리학을 코드로, 존재하는 가장 큰 컴퓨터 몇 대 위에서 돌립니다. 2023년 Google DeepMind는 GraphCast를 발표했습니다. 40년의 기록된 날씨로 학습하고, 열흘 예보를 1분 안에 만들어 내는 모델입니다. 2025년 2월 25일 유럽중기예보센터(ECMWF)는 자체 학습 모델 AIFS를 운영에 들였고, 많은 지표에서 최대 20%의 향상을 대략 천분의 일의 에너지로 이루었다고 보고했습니다. 아무도 더 나은 방정식을 입력하지 않았습니다. 모델은 이미 있던 데이터에 맞춰졌습니다.
 
-{% diagram(title="Two ways to get a forecast") %}
+{% <diagram title="Two ways to get a forecast"> %}
   RULES     a person understands the world
                -> writes the equations as code
                -> the processor runs them
@@ -73,7 +73,7 @@ in_short = [
                -> a model is fitted to the measurements
                -> the model is asked
             better result = better data, or more of it
-{% end %}
+{% </diagram> %}
 
 단서가 중요합니다. ECMWF는 자신의 학습된 예보가 시작 조건을 만들기 위해 여전히 물리 기반 자료 동화에 의존한다고 말합니다. 옛 코드는 사라지지 않았습니다. 규칙이 알려져 있고 정확한 곳으로 옮겨 갔습니다. 저는 그 패턴을 어디서나 예상합니다. 규칙이 있는 곳에는 규칙, 없는 곳에는 학습입니다.
 

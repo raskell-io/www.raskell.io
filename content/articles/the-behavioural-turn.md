@@ -72,7 +72,7 @@ Behind all of this sits David Marr, whose three levels from [*Vision*](https://w
 
 A source diff tells you which text changed and leaves you to infer what the system will now do. A behaviour diff applies the same stimuli to both versions and shows you what it now does.
 
-{% diagram(title="Two diffs") %}
+{% <diagram title="Two diffs"> %}
 Source diff                             Behaviour diff
 ═══════════                             ══════════════
 
@@ -91,7 +91,7 @@ old text     new text                       same stimuli
                                                   │
                                                   ▼
                                     intended or not? (the oracle)
-{% end %}
+{% </diagram> %}
 
 An invented example, to show what it catches:
 

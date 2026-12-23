@@ -30,7 +30,7 @@ in_short = [
 
 ## 시스템의 형태 {#the-shape-of-the-system}
 
-{% diagram(title="it-intelligence, the reference implementation") %}
+{% <diagram title="it-intelligence, the reference implementation"> %}
    ┌────────────────────────┐
    │ seed/ or real sources  │
    └────────────┬───────────┘
@@ -58,7 +58,7 @@ in_short = [
                      coding agents (MCP)   other systems (REST)
 
    ontology/ (LinkML) ──▶ generated types, store vocabulary, JSON Schema, OWL
-{% end %}
+{% </diagram> %}
 
 움직이는 부품 여섯 개와, 그 모두의 위에 놓인 파일 하나입니다. 저는 이것들을 데이터가 흐르는 순서가 아니라 실제로 만들 순서대로 살펴보겠습니다. 온톨로지가 가장 먼저입니다. 나머지는 모두 온톨로지에서 생성되거나 온톨로지에 맞춰 검증되기 때문입니다.
 

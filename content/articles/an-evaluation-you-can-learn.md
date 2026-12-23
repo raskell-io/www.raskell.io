@@ -40,7 +40,7 @@ Its limit is that nothing interacts. A knight on f5 is worth the same with or wi
 
 One hidden layer fixes that in principle. A hidden unit can read several inputs, so it can learn "knight on f5 and pawn on e6" as a thing with its own value. Kishi's network has 512 of them, which turns out to be enough to beat the table.
 
-{% diagram(title="The network") %}
+{% <diagram title="The network"> %}
    768 inputs                512 hidden               8 outputs, one used
    one per piece on a        the same weights for     chosen by how many
    square, from the side     both views               pieces are left
@@ -50,7 +50,7 @@ One hidden layer fixes that in principle. A hidden unit can read several inputs,
    [ 0 0 1 0 ... 0 1 ]  ───▶  [  512 ]  ───▶ clamp, square ───┘
    the same position
    from the other side
-{% end %}
+{% </diagram> %}
 
 Two things in the picture are not obvious, and they are the whole design.
 
@@ -78,7 +78,7 @@ The output layer then reads the side to move's 512 values first and the opponent
 
 The second thing is the reason the design works at a million calls a second, and it is in the name: efficiently updatable. A position has at most 32 pieces, so at most 32 of the 768 inputs are 1. The hidden layer's input is the sum of at most 32 rows of the weight matrix plus a bias. That is already cheap. What makes it fast is that the search never evaluates a position from nothing. It evaluates the position it just made a move in, and a move changes two inputs.
 
-{% diagram(title="One move, two rows") %}
+{% <diagram title="One move, two rows"> %}
    accumulator, 512 numbers       knight g1 -> f3
    ---------------------------    -----------------------------------
    before: the rows of every      - row[our knight, g1]
@@ -86,7 +86,7 @@ The second thing is the reason the design works at a million calls a second, and
            summed                 -----------------------------------
    after:  the same sum with      2 × 512 additions, instead of
            two rows swapped       summing 32 rows again
-{% end %}
+{% </diagram> %}
 
 A quiet move subtracts one row and adds one. A capture subtracts two and adds one. Castling moves two pieces. Kishi fuses the subtractions and additions into a single pass over the changed rows, per view, and keeps one accumulator per ply on a stack, so going back up the tree is free: the parent's accumulator is still there. With 16-bit integers and NEON, two rows of 512 are a few dozen instructions. The hidden layer, which looks like the expensive part of the network, costs almost nothing per node. All the work is in the output layer.
 

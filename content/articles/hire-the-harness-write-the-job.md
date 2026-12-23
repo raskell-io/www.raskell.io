@@ -52,7 +52,7 @@ By this November the idea had reached the Thoughtworks Technology Radar, as a te
 
 If the loop is general, the specialisation has to live somewhere else. It lives in text.
 
-{% diagram(title="One employee, as files") %}
+{% <diagram title="One employee, as files"> %}
   claims-triage/
   ├── AGENTS.md              who you are here, what the work is, what done means
   ├── .claude/
@@ -64,7 +64,7 @@ If the loop is general, the specialisation has to live somewhere else. It lives 
   │   └── settings.json                    hooks: what runs before and after a tool call
   ├── .mcp.json              the systems this job may reach
   └── work/                  the files the job is about
-{% end %}
+{% </diagram> %}
 
 Every part of that has a counterpart in a human job. The instruction file is the job description and the house rules. A skill is a procedure someone wrote down after doing it three times. A subagent is a colleague you hand a narrow question to, who comes back with an answer and not with their whole desk. A hook is a control that does not depend on anyone remembering it. The tool servers are the systems the role has access to.
 
@@ -156,9 +156,9 @@ If the loop is rented, what is left to build? Everything a harness cannot give i
 
 The first [Shiioo](/articles/what-sixteen-ai-agents-taught-me-about-management/) modelled a company: agents as employees with skills files, squads and leads, coordinating through messages, on top of a workflow engine I wrote. It was a harness, a framework and a platform at once, and none of them well. The [second](/articles/shiioo-reimagined-and-a-home-ai-lab/) started from a decision record that reads, in part:
 
-{% quote(source="Shiioo's decision record") %}
+{% <quote source="Shiioo's decision record"> %}
 Harnesses are the primary employees. Claude Code and Codex run as subprocesses on a node, driven through their headless / JSON interfaces or the Agent Client Protocol, with Shiioo recording their steps as events and routing their permission requests through Shiioo's rules.
-{% end %}
+{% </quote> %}
 
 The reasons it gives are practical ones. My capacity is in subscriptions, which only work through the vendors' own programs. And those programs *"improve without any work on Shiioo's side"*. An employee in the new Shiioo is five lines:
 
@@ -219,7 +219,7 @@ The third row is the heart of it. In the purpose-built harness the agent cannot 
 
 This does not mean a general harness cannot be governed. It means its governance cannot come from inside it, and it has to be built in layers, each covering what the one above leaves open.
 
-{% diagram(title="Five layers around a general harness") %}
+{% <diagram title="Five layers around a general harness"> %}
    the operator's clauses
           │
    1  contain    sandbox, worktree, network allow list, scoped credentials     what is possible at all
@@ -229,7 +229,7 @@ This does not mean a general harness cannot be governed. It means its governance
    5  verify     checks on the output: tests, linters, policy on the diff      whether the result complies
           │
    the evidence: the configuration of 1 to 3, the log of 4, the results of 5
-{% end %}
+{% </diagram> %}
 
 **Contain** decides what is possible at all, independent of what the agent intends: a sandbox for the file system, an allow list for the network, credentials that reach only what this job needs. This layer is the only one that holds against an agent that has been talked into something by a document it read, because it does not depend on recognising the attempt. Simon Willison, who named the lethal trifecta of private data, untrusted content and a way to send data out, agreed with the security researcher Johann Rehberger on the lesson: *"the only safe way to run agents if there's any risk of attracting the attention of an adversarial attack is with a sandbox"*. Meta's "Agents Rule of Two" turns the same idea into a design rule: an agent should hold *"no more than two of the following three properties within a session"*.
 

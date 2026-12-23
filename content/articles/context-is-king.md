@@ -42,7 +42,7 @@ I think every person who works with agents will have something like this within 
 
 The important question is who owns that layer. Today memory mostly lives inside products. Each agent tool keeps its own, in its own format, and what one learns about you stays there. That is convenient and it is a trap: the more an assistant knows about you, the harder it is to leave, and the more of your working life sits in a store you cannot read, move or correct. The alternative is a context layer that belongs to the person, in open formats on their own devices, versioned like code, and offered to whichever assistant they choose through a small interface. The model is rented. The context should be owned.
 
-{{ context_graph(kind="layer") }}
+{{ <context_graph kind="layer" /> }}
 
 Owning it also means building it, at least for now. What follows is how I built mine, in general terms and with simplified names, and the decisions I would keep.
 
@@ -104,7 +104,7 @@ A linter rejects broken links, unknown types, an entry page that has grown too l
 
 Separating contexts by folders inside one repository does not work, because anything that can read the repository can read all of it. The design instead has one core repository for what is true of the person in every context, such as working style and general rules, and one repository per context for its projects and lessons. A session loads core plus exactly one context. A note in a context can link to core, and cannot express a link into another context at all, because ids only resolve within core and the current context.
 
-{{ context_graph(kind="router") }}
+{{ <context_graph kind="router" /> }}
 
 That is separation at read time. The harder problem is separation at write time, when something leaves the machine. Telling an agent not to mix contexts is an instruction, and instructions are followed most of the time. A hook that refuses the commit is a wall. So the wall became code: hooks on commit, commit message and push, and a hook on the agent's outward-facing shell commands. Each works out which context the repository belongs to and blocks content, author identity, commit messages and push targets that carry another context's identifying terms. It fails closed, and it was tested against nine cases in a throwaway repository before it was switched on. The same move, from advice to a check, is where I think the rules for agent-written code are heading; [The Spec the Agent Does Not Write](/articles/the-spec-the-agent-does-not-write/) follows it one step further, to a specification a kernel checks.
 
@@ -124,7 +124,7 @@ The part that makes the brain grow is a nightly consolidation, which I call drea
 
 Each night, for each context separately:
 
-{% diagram(title="One night of dreaming, for one context") %}
+{% <diagram title="One night of dreaming, for one context"> %}
   step            what happens
   ──────────────  ───────────────────────────────────────────────────────────
   1 harvest       session transcripts (text only, capped), new inbox entries,
@@ -144,7 +144,7 @@ Each night, for each context separately:
                   ▼               ▼
             discard the     commit and push:
             whole run       one dream, one commit
-{% end %}
+{% </diagram> %}
 
 The gates are what make this defensible without a person reviewing it. The transcripts are the ground truth and are never edited. The protected paths, the axioms, the registry of contexts, the tool itself, the hooks and the dream's own prompt, cannot be touched; a run that touches one is thrown away whole. The linter and the commit hook apply to the dream like to any other writer. And because one dream is one commit, any night can be reverted with one command. Unreviewed automation is reasonable when the gates are mechanical and the undo is cheap; it is reckless when the only gate is the model's judgement.
 

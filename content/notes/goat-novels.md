@@ -13,7 +13,7 @@ reads = ["the-brothers-karamazov", "infinite-jest", "der-steppenwolf", "the-prop
 
 These are my twenty GOAT novels, as one chart. The first five are in order and the rest are not. Pick a cover to see the book.
 
-{{ cover_chart(data="static/data/goat-novels.json") }}
+{{ <cover_chart data="static/data/goat-novels.json" /> }}
 
 I count *The Odyssey*, *Also sprach Zarathustra*, and *The Prophet* as novels, though none of them is one by the usual definition: Homer's is an epic poem, Nietzsche's a philosophical work told as a story, and Gibran's twenty-six prose poems with a frame around them. All three read to me like novels, and the last two shaped me more than most novels did, as I wrote in [People who shaped how I think](@/notes/people-who-shaped-how-i-think.md).
 

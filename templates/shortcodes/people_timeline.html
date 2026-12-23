@@ -1,7 +1,8 @@
-{#- People timeline: {{ people_timeline(data="static/data/ai-people.json") }}
+{#- People timeline: {{ <people_timeline data="static/data/ai-people.json" /> }}
     Draws one lane per person (static/js/people-timeline.js) from a JSON file (static/data/, served at /data/); the shape is
     documented at the top of that script. Without JavaScript the list below is the content: every
     person with their roles, in order, and the sources. -#}
+{% component people_timeline(data, caption="") -%}
 {%- set d = load_data(path=data) -%}
 <figure class="ptl-figure">
   <div class="ptl" data-ptl hidden></div>
@@ -22,3 +23,4 @@
   <figcaption class="ptl-caption">{% if caption %}{{ caption }} {% endif %}{% if d.about %}The data: <a href="{{ d.about.url | replace(from="https://raskell.io", to="") }}">{{ d.about.url | replace(from="https://raskell.io", to="") }}</a> ({{ d.about.licence }}).{% endif %}</figcaption>
 </figure>
 <script src="{{ get_url(path='js/people-timeline.js', cachebust=true) | safe }}" defer></script>
+{%- endcomponent people_timeline %}

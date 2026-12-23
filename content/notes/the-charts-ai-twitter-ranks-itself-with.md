@@ -43,7 +43,7 @@ That is the legibility problem. A single axis makes a field readable from a dist
 
 The format is good. A square with two axes is one of the best ways to show a disagreement, and a tier list with years on it is a scoreboard you can come back to. Two changes make it honest: rank claims instead of people, and put a year on every forecast so it can be scored when the year comes. Here is mine, about the kinds of AI claim that crossed my timeline this month:
 
-{{ quadrant(data="static/data/ai-claims-reach-vs-checkable.json") }}
+{{ <quadrant data="static/data/ai-claims-reach-vs-checkable.json" /> }}
 
 The top left is where the Model 8 rumour lives, and the bottom right is where the report it grew out of lives. Most of what I would want people to read sits low and to the right; most of what gets read sits high and to the left. The placements are mine and they are opinion, which is what a chart like this should say on its face.
 

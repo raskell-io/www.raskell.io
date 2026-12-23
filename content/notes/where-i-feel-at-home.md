@@ -13,7 +13,7 @@ reads = ["jerusalem-the-biography"]
 
 I feel most at home in the world as a whole. I am a world citizen in the plain sense: I see the whole Earth as my home. But some places speak to my mind, and some to my heart, more than others. This note is a list of them, with a globe to turn them on.
 
-{{ places_globe(data="static/data/where-i-feel-at-home.json") }}
+{{ <places_globe data="static/data/where-i-feel-at-home.json" /> }}
 
 ## Kindred cities {#kindred}
 

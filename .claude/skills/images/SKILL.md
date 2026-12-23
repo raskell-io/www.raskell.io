@@ -57,7 +57,7 @@ with our own mascots). Pick the style when the draft is outlined, and add a new 
 5. **Caption, only if the user wants one.** `--caption "One line."` One short sentence that is understood at a
    glance without the article. It moves to the bottom right when the badge is bottom left.
 6. **Check.** The article page (the cover beside the title, toned, colour on hover), then the social card:
-   `mise exec zola@0.22.1 -- zola build --drafts && mise run og articles/<slug>`.
+   `mise exec zola@0.23.6 -- zola build --drafts && mise run og articles/<slug>`.
 
 Heroes made before November 2026 are a picture on a white 960x300 canvas, composed by hand. Leave them as
 they are; `mise run covers <slug>` still crops those, and skips the new ones (`hero = "bleed"`).

@@ -1,7 +1,8 @@
-{#- CRISPR in 3D: {{ crispr_3d() }}
+{#- CRISPR in 3D: {{ <crispr_3d /> }}
     A stepped, animated 3D figure (static/js/crispr-3d.js, three.js vendored in static/js/vendor/three) that explains
     how bacteria remember viruses with CRISPR and how Cas9 became a gene-editing tool. The steps below are the
     figure's text (data/crispr-3d.toml); without JavaScript or WebGL they show as a plain numbered list. -#}
+{% component crispr_3d() -%}
 {%- set crispr = load_data(path="data/crispr-3d.toml") -%}{%- set steps = crispr.steps -%}
 <figure class="c3d" data-crispr3d>
   <div class="c3d__stage" data-stage role="img" aria-label="Animated 3D model of the CRISPR system; the current step is described below."></div>
@@ -30,3 +31,4 @@
 </figure>
 <script type="importmap">{"imports": {"three": "{{ get_url(path='js/vendor/three/three.module.min.js') | safe }}"}}</script>
 <script type="module" src="{{ get_url(path='js/crispr-3d.js', cachebust=true) | safe }}"></script>
+{%- endcomponent crispr_3d %}

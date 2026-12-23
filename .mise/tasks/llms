@@ -53,7 +53,48 @@ def split_front_matter(text):
     fm, body = (m.group(1), m.group(2)) if m else ("", text)
     # HTML comments never leave the source: draft notes, reading notes, and <!-- more --> stay out of every copy.
     body = re.sub(r"\n?<!--.*?-->[ \t]*", "", body, flags=re.S)
-    return fm, body
+    return fm, call_syntax(body)
+
+
+def call_syntax(body):
+    # Pages call the theme's components as {{ <name a="x" b={expr} /> }} and {% <name a="x"> %} ... {% </name> %}
+    # (Zola 0.23, Tera 2). The copies below read the calls in their older, shorter form, name(a="x", b=expr) closed
+    # by {% end %}, so they are written back into it here. A {% raw %} block only keeps Tera from reading the code
+    # inside it: the copy shows the code.
+    def args(text):
+        out, i = [], 0
+        while i < len(text):
+            m = re.match(r'\s*([a-z_]+)=', text[i:])
+            if not m:
+                break
+            i += m.end()
+            if text[i] == "{":
+                depth, j = 0, i
+                while True:
+                    if text[j] == "{":
+                        depth += 1
+                    elif text[j] == "}":
+                        depth -= 1
+                        if depth == 0:
+                            break
+                    elif text[j] == '"':
+                        j = text.index('"', j + 1)
+                    j += 1
+                out.append("%s=%s" % (m.group(1), text[i + 1:j]))
+                i = j + 1
+            else:
+                v = re.match(r'"(?:[^"\\]|\\.)*"', text[i:])
+                out.append("%s=%s" % (m.group(1), v.group()))
+                i += v.end()
+        return ", ".join(out)
+
+    body = re.sub(r"\{\{(-?)\s*<([a-z0-9_]+)((?:[^/]|/(?!>))*?)\s*/>\s*(-?)\}\}",
+                  lambda m: "{{%s %s(%s) %s}}" % (m.group(1), m.group(2), args(m.group(3)), m.group(4)), body, flags=re.S)
+    body = re.sub(r"\{%(-?)\s*</[a-z0-9_]+>\s*(-?)%\}", r"{%\1 end \2%}", body)
+    body = re.sub(r"\{%(-?)\s*<([a-z0-9_]+)(.*?)>\s*(-?)%\}",
+                  lambda m: "{%%%s %s(%s) %s%%}" % (m.group(1), m.group(2), args(m.group(3)), m.group(4)), body, flags=re.S)
+    body = re.sub(r"^[ \t]*\{%-?\s*(?:raw|endraw)\s*-?%\}[ \t]*\n", "", body, flags=re.M)
+    return body
 
 
 def fm_str(fm, key):
@@ -254,7 +295,7 @@ def figure_shortcodes(body):
             return "\n".join(out) + "\n\nAs data: %s/%s" % (BASE, data.group(1))
         return "*[An interactive figure (%s) is drawn here on the HTML page%s.]*" % (
             m.group(1).replace("_", " "), "; its data: %s/%s" % (BASE, data.group(1)) if data else "")
-    return re.sub(r"^[ \t]*\{\{\s*([a-z_]+)\((.*?)\)\s*\}\}[ \t]*$", one, body, flags=re.M)
+    return re.sub(r"^[ \t]*\{\{\s*([a-z0-9_]+)\((.*?)\)\s*\}\}[ \t]*$", one, body, flags=re.M)
 
 
 def slides_to_markdown(body):

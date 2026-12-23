@@ -3,7 +3,7 @@ title = "吉祥物"
 description = "raskell 里的 rascal 是一只狸猫：日本貉，民间传说里会变身的捣蛋鬼，也是本站标志上的那张脸。"
 +++
 
-{{ mascot_egg(alt="raskell 吉祥物：一只背着青绿色背包的橙色狸猫", count="第 {n} 变，共 8 变", last="八变。狐狸只有七变。", secret="第九变。新来的这个，没人算数。") }}
+{{ <mascot_egg alt="raskell 吉祥物：一只背着青绿色背包的橙色狸猫" count={"第 {n} 变，共 8 变"} last="八变。狐狸只有七变。" secret="第九变。新来的这个，没人算数。" /> }}
 
 本站的名字由三个词合成：rascal、Haskell 和 Raffael。这一页讲第一个词。这个 rascal（淘气鬼）是一只狸猫。
 

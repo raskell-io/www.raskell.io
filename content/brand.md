@@ -17,7 +17,7 @@ raskell.io is a personal site, not a company. Credit the writing to Raffael Schn
 
 The mark is the face of a tanuki in one colour. On the site it blinks and looks around; the files here carry its resting face. The lockup sets it beside the wordmark and is the default. Use the mark alone where space is small or square.
 
-{{ brand_logos() }}
+{{ <brand_logos /> }}
 
 - The ink files are black and go on light grounds. The paper files are off-white (`#f6f5f2`) and go on dark grounds.
 - Leave clear space around the mark of at least half its height.
@@ -28,19 +28,19 @@ The mark is the face of a tanuki in one colour. On the site it blinks and looks 
 
 The tanuki with the backpack is the mascot, for places that have room for a character and not only a mark. The portrait is for speaker pages and bylines.
 
-{{ brand_people(mascot="The raskell mascot: an orange tanuki with a teal backpack", portrait="Portrait of Raffael Schneider") }}
+{{ <brand_people mascot="The raskell mascot: an orange tanuki with a teal backpack" portrait="Portrait of Raffael Schneider" /> }}
 
 ## Colours {#colours}
 
 Paper and ink carry the pages. The accents run from champagne through pearl and ice to cyan and sea teal, and that run is the gradient used for rings and highlights. Photos and covers on the site are toned with the same family, from green-black through sea teal to champagne and pearl.
 
-{{ brand_palette() }}
+{{ <brand_palette /> }}
 
 ## Type {#type}
 
 Geist sets the text and the headings. IBM Plex Mono sets dates, labels, and code. Titles of works and quotations are set in Computer Modern Italic. Unbounded is used for the wordmark and nothing else. All four are open fonts under the SIL Open Font License.
 
-{{ brand_type(sample="Tech that serves humans.") }}
+{{ <brand_type sample="Tech that serves humans." /> }}
 
 ## Bio {#bio}
 

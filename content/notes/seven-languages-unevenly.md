@@ -16,57 +16,57 @@ My mother tongue is Baslerdüütsch, the German of Basel. I consider Alemannic a
 
 Basel is a small island even within Alemannic. Its German is Low Alemannic, an exclave inside the High Alemannic of the rest of German-speaking Switzerland, and it never quite completed the High German consonant shift: a child is a *Khind* in Basel, and a *Chind* nearly everywhere else in the country. There is no fixed spelling, which is why you will also find it written *Baseldytsch*. The poet Johann Peter Hebel, born in Basel, wrote the best-loved poems in Alemannic, the *Allemannische Gedichte*. And once a year, at four in the morning, the lights of the old town go out, and everyone waits for one call:
 
-{% excerpt(language="gsw", translation="Morgestraich, forward march!", source="The drum majors, at four in the morning on the Monday of the Basel Fasnacht") %}
+{% <excerpt language="gsw" translation="Morgestraich, forward march!" source="The drum majors, at four in the morning on the Monday of the Basel Fasnacht"> %}
 Morgestraich, vorwärts marsch!
-{% end %}
+{% </excerpt> %}
 
 ## Hochdeutsch {#high-german}
 
 I also speak High German, though not as well as people expect. In German-speaking Switzerland, people speak Swiss German and write Standard German, a split linguists call medial diglossia. My mind keeps the two too close together: High German sits so near my mother tongue that the boundary between them is blurred, and I slip from one into the other without noticing. Goethe would have had a word for me:
 
-{% excerpt(language="de", translation="Whoever does not know foreign languages knows nothing of their own.", source="Johann Wolfgang von Goethe, *Maximen und Reflexionen*") %}
+{% <excerpt language="de" translation="Whoever does not know foreign languages knows nothing of their own." source="Johann Wolfgang von Goethe, *Maximen und Reflexionen*"> %}
 Wer fremde Sprachen nicht kennt, weiß nichts von seiner eigenen.
-{% end %}
+{% </excerpt> %}
 
 ## Français {#french}
 
 French I speak fluently. I grew up partly in the Romandie, the French-speaking part of Switzerland, where my mother eventually bought a house, in my early adulthood. Its patron writer is still Rousseau, born in Geneva, who wrote of the happiest place he ever lived, a small island in the lake of Biel, right on the line where French meets German:
 
-{% excerpt(language="fr", translation="Of all the places I have lived (and I have had some charming ones), none has made me so truly happy, or left me with such tender regrets, as the Île de Saint-Pierre in the middle of the lake of Biel.", source="Jean-Jacques Rousseau, *Les Rêveries du promeneur solitaire*, fifth walk", url="https://www.gutenberg.org/ebooks/65434") %}
+{% <excerpt language="fr" translation="Of all the places I have lived (and I have had some charming ones), none has made me so truly happy, or left me with such tender regrets, as the Île de Saint-Pierre in the middle of the lake of Biel." source="Jean-Jacques Rousseau, *Les Rêveries du promeneur solitaire*, fifth walk" url="https://www.gutenberg.org/ebooks/65434"> %}
 De toutes les habitations où j'ai demeuré (et j'en ai eu de charmantes), aucune ne m'a rendu si véritablement heureux et ne m'a laissé de si tendres regrets que l'île de Saint-Pierre au milieu du lac de Bienne.
-{% end %}
+{% </excerpt> %}
 
 ## Español {#spanish}
 
 My Spanish is conversational. It came from love more than from school: for many, many years my partner was from Venezuela, and so I learned it at the kitchen table, from family, music, and arguments. On paper, it starts where all Spanish starts:
 
-{% excerpt(language="es", translation="In a village of La Mancha, whose name I do not wish to remember, there lived not long ago...", source="Miguel de Cervantes, *Don Quijote*, 1605", url="https://www.gutenberg.org/ebooks/2000") %}
+{% <excerpt language="es" translation="In a village of La Mancha, whose name I do not wish to remember, there lived not long ago..." source="Miguel de Cervantes, *Don Quijote*, 1605" url="https://www.gutenberg.org/ebooks/2000"> %}
 En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho...
-{% end %}
+{% </excerpt> %}
 
 ## 日本語 {#japanese}
 
 My Japanese used to be conversational. I lived in Kansai for a while, between Kyoto and Osaka, as I wrote in [Where I feel at home](@/notes/where-i-feel-at-home.md), and I went to evening school there. What stayed is more Kansai than textbook: in Osaka a shop thanks you with *maido ōkini*, "thanks, as always", not with the standard *arigatō*. And the one poem everyone knows:
 
-{% excerpt(language="ja", translation="An old pond. A frog jumps in: the sound of water.", source="Matsuo Bashō, 1686") %}
+{% <excerpt language="ja" translation="An old pond. A frog jumps in: the sound of water." source="Matsuo Bashō, 1686"> %}
 古池や<br>蛙飛びこむ<br>水の音
-{% end %}
+{% </excerpt> %}
 
 ## 中文 {#chinese}
 
 Mandarin I speak at a basic level, out of curiosity, and because a number of people I know speak it. Reading is what I want from it, which is why I built [Manabi](https://manabi.raskell.io), a reading-first app, for myself. The first lines of the *Analects* describe how it feels when it works:
 
-{% excerpt(language="zh-Hans", translation="To learn something and practise it in time: is that not a pleasure? To have friends come from far away: is that not a joy?", source="Confucius, *Analects* 1.1") %}
+{% <excerpt language="zh-Hans" translation="To learn something and practise it in time: is that not a pleasure? To have friends come from far away: is that not a joy?" source="Confucius, *Analects* 1.1"> %}
 学而时习之，不亦说乎？有朋自远方来，不亦乐乎？
-{% end %}
+{% </excerpt> %}
 
 ## עברית {#hebrew}
 
 Hebrew, too, I know only at a basic level. I learn it out of curiosity and out of my fascination with religions: to read a few verses in the language they were written in is a different experience from reading them in translation. It seems fitting to end a note about languages where the Bible begins their story, just before the tower:
 
-{% excerpt(language="he", translation="And the whole earth was of one language, and of one speech.", source="Genesis 11:1, translation from the King James Version") %}
+{% <excerpt language="he" translation="And the whole earth was of one language, and of one speech." source="Genesis 11:1, translation from the King James Version"> %}
 וַיְהִי כָל־הָאָרֶץ שָׂפָה אֶחָת וּדְבָרִים אֲחָדִים׃
-{% end %}
+{% </excerpt> %}
 
 Babel is usually told as a punishment. I have always read it the other way: every language I learned opened a room that I did not know was there.
 

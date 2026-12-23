@@ -145,7 +145,7 @@ The second is that agent experience becomes a reason to rewrite. A tool with pro
 
 The other half of agent experience is where an agent gets what it knows. I wrote about the kinds of context an agent draws on in [Context Is the Product](/articles/context-is-the-product/), and about why retrieval belongs in a tool in [Retrieval Is a Tool, Not a Layer](/articles/retrieval-is-a-tool-not-a-layer/). Seen from the agent's side, it behaves like a supply chain:
 
-{% diagram(title="The context supply chain") %}
+{% <diagram title="The context supply chain"> %}
   sources                  channels                     the agent
   ─────────────────        ───────────────────────      ──────────────
   repository         ──▶   AGENTS.md, docs/, code  ──┐
@@ -155,7 +155,7 @@ The other half of agent experience is where an agent gets what it knows. I wrote
   people             ──▶   reviews, approvals      ──┘
                                  │
      every link carries: provenance · freshness · a stable contract · a cost in tokens
-{% end %}
+{% </diagram> %}
 
 Every link in that chain has the four properties any supply chain has. **Provenance:** can the agent tell where a fact came from, and can a person check it afterwards? **Freshness:** does the fact carry a date, or does the agent have to assume? **A stable contract:** does the channel keep its shape between versions, or does every change break the agents downstream? **Cost:** what does it take in tokens to get the fact into the window? Anthropic's context engineering guidance treats the window exactly that way: "Context, therefore, must be treated as a finite resource with diminishing marginal returns" ([Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)), and presenting MCP servers to an agent as code it can call, rather than as a long list of tools, cut one of their workflows "from 150,000 tokens to 2,000 tokens" ([Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)).
 

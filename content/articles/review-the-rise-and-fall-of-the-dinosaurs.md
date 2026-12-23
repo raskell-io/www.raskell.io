@@ -65,9 +65,9 @@ The part of the book I keep coming back to is its account of why things happened
 
 Early in the book, Brusatte takes aim at the older story in which dinosaurs won because they were better. He describes classic works that treated dinosaurs as *"the chosen ones,"* with a *"manifest destiny"* to defeat weaker species, and notes, a little dismissively: *"There was almost a religious feel to some of these writings"* (chapter 2). His own research, a statistical comparison of skeletons published in 2008, showed that the crocodile-line animals of the Triassic were more varied than the dinosaurs, not less. So when the end-Triassic eruptions wiped out those rivals and left the dinosaurs standing, his best guess is this:
 
-{% quote(source="Steve Brusatte, *The Rise and Fall of the Dinosaurs*, chapter 3") %}
+{% <quote source="Steve Brusatte, *The Rise and Fall of the Dinosaurs*, chapter 3"> %}
 Maybe dinosaurs were just lucky. Perhaps the normal rules of evolution are ripped up when such a sudden, devastating, global catastrophe happens. It could be that the dinosaurs simply were the ones that walked away from the plane crash unscathed, saved by good fortune, when so many others died.
-{% end %}
+{% </quote> %}
 
 The same note comes back at the end. After the asteroid, survival was *"a maelstrom of chance as the Earth devolved into a fickle casino,"* and the birds made it through on *"a whole lot of good luck."* His closing line on the subject is that so much about evolution, and about life, *"comes down to fate"* (chapter 9). Flight, he writes in chapter 8, *"happened totally by accident,"* and *"There was no force guiding evolution."*
 

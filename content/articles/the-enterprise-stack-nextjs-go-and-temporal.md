@@ -42,7 +42,7 @@ My answer is a shape before it is a stack. One API contract that is the product.
 
 ## The shape
 
-{% diagram(title="One contract, many front doors, a durable layer for what waits") %}
+{% <diagram title="One contract, many front doors, a durable layer for what waits"> %}
    people          agents           other teams' code       citizen apps
      │               │                     │                     │
      ▼               ▼                     ▼                     ▼
@@ -68,7 +68,7 @@ My answer is a shape before it is a stack. One API contract that is the product.
           jira-worker   servicenow-wkr  salesforce-wkr  leanix-worker   (Go)
                │              │              │              │
              Jira        ServiceNow     Salesforce        LeanIX
-{% end %}
+{% </diagram> %}
 
 Read it from the bottom. Every external system gets its own worker pool, so its rate limits and outages stay its own. Above that, Temporal holds every process that has to wait or retry. Above that, a Go API decides who may do what and records it. And every way in, for people, scripts, agents and other teams, is a client of that one API.
 

@@ -33,7 +33,7 @@ The seed data is deliberately messy. Names differ between systems, two applicati
 
 ## The shape of the system
 
-{% diagram(title="it-intelligence, the reference implementation") %}
+{% <diagram title="it-intelligence, the reference implementation"> %}
    ┌────────────────────────┐
    │ seed/ or real sources  │
    └────────────┬───────────┘
@@ -61,7 +61,7 @@ The seed data is deliberately messy. Names differ between systems, two applicati
                      coding agents (MCP)   other systems (REST)
 
    ontology/ (LinkML) ──▶ generated types, store vocabulary, JSON Schema, OWL
-{% end %}
+{% </diagram> %}
 
 Six moving parts, and one file that sits above all of them. I will go through them in the order you would build them, which is not the order data flows through them. The ontology comes first, because everything else is generated from it or validated against it.
 

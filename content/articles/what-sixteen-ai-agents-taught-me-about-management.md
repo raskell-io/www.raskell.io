@@ -27,7 +27,7 @@ It was the most productive week of my engineering life. It was also the week I l
 
 The setup started simple. Mitchell Hashimoto's Ghostty, which I consider one of the best terminal emulators released in years, supports split panes in both directions. Four panes per workspace. Four workspaces. Sixteen agents. Each one working on a real task: scaffolding a new crate, writing tests for a module I had sketched out, researching an API I needed to integrate, refactoring a component I had been putting off for months.
 
-{% diagram(title="The terminal wall: 4 workspaces x 4 Ghostty panes") %}
+{% <diagram title="The terminal wall: 4 workspaces x 4 Ghostty panes"> %}
 Workspace 1              Workspace 2              Workspace 3              Workspace 4
 ┌──────────┬──────────┐  ┌──────────┬──────────┐  ┌──────────┬──────────┐  ┌──────────┬──────────┐
 │ Agent 1  │ Agent 2  │  │ Agent 5  │ Agent 6  │  │ Agent 9  │ Agent 10 │  │ Agent 13 │ Agent 14 │
@@ -40,7 +40,7 @@ Workspace 1              Workspace 2              Workspace 3              Works
                          Me: switching between workspaces,
                          scrolling back through conversations,
                          keeping a text file of who does what
-{% end %}
+{% </diagram> %}
 
 The first few hours were exhilarating. I would spin up an agent, give it a task, switch to the next pane, give it a task, move to the next workspace, repeat. By mid-morning I had more concurrent engineering work happening than most small teams produce in a day.
 
@@ -56,7 +56,7 @@ That frustration led to [kage](https://github.com/raskell-io/kage). The name mea
 
 kage used `alacritty_terminal` (the terminal emulation library extracted from the Alacritty terminal emulator) to manage PTY sessions, `ratatui` for a terminal UI, and `redb` for local persistence. I could spawn agents with goals, set iteration limits, checkpoint and resume sessions, and pool across multiple LLM providers. The vision was that I could use Claude Code alongside OpenAI's Codex and whatever else was available, routing tasks to whichever provider had capacity.
 
-{% diagram(title="kage: terminal session orchestrator") %}
+{% <diagram title="kage: terminal session orchestrator"> %}
 ┌──────────────────────────────────────────────────────────────┐
 │                      kage TUI (ratatui)                      │
 │                                                              │
@@ -79,13 +79,13 @@ kage used `alacritty_terminal` (the terminal emulation library extracted from th
   │ checkpoints, goals, │    │ Anthropic, OpenAI  │
   │ session state       │    │ route by capacity  │
   └─────────────────────┘    └────────────────────┘
-{% end %}
+{% </diagram> %}
 
 It worked. Technically. I could see all my sessions in one interface. I could switch between them. I could track what each agent was supposed to be doing.
 
 But it felt clunky. The terminal streaming had issues. The UI was functional but not fluid. And more importantly, I realized the tool was solving the wrong problem. The problem was not that I needed a better way to look at sixteen terminal panes. The problem was that sixteen independent agents with no coordination between them produced sixteen independent streams of work with no coherence between them. Agent A would refactor a module that agent B was simultaneously writing tests for, using the old API. Agent C would make a design decision that conflicted with what agent D was building. I was the only point of integration, and I could not context-switch fast enough to catch every conflict.
 
-{% diagram(title="The coordination problem kage could not solve") %}
+{% <diagram title="The coordination problem kage could not solve"> %}
 Agent A: refactors auth module         Agent B: writes tests for auth module
   │                                       │
   ├── removes old_login()                 ├── tests old_login()
@@ -101,7 +101,7 @@ Agent C: picks REST for new API        Agent D: builds gRPC client for new API
 
               Me (the only integration point):
               "Wait, what is everyone doing?"
-{% end %}
+{% </diagram> %}
 
 I needed the agents to coordinate with each other. Not just run in parallel. Actually collaborate.
 
@@ -115,7 +115,7 @@ I had been reading about organizational design and it struck me how directly the
 
 So that is what I built. shiioo is a Rust-based client-server system with an event-sourced persistence layer. Each agent is modeled as an employee with a `SKILLS.md` file that defines its capabilities, a limited set of MCP interfaces it can access, and a position in an organizational hierarchy. Agents are grouped into squads. Each squad has a lead. Squad leads report to department leads. Department leads report up to me.
 
-{% diagram(title="shiioo: virtual company hierarchy") %}
+{% <diagram title="shiioo: virtual company hierarchy"> %}
                           ┌───────────────────┐
                           │ CEO (me)          │
                           │ Strategic         │
@@ -143,11 +143,11 @@ So that is what I built. shiioo is a Rust-based client-server system with an eve
    Each agent has:
    · SKILLS.md (capabilities)     · Limited MCP interfaces
    · Defined scope of authority   · Escalation path upward
-{% end %}
+{% </diagram> %}
 
 The architecture uses a DAG workflow engine built on `petgraph` for task dependencies, a policy engine for authorization and approval gates, and a capacity broker that routes LLM calls across multiple providers. Every action is event-sourced, which means I have a complete audit trail of every decision every agent made, and I can replay any sequence of events to understand how a particular outcome was reached.
 
-{% diagram(title="shiioo system architecture") %}
+{% <diagram title="shiioo system architecture"> %}
 ┌────────────────────────────────────────────────────────────────────────┐
 │                             shiioo server                              │
 │                                                                        │
@@ -179,7 +179,7 @@ The architecture uses a DAG workflow engine built on `petgraph` for task depende
                 │  (Chief of  │                     │  Dashboard  │
                 │ Staff mode) │                     │ (real-time) │
                 └─────────────┘                     └─────────────┘
-{% end %}
+{% </diagram> %}
 
 The key insight was the escalation model. Most tasks could be handled by individual agents within their defined scope. When an agent encountered a decision that exceeded its authority, such as a design choice that would affect other teams, a dependency conflict, or a resource allocation question, it escalated to its squad lead. The squad lead either resolved it or escalated further. Only the decisions that truly required strategic judgment, market positioning, resource allocation across projects, architectural direction, reached me.
 
@@ -205,7 +205,7 @@ The problem was not the agents doing useful work. The problem was the agents tal
 
 I watched my weekly token budget evaporate. Not because the agents were writing code, although they were. Because the squad leads were having lengthy exchanges with their teams about task requirements. Because agents were asking clarifying questions that a slightly better prompt would have made unnecessary. Because the escalation chain, every step of it, required a full context window of conversation.
 
-{% diagram(title="Where the tokens actually went") %}
+{% <diagram title="Where the tokens actually went"> %}
 Token budget (weekly)
 ═════════════════════
 
@@ -221,7 +221,7 @@ Token budget (weekly)
 
   The difference: human overhead is a fixed cost.
   Token overhead scales with every message.
-{% end %}
+{% </diagram> %}
 
 It was the AI equivalent of employees standing around the coffee machine. Except every minute at the coffee machine cost real money.
 
@@ -241,7 +241,7 @@ For an individual developer on a consumer subscription, shiioo's overhead is too
 
 For an enterprise with API access and a meaningful budget, the calculus is completely different. If you are paying for engineering time at market rates, the token cost of agent coordination is a rounding error compared to the cost of human coordination. The overhead that made shiioo impractical for me, agents discussing requirements, leads resolving conflicts, escalation chains processing decisions, would be a bargain for a company that currently pays humans to do the same thing at 100x the cost and 10x the latency.
 
-{% diagram(title="The economics at different scales") %}
+{% <diagram title="The economics at different scales"> %}
 Individual developer (consumer sub)     Enterprise (API access)
 ════════════════════════════════════    ════════════════════════════════════
 
@@ -262,7 +262,7 @@ Control need:  high (every token        Control need:  moderate (aggregate
                                           └──────────┘
 
   Same architecture. Different economics. Different answer.
-{% end %}
+{% </diagram> %}
 
 ## Then OpenClaw happened
 
@@ -284,7 +284,7 @@ Second, the token budget needs to be a first-class resource managed by the syste
 
 Third, I would separate the orchestration layer from the LLM provider entirely. shiioo was built around the Anthropic Messages API. It should have been built around an abstract capability interface where the provider is a pluggable backend. Not for vendor neutrality as a principle, but because the economics change when you can route low-stakes agent communication through a smaller, cheaper model and reserve the frontier model for decisions that actually require it.
 
-{% diagram(title="Smarter token routing by decision weight") %}
+{% <diagram title="Smarter token routing by decision weight"> %}
 Task type                Model tier          Cost per 1K tokens
 ══════════               ══════════          ══════════════════
 
@@ -303,7 +303,7 @@ Agent-to-agent comms      Small/fast          $
 Route by decision weight, not uniformly.
 Most tokens go to the cheapest tier.
 Most value comes from the expensive tier.
-{% end %}
+{% </diagram> %}
 
 ## What this means for actual enterprises
 

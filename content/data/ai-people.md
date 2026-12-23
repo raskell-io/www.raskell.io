@@ -22,9 +22,9 @@ sources = [
 
 This is the data behind the two figures in my note [Who contributed to AI](@/notes/who-contributed-to-ai.md): the people who carried the idea of a learning machine from the 1950s to the labs of today, where each of them worked and when, and how they were tied to one another. I compiled it while reading Karen Hao's *Empire of AI* and Sebastian Mallaby's *The Infinity Machine* back to back, and I am publishing it on its own so that you can draw something else from it.
 
-{{ people_timeline(data="static/data/ai-people.json") }}
+{{ <people_timeline data="static/data/ai-people.json" /> }}
 
-{{ idea_lineage(data="static/data/ai-people.json") }}
+{{ <idea_lineage data="static/data/ai-people.json" /> }}
 
 ## What a record is
 

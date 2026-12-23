@@ -1,10 +1,9 @@
 {#- Site-specific head tags, included by the seijaku base layout. -#}
-{%- import "macros/i18n.html" as i18n %}
 {#- A translation (<slug>.<lang>.md) has no taxonomies of its own: `ldsrc` is its original, which supplies the
     topics, series, and social card. `psec` is the section (articles, notes) past any language prefix, and
     `lpre` the prefix itself ("" in the default language, "zh/" in Chinese). -#}
 {%- set_global ldsrc = false %}{% set lpre = "" %}
-{%- if lang != config.default_language %}{% set lpre = lang ~ "/" %}{% if page is defined %}{% for tr in page.translations %}{% if tr.lang == config.default_language %}{% set_global ldsrc = get_page(path=page.relative_path | replace(from="." ~ lang ~ ".md", to=".md")) %}{% endif %}{% endfor %}{% endif %}{% endif %}
+{%- if lang != config.default_language %}{% set lpre = lang ~ "/" %}{% if page is defined %}{% for tr in page.translations %}{% if tr.lang == config.default_language %}{% set_global ldsrc = get_page(path=page.relative_path | replace(from="." ~ lang ~ ".md", to=".md"), lang=config.default_language) %}{% endif %}{% endfor %}{% endif %}{% endif %}
 {%- if page is defined %}{% if ldsrc %}{% set ptags = ldsrc.taxonomies.tags | default(value=[]) %}{% set pseries = ldsrc.taxonomies.series | default(value=[]) %}{% set ppath = ldsrc.path %}{% else %}{% set ptags = page.taxonomies.tags | default(value=[]) %}{% set pseries = page.taxonomies.series | default(value=[]) %}{% set ppath = page.path %}{% endif %}{% endif %}
 {%- set tagdata = load_data(path=config.extra.seijaku.tag_data | default(value="data/tags.toml"), required=false) %}
 {%- set tagnames = false %}{% if lang != config.default_language %}{% set tagnames = load_data(path="data/tags." ~ lang ~ ".toml", required=false) %}{% endif %}
@@ -33,10 +32,10 @@
 <link rel="icon" href="{{ get_url(path='favicon.svg') | safe }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png') | safe }}">
 {#- The mascot page installs as its own app, the tanuki clearing (one manifest per language, since each has its own scope). #}
-{%- if page is defined and page.path is ending_with("/mascot/") %}
+{%- if page is defined and page.path is ending_with(pat="/mascot/") %}
 {%- set clearing_lang = lang | default(value=config.default_language) %}{% set clearing_file = "mascot/clearing.webmanifest" %}
 {%- if clearing_lang != config.default_language %}{% set clearing_file = "mascot/clearing." ~ clearing_lang ~ ".webmanifest" %}{% endif %}
-<link rel="manifest" href="{{ get_url(path=clearing_file) | safe }}">
+<link rel="manifest" href="{{ get_url(path=clearing_file, lang=config.default_language) | safe }}">
 {%- else %}
 <link rel="manifest" href="{{ get_url(path='site.webmanifest') | safe }}">
 {%- endif %}
@@ -55,10 +54,10 @@
 {%- if config.extra.seijaku.mcp_url %}
 <link rel="service" type="application/json" title="MCP server (Streamable HTTP, read-only)" href="{{ config.extra.seijaku.mcp_url | safe }}">
 {%- endif %}
-{%- if page is defined %}{% set psec = ppath | trim_start_matches(pat="/") | split(pat="/") | first %}{% else %}{% set psec = "" %}{% endif %}
+{%- if page is defined %}{% set psec = ppath | trim_start(pat="/") | split(pat="/") | first %}{% else %}{% set psec = "" %}{% endif %}
 {%- if page is defined and page.date and (psec == "articles" or psec == "notes") %}
 {%- set_global md_tag = lang %}{% for l in config.extra.seijaku.languages | default(value=[]) %}{% if l.code == lang %}{% set_global md_tag = l.hreflang %}{% endif %}{% endfor %}
-<link rel="alternate" type="text/markdown" hreflang="{{ md_tag }}" title="{{ page.title }} (Markdown)" href="{{ get_url(path=lpre ~ psec ~ '/' ~ page.slug ~ '.md') | safe }}">
+<link rel="alternate" type="text/markdown" hreflang="{{ md_tag }}" title="{{ page.title }} (Markdown)" href="{{ get_url(path=lpre ~ psec ~ '/' ~ page.slug ~ '.md', lang=config.default_language) | safe }}">
 {%- endif %}
 {#- A topic page: its Markdown copy (written by `mise run map-json` from the graph). -#}
 {%- if term is defined and taxonomy is defined and taxonomy.name == "tags" %}
@@ -67,7 +66,7 @@
 {%- endif %}
 {%- if page is defined and page.date and psec == "data" and page.extra.file %}
 <link rel="alternate" type="text/markdown" hreflang="en" title="{{ page.title }} (Markdown)" href="{{ get_url(path='data/' ~ page.slug ~ '.md') | safe }}">
-<link rel="alternate" type="application/json" title="{{ page.title }} (the data)" href="{{ get_url(path=page.extra.file) | safe }}">
+<link rel="alternate" type="application/json" title="{{ page.title }} (the data)" href="{{ get_url(path=page.extra.file, lang=config.default_language) | safe }}">
 {%- endif %}
 {%- if page is defined and page.path == "/map/" %}
 <link rel="alternate" type="application/json" title="Site map graph" href="{{ get_url(path='map.json') | safe }}">
@@ -86,12 +85,12 @@
 {#- Languages (config extra.seijaku.languages): this page's tag, the site's tags, and this page's translations. -#}
 {%- set langs = config.extra.seijaku.languages | default(value=[]) %}
 {%- set_global ld_tag = lang %}{% set_global ld_tags = [] %}
-{%- for l in langs %}{% if l.code == lang %}{% set_global ld_tag = l.hreflang %}{% endif %}{% set_global ld_tags = ld_tags | concat(with=l.hreflang) %}{% endfor %}
+{%- for l in langs %}{% if l.code == lang %}{% set_global ld_tag = l.hreflang %}{% endif %}{% set_global ld_tags = [...ld_tags, ...(l.hreflang if l.hreflang is array else [l.hreflang])] %}{% endfor %}
 {%- if page is defined %}{% set cur = page %}{% elif section is defined %}{% set cur = section %}{% else %}{% set cur = false %}{% endif %}
 {%- set ld_translated = cur and cur.translations | length > 1 %}
 {%- set ld_post = false %}{% if page is defined and page.date %}{% if psec == "articles" or psec == "notes" %}{% set ld_post = true %}{% endif %}{% endif %}
 {%- if lang != config.default_language %}
-<link rel="alternate" type="text/markdown" hreflang="{{ ld_tag }}" title="llms.txt ({{ ld_tag }})" href="{{ get_url(path=lang ~ '/llms.txt') | safe }}">
+<link rel="alternate" type="text/markdown" hreflang="{{ ld_tag }}" title="llms.txt ({{ ld_tag }})" href="{{ get_url(path=lang ~ '/llms.txt', lang=config.default_language) | safe }}">
 {%- endif %}
 {%- set base = config.base_url %}
 {%- set here = current_url | default(value=base) %}
@@ -99,7 +98,7 @@
 {%- set url_home = base ~ "/" %}{% set url_articles = base ~ "/articles/" %}{% set id_profile = here ~ "#profile" %}
 {%- set id_termset = base ~ "/tags/#term-set" %}{% set url_tags = base ~ "/tags/" %}{% set url_notes = base ~ "/notes/" %}{% set id_webpage = here ~ "#webpage" %}{% set id_dataset = here ~ "#dataset" %}
 {%- set socials = [] %}
-{%- for s in config.extra.seijaku.social | default(value=[]) %}{% set_global socials = socials | concat(with=s.url) %}{% endfor %}
+{%- for s in config.extra.seijaku.social | default(value=[]) %}{% set_global socials = [...socials, ...(s.url if s.url is array else [s.url])] %}{% endfor %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -130,7 +129,7 @@
       "knowsAbout": {{ config.extra.knows_about | json_encode | safe }},
       {%- endif %}
       {%- if config.extra.seijaku.portrait %}
-      "image": {{ get_url(path=config.extra.seijaku.portrait) | json_encode | safe }},
+      "image": {{ get_url(path=config.extra.seijaku.portrait, lang=config.default_language) | json_encode | safe }},
       {%- endif %}
       {%- if config.extra.job_title %}
       "jobTitle": {{ config.extra.job_title | json_encode | safe }},
@@ -143,8 +142,8 @@
           co-worker, met); not while the peers page or the entry is a draft, except under `zola serve`. #}
       {%- set_global knows = [] %}{% set kpage = config.extra.seijaku.peers | default(value="") %}
       {%- if kpage %}{% set kprev = config.mode | default(value="build") == "serve" %}{% set kfile = kpage | replace(from="@/", to="content/") %}{% set ksrc = load_data(path=kfile, format="plain", required=false) %}
-      {%- if ksrc and (kprev or not ksrc is containing("draft = true")) %}{% set kd = load_data(path=config.extra.seijaku.peers_data | default(value="data/peers.toml"), required=false) %}
-      {%- if kd and kd.peers %}{% for pr in kd.peers %}{% if (kprev or not pr.draft) and pr.xfn %}{% set_global kk = false %}{% set kparts = pr.xfn | split(pat=" ") %}{% for r in ["friend", "acquaintance", "contact", "colleague", "co-worker", "met"] %}{% if r in kparts %}{% set_global kk = true %}{% endif %}{% endfor %}{% if kk %}{% set_global knows = knows | concat(with=pr) %}{% endif %}{% endif %}{% endfor %}{% endif %}{% endif %}{% endif %}
+      {%- if ksrc and (kprev or not ksrc is containing(pat="draft = true")) %}{% set kd = load_data(path=config.extra.seijaku.peers_data | default(value="data/peers.toml"), required=false) %}
+      {%- if kd and kd.peers %}{% for pr in kd.peers %}{% if (kprev or not pr.draft) and pr.xfn %}{% set_global kk = false %}{% set kparts = pr.xfn | split(pat=" ") %}{% for r in ["friend", "acquaintance", "contact", "colleague", "co-worker", "met"] %}{% if r in kparts %}{% set_global kk = true %}{% endif %}{% endfor %}{% if kk %}{% set_global knows = [...knows, ...(pr if pr is array else [pr])] %}{% endif %}{% endif %}{% endfor %}{% endif %}{% endif %}{% endif %}
       {%- if knows | length > 0 %}
       "knows": [{% for pr in knows %}{ "@type": "Person", "name": {{ pr.name | json_encode | safe }}, "url": {{ pr.url | json_encode | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}],
       {%- endif %}
@@ -155,7 +154,7 @@
       "@type": {% if page.extra.review %}["BlogPosting", "Review"]{% else %}"BlogPosting"{% endif %},
       "@id": {{ id_article | json_encode | safe }},
       "headline": {{ page.title | json_encode | safe }},
-      "description": {{ page.description | default(value=config.description) | json_encode | safe }},
+      "description": {{ (page.description or config.description) | json_encode | safe }},
       {%- if page.extra.in_short %}
       "abstract": {{ page.extra.in_short | join(sep=" ") | json_encode | safe }},
       {%- endif %}
@@ -166,9 +165,9 @@
       "publisher": { "@id": {{ id_person | json_encode | safe }} },
       "datePublished": {{ page.date | date(format="%Y-%m-%dT00:00:00+00:00") | json_encode | safe }},
       {#- Always stated, so an agent can tell how current a page is: the last `updated`, else the date it went up. -#}
-      "dateModified": {{ page.updated | default(value=page.date) | date(format="%Y-%m-%dT00:00:00+00:00") | json_encode | safe }}
+      "dateModified": {{ (page.updated or page.date) | date(format="%Y-%m-%dT00:00:00+00:00") | json_encode | safe }}
       {%- if ptags %},
-      "keywords": {% set_global kw = [] %}{% for t in ptags %}{% if tagnames and t in tagnames and tagnames[t].name %}{% set_global kw = kw | concat(with=tagnames[t].name) %}{% elif tagdata and t in tagdata %}{% set_global kw = kw | concat(with=tagdata[t].name) %}{% else %}{% set_global kw = kw | concat(with=t) %}{% endif %}{% endfor %}{{ kw | join(sep=", ") | json_encode | safe }}
+      "keywords": {% set_global kw = [] %}{% for t in ptags %}{% if tagnames and t in tagnames and tagnames[t].name %}{% set_global kw = [...kw, ...(tagnames[t].name if tagnames[t].name is array else [tagnames[t].name])] %}{% elif tagdata and t in tagdata %}{% set_global kw = [...kw, ...(tagdata[t].name if tagdata[t].name is array else [tagdata[t].name])] %}{% else %}{% set_global kw = [...kw, ...(t if t is array else [t])] %}{% endif %}{% endfor %}{{ kw | join(sep=", ") | json_encode | safe }}
       {%- endif %}
       {%- if page.word_count %},
       "wordCount": {{ page.word_count }}
@@ -178,19 +177,19 @@
       {%- else %},
       "articleSection": "Articles"
       {%- endif %}
-      {%- if pseries %}{% set s = pseries | first %}{% set s_url = i18n::tax_url(tax="series", term=s, lang=lang, base=config.default_language, config_base=config.base_url) %}{% if not s_url %}{% set s_url = get_taxonomy_url(kind="series", name=s, lang=config.default_language) %}{% endif %},
+      {%- if pseries %}{% set s = pseries | first %}{% set s_url = <i18n.tax_url tax="series" term={s} lang={lang} base={config.default_language} config_base={config.base_url} /> %}{% if not s_url %}{% set s_url = get_taxonomy_url(kind="series", term=s, lang=config.default_language) %}{% endif %},
       "isPartOf": { "@type": "CreativeWorkSeries", "name": {{ s | replace(from="-", to=" ") | title | json_encode | safe }}, "url": {{ s_url | json_encode | safe }} }
       {%- endif %}
       {%- if ldsrc %},
-      "translationOfWork": { "@id": {{ ldsrc.permalink ~ "#article" | json_encode | safe }}, "url": {{ ldsrc.permalink | json_encode | safe }}, "inLanguage": {{ config.default_language | json_encode | safe }} }
+      "translationOfWork": { "@id": {{ (ldsrc.permalink ~ "#article") | json_encode | safe }}, "url": {{ ldsrc.permalink | json_encode | safe }}, "inLanguage": {{ config.default_language | json_encode | safe }} }
       {%- elif page.translations | length > 1 %}{% set_global ld_n = 0 %},
-      "workTranslation": [{% for tr in page.translations %}{% if tr.lang != lang %}{% set_global trtag = tr.lang %}{% for l in langs %}{% if l.code == tr.lang %}{% set_global trtag = l.hreflang %}{% endif %}{% endfor %}{% if ld_n > 0 %}, {% endif %}{ "@id": {{ tr.permalink ~ "#article" | json_encode | safe }}, "url": {{ tr.permalink | json_encode | safe }}, "inLanguage": {{ trtag | json_encode | safe }} }{% set_global ld_n = ld_n + 1 %}{% endif %}{% endfor %}]
+      "workTranslation": [{% for tr in page.translations %}{% if tr.lang != lang %}{% set_global trtag = tr.lang %}{% for l in langs %}{% if l.code == tr.lang %}{% set_global trtag = l.hreflang %}{% endif %}{% endfor %}{% if ld_n > 0 %}, {% endif %}{ "@id": {{ (tr.permalink ~ "#article") | json_encode | safe }}, "url": {{ tr.permalink | json_encode | safe }}, "inLanguage": {{ trtag | json_encode | safe }} }{% set_global ld_n = ld_n + 1 %}{% endif %}{% endfor %}]
       {%- endif %},
-      "encoding": { "@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": {{ get_url(path=lpre ~ psec ~ '/' ~ page.slug ~ '.md') | json_encode | safe }} },
+      "encoding": { "@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": {{ get_url(path=lpre ~ psec ~ '/' ~ page.slug ~ '.md', lang=config.default_language) | json_encode | safe }} },
       "isAccessibleForFree": true
       {%- if page.extra.review %}{% set rdata = load_data(path="data/reading.toml", required=false) %}
       {%- if rdata %}{% for w in rdata.works %}{% if w.id == page.extra.review %}{% if w.kind == "book" or w.kind == "novel" %}{% set wtype = "Book" %}{% elif w.kind == "paper" or w.kind == "report" %}{% set wtype = "ScholarlyArticle" %}{% else %}{% set wtype = "CreativeWork" %}{% endif %},
-      "itemReviewed": { "@type": {{ wtype | json_encode | safe }}, "name": {{ w.title | json_encode | safe }}, "author": { "@type": "Person", "name": {{ w.author | json_encode | safe }} }{% if w.year %}, "datePublished": {{ w.year | as_str | json_encode | safe }}{% endif %}{% if w.url %}, "url": {{ w.url | json_encode | safe }}{% endif %} }{% if w.rating %},
+      "itemReviewed": { "@type": {{ wtype | json_encode | safe }}, "name": {{ w.title | json_encode | safe }}, "author": { "@type": "Person", "name": {{ w.author | json_encode | safe }} }{% if w.year %}, "datePublished": {{ w.year | str | json_encode | safe }}{% endif %}{% if w.url %}, "url": {{ w.url | json_encode | safe }}{% endif %} }{% if w.rating %},
       "reviewRating": { "@type": "Rating", "ratingValue": {{ w.rating }}, "bestRating": 10, "worstRating": 1 }{% endif %}
       {%- endif %}{% endfor %}{% endif %}
       {%- endif %}
@@ -204,22 +203,22 @@
           finds the pages I keep for that question. A translation takes its categories from the original. -#}
       {%- if ldsrc %}{% set pcats = ldsrc.taxonomies.categories | default(value=[]) %}{% else %}{% set pcats = page.taxonomies.categories | default(value=[]) %}{% endif %}
       {%- if ptags or "self-portrait" in pcats %},
-      "about": [{% if "self-portrait" in pcats %}{ "@id": {{ id_person | json_encode | safe }} }{% if ptags %}, {% endif %}{% endif %}{% for t in ptags %}{% if lpre %}{% set turl = base ~ "/" ~ lpre ~ "tags/" ~ t ~ "/" %}{% else %}{% set turl = get_taxonomy_url(kind="tags", name=t) %}{% endif %}{ "@type": "DefinedTerm", "@id": {{ turl | json_encode | safe }}, "name": {% if tagnames and t in tagnames and tagnames[t].name %}{{ tagnames[t].name | json_encode | safe }}{% elif tagdata and t in tagdata %}{{ tagdata[t].name | json_encode | safe }}{% else %}{{ t | json_encode | safe }}{% endif %}, "termCode": {{ t | json_encode | safe }}, "inDefinedTermSet": { "@id": {{ id_termset | json_encode | safe }} } }{% if not loop.last %}, {% endif %}{% endfor %}]
+      "about": [{% if "self-portrait" in pcats %}{ "@id": {{ id_person | json_encode | safe }} }{% if ptags %}, {% endif %}{% endif %}{% for t in ptags %}{% if lpre %}{% set turl = base ~ "/" ~ lpre ~ "tags/" ~ t ~ "/" %}{% else %}{% set turl = get_taxonomy_url(kind="tags", term=t, lang=config.default_language) %}{% endif %}{ "@type": "DefinedTerm", "@id": {{ turl | json_encode | safe }}, "name": {% if tagnames and t in tagnames and tagnames[t].name %}{{ tagnames[t].name | json_encode | safe }}{% elif tagdata and t in tagdata %}{{ tagdata[t].name | json_encode | safe }}{% else %}{{ t | json_encode | safe }}{% endif %}, "termCode": {{ t | json_encode | safe }}, "inDefinedTermSet": { "@id": {{ id_termset | json_encode | safe }} } }{% if not loop.last %}, {% endif %}{% endfor %}]
       {%- endif %}
       {%- if page.extra.og_image %},
-      "image": {{ get_url(path=page.extra.og_image) | json_encode | safe }}
-      {%- elif config.extra.seijaku.og_cards %}{% if config.extra.seijaku.og_cards_translated | default(value=false) %}{% set card_path = page.path | trim_start_matches(pat="/") | trim_end_matches(pat="/") %}{% else %}{% set card_path = ppath | trim_start_matches(pat="/") | trim_end_matches(pat="/") %}{% endif %},
+      "image": {{ get_url(path=page.extra.og_image, lang=config.default_language) | json_encode | safe }}
+      {%- elif config.extra.seijaku.og_cards %}{% if config.extra.seijaku.og_cards_translated | default(value=false) %}{% set card_path = page.path | trim_start(pat="/") | trim_end(pat="/") %}{% else %}{% set card_path = ppath | trim_start(pat="/") | trim_end(pat="/") %}{% endif %},
       "image": {{ get_url(path="og/" ~ card_path ~ ".png") | json_encode | safe }}
       {%- elif page.extra.image %},
-      "image": {{ get_url(path=page.extra.image) | json_encode | safe }}
+      "image": {{ get_url(path=page.extra.image, lang=config.default_language) | json_encode | safe }}
       {%- endif %}
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {%- if lpre %}{% set bpath = psec ~ "/_index." ~ lang ~ ".md" %}{% else %}{% set bpath = psec ~ "/_index.md" %}{% endif %}{% set bsec = get_section(path=bpath, required=false) %}
-        { "@type": "ListItem", "position": 1, "name": {{ config.title | json_encode | safe }}, "item": {{ base ~ "/" ~ lpre | json_encode | safe }} },
-        { "@type": "ListItem", "position": 2, "name": {% if bsec %}{{ bsec.title | json_encode | safe }}{% elif psec == "notes" %}"Notes"{% else %}"Articles"{% endif %}, "item": {{ base ~ "/" ~ lpre ~ psec ~ "/" | json_encode | safe }} },
+        {%- set bsec = get_section(path=psec ~ "/_index.md", lang=lang, required=false) %}
+        { "@type": "ListItem", "position": 1, "name": {{ config.title | json_encode | safe }}, "item": {{ (base ~ "/" ~ lpre) | json_encode | safe }} },
+        { "@type": "ListItem", "position": 2, "name": {% if bsec %}{{ bsec.title | json_encode | safe }}{% elif psec == "notes" %}"Notes"{% else %}"Articles"{% endif %}, "item": {{ (base ~ "/" ~ lpre ~ psec ~ "/") | json_encode | safe }} },
         { "@type": "ListItem", "position": 3, "name": {{ page.title | json_encode | safe }}, "item": {{ here | json_encode | safe }} }
       ]
     },
@@ -240,7 +239,7 @@
       "@type": "Dataset",
       "@id": {{ id_dataset | json_encode | safe }},
       "name": {{ page.title | json_encode | safe }},
-      "description": {{ page.description | default(value="") | json_encode | safe }},
+      "description": {{ (page.description or "") | json_encode | safe }},
       "url": {{ here | json_encode | safe }},
       "inLanguage": "en",
       "creator": { "@id": {{ id_person | json_encode | safe }} },
@@ -255,35 +254,35 @@
       "keywords": [{% for t in ptags %}{% if tagdata and t in tagdata %}{{ tagdata[t].name | json_encode | safe }}{% else %}{{ t | json_encode | safe }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}],
       {%- endif %}
       {%- if ex.sources %}
-      "isBasedOn": [{% for b in ex.sources %}{ "@type": {% if b.isbn %}"Book"{% else %}"CreativeWork"{% endif %}, "name": {{ b.title | json_encode | safe }}{% if b.author %}, "author": { "@type": "Person", "name": {{ b.author | json_encode | safe }} }{% endif %}{% if b.publisher %}, "publisher": { "@type": "Organization", "name": {{ b.publisher | json_encode | safe }} }{% endif %}{% if b.year %}, "datePublished": {{ b.year | as_str | json_encode | safe }}{% endif %}{% if b.isbn %}, "isbn": {{ b.isbn | as_str | json_encode | safe }}{% endif %}{% if b.url %}, "url": {{ b.url | json_encode | safe }}{% endif %} }{% if not loop.last %}, {% endif %}{% endfor %}],
+      "isBasedOn": [{% for b in ex.sources %}{ "@type": {% if b.isbn %}"Book"{% else %}"CreativeWork"{% endif %}, "name": {{ b.title | json_encode | safe }}{% if b.author %}, "author": { "@type": "Person", "name": {{ b.author | json_encode | safe }} }{% endif %}{% if b.publisher %}, "publisher": { "@type": "Organization", "name": {{ b.publisher | json_encode | safe }} }{% endif %}{% if b.year %}, "datePublished": {{ b.year | str | json_encode | safe }}{% endif %}{% if b.isbn %}, "isbn": {{ b.isbn | str | json_encode | safe }}{% endif %}{% if b.url %}, "url": {{ b.url | json_encode | safe }}{% endif %} }{% if not loop.last %}, {% endif %}{% endfor %}],
       {%- endif %}
-      "includedInDataCatalog": { "@type": "DataCatalog", "@id": {{ base ~ "/data/#catalog" | json_encode | safe }}, "url": {{ base ~ "/data/" | json_encode | safe }} },
+      "includedInDataCatalog": { "@type": "DataCatalog", "@id": {{ (base ~ "/data/#catalog") | json_encode | safe }}, "url": {{ (base ~ "/data/") | json_encode | safe }} },
       "distribution": [
-        { "@type": "DataDownload", "encodingFormat": {% if page.extra.file is ending_with(".json") %}"application/json"{% elif page.extra.file is ending_with(".csv") %}"text/csv"{% else %}"application/octet-stream"{% endif %}, "contentUrl": {{ get_url(path=page.extra.file) | json_encode | safe }}{% if dlic %}, "license": {{ dlic | json_encode | safe }}{% endif %} },
+        { "@type": "DataDownload", "encodingFormat": {% if page.extra.file is ending_with(pat=".json") %}"application/json"{% elif page.extra.file is ending_with(pat=".csv") %}"text/csv"{% else %}"application/octet-stream"{% endif %}, "contentUrl": {{ get_url(path=page.extra.file, lang=config.default_language) | json_encode | safe }}{% if dlic %}, "license": {{ dlic | json_encode | safe }}{% endif %} },
         { "@type": "DataDownload", "encodingFormat": "text/markdown", "name": "The page as Markdown", "contentUrl": {{ get_url(path="data/" ~ page.slug ~ ".md") | json_encode | safe }} }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": {{ config.title | json_encode | safe }}, "item": {{ base ~ "/" | json_encode | safe }} },
-        { "@type": "ListItem", "position": 2, "name": "Data", "item": {{ base ~ "/data/" | json_encode | safe }} },
+        { "@type": "ListItem", "position": 1, "name": {{ config.title | json_encode | safe }}, "item": {{ (base ~ "/") | json_encode | safe }} },
+        { "@type": "ListItem", "position": 2, "name": "Data", "item": {{ (base ~ "/data/") | json_encode | safe }} },
         { "@type": "ListItem", "position": 3, "name": {{ page.title | json_encode | safe }}, "item": {{ here | json_encode | safe }} }
       ]
     }
-    {%- elif section is defined and section.relative_path is starting_with("data/_index") %}{% set dcat = get_section(path="data/_index.md") %},
+    {%- elif section is defined and section.relative_path is starting_with(pat="data/_index") %}{% set dcat = get_section(path="data/_index.md", lang=config.default_language) %},
     {#- The data index (/data/ and its translations): a DataCatalog of every dataset page. -#}
     {
       "@type": "DataCatalog",
-      "@id": {% if lpre %}{{ here ~ "#catalog" | json_encode | safe }}{% else %}{{ base ~ "/data/#catalog" | json_encode | safe }}{% endif %},
+      "@id": {% if lpre %}{{ (here ~ "#catalog") | json_encode | safe }}{% else %}{{ (base ~ "/data/#catalog") | json_encode | safe }}{% endif %},
       "name": {{ section.title | json_encode | safe }},
-      "description": {{ section.description | default(value="") | json_encode | safe }},
+      "description": {{ (section.description or "") | json_encode | safe }},
       "url": {{ here | json_encode | safe }},
       "inLanguage": {{ ld_tag | json_encode | safe }},
       "creator": { "@id": {{ id_person | json_encode | safe }} },
       "publisher": { "@id": {{ id_person | json_encode | safe }} },
       "isPartOf": { "@id": {{ id_site | json_encode | safe }} },
-      "dataset": [{% for dp in dcat.pages %}{% set dlic = dp.extra.licence_url | default(value="") %}{ "@type": "Dataset", "@id": {{ dp.permalink ~ "#dataset" | json_encode | safe }}, "name": {{ dp.title | json_encode | safe }}, "description": {{ dp.description | default(value="") | json_encode | safe }}, "url": {{ dp.permalink | json_encode | safe }}{% if dlic %}, "license": {{ dlic | json_encode | safe }}{% endif %}{% if dp.extra.file %}, "distribution": [{ "@type": "DataDownload", "encodingFormat": {% if dp.extra.file is ending_with(".json") %}"application/json"{% else %}"application/octet-stream"{% endif %}, "contentUrl": {{ get_url(path=dp.extra.file) | json_encode | safe }} }]{% endif %} }{% if not loop.last %}, {% endif %}{% endfor %}]
+      "dataset": [{% for dp in dcat.pages %}{% set dlic = dp.extra.licence_url | default(value="") %}{ "@type": "Dataset", "@id": {{ (dp.permalink ~ "#dataset") | json_encode | safe }}, "name": {{ dp.title | json_encode | safe }}, "description": {{ (dp.description or "") | json_encode | safe }}, "url": {{ dp.permalink | json_encode | safe }}{% if dlic %}, "license": {{ dlic | json_encode | safe }}{% endif %}{% if dp.extra.file %}, "distribution": [{ "@type": "DataDownload", "encodingFormat": {% if dp.extra.file is ending_with(pat=".json") %}"application/json"{% else %}"application/octet-stream"{% endif %}, "contentUrl": {{ get_url(path=dp.extra.file, lang=config.default_language) | json_encode | safe }} }]{% endif %} }{% if not loop.last %}, {% endif %}{% endfor %}]
     }
     {%- elif page is defined and page.path == "/map/" %},
     {
@@ -313,7 +312,7 @@
       "name": "raskell.io topics",
       "description": "The topic vocabulary every page and project on raskell.io is filed under.",
       "url": {{ url_tags | json_encode | safe }},
-      "hasDefinedTerm": [{% set_global usedtags = [] %}{% for t in terms %}{% set_global usedtags = usedtags | concat(with=t.slug) %}{% endfor %}{% for slug, td in tagdata %}{ "@type": "DefinedTerm", "@id": "{{ base }}/tags/{% if slug in usedtags %}{{ slug }}/{% else %}#{{ slug }}{% endif %}", "name": {{ td.name | json_encode | safe }}, "termCode": {{ slug | json_encode | safe }}, "description": {{ td.description | json_encode | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}]
+      "hasDefinedTerm": [{% set_global usedtags = [] %}{% for t in terms %}{% set_global usedtags = [...usedtags, ...(t.slug if t.slug is array else [t.slug])] %}{% endfor %}{% for slug, td in tagdata %}{ "@type": "DefinedTerm", "@id": "{{ base }}/tags/{% if slug in usedtags %}{{ slug }}/{% else %}#{{ slug }}{% endif %}", "name": {{ td.name | json_encode | safe }}, "termCode": {{ slug | json_encode | safe }}, "description": {{ td.description | json_encode | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}]
     }
     {%- elif page is defined and page.extra.taxonomy is defined and page.extra.taxonomy == "tags" and page.extra.term is defined and tagdata and page.extra.term in tagdata %}{% set en_term = base ~ "/tags/" ~ page.extra.term ~ "/" %},
     {#- A topic page in a translated language (mise run topic-pages): the same term, named in this language. -#}
@@ -341,23 +340,23 @@
       {%- if td.aliases %}
       "alternateName": {{ td.aliases | json_encode | safe }},
       {%- endif %}
-      {%- if td.page %}{% set_global known_paths = [] %}{% for ks in ["articles/_index.md", "notes/_index.md", "talks/_index.md"] %}{% set ksec = get_section(path=ks, required=false) %}{% if ksec %}{% for kp in ksec.pages %}{% set_global known_paths = known_paths | concat(with=kp.relative_path) %}{% endfor %}{% endif %}{% endfor %}{% if td.page in known_paths %}{% set tdp = get_page(path=td.page) %}
-      "subjectOf": { "@type": "BlogPosting", "@id": {{ tdp.permalink ~ "#article" | json_encode | safe }}, "headline": {{ tdp.title | json_encode | safe }}, "url": {{ tdp.permalink | json_encode | safe }} },
+      {%- if td.page %}{% set_global known_paths = [] %}{% for ks in ["articles/_index.md", "notes/_index.md", "talks/_index.md"] %}{% set ksec = get_section(path=ks, required=false, lang=config.default_language) %}{% if ksec %}{% for kp in ksec.pages %}{% set_global known_paths = [...known_paths, ...(kp.relative_path if kp.relative_path is array else [kp.relative_path])] %}{% endfor %}{% endif %}{% endfor %}{% if td.page in known_paths %}{% set tdp = get_page(path=td.page, lang=config.default_language) %}
+      "subjectOf": { "@type": "BlogPosting", "@id": {{ (tdp.permalink ~ "#article") | json_encode | safe }}, "headline": {{ tdp.title | json_encode | safe }}, "url": {{ tdp.permalink | json_encode | safe }} },
       {%- endif %}{% endif %}
-      "inDefinedTermSet": [{ "@type": "DefinedTermSet", "@id": {{ id_termset | json_encode | safe }}, "name": "raskell.io topics", "url": {{ url_tags | json_encode | safe }} }{% if td.origin %}, { "@type": "DefinedTermSet", "@id": {{ base ~ "/lexicon/#lexicon" | json_encode | safe }}, "name": "raskell.io lexicon", "url": {{ base ~ "/lexicon/" | json_encode | safe }} }{% endif %}]
+      "inDefinedTermSet": [{ "@type": "DefinedTermSet", "@id": {{ id_termset | json_encode | safe }}, "name": "raskell.io topics", "url": {{ url_tags | json_encode | safe }} }{% if td.origin %}, { "@type": "DefinedTermSet", "@id": {{ (base ~ "/lexicon/#lexicon") | json_encode | safe }}, "name": "raskell.io lexicon", "url": {{ (base ~ "/lexicon/") | json_encode | safe }} }{% endif %}]
     }
     {%- elif page is defined and page.extra.lexicon is defined and tagdata %}{% set lex_lang = page.lang | default(value=config.default_language) %},
     {#- The lexicon: the terms of the vocabulary as a DefinedTermSet, each term by the @id of its topic page. -#}
     {
       "@type": "DefinedTermSet",
-      "@id": {{ base ~ "/lexicon/#lexicon" | json_encode | safe }},
+      "@id": {{ (base ~ "/lexicon/#lexicon") | json_encode | safe }},
       "name": "raskell.io lexicon",
-      "description": {{ page.description | default(value="") | json_encode | safe }},
+      "description": {{ (page.description or "") | json_encode | safe }},
       "url": {{ here | json_encode | safe }},
       "inLanguage": {{ ld_tag | json_encode | safe }},
       "creator": { "@id": {{ id_person | json_encode | safe }} },
       "isPartOf": { "@id": {{ id_site | json_encode | safe }} },
-      "hasDefinedTerm": [{% set_global lex_n = 0 %}{% for slug, td in tagdata %}{% if td.origin %}{% if lex_n > 0 %}, {% endif %}{% set_global lex_n = lex_n + 1 %}{ "@type": "DefinedTerm", "@id": {{ base ~ "/tags/" ~ slug ~ "/" | json_encode | safe }}, "name": {{ td.name | json_encode | safe }}, "termCode": {{ slug | json_encode | safe }}, "description": {{ td.description | json_encode | safe }}{% if td.aliases %}, "alternateName": {{ td.aliases | json_encode | safe }}{% endif %} }{% endif %}{% endfor %}]
+      "hasDefinedTerm": [{% set_global lex_n = 0 %}{% for slug, td in tagdata %}{% if td.origin %}{% if lex_n > 0 %}, {% endif %}{% set_global lex_n = lex_n + 1 %}{ "@type": "DefinedTerm", "@id": {{ (base ~ "/tags/" ~ slug ~ "/") | json_encode | safe }}, "name": {{ td.name | json_encode | safe }}, "termCode": {{ slug | json_encode | safe }}, "description": {{ td.description | json_encode | safe }}{% if td.aliases %}, "alternateName": {{ td.aliases | json_encode | safe }}{% endif %} }{% endif %}{% endfor %}]
     }
     {%- elif page is defined and page.path == "/reading/" %}{% set rdata = load_data(path="data/reading.toml", required=false) %},
     {
@@ -365,7 +364,7 @@
       "@id": {{ id_webpage | json_encode | safe }},
       "url": {{ here | json_encode | safe }},
       "name": "Reading",
-      "description": {{ page.description | default(value="") | json_encode | safe }},
+      "description": {{ (page.description or "") | json_encode | safe }},
       "isPartOf": { "@id": {{ id_site | json_encode | safe }} },
       "author": { "@id": {{ id_person | json_encode | safe }} },
       "mainEntity": {
@@ -384,11 +383,11 @@
       "@id": {{ id_webpage | json_encode | safe }},
       "url": {{ here | json_encode | safe }},
       "name": "Gallery",
-      "description": {{ page.description | default(value="") | json_encode | safe }},
+      "description": {{ (page.description or "") | json_encode | safe }},
       "isPartOf": { "@id": {{ id_site | json_encode | safe }} },
       "author": { "@id": {{ id_person | json_encode | safe }} },
       "image": [{% if gdata %}{% for ph in gdata.photos | sort(attribute="taken") | reverse %}{% set phurl = here ~ "#" ~ ph.id %}
-        { "@type": "ImageObject", "@id": {{ phurl | json_encode | safe }}, "contentUrl": {{ get_url(path=ph.file) | json_encode | safe }}, "name": {{ ph.alt | json_encode | safe }}, "caption": {{ ph.caption | json_encode | safe }}, "width": {{ ph.width }}, "height": {{ ph.height }}, "dateCreated": {{ ph.taken | json_encode | safe }}{% if ph.place %}, "contentLocation": { "@type": "Place", "name": {{ ph.place | json_encode | safe }} }{% endif %}, "creator": { "@id": {{ id_person | json_encode | safe }} }{% if ph.page %}, "isPartOf": { "@id": {% set phpage = get_page(path=ph.page ~ ".md") %}{{ phpage.permalink | json_encode | safe }} }{% endif %} }{% if not loop.last %},{% endif %}{% endfor %}{% endif %}
+        { "@type": "ImageObject", "@id": {{ phurl | json_encode | safe }}, "contentUrl": {{ get_url(path=ph.file, lang=config.default_language) | json_encode | safe }}, "name": {{ ph.alt | json_encode | safe }}, "caption": {{ ph.caption | json_encode | safe }}, "width": {{ ph.width }}, "height": {{ ph.height }}, "dateCreated": {{ ph.taken | json_encode | safe }}{% if ph.place %}, "contentLocation": { "@type": "Place", "name": {{ ph.place | json_encode | safe }} }{% endif %}, "creator": { "@id": {{ id_person | json_encode | safe }} }{% if ph.page %}, "isPartOf": { "@id": {% set phpage = get_page(path=ph.page ~ ".md", lang=config.default_language) %}{{ phpage.permalink | json_encode | safe }} }{% endif %} }{% if not loop.last %},{% endif %}{% endfor %}{% endif %}
       ],
       "encoding": { "@type": "MediaObject", "encodingFormat": "application/json", "contentUrl": {{ get_url(path="gallery.json") | json_encode | safe }} }
     }
@@ -399,7 +398,7 @@
       "url": {{ here | json_encode | safe }},
       "name": "Raskell Radar",
       "alternateName": "Raskell technology radar",
-      "description": {{ page.description | default(value="") | json_encode | safe }},
+      "description": {{ (page.description or "") | json_encode | safe }},
       "keywords": ["technology radar", "tech radar", "AI radar", "software engineering", "deep tech"],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
@@ -415,7 +414,7 @@
       "@id": {{ id_webpage | json_encode | safe }},
       "url": {{ here | json_encode | safe }},
       "name": {{ page.title | json_encode | safe }},
-      "description": {{ page.description | default(value="") | json_encode | safe }},
+      "description": {{ (page.description or "") | json_encode | safe }},
       "isPartOf": { "@id": {{ id_site | json_encode | safe }} }
     },
     {
@@ -447,17 +446,17 @@
       "isPartOf": { "@id": {{ id_site | json_encode | safe }} },
       {#- Entries are plain BlogPostings that point (by @id) to the full node on their own page. Typing a review as
           Review here, without itemReviewed and author, made Google report invalid review snippets on the list. #}
-      "hasPart": [{% for a in term.pages %}{ "@type": "BlogPosting", "@id": {{ a.permalink ~ "#article" | json_encode | safe }}, "headline": {{ a.title | json_encode | safe }}, "url": {{ a.permalink | json_encode | safe }}, "datePublished": {{ a.date | date(format="%Y-%m-%dT00:00:00+00:00") | json_encode | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}]
+      "hasPart": [{% for a in term.pages %}{ "@type": "BlogPosting", "@id": {{ (a.permalink ~ "#article") | json_encode | safe }}, "headline": {{ a.title | json_encode | safe }}, "url": {{ a.permalink | json_encode | safe }}, "datePublished": {{ a.date | date(format="%Y-%m-%dT00:00:00+00:00") | json_encode | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}]
     }
     {%- elif section is defined and section.extra.tiers is defined %},
     {#- The projects and apps pages: every project as an entity (data/projects/<slug>.toml) with a stable id on
         raskell.io, its own site and repository (and `entity_id`, its id on its own site) as sameAs, and the author. `schema_type` and `app_category` in
         the data file pick the schema.org type (default SoftwareApplication, DeveloperApplication). -#}
     {%- set_global ld_items = [] %}
-    {%- for tier in section.extra.tiers %}{% for slug in tier.projects %}{% set_global ld_items = ld_items | concat(with=slug) %}{% endfor %}{% endfor %}
+    {%- for tier in section.extra.tiers %}{% for slug in tier.projects %}{% set_global ld_items = [...ld_items, ...(slug if slug is array else [slug])] %}{% endfor %}{% endfor %}
     {
       "@type": "CollectionPage",
-      "@id": {{ here ~ "#collection" | json_encode | safe }},
+      "@id": {{ (here ~ "#collection") | json_encode | safe }},
       "url": {{ here | json_encode | safe }},
       "name": {{ section.title | json_encode | safe }},
       {%- if section.description %}
@@ -471,17 +470,17 @@
         "numberOfItems": {{ ld_items | length }},
         "itemListElement": [
           {%- for slug in ld_items %}{% set p = load_data(path="data/projects/" ~ slug ~ ".toml") %}
-          {%- set pdesc = p.description | default(value="") %}{% if p.i18n is defined and lang in p.i18n and p.i18n[lang].description %}{% set pdesc = p.i18n[lang].description %}{% endif %}
+          {%- set pdesc = (p.description or "") %}{% if p.i18n is defined and lang in p.i18n and p.i18n[lang].description %}{% set pdesc = p.i18n[lang].description %}{% endif %}
           {%- set_global purl = "" %}{% set_global psame = [] %}
-          {%- for l in p.links | default(value=[]) %}{% set_global psame = psame | concat(with=l.url) %}{% if not purl and l.name | lower != "github" %}{% set_global purl = l.url %}{% endif %}{% endfor %}
+          {%- for l in p.links | default(value=[]) %}{% set_global psame = [...psame, ...(l.url if l.url is array else [l.url])] %}{% if not purl and l.name | lower != "github" %}{% set_global purl = l.url %}{% endif %}{% endfor %}
           {%- if not purl and psame | length > 0 %}{% set_global purl = psame | first %}{% endif %}
           {#- `entity_id`: the id the project's own site gives itself in its JSON-LD, so both descriptions join. -#}
-          {%- if p.entity_id %}{% set_global psame = psame | concat(with=p.entity_id) %}{% endif %}
+          {%- if p.entity_id %}{% set_global psame = [...psame, ...(p.entity_id if p.entity_id is array else [p.entity_id])] %}{% endif %}
           {%- set st = p.schema_type | default(value="SoftwareApplication") %}
           {%- set is_app = st == "SoftwareApplication" or st == "VideoGame" %}
           { "@type": "ListItem", "position": {{ loop.index }}, "item": {
             "@type": {% if st == "VideoGame" %}["VideoGame", "SoftwareApplication"]{% else %}{{ st | json_encode | safe }}{% endif %},
-            "@id": {{ base ~ "/projects/#" ~ slug | json_encode | safe }},
+            "@id": {{ (base ~ "/projects/#" ~ slug) | json_encode | safe }},
             "name": {{ p.title | json_encode | safe }},
             "description": {{ pdesc | json_encode | safe }},
             {%- if purl %}
@@ -494,7 +493,7 @@
             "applicationCategory": {{ p.app_category | default(value="DeveloperApplication") | json_encode | safe }},
             {%- endif %}
             {%- if p.logo %}
-            "image": {{ get_url(path=p.logo) | json_encode | safe }},
+            "image": {{ get_url(path=p.logo, lang=config.default_language) | json_encode | safe }},
             {%- endif %}
             {%- if p.topics %}
             "keywords": {{ p.topics | join(sep=", ") | json_encode | safe }},
@@ -506,7 +505,7 @@
         ]
       }
     }
-    {%- elif page is defined and (page.path == "/about/" or page.relative_path is starting_with("about.")) %},
+    {%- elif page is defined and (page.path == "/about/" or page.relative_path is starting_with(pat="about.")) %},
     {
       "@type": "ProfilePage",
       "@id": {{ id_profile | json_encode | safe }},
@@ -519,7 +518,7 @@
     {%- if ld_translated and not ld_post %},
     {
       "@type": "WebPage",
-      "@id": {{ here ~ "#page" | json_encode | safe }},
+      "@id": {{ (here ~ "#page") | json_encode | safe }},
       "url": {{ here | json_encode | safe }},
       "name": {{ cur.title | json_encode | safe }},
       {%- if cur.description %}
@@ -529,11 +528,11 @@
       "isPartOf": { "@id": {{ id_site | json_encode | safe }} }
       {%- if lang != config.default_language %}
       {%- for tr in cur.translations %}{% if tr.lang == config.default_language %},
-      "translationOfWork": { "@id": {{ tr.permalink ~ "#page" | json_encode | safe }}, "url": {{ tr.permalink | json_encode | safe }}, "inLanguage": {{ config.default_language | json_encode | safe }} }
+      "translationOfWork": { "@id": {{ (tr.permalink ~ "#page") | json_encode | safe }}, "url": {{ tr.permalink | json_encode | safe }}, "inLanguage": {{ config.default_language | json_encode | safe }} }
       {%- endif %}{% endfor %}
       {%- else %}
       {%- set_global ld_n = 0 %},
-      "workTranslation": [{% for tr in cur.translations %}{% if tr.lang != lang %}{% set_global trtag = tr.lang %}{% for l in langs %}{% if l.code == tr.lang %}{% set_global trtag = l.hreflang %}{% endif %}{% endfor %}{% if ld_n > 0 %}, {% endif %}{ "@id": {{ tr.permalink ~ "#page" | json_encode | safe }}, "url": {{ tr.permalink | json_encode | safe }}, "inLanguage": {{ trtag | json_encode | safe }} }{% set_global ld_n = ld_n + 1 %}{% endif %}{% endfor %}]
+      "workTranslation": [{% for tr in cur.translations %}{% if tr.lang != lang %}{% set_global trtag = tr.lang %}{% for l in langs %}{% if l.code == tr.lang %}{% set_global trtag = l.hreflang %}{% endif %}{% endfor %}{% if ld_n > 0 %}, {% endif %}{ "@id": {{ (tr.permalink ~ "#page") | json_encode | safe }}, "url": {{ tr.permalink | json_encode | safe }}, "inLanguage": {{ trtag | json_encode | safe }} }{% set_global ld_n = ld_n + 1 %}{% endif %}{% endfor %}]
       {%- endif %}
     }
     {%- endif %}

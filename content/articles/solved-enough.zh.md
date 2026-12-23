@@ -63,7 +63,7 @@ in_short = [
 
 天气是我知道的最干净的例子。数值天气预报是编写规则的伟大成就之一：大气物理，写成代码，运行在一些世界上最大的计算机上。2023 年，Google DeepMind 发布了 GraphCast，一个从四十年的天气记录中学习的模型，能在一分钟之内给出十天的预报。2025 年 2 月 25 日，欧洲中期天气预报中心（ECMWF）把自己的学习型模型 AIFS 投入运行，报告称在许多指标上提升最多 20%，而能耗约为千分之一。没有人敲进一个更好的方程。这个模型是拟合在已经存在的数据上的。
 
-{% diagram(title="Two ways to get a forecast") %}
+{% <diagram title="Two ways to get a forecast"> %}
   RULES     a person understands the world
                -> writes the equations as code
                -> the processor runs them
@@ -73,7 +73,7 @@ in_short = [
                -> a model is fitted to the measurements
                -> the model is asked
             better result = better data, or more of it
-{% end %}
+{% </diagram> %}
 
 这里的限定条件很重要。ECMWF 说，它的学习型预报仍然依赖基于物理的资料同化来生成初始条件。旧代码并没有消失；它移到了规则已知且精确的地方。我预计这种模式会到处出现：有规则的地方用规则，没有的地方用学习。
 

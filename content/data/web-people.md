@@ -19,9 +19,9 @@ sources = [
 
 This is the data behind the two figures in my note [Who built the web](@/notes/who-built-the-web.md). It has the same shape as [People of the AI labs](@/data/ai-people.md).
 
-{{ people_timeline(data="static/data/web-people.json") }}
+{{ <people_timeline data="static/data/web-people.json" /> }}
 
-{{ idea_lineage(data="static/data/web-people.json") }}
+{{ <idea_lineage data="static/data/web-people.json" /> }}
 
 ## Where it comes from
 
