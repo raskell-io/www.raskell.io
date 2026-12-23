@@ -29,5 +29,6 @@ Anthropic, the AI company behind the Claude models: its releases, research, and 
 
 ## Notes
 
+- [Thank You, Anthropic](https://raskell.io/notes/thank-you-anthropic.md) (2026-12-23): A Christmas card in the terminal, with twice the usage inside. A short thank you to the people behind Claude Code.
 - [Rattle: proofs for when models write the code](https://raskell.io/notes/rattle.md) (2026-12-19): Anthropic released Rattle, a Rust-like language whose programs are proved correct down to the x86 bytes. A bet I recognise, taken much further.
 - [The Model 8 rumour and AI 2027](https://raskell.io/notes/the-model-8-rumour-and-ai-2027.md) (2026-12-12): A viral rumour about Anthropic's Model 8 stretched a real risk report into the shape of AI 2027. What the report says, and why the shape sold it.

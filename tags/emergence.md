@@ -25,6 +25,7 @@ Order nobody designed: reefs, the early web, neuron cultures, and simulated worl
 
 ## Notes
 
+- [Thank You, Anthropic](https://raskell.io/notes/thank-you-anthropic.md) (2026-12-23): A Christmas card in the terminal, with twice the usage inside. A short thank you to the people behind Claude Code.
 - [Humanity as a person](https://raskell.io/notes/humanity-as-a-person.md) (2026-12-10): If a person has a personality and grows up, perhaps humanity does too. The questions that follow from taking that idea seriously.
 - [Plan, then let go](https://raskell.io/notes/plan-then-execute.md) (2026-11-20): Wargames call it WEGO, agent builders call it plan-then-execute: commit to the whole plan, lock it in, then watch it run without touching it.
 - [An emergent property of matter](https://raskell.io/notes/an-emergent-property-of-matter.md) (2026-11-14): Sam Altman said intelligence may be an emergent property of matter, like a rule of physics. Karen Hao calls it hype. I share the conviction.

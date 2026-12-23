@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-23T02:57:18+00:00",
+ "generated": "2026-12-23T03:07:48+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 806,
-  "links": 3876,
+  "nodes": 807,
+  "links": 3880,
   "kinds": {
    "article": 70,
-   "note": 121,
+   "note": 122,
    "talk": 1,
    "dataset": 2,
    "tag": 234,
@@ -24,7 +24,7 @@
    "hub": 6
   },
   "relations": {
-   "about": 2217,
+   "about": 2220,
    "broader": 351,
    "defined_in": 11,
    "first_used_in": 21,
@@ -33,7 +33,7 @@
    "portrays": 1,
    "mascot_of": 1,
    "links_to": 625,
-   "mentions": 174,
+   "mentions": 175,
    "in_group": 35,
    "related": 8,
    "names": 69,
@@ -937,6 +937,17 @@
    "updated": "2026-04-12",
    "minutes": 1,
    "markdown": "https://raskell.io/articles/hello-and-outlook.md",
+   "degree": 4
+  },
+  {
+   "id": "a:/notes/thank-you-anthropic/",
+   "kind": "note",
+   "label": "Thank You, Anthropic",
+   "url": "https://raskell.io/notes/thank-you-anthropic/",
+   "meta": "2026-12-23",
+   "description": "A Christmas card in the terminal, with twice the usage inside. A short thank you to the people behind Claude Code.",
+   "date": "2026-12-23",
+   "markdown": "https://raskell.io/notes/thank-you-anthropic.md",
    "degree": 4
   },
   {
@@ -2484,11 +2495,11 @@
    "kind": "tag",
    "label": "Anthropic",
    "url": "https://raskell.io/tags/anthropic/",
-   "meta": "Domain · 9 pages",
+   "meta": "Domain · 10 pages",
    "description": "Anthropic, the AI company behind the Claude models: its releases, research, and tools, where a page here discusses them.",
    "topic_kind": "domain",
-   "pages": 9,
-   "degree": 10
+   "pages": 10,
+   "degree": 11
   },
   {
    "id": "t:antiquity",
@@ -3039,11 +3050,11 @@
    "kind": "tag",
    "label": "Emergence",
    "url": "https://raskell.io/tags/emergence/",
-   "meta": "Concept · 10 pages",
+   "meta": "Concept · 11 pages",
    "description": "Order nobody designed: reefs, the early web, neuron cultures, and simulated worlds where simple rules add up to behaviour no single part has.",
    "topic_kind": "concept",
-   "pages": 10,
-   "degree": 23
+   "pages": 11,
+   "degree": 24
   },
   {
    "id": "t:energy",
@@ -3992,11 +4003,11 @@
    "kind": "tag",
    "label": "OpenAI",
    "url": "https://raskell.io/tags/openai/",
-   "meta": "Domain · 4 pages",
+   "meta": "Domain · 5 pages",
    "description": "OpenAI, the company behind ChatGPT and the GPT models: its history, releases, and research, where a page here discusses them.",
    "topic_kind": "domain",
-   "pages": 4,
-   "degree": 6
+   "pages": 5,
+   "degree": 7
   },
   {
    "id": "t:openbsd",
@@ -5103,7 +5114,7 @@
    "description": "A long-term interdisciplinary research project on humans and human collectives across scales: how individual traits, roles, relations, institutions, and cultural transmission combi…",
    "slug": "human-macroscope",
    "status": "dev",
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "p:chronicle-of-earth",
@@ -10156,6 +10167,11 @@
    "rel": "about"
   },
   {
+   "source": "a:/notes/thank-you-anthropic/",
+   "target": "t:anthropic",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/rattle/",
    "target": "t:anthropic",
    "rel": "about"
@@ -11724,6 +11740,11 @@
    "source": "t:elixir",
    "target": "t:programming-languages",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/thank-you-anthropic/",
+   "target": "t:emergence",
+   "rel": "about"
   },
   {
    "source": "a:/articles/worlds-that-talk-back/",
@@ -14438,6 +14459,11 @@
   {
    "source": "a:/articles/hello-and-outlook/",
    "target": "t:open-web",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/thank-you-anthropic/",
+   "target": "t:openai",
    "rel": "about"
   },
   {
@@ -20622,6 +20648,11 @@
   },
   {
    "source": "a:/articles/worlds-that-talk-back/",
+   "target": "p:human-macroscope",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/notes/thank-you-anthropic/",
    "target": "p:human-macroscope",
    "rel": "mentions"
   },
