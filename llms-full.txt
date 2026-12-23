@@ -6,6 +6,173 @@
 ================================================================================
 
 ---
+title: "An encyclopaedia of smells"
+url: https://raskell.io/notes/an-encyclopaedia-of-smells/
+author: Raffael Schneider
+date: 2026-12-24
+description: "An unbuilt, open reference for smells themselves: wet stone, hay, cedar, a struck match. The smell is the entry, and perfume is one place it turns up."
+tags: [olfaction, knowledge-management, commons, language]
+categories: [unbuilt]
+---
+
+# An encyclopaedia of smells
+
+When I want to know what is in a perfume, I have good places to look. When I want to know why rain smells the way it does, what hay has in common with a tonka bean, or what else smells like the inside of an old book, I have to piece it together. I would like one reference for that. I have not built it.
+
+## What is there already {#today}
+
+[Olfastory](https://www.olfastory.com/) is a carefully made encyclopaedia of perfume, with 5,181 perfumes and 377 raw materials when I looked, in six languages. A fact enters a record only when two independent sources confirm it, and gaps are left blank. [Fragrantica](https://www.fragrantica.com/) has the crowd. Both start from the bottle: a product, with a house, a year, and notes.
+
+[Odeuropa](https://explorer.odeuropa.eu/about) starts from history. It is a European research project that collected smells from old texts and images, with an encyclopaedia written by experts. [Pyrfume](https://communities.springernature.com/posts/pyrfume-a-window-to-the-world-s-olfactory-data) starts from the laboratory and brings more than 40 research datasets into one archive.
+
+What I miss sits between them: the smell itself as the entry, for someone who is curious and not shopping.
+
+## One entry {#entry}
+
+The test case is the smell of rain on dry ground.
+
+| Field | Petrichor |
+|---|---|
+| What it is | The smell of rain falling on dry soil |
+| Where you meet it | The first minutes of rain after a dry spell |
+| Molecules | Geosmin, among others |
+| Made by | *Streptomyces* bacteria in the soil, for the geosmin |
+| How little it takes | People can detect geosmin at a few parts per trillion |
+| Name | From a 1964 paper in *Nature* by Isabel Joy Bear and Richard Grenfell Thomas |
+| Geosmin also turns up in | Drinking water and farmed carp |
+| Smells near it | Empty, until several noses have filled it in |
+| In perfume | One line, at the end |
+
+The last row is the whole idea. Perfume is one place where a smell turns up, next to kitchens, forests, workshops, illnesses, and childhoods.
+
+## How it would hang together {#shape}
+
+Four kinds of page, linked in both directions:
+
+- **Smells**: petrichor, hay, struck match, cold stone, the metro.
+- **Sources**: the plant, animal, material, or process that gives it off.
+- **Molecules**: coumarin, geosmin, vanillin, and what each contributes.
+- **Words**: what people call it, in each language. I would like to know which languages have a word for a smell that English has to describe with a detour.
+
+Then you could walk. From hay to coumarin, from coumarin to the tonka bean, from there to the [fougères](https://en.wikipedia.org/wiki/Foug%C3%A8re), and back to the cream on a [cup of pear oolong](https://raskell.io/notes/a-tea-house-composed-like-a-perfume/).
+
+## House rules {#rules}
+
+- No shop links, no affiliate links, no ratings. A smell is not a product, and nobody needs to know whether wet dog deserves four stars.
+- Chemistry has a source and impressions have a person, and a page never mixes the two.
+- Open from the first day: facts under CC0, so that Wikidata could take them, and text under CC BY-SA.
+- An empty field stays empty.
+
+## What would probably go wrong {#wrong}
+
+- **People do not agree on what things smell like.** A preprint from August 2026 compared the public datasets. Among eight that record what things smell like to people, 42.9 percent of the pairs share not a single descriptor. Where two studies rated the same molecules with the same word, the ratings correlated at 0.31 on average. An encyclopaedia cannot fix that. It can show the disagreement and name who disagrees.
+- **You cannot smell a web page.** Every entry points at something the reader has to go and find. That may be a feature: each page could end with where to smell it for free.
+- **Perfume would take over.** It has the enthusiasts. Without a firm hand, the thing becomes a second Fragrantica.
+- **It is a lot of pages for one person.** A wiki without other writers is a notebook.
+
+So I would start with the notebook: thirty smells I can find within a day's walk of Basel, one page each, written with the thing in front of my nose. If someone I do not know corrects the tenth entry, it is worth building the rest.
+
+It matters beyond my own pleasure, for the reason in [The last sense to go digital](https://raskell.io/notes/the-last-sense-to-go-digital/). Machines learn to describe smells from what people have written down about them, and what we have written down does not match.
+
+## References
+
+- Olfastory, [home page](https://www.olfastory.com/) and [method](https://www.olfastory.com/methodologie) (in French), read on 23 December 2026.
+- Odeuropa, [Smell Explorer](https://explorer.odeuropa.eu/about) and [Encyclopedia of Smell History and Heritage](https://encyclopedia.odeuropa.eu/about).
+- Elizabeth Hamel, "[Pyrfume: A Window to the World's Olfactory Data](https://communities.springernature.com/posts/pyrfume-a-window-to-the-world-s-olfactory-data)", 13 November 2024.
+- Fabio Rovai, "[Comparability in the public olfactory record](https://arxiv.org/abs/2609.29702)", arXiv, 31 August 2026, a preprint; read in the abstract.
+- Wikipedia, [Petrichor](https://en.wikipedia.org/wiki/Petrichor) and [Geosmin](https://en.wikipedia.org/wiki/Geosmin).
+- Wikidata, [Licensing](https://www.wikidata.org/wiki/Wikidata:Licensing), on CC0.
+
+
+================================================================================
+
+---
+title: "The last sense to go digital"
+url: https://raskell.io/notes/the-last-sense-to-go-digital/
+author: Raffael Schneider
+date: 2026-12-24
+description: "A device that reads smells and one that emits them are two different problems. How close each one is at the end of 2026, and what I would build first."
+tags: [olfaction, interfaces, robotics, forecasting]
+---
+
+# The last sense to go digital
+
+I have argued for years that smell will be the last of the five senses we digitise. In [Smell is pattern recognition](https://raskell.io/notes/smell-is-pattern-recognition/) I gave the reason from the side of the brain. This note is about the device: what it would have to do, and how far along it is.
+
+A camera and a screen are two inventions, and so are a microphone and a loudspeaker. Smell needs the same pair, a reader and a writer, and a format in between that both agree on.
+
+| | Sight | Sound | Smell |
+|---|---|---|---|
+| Read | Camera | Microphone | Laboratory instruments; small sensor arrays for narrow tasks |
+| Store | Three numbers per pixel | One pressure value per sample | No common format |
+| Write | Screen | Loudspeaker | Cartridges with a handful of scents |
+| Clear | The next frame | Silence | A fan, and patience |
+
+## Reading {#read}
+
+The laboratory version works. A gas chromatograph separates a smell into its molecules and a mass spectrometer helps to name them. What is missing is the version that fits in a phone.
+
+The small version is the electronic nose, an array of gas sensors that each respond to many things. It does not list the molecules. It produces a pattern, and software learns which pattern means what, which is close to how a nose does it. It can be good at a narrow question it was trained on. It is not a general nose, and its sensors drift.
+
+The recognition side has moved the most. In November 2026 Osmo told *MIT Technology Review* that its model had reached *"human-level olfactory intelligence"*, by which it means about as good as an average person at detecting smells and telling them apart. That is the company's claim. In the same article the smell scientist Avery Gilbert points out how heavily the work still leans on human sniffers, and Michael Schmuker says the sensors have to improve before industrial or medical use.
+
+## Writing {#write}
+
+People have tried to build the writer for much longer. In 1960 the film *Scent of Mystery* was shown in Smell-O-Vision, which sent 30 odours to the seats on cue from the film. In the balcony they arrived seconds late, with a hiss. In 1999 DigiScents announced the iSmell, a box of scented oils beside the computer. It raised 20 million dollars, by its founder's account, and was gone by the end of 2001. People who knew it still disagree about why: too hard to get through testing, no demand, or the residue that would linger.
+
+The current devices are far better engineered and have the same shape. In 2026 a group at the Institute of Science Tokyo, with Rakuten, published a display worn with a VR headset that blends up to eight components at once. Osmo can compose and print a scent from a description, on a robot the article calls *"the size of a school bus"*.
+
+Every one of these is a printer with a fixed set of inks. A screen gets away with three because the eye has three kinds of cones. A human nose has around 400 kinds of receptor, and I know of no short list of inks that would cover it.
+
+## Is there an RGB for smell? {#rgb}
+
+This is the question I would watch, because there is a hint that the answer is not a flat no.
+
+In 2020 a group around Noam Sobel at the Weizmann Institute published a measure that predicts how similar two mixtures smell. With it they made olfactory metamers: pairs of mixtures that share no molecule and still smell the same to people. Colour has metamers too, and they are why a screen works. It does not reproduce the light that came off the lemon. It sends different light that your eye cannot distinguish from it.
+
+So a smell writer may not need the original molecules, only some mixture that lands in the same place. That softens what I wrote in the earlier note, that an output device has to put the actual molecules into the air. It has to put molecules there, but perhaps not the same ones. How many inks it would take, I do not know.
+
+## What makes it hard {#hard}
+
+- **Smell has no off switch.** A pixel goes dark at once. A molecule stays in the room, the cartridge, and your coat.
+- **It runs out.** A loudspeaker needs power. A scent device needs refills, and somebody has to sell them.
+- **It is chemistry you inhale.** Every ink has to be safe, for people with allergies too.
+- **You cannot look away.** Whoever sits beside you smells it as well.
+- **There is no obvious reason to buy one.** Gilbert's verdict on the iSmell was that *"it wasn't really what people wanted."* This may be the hardest of the five.
+
+## How close {#close}
+
+These are guesses.
+
+| Device | My guess |
+|---|---|
+| A nose for one narrow job (this crop, this spoilage, this counterfeit) | Has begun, and will spread quietly |
+| A writer with a small set of scents, for headsets, museums, and training | Works now, stays a niche |
+| A general reader in a phone | Not before the late 2030s |
+| A general writer in a living room | After everything else on this list, if it comes at all |
+
+## What I would build first {#first}
+
+I would start with the reader, and take it outdoors. Plants under attack release different volatile compounds, so a disease can in principle be smelled. A 2022 review of the methods is sober about it: heat, humidity, soil and drifting sensors all change the signal, and most of the studies were done in a laboratory.
+
+That is where this meets another interest of mine, physical AI and robots in agriculture, which my idea of growing [wasabi in the Jura](https://raskell.io/notes/wasabi-in-switzerland/) feeds. A small machine that passes the same plants every day, with a camera and a nose, does not need to know every smell in the world. It needs to know what this bed smelled like yesterday. A cheap sensor that drifts slowly might be good enough for that comparison. I have not tested it.
+
+The format in between needs people more than hardware: someone has to write down what things smell like, in words that others can use. That is [an encyclopaedia of smells](https://raskell.io/notes/an-encyclopaedia-of-smells/), and it is the part I could start on alone.
+
+## References
+
+- Amit Katwala, "[This smell startup says its AI nose is as good as a human's](https://www.technologyreview.com/2026/11/18/1148816/smell-startup-osmo-ai-nose-good-as-humans/)", *MIT Technology Review*, 18 November 2026: Osmo's claim, the printing robot, Gilbert and Schmuker.
+- A. Ravia, K. Snitz, et al., "A measure of smell enables the creation of olfactory metamers", *Nature* 588 (2020), [doi:10.1038/s41586-020-2891-7](https://doi.org/10.1038/s41586-020-2891-7); read in the abstract.
+- Institute of Science Tokyo, "[When smell meets virtual reality](https://www.eurekalert.org/news-releases/1122127)", 31 March 2026, on the eight-channel display in *IEEE Sensors Journal*.
+- Zachary Crockett, "[The failed quest to bring smells to the internet](https://thehustle.co/the-failed-quest-to-bring-smells-to-the-internet)", *The Hustle*, on DigiScents, with Gilbert's verdict.
+- Wikipedia, [Smell-O-Vision](https://en.wikipedia.org/wiki/Smell-O-Vision), on 1960, and [Olfactory receptor](https://en.wikipedia.org/wiki/Olfactory_receptor), on the number of human receptor genes.
+- S. MacDougall, F. Bayansal, A. Ahmadi, "Emerging Methods of Monitoring Volatile Organic Compounds for Detection of Plant Pests and Disease", *Biosensors* 12 (2022), [doi:10.3390/bios12040239](https://doi.org/10.3390/bios12040239).
+- A. Cellini et al., "Potential Applications and Limitations of Electronic Nose Devices for Plant Disease Diagnosis", *Sensors* 17 (2017), [doi:10.3390/s17112596](https://doi.org/10.3390/s17112596); read in the abstract.
+
+
+================================================================================
+
+---
 title: "Scientific Fiction: Ten Futures, Few People"
 url: https://raskell.io/articles/review-ai-2041/
 author: Raffael Schneider

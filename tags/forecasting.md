@@ -24,6 +24,7 @@ Saying what will happen and how sure you are: scenarios, predictions that fail, 
 
 ## Notes
 
+- [The last sense to go digital](https://raskell.io/notes/the-last-sense-to-go-digital.md) (2026-12-24): A device that reads smells and one that emits them are two different problems. How close each one is at the end of 2026, and what I would build first.
 - [The charts AI Twitter ranks itself with](https://raskell.io/notes/the-charts-ai-twitter-ranks-itself-with.md) (2026-12-12): Aura charts and tier lists put the AI scene on invented scales. Why they travel, what they really measure, and what benchmarks share with them.
 - [The Model 8 rumour and AI 2027](https://raskell.io/notes/the-model-8-rumour-and-ai-2027.md) (2026-12-12): A viral rumour about Anthropic's Model 8 stretched a real risk report into the shape of AI 2027. What the report says, and why the shape sold it.
 - [A self-fulfilling prophecy](https://raskell.io/notes/a-self-fulfilling-prophecy.md) (2026-11-14): Karen Hao says scaling laws are like Moore's Law: not a law of nature but a self-fulfilling prophecy. She is half right, and the half matters.

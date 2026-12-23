@@ -25,6 +25,7 @@ Language as a faculty and a medium: how it carries thought and knowledge, and wh
 
 ## Notes
 
+- [An encyclopaedia of smells](https://raskell.io/notes/an-encyclopaedia-of-smells.md) (2026-12-24): An unbuilt, open reference for smells themselves: wet stone, hay, cedar, a struck match. The smell is the entry, and perfume is one place it turns up.
 - [Language as a lens](https://raskell.io/notes/language-as-a-lens.md) (2026-12-11): Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models.
 - [Its magic crumbles away](https://raskell.io/notes/its-magic-crumbles-away.md) (2026-11-14): Weizenbaum said a program's magic crumbles once it is explained. Karen Hao ends her book on it. True of ELIZA, not of language models.
 - [Intelligence is compression](https://raskell.io/notes/intelligence-is-compression.md) (2026-11-14): Ilya Sutskever's internal slogan at OpenAI: a model that must predict the world has to compress it. I think it is the most useful definition we have.

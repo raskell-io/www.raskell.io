@@ -32,6 +32,7 @@ Where people meet machines, from command lines to chat and voice, and the goal o
 
 ## Notes
 
+- [The last sense to go digital](https://raskell.io/notes/the-last-sense-to-go-digital.md) (2026-12-24): A device that reads smells and one that emits them are two different problems. How close each one is at the end of 2026, and what I would build first.
 - [The most intolerant wins](https://raskell.io/notes/the-most-intolerant-wins.md) (2026-11-21): Taleb's minority rule: a strict few win when the flexible many do not mind. It is how formats, standards, and this site's files for agents spread.
 - [The conversation is the workspace](https://raskell.io/notes/the-conversation-is-the-workspace.md) (2026-11-20): Work is moving into shared conversations between several people and several agents, with the decisions and artifacts living inside the conversation.
 - [The interface that disappears](https://raskell.io/notes/the-interface-that-disappears.md) (2026-11-08): OpenAI's founders kept pointing to the film Her as a picture of AGI. What they described is the north star for every interface: natural enough to vanish.

@@ -29,5 +29,7 @@ Smell and taste as senses: how noses and brains recognise mixtures of molecules,
 
 ## Notes
 
+- [The last sense to go digital](https://raskell.io/notes/the-last-sense-to-go-digital.md) (2026-12-24): A device that reads smells and one that emits them are two different problems. How close each one is at the end of 2026, and what I would build first.
+- [An encyclopaedia of smells](https://raskell.io/notes/an-encyclopaedia-of-smells.md) (2026-12-24): An unbuilt, open reference for smells themselves: wet stone, hay, cedar, a struck match. The smell is the entry, and perfume is one place it turns up.
 - [A tea house composed like a perfume](https://raskell.io/notes/a-tea-house-composed-like-a-perfume.md) (2026-12-20): SEN, an imagined takeaway tea bar in Basel, with three drinks built in top, heart and base notes.
 - [Smell is pattern recognition](https://raskell.io/notes/smell-is-pattern-recognition.md) (2026-11-21): Max Bennett explains neural networks with the nose. For the brain, smell is the easiest pattern to recognise; for machines, the hardest sense to build.

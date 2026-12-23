@@ -30,6 +30,7 @@ Resources held in common and the rules that keep them so: common land, open prot
 
 ## Notes
 
+- [An encyclopaedia of smells](https://raskell.io/notes/an-encyclopaedia-of-smells.md) (2026-12-24): An unbuilt, open reference for smells themselves: wet stone, hay, cedar, a struck match. The smell is the entry, and perfume is one place it turns up.
 - [The End of Anna's Archive](https://raskell.io/notes/the-end-of-annas-archive.md) (2026-12-23): Anna's Archive has been offline since 16 December 2026. A note to remember it, and what the record says about AI labs and shadow libraries.
 - [Tenants of the Earth](https://raskell.io/notes/tenants-of-the-earth.md) (2026-12-10): Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.
 - [I wrote a short book about peace](https://raskell.io/notes/the-art-of-peace.md) (2026-11-13): The Art of Peace is a short web book on living together without thinking alike: thirteen chapters, 104 passages, free to read.

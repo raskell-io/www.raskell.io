@@ -24,6 +24,7 @@ Machines that sense and act in the physical world, from industrial arms to physi
 
 ## Notes
 
+- [The last sense to go digital](https://raskell.io/notes/the-last-sense-to-go-digital.md) (2026-12-24): A device that reads smells and one that emits them are two different problems. How close each one is at the end of 2026, and what I would build first.
 - [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.
 
 ## Projects
