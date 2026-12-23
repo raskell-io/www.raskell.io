@@ -62,3 +62,4 @@ The thread goes on in four more notes: [Programming languages are languages](htt
 - C. G. Jung and others, *Man and His Symbols* (1964); Wikipedia, [Man and His Symbols](https://en.wikipedia.org/wiki/Man_and_His_Symbols).
 - Ashish Vaswani and others, [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (2017); Wikipedia, [Generative pre-trained transformer](https://en.wikipedia.org/wiki/Generative_pre-trained_transformer), on GPT-1 (June 2018) and next-token prediction.
 - Wikipedia, [Semiotics](https://en.wikipedia.org/wiki/Semiotics), on Peirce's icons, indices, and symbols.
+- Portraits from Wikimedia Commons, cropped and toned: [Ludwig Wittgenstein](https://commons.wikimedia.org/wiki/File:Ludwig_Wittgenstein_1929.jpg) (Moritz Nähr, public domain), [C. G. Jung](https://commons.wikimedia.org/wiki/File:ETH-BIB-Jung,_Carl_Gustav_(1875-1961)-Portrait-Portr_14163_(cropped).tif) (Unknown author, ETH Library Zurich, public domain mark).

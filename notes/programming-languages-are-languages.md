@@ -63,3 +63,4 @@ For most of computing's history there were two kinds of language: the natural on
 - Wikipedia, [Elixir](https://en.wikipedia.org/wiki/Elixir_(programming_language)), created by José Valim, running on the Erlang virtual machine.
 - Wikipedia, [Esperanto](https://en.wikipedia.org/wiki/Esperanto) (L. L. Zamenhof, 1887) and [Toki Pona](https://en.wikipedia.org/wiki/Toki_Pona) (Sonja Lang; drafts online in 2001, the complete book in 2014).
 - Robert Nystrom, [Crafting Interpreters](https://craftinginterpreters.com/).
+- Portrait from Wikimedia Commons, cropped and toned: [Yukihiro Matsumoto](https://commons.wikimedia.org/wiki/File:Yukihiro_Matsumoto_(2018).jpg) (Christopher Adams, CC BY 2.0).
