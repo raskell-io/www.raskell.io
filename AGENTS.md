@@ -464,7 +464,15 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
   `grade = "aqua"` under `[extra]` (`templates/partials/grades/`, one branch per grade in `body_end.html`). Colour
   swatches after a name: `{{ <palette name="Y2K" colors="#c8d0d8 #8fb3d9" /> }}`. The Markdown copy turns the figure into
   images and its caption, and writes the palette's codes out.
-- A small round portrait in front of a person's name: `{{ <portrait name="C. G. Jung" /> }}**C. G. Jung.**`. The picture is
+- A person named in `extra.people` is shown in the text at the first mention in the prose, once per page:
+  `{{ <person name="C. G. Jung" /> }}`, or `{{ <person name="C. G. Jung" text="Jung" /> }}` when the sentence says less than the
+  full name. It sets the portrait (or the initials) and the name, with a dotted
+  underline, on one line; a click on either opens the person's card, with the
+  larger picture (`static/images/people/large/<slug>.avif`, at most 560x700), its caption and credit from
+  `data/portraits.toml`, and a link to the person on the map. `tags-check` fails when a person shown is not in `people`,
+  is shown twice, or has a picture without a credit, and notes a name in `people` that the text does not show. The
+  Markdown copy and the feeds keep the name only.
+- The portrait alone, for a list where the name is bold after it: `{{ <portrait name="C. G. Jung" /> }}**C. G. Jung.**`. The picture is
   `static/images/people/<slug of the name>.avif` (80x80, cropped to the face, no metadata; the folder is `portraits`
   under `[extra.seijaku]`); without one the circle carries the initials. It sits in the tritone and shows its colours
   on hover, and the same file becomes the person's node on the map. Credit each picture (author, licence, Commons

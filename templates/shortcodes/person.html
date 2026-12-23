@@ -1,0 +1,10 @@
+{#- A person named in a sentence: their portrait (portrait.html, with its card) and their name, kept on one line. Both open
+    the card; the name has a dotted underline, so it does not read as a link to another page.
+    {{ <person name="C. G. Jung" /> }} was born in Kesswil.
+    {{ <person name="C. G. Jung" text="Jung" /> }} studied medicine here.
+    `name` is the full name, spelled as in extra.people and the reading log; `text` is what the sentence says when that
+    is shorter. Once per page, at the first mention in the prose. Markdown copies and feeds keep only the text. -#}
+{% component person(name="", text="", @config) -%}
+{%- set pslug = name | slugify -%}
+<span class="person">{{ <portrait name={name} named={true} /> }}<button type="button" class="person__name" popovertarget="portrait-{{ pslug }}" aria-haspopup="dialog">{% if text %}{{ text }}{% else %}{{ name }}{% endif %}</button></span>
+{%- endcomponent person %}

@@ -40,7 +40,7 @@ The type says that this program needs to do input and output and may throw an ex
 
 The hype around Unison has faded; the idea has not, at least for me. It runs through two of my articles. [Semantic artifacts and meaning engines](@/articles/semantic-artifacts-and-meaning-engines.md) takes from it the lesson that identity should come from the artifact itself and not from a file name, and [The proof you only have to write once](@/articles/the-proof-you-only-have-to-write-once.md) starts where Unison stops: its hash knows the structure of a definition but not what has been proved about it.
 
-And the idea may matter more now than when it was new. An agent that writes code needs to know exactly which definition it is looking at, and a hash cannot drift the way a name or a file can. Unison has had an MCP server for coding agents since August 2025, and it reached version 1.0 in November 2025, seven years after Paul Chiusano, Rúnar Bjarnason, and Arya Irani founded Unison Computing, a public benefit corporation, to build it. I am glad they kept going.
+And the idea may matter more now than when it was new. An agent that writes code needs to know exactly which definition it is looking at, and a hash cannot drift the way a name or a file can. Unison has had an MCP server for coding agents since August 2025, and it reached version 1.0 in November 2025, seven years after {{ <person name="Paul Chiusano" /> }}, {{ <person name="Rúnar Bjarnason" /> }}, and {{ <person name="Arya Irani" /> }} founded Unison Computing, a public benefit corporation, to build it. I am glad they kept going.
 
 ## References
 

@@ -169,6 +169,10 @@ def plain_shortcodes(body):
 def drop_inline_shortcodes(body):
     # {{ portrait(...) }} is decoration in front of a name; the Markdown copy keeps only the name.
     body = re.sub(r"\{\{\s*portrait\([^)]*\)\s*\}\}\s*", "", body)
+    # {{ person(name="C. G. Jung", text="Jung") }} is a name with its portrait; the copy keeps what the sentence says.
+    body = re.sub(r"\{\{\s*person\(((?:[^)\"]|\"[^\"]*\")*)\)\s*\}\}",
+                  lambda m: (re.search(r'\btext\s*=\s*"([^"]+)"', m.group(1)) or re.search(r'\bname\s*=\s*"([^"]*)"', m.group(1))).group(1),
+                  body)
     # {{ palette(name="...", colors="#a #b") }} becomes the codes in brackets.
     return re.sub(r'\{\{\s*palette\((.*?)\)\s*\}\}',
                   lambda m: " (palette: %s)" % ", ".join((re.search(r'colors\s*=\s*"([^"]*)"', m.group(1)) or re.match("()", "")).group(1).split()),

@@ -26,15 +26,15 @@ I read it as a practical warning as much as a philosophical claim. What I cannot
 
 ## Everett: a tool {#everett}
 
-Daniel Everett spent decades among the Pirahã of the Amazon, and in *Language: The Cultural Tool* (2012), which I read the year it came out, he argues against the view that language is innate, a universal grammar we are born with. Language is, as Wikipedia sums up his argument, *"like the bow and arrow, a tool to solve a common human problem, the need to communicate efficiently and effectively."* A culture shapes its language, and the language carries the culture.
+{{ <person name="Daniel Everett" /> }} spent decades among the Pirahã of the Amazon, and in *Language: The Cultural Tool* (2012), which I read the year it came out, he argues against the view that language is innate, a universal grammar we are born with. Language is, as Wikipedia sums up his argument, *"like the bow and arrow, a tool to solve a common human problem, the need to communicate efficiently and effectively."* A culture shapes its language, and the language carries the culture.
 
 His fieldwork is contested: his 2005 article on Pirahã grammar caused a controversy in linguistics, and I am in no position to judge the grammar. What I took from the book is broader, and it is my reading rather than his thesis: if language is a tool, then it is the tool that makes the other tools possible. Instructions, contracts, recipes, laws, and mathematics are all language put to work, and every step of what we call progress needed a way to say it, keep it, and pass it on. Writing, which I will come back to in a note on scripts, made that memory outlast the people who had it.
 
 ## Jung: symbols {#jung}
 
-C. G. Jung looked at signs from the other side, from below. For him the unconscious speaks in symbols, in dreams above all, and a symbol is not a code with one correct decoding but an image that points at something not yet fully known. *Man and His Symbols* (1964), which I read in 2010, explains his ideas for a wide readership of non-specialists, with four of its five parts written by his associates. It taught me to look at the images that keep returning in myths and in religions, and to take them seriously without taking them literally.
+{{ <person name="C. G. Jung" /> }} looked at signs from the other side, from below. For him the unconscious speaks in symbols, in dreams above all, and a symbol is not a code with one correct decoding but an image that points at something not yet fully known. *Man and His Symbols* (1964), which I read in 2010, explains his ideas for a wide readership of non-specialists, with four of its five parts written by his associates. It taught me to look at the images that keep returning in myths and in religions, and to take them seriously without taking them literally.
 
-So where Wittgenstein asks what language can state, and Everett what it is for, Jung asks what it carries without meaning to. I do not have to choose between them: all three are true at once.
+So where {{ <person name="Ludwig Wittgenstein" text="Wittgenstein" /> }} asks what language can state, and Everett what it is for, Jung asks what it carries without meaning to. I do not have to choose between them: all three are true at once.
 
 ## Semiotics: the thread {#semiotics}
 
@@ -63,3 +63,4 @@ The thread goes on in four more notes: [Programming languages are languages](@/n
 - C. G. Jung and others, *Man and His Symbols* (1964); Wikipedia, [Man and His Symbols](https://en.wikipedia.org/wiki/Man_and_His_Symbols).
 - Ashish Vaswani and others, [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (2017); Wikipedia, [Generative pre-trained transformer](https://en.wikipedia.org/wiki/Generative_pre-trained_transformer), on GPT-1 (June 2018) and next-token prediction.
 - Wikipedia, [Semiotics](https://en.wikipedia.org/wiki/Semiotics), on Peirce's icons, indices, and symbols.
+- Portraits from Wikimedia Commons, cropped and toned: [Ludwig Wittgenstein](https://commons.wikimedia.org/wiki/File:Ludwig_Wittgenstein_1929.jpg) (Moritz Nähr, public domain), [C. G. Jung](https://commons.wikimedia.org/wiki/File:ETH-BIB-Jung,_Carl_Gustav_(1875-1961)-Portrait-Portr_14163_(cropped).tif) (Unknown author, ETH Library Zurich, public domain mark).

@@ -18,7 +18,7 @@ Programming languages borrowed their whole vocabulary from linguistics: syntax, 
 
 Python came first. Guido van Rossum began it in the late 1980s, and its design rules, the Zen of Python, read like a style guide for prose: *"Beautiful is better than ugly."* and, a few lines further down, *"Readability counts."* Python was the first language that looked to me like something a person might say.
 
-Ruby came next, and Yukihiro Matsumoto, who released it in 1995, put the same idea more radically. In a 2003 interview with Bill Venners, he said:
+Ruby came next, and {{ <person name="Yukihiro Matsumoto" /> }}, who released it in 1995, put the same idea more radically. In a 2003 interview with Bill Venners, he said:
 
 {% <quote source="Yukihiro Matsumoto, in Bill Venners, *The Philosophy of Ruby*, 2003"> %}
 Often people, especially computer engineers, focus on the machines. They think, "By doing this, the machine will run faster. By doing this, the machine will run more effectively. By doing this, the machine will something something something." They are focusing on machines. But in fact we need to focus on humans, on how humans care about doing programming or operating the application of the machines. We are the masters. They are the slaves.
@@ -28,7 +28,7 @@ Venners answered *"For the time being anyway"*, and Matsumoto agreed: *"until th
 
 ## Haskell and Elixir: saying more with less {#haskell-and-elixir}
 
-Then came the functional languages, Haskell first and Elixir later, and with them a different kind of beauty: expressiveness. A Haskell program says what something is rather than how to compute it, and types read like sentences about the program. [All beginning is Haskell](@/articles/all-beginning-is-haskell.md) is where that story is told. Elixir, José Valim's language on the Erlang virtual machine, brought the same clarity to systems that run for years and keep talking to each other. Both can say a lot in a line. Counting the words in a sentence, in each:
+Then came the functional languages, Haskell first and Elixir later, and with them a different kind of beauty: expressiveness. A Haskell program says what something is rather than how to compute it, and types read like sentences about the program. [All beginning is Haskell](@/articles/all-beginning-is-haskell.md) is where that story is told. Elixir, {{ <person name="José Valim" /> }}'s language on the Erlang virtual machine, brought the same clarity to systems that run for years and keep talking to each other. Both can say a lot in a line. Counting the words in a sentence, in each:
 
 ```haskell
 wordCount :: String -> Int
@@ -66,3 +66,4 @@ For most of computing's history there were two kinds of language: the natural on
 - Wikipedia, [Elixir](https://en.wikipedia.org/wiki/Elixir_(programming_language)), created by José Valim, running on the Erlang virtual machine.
 - Wikipedia, [Esperanto](https://en.wikipedia.org/wiki/Esperanto) (L. L. Zamenhof, 1887) and [Toki Pona](https://en.wikipedia.org/wiki/Toki_Pona) (Sonja Lang; drafts online in 2001, the complete book in 2014).
 - Robert Nystrom, [Crafting Interpreters](https://craftinginterpreters.com/).
+- Portrait from Wikimedia Commons, cropped and toned: [Yukihiro Matsumoto](https://commons.wikimedia.org/wiki/File:Yukihiro_Matsumoto_(2018).jpg) (Christopher Adams, CC BY 2.0).

@@ -24,7 +24,7 @@ In summer the Rhine is the city's main street. People swim it, float down it, an
 
 Basel was a city of books long before it was a city of chemistry. Its university, founded in 1460, is the oldest in Switzerland. A canal in the St. Alban quarter was converted for making paper in 1453, and the mill on it is now the Basel Paper Mill, a museum of papermaking, printing, and writing: everything in my notes on [scripts](@/notes/scripts.md) and [typefaces](@/notes/typefaces-i-build-with.md), in one building, with a water wheel.
 
-Printing made Basel a centre of the humanists. Johann Froben printed here, Hans Holbein the Younger illustrated his books, and in 1516 Froben published Erasmus's edition of the New Testament in Greek, the first to be published. Erasmus lived in the Froben household and came back to Basel at the end of his life. In 1661 the city and the university bought the Amerbach Cabinet, a collection that included works by Holbein, so that it would not be sold to Amsterdam, which made it the first art collection owned by a city and open to the public. It is the root of today's Kunstmuseum.
+Printing made Basel a centre of the humanists. Johann Froben printed here, Hans Holbein the Younger illustrated his books, and in 1516 Froben published {{ <person name="Erasmus" /> }}'s edition of the New Testament in Greek, the first to be published. Erasmus lived in the Froben household and came back to Basel at the end of his life. In 1661 the city and the university bought the Amerbach Cabinet, a collection that included works by Holbein, so that it would not be sold to Amsterdam, which made it the first art collection owned by a city and open to the public. It is the root of today's Kunstmuseum.
 
 ## Silk, dye, and life sciences {#industry}
 
@@ -32,7 +32,7 @@ The industry that made modern Basel began with ribbons. The city had a silk ribb
 
 ## The thinkers {#thinkers}
 
-Nietzsche was appointed professor of classical philology here at 24. Jung studied medicine here. Hesse spent part of his childhood here and later worked in a bookshop in the city. I wrote about what each of them gave me in [People who shaped how I think](@/notes/people-who-shaped-how-i-think.md), and I like that I walk the same streets they did.
+{{ <person name="Friedrich Nietzsche" text="Nietzsche" /> }} was appointed professor of classical philology here at 24. {{ <person name="C. G. Jung" text="Jung" /> }} studied medicine here. {{ <person name="Hermann Hesse" text="Hesse" /> }} spent part of his childhood here and later worked in a bookshop in the city. I wrote about what each of them gave me in [People who shaped how I think](@/notes/people-who-shaped-how-i-think.md), and I like that I walk the same streets they did.
 
 ## A city where the world meets {#meeting-place}
 
@@ -52,3 +52,4 @@ One more, and this one is only mine. I have always felt that Termina, the world 
 - Wikipedia, [First Zionist Congress](https://en.wikipedia.org/wiki/First_Zionist_Congress), 29 to 31 August 1897; [Bank for International Settlements](https://en.wikipedia.org/wiki/Bank_for_International_Settlements), established in 1930; [Art Basel](https://en.wikipedia.org/wiki/Art_Basel), since 1970; [Fondation Beyeler](https://en.wikipedia.org/wiki/Beyeler_Foundation), in Riehen.
 - Wikipedia, [Novartis](https://en.wikipedia.org/wiki/Novartis), formed in 1996 by the merger of Ciba-Geigy and Sandoz; [Roche](https://en.wikipedia.org/wiki/Roche_Holding), founded in 1896 by Fritz Hoffmann-La Roche.
 - Wikipedia, [The Legend of Zelda: Majora's Mask](https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Majora%27s_Mask), on Termina, Clock Town, and the Carnival of Time.
+- Portraits from Wikimedia Commons, cropped and toned: [Erasmus](https://commons.wikimedia.org/wiki/File:Holbein-erasmus.jpg) (Hans Holbein the Younger, public domain), [Friedrich Nietzsche](https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg) (Friedrich Hermann Hartmann, public domain), [C. G. Jung](https://commons.wikimedia.org/wiki/File:ETH-BIB-Jung,_Carl_Gustav_(1875-1961)-Portrait-Portr_14163_(cropped).tif) (Unknown author, ETH Library Zurich, public domain mark), [Hermann Hesse](https://commons.wikimedia.org/wiki/File:Hermann_Hesse_2.jpg) (Unknown author, CC BY-SA 3.0 NL).

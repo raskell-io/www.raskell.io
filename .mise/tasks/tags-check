@@ -14,6 +14,10 @@ The topic vocabulary in data/tags.toml is the source of truth for tags. This rep
   - peers (data/peers.toml): id, name, url (https), kind (garden, blog, site), topics from the vocabulary,
     known XFN values, a unique id (an error); a note still starting with TODO on an entry that is not a draft
     (an error). Bookmarks (data/bookmarks.toml) the same, and never an xfn.
+  - people: a person shown in the text ({{ <person ...> }} or {{ <portrait ...> }}) must be in the page's
+    extra.people, appear once (the card's id comes from the name), and have a credit in data/portraits.toml when
+    there is a picture (an error); a name in extra.people the text does not show is a note. Dataset pages are left
+    out of the note: their figure shows the people.
 Exit status 1 when there is an error, so CI or a pre-commit hook can use it.
   - translations of the vocabulary (data/tags.<lang>.toml) with slugs it does not define (an error),
     and topics they do not translate yet (a note).
@@ -449,6 +453,33 @@ for path in sorted(glob.glob("content/**/*.md", recursive=True)):
         dates.append(d.group(1))
     if dates and pd and max(dates) > pd.group(1) and (not pu or pu.group(1) != max(dates)):
         print("%s: newest revision is %s, but updated is %s (set updated = %s)" % (path, max(dates), pu.group(1) if pu else "missing", max(dates))); errors += 1
+
+# People in the text and in extra.people are the same people, so a name with a portrait always has a node on the map.
+import unicodedata
+credited = set(re.findall(r'^\[([a-z0-9-]+)\]\n(?:(?!\[).*\n)*?credit\s*=\s*"[^"]', open("data/portraits.toml").read(), re.M))
+def person_slug(name):
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
+for path in sorted(glob.glob("content/**/*.md", recursive=True)):
+    text = open(path).read()
+    if not text.startswith("+++"):
+        continue
+    _, fm, body = text.split("+++", 2)
+    pm = re.search(r"^people\s*=\s*\[(.*?)\]", fm, re.M | re.S)
+    listed = re.findall(r'"([^"]+)"', pm.group(1)) if pm else []
+    shown = re.findall(r'\{\{\s*<(?:person|portrait)\s[^>]*?\bname="([^"]+)"', body)
+    for n in sorted(set(shown)):
+        if n not in listed:
+            print("%s: %s is shown in the text but missing from extra.people" % (path, n)); errors += 1
+        if shown.count(n) > 1:
+            print("%s: %s is shown %d times (once, at the first mention)" % (path, n, shown.count(n))); errors += 1
+        slug = person_slug(n)
+        if os.path.exists("static/images/people/%s.avif" % slug) and slug not in credited:
+            print("%s: the portrait of %s has no credit in data/portraits.toml ([%s])" % (path, n, slug)); errors += 1
+    if not path.startswith("content/data/"):
+        for n in listed:
+            if n not in shown:
+                print("%s: %s is in extra.people but not shown in the text ({{ <person name=\"%s\" /> }})" % (path, n, n))
 
 print("tags-check: %d defined, %d used, %d errors" % (len(vocab), len(used), errors))
 sys.exit(1 if errors else 0)

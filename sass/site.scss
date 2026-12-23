@@ -876,24 +876,37 @@ figure.globe .globe__land { fill: var(--g-land); }
 .prose figure.excerpt figcaption { margin-top: 0.3rem; padding-inline-start: 1.1rem; color: var(--muted); font-size: 0.82rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
 .prose figure.excerpt figcaption::before { content: "\2014\00a0"; margin: 0; font: inherit; color: inherit; }
 
-// A portrait in front of a name (shortcode portrait): a circle the height of a capital and a half, in the
+// A portrait in front of a name (shortcode portrait): a circle a little taller than a capital, in the
 // tritone until the portrait or its paragraph is hovered, then in its own colours. Initials where there is
 // no free picture.
 .prose .portrait {
-  position: relative; display: inline-block; width: 1.45em; height: 1.45em; margin-inline-end: 0.4em;
-  vertical-align: -0.38em; border-radius: 50%; overflow: hidden; background: var(--tint-bar);
+  position: relative; display: inline-block; width: 1.2em; height: 1.2em; margin-inline-end: 0.3em;
+  vertical-align: -0.26em; border-radius: 50%; overflow: hidden; background: var(--tint-bar);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
 }
 .prose .portrait__img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; border-radius: 0; box-shadow: none; }
 .prose .portrait__grade { filter: url(#seijaku-grade); transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1); }
 .prose .portrait:hover .portrait__grade, .prose p:hover > .portrait .portrait__grade { opacity: 0; }
 .prose .portrait--initials { color: var(--muted); }
-.prose .portrait--initials > span { position: absolute; inset: 0; display: grid; place-items: center; font: 600 0.55em/1 var(--font-mono); letter-spacing: 0.02em; }
+.prose .portrait--initials > span { position: absolute; inset: 0; display: grid; place-items: center; font: 600 0.48em/1 var(--font-mono); letter-spacing: 0; }
 @media (prefers-reduced-motion: reduce) { .prose .portrait__grade { transition: none; } }
 
-// A portrait with a larger picture (<portraits>/large/) is a button that opens it in a popover, with the name, a
-// caption and the credit (data/portraits.toml). The browser's popover handles opening, Esc and a click outside.
-.prose .portrait--open { padding: 0; border: 0; font: inherit; color: inherit; cursor: zoom-in; }
+// A portrait is a button that opens the person's card in a popover: the larger picture (<portraits>/large/) if there
+// is one, the name, a caption and the credit (data/portraits.toml), and a link to the map. .person (shortcode person)
+// keeps the portrait and the name on one line. The browser's popover handles opening, Esc and a click outside.
+.prose .person { white-space: nowrap; }
+// The name opens the same card. Dotted, where a link is solid: it opens here and does not leave the page.
+.prose .person .portrait { margin-inline-end: 0; }
+.prose .person__name {
+  display: inline; margin: 0; padding: 0 0 0 0.3em; border: 0; background: none; color: inherit; font: inherit;
+  letter-spacing: inherit; cursor: pointer; user-select: text; text-decoration: underline dotted 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 0.22em;
+}
+.prose .person:hover .person__name, .prose .person__name:focus-visible { text-decoration-style: solid; text-decoration-color: currentColor; }
+.prose .person__name:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 0.2em; }
+.prose .person .portrait-pop { white-space: normal; }
+.prose .portrait--open { padding: 0; border: 0; font: inherit; cursor: pointer; }
+.prose .portrait--open:not(.portrait--initials) { color: inherit; }
 .prose .portrait--open:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .prose .portrait-pop {
   position: fixed; inset: 0; width: min(24rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto;
@@ -910,6 +923,7 @@ figure.globe .globe__land { fill: var(--g-land); }
 .prose .portrait-pop__text { display: block; padding: 0.9rem 1.1rem 1.1rem; font-size: 0.95rem; line-height: 1.5; }
 .prose .portrait-pop__name { display: block; font-weight: 600; }
 .prose .portrait-pop__caption { display: block; margin-top: 0.15rem; }
+.prose .portrait-pop__map { display: inline-block; margin-top: 0.5rem; font-size: 0.9rem; }
 .prose .portrait-pop__credit { display: block; margin-top: 0.5rem; font: 0.72rem/1.5 var(--font-mono); color: var(--muted); }
 .prose .portrait-pop__credit a { color: inherit; }
 .prose .portrait-pop__close {

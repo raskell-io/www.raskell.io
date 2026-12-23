@@ -13,6 +13,9 @@ and leaves the script element empty with data-src naming the file, plus a preloa
 The theme's scripts read the file when the element is empty and fall back to the inline data otherwise, so
 `zola serve` and a build without this step work as before.
 
+It also takes the portraits and their cards out of the feeds: a feed reader has no popover, so the hidden card
+(picture, caption, credit) would stand in the middle of the sentence. The name stays.
+
 Run it after map-layout, map-json, and garden-json, which read the inline data (they also read the files, so the
 order is not fatal).
 """
@@ -30,9 +33,35 @@ def script(ident, html):
     return re.search(r'<script[^>]*\bid="?%s"?[^>]*>(.*?)</script>' % ident, html, re.S)
 
 
+# A portrait button and its card (templates/shortcodes/portrait.html), as escaped HTML inside a feed.
+FEED_PORTRAIT = re.compile(r"&lt;button type=&quot;button&quot; class=&quot;portrait (?:(?!&lt;/p&gt;).)*?"
+                           r"portrait-pop__close(?:(?!&lt;/p&gt;).)*?&lt;/button&gt;&lt;/span&gt;&lt;/span&gt;", re.S)
+
+# The name beside it is a button for the same card (person.html): in a feed it is only the name.
+FEED_NAME = re.compile(r"&lt;button type=&quot;button&quot; class=&quot;person__name&quot;.*?&gt;(.*?)&lt;/button&gt;")
+
+
+def clean_feeds():
+    count = 0
+    for base, _, files in os.walk(PUBLIC):
+        for name in ("rss.xml", "atom.xml"):
+            if name not in files:
+                continue
+            path = os.path.join(base, name)
+            xml = open(path, encoding="utf-8").read()
+            out, n = FEED_PORTRAIT.subn("", xml)
+            out = FEED_NAME.sub(r"\1", out)
+            if n:
+                open(path, "w", encoding="utf-8").write(out)
+                count += 1
+    if count:
+        print("page-data: portraits taken out of %d feeds" % count)
+
+
 def main():
     if not os.path.isdir(PUBLIC):
         sys.exit("page-data: public/ not found; run zola build first")
+    clean_feeds()
     moved = []
     for base, _, files in os.walk(PUBLIC):
         if "index.html" not in files:
