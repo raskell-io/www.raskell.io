@@ -27,7 +27,7 @@ inline = re.search(r'id="?garden-data"?[^>]*>(.*?)</script>', html, re.S).group(
 rows = [r for r in (json.loads(inline) if inline.strip() else json.load(open(os.path.join(PUBLIC, "search", "index.json"), encoding="utf-8")))["items"] if r]
 now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
-KINDS = {"article": "article", "note": "note", "talk": "talk", "dataset": "dataset", "work": "work", "project": "project", "photo": "photo", "radar": "radar", "topic": "topic"}
+KINDS = {"article": "article", "note": "note", "talk": "talk", "dataset": "dataset", "work": "work", "project": "project", "photo": "photo", "meme": "meme", "radar": "radar", "topic": "topic"}
 
 items, seen, links = [], set(), {}
 for r in rows:
@@ -51,7 +51,7 @@ for r in rows:
             "topics": r.get("g") or None, "categories": r.get("c") or None, "meta": r.get("m") or None}
     if r["k"] == "dataset":   # its data file and licence (x, l, lu in the inline index)
         item.update(file=r.get("x") or None, licence=r.get("l") or None, licence_url=r.get("lu") or None)
-    if r["k"] == "photo":     # its image file (x in the inline index)
+    if r["k"] in ("photo", "meme"):     # its image file (x in the inline index)
         item.update(image=r.get("x") or None)
     items.append({k: v for k, v in item.items() if v})
 

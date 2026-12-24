@@ -53,7 +53,7 @@ postlist_covers = true         # article rows show their cover as a small thumbn
 # The read-only MCP server (workers/mcp, Cloudflare Worker raskell-mcp on mcp.raskell.io): linked from /map/ and llms.txt
 mcp_url = "https://mcp.raskell.io/mcp"
 # Files for agents listed at the end of sitemap.xml (paths under the site root)
-sitemap_files = ["llms.txt", "llms-full.txt", "zh/llms.txt", "ko/llms.txt", "zh/llms-full.txt", "ko/llms-full.txt", "map.json", "map.schema.json", "tags.json", "tags.skos.jsonld", "garden.json", "links.json", "reading.json", "gallery.json", "radar.json", "peers.opml", "bookmarks.opml", "data/ai-people.json", "data/web-people.json", ".well-known/api-catalog", ".well-known/mcp/server-card.json"]
+sitemap_files = ["llms.txt", "llms-full.txt", "zh/llms.txt", "ko/llms.txt", "zh/llms-full.txt", "ko/llms-full.txt", "map.json", "map.schema.json", "tags.json", "tags.skos.jsonld", "garden.json", "links.json", "reading.json", "gallery.json", "memes.json", "radar.json", "peers.opml", "bookmarks.opml", "data/ai-people.json", "data/web-people.json", ".well-known/api-catalog", ".well-known/mcp/server-card.json"]
 copyright = false   # the licence line below carries the notice
 privacy = "@/privacy.md"
 license = { name = "CC BY 4.0", url = "https://creativecommons.org/licenses/by/4.0/", page = "@/license.md", code_name = "MIT", code_url = "https://opensource.org/license/mit" }
@@ -106,6 +106,8 @@ ontology = "@/ontology.md"   # the key to kinds, icons, colours and relations; l
 reading = "@/reading.md"
 gallery = "@/gallery.md"
 gallery_data = "data/gallery.toml"
+memes = "@/memes.md"          # the meme wall; its memes are in search
+memes_data = "data/memes.toml"
 image_sizes = "data/image-sizes.json"   # smaller copies of covers and photos for srcset, written by `mise run image-sizes`
 radar = "@/radar.md"          # while this page is a draft, the map, search, and the data files leave the radar out
 radar_data = "data/radar.toml"
@@ -151,6 +153,7 @@ search_links = [
   { name = "Topics", url = "/tags", icon = "topic" },
   { name = "Lexicon", url = "@/lexicon.md", icon = "topic" },
   { name = "Gallery", url = "@/gallery.md", icon = "photo" },
+  { name = "Memes", url = "@/memes.md", icon = "meme" },
   { name = "Radar", url = "@/radar.md", icon = "radar" },
   { name = "Data", url = "@/data/_index.md", icon = "dataset" },
 ]
@@ -164,6 +167,7 @@ explore = [
   { name = "Notes", url = "@/notes/_index.md" },
   { name = "Reading", url = "@/reading.md" },
   { name = "Gallery", url = "@/gallery.md" },
+  { name = "Memes", url = "@/memes.md" },
   { name = "Radar", url = "@/radar.md" },
   { name = "Peers", url = "@/peers.md" },
   { name = "Bookmarks", url = "@/bookmarks.md" },
@@ -226,6 +230,7 @@ footer_columns = [
     { title = "Collections", items = [
       { name = "Reading", url = "@/reading.md" },
       { name = "Gallery", url = "@/gallery.md" },
+      { name = "Memes", url = "@/memes.md" },
       { name = "Radar", url = "@/radar.md" },
       { name = "Peers", url = "@/peers.md" },
       { name = "Bookmarks", url = "@/bookmarks.md" },
@@ -1895,6 +1900,31 @@ Raskell 是我在网络上的一角，也是通往我所构建的一切的入口
 "{total} in total" = "共 {total} 篇"
 "reading tracks" = "条阅读路线"
 "Tracks" = "路线"
+"Newest" = "最新"
+"Oldest" = "最早"
+"Shuffle" = "随机"
+"Clear all" = "全部清除"
+"Remove filter" = "移除筛选"
+"Memes" = "梗图"
+"memes" = "张梗图"
+"Meme" = "梗图"
+"Film, game, or words on it" = "电影、游戏或图中文字"
+"Made by" = "制作"
+"Made by raskell" = "raskell 制作"
+"Found online" = "来自网络"
+"Used as" = "用途"
+"Hero" = "头图"
+"In the text" = "正文中"
+"With" = "出场"
+"Film" = "电影"
+"TV" = "电视剧"
+"Game" = "游戏"
+"Painting" = "绘画"
+"Internet classic" = "网络经典"
+"Pixel crab" = "像素螃蟹"
+"Ferris" = "Ferris"
+"Show {n}" = "显示 {n} 项"
+"Place, topic, or what it shows" = "地点、主题或画面内容"
 "Or wander instead:" = "或者随意逛逛："
 "explore the map" = "探索地图"
 "%b %Y" = "%Y年%-m月"
@@ -3544,6 +3574,31 @@ Raskell은 웹 위의 제 작은 공간이자, 제가 만드는 모든 것으로
 "explore the map" = "지도 둘러보기"
 "%b %Y" = "%Y년 %-m월"
 "min read" = "분 분량"
+"Newest" = "최신순"
+"Oldest" = "오래된순"
+"Shuffle" = "무작위"
+"Clear all" = "모두 지우기"
+"Remove filter" = "필터 제거"
+"Memes" = "밈"
+"memes" = "개의 밈"
+"Meme" = "밈"
+"Film, game, or words on it" = "영화, 게임 또는 밈 속 문구"
+"Made by" = "만든 이"
+"Made by raskell" = "raskell 제작"
+"Found online" = "인터넷에서 가져옴"
+"Used as" = "쓰임"
+"Hero" = "대표 이미지"
+"In the text" = "본문"
+"With" = "등장"
+"Film" = "영화"
+"TV" = "TV"
+"Game" = "게임"
+"Painting" = "그림"
+"Internet classic" = "인터넷 고전"
+"Pixel crab" = "픽셀 게"
+"Ferris" = "Ferris"
+"Show {n}" = "{n}개 보기"
+"Place, topic, or what it shows" = "장소, 주제 또는 사진 내용"
 "{n} chapters" = "{n}개 장"
 "Mascot" = "마스코트"
 "Show the mascot in the corner" = "구석에 마스코트 표시"

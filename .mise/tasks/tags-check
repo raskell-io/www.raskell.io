@@ -184,6 +184,40 @@ if os.path.exists("data/gallery.toml"):
         if field("id") and not os.path.isfile(os.path.join("static", "gallery", "thumbs", pid + ".avif")):
             print("gallery %-24s note: no small copy for the map (mise run map-thumbs %s)" % (pid, pid))
 
+# The memes (data/memes.toml): each needs its fields, a file, and a page; every <meme> in a page hangs on the wall.
+if os.path.exists("data/memes.toml"):
+    ids, hung = set(), set()
+    for block in re.split(r"^\[\[memes\]\]\s*$", open("data/memes.toml").read(), flags=re.M)[1:]:
+        field = lambda k: (re.search(r'^%s\s*=\s*"([^"]*)"' % k, block, re.M) or [None, None])[1]
+        mid = field("id") or "?"
+        problems = ["missing %s" % k for k in ("id", "file", "page", "by", "date", "alt") if not field(k)]
+        if field("date") and not re.match(r"^\d{4}-\d\d-\d\d$", field("date")):
+            problems.append("date is not a day (YYYY-MM-DD)")
+        if field("file") and not os.path.isfile(os.path.join("static", field("file"))):
+            problems.append("file static/%s does not exist" % field("file"))
+        if field("page") and not os.path.isfile(os.path.join("content", field("page") + ".md")):
+            problems.append("page content/%s.md does not exist" % field("page"))
+        if field("by") and field("by") not in ("raskell", "found"):
+            problems.append("by %s is not raskell or found" % field("by"))
+        if (field("file") or "").startswith("covers/") != bool(re.search(r"^hero = true$", block, re.M)):
+            problems.append("hero = true belongs to a meme whose file is an article cover, and only to those")
+        if field("kind") and field("kind") not in ("film", "tv", "game", "painting", "web"):
+            problems.append("kind %s is not film, tv, game, painting, or web" % field("kind"))
+        if mid in ids:
+            problems.append("duplicate id")
+        ids.add(mid)
+        hung.add(field("file"))
+        for p in problems:
+            errors += 1
+            print("meme %-24s %s" % (mid, p))
+    for root, _, names in os.walk("content"):
+        for n in names:
+            if n.endswith(".md"):
+                for src in re.findall(r'\{\{\s*<meme\s[^>]*?src="([^"]+)"', open(os.path.join(root, n)).read()):
+                    if src not in hung:
+                        errors += 1
+                        print("%s: meme %s is not in data/memes.toml" % (os.path.join(root, n), src))
+
 # Smaller copies of covers and photos (mise run image-sizes): a picture that changed would show its old copy.
 sized = subprocess.run([os.path.join(".mise", "tasks", "image-sizes"), "--check"], capture_output=True, text=True)
 if sized.returncode:

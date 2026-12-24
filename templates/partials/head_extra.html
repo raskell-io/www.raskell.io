@@ -81,6 +81,8 @@
 <link rel="alternate" type="application/json" title="The technology radar as data" href="{{ get_url(path='radar.json') | safe }}">
 {%- elif page is defined and page.path == "/gallery/" %}
 <link rel="alternate" type="application/json" title="The gallery as data" href="{{ get_url(path='gallery.json') | safe }}">
+{%- elif page is defined and page.path == "/memes/" %}
+<link rel="alternate" type="application/json" title="The memes as data" href="{{ get_url(path='memes.json') | safe }}">
 {%- endif %}
 {#- Languages (config extra.seijaku.languages): this page's tag, the site's tags, and this page's translations. -#}
 {%- set langs = config.extra.seijaku.languages | default(value=[]) %}
@@ -390,6 +392,20 @@
         { "@type": "ImageObject", "@id": {{ phurl | json_encode | safe }}, "contentUrl": {{ get_url(path=ph.file, lang=config.default_language) | json_encode | safe }}, "name": {{ ph.alt | json_encode | safe }}, "caption": {{ ph.caption | json_encode | safe }}, "width": {{ ph.width }}, "height": {{ ph.height }}, "dateCreated": {{ ph.taken | json_encode | safe }}{% if ph.place %}, "contentLocation": { "@type": "Place", "name": {{ ph.place | json_encode | safe }} }{% endif %}, "creator": { "@id": {{ id_person | json_encode | safe }} }{% if ph.page %}, "isPartOf": { "@id": {% set phpage = get_page(path=ph.page ~ ".md", lang=config.default_language) %}{{ phpage.permalink | json_encode | safe }} }{% endif %} }{% if not loop.last %},{% endif %}{% endfor %}{% endif %}
       ],
       "encoding": { "@type": "MediaObject", "encodingFormat": "application/json", "contentUrl": {{ get_url(path="gallery.json") | json_encode | safe }} }
+    }
+    {%- elif page is defined and page.path == "/memes/" %}{% set memd = load_data(path="data/memes.toml", required=false) %},
+    {
+      "@type": ["CollectionPage", "ImageGallery"],
+      "@id": {{ id_webpage | json_encode | safe }},
+      "url": {{ here | json_encode | safe }},
+      "name": "Memes",
+      "description": {{ (page.description or "") | json_encode | safe }},
+      "isPartOf": { "@id": {{ id_site | json_encode | safe }} },
+      "author": { "@id": {{ id_person | json_encode | safe }} },
+      "image": [{% if memd %}{% for me in memd.memes %}{% set meurl = here ~ "#" ~ me.id %}
+        { "@type": "ImageObject", "@id": {{ meurl | json_encode | safe }}, "contentUrl": {{ get_url(path=me.file, lang=config.default_language) | json_encode | safe }}, "caption": {{ me.alt | json_encode | safe }}, "datePublished": {{ me.date | json_encode | safe }} }{% if not loop.last %},{% endif %}{% endfor %}{% endif %}
+      ],
+      "encoding": { "@type": "MediaObject", "encodingFormat": "application/json", "contentUrl": {{ get_url(path="memes.json") | json_encode | safe }} }
     }
     {%- elif page is defined and page.path == "/radar/" %}{% set rdat = load_data(path="data/radar.toml", required=false) %},
     {

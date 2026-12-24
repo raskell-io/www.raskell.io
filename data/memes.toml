@@ -1,0 +1,378 @@
+# The memes of raskell.io, one [[memes]] block each, shown on /memes/ as prints on a wall, newest first.
+#
+#   id     slug, unique; the anchor on /memes/ (#id)
+#   file   path under static/; the picture as it was found or made, black bars and JPEG noise included
+#   page   the page it hangs on, as a content path ("articles/<slug>")
+#   by     "raskell" for one I made or edited, "found" for one copied as it was
+#   hero   true when it is the picture at the top of its article; left out for a meme inside the text
+#   date   the day it went up, "YYYY-MM-DD"
+#   kind   where the picture is from: film, tv, game, painting, or web (a format that everyone knows); optional
+#   from   the work or the format by name; optional, left out when it is not certain
+#   with   who else is in it: "pixel crab", "tanuki", "ferris", "haskell"; optional
+#   alt    the picture and every word on it, for someone who cannot see it; never explain the joke
+#
+# `mise run tags-check` rejects a missing field, a missing file or page, and a <meme> in a page that is not listed here.
+
+[[memes]]
+id = "paper-is-air-gapped"
+kind = "tv"
+from = "House of the Dragon"
+file = "paper-is-air-gapped-meme.jpg"
+page = "notes/paper-is-air-gapped"
+by = "found"
+date = "2026-12-24"
+alt = "A meme. The text above the picture says: BREAKING: Xerox stock soars +42% as companies print critical records to guard against cyberattacks. Below it, a man with long white hair and dark armour looks down, unimpressed, at a sheet of parchment in his hands."
+
+[[memes]]
+id = "your-agents-are-a-cluster"
+kind = "web"
+from = "Always has been"
+file = "your-agents-are-a-cluster-always-has-been.avif"
+page = "articles/your-agents-are-a-cluster"
+by = "raskell"
+date = "2026-12-08"
+alt = "Two astronauts look at the Earth. The first asks: Wait, our agent is just a state machine with an LLM classifier? The second, pointing a gun at him, answers: Always has been."
+
+[[memes]]
+id = "a-blueprint-for-the-static-web"
+kind = "web"
+from = "Dramatic crossroads"
+file = "covers/a-blueprint-for-the-static-web.avif"
+page = "articles/a-blueprint-for-the-static-web"
+by = "raskell"
+hero = true
+date = "2026-10-26"
+alt = "A child at a fork in the road. The sunny path has the logos of Zola, Git, Markdown, JSON and Cloudflare; the stormy one PHP, WordPress, Drupal, Laravel and Magento"
+
+[[memes]]
+id = "learning-to-play"
+with = ["ferris"]
+file = "covers/learning-to-play.avif"
+page = "articles/learning-to-play"
+by = "raskell"
+hero = true
+date = "2026-10-25"
+alt = "A crowd staring up in disbelief behind two chess screens, with Ferris the crab and a white knight pasted in front"
+
+[[memes]]
+id = "observability-is-not-logging"
+kind = "film"
+from = "Jurassic Park"
+file = "covers/observability-is-not-logging.avif"
+page = "articles/observability-is-not-logging"
+by = "raskell"
+hero = true
+date = "2026-10-20"
+alt = "A teenager in front of an old computer that shows a file system in 3D. Caption: It's a log file! I know this!"
+
+[[memes]]
+id = "the-bill-is-part-of-the-loop"
+kind = "tv"
+from = "DuckTales"
+with = ["pixel crab"]
+file = "covers/the-bill-is-part-of-the-loop.avif"
+page = "articles/the-bill-is-part-of-the-loop"
+by = "raskell"
+hero = true
+date = "2026-07-18"
+alt = "Scrooge McDuck in a space helmet, chasing a banknote labelled token bill, while a pixel crab sits at the controls"
+
+[[memes]]
+id = "the-model-is-a-dependency"
+kind = "tv"
+from = "SpongeBob SquarePants"
+file = "covers/the-model-is-a-dependency.avif"
+page = "articles/the-model-is-a-dependency"
+by = "raskell"
+hero = true
+date = "2026-07-09"
+alt = "A chat window answers that there are 2 r's in strawberry. Beside it SpongeBob in safety goggles pulls a lever: More power!"
+
+[[memes]]
+id = "brain-emulation-as-an-infrastructure-problem"
+kind = "tv"
+from = "Futurama"
+file = "covers/brain-emulation-as-an-infrastructure-problem.avif"
+page = "articles/brain-emulation-as-an-infrastructure-problem"
+by = "raskell"
+hero = true
+date = "2026-06-28"
+alt = "Professor Farnsworth in front of heads in jars: a worm labelled 302, a fly, a mouse labelled 10M, a human labelled 86B, and an old computer"
+
+[[memes]]
+id = "memory-is-a-write-path"
+kind = "game"
+from = "Pokémon"
+with = ["pixel crab"]
+file = "covers/memory-is-a-write-path.avif"
+page = "articles/memory-is-a-write-path"
+by = "raskell"
+hero = true
+date = "2026-06-23"
+alt = "A Pokémon battle against a glitch, with a pixel crab as the trainer. Text: corrupted memory. Wild MISSINGNO. appeared!"
+
+[[memes]]
+id = "the-proof-you-only-have-to-write-once"
+kind = "game"
+from = "The Legend of Zelda"
+with = ["haskell"]
+file = "covers/the-proof-you-only-have-to-write-once.avif"
+page = "articles/the-proof-you-only-have-to-write-once"
+by = "raskell"
+hero = true
+date = "2026-06-19"
+alt = "Link from The Legend of Zelda holds up a glowing medallion with the Haskell logo"
+
+[[memes]]
+id = "retrieval-is-a-tool-not-a-layer"
+kind = "web"
+from = "Distracted boyfriend"
+with = ["pixel crab"]
+file = "covers/retrieval-is-a-tool-not-a-layer.avif"
+page = "articles/retrieval-is-a-tool-not-a-layer"
+by = "raskell"
+hero = true
+date = "2026-06-17"
+alt = "The distracted boyfriend, with a pixel crab for a head, turns away from grep and BM25 to look at Embeddings"
+
+[[memes]]
+id = "context-is-the-product"
+kind = "film"
+from = "The Matrix"
+with = ["pixel crab"]
+file = "covers/context-is-the-product.avif"
+page = "articles/context-is-the-product"
+by = "raskell"
+hero = true
+date = "2026-06-13"
+alt = "Neo with a pixel crab over his face, plugged into a cartridge labelled context. Caption: I know kung fu."
+
+[[memes]]
+id = "tools-how-agents-actually-do-things"
+kind = "web"
+from = "C'mon, do something"
+with = ["pixel crab"]
+file = "covers/tools-how-agents-actually-do-things.avif"
+page = "articles/tools-how-agents-actually-do-things"
+by = "raskell"
+hero = true
+date = "2026-06-09"
+alt = "A stick figure pokes a red toolbox with a stick and says: C'mon, do something... Beside it stands an army of robots with pixel crabs for faces"
+
+[[memes]]
+id = "your-agent-wants-root"
+kind = "film"
+from = "Jurassic Park"
+with = ["pixel crab"]
+file = "covers/your-agent-wants-root.avif"
+page = "articles/your-agent-wants-root"
+by = "raskell"
+hero = true
+date = "2026-06-05"
+alt = "A dinosaur with a pixel crab for a head, labelled shell tool, next to a man with glasses and a cigarette. Caption: Hold onto your butts!"
+
+[[memes]]
+id = "what-an-agent-actually-is"
+kind = "game"
+from = "Tamagotchi"
+with = ["pixel crab"]
+file = "covers/what-an-agent-actually-is.avif"
+page = "articles/what-an-agent-actually-is"
+by = "raskell"
+hero = true
+date = "2026-06-02"
+alt = "A green Tamagotchi with a pixel crab on its screen, its three buttons labelled plan, do, check"
+
+[[memes]]
+id = "the-field-exists-now"
+kind = "game"
+from = "Pokémon"
+file = "covers/the-field-exists-now.avif"
+page = "articles/the-field-exists-now"
+by = "raskell"
+hero = true
+date = "2026-05-22"
+alt = "Professor Oak and a red Pokédex among the logos of new programming languages: Zero, Nerd, Vera, Ailang and the Basel Haskell Compiler"
+
+[[memes]]
+id = "semantic-artifacts-and-meaning-engines"
+kind = "film"
+from = "Arrival"
+file = "covers/semantic-artifacts-and-meaning-engines.avif"
+page = "articles/semantic-artifacts-and-meaning-engines"
+by = "raskell"
+hero = true
+date = "2026-05-07"
+alt = "A scientist in an orange suit holds up a whiteboard that says Hello World to a face made of characters"
+
+[[memes]]
+id = "traffic-replay-as-a-security-primitive"
+kind = "film"
+from = "Edge of Tomorrow"
+file = "covers/traffic-replay-as-a-security-primitive.avif"
+page = "articles/traffic-replay-as-a-security-primitive"
+by = "raskell"
+hero = true
+date = "2026-04-27"
+alt = "Two soldiers in armoured suits. Caption: Run, die, repeat"
+
+[[memes]]
+id = "the-economics-of-inference"
+kind = "film"
+from = "Mad Max: Fury Road"
+with = ["pixel crab"]
+file = "covers/the-economics-of-inference.avif"
+page = "articles/the-economics-of-inference"
+by = "raskell"
+hero = true
+date = "2026-04-22"
+alt = "A man looks out over a desert full of war machines, under a terminal message: Weekly limit reached"
+
+[[memes]]
+id = "what-comes-after-the-last-programming-language"
+kind = "film"
+from = "2001: A Space Odyssey"
+with = ["pixel crab"]
+file = "covers/what-comes-after-the-last-programming-language.avif"
+page = "articles/what-comes-after-the-last-programming-language"
+by = "raskell"
+hero = true
+date = "2026-04-19"
+alt = "The white room at the end of 2001: A Space Odyssey, with programming books, a tired man, and a pixel crab on the black monolith"
+
+[[memes]]
+id = "what-sixteen-ai-agents-taught-me-about-management"
+kind = "film"
+from = "The Matrix"
+with = ["pixel crab"]
+file = "covers/what-sixteen-ai-agents-taught-me-about-management.avif"
+page = "articles/what-sixteen-ai-agents-taught-me-about-management"
+by = "raskell"
+hero = true
+date = "2026-04-16"
+alt = "A crowd of identical agents in black suits, the one in front with a pixel crab in sunglasses for a head"
+
+[[memes]]
+id = "why-we-built-a-haskell-package-manager-in-rust"
+kind = "painting"
+from = "The Creation of Adam"
+with = ["haskell", "ferris", "pixel crab"]
+file = "covers/why-we-build-hx.avif"
+page = "articles/why-we-built-a-haskell-package-manager-in-rust"
+by = "raskell"
+hero = true
+date = "2026-04-13"
+alt = "The Creation of Adam, with the Haskell logo as Adam and Ferris the crab as God, and a pixel crab peeking in from the corner"
+
+[[memes]]
+id = "what-programming-languages-become-when-ai-writes-the-code"
+file = "covers/what-programming-languages-become-when-ai-writes-the-code.avif"
+page = "articles/what-programming-languages-become-when-ai-writes-the-code"
+by = "raskell"
+hero = true
+date = "2026-04-11"
+alt = "Five astronauts stand in a row under floodlights, their helmets replaced by the logos of assembly, Python, TypeScript, Rust and Go"
+
+[[memes]]
+id = "notes-from-rsac-2026"
+with = ["tanuki"]
+file = "covers/notes-from-rsac-2026.avif"
+page = "articles/notes-from-rsac-2026"
+by = "raskell"
+hero = true
+date = "2026-04-09"
+alt = "A speaker with the head of a tanuki on the big blue stage of the RSAC 2026 Conference"
+
+[[memes]]
+id = "how-i-work-these-days"
+with = ["tanuki"]
+file = "covers/how-i-work-these-days.avif"
+page = "articles/how-i-work-these-days"
+by = "raskell"
+hero = true
+date = "2026-03-15"
+alt = "A man with the head of a tanuki, arms spread wide in front of a wall of screens"
+
+[[memes]]
+id = "archipelag-io-distributed-compute-from-mining-rigs-to-open-beta"
+file = "covers/archipelag-io-open-beta.avif"
+page = "articles/archipelag-io-distributed-compute-from-mining-rigs-to-open-beta"
+by = "raskell"
+hero = true
+date = "2026-03-13"
+alt = "A graphics card sits in a small boat on a beach at sunset and says: I could be doing more with my life"
+
+[[memes]]
+id = "how-ai-makes-bare-metal-viable-again"
+kind = "film"
+from = "Raiders of the Lost Ark"
+file = "covers/how-ai-makes-bare-metal-viable-again.avif"
+page = "articles/how-ai-makes-bare-metal-viable-again"
+by = "raskell"
+hero = true
+date = "2026-03-08"
+alt = "Indiana Jones is about to swap the golden idol, labelled with the Kubernetes logo, for a bare metal server"
+
+[[memes]]
+id = "edge-systems-are-the-new-backend"
+kind = "film"
+from = "Toy Story"
+file = "covers/edge-systems-are-the-new-backend.avif"
+page = "articles/edge-systems-are-the-new-backend"
+by = "raskell"
+hero = true
+date = "2026-02-11"
+alt = "Andy from Toy Story holds Buzz Lightyear, labelled Cloudflare, and Woody, labelled Apache HTTP Server"
+
+[[memes]]
+id = "looking-back-on-2025"
+kind = "game"
+from = "Wave Race 64"
+file = "covers/looking-back-on-2025.avif"
+page = "articles/looking-back-on-2025"
+by = "raskell"
+hero = true
+date = "2025-12-31"
+alt = "Wave Race 64 with a sign that says 2025: Anthropic, Gemini and Cloudflare jump the wave, and Copilot is behind"
+
+[[memes]]
+id = "mise-ate-my-makefile"
+kind = "game"
+from = "Kirby"
+file = "covers/mise-ate-make.avif"
+page = "articles/mise-ate-my-makefile"
+by = "raskell"
+hero = true
+date = "2025-12-14"
+alt = "A giant muscular Kirby labelled mise-en-place next to a small one inhaling GNU Make, asdf and Nix"
+
+[[memes]]
+id = "disk-space-void-linux-maintenance"
+kind = "painting"
+file = "covers/void-disk-usage.avif"
+page = "articles/disk-space-void-linux-maintenance"
+by = "raskell"
+hero = true
+date = "2024-05-01"
+alt = "A painting of women hanging fish to dry on a beach, with the Void Linux logo in the middle of the catch"
+
+[[memes]]
+id = "all-beginning-is-haskell"
+kind = "painting"
+from = "The Creation of Adam"
+with = ["haskell"]
+file = "covers/all-beginning-is-haskell.avif"
+page = "articles/all-beginning-is-haskell"
+by = "raskell"
+hero = true
+date = "2023-03-06"
+alt = "The Creation of Adam, with the Haskell logo as Adam and two computer scientists among the figures around God"
+
+[[memes]]
+id = "my-openbsd-journey-getting-it-virtualized-with-libvirt-1"
+file = "covers/openbsd-libvirt.avif"
+page = "articles/my-openbsd-journey-getting-it-virtualized-with-libvirt-1"
+by = "raskell"
+hero = true
+date = "2023-02-06"
+alt = "Puffy, the OpenBSD pufferfish, squeezed up against a tin of sardines"

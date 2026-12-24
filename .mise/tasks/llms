@@ -13,6 +13,7 @@ This writes, from content/ and data/:
                                format, licence, and sources in its front matter (the file itself is static/data/<slug>.json)
   static/reading.json          the reading log as data: every work, its status, dates, rating, and review
   static/gallery.json          the gallery as data: every photo, its image file, caption, place, month, and topics
+  static/memes.json            the meme wall as data: every meme, its image file, what it shows and says, where it is from, and its page
   static/peers.opml            the peers (data/peers.toml) as an OPML subscription list of their feeds, once content/peers.md is published
   static/bookmarks.opml        the bookmarks (data/bookmarks.toml) the same way, once content/bookmarks.md is published
   static/<lang>/llms.txt       per translation language: a short index, in that language, of the translated
@@ -685,6 +686,33 @@ if photos:
     with open("static/gallery.json", "w") as f:
         json.dump(gallery_json, f, indent=1, ensure_ascii=False)
 
+# The memes (data/memes.toml): a section in llms.txt and the wall as data, static/memes.json.
+wall = []
+if os.path.exists("data/memes.toml"):
+    for block in re.split(r"^\[\[memes\]\]\s*$", open("data/memes.toml").read(), flags=re.M)[1:]:
+        m = {k: fm_str(block, k) for k in ("id", "file", "page", "by", "date", "kind", "from", "alt")}
+        m["with"], m["hero"] = fm_list(block, "with"), bool(re.search(r"^hero = true$", block, re.M))
+        wall.append(m)
+    wall.sort(key=lambda m: m["date"], reverse=True)
+if wall:
+    lines += ["## Memes", "", "Every meme on the site, on one wall at %s/memes/ (as data: [memes.json](%s/memes.json)): what each one shows and "
+              "says, and the page it hangs on." % (BASE, BASE), ""]
+    lines += ["- [%s](%s/memes/#%s)%s: %s On %s/%s/" % (m["id"], BASE, m["id"], " (%s)" % m["from"] if m["from"] else "", m["alt"], BASE, m["page"]) for m in wall]
+    lines.append("")
+    with open("static/memes.json", "w") as f:
+        json.dump({
+            "source": BASE + "/memes/",
+            "generated": datetime.date.today().isoformat(),
+            "description": "The memes of raskell.io: made_by says whether %s made or edited one (raskell) or found it online (found); "
+                           "from names the film, game, or format it builds on, where that is known." % AUTHOR,
+            "license": "The pictures are not covered by the site's CC BY 4.0 licence (see %s/license/)." % BASE,
+            "memes": [{k: v for k, v in {
+                "id": m["id"], "page": "%s/memes/#%s" % (BASE, m["id"]), "image": "%s/%s" % (BASE, m["file"]), "alt": m["alt"],
+                "made_by": m["by"], "kind": m["kind"] or None, "from": m["from"] or None, "with": m["with"] or None,
+                "hero": m["hero"], "date": m["date"], "hangs_on": "%s/%s/" % (BASE, m["page"]),
+            }.items() if v is not None} for m in wall],
+        }, f, indent=1, ensure_ascii=False)
+
 # Peers (data/peers.toml): a section in llms.txt and static/peers.opml, once content/peers.md is published; entries
 # with draft = true stay out (both come in with --drafts).
 def parse_peers(key="peers"):
@@ -987,6 +1015,7 @@ lines += ["## For agents", "",
           "- [links.json](%s/links.json): every external link the writing cites, with the pages that cite it and whether it is a reference" % BASE,
           "- [reading.json](%s/reading.json): the reading log, with status, dates, ratings, and reviews" % BASE,
           *(["- [gallery.json](%s/gallery.json): the gallery, every photo with its image file, caption, place, month, and topics" % BASE] if photos else []),
+          *(["- [memes.json](%s/memes.json): every meme on the site, with its image file, what it shows and says, and its page" % BASE] if wall else []),
           *(["- [peers.opml](%s/peers.opml): the feeds of the peers listed at %s/peers/, as an OPML subscription list" % (BASE, BASE)] if peers else []),
           *(["- [bookmarks.opml](%s/bookmarks.opml): the feeds of the sites bookmarked at %s/bookmarks/, as an OPML subscription list" % (BASE, BASE)] if bookmarks else []),
           *(["- [radar.json](%s/radar.json): the Raskell Radar, a technology radar: every entry with its ring, who it fits, security, evidence, and moves" % BASE] if radar else []),

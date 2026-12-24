@@ -34,6 +34,7 @@ Every kind of content has exactly one source of truth.
 | Dataset | `content/data/<slug>.md` beside its file `static/data/<slug>.json` | title, date, description (under 160 chars), `tags`, `extra.file` (`"data/<slug>.json"`, a path under `static/`), `extra.licence` | `extra.licence_url`, `extra.sources = [{ title, author, publisher, year, isbn, url }]`, `extra.reads`, `extra.counts` (top-level arrays to count), `updated` when the data changes; served at `/data/<slug>/` and `/data/<slug>.json`; listed on `/data/` |
 | Work (book, novel, paper, report, article, essay, journal) | `data/reading.toml`, one `[[works]]` block | id, title, author, kind, status | dates are months, `"YYYY-MM"`; `rating` 1 to 10 (half steps allowed) when reviewed; cover via `mise run reading-covers <id>` |
 | Photo | `data/gallery.toml`, one `[[photos]]` block, beside its file under `static/` (new ones in `static/gallery/`) | id, file, width, height, alt, caption, taken, topics | `place` (a city or a region, written by hand), `page` (the page it illustrates), `work` (a work it shows), `graded = true` when the file already carries the tritone; AVIF, at most 2400 px wide, no EXIF or XMP (`tags-check` rejects a file that still has any) |
+| Meme | `data/memes.toml`, one `[[memes]]` block | id, file, page, by (raskell, found), date, alt | every meme on the site: an article hero that is one (`hero = true`, the file under `covers/`) or a `meme` in the text, which `tags-check` rejects when it is not listed; `kind` (film, tv, game, painting, web), `from`, `with`; fields at the top of the file |
 | Radar entry | `data/radar.toml`, one `[[blips]]` block | id, name, sector, ring, fits, security, topics, moves, reviewed; `take` (the opinion) is optional; evidence for rely-on and let-go | fields at the top of the file; rings rest on personal projects and public sources, never on what an employer runs; `disclosure` for a conflict of interest; at most fifteen per sector |
 | Peer | `data/peers.toml`, one `[[peers]]` block | id, name, url, kind (garden, blog, site), topics | someone with a site of their own whom I read; `note` (one line on why I read them), `feed`, `xfn` (the XFN relation; friend, acquaintance, colleague, or met also makes them `knows` in the JSON-LD), `since`, `draft`; fields at the top of the file; ask the person before the entry goes public |
 | Bookmark | `data/bookmarks.toml`, one `[[bookmarks]]` block | id, name, url, kind (garden, blog, site), topics | a site I read without knowing the people behind it; the fields of a peer except `xfn`, plus `icon` (its own icon, saved under `static/images/bookmarks/`); nobody to ask first; listed on `/bookmarks/` |
@@ -64,6 +65,7 @@ Once registered, content reaches all of these without further work, unless the t
 | Pages, section lists, topic pages, category pages, series pages | Zola | content files, taxonomies |
 | `/reading/` (shelves, covers, ratings, review links) | theme `reading.html` | `data/reading.toml`, reviews |
 | `/gallery/` (the stream, filters by topic, place, and year), the photo strip on topic pages, `/gallery.json` | theme `gallery.html` and `partials/photo_strip.html`; `mise run llms` writes the JSON file | `data/gallery.toml` |
+| `/memes/` (the wall, with filters by maker, place, source, cast, topic, and year), `/memes.json`, Memes in search and llms.txt | theme `memes.html` and `partials/garden_data.html`; `mise run llms` writes the JSON file | `data/memes.toml` |
 | `/peers/` and `/bookmarks/`, `/peers.opml` and `/bookmarks.opml`, Peers and Bookmarks in llms.txt, person nodes on the map, `knows` on the Person in the JSON-LD | theme `peers.html` and `partials/graph_data.html`; `mise run llms` writes the OPML file; `head_extra.html` | `data/peers.toml` and `data/bookmarks.toml`, once `content/peers.md` and `content/bookmarks.md` are published (entries with `draft = true` stay out) |
 | `/radar/` (the technology radar), `/radar.json`, MCP `list_radar`, `get_blip`, `radar_changes` | theme `radar.html`; `mise run llms` writes the JSON file | `data/radar.toml` |
 | The map `/map/` and `/map.json` | theme `partials/graph_data.html` (links as `[subject, object, relation]`); `mise run map-layout` after the build stores the positions in the page, so it opens settled; `mise run map-json` after that (version 2, schema in `static/map.schema.json`) | `graph_sections` (articles, notes, talks, data), topics and `broader`, series, categories, works and their authors (a node for anyone with two or more works in `data/reading.toml`, or named by a page in `extra.people`), projects, photos (to their topics, the page they illustrate, and the work they show), every in-text link between pages |
@@ -373,7 +375,7 @@ A new kind (say, podcasts or bookmarks) has to be taught to every sink. Touch po
 English is the source language and lives at `/`; Simplified Chinese (`zh`) and Korean (`ko`) live under
 `/zh/` and `/ko/`. Every page the navigation, footer, and indexes link to exists in all three languages, so a
 reader never drops back into English chrome: home, about, projects, apps, invest and the investor briefs,
-speaking, start here, search, map, ontology, lexicon, reading, gallery, brand, licence, privacy, and the articles, notes, talks, and data indexes.
+speaking, start here, search, map, ontology, lexicon, reading, gallery, memes, brand, licence, privacy, and the articles, notes, talks, and data indexes.
 Most of the writing (articles, reviews, notes, talks) is English only; translated lists show it in English
 inside the translated page, and swap in a translation where an article has one. Topics are translated:
 names, definitions, and a page per topic in every language.
@@ -486,7 +488,8 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - A meme goes in `{{ <meme src="name.jpg" alt="The picture, and every word on it" credit="Where it is from" /> }}` (theme): a
   print taped to the page, always in its own colours, without a figure number. Leave the picture as it was found, black
   bars and JPEG noise included, and never explain the joke. `text="line|line"` adds greentext under it, only when the
-  author wrote the lines. The Markdown copy carries the picture, the greentext, and the credit.
+  author wrote the lines. The Markdown copy carries the picture, the greentext, and the credit. List it in `data/memes.toml` too, so
+  that it hangs on `/memes/`.
 - A person named in `extra.people` is shown in the text at the first mention in the prose, once per page:
   `{{ <person name="C. G. Jung" /> }}`, or `{{ <person name="C. G. Jung" text="Jung" /> }}` when the sentence says less than the
   full name. It sets the portrait (or the initials) and the name, with a dotted
@@ -509,6 +512,6 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
 - This repo pushes to GitHub and Codeberg (two push URLs on `origin`).
 - Never commit `linkedin-*.md` or `x-*.md` drafts in the repo root (both are gitignored).
 - Generated files are gitignored: `static/llms*.txt`, `static/{articles,notes}/`, `static/talks/*.md`, `static/data/*.md`,
-  `static/reading.json`, `static/gallery.json`, `public/`. Committed by hand: covers in `static/covers/`, reading covers in
+  `static/reading.json`, `static/gallery.json`, `static/memes.json`, `public/`. Committed by hand: covers in `static/covers/`, reading covers in
   `static/covers/reading/`, and the smaller copies of both, of review cards, and of gallery photos in `static/small/` with
   their list `data/image-sizes.json` (`mise run image-sizes`, which the cover tasks run themselves).
