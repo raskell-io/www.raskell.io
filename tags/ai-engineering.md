@@ -38,7 +38,7 @@ AI as an engineering tool: coding agents, AI-authored code, and what programming
 
 ## Notes
 
-- [Full stack, in eight layers](https://raskell.io/notes/full-stack-in-eight-layers.md) (2026-12-24): A chart on LinkedIn stacks the AI era on top of the old web stack, eight layers high. I agree with the layers, and add my own tools to each.
+- [The AI-native full stack](https://raskell.io/notes/the-ai-native-full-stack.md) (2026-12-24): A chart on LinkedIn stacks the AI era on top of the old web stack, eight layers high. I agree with the layers, and add my own tools to each.
 - [Rattle: proofs for when models write the code](https://raskell.io/notes/rattle.md) (2026-12-19): Anthropic released Rattle, a Rust-like language whose programs are proved correct down to the x86 bytes. A bet I recognise, taken much further.
 - [What I use](https://raskell.io/notes/what-i-use.md) (2026-12-10): From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use.
 - [The job is choosing when to be deterministic](https://raskell.io/notes/the-job-is-choosing-when-to-be-deterministic.md) (2026-10-26): Prompt engineering, context engineering, harness engineering: three names in three years for one job, moving context assembly from model calls into code.

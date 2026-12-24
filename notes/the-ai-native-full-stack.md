@@ -1,6 +1,6 @@
 ---
-title: "Full stack, in eight layers"
-url: https://raskell.io/notes/full-stack-in-eight-layers/
+title: "The AI-native full stack"
+url: https://raskell.io/notes/the-ai-native-full-stack/
 author: Raffael Schneider
 date: 2026-12-24
 revisions:
@@ -10,12 +10,12 @@ description: "A chart on LinkedIn stacks the AI era on top of the old web stack,
 tags: [ai-engineering, agents, ai-platforms, developer-tooling]
 ---
 
-# Full stack, in eight layers
+# The AI-native full stack
 
 *"Full stack used to mean frontend, backend and a database. Now it has 8 layers, and half of them are AI."* That is how Khizar Amin introduces a chart that came by on LinkedIn this week. Its subtitle is the part I agree with most: *"new tools on top, same foundations below"*.
 
 <figure>
-<a href="/full-stack-in-eight-layers-chart.avif"><img src="/full-stack-in-eight-layers-chart.avif" alt="Eight floating layers with the tools I would keep and add in each, from top to bottom. 8, AI coding tools: Claude Code, Codex, Cursor, OpenCode, OpenSpec. 7, agents: MCP, LangGraph, Agent Skills, Temporal. 6, search: keyword search first, then pgvector, Elastic when it grows. 5, models: Claude, OpenAI, Gemini, DeepSeek, Kimi. 4, frontend: React, Next.js, TypeScript, Phoenix LiveView, Zola. 3, backend: Python, Node.js, Elixir, Go, Rust. 2, data: PostgreSQL, Supabase, SQLite, Oban. 1, test and ship: GitHub, Docker, mise, OpenTelemetry, Zentinel, Vela. Between layers 7 and 6 an extra layer with a dashed amber outline, checking: golden-set evaluation and a sandbox." width="1440" height="1800" loading="lazy"></a>
+<a href="/the-ai-native-full-stack-chart.avif"><img src="/the-ai-native-full-stack-chart.avif" alt="Eight floating layers with the tools I would keep and add in each, from top to bottom. 8, AI coding tools: Claude Code, Codex, Cursor, OpenCode, OpenSpec. 7, agents: MCP, LangGraph, Agent Skills, Temporal. 6, search: keyword search first, then pgvector, Elastic when it grows. 5, models: Claude, OpenAI, Gemini, DeepSeek, Kimi. 4, frontend: React, Next.js, TypeScript, Phoenix LiveView, Zola. 3, backend: Python, Node.js, Elixir, Go, Rust. 2, data: PostgreSQL, Supabase, SQLite, Oban. 1, test and ship: GitHub, Docker, mise, OpenTelemetry, Zentinel, Vela. Between layers 7 and 6 an extra layer with a dashed amber outline, checking: golden-set evaluation and a sandbox." width="1440" height="1800" loading="lazy"></a>
 <figcaption>The eight layers with my picks, redrawn after Khizar Amin's chart. White is what stays from the original, and the amber layer is the one I miss. Open the picture for the full size.</figcaption>
 </figure>
 
