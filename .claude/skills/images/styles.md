@@ -27,6 +27,7 @@ site, mark it retired rather than deleting it, so older heroes still make sense.
 | Personal, a routine, a place, nostalgia | city-pop | anime-still |
 | One sharp joke that a caption lands | meme-restaged | game-cameo |
 | A note about an aesthetic or a feeling | mood-board | risograph |
+| A picture in the text of a thing that does not exist (a device, a machine, a site) | blueprint | isometric-cutaway |
 
 ## Presets
 
@@ -163,6 +164,19 @@ been found online. No text, no logos, no real products.
 STYLE: A contemporary risograph print in the spirit of Swiss modernist design: flat geometric shapes, a strict grid,
 generous white space, visible grain and slight misregistration between colour layers, three or four inks on off-white
 paper.
+
+### blueprint: technical rendering of an imagined thing
+
+- Reference: `static/images/unbuilt/wasabi.webp`, `static/images/unbuilt/scent-device.avif`,
+  `static/images/unbuilt/scent-robot.avif`
+- Used on: Wasabi in Switzerland; The last sense to go digital
+- Suits: renderings inside a note or article, of things that have not been built. Never graphs or diagrams: those are
+  drawn on the page's paper (`AGENTS.md`, "A figure: drawing or rendering"). The caption says "imagined".
+
+STYLE: Concept art, landscape, a technical blueprint illustration on a deep navy grid background, fine pale-blue
+wireframe linework with restrained cyan and warm amber accents; living things keep their natural green. The object is
+shown whole, as an isometric cutaway or in its setting. Amber marks the one thing to notice. No text, no letters, no
+logos, no people.
 
 ## Pop culture, memes and games
 

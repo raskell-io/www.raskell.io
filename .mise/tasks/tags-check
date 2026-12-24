@@ -18,6 +18,10 @@ The topic vocabulary in data/tags.toml is the source of truth for tags. This rep
     extra.people, appear once (the card's id comes from the name), and have a credit in data/portraits.toml when
     there is a picture (an error); a name in extra.people the text does not show is a note. Dataset pages are left
     out of the note: their figure shows the people.
+  - drawn figures (static/figures/*.svg): 420 units wide, a <title> and a <desc> named in aria-labelledby with ids that
+    start with the file's name, only the classes of the theme's _figures.scss, and no colours or font sizes of their
+    own; every {{ <figure ...> }} names a file that exists and has a caption (an error). A drawing no page uses is a
+    note.
 Exit status 1 when there is an error, so CI or a pre-commit hook can use it.
   - translations of the vocabulary (data/tags.<lang>.toml) with slugs it does not define (an error),
     and topics they do not translate yet (a note).
@@ -480,6 +484,44 @@ for path in sorted(glob.glob("content/**/*.md", recursive=True)):
         for n in listed:
             if n not in shown:
                 print("%s: %s is in extra.people but not shown in the text ({{ <person name=\"%s\" /> }})" % (path, n, n))
+
+# Drawn figures name roles; the stylesheet gives them their colours, so one change reaches every drawing.
+roles = set(re.findall(r"\.(f-[a-z-]+)", open("themes/seijaku/sass/components/_figures.scss").read()))
+placed = set()
+for path in sorted(glob.glob("content/**/*.md", recursive=True)):
+    for args in re.findall(r"\{\{\s*<figure\s(.*?)/>\s*\}\}", open(path).read(), re.S):
+        src = re.search(r'\bsrc="([^"]*)"', args)
+        if not src or not src.group(1).startswith("static/") or not os.path.exists(src.group(1)):
+            print("%s: figure names no file under static/ (%s)" % (path, src.group(1) if src else "no src")); errors += 1
+        else:
+            placed.add(src.group(1))
+        if not re.search(r'\bcaption="[^"]+"', args):
+            print("%s: figure %s has no caption" % (path, src.group(1) if src else "")); errors += 1
+for path in sorted(glob.glob("static/figures/*.svg")):
+    svg, name = open(path).read(), os.path.basename(path)[:-4]
+    drawing = re.sub(r"<style>.*?</style>", "", svg, flags=re.S)
+    wrong = []
+    if not re.search(r'<svg[^>]*\bviewBox="0 0 420 [\d.]+"', svg):
+        wrong.append('viewBox is not "0 0 420 <height>"')
+    for tag, end in (("title", "t"), ("desc", "d")):
+        if not re.search(r'<%s id="%s-%s">[^<]+</%s>' % (tag, re.escape(name), end, tag), svg):
+            wrong.append('no <%s id="%s-%s">' % (tag, name, end))
+    if 'aria-labelledby="%s-t %s-d"' % (name, name) not in svg:
+        wrong.append('aria-labelledby is not "%s-t %s-d"' % (name, name))
+    own = sorted(set(re.findall(r"\s(fill|stroke|style|color|font-size|font-family)=", drawing)))
+    if own:
+        wrong.append("sets its own %s (use the classes)" % ", ".join(own))
+    unknown = sorted({c for cs in re.findall(r'\bclass="([^"]*)"', drawing) for c in cs.split()} - roles)
+    if unknown:
+        wrong.append("unknown class %s" % ", ".join(unknown))
+    if re.search(r"<script|\son\w+=", svg):
+        wrong.append("carries a script")
+    if any(i for i in re.findall(r'\sid="([^"]+)"', svg) if not i.startswith(name + "-")):
+        wrong.append("has an id that does not start with %s-" % name)
+    for w in wrong:
+        print("%s: %s" % (path, w)); errors += 1
+    if path not in placed:
+        print("%s: no page uses this drawing" % path)
 
 print("tags-check: %d defined, %d used, %d errors" % (len(vocab), len(used), errors))
 sys.exit(1 if errors else 0)

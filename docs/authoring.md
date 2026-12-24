@@ -107,7 +107,14 @@ under `[extra]`.
   reading log's `author` field. Each becomes a person node joined to the page and to their works in the log.
 - Notes to yourself can sit in an HTML comment at the top of the draft. Remove them before publishing.
 
-### 5. The picture
+### 5. Figures in the text
+
+A diagram or a chart is an SVG file in `static/figures/`, drawn on the page's own paper and placed with
+`{{ <figure src="static/figures/<name>.svg" caption="..." /> }}`. A picture of something that does not exist is a
+rendering: blueprint style, an AVIF in a plain `<figure>`, and the word "imagined" in its caption. Never put a graph on
+the blueprint background. The steps are in `AGENTS.md`, "A figure: drawing or rendering".
+
+### 6. The picture
 
 One picture, ideally 3:1 and at least 1440 px wide, with one calm corner for the badge.
 
@@ -121,7 +128,7 @@ skill has the whole procedure, including the prompt for a generated picture.
 
 The social card is not drawn by hand. It is generated from the title, the description, the date, and the cover.
 
-### 6. Read it as a reader
+### 7. Read it as a reader
 
 In the browser, in light and dark, and at phone width. Then the checks:
 
@@ -134,7 +141,7 @@ In the browser, in light and dark, and at phone width. Then the checks:
 The writing rules are in `AGENTS.md`: no em or en dashes, no contractions, no filler words, first person,
 "Archipelag.io" in full, nothing partisan or activist (ideas about institutions and governance are fine, argued as ideas).
 
-### 7. Publish
+### 8. Publish
 
 1. Delete the `draft = true` line. Do not set it to `false`.
 2. Set the date to the day of publication.
@@ -145,7 +152,7 @@ The writing rules are in `AGENTS.md`: no em or en dashes, no contractions, no fi
 After the deploy, the piece is in the article list and its feed, on the map, in search, in `llms.txt` with a
 Markdown copy, and has its social card. None of that needs a further step.
 
-### 8. Announce it
+### 9. Announce it
 
 Once the page is live: a post on X and one on LinkedIn, each written for its place. See [social.md](social.md).
 

@@ -31,6 +31,8 @@ recipes; this skill is the order of work and the judgement the commands cannot m
 | Article hero | `mise run hero <slug> <picture>` | `static/<slug>.png`, `.avif`, `static/covers/<slug>.avif`; `image`, `cover`, `hero` in the front matter |
 | Review card (book reviews) | a 1200x630 PNG the user makes, then `magick static/review-<id>.png -strip -quality 55 static/review-<id>.avif` | `static/review-<id>.png` and `.avif`, `og_image` in the review; the PNG is the social card and shows on the Start here cards, the AVIF is the review's thumbnail in post lists and its home page card (without it they fall back to the book cover) |
 | Photo in an article | `mise run photo <picture> <slug>-<what>`: 2:1, 1600 px, in the tritone, stripped | `static/<slug>-<what>.avif`, a `<figure>` in the body, and a block in `data/gallery.toml` with `graded = true` |
+| Diagram or chart | an SVG from the theme's `docs/figure-starter.svg`; recipe "A figure: drawing or rendering" in `AGENTS.md` | `static/figures/<name>.svg`, placed with the `figure` shortcode; never on a blueprint background |
+| Rendering of an imagined thing | the `blueprint` preset in [styles.md](styles.md), then `magick in.png -strip -quality 62 out.avif` | `static/images/unbuilt/<name>.avif`, a plain `<figure>` whose caption says "imagined" |
 | Gallery photo | recipe "A new photo" in `AGENTS.md` | `static/gallery/<id>.avif`, a block in `data/gallery.toml` |
 | Cover of a work | `mise run reading-covers <id>` | `static/covers/reading/` |
 | Logo, mark, portrait for others | `mise run brand-kit` | `static/brand/`, shown on `/brand/` |

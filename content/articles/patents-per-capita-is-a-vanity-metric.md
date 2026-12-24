@@ -39,50 +39,7 @@ The 2025 Global Innovation Index evaluates roughly 140 economies across 80 indic
 
 Switzerland's overall GII 2025 score is 66.0 out of 100. Its pillar profile is worth reading carefully.[^gii-pillars] The country leads the world in *creative outputs* (rank 1), is second in *knowledge and technology outputs*, sits at rank 3 on *institutions* and *market sophistication*, rank 5 on *infrastructure* and *business sophistication*, and rank 6 on *human capital and research*. WIPO frames this as a balanced ecosystem with one relative weakness. I read it as a leading-versus-lagging signal sitting right there in the table. Creative outputs are downstream of choices made years ago. Human capital and research is upstream of where the country goes next, since it captures the schools, universities, and research workforce that produce the next generation of patents and companies. The pillar most predictive of the next decade is the one Switzerland is weakest on.
 
-<svg class="chart" viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ch2t ch2d" style="width: 100%; height: auto; display: block; margin: 2.5rem auto; font-family: system-ui, sans-serif;">
-  <title id="ch2t">Switzerland's GII 2025 ranking by pillar</title>
-  <desc id="ch2d">Horizontal bar chart of Switzerland's rank in each of the seven Global Innovation Index pillars in 2025. Creative outputs rank 1, Knowledge and technology outputs rank 2, Institutions rank 3, Market sophistication rank 3, Infrastructure rank 5, Business sophistication rank 5, Human capital and research rank 6.</desc>
-  <text x="0" y="22" font-size="15" font-weight="600" fill="var(--font-color)">Switzerland GII 2025 — rank by pillar (1 is best)</text>
-  <text x="0" y="44" font-size="12" fill="var(--light-font-color)">Bar length scales with how close to rank 1; the highlighted pillar is the country's weakest.</text>
-
-  <g transform="translate(0, 70)">
-    <text x="290" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">Creative outputs</text>
-    <rect x="300" y="2" width="380" height="26" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="700" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">1</text>
-  </g>
-  <g transform="translate(0, 120)">
-    <text x="290" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">Knowledge &amp; technology outputs</text>
-    <rect x="300" y="2" width="326" height="26" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="700" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">2</text>
-  </g>
-  <g transform="translate(0, 170)">
-    <text x="290" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">Institutions</text>
-    <rect x="300" y="2" width="271" height="26" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="700" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">3</text>
-  </g>
-  <g transform="translate(0, 220)">
-    <text x="290" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">Market sophistication</text>
-    <rect x="300" y="2" width="271" height="26" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="700" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">3</text>
-  </g>
-  <g transform="translate(0, 270)">
-    <text x="290" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">Infrastructure</text>
-    <rect x="300" y="2" width="163" height="26" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="700" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">5</text>
-  </g>
-  <g transform="translate(0, 320)">
-    <text x="290" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">Business sophistication</text>
-    <rect x="300" y="2" width="163" height="26" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="700" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">5</text>
-  </g>
-  <g transform="translate(0, 370)">
-    <text x="290" y="20" text-anchor="end" font-size="13" font-weight="700" fill="var(--accent-primary)">Human capital &amp; research</text>
-    <rect x="300" y="2" width="109" height="26" rx="6" fill="var(--accent-primary)"/>
-    <text x="700" y="20" font-size="13" font-weight="700" fill="var(--accent-primary)" font-family="ui-monospace, monospace">6</text>
-  </g>
-
-  <text x="0" y="450" font-size="11" fill="var(--light-font-color)" font-style="italic">Source: WIPO Global Innovation Index 2025, Switzerland country profile.</text>
-</svg>
+{{ <figure src="static/figures/swiss-innovation-pillars.svg" caption="Switzerland in the Global Innovation Index 2025, by pillar. The longer the bar, the closer to rank 1. The highlighted pillar is the weakest. Source: WIPO, Global Innovation Index 2025, Switzerland country profile." /> }}
 
 The composite score is a weighted average of these inputs. By construction, every indicator in the index is a *trailing artifact of decisions made years or decades earlier*. A patent filed in 2024 is the legal endpoint of research that started, on average, three to seven years earlier in pharma and longer in materials science. A high-tech export reflects a manufacturing line that was capitalized at some point in the last decade. R&D-as-percentage-of-GDP is a flow, but the labs and equipment that flow funds are stocks built over twenty years.
 
@@ -104,50 +61,7 @@ The lag matters because by the time the index drops, the substrate has been erod
 
 **Patents per capita.** WIPO's *World Intellectual Property Indicators*, the agency's annual statistical report, places Switzerland *third* in resident patent applications per million population, at 1,212 (2023 data, the most recent vintage with country-level breakdowns).[^wipi2024] The Republic of Korea sits at 3,696. Japan sits at 1,839. South Korea files roughly three times as many patents per capita as Switzerland. After Switzerland the ranking continues with China at 1,079 and the United States at 824, and falls off sharply through the rest of the field.[^wipi-cross] This number does not show up prominently in the headline GII ranking, because the GII is a composite of dozens of indicators, but it is the cleanest single-axis measurement of "patents per capita" available, and Switzerland is no longer at the top of it.
 
-<svg class="chart" viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ch1t ch1d" style="width: 100%; height: auto; display: block; margin: 2.5rem auto; font-family: system-ui, sans-serif;">
-  <title id="ch1t">Patents per million population, 2023</title>
-  <desc id="ch1d">Bar chart of resident patent applications per million population. Republic of Korea 3,696, Japan 1,839, Switzerland 1,212, China 1,079, United States 824, Israel about 170, Nigeria about 2.</desc>
-  <text x="0" y="22" font-size="15" font-weight="600" fill="var(--font-color)">Patents per million population (2023)</text>
-  <text x="0" y="44" font-size="12" fill="var(--light-font-color)">Resident patent applications. Switzerland sits in a cluster with China, ahead of the US and far behind Korea.</text>
-
-  <g transform="translate(0, 70)">
-    <text x="170" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">Republic of Korea</text>
-    <rect x="180" y="2" width="470" height="28" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="660" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">3,696</text>
-  </g>
-  <g transform="translate(0, 116)">
-    <text x="170" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">Japan</text>
-    <rect x="180" y="2" width="234" height="28" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="660" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">1,839</text>
-  </g>
-  <g transform="translate(0, 162)">
-    <text x="170" y="20" text-anchor="end" font-size="13" font-weight="700" fill="var(--accent-primary)">Switzerland</text>
-    <rect x="180" y="2" width="154" height="28" rx="6" fill="var(--accent-primary)"/>
-    <text x="660" y="20" font-size="13" font-weight="700" fill="var(--accent-primary)" font-family="ui-monospace, monospace">1,212</text>
-  </g>
-  <g transform="translate(0, 208)">
-    <text x="170" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">China</text>
-    <rect x="180" y="2" width="137" height="28" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="660" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">1,079</text>
-  </g>
-  <g transform="translate(0, 254)">
-    <text x="170" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">United States</text>
-    <rect x="180" y="2" width="105" height="28" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="660" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">824</text>
-  </g>
-  <g transform="translate(0, 300)">
-    <text x="170" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">Israel</text>
-    <rect x="180" y="2" width="22" height="28" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="660" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">~170</text>
-  </g>
-  <g transform="translate(0, 346)">
-    <text x="170" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">Nigeria</text>
-    <rect x="180" y="2" width="4" height="28" rx="2" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="660" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">~2</text>
-  </g>
-
-  <text x="0" y="412" font-size="11" fill="var(--light-font-color)" font-style="italic">Sources: WIPO World Intellectual Property Indicators 2024 (top five). Israel and Nigeria from World Bank patent data, 2020–2021.</text>
-</svg>
+{{ <figure src="static/figures/patents-per-million.svg" caption="Resident patent applications per million population. Switzerland sits in a cluster with China, ahead of the US and far behind Korea. Sources: WIPO, World Intellectual Property Indicators 2024 (top five, 2023); World Bank patent data, 2020 to 2021 (Israel and Nigeria)." /> }}
 
 Per-capita framing flatters small countries, and the chart does not show what absolute output looks like. Switzerland's 1,212 per million works out to roughly 11,000 resident patent applications in 2023.[^abs] China filed around 1.64 million the same year. The United States filed about 518,000. South Korea filed roughly 288,000. In absolute terms the gap is one to two orders of magnitude.
 

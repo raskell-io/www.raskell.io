@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 162" role="img" aria-labelledby="text-by-pool-t text-by-pool-d">
+<title id="text-by-pool-t">Estimated text by pool, in trillions of tokens</title>
+<desc id="text-by-pool-d">Horizontal bar chart of rough token-stock estimates. Total public human text stock about 300 trillion, high-quality web text about 100 trillion, all books ever written about 21 trillion, and the largest fully open multilingual corpus, Common Corpus, 2.3 trillion.</desc>
+<style>
+svg:root { --ink: #111; --muted: #626260; --line: #ccc; --main: #0a7b84; --mark: #a35c00; background: #f6f5f2; font: 14px system-ui, sans-serif; }
+svg:root .f-title { font-weight: 600; } svg:root .f-note { fill: var(--muted); } svg:root .f-mark-text { fill: var(--mark); }
+svg:root :is(.f-line, .f-quiet, .f-main-line, .f-mark-line, .f-ink-line) { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+svg:root .f-quiet { stroke: var(--line); } svg:root .f-main-line { stroke: var(--main); } svg:root .f-mark-line { stroke: var(--mark); } svg:root .f-ink-line { stroke: var(--ink); }
+svg:root .f-dim { fill: var(--muted); opacity: .55; } svg:root .f-main { fill: var(--main); } svg:root .f-mark { fill: var(--mark); }
+svg:root .f-main-tint { fill: var(--main); opacity: .14; } svg:root .f-mark-tint { fill: var(--mark); opacity: .1; }
+</style>
+<text class="f-title" x="0" y="14">Trillions of tokens, estimated</text>
+<text x="0" y="49">Public human text stock</text>
+<rect class="f-main" x="207" y="34" width="166" height="20" rx="2"/>
+<text x="380.0" y="49" class="f-note">~300</text>
+<text x="0" y="81">High-quality web text</text>
+<rect class="f-main" x="207" y="66" width="55.3" height="20" rx="2"/>
+<text x="269.3" y="81" class="f-note">~100</text>
+<text x="0" y="113">All books ever written</text>
+<rect class="f-main" x="207" y="98" width="11.6" height="20" rx="2"/>
+<text x="225.6" y="113" class="f-note">~21</text>
+<text x="0" y="145" class="f-mark-text">Common Corpus (open, clean)</text>
+<rect class="f-mark" x="207" y="130" width="2.5" height="20" rx="0.75"/>
+<text x="215.5" y="145" class="f-mark-text">2.3</text>
+<path class="f-line" d="M206 28V156"/>
+</svg>

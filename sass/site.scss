@@ -72,15 +72,6 @@
 .prose { counter-reset: equation; }
 @media (max-width: 34rem) { .equation { padding-inline: 0; } .equation::after { content: none; } }
 
-// Inline SVG charts in articles were drawn against the previous theme's variable names;
-// map them onto seijaku's palette so they follow light and dark.
-svg.chart {
-  --font-color: var(--ink);
-  --light-font-color: var(--muted);
-  --accent-secondary: var(--cyan-bright);
-  --accent-primary: #d9a441;
-}
-
 // Homepage headline: "machine room." set like terminal output, in the mono face with a soft
 // phosphor glow and a block cursor that blinks (steady when motion is reduced).
 .hero-home__body h1 .hero-term {

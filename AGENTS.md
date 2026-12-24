@@ -217,6 +217,25 @@ file and one line in a page.
    `--theme dark`) writes `social-images/<chart>-<size>.png`, which is gitignored. Look at the PNG before attaching it.
 5. When a forecast comes due, change its `status`, and set `updated` on the page that shows it.
 
+### A figure: drawing or rendering
+The background says what kind of picture it is, so do not mix them.
+
+| Kind | Answers | Look | How |
+|---|---|---|---|
+| Diagram | How does it work? | the page's paper and ink | an SVG in `static/figures/`, placed with `figure` |
+| Chart | How much, or how does it change? | the same, with axes | the same; the caption names the source, or says that it is an illustration and not a measurement |
+| Rendering | What would it look like? | blueprint, the same in light and dark | an AVIF in a plain `<figure>`; the caption says "imagined" |
+
+1. Copy `themes/seijaku/docs/figure-starter.svg` to `static/figures/<name>.svg` and draw with its classes. The classes
+   and the rules are in the theme's `docs/shortcodes.md`. No colours, no font sizes: the stylesheet has them.
+2. `mark` (amber) is for the one thing the reader should notice.
+3. Put `{{ <figure src="static/figures/<name>.svg" caption="..." /> }}` on a line of its own, with no straight quotation
+   marks inside the caption. The Markdown copy links the file, with its `<desc>` as the description.
+4. `mise run tags-check` rejects a drawing with its own colours, an unknown class, or no description.
+5. Look at it in light, dark, and at phone width. A box diagram that text can draw stays a `diagram`.
+6. Renderings: the `blueprint` preset in `.claude/skills/images/styles.md`. In a long note, put them near the end, after
+   the explanation they reward.
+
 ### Type specimens
 `{{ <type_specimens data="static/data/typefaces.json" /> }}` on a line of its own sets each typeface in itself, with its
 designer, where it is used, and its licence (on `/notes/typefaces-i-build-with/`). A face is one entry in `faces`; one the site does not

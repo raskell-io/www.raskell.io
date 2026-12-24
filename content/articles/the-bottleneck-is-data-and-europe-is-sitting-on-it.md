@@ -64,35 +64,7 @@ This is where the map stops favouring the incumbents. The text that the scrapers
 
 Start with the scale of what exists on paper. One careful independent estimate puts every book ever written at roughly 21 trillion tokens and the entire body of scientific and academic literature at roughly another trillion, with around 100 million of those papers reachable only through shadow libraries and the rest behind paywalls or offline.[^educatingsilicon] Set that against the 300-trillion-token public stock from Epoch and the picture is clear. The openly available, rights-clear, clean corpus is a thin slice of what humanity has actually produced. Most of the rest is either already scraped, locked behind a paywall, or sitting in a building.
 
-<svg class="chart" viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chdt chdd" style="width: 100%; height: auto; display: block; margin: 2.5rem auto; font-family: system-ui, sans-serif;">
-  <title id="chdt">Estimated text by pool, in trillions of tokens</title>
-  <desc id="chdd">Horizontal bar chart of rough token-stock estimates. Total public human text stock about 300 trillion, high-quality web text about 100 trillion, all books ever written about 21 trillion, and the largest fully open multilingual corpus, Common Corpus, 2.3 trillion.</desc>
-  <text x="0" y="22" font-size="15" font-weight="600" fill="var(--font-color)">Where the text is (trillions of tokens, indicative)</text>
-  <text x="0" y="44" font-size="12" fill="var(--light-font-color)">The largest fully open, rights-clear corpus is a sliver of the total stock. Most of the gap is scraped, paywalled, or offline.</text>
-
-  <g transform="translate(0, 72)">
-    <text x="290" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">Public human text stock</text>
-    <rect x="300" y="2" width="380" height="26" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="688" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">~300</text>
-  </g>
-  <g transform="translate(0, 120)">
-    <text x="290" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">High-quality web text</text>
-    <rect x="300" y="2" width="127" height="26" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="435" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">~100</text>
-  </g>
-  <g transform="translate(0, 168)">
-    <text x="290" y="20" text-anchor="end" font-size="13" fill="var(--font-color)">All books ever written</text>
-    <rect x="300" y="2" width="27" height="26" rx="6" fill="var(--accent-secondary)" opacity="0.55"/>
-    <text x="335" y="20" font-size="13" font-weight="600" fill="var(--font-color)" font-family="ui-monospace, monospace">~21</text>
-  </g>
-  <g transform="translate(0, 216)">
-    <text x="290" y="20" text-anchor="end" font-size="13" font-weight="700" fill="var(--accent-primary)">Common Corpus (open, clean)</text>
-    <rect x="300" y="2" width="5" height="26" rx="3" fill="var(--accent-primary)"/>
-    <text x="313" y="20" font-size="13" font-weight="700" fill="var(--accent-primary)" font-family="ui-monospace, monospace">2.3</text>
-  </g>
-
-  <text x="0" y="320" font-size="11" fill="var(--light-font-color)" font-style="italic">Sources: total stock from Epoch AI; web and book estimates from Educating Silicon; Common Corpus from PleIAs. Definitions differ between analyses, so the bars are indicative rather than strictly comparable.</text>
-</svg>
+{{ <figure src="static/figures/text-by-pool.svg" caption="The largest fully open, rights-clear corpus is a sliver of the total stock. Most of the gap is scraped, paywalled, or offline. Sources: Epoch AI (total stock), Educating Silicon (web and books), PleIAs (Common Corpus). Definitions differ between analyses, so the bars are indicative rather than strictly comparable." /> }}
 
 Now narrow to Europe and the picture sharpens into something specific. Europe printed, archived, and catalogued continuously for five centuries, across two dozen living languages and several dead ones, in a literary and scientific culture that produced a large fraction of the world's pre-digital written record. A meaningful share of that record has been carefully digitized already. It is simply not free, and not open.
 
