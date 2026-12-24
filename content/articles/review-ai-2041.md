@@ -1,6 +1,6 @@
 +++
 title = "Scientific Fiction: Ten Futures, Few People"
-date = 2026-12-23
+date = 2026-12-24
 description = "AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why."
 
 [taxonomies]
