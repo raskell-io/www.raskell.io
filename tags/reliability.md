@@ -28,6 +28,10 @@ Failure modes, operability, and keeping systems up when the inputs and the depen
 - [Traffic Replay as a Security Primitive](https://raskell.io/articles/traffic-replay-as-a-security-primitive.md) (2026-04-27): WAF tuning is a guessing game because you cannot reproduce the traffic that triggered the rule. Deterministic replay changes that.
 - [CRDTs in Practice: What the Papers Do Not Tell You](https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you.md) (2026-04-16): The guarantees of CRDTs hold. What building Conflux taught me about the rest: clock drift, semantic conflicts, garbage, and schema change.
 
+## Notes
+
+- [Paper is air-gapped](https://raskell.io/notes/paper-is-air-gapped.md) (2026-12-24): Xerox jumped 42 percent because companies print their critical records again. It reads like a joke, and I think they have a point.
+
 ## Projects
 
 - [Aqueduct](https://github.com/raskell-io/aqueduct): A durable execution engine in Rust, built for the procedures agents write and people approve. Every step is journaled before it counts, so a run survives crashes, restarts and week…

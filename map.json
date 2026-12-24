@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-24T03:13:03+00:00",
+ "generated": "2026-12-24T03:31:53+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 816,
-  "links": 3946,
+  "nodes": 817,
+  "links": 3951,
   "kinds": {
    "article": 71,
-   "note": 127,
+   "note": 128,
    "talk": 1,
    "dataset": 2,
    "tag": 234,
@@ -24,7 +24,7 @@
    "hub": 6
   },
   "relations": {
-   "about": 2252,
+   "about": 2256,
    "broader": 351,
    "defined_in": 11,
    "first_used_in": 21,
@@ -32,7 +32,7 @@
    "in_category": 29,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 644,
+   "links_to": 645,
    "mentions": 176,
    "in_group": 35,
    "related": 8,
@@ -987,6 +987,17 @@
    "degree": 11
   },
   {
+   "id": "a:/notes/paper-is-air-gapped/",
+   "kind": "note",
+   "label": "Paper is air-gapped",
+   "url": "https://raskell.io/notes/paper-is-air-gapped/",
+   "meta": "2026-12-24",
+   "description": "Xerox jumped 42 percent because companies print their critical records again. It reads like a joke, and I think they have a point.",
+   "date": "2026-12-24",
+   "markdown": "https://raskell.io/notes/paper-is-air-gapped.md",
+   "degree": 5
+  },
+  {
    "id": "a:/notes/an-encyclopaedia-of-smells/",
    "kind": "note",
    "label": "An encyclopaedia of smells",
@@ -1006,7 +1017,7 @@
    "description": "Anna's Archive has been offline since 16 December 2026. A note to remember it, and what the record says about AI labs and shadow libraries.",
    "date": "2026-12-23",
    "markdown": "https://raskell.io/notes/the-end-of-annas-archive.md",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "a:/notes/thank-you-anthropic/",
@@ -2587,11 +2598,11 @@
    "kind": "tag",
    "label": "Applied security",
    "url": "https://raskell.io/tags/applied-security/",
-   "meta": "Domain · 10 pages",
+   "meta": "Domain · 11 pages",
    "description": "Security under production pressure: adversarial input, signal versus noise, and controls that operators can live with.",
    "topic_kind": "domain",
-   "pages": 10,
-   "degree": 26
+   "pages": 11,
+   "degree": 27
   },
   {
    "id": "t:arcanist",
@@ -2954,11 +2965,11 @@
    "kind": "tag",
    "label": "Data sovereignty",
    "url": "https://raskell.io/tags/data-sovereignty/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 5 pages",
    "description": "Control over one's own data: pods, portability, and the right to choose the software and the agent that reads it; the personal counterpart of national sovereignty.",
    "topic_kind": "concept",
-   "pages": 4,
-   "degree": 11
+   "pages": 5,
+   "degree": 12
   },
   {
    "id": "t:decentralisation",
@@ -4363,11 +4374,11 @@
    "kind": "tag",
    "label": "Reliability",
    "url": "https://raskell.io/tags/reliability/",
-   "meta": "Domain · 5 pages",
+   "meta": "Domain · 6 pages",
    "description": "Failure modes, operability, and keeping systems up when the inputs and the dependencies misbehave.",
    "topic_kind": "domain",
-   "pages": 5,
-   "degree": 15
+   "pages": 6,
+   "degree": 16
   },
   {
    "id": "t:religion",
@@ -4408,11 +4419,11 @@
    "kind": "tag",
    "label": "Risk",
    "url": "https://raskell.io/tags/risk/",
-   "meta": "Concept · 12 pages",
+   "meta": "Concept · 13 pages",
    "description": "Uncertainty, fragility, and systems that fail in ways nobody planned for, from markets to theme parks to production.",
    "topic_kind": "concept",
-   "pages": 12,
-   "degree": 29
+   "pages": 13,
+   "degree": 30
   },
   {
    "id": "t:robotics",
@@ -10364,6 +10375,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/paper-is-air-gapped/",
+   "target": "t:applied-security",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/own-identity-human-sponsor/",
    "target": "t:applied-security",
    "rel": "about"
@@ -11307,6 +11323,11 @@
    "source": "t:data-fusion",
    "target": "t:enterprise-architecture",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/paper-is-air-gapped/",
+   "target": "t:data-sovereignty",
+   "rel": "about"
   },
   {
    "source": "a:/notes/own-the-source-rent-the-sinks/",
@@ -15349,6 +15370,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/paper-is-air-gapped/",
+   "target": "t:reliability",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/your-agents-are-a-cluster/",
    "target": "t:reliability",
    "rel": "about"
@@ -15512,6 +15538,11 @@
    "source": "t:rewrite-threshold",
    "target": "t:economics",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/paper-is-air-gapped/",
+   "target": "t:risk",
+   "rel": "about"
   },
   {
    "source": "a:/notes/people-who-shaped-how-i-think/",
@@ -18906,6 +18937,11 @@
   {
    "source": "a:/notes/the-ai-native-full-stack/",
    "target": "a:/articles/mise-ate-my-makefile/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/paper-is-air-gapped/",
+   "target": "a:/notes/the-end-of-annas-archive/",
    "rel": "links_to"
   },
   {

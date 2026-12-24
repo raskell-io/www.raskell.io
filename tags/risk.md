@@ -34,6 +34,7 @@ Uncertainty, fragility, and systems that fail in ways nobody planned for, from m
 
 ## Notes
 
+- [Paper is air-gapped](https://raskell.io/notes/paper-is-air-gapped.md) (2026-12-24): Xerox jumped 42 percent because companies print their critical records again. It reads like a joke, and I think they have a point.
 - [People who shaped how I think](https://raskell.io/notes/people-who-shaped-how-i-think.md) (2026-12-11): With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others.
 - [The perfect employee has nothing to lose](https://raskell.io/notes/the-perfect-employee-has-nothing-to-lose.md) (2026-11-21): Taleb says firms hire employees because employees have a reputation to protect. An AI agent has none, so its owner carries all of it.
 - [Rationality is avoidance of ruin](https://raskell.io/notes/rationality-is-avoidance-of-ruin.md) (2026-11-21): One hundred people at a casino are not one person a hundred times. For agents, it means reversible actions can run free and irreversible ones need a gate.

@@ -70,6 +70,48 @@
 </description>
       </item>
       <item>
+          <title>Paper is air-gapped</title>
+          <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/paper-is-air-gapped/</link>
+          <guid>https://raskell.io/notes/paper-is-air-gapped/</guid>
+          <description xml:base="https://raskell.io/notes/paper-is-air-gapped/">&lt;p&gt;A meme came by on X yesterday:&lt;/p&gt;
+&lt;figure class=&quot;meme&quot;&gt;
+&lt;div class=&quot;meme__print&quot;&gt;
+&lt;img src=&quot;https://raskell.io/paper-is-air-gapped-meme.jpg&quot; alt=&quot;A meme. The text above the picture says: BREAKING: Xerox stock soars +42% as companies print critical records to guard against cyberattacks. Below it, a man with long white hair and dark armour looks down, unimpressed, at a sheet of parchment in his hands.&quot; width=&quot;600&quot; height=&quot;708&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Found on X, maker unknown. The still is from HBO’s &lt;em&gt;House of the Dragon&lt;/em&gt;.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;I laughed, and then I looked it up. It is true, more or less. On Monday 21 December Xerox &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.techzine.com/news/devices/146788/xerox-stock-soars-on-interest-in-print-as-a-cyber-backup/&quot;&gt;closed 42.7 percent higher&lt;/a&gt;, after a newspaper report that some companies are building paper archives again, because they fear attacks carried out with AI. The rest of the story is less heroic. The share closed at $1.07, and about 47 percent of the freely tradable shares were sold short, so part of the jump may be investors buying back in a hurry. Nobody has shown the new orders yet.&lt;/p&gt;
+&lt;p&gt;I still think the people at the printer have a point.&lt;/p&gt;
+&lt;h2 id=&quot;binder&quot;&gt;A binder in a factory&lt;/h2&gt;
+&lt;p&gt;Keeping a copy off the grid is nothing new. It has been common practice for as long as there have been computers, and before computers it was simply called keeping records. What is funny is to arrive back there in 2026, with models that can read a whole archive in an afternoon.&lt;/p&gt;
+&lt;p&gt;The best case I know is Norsk Hydro, the Norwegian aluminium company. On 19 March 2019 ransomware took down its network, and the first warning at the main entrance &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.havtil.no/en/explore-technical-subjects2/technical-competence/features/2023/ransomware-taught-key-lessons/&quot;&gt;had to be written by hand&lt;/a&gt;, &lt;em&gt;“because nobody could access a printer anymore.”&lt;/em&gt; At the plant in Lichtervelde, in Belgium, a sales manager had never quite trusted the IT system. Every Monday morning he printed out all the orders and put them in a ring binder. &lt;em&gt;“He became a hero, because the factory was more or less unaffected by the attack and could operate as normal”&lt;/em&gt;, Hydro’s head of communication says. Elsewhere in the company, people were emptying wastepaper baskets in search of customer data that somebody might have printed.&lt;/p&gt;
+&lt;p&gt;In 2025 the British cyber security agency, the NCSC, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.rapid7.com/blog/post/it-pen-paper-and-preparedness-what-the-uks-latest-cyber-guidance-really-means/&quot;&gt;asked companies&lt;/a&gt; to keep their emergency plans offline or in print. A plan for the day the network is gone does not help much if it is stored on the network.&lt;/p&gt;
+&lt;h2 id=&quot;print&quot;&gt;What I would print&lt;/h2&gt;
+&lt;p&gt;Paper cannot be encrypted by somebody on another continent. It needs no password, no update, and no supplier who still exists in ten years. It can also burn, get wet, and be read by anyone who opens the drawer, and nobody can search it. So I would not print everything. I would print what I need on the first day without a computer:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Print&lt;/th&gt;&lt;th&gt;Why&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Who to call: staff, customers, suppliers, the bank, the insurance&lt;/td&gt;&lt;td&gt;The address book is on the phone that no longer signs in&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Open orders and unpaid invoices, once a week&lt;/td&gt;&lt;td&gt;This is the ring binder. It keeps the work going, and the money coming in&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;The recovery plan&lt;/td&gt;&lt;td&gt;It has to be readable when nothing else is&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Recovery codes and the key to the backups, in a safe&lt;/td&gt;&lt;td&gt;An encrypted backup without its key is noise&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Everything else belongs on a disk that is unplugged after the copy. Paper is a poor place for a database. &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://hackaday.com/2024/09/12/back-up-your-data-on-paper-with-lots-of-qr-codes/&quot;&gt;qr-backup&lt;/a&gt;, a small tool that prints files as pages of QR codes, stores about 3 KB on a page, and up to 130 KB if you print more densely. For a key that is plenty. &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/cyphar/paperback&quot;&gt;Paperback&lt;/a&gt; goes one step further: it prints the backup encrypted and splits the key over several sheets, which you give to different people.&lt;/p&gt;
+&lt;h2 id=&quot;back&quot;&gt;The way back&lt;/h2&gt;
+&lt;p&gt;Printing is the easy half. One day somebody has to get the page back into a computer, and that is where I see a gap. A large company has a machine in the corridor that swallows a stack of paper and returns a searchable file. A carpenter with four employees has a phone.&lt;/p&gt;
+&lt;p&gt;The phone is almost enough. It has a good camera, and reading text from a photo is close to solved. What is missing is the routine around it: an app that prints the right five pages every Monday, puts a code on each so that it knows what it is looking at, and reads them back in when you hold the camera over them. Nobody at the carpenter’s should have to know the word air gap.&lt;/p&gt;
+&lt;p&gt;I have been thinking about the same problem from another side. I would like to build a small device that photographs the pages of a physical book and turns them into text. &lt;a href=&quot;https://raskell.io/notes/the-end-of-annas-archive/&quot;&gt;Anna’s Archive is gone&lt;/a&gt;, and the books on my own shelf are still there. A page is a page, whether it comes from a novel or from a ring binder, and most of the machine would be the same. If I build it, I will write down how.&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Techzine, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.techzine.com/news/devices/146788/xerox-stock-soars-on-interest-in-print-as-a-cyber-backup/&quot;&gt;Xerox stock soars on interest in print as a cyber backup&lt;/a&gt;, December 2026.&lt;/li&gt;
+&lt;li&gt;Havtil, the Norwegian Ocean Industry Authority, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.havtil.no/en/explore-technical-subjects2/technical-competence/features/2023/ransomware-taught-key-lessons/&quot;&gt;Ransomware taught key lessons&lt;/a&gt;, 2023, on the attack on Norsk Hydro.&lt;/li&gt;
+&lt;li&gt;Rapid7, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.rapid7.com/blog/post/it-pen-paper-and-preparedness-what-the-uks-latest-cyber-guidance-really-means/&quot;&gt;Pen, Paper, and Preparedness&lt;/a&gt;, on the NCSC’s letter to companies, October 2025.&lt;/li&gt;
+&lt;li&gt;Hackaday, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://hackaday.com/2024/09/12/back-up-your-data-on-paper-with-lots-of-qr-codes/&quot;&gt;Back Up Your Data On Paper With Lots Of QR Codes&lt;/a&gt;, September 2024.&lt;/li&gt;
+&lt;li&gt;Aleksa Sarai, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/cyphar/paperback&quot;&gt;paperback&lt;/a&gt;, encrypted paper backups with a key split over several sheets.&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      </item>
+      <item>
           <title>The AI-native full stack</title>
           <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
           <author>Unknown</author>

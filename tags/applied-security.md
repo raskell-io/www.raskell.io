@@ -33,6 +33,7 @@ Security under production pressure: adversarial input, signal versus noise, and 
 
 ## Notes
 
+- [Paper is air-gapped](https://raskell.io/notes/paper-is-air-gapped.md) (2026-12-24): Xerox jumped 42 percent because companies print their critical records again. It reads like a joke, and I think they have a point.
 - [Own identity, human sponsor](https://raskell.io/notes/own-identity-human-sponsor.md) (2026-10-26): An agent that can act needs its own identity and a named human who answers for it, the way a contractor has a manager. The rule on its own.
 - [The warehouse knows the network](https://raskell.io/notes/the-warehouse-knows-the-network.md) (2026-10-25): The warehouse needs runtime truth as well: every service, domain and endpoint, the API registry, and the public documentation of the stack it runs.
 - [Agents are their own principals](https://raskell.io/notes/agents-are-their-own-principals.md) (2026-10-25): On-behalf-of is already outdated. An agent needs its own identity, entitlements, budget and audit trail, like an employee, plus a human sponsor.
