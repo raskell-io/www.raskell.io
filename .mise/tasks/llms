@@ -247,6 +247,12 @@ def figure_shortcodes(body):
     # {{ people_timeline(data="static/data/x.json") }} on a line of its own: the figure needs the HTML page, so
     # the copy says so and points to the data file it is drawn from.
     def one(m):
+        if m.group(1) == "figure":
+            # A drawn figure is an SVG file: the copy links it, with its <desc> as the words for what it shows.
+            src = re.search(r'src\s*=\s*"static/([^"]+)"', m.group(2)).group(1)
+            cap = re.search(r'caption\s*=\s*"([^"]*)"', m.group(2))
+            desc = re.search(r"<desc[^>]*>(.*?)</desc>", open("static/" + src).read(), re.S)
+            return "![%s](%s/%s)" % (desc.group(1).strip() if desc else "", BASE, src) + ("\n\n*%s*" % cap.group(1) if cap else "")
         data = re.search(r'data\s*=\s*"static/([^"]+)"', m.group(2))
         if m.group(1) == "cover_chart" and data and os.path.exists("static/" + data.group(1)):
             # A cover chart is its entries: the copy carries them as the table the page shows under the covers.
