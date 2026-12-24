@@ -32,6 +32,7 @@ Making a complex system readable from above: what the measure captures, what it 
 
 ## Notes
 
+- [What a recipe leaves out](https://raskell.io/notes/what-a-recipe-leaves-out.md) (2026-12-24): Programmers explain programs with recipes. I think recipes need more of what engineers write down, and engineers could learn something from cooks.
 - [The charts AI Twitter ranks itself with](https://raskell.io/notes/the-charts-ai-twitter-ranks-itself-with.md) (2026-12-12): Aura charts and tier lists put the AI scene on invented scales. Why they travel, what they really measure, and what benchmarks share with them.
 - [Own the source, rent the sinks](https://raskell.io/notes/own-the-source-rent-the-sinks.md) (2026-12-11): My second brain has a private side and a public one. Six planes, from where context is born to where it echoes, and why vetted beats rendered.
 - [In vivo, not in vitro](https://raskell.io/notes/in-vivo-not-in-vitro.md) (2026-11-07): An open question: can intelligence be measured anywhere but in performance? My hunch is that it shows only when an agent acts.

@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-24T05:29:40+00:00",
+ "generated": "2026-12-24T05:37:50+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 821,
-  "links": 3984,
+  "nodes": 822,
+  "links": 3989,
   "kinds": {
    "article": 71,
-   "note": 131,
+   "note": 132,
    "talk": 1,
    "dataset": 2,
    "tag": 235,
@@ -24,7 +24,7 @@
    "hub": 6
   },
   "relations": {
-   "about": 2272,
+   "about": 2277,
    "broader": 353,
    "defined_in": 11,
    "first_used_in": 21,
@@ -952,6 +952,17 @@
    "minutes": 1,
    "markdown": "https://raskell.io/articles/hello-and-outlook.md",
    "degree": 4
+  },
+  {
+   "id": "a:/notes/what-a-recipe-leaves-out/",
+   "kind": "note",
+   "label": "What a recipe leaves out",
+   "url": "https://raskell.io/notes/what-a-recipe-leaves-out/",
+   "meta": "2026-12-24",
+   "description": "Programmers explain programs with recipes. I think recipes need more of what engineers write down, and engineers could learn something from cooks.",
+   "date": "2026-12-24",
+   "markdown": "https://raskell.io/notes/what-a-recipe-leaves-out.md",
+   "degree": 5
   },
   {
    "id": "a:/notes/the-oldest-archive/",
@@ -3342,11 +3353,11 @@
    "kind": "tag",
    "label": "Food and drink",
    "url": "https://raskell.io/tags/food/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 3 pages",
    "description": "What people cook, eat, and drink, and what a dish carries with it: ingredients and technique, the place it comes from, and the rooms in which it is served.",
    "topic_kind": "concept",
-   "pages": 2,
-   "degree": 4
+   "pages": 3,
+   "degree": 5
   },
   {
    "id": "t:forecasting",
@@ -3784,11 +3795,11 @@
    "kind": "tag",
    "label": "Legibility",
    "url": "https://raskell.io/tags/legibility/",
-   "meta": "Concept · 8 pages",
+   "meta": "Concept · 9 pages",
    "description": "Making a complex system readable from above: what the measure captures, what it erases, and what breaks when the map replaces the territory.",
    "topic_kind": "concept",
-   "pages": 8,
-   "degree": 16
+   "pages": 9,
+   "degree": 17
   },
   {
    "id": "t:legibility-ladder",
@@ -4062,11 +4073,11 @@
    "kind": "tag",
    "label": "Observability",
    "url": "https://raskell.io/tags/observability/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 7 pages",
    "description": "Seeing what a running system does: traces, metering, glass-box infrastructure, and what not to log.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 14
+   "pages": 7,
+   "degree": 15
   },
   {
    "id": "t:olfaction",
@@ -4374,11 +4385,11 @@
    "kind": "tag",
    "label": "Provenance",
    "url": "https://raskell.io/tags/provenance/",
-   "meta": "Concept · 9 pages",
+   "meta": "Concept · 10 pages",
    "description": "Where something came from and who vouches for it: signed media, rights-clear training data, and artifacts that carry their own history.",
    "topic_kind": "concept",
-   "pages": 9,
-   "degree": 18
+   "pages": 10,
+   "degree": 19
   },
   {
    "id": "t:psychology",
@@ -4718,11 +4729,11 @@
    "kind": "tag",
    "label": "Tacit knowledge",
    "url": "https://raskell.io/tags/tacit-knowledge/",
-   "meta": "Concept · 2 pages",
+   "meta": "Concept · 3 pages",
    "description": "What a skilled person knows and cannot fully put into words, after Michael Polanyi: the judgement and the feel behind a craft, how they are passed on, and what is lost when only the instructions are written down.",
    "topic_kind": "concept",
-   "pages": 2,
-   "degree": 4
+   "pages": 3,
+   "degree": 5
   },
   {
    "id": "t:tea",
@@ -12554,6 +12565,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/what-a-recipe-leaves-out/",
+   "target": "t:food",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/wasabi-in-switzerland/",
    "target": "t:food",
    "rel": "about"
@@ -14009,6 +14025,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/what-a-recipe-leaves-out/",
+   "target": "t:legibility",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-charts-ai-twitter-ranks-itself-with/",
    "target": "t:legibility",
    "rel": "about"
@@ -14642,6 +14663,11 @@
    "source": "t:nvidia",
    "target": "t:gpus",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/what-a-recipe-leaves-out/",
+   "target": "t:observability",
+   "rel": "about"
   },
   {
    "source": "a:/articles/the-behavioural-turn/",
@@ -15362,6 +15388,11 @@
    "source": "t:programming-languages",
    "target": "t:linguistics",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/what-a-recipe-leaves-out/",
+   "target": "t:provenance",
+   "rel": "about"
   },
   {
    "source": "a:/notes/own-the-source-rent-the-sinks/",
@@ -16357,6 +16388,11 @@
    "source": "t:synthetic-biology",
    "target": "t:life-sciences",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/what-a-recipe-leaves-out/",
+   "target": "t:tacit-knowledge",
+   "rel": "about"
   },
   {
    "source": "a:/articles/it-intelligence/",

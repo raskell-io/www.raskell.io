@@ -5,8 +5,76 @@
     <link rel="self" type="application/atom+xml" href="https://raskell.io/tags/food/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://raskell.io"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-12-22T00:00:00+00:00</updated>
+    <updated>2026-12-24T00:00:00+00:00</updated>
     <id>https://raskell.io/tags/food/atom.xml</id>
+    <entry xml:lang="en">
+        <title>What a recipe leaves out</title>
+        <published>2026-12-24T00:00:00+00:00</published>
+        <updated>2026-12-24T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/what-a-recipe-leaves-out/"/>
+        <id>https://raskell.io/notes/what-a-recipe-leaves-out/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/what-a-recipe-leaves-out/">&lt;p&gt;Recipes are how we explain programs to people who do not program. The ingredients are the input, the steps are the code, the dish is the output. I have heard it many times, and I have always felt that the comparison only went one way. Programming borrowed the recipe, and home cooking got little back.&lt;/p&gt;
+&lt;p&gt;A coworker helped me to sharpen the idea. He cooks for his family, and at the moment he is into baking sourdough bread. One of my aunts says similar things, and she comes from the professional side: she worked for a long time as a pastry chef in high-end kitchens, mostly in Austria. She is retired now, and still cooks and bakes.&lt;/p&gt;
+&lt;p&gt;The usual recipe is a list of ingredients and a list of steps. As a specification, that is thin. It leaves out most of what decides whether the dish works.&lt;/p&gt;
+&lt;h2 id=&quot;add&quot;&gt;What I would add&lt;/h2&gt;
+&lt;p&gt;Take one line that could be in any cookbook: &lt;em&gt;“Put the steak in a hot pan and fry until brown.”&lt;/em&gt;&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;What is missing&lt;/th&gt;&lt;th&gt;The question it leaves open&lt;/th&gt;&lt;th&gt;What the recipe could say&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;The material&lt;/td&gt;&lt;td&gt;Which cut, how thick, from where, how old, in what state?&lt;/td&gt;&lt;td&gt;Sirloin, 3 cm, patted dry, one hour out of the fridge&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;The surroundings&lt;/td&gt;&lt;td&gt;Where was this cooked, and in what air?&lt;/td&gt;&lt;td&gt;A kitchen in Basel, 260 m above the sea, 21 °C&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;The physical condition&lt;/td&gt;&lt;td&gt;How hot is hot?&lt;/td&gt;&lt;td&gt;A drop of water skitters across the pan instead of boiling away&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;The reaction&lt;/td&gt;&lt;td&gt;What is supposed to happen?&lt;/td&gt;&lt;td&gt;Maillard browning, which gets going at about 140 °C&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;The result&lt;/td&gt;&lt;td&gt;What should it taste like?&lt;/td&gt;&lt;td&gt;Roasted and savoury, a salty crust, no bitterness&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;The rows depend on each other, and that is what I like about them. Once the reaction has a name, the rest of the step explains itself. Browning needs a surface well above 100 °C, and a wet surface stays near 100 °C until its water has boiled off. So &lt;em&gt;“pat it dry”&lt;/em&gt; stops being a ritual and becomes a condition. If the steak comes out grey, you know where to look.&lt;/p&gt;
+&lt;p&gt;The drop of water is a measurement too. It skitters because it floats on its own steam, which starts at a pan temperature of roughly 193 °C. It is called the Leidenfrost effect, and it needs no thermometer.&lt;/p&gt;
+&lt;h2 id=&quot;kitchen&quot;&gt;The kitchen is an input&lt;/h2&gt;
+&lt;p&gt;Air pressure sounds like pedantry until you cook on a mountain. Water boils at 100 °C at sea level and at about 95 °C at 1,500 metres, so everything simmered there takes longer. Drier air also pulls moisture out of food faster. A recipe that says “boil for ten minutes” was written somewhere, and it rarely says where.&lt;/p&gt;
+&lt;p&gt;Bakers already deal with this. They aim for a dough temperature, and the water is whatever gets them there. With sourdough, the starter goes into the sum as well:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  4 × target dough    300 °F  (4 × 75)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;− flour                68&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;− room                 68&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;− starter              71&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;− mixer friction       26&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;= water                67 °F  (19 °C)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On a colder day the same bread needs warmer water. The recipe does not give the water temperature. It gives the target and the way to calculate it, and it works in a kitchen the author has never seen.&lt;/p&gt;
+&lt;h2 id=&quot;factories&quot;&gt;Where engineering did reach the food&lt;/h2&gt;
+&lt;p&gt;I wanted to write that engineering never managed to inform cooking. That is not true. It informed the factories.&lt;/p&gt;
+&lt;p&gt;Industrial batch production has a standard for recipes, ISA-88, and it keeps four kinds apart. A general recipe describes the product without naming a site or equipment. A site recipe adapts it to a place, a master recipe to the equipment, and a control recipe makes one single batch. That is my complaint about the missing kitchen, answered in 1995, for chemical plants among others.&lt;/p&gt;
+&lt;p&gt;Food safety took the same route. HACCP, the system behind much of today’s food production, came out of the work of Pillsbury, NASA, and the US Army on food for astronauts. It borrowed from the way engineers looked for points of failure in weapons and spacecraft.&lt;/p&gt;
+&lt;p&gt;Some of it reached cooks. &lt;em&gt;Modernist Cuisine&lt;/em&gt; prints what its authors call &lt;em&gt;“parametric recipes”&lt;/em&gt;: tables of ratios, with suggested variables, in place of one fixed list. Cooklang lets you write a recipe as plain text that software can read.&lt;/p&gt;
+&lt;p&gt;The recipe most of us find online is still ingredients and steps. The vocabulary that websites use to describe recipes to search engines, schema.org, has fields for cooking time, method, cuisine, and yield. It has none for the state of an ingredient, the temperature of a pan, or the way the dish should taste.&lt;/p&gt;
+&lt;h2 id=&quot;engineers&quot;&gt;What engineers could learn&lt;/h2&gt;
+&lt;p&gt;It goes the other way as well.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Wait for a condition, not for a time.&lt;/strong&gt; &lt;em&gt;“Until golden”&lt;/em&gt; is a better instruction than &lt;em&gt;“eight minutes”&lt;/em&gt;, because it survives a different stove. Software is full of eight minutes: a script that sleeps for thirty seconds and hopes the database is up. A readiness check is the cook’s version.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Taste while you cook.&lt;/strong&gt; A cook checks at every step, when the dish can still be saved. Many teams look closely only at the end, when it is served.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Know your ingredients.&lt;/strong&gt; A tomato in August and one in February have the same name, and a cook treats them differently. We tend to trust the name and the version number, and look at the data only after something breaks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Say how it should taste.&lt;/strong&gt; Our specifications say what a system must do and rarely what it should be like to use. A cook would start there.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;precision&quot;&gt;Precision is not enough&lt;/h2&gt;
+&lt;p&gt;There is a good argument against all this. In &lt;em&gt;The Craftsman&lt;/em&gt;, Richard Sennett compares several ways of writing down the same kind of chicken dish. The exact one, all verbs and correct anatomy, is of little use to anyone who cannot already do it. He calls this &lt;em&gt;“dead denotation”&lt;/em&gt;, and he finds it in software manuals too.&lt;/p&gt;
+&lt;p&gt;I agree with him, and it is why I would not replace &lt;em&gt;“until it smells of hazelnuts”&lt;/em&gt; with a number. I would write both. The number lets you repeat the dish and find the mistake. The smell tells you, at the stove, that you are there. And a weeknight soup needs neither.&lt;/p&gt;
+&lt;p&gt;I plan to put a few recipes of my own on this site. They will have to say where they were cooked, what the ingredients were like, what should be happening in the pan, and how it should taste.&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Maillard_reaction&quot;&gt;Maillard reaction&lt;/a&gt; and &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Leidenfrost_effect&quot;&gt;Leidenfrost effect&lt;/a&gt;, Wikipedia, for the two temperatures.&lt;/li&gt;
+&lt;li&gt;Colorado State University Extension, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://extension.colostate.edu/resource/high-elevation-food-preparation/&quot;&gt;High elevation food preparation&lt;/a&gt;, for boiling points and dry air.&lt;/li&gt;
+&lt;li&gt;King Arthur Baking, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.kingarthurbaking.com/pro/reference/dough-temperature&quot;&gt;Dough temperature&lt;/a&gt;, for the formula and the example, which it gives for any dough with a preferment.&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/ISA-88&quot;&gt;ISA-88&lt;/a&gt;, Wikipedia, and US patent &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://patents.google.com/patent/US6834370B1/en&quot;&gt;6,834,370&lt;/a&gt;, which quotes the standard’s definitions of the four recipes.&lt;/li&gt;
+&lt;li&gt;NASA Spinoff, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://spinoff.nasa.gov/node/11346&quot;&gt;on HACCP and the Apollo programme&lt;/a&gt;, and &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Hazard_analysis_and_critical_control_points&quot;&gt;HACCP&lt;/a&gt;, Wikipedia.&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;Modernist Cuisine&lt;/em&gt;, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://modernistcuisine.com/mc/inside-the-lab-with-the-modernist-cuisine-kitchen-team-trials-and-variables&quot;&gt;Inside the lab: trials and variables&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://cooklang.org/docs/spec/&quot;&gt;Cooklang specification&lt;/a&gt; and &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://schema.org/Recipe&quot;&gt;schema.org Recipe&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Richard Sennett, &lt;em&gt;The Craftsman&lt;/em&gt; (2008), chapter 6, “Expressive Instructions”.&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>Wasabi in Switzerland</title>
         <published>2026-12-22T00:00:00+00:00</published>

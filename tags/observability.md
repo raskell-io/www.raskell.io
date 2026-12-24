@@ -33,6 +33,7 @@ Seeing what a running system does: traces, metering, glass-box infrastructure, a
 
 ## Notes
 
+- [What a recipe leaves out](https://raskell.io/notes/what-a-recipe-leaves-out.md) (2026-12-24): Programmers explain programs with recipes. I think recipes need more of what engineers write down, and engineers could learn something from cooks.
 - [Design-time risk, with a threshold](https://raskell.io/notes/design-time-risk-with-a-threshold.md) (2026-10-25): Agents propose a change, other agents score its risk at design time, and the score decides: self-approve below a threshold, escalate to an architect above it.
 - [Agents are their own principals](https://raskell.io/notes/agents-are-their-own-principals.md) (2026-10-25): On-behalf-of is already outdated. An agent needs its own identity, entitlements, budget and audit trail, like an employee, plus a human sponsor.
 
