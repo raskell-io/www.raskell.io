@@ -23,6 +23,7 @@
     { key: "project", label: T("Projects"), test: function (i) { return i.k === "project"; } },
     { key: "radar", label: T("Radar"), test: function (i) { return i.k === "radar"; } },
     { key: "photo", label: T("Photos"), test: function (i) { return i.k === "photo"; } },
+    { key: "meme", label: T("Memes"), test: function (i) { return i.k === "meme"; } },
     { key: "topic", label: T("Topics"), test: function (i) { return i.k === "topic"; } },
     { key: "link", label: T("Links"), test: function (i) { return i.k === "link"; } }
   ];

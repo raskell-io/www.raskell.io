@@ -1,6 +1,7 @@
 // Image overlay for anything marked data-lightbox="<image url>" (article covers, book covers): opens the image
 // in a native <dialog>, with a zoom toggle, drag to pan when zoomed, and Escape, the close button or a click on
-// the backdrop to close. data-lightbox-alt carries the description. Labels come from window.SEIJAKU_I18N.
+// the backdrop to close. data-lightbox-alt carries the description; data-lightbox-detail="<id>" names an element
+// (usually hidden) whose content is shown under the image. Labels come from window.SEIJAKU_I18N.
 (function () {
   // Captioned photos in prose (<figure><img><figcaption>) get an expand button in their top right corner;
   // the button and the photo itself both open the overlay.
@@ -26,7 +27,7 @@
   var L = window.SEIJAKU_I18N || {};
   var t = function (s) { return L[s] || s; };
 
-  var dlg = null, img, zoomBtn, stage, opener = null;
+  var dlg = null, img, zoomBtn, stage, detail, opener = null;
 
   function build() {
     dlg = document.createElement("dialog");
@@ -38,10 +39,12 @@
       '<button type="button" class="lightbox__btn" data-act="close" aria-label="' + t("Close") + '">' +
       '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>' +
       "</div>" +
-      '<div class="lightbox__stage"><img alt="" decoding="async"></div>';
+      '<div class="lightbox__stage"><img alt="" decoding="async"></div>' +
+      '<div class="lightbox__detail" hidden></div>';
     document.body.appendChild(dlg);
     img = dlg.querySelector("img");
     stage = dlg.querySelector(".lightbox__stage");
+    detail = dlg.querySelector(".lightbox__detail");
     zoomBtn = dlg.querySelector('[data-act="zoom"]');
     dlg.querySelector('[data-act="close"]').addEventListener("click", function () { dlg.close(); });
     zoomBtn.addEventListener("click", function () { setZoom(!dlg.classList.contains("is-zoomed")); });
@@ -107,6 +110,11 @@
     opener = el;
     img.src = el.getAttribute("data-lightbox");
     img.alt = el.getAttribute("data-lightbox-alt") || "";
+    var from = el.getAttribute("data-lightbox-detail");
+    from = from && document.getElementById(from);
+    detail.innerHTML = from ? from.innerHTML : "";
+    detail.hidden = !from;
+    dlg.classList.toggle("lightbox--detail", !!from);
     setZoom(false);
     document.documentElement.classList.add("has-lightbox");
     dlg.showModal();
