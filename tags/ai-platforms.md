@@ -32,6 +32,7 @@ The shared foundation an organisation builds AI on: model gateways, agent runtim
 
 ## Notes
 
+- [Full stack, in eight layers](https://raskell.io/notes/full-stack-in-eight-layers.md) (2026-12-24): A chart on LinkedIn stacks the AI era on top of the old web stack, eight layers high. I agree with the layers, and add my own tools to each.
 - [Twelve roles, three teams](https://raskell.io/notes/twelve-roles-three-teams.md) (2026-12-18): A Gartner chart folds twelve software roles into three teams for the agentic age. What merges with what, and the one role left without an arrow.
 - [The job is choosing when to be deterministic](https://raskell.io/notes/the-job-is-choosing-when-to-be-deterministic.md) (2026-10-26): Prompt engineering, context engineering, harness engineering: three names in three years for one job, moving context assembly from model calls into code.
 - [The agent factory](https://raskell.io/notes/the-agent-factory.md) (2026-10-25): Coding agents on short-lived microVMs, orchestrated like a remote team and working in the same tickets and pull requests as employees. The new work style.

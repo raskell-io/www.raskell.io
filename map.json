@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-24T02:51:30+00:00",
+ "generated": "2026-12-24T03:10:41+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 815,
-  "links": 3935,
+  "nodes": 816,
+  "links": 3946,
   "kinds": {
    "article": 71,
-   "note": 126,
+   "note": 127,
    "talk": 1,
    "dataset": 2,
    "tag": 234,
@@ -24,7 +24,7 @@
    "hub": 6
   },
   "relations": {
-   "about": 2248,
+   "about": 2252,
    "broader": 351,
    "defined_in": 11,
    "first_used_in": 21,
@@ -32,8 +32,8 @@
    "in_category": 29,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 638,
-   "mentions": 175,
+   "links_to": 644,
+   "mentions": 176,
    "in_group": 35,
    "related": 8,
    "names": 70,
@@ -296,7 +296,7 @@
    "date": "2026-11-19",
    "minutes": 15,
    "markdown": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix.md",
-   "degree": 21
+   "degree": 22
   },
   {
    "id": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
@@ -309,7 +309,7 @@
    "updated": "2026-12-01",
    "minutes": 20,
    "markdown": "https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal.md",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "a:/articles/almost-irrelevant/",
@@ -496,7 +496,7 @@
    "date": "2026-10-26",
    "minutes": 23,
    "markdown": "https://raskell.io/articles/a-blueprint-for-the-static-web.md",
-   "degree": 26
+   "degree": 27
   },
   {
    "id": "a:/articles/learning-to-play/",
@@ -630,7 +630,7 @@
    "date": "2026-06-17",
    "minutes": 14,
    "markdown": "https://raskell.io/articles/retrieval-is-a-tool-not-a-layer.md",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "a:/articles/context-is-the-product/",
@@ -860,7 +860,7 @@
    "updated": "2026-03-08",
    "minutes": 24,
    "markdown": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again.md",
-   "degree": 19
+   "degree": 20
   },
   {
    "id": "a:/articles/edge-systems-are-the-new-backend/",
@@ -899,7 +899,7 @@
    "updated": "2026-03-09",
    "minutes": 10,
    "markdown": "https://raskell.io/articles/mise-ate-my-makefile.md",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "a:/articles/disk-space-void-linux-maintenance/",
@@ -974,6 +974,17 @@
    "date": "2026-12-24",
    "markdown": "https://raskell.io/notes/the-end-of-childhood.md",
    "degree": 14
+  },
+  {
+   "id": "a:/notes/full-stack-in-eight-layers/",
+   "kind": "note",
+   "label": "Full stack, in eight layers",
+   "url": "https://raskell.io/notes/full-stack-in-eight-layers/",
+   "meta": "2026-12-24",
+   "description": "A chart on LinkedIn stacks the AI era on top of the old web stack, eight layers high. I agree with the layers, and add my own tools to each.",
+   "date": "2026-12-24",
+   "markdown": "https://raskell.io/notes/full-stack-in-eight-layers.md",
+   "degree": 11
   },
   {
    "id": "a:/notes/an-encyclopaedia-of-smells/",
@@ -2499,11 +2510,11 @@
    "kind": "tag",
    "label": "Agents",
    "url": "https://raskell.io/tags/agents/",
-   "meta": "Concept · 57 pages",
+   "meta": "Concept · 58 pages",
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
-   "pages": 57,
-   "degree": 83
+   "pages": 58,
+   "degree": 84
   },
   {
    "id": "t:ai-alignment",
@@ -2521,11 +2532,11 @@
    "kind": "tag",
    "label": "AI-assisted engineering",
    "url": "https://raskell.io/tags/ai-engineering/",
-   "meta": "Domain · 23 pages",
+   "meta": "Domain · 24 pages",
    "description": "AI as an engineering tool: coding agents, AI-authored code, and what programming becomes when models write most of it.",
    "topic_kind": "domain",
-   "pages": 23,
-   "degree": 38
+   "pages": 24,
+   "degree": 39
   },
   {
    "id": "t:ai-for-ops",
@@ -2543,11 +2554,11 @@
    "kind": "tag",
    "label": "AI platforms",
    "url": "https://raskell.io/tags/ai-platforms/",
-   "meta": "Domain · 15 pages",
+   "meta": "Domain · 16 pages",
    "description": "The shared foundation an organisation builds AI on: model gateways, agent runtimes, governance, observability, and the operating model around them.",
    "topic_kind": "domain",
-   "pages": 15,
-   "degree": 19
+   "pages": 16,
+   "degree": 20
   },
   {
    "id": "t:anthropic",
@@ -3020,11 +3031,11 @@
    "kind": "tag",
    "label": "Developer tooling",
    "url": "https://raskell.io/tags/developer-tooling/",
-   "meta": "Concept · 10 pages",
+   "meta": "Concept · 11 pages",
    "description": "Package managers, build tools, CLIs, and the daily toolchain an engineer actually touches.",
    "topic_kind": "concept",
-   "pages": 10,
-   "degree": 26
+   "pages": 11,
+   "degree": 27
   },
   {
    "id": "t:digital-garden",
@@ -5074,7 +5085,7 @@
    "description": "Security-first reverse proxy built to guard the free web. Rust on Cloudflare's Pingora, explicit configuration over hidden defaults, and WAF, auth and other policy in isolated agen…",
    "slug": "zentinel",
    "status": "stable",
-   "degree": 27
+   "degree": 28
   },
   {
    "id": "p:hx",
@@ -9758,6 +9769,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/full-stack-in-eight-layers/",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/worlds-that-talk-back/",
    "target": "t:agents",
    "rel": "about"
@@ -10068,6 +10084,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/full-stack-in-eight-layers/",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/rattle/",
    "target": "t:ai-engineering",
    "rel": "about"
@@ -10190,6 +10211,11 @@
   {
    "source": "a:/articles/notes-from-rsac-2026/",
    "target": "t:ai-for-ops",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/full-stack-in-eight-layers/",
+   "target": "t:ai-platforms",
    "rel": "about"
   },
   {
@@ -11521,6 +11547,11 @@
    "source": "t:determinism",
    "target": "t:philosophy",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/full-stack-in-eight-layers/",
+   "target": "t:developer-tooling",
+   "rel": "about"
   },
   {
    "source": "a:/notes/what-i-use/",
@@ -18848,6 +18879,36 @@
    "rel": "links_to"
   },
   {
+   "source": "a:/notes/full-stack-in-eight-layers/",
+   "target": "a:/articles/the-solo-stack-elixir-and-phoenix/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/full-stack-in-eight-layers/",
+   "target": "a:/articles/the-enterprise-stack-nextjs-go-and-temporal/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/full-stack-in-eight-layers/",
+   "target": "a:/articles/a-blueprint-for-the-static-web/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/full-stack-in-eight-layers/",
+   "target": "a:/articles/retrieval-is-a-tool-not-a-layer/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/full-stack-in-eight-layers/",
+   "target": "a:/articles/how-ai-makes-bare-metal-viable-again/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/full-stack-in-eight-layers/",
+   "target": "a:/articles/mise-ate-my-makefile/",
+   "rel": "links_to"
+  },
+  {
    "source": "a:/notes/an-encyclopaedia-of-smells/",
    "target": "a:/notes/the-last-sense-to-go-digital/",
    "rel": "links_to"
@@ -20699,6 +20760,11 @@
   },
   {
    "source": "a:/articles/all-beginning-is-haskell/",
+   "target": "p:zentinel",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/notes/full-stack-in-eight-layers/",
    "target": "p:zentinel",
    "rel": "mentions"
   },

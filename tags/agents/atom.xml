@@ -8,6 +8,44 @@
     <updated>2026-12-24T00:00:00+00:00</updated>
     <id>https://raskell.io/tags/agents/atom.xml</id>
     <entry xml:lang="en">
+        <title>Full stack, in eight layers</title>
+        <published>2026-12-24T00:00:00+00:00</published>
+        <updated>2026-12-24T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/full-stack-in-eight-layers/"/>
+        <id>https://raskell.io/notes/full-stack-in-eight-layers/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/full-stack-in-eight-layers/">&lt;p&gt;&lt;em&gt;“Full stack used to mean frontend, backend and a database. Now it has 8 layers, and half of them are AI.”&lt;/em&gt; That is how Khizar Amin introduces a chart that came by on LinkedIn this week. Its subtitle is the part I agree with most: &lt;em&gt;“new tools on top, same foundations below”&lt;/em&gt;.&lt;/p&gt;
+&lt;figure&gt;
+&lt;a href=&quot;/full-stack-in-eight-layers-chart.avif&quot;&gt;&lt;img src=&quot;/full-stack-in-eight-layers-chart.avif&quot; alt=&quot;Eight floating layers with the tools I would keep and add in each, from top to bottom. 8, AI coding tools: Claude Code, Codex, Cursor, OpenCode, OpenSpec. 7, agents: MCP, LangGraph, Agent Skills, Temporal. 6, search: keyword search first, then pgvector, Elastic when it grows. 5, models: Claude, OpenAI, Gemini, DeepSeek, Kimi. 4, frontend: React, Next.js, TypeScript, Phoenix LiveView, Zola. 3, backend: Python, Node.js, Elixir, Go, Rust. 2, data: PostgreSQL, Supabase, SQLite, Oban. 1, test and ship: GitHub, Docker, mise, OpenTelemetry, Zentinel, Vela. Between layers 7 and 6 an extra layer with a dashed amber outline, checking: golden-set evaluation and a sandbox.&quot; width=&quot;1440&quot; height=&quot;1800&quot; loading=&quot;lazy&quot;&gt;&lt;/a&gt;
+&lt;figcaption&gt;The eight layers with my picks, redrawn after Khizar Amin&#39;s chart. White is what stays from the original, and the amber layer is the one I miss. Open the picture for the full size.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The layers are right, and so are many of the tools. Which ones you pick is a matter of taste and of what you are building. I would keep the ones most people know and add my own:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Layer&lt;/th&gt;&lt;th&gt;On the chart&lt;/th&gt;&lt;th&gt;What I would keep and add&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;8. AI coding tools&lt;/td&gt;&lt;td&gt;Claude Code, Codex, Cursor, Copilot, Replit&lt;/td&gt;&lt;td&gt;Claude Code, Codex and Cursor stay. I add OpenCode, and OpenSpec for writing down what the agent should build&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;7. Agents and automation&lt;/td&gt;&lt;td&gt;MCP, LangGraph, CrewAI, n8n, Zapier&lt;/td&gt;&lt;td&gt;MCP and LangGraph stay. I add Agent Skills, and Temporal for &lt;a href=&quot;https://raskell.io/articles/the-enterprise-stack-nextjs-go-and-temporal/&quot;&gt;everything that has to wait&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;6. RAG and search&lt;/td&gt;&lt;td&gt;LlamaIndex, LangChain, Qdrant, Milvus, Elastic&lt;/td&gt;&lt;td&gt;Plain keyword search first, as &lt;a href=&quot;https://raskell.io/articles/retrieval-is-a-tool-not-a-layer/&quot;&gt;a tool the agent calls&lt;/a&gt;, then pgvector in the database that is already there. Elastic stays for when it grows&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;5. LLMs&lt;/td&gt;&lt;td&gt;Claude, OpenAI, Gemini, Llama, Mistral&lt;/td&gt;&lt;td&gt;Claude, OpenAI and Gemini stay. I add two with open weights, DeepSeek and Kimi&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;4. Frontend&lt;/td&gt;&lt;td&gt;React, Next.js, Astro, Tailwind, TypeScript&lt;/td&gt;&lt;td&gt;React, Next.js and TypeScript stay, for many teams. I add &lt;a href=&quot;https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/&quot;&gt;Phoenix LiveView&lt;/a&gt; for when I build alone, and &lt;a href=&quot;https://raskell.io/articles/a-blueprint-for-the-static-web/&quot;&gt;Zola&lt;/a&gt; when static files are enough&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3. Backend and APIs&lt;/td&gt;&lt;td&gt;Node.js, Express, Python, FastAPI, Swagger&lt;/td&gt;&lt;td&gt;Python and Node.js stay. I add Elixir for when I build alone, Go for many teams, and Rust for the heavy parts&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2. Data&lt;/td&gt;&lt;td&gt;PostgreSQL, MongoDB, Redis, Prisma, Supabase&lt;/td&gt;&lt;td&gt;PostgreSQL stays, and so does Supabase, which is built on it. SQLite goes further than people expect. Oban keeps the job queue in the same database, so there is no Redis&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1. Test and ship&lt;/td&gt;&lt;td&gt;Jest, Docker, GitHub, Nginx, Vercel&lt;/td&gt;&lt;td&gt;GitHub and Docker stay. I add &lt;a href=&quot;https://raskell.io/articles/mise-ate-my-makefile/&quot;&gt;mise&lt;/a&gt;, OpenTelemetry, and two of my own: Zentinel in front and &lt;a href=&quot;https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/&quot;&gt;Vela&lt;/a&gt; to deploy&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;More than half of my additions are on my &lt;a href=&quot;https://raskell.io/radar/&quot;&gt;technology radar&lt;/a&gt;, with the reasons and what each one asks you to trust.&lt;/p&gt;
+&lt;p&gt;One thing I miss on the chart is a place for checking. Jest tells you whether the code does what the test says. It does not tell you whether an agent’s answer was any good, or what the agent was allowed to touch while it worked. I would put evaluation against a golden set and a proper sandbox next to layer 7, before adding another framework there.&lt;/p&gt;
+&lt;p&gt;And nobody needs all eight. This site gets by with a static generator, a repository, and two coding agents.&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Khizar Amin, post on LinkedIn with the chart &lt;em&gt;“Full stack now has 8 layers. The AI-era stack: new tools on top, same foundations below”&lt;/em&gt;, December 2026.&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
         <title>Worlds That Talk Back</title>
         <published>2026-12-21T00:00:00+00:00</published>
         <updated>2026-12-21T00:00:00+00:00</updated>
