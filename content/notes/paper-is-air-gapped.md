@@ -4,7 +4,7 @@ date = 2026-12-24
 description = "Xerox jumped 42 percent because companies print their critical records again. It reads like a joke, and I think they have a point."
 
 [taxonomies]
-tags = ["applied-security", "reliability", "data-sovereignty", "risk"]
+tags = ["applied-security", "reliability", "data-sovereignty", "risk", "external-memory"]
 
 [extra]
 author = "Raffael"
@@ -41,7 +41,7 @@ Paper cannot be encrypted by somebody on another continent. It needs no password
 | The recovery plan | It has to be readable when nothing else is |
 | Recovery codes and the key to the backups, in a safe | An encrypted backup without its key is noise |
 
-Everything else belongs on a disk that is unplugged after the copy. Paper is a poor place for a database. [qr-backup](https://hackaday.com/2024/09/12/back-up-your-data-on-paper-with-lots-of-qr-codes/), a small tool that prints files as pages of QR codes, stores about 3 KB on a page, and up to 130 KB if you print more densely. For a key that is plenty. [Paperback](https://github.com/cyphar/paperback) goes one step further: it prints the backup encrypted and splits the key over several sheets, which you give to different people.
+Everything else belongs on a disk that is unplugged after the copy. Paper is a poor place for a database. [qr-backup](https://hackaday.com/2024/09/12/back-up-your-data-on-paper-with-lots-of-qr-codes/), a small tool that prints files as pages of QR codes, stores about 3 KB on a page, and up to 130 KB if you print more densely. For a key that is plenty. [Paperback](https://github.com/cyphar/paperback) goes one step further: it prints the backup encrypted and splits the key over several sheets, which you give to different people. And if paper does not last long enough for you, there is [an older archive](@/notes/the-oldest-archive.md).
 
 ## The way back {#back}
 
