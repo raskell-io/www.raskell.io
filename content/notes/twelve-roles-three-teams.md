@@ -1,6 +1,7 @@
 +++
 title = "Twelve roles, three teams"
 date = 2026-12-18
+updated = 2026-12-24
 description = "A Gartner chart folds twelve software roles into three teams for the agentic age. What merges with what, and the one role left without an arrow."
 
 [taxonomies]
@@ -12,6 +13,10 @@ author = "Raffael"
 [[extra.revisions]]
 date = 2026-12-18
 note = "Written after the chart came by on LinkedIn."
+
+[[extra.revisions]]
+date = 2026-12-24
+note = "Added my own version of the chart, with an arrow for the scrum master."
 +++
 
 A chart by ENDGAME, a consultancy that builds agentic organisations, came by on LinkedIn this week. It credits Gartner, under
@@ -46,6 +51,14 @@ problem, which is closer to what I do than the word suggests.
 
 The one box without an arrow is the scrum master, the purest coordination role in the list. In a team of four, that work does
 not vanish; it moves into everyone's job and into the platform.
+
+So I drew the chart again, with the arrow that was missing, and with what the agent does and what the person still decides in
+each new role. Those lines are my reading, not Gartner's.
+
+<figure>
+<a href="/twelve-roles-three-teams-chart.avif"><img src="/twelve-roles-three-teams-chart.avif" alt="A chart in three columns: twelve roles of today, the six roles they become, and three teams. Each new role has a small pixel-art scene of a person deciding while a white robot works. Product engineer: the agent writes the product, you decide what is worth building. Experience design: the agent draws and tests, you decide what feels right. AI requirements analyst: the agent drafts the spec, you decide what needs solving. Forward-deployed engineer: the agent builds the prototype, you decide what works on site. AI agent ops: the agent runs the routine, you decide what agents may touch. AI engineer: the agent trains and tunes, you decide when it is good enough. From the scrum master at the bottom, a bold amber arrow runs into all three teams." width="1440" height="1800" loading="lazy"></a>
+<figcaption>Twelve roles, three teams, redrawn after ENDGAME's chart. The amber arrows are the scrum master's work, moving into every team. Open the picture for the full size.</figcaption>
+</figure>
 
 ## References
 
