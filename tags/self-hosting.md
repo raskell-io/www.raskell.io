@@ -27,7 +27,7 @@ Running your own infrastructure, from a single bare-metal box to community-opera
 
 ## Notes
 
-- [A book scanner for my own shelf](https://raskell.io/notes/a-book-scanner-for-my-own-shelf.md) (2026-12-24): My AI agents have not read the books on my shelf. How I would scan them at home, and give the text to agents that run on my own hardware.
+- [A book scanner for my own shelf](https://raskell.io/notes/a-book-scanner-for-my-own-shelf.md) (2026-12-24): I buy my books on paper, and my AI agents cannot read them. How I would scan them at home and add them to my second brain as context.
 - [The agent factory](https://raskell.io/notes/the-agent-factory.md) (2026-10-25): Coding agents on short-lived microVMs, orchestrated like a remote team and working in the same tickets and pull requests as employees. The new work style.
 
 ## Projects

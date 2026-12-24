@@ -14,8 +14,9 @@
           <author>Unknown</author>
           <link>https://raskell.io/notes/a-book-scanner-for-my-own-shelf/</link>
           <guid>https://raskell.io/notes/a-book-scanner-for-my-own-shelf/</guid>
-          <description xml:base="https://raskell.io/notes/a-book-scanner-for-my-own-shelf/">&lt;p&gt;My AI agents can read my notes, my code, and this site. They cannot read the books on my shelf. A model may know a famous book from its training, but not reliably, and it does not know which edition I own.&lt;/p&gt;
-&lt;p&gt;I would like to scan my books and give the text to my agents as context, so that they can help me think and work with it. The agents should preferably run on my own hardware. It is the opposite direction of &lt;a href=&quot;https://raskell.io/notes/paper-is-air-gapped/&quot;&gt;Paper is air-gapped&lt;/a&gt;, where I wrote about printing things out.&lt;/p&gt;
+          <description xml:base="https://raskell.io/notes/a-book-scanner-for-my-own-shelf/">&lt;p&gt;I always buy books as hard copies. I prefer reading a physical book to reading an e-book on a reader, or even worse, a PDF on a tablet. And I do not only read them. I think about what they say, I quote them, and I look things up in them again.&lt;/p&gt;
+&lt;p&gt;Much of that thinking now happens together with AI agents, in my &lt;a href=&quot;https://raskell.io/notes/own-the-source-rent-the-sinks/&quot;&gt;second brain and this digital garden&lt;/a&gt;. The agents can read my notes, but not the books the notes are about. I own the text, only on paper. A model may know a famous book from its training, but not reliably, and it does not know which edition I have.&lt;/p&gt;
+&lt;p&gt;So I would like to keep buying and reading paper, and scan the books so that my agents have them as context too. The agents should preferably run on my own hardware. It is the opposite direction of &lt;a href=&quot;https://raskell.io/notes/paper-is-air-gapped/&quot;&gt;Paper is air-gapped&lt;/a&gt;, where I wrote about printing things out.&lt;/p&gt;
 &lt;p&gt;I have not built any of this. It is the design I would start with.&lt;/p&gt;
 &lt;h2 id=&quot;agents&quot;&gt;What the agents would do with it&lt;/h2&gt;
 &lt;ul&gt;
@@ -24,7 +25,7 @@
 &lt;li&gt;&lt;strong&gt;Check me.&lt;/strong&gt; When I write that a book says something, the agent looks up whether it does.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Bring up what I forgot.&lt;/strong&gt; While I work on a design or an article, it points to a chapter I read years ago.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;I would still read the books myself. The agent helps me find and connect what is in them.&lt;/p&gt;
+&lt;p&gt;The reading stays with me and the paper book. The agent helps me find and connect what is in it.&lt;/p&gt;
 &lt;h2 id=&quot;flatbed&quot;&gt;Why not a flatbed&lt;/h2&gt;
 &lt;p&gt;On a flatbed scanner you press the book flat, face down, and lift it again for every page. That is slow and hard on the spine, and the text near the fold comes out curved and dark. You can also cut off the spine and feed the pages through a document scanner, which works well but destroys the book.&lt;/p&gt;
 &lt;p&gt;The &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.diybookscanner.org/&quot;&gt;DIY Book Scanner&lt;/a&gt; community, started by Daniel Reetz, has a design that leaves the book intact.&lt;/p&gt;

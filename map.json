@@ -2,12 +2,12 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-24T04:41:48+00:00",
+ "generated": "2026-12-24T04:44:05+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
   "nodes": 820,
-  "links": 3979,
+  "links": 3980,
   "kinds": {
    "article": 71,
    "note": 131,
@@ -32,7 +32,7 @@
    "in_category": 31,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 657,
+   "links_to": 658,
    "mentions": 176,
    "in_group": 35,
    "related": 8,
@@ -1036,10 +1036,10 @@
    "label": "A book scanner for my own shelf",
    "url": "https://raskell.io/notes/a-book-scanner-for-my-own-shelf/",
    "meta": "2026-12-24",
-   "description": "My AI agents have not read the books on my shelf. How I would scan them at home, and give the text to agents that run on my own hardware.",
+   "description": "I buy my books on paper, and my AI agents cannot read them. How I would scan them at home and add them to my second brain as context.",
    "date": "2026-12-24",
    "markdown": "https://raskell.io/notes/a-book-scanner-for-my-own-shelf.md",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "a:/notes/the-end-of-annas-archive/",
@@ -1340,7 +1340,7 @@
    "date": "2026-12-11",
    "updated": "2026-12-12",
    "markdown": "https://raskell.io/notes/own-the-source-rent-the-sinks.md",
-   "degree": 19
+   "degree": 20
   },
   {
    "id": "a:/notes/language-as-a-lens/",
@@ -19120,6 +19120,11 @@
   {
    "source": "a:/notes/a-book-scanner-for-my-own-shelf/",
    "target": "a:/notes/paper-is-air-gapped/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/a-book-scanner-for-my-own-shelf/",
+   "target": "a:/notes/own-the-source-rent-the-sinks/",
    "rel": "links_to"
   },
   {
