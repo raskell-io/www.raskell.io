@@ -2,18 +2,18 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-24T05:25:05+00:00",
+ "generated": "2026-12-24T05:29:40+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 820,
-  "links": 3980,
+  "nodes": 821,
+  "links": 3984,
   "kinds": {
    "article": 71,
    "note": 131,
    "talk": 1,
    "dataset": 2,
-   "tag": 234,
+   "tag": 235,
    "series": 2,
    "category": 3,
    "project": 32,
@@ -24,8 +24,8 @@
    "hub": 6
   },
   "relations": {
-   "about": 2270,
-   "broader": 351,
+   "about": 2272,
+   "broader": 353,
    "defined_in": 11,
    "first_used_in": 21,
    "part_of": 15,
@@ -410,7 +410,7 @@
    "updated": "2026-12-12",
    "minutes": 43,
    "markdown": "https://raskell.io/articles/it-intelligence.md",
-   "degree": 28
+   "degree": 29
   },
   {
    "id": "a:/articles/the-original-data-company/",
@@ -434,7 +434,7 @@
    "date": "2026-10-31",
    "minutes": 43,
    "markdown": "https://raskell.io/articles/the-river-and-the-canal.md",
-   "degree": 44
+   "degree": 45
   },
   {
    "id": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
@@ -3340,7 +3340,7 @@
   {
    "id": "t:food",
    "kind": "tag",
-   "label": "Food",
+   "label": "Food and drink",
    "url": "https://raskell.io/tags/food/",
    "meta": "Concept · 2 pages",
    "description": "What people cook, eat, and drink, and what a dish carries with it: ingredients and technique, the place it comes from, and the rooms in which it is served.",
@@ -3722,7 +3722,7 @@
    "description": "The practice of keeping what one learns so that it can be found, linked, and used again: second brains, knowledge graphs, and how notes turn into understanding.",
    "topic_kind": "concept",
    "pages": 14,
-   "degree": 24
+   "degree": 25
   },
   {
    "id": "t:kubernetes",
@@ -4245,7 +4245,7 @@
    "description": "Questions about knowledge, mind, morality, and belief, from how science knows things to the novels that argue with God.",
    "topic_kind": "domain",
    "pages": 7,
-   "degree": 49
+   "degree": 50
   },
   {
    "id": "t:philosophy-of-science",
@@ -4712,6 +4712,17 @@
    "topic_kind": "domain",
    "pages": 4,
    "degree": 11
+  },
+  {
+   "id": "t:tacit-knowledge",
+   "kind": "tag",
+   "label": "Tacit knowledge",
+   "url": "https://raskell.io/tags/tacit-knowledge/",
+   "meta": "Concept · 2 pages",
+   "description": "What a skilled person knows and cannot fully put into words, after Michael Polanyi: the judgement and the feel behind a craft, how they are passed on, and what is lost when only the instructions are written down.",
+   "topic_kind": "concept",
+   "pages": 2,
+   "degree": 4
   },
   {
    "id": "t:tea",
@@ -16345,6 +16356,26 @@
   {
    "source": "t:synthetic-biology",
    "target": "t:life-sciences",
+   "rel": "broader"
+  },
+  {
+   "source": "a:/articles/it-intelligence/",
+   "target": "t:tacit-knowledge",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/the-river-and-the-canal/",
+   "target": "t:tacit-knowledge",
+   "rel": "about"
+  },
+  {
+   "source": "t:tacit-knowledge",
+   "target": "t:knowledge-management",
+   "rel": "broader"
+  },
+  {
+   "source": "t:tacit-knowledge",
+   "target": "t:philosophy",
    "rel": "broader"
   },
   {

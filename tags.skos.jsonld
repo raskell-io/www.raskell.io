@@ -4276,7 +4276,7 @@
    "@type": "skos:Concept",
    "skos:prefLabel": [
     {
-     "@value": "Food",
+     "@value": "Food and drink",
      "@language": "en"
     },
     {
@@ -4284,7 +4284,7 @@
      "@language": "zh-Hans"
     },
     {
-     "@value": "음식",
+     "@value": "음식과 음료",
      "@language": "ko"
     }
    ],
@@ -6103,6 +6103,9 @@
     },
     {
      "@id": "https://raskell.io/tags/it-intelligence/"
+    },
+    {
+     "@id": "https://raskell.io/tags/tacit-knowledge/"
     },
     {
      "@id": "https://raskell.io/tags/technology-radar/"
@@ -8428,6 +8431,9 @@
      "@id": "https://raskell.io/tags/semiotics/"
     },
     {
+     "@id": "https://raskell.io/tags/tacit-knowledge/"
+    },
+    {
      "@id": "https://raskell.io/tags/theology/"
     },
     {
@@ -10524,6 +10530,50 @@
    "skos:broader": [
     {
      "@id": "https://raskell.io/tags/life-sciences/"
+    }
+   ]
+  },
+  {
+   "@id": "https://raskell.io/tags/tacit-knowledge/",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Tacit knowledge",
+     "@language": "en"
+    },
+    {
+     "@value": "默会知识",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "암묵지",
+     "@language": "ko"
+    }
+   ],
+   "skos:notation": "tacit-knowledge",
+   "skos:inScheme": {
+    "@id": "https://raskell.io/tags/"
+   },
+   "skos:definition": [
+    {
+     "@value": "What a skilled person knows and cannot fully put into words, after Michael Polanyi: the judgement and the feel behind a craft, how they are passed on, and what is lost when only the instructions are written down.",
+     "@language": "en"
+    },
+    {
+     "@value": "熟练的人知道却无法完全说出来的东西，语出迈克尔·波兰尼：一门手艺背后的判断与手感，它们如何传授，以及只写下步骤时会失去什么。",
+     "@language": "zh-Hans"
+    },
+    {
+     "@value": "숙련된 사람이 알고 있지만 말로 다 옮길 수 없는 것입니다. 마이클 폴라니에게서 온 개념입니다. 기술 뒤에 있는 판단과 감각, 그것이 전해지는 방식, 그리고 절차만 적어 둘 때 잃는 것을 다룹니다.",
+     "@language": "ko"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "https://raskell.io/tags/knowledge-management/"
+    },
+    {
+     "@id": "https://raskell.io/tags/philosophy/"
     }
    ]
   },

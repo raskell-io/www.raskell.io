@@ -1,5 +1,5 @@
 ---
-title: "Food"
+title: "Food and drink"
 kind: topic
 topic_kind: concept
 url: https://raskell.io/tags/food/
@@ -10,7 +10,7 @@ source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
 
-# Food
+# Food and drink
 
 What people cook, eat, and drink, and what a dish carries with it: ingredients and technique, the place it comes from, and the rooms in which it is served.
 

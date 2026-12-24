@@ -5,7 +5,7 @@ author: Raffael Schneider
 date: 2026-11-04
 updated: 2026-12-12
 description: "Business intelligence tells a company how it sells. Nothing tells it how its IT fits together. Why I started building an Enterprise Context Platform."
-tags: [enterprise-architecture, it-intelligence, enterprise-context-platform, legibility, artifact-over-trust, democratisation, oss, future-of-work]
+tags: [enterprise-architecture, it-intelligence, enterprise-context-platform, legibility, tacit-knowledge, artifact-over-trust, democratisation, oss, future-of-work]
 ---
 
 # IT Intelligence: The Missing Data Layer of Enterprise IT

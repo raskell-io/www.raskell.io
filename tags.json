@@ -1,6 +1,6 @@
 {
  "source": "https://raskell.io/tags/",
- "generated": "2026-12-24T05:25:05+00:00",
+ "generated": "2026-12-24T05:29:40+00:00",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "description": "The topic vocabulary of raskell.io: each topic with its kind, definition, broader and narrower topics, and how many pages, projects, and works are filed under it. A topic that is a term carries `term`: its origin (coined here, sharpened here, or adopted), who named it, other names, its first use on the site, and the page that explains it. The terms alone, with their history, are listed at https://raskell.io/lexicon/. The same as SKOS: https://raskell.io/tags.skos.jsonld",
  "topics": [
@@ -1810,7 +1810,7 @@
   {
    "slug": "food",
    "id": "t:food",
-   "name": "Food",
+   "name": "Food and drink",
    "kind": "concept",
    "description": "What people cook, eat, and drink, and what a dish carries with it: ingredients and technique, the place it comes from, and the rooms in which it is served.",
    "url": "https://raskell.io/tags/food/",
@@ -2595,6 +2595,7 @@
     "enterprise-context-warehouse",
     "external-memory",
     "it-intelligence",
+    "tacit-knowledge",
     "technology-radar"
    ],
    "filed": {
@@ -3602,6 +3603,7 @@
     "political-philosophy",
     "religion",
     "semiotics",
+    "tacit-knowledge",
     "theology",
     "transhumanism",
     "utopias"
@@ -4515,6 +4517,23 @@
     "project": 2,
     "work": 3,
     "radar": 1
+   }
+  },
+  {
+   "slug": "tacit-knowledge",
+   "id": "t:tacit-knowledge",
+   "name": "Tacit knowledge",
+   "kind": "concept",
+   "description": "What a skilled person knows and cannot fully put into words, after Michael Polanyi: the judgement and the feel behind a craft, how they are passed on, and what is lost when only the instructions are written down.",
+   "url": "https://raskell.io/tags/tacit-knowledge/",
+   "markdown": "https://raskell.io/tags/tacit-knowledge.md",
+   "broader": [
+    "knowledge-management",
+    "philosophy"
+   ],
+   "narrower": [],
+   "filed": {
+    "article": 2
    }
   },
   {

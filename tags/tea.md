@@ -15,7 +15,7 @@ The drink brewed from the leaves of Camellia sinensis, and the culture around it
 
 ## Broader topics
 
-- [Food](https://raskell.io/tags/food.md): What people cook, eat, and drink, and what a dish carries with it: ingredients and technique, the place it comes from, and the rooms in which it is served.
+- [Food and drink](https://raskell.io/tags/food.md): What people cook, eat, and drink, and what a dish carries with it: ingredients and technique, the place it comes from, and the rooms in which it is served.
 - [Olfaction](https://raskell.io/tags/olfaction.md): Smell and taste as senses: how noses and brains recognise mixtures of molecules, and how far machines are from reading and writing them.
 
 ## Notes

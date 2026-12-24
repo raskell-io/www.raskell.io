@@ -4,7 +4,7 @@ kind: topic
 topic_kind: domain
 url: https://raskell.io/tags/philosophy/
 graph_id: t:philosophy
-narrower: [anarchism, determinism, ethics, mortality, philosophy-of-science, political-philosophy, religion, semiotics, theology, transhumanism, utopias]
+narrower: [anarchism, determinism, ethics, mortality, philosophy-of-science, political-philosophy, religion, semiotics, tacit-knowledge, theology, transhumanism, utopias]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -23,6 +23,7 @@ Questions about knowledge, mind, morality, and belief, from how science knows th
 - [Political philosophy](https://raskell.io/tags/political-philosophy.md): How people should govern themselves and share the world: legitimacy, representation, the separation of powers, and who may own what nobody made.
 - [Religion](https://raskell.io/tags/religion.md): Faith, doubt, and the institutions and cities built around belief, as history and as argument.
 - [Semiotics](https://raskell.io/tags/semiotics.md): Signs and how they carry meaning: symbols, codes and interpretation, and the gap between a sign and what it stands for, in texts, myths and machines.
+- [Tacit knowledge](https://raskell.io/tags/tacit-knowledge.md): What a skilled person knows and cannot fully put into words, after Michael Polanyi: the judgement and the feel behind a craft, how they are passed on, and what is lost when only the instructions are written down.
 - [Theology](https://raskell.io/tags/theology.md): Arguments about God: design and chance, faith and doubt, the death of God and its return, and how scripture was read.
 - [Transhumanism](https://raskell.io/tags/transhumanism.md): The hope of outgrowing the human body and mind through technology: the singularity, mind uploading, ending death, and the critics of all three.
 - [Utopias](https://raskell.io/tags/utopias.md): Designs for a better society, imagined or attempted: colonies, planned economies, post-scarcity civilisations, and what became of them.

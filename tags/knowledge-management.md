@@ -4,7 +4,7 @@ kind: topic
 topic_kind: concept
 url: https://raskell.io/tags/knowledge-management/
 graph_id: t:knowledge-management
-narrower: [digital-garden, enterprise-context-warehouse, external-memory, it-intelligence, technology-radar]
+narrower: [digital-garden, enterprise-context-warehouse, external-memory, it-intelligence, tacit-knowledge, technology-radar]
 source: https://raskell.io/map.json
 license: https://creativecommons.org/licenses/by/4.0/
 ---
@@ -19,6 +19,7 @@ The practice of keeping what one learns so that it can be found, linked, and use
 - [Enterprise context warehouse](https://raskell.io/tags/enterprise-context-warehouse.md): A read-mostly export of a company's systems of record into formats a model reads natively, Markdown, JSON and diagrams as text, with provenance on every record: a second brain for the company that agents read instead of searching.
 - [External memory](https://raskell.io/tags/external-memory.md): Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.
 - [IT intelligence](https://raskell.io/tags/it-intelligence.md): What business intelligence is for sales, applied to a company's own IT: knowing what it runs, who owns each part, and how the parts connect, as current and checked facts that people and agents can query.
+- [Tacit knowledge](https://raskell.io/tags/tacit-knowledge.md): What a skilled person knows and cannot fully put into words, after Michael Polanyi: the judgement and the feel behind a craft, how they are passed on, and what is lost when only the instructions are written down.
 - [Technology radar](https://raskell.io/tags/technology-radar.md): A dated map of tools, languages, and techniques, each placed in a ring that says how ready it is and how far its author would trust it.
 
 ## Articles
