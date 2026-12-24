@@ -1,8 +1,7 @@
 +++
 title = "The end of childhood"
-date = 2026-12-12
-description = "Transhumanism hopes we will outgrow ourselves by our own hand. In Childhood's End, Clarke has humanity outgrown by something else, and the price is everything it was."
-draft = true
+date = 2026-12-24
+description = "Transhumanists hope we will outgrow ourselves. In Clarke's Childhood's End something else does it for us, and I would have ended it differently."
 
 [taxonomies]
 tags = ["transhumanism", "science-fiction", "utopias", "intelligence", "religion"]
@@ -11,8 +10,8 @@ tags = ["transhumanism", "science-fiction", "utopias", "intelligence", "religion
 reads = ["childhoods-end", "deep-utopia", "to-be-a-machine", "the-age-of-em", "more-everything-forever", "accelerando"]
 
 [[extra.revisions]]
-date = 2026-12-12
-note = "Written: Childhood's End, transcendence that is given rather than made, and the books still on the shelf."
+date = 2026-12-24
+note = "Written: Childhood's End, the ending I would have preferred, and the books still on the shelf."
 +++
 
 Six books on my [reading list](@/reading.md) are about transhumanism, the hope that we will outgrow the human body and mind through technology, and until now not one page here was. In [A different spin](@/notes/a-different-spin.md) I wrote that I share the core of that hope: that minds built outside biology will carry us past limits we have treated as given. This note starts where my reading started, with the one of the six I have finished.
@@ -25,7 +24,7 @@ The word itself is older than the movement. The biologist Julian Huxley made it 
 
 Then the reason for it all appears. The Overlords serve the Overmind, a vast cosmic intelligence, as a kind of bridge species. They have come to attend a birth. The children of the Earth begin to change, their minds reach into each other and merge into a single group consciousness, and they leave to join the Overmind. Jan Rodricks is left as the last true human alive, and he watches the Earth explode as the departing children draw its energy away.
 
-<!-- TODO (Raffael): what the book did to you when you read it in 2014. Which scene stayed with you? -->
+I read it in 2014, and I was eager: I hoped this was going to be a book about utopia. For a while it looks like one, and then it turns. I was young and impressionable, and the turn felt provocative, the kind of challenge I wanted from a book. I understand why it is there. A story is better with a twist, and with a conflict to resolve. But dystopias feel overdone to me now, and what I miss is the book I thought I had opened. It is close to the tiredness I described in [Stories Without an Enemy](@/articles/stories-without-an-enemy.md).
 
 ## Given, not made {#given}
 
@@ -33,15 +32,19 @@ What strikes me about the novel, read next to the transhumanists, is who does th
 
 The transhumanist hope is the opposite: that we cross by our own hand, with our own tools. Mine, as I put it in A different spin, sits somewhere else again. If minds making minds is a recurrence rather than a first, then crossing is an inheritance, and the question is not whether to build but how to be a good maker in a line of makers. Clarke gives the crossing to a power from outside, and makes the old images of the devil its servants. I find it telling that the oldest stories and the newest valley both reach for a maker, and disagree mostly about who it is.
 
-<!-- TODO (Raffael): is that last sentence yours? Correct it, or say in your own words where you stand between Clarke's lifting and the transhumanists' building. -->
-
 ## The end of childhood {#childhood}
 
 The title is the part I keep coming back to. In [Humanity as a person](@/notes/humanity-as-a-person.md) I wondered whether humanity has a personality and grows up, and wrote that much of what it does looks to me like adolescence: great power, great curiosity, and not yet the judgement to match. Clarke takes the same picture and runs it to the end. His humanity does grow up, and what grows up is no longer human. The children go, and with them the species as it was.
 
-That is the question I want this page to hold. Does growing up, for a species, mean ceasing to be what it was? A person who matures is still the same person. Clarke's answer is no for the species, and the transhumanists, in their own way, agree with him; they only want the change sooner and on their terms.
+That is the question I want this page to hold. Does growing up, for a species, mean ceasing to be what it was? A person who matures is still the same person. For the species, Clarke's answer is yes: what grows up is something else. Huxley's was no, four years later: *"man remaining man, but transcending himself"*.
 
-<!-- TODO (Raffael): your answer. Is Clarke's ending a loss or a fulfilment to you? And which part of the transhumanist programme do you not share (ending death, uploading, merging)? -->
+## A different ending {#ending}
+
+I am with Huxley here, and I could imagine a different ending. I share most of what the transhumanists hope for, the ending of death and the uploading of the mind included. The part I would leave out is the one Clarke puts at the centre, the merging into one.
+
+There is a benefit to individuality. A multicellular organism is one living thing, and it is still made of individual cells, each with a boundary of its own. Joining something larger does not have to dissolve the parts. Arthur Koestler had a word for this that I borrowed in Humanity as a person: a holon, a whole in itself that is also part of a larger whole.
+
+So in my ending the children still outgrow us, and they still join something larger than themselves. But when they arrive, there are many of them, and each still has a name.
 
 ## Still on the shelf {#shelf}
 
