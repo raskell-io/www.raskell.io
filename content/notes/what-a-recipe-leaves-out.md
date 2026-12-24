@@ -5,7 +5,7 @@ description = "Programmers explain programs with recipes. I think recipes need m
 draft = true
 
 [taxonomies]
-tags = ["food", "legibility", "observability", "determinism", "provenance"]
+tags = ["food", "tacit-knowledge", "legibility", "observability", "provenance"]
 +++
 
 <!--
