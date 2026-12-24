@@ -32,6 +32,8 @@ Notes, links, and stores that remember for us: second brains, the web as a share
 
 ## Notes
 
+- [The oldest archive](https://raskell.io/notes/the-oldest-archive.md) (2026-12-24): A tangent from paper: DNA keeps information for millennia. In 2015, researchers at ETH Zurich used it to store the Swiss Federal Charter.
+- [Paper is air-gapped](https://raskell.io/notes/paper-is-air-gapped.md) (2026-12-24): Xerox jumped 42 percent because companies print their critical records again. It reads like a joke, and I think they have a point.
 - [Digital garden](https://raskell.io/notes/digital-garden.md) (2026-12-12): What a digital garden is, where the idea comes from, how this site practises it, and why gardens matter more once agents do the reading.
 - [Memory that dreams](https://raskell.io/notes/memory-that-dreams.md) (2026-11-15): A colleague showed me that agent memory should dream before Anthropic published on it. Replay the day, and check the notes against what happened.
 - [Strategic forgetting](https://raskell.io/notes/strategic-forgetting.md) (2026-10-26): Breunig's prediction for the context problem of 2027: memories that accumulate for months stop helping. Old facts are not deleted, they are contradicted.

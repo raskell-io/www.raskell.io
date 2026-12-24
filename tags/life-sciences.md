@@ -31,6 +31,7 @@ Biology and medicine: how living systems work, and how we learn to measure, mode
 
 ## Notes
 
+- [The oldest archive](https://raskell.io/notes/the-oldest-archive.md) (2026-12-24): A tangent from paper: DNA keeps information for millennia. In 2015, researchers at ETH Zurich used it to store the Swiss Federal Charter.
 - [Basel, at home on the Rhine](https://raskell.io/notes/basel.md) (2026-12-11): The city I am from and still choose: the river, paper and print, silk and dye, the thinkers, the meetings that changed the world, and Termina.
 - [The atom, the bit, and the gene](https://raskell.io/notes/the-atom-the-bit-and-the-gene.md) (2026-11-14): Walter Isaacson sees three revolutions: physics, information, and now life science. I agree, and I think the third has barely begun.
 - [How CRISPR works](https://raskell.io/notes/how-crispr-works.md) (2026-11-14): Bacteria keep mug shots of the viruses that attacked them, and Cas9 uses them to cut. A 3D model to step through, from the discovery to the tool.

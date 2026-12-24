@@ -1,12 +1,12 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-24T03:31:54+00:00",
+ "generated": "2026-12-24T03:36:27+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
   "article": 61,
   "review": 10,
-  "note": 128,
+  "note": 129,
   "talk": 1,
   "dataset": 2,
   "work": 186,
@@ -14,7 +14,7 @@
   "photo": 21,
   "radar": 38,
   "topic": 234,
-  "link": 1570
+  "link": 1575
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -1264,6 +1264,19 @@
   },
   {
    "kind": "note",
+   "title": "The oldest archive",
+   "url": "https://raskell.io/notes/the-oldest-archive/",
+   "description": "A tangent from paper: DNA keeps information for millennia. In 2015, researchers at ETH Zurich used it to store the Swiss Federal Charter.",
+   "date": "2026-12-24",
+   "topics": [
+    "genetics",
+    "life-sciences",
+    "external-memory",
+    "history-of-technology"
+   ]
+  },
+  {
+   "kind": "note",
    "title": "The last sense to go digital",
    "url": "https://raskell.io/notes/the-last-sense-to-go-digital/",
    "description": "A device that reads smells and one that emits them are two different problems. How close each one is at the end of 2026, and what I would build first.",
@@ -1312,7 +1325,8 @@
     "applied-security",
     "reliability",
     "data-sovereignty",
-    "risk"
+    "risk",
+    "external-memory"
    ]
   },
   {
@@ -11227,6 +11241,23 @@
   },
   {
    "kind": "link",
+   "title": "Back Up Your Data On Paper With Lots Of QR Codes",
+   "url": "https://hackaday.com/2024/09/12/back-up-your-data-on-paper-with-lots-of-qr-codes/",
+   "domain": "hackaday.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The oldest archive",
+     "url": "https://raskell.io/notes/the-oldest-archive/"
+    },
+    {
+     "title": "Paper is air-gapped",
+     "url": "https://raskell.io/notes/paper-is-air-gapped/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "The Garden and the Stream: A Technopastoral",
    "url": "https://hapgood.us/2015/10/17/the-garden-and-the-stream-a-technopastoral/",
    "domain": "hapgood.us",
@@ -13517,6 +13548,19 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“An Economic Analysis of DNA-based Data Storage Systems”",
+   "url": "https://arxiv.org/abs/2608.26342",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The oldest archive",
+     "url": "https://raskell.io/notes/the-oldest-archive/"
     }
    ]
   },
@@ -23038,19 +23082,6 @@
   },
   {
    "kind": "link",
-   "title": "Back Up Your Data On Paper With Lots Of QR Codes",
-   "url": "https://hackaday.com/2024/09/12/back-up-your-data-on-paper-with-lots-of-qr-codes/",
-   "domain": "hackaday.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Paper is air-gapped",
-     "url": "https://raskell.io/notes/paper-is-air-gapped/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "A comprehensive study of CRDTs",
    "url": "https://hal.inria.fr/inria-00555588/document",
    "domain": "hal.inria.fr",
@@ -25235,6 +25266,19 @@
   },
   {
    "kind": "link",
+   "title": "“The half-life of DNA in bone: measuring decay kinetics in 158 dated fossils”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23055061/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The oldest archive",
+     "url": "https://raskell.io/notes/the-oldest-archive/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "“Multiplex Genome Engineering Using CRISPR/Cas Systems”",
    "url": "https://pubmed.ncbi.nlm.nih.gov/23287718/",
    "domain": "pubmed.ncbi.nlm.nih.gov",
@@ -25269,6 +25313,19 @@
     {
      "title": "The Fire and the Apple",
      "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Robust chemical preservation of digital information on DNA in silica with error-correcting codes”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25650567/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The oldest archive",
+     "url": "https://raskell.io/notes/the-oldest-archive/"
     }
    ]
   },
@@ -25347,6 +25404,19 @@
     {
      "title": "The Fire and the Apple",
      "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“A 2-million-year-old ecosystem in Greenland uncovered by environmental DNA”",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36477129/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The oldest archive",
+     "url": "https://raskell.io/notes/the-oldest-archive/"
     }
    ]
   },
@@ -27986,6 +28056,19 @@
     {
      "title": "The last sense to go digital",
      "url": "https://raskell.io/notes/the-last-sense-to-go-digital/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "the Swiss Federal Charter of 1291 and The Methods of Mechanical Theorems",
+   "url": "https://www.eurekalert.org/news-releases/870073",
+   "domain": "eurekalert.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "The oldest archive",
+     "url": "https://raskell.io/notes/the-oldest-archive/"
     }
    ]
   },

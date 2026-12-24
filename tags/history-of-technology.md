@@ -34,6 +34,7 @@ How tools, machines, and networks came to be built, and the choices that shaped 
 
 ## Notes
 
+- [The oldest archive](https://raskell.io/notes/the-oldest-archive.md) (2026-12-24): A tangent from paper: DNA keeps information for millennia. In 2015, researchers at ETH Zurich used it to store the Swiss Federal Charter.
 - [The simplest protocol that reduces the most uncertainty wins](https://raskell.io/notes/the-simplest-protocol-wins.md) (2026-11-20): A lens from a talk on agent protocols: judge a standard by how many decisions it removes from your application, and ask what it makes replaceable.
 - [The atom, the bit, and the gene](https://raskell.io/notes/the-atom-the-bit-and-the-gene.md) (2026-11-14): Walter Isaacson sees three revolutions: physics, information, and now life science. I agree, and I think the third has barely begun.
 - [Its magic crumbles away](https://raskell.io/notes/its-magic-crumbles-away.md) (2026-11-14): Weizenbaum said a program's magic crumbles once it is explained. Karen Hao ends her book on it. True of ELIZA, not of language models.

@@ -7,7 +7,81 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://raskell.io/tags/external-memory/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Paper is air-gapped</title>
+          <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/paper-is-air-gapped/</link>
+          <guid>https://raskell.io/notes/paper-is-air-gapped/</guid>
+          <description xml:base="https://raskell.io/notes/paper-is-air-gapped/">&lt;p&gt;A meme came by on X yesterday:&lt;/p&gt;
+&lt;figure class=&quot;meme&quot;&gt;
+&lt;div class=&quot;meme__print&quot;&gt;
+&lt;img src=&quot;https://raskell.io/paper-is-air-gapped-meme.jpg&quot; alt=&quot;A meme. The text above the picture says: BREAKING: Xerox stock soars +42% as companies print critical records to guard against cyberattacks. Below it, a man with long white hair and dark armour looks down, unimpressed, at a sheet of parchment in his hands.&quot; width=&quot;600&quot; height=&quot;708&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Found on X, maker unknown. The still is from HBO’s &lt;em&gt;House of the Dragon&lt;/em&gt;.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;I laughed, and then I looked it up. It is true, more or less. On Monday 21 December Xerox &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.techzine.com/news/devices/146788/xerox-stock-soars-on-interest-in-print-as-a-cyber-backup/&quot;&gt;closed 42.7 percent higher&lt;/a&gt;, after a newspaper report that some companies are building paper archives again, because they fear attacks carried out with AI. The rest of the story is less heroic. The share closed at $1.07, and about 47 percent of the freely tradable shares were sold short, so part of the jump may be investors buying back in a hurry. Nobody has shown the new orders yet.&lt;/p&gt;
+&lt;p&gt;I still think the people at the printer have a point.&lt;/p&gt;
+&lt;h2 id=&quot;binder&quot;&gt;A binder in a factory&lt;/h2&gt;
+&lt;p&gt;Keeping a copy off the grid is nothing new. It has been common practice for as long as there have been computers, and before computers it was simply called keeping records. What is funny is to arrive back there in 2026, with models that can read a whole archive in an afternoon.&lt;/p&gt;
+&lt;p&gt;The best case I know is Norsk Hydro, the Norwegian aluminium company. On 19 March 2019 ransomware took down its network, and the first warning at the main entrance &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.havtil.no/en/explore-technical-subjects2/technical-competence/features/2023/ransomware-taught-key-lessons/&quot;&gt;had to be written by hand&lt;/a&gt;, &lt;em&gt;“because nobody could access a printer anymore.”&lt;/em&gt; At the plant in Lichtervelde, in Belgium, a sales manager had never quite trusted the IT system. Every Monday morning he printed out all the orders and put them in a ring binder. &lt;em&gt;“He became a hero, because the factory was more or less unaffected by the attack and could operate as normal”&lt;/em&gt;, Hydro’s head of communication says. Elsewhere in the company, people were emptying wastepaper baskets in search of customer data that somebody might have printed.&lt;/p&gt;
+&lt;p&gt;In 2025 the British cyber security agency, the NCSC, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.rapid7.com/blog/post/it-pen-paper-and-preparedness-what-the-uks-latest-cyber-guidance-really-means/&quot;&gt;asked companies&lt;/a&gt; to keep their emergency plans offline or in print. A plan for the day the network is gone does not help much if it is stored on the network.&lt;/p&gt;
+&lt;h2 id=&quot;print&quot;&gt;What I would print&lt;/h2&gt;
+&lt;p&gt;Paper cannot be encrypted by somebody on another continent. It needs no password, no update, and no supplier who still exists in ten years. It can also burn, get wet, and be read by anyone who opens the drawer, and nobody can search it. So I would not print everything. I would print what I need on the first day without a computer:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Print&lt;/th&gt;&lt;th&gt;Why&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Who to call: staff, customers, suppliers, the bank, the insurance&lt;/td&gt;&lt;td&gt;The address book is on the phone that no longer signs in&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Open orders and unpaid invoices, once a week&lt;/td&gt;&lt;td&gt;This is the ring binder. It keeps the work going, and the money coming in&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;The recovery plan&lt;/td&gt;&lt;td&gt;It has to be readable when nothing else is&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Recovery codes and the key to the backups, in a safe&lt;/td&gt;&lt;td&gt;An encrypted backup without its key is noise&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Everything else belongs on a disk that is unplugged after the copy. Paper is a poor place for a database. &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://hackaday.com/2024/09/12/back-up-your-data-on-paper-with-lots-of-qr-codes/&quot;&gt;qr-backup&lt;/a&gt;, a small tool that prints files as pages of QR codes, stores about 3 KB on a page, and up to 130 KB if you print more densely. For a key that is plenty. &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/cyphar/paperback&quot;&gt;Paperback&lt;/a&gt; goes one step further: it prints the backup encrypted and splits the key over several sheets, which you give to different people. And if paper does not last long enough for you, there is &lt;a href=&quot;https://raskell.io/notes/the-oldest-archive/&quot;&gt;an older archive&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;back&quot;&gt;The way back&lt;/h2&gt;
+&lt;p&gt;Printing is the easy half. One day somebody has to get the page back into a computer, and that is where I see a gap. A large company has a machine in the corridor that swallows a stack of paper and returns a searchable file. A carpenter with four employees has a phone.&lt;/p&gt;
+&lt;p&gt;The phone is almost enough. It has a good camera, and reading text from a photo is close to solved. What is missing is the routine around it: an app that prints the right five pages every Monday, puts a code on each so that it knows what it is looking at, and reads them back in when you hold the camera over them. Nobody at the carpenter’s should have to know the word air gap.&lt;/p&gt;
+&lt;p&gt;I have been thinking about the same problem from another side. I would like to build a small device that photographs the pages of a physical book and turns them into text. &lt;a href=&quot;https://raskell.io/notes/the-end-of-annas-archive/&quot;&gt;Anna’s Archive is gone&lt;/a&gt;, and the books on my own shelf are still there. A page is a page, whether it comes from a novel or from a ring binder, and most of the machine would be the same. If I build it, I will write down how.&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Techzine, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.techzine.com/news/devices/146788/xerox-stock-soars-on-interest-in-print-as-a-cyber-backup/&quot;&gt;Xerox stock soars on interest in print as a cyber backup&lt;/a&gt;, December 2026.&lt;/li&gt;
+&lt;li&gt;Havtil, the Norwegian Ocean Industry Authority, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.havtil.no/en/explore-technical-subjects2/technical-competence/features/2023/ransomware-taught-key-lessons/&quot;&gt;Ransomware taught key lessons&lt;/a&gt;, 2023, on the attack on Norsk Hydro.&lt;/li&gt;
+&lt;li&gt;Rapid7, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.rapid7.com/blog/post/it-pen-paper-and-preparedness-what-the-uks-latest-cyber-guidance-really-means/&quot;&gt;Pen, Paper, and Preparedness&lt;/a&gt;, on the NCSC’s letter to companies, October 2025.&lt;/li&gt;
+&lt;li&gt;Hackaday, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://hackaday.com/2024/09/12/back-up-your-data-on-paper-with-lots-of-qr-codes/&quot;&gt;Back Up Your Data On Paper With Lots Of QR Codes&lt;/a&gt;, September 2024.&lt;/li&gt;
+&lt;li&gt;Aleksa Sarai, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/cyphar/paperback&quot;&gt;paperback&lt;/a&gt;, encrypted paper backups with a key split over several sheets.&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      </item>
+      <item>
+          <title>The oldest archive</title>
+          <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://raskell.io/notes/the-oldest-archive/</link>
+          <guid>https://raskell.io/notes/the-oldest-archive/</guid>
+          <description xml:base="https://raskell.io/notes/the-oldest-archive/">&lt;p&gt;This is a tangent from &lt;a href=&quot;https://raskell.io/notes/paper-is-air-gapped/&quot;&gt;Paper is air-gapped&lt;/a&gt;. While I was thinking about paper, I remembered reading, not so long ago, a scientific paper which argued that DNA is an amazing way to preserve information over millennia. I went looking for it and found that there is by now a whole field.&lt;/p&gt;
+&lt;p&gt;The paper I like best comes from ETH Zurich, from 2015. It begins where my note on paper stops. Text on paper can survive for more than 500 years, the authors write, while &lt;em&gt;“the storage of digital information for time frames exceeding 50 years is challenging.”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;So they wrote 83 kilobytes into 4,991 short pieces of DNA and sealed them in silica, which is to say in glass. The texts were &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.eurekalert.org/news-releases/870073&quot;&gt;the Swiss Federal Charter of 1291 and &lt;em&gt;The Methods of Mechanical Theorems&lt;/em&gt;&lt;/a&gt; by Archimedes. Then they kept the glass at 70 °C for a week, which by their calculation does the same to DNA as 2,000 years in central Europe. They read everything back without an error.&lt;/p&gt;
+&lt;h2 id=&quot;known&quot;&gt;What is known, and what is calculated&lt;/h2&gt;
+&lt;p&gt;Nobody has waited 2,000 years. The number comes from heating the DNA and working out how fast it falls apart. But nature has been running the long experiment for us:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;What&lt;/th&gt;&lt;th&gt;How long&lt;/th&gt;&lt;th&gt;How we know&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Text on paper&lt;/td&gt;&lt;td&gt;over 500 years&lt;/td&gt;&lt;td&gt;it has been done&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;DNA in glass, in central Europe&lt;/td&gt;&lt;td&gt;about 2,000 years&lt;/td&gt;&lt;td&gt;calculated, from a week at 70 °C&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;DNA in the bones of the moa, an extinct bird from New Zealand&lt;/td&gt;&lt;td&gt;half of it is gone after 521 years, for the stretch that was measured&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://pubmed.ncbi.nlm.nih.gov/23055061/&quot;&gt;measured in 158 bones&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;DNA in frozen ground in the north of Greenland&lt;/td&gt;&lt;td&gt;about 2 million years&lt;/td&gt;&lt;td&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://pubmed.ncbi.nlm.nih.gov/36477129/&quot;&gt;read in 2022&lt;/a&gt;, in fragments&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;It comes down to cold, dry, and sealed. Left in the open, DNA is a poor archive. Packed well, it could outlast every disk and every book I own. In the cold of the seed vault on Svalbard, at minus 18 degrees, the Zurich team expects more than a million years.&lt;/p&gt;
+&lt;h2 id=&quot;price&quot;&gt;Why it is not in the drawer yet&lt;/h2&gt;
+&lt;p&gt;It is far too expensive. A &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://arxiv.org/abs/2608.26342&quot;&gt;cost study from this year&lt;/a&gt; finds that DNA storage would have to become a hundred million to a billion times cheaper before it can compete with magnetic tape. And the 83 kilobytes from Zurich would fit on &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://hackaday.com/2024/09/12/back-up-your-data-on-paper-with-lots-of-qr-codes/&quot;&gt;a single sheet of paper&lt;/a&gt;, if you print it densely enough. For the orders of next Monday, I would still take the ring binder.&lt;/p&gt;
+&lt;p&gt;What I like about it is the reader. A floppy disk is already hard to read, because the drives are disappearing. DNA is different: as long as there are people who care about their own bodies, somebody will know how to read it. The format cannot go out of date before we do.&lt;/p&gt;
+&lt;p&gt;And it is the oldest archive there is. Every living thing carries a text that has been copied from hand to hand since long before there were hands. In &lt;a href=&quot;https://raskell.io/notes/the-atom-the-bit-and-the-gene/&quot;&gt;The atom, the bit, and the gene&lt;/a&gt; I wrote that I expect most of the surprises where the bit and the gene meet. Writing the Federal Charter into a grain of glass is one of them.&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Robert N. Grass, Reinhard Heckel, Michela Puddu, Daniela Paunescu, and Wendelin J. Stark, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://pubmed.ncbi.nlm.nih.gov/25650567/&quot;&gt;“Robust chemical preservation of digital information on DNA in silica with error-correcting codes”&lt;/a&gt;, &lt;em&gt;Angewandte Chemie International Edition&lt;/em&gt; 54, no. 8 (2015): 2552 to 2555.&lt;/li&gt;
+&lt;li&gt;ETH Zurich, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.eurekalert.org/news-releases/870073&quot;&gt;press release on the study&lt;/a&gt;, February 2015.&lt;/li&gt;
+&lt;li&gt;Morten Allentoft et al., &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://pubmed.ncbi.nlm.nih.gov/23055061/&quot;&gt;“The half-life of DNA in bone: measuring decay kinetics in 158 dated fossils”&lt;/a&gt;, &lt;em&gt;Proceedings of the Royal Society B&lt;/em&gt; 279 (2012).&lt;/li&gt;
+&lt;li&gt;Kurt Kjær et al., &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://pubmed.ncbi.nlm.nih.gov/36477129/&quot;&gt;“A 2-million-year-old ecosystem in Greenland uncovered by environmental DNA”&lt;/a&gt;, &lt;em&gt;Nature&lt;/em&gt; 612 (2022).&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://arxiv.org/abs/2608.26342&quot;&gt;“An Economic Analysis of DNA-based Data Storage Systems”&lt;/a&gt;, arXiv, August 2026.&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      </item>
       <item>
           <title>Digital garden</title>
           <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>

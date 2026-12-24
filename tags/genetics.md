@@ -24,6 +24,7 @@ Heredity and the genome: how the idea of inheritance became a science, how DNA i
 
 ## Notes
 
+- [The oldest archive](https://raskell.io/notes/the-oldest-archive.md) (2026-12-24): A tangent from paper: DNA keeps information for millennia. In 2015, researchers at ETH Zurich used it to store the Swiss Federal Charter.
 - [Whose consent?](https://raskell.io/notes/whose-consent.md) (2026-12-01): An edit made in an embryo changes a person who cannot sign the form. He Jiankui had consent forms too.
 - [The first transistor did not look like a computer](https://raskell.io/notes/the-first-transistor.md) (2026-12-01): Three wolf pups with twenty edits to fourteen genes are not dire wolves. They are what a first step looks like.
 - [The atom, the bit, and the gene](https://raskell.io/notes/the-atom-the-bit-and-the-gene.md) (2026-11-14): Walter Isaacson sees three revolutions: physics, information, and now life science. I agree, and I think the third has barely begun.
