@@ -25,6 +25,7 @@ Language as a faculty and a medium: how it carries thought and knowledge, and wh
 
 ## Notes
 
+- [Memes are my first language](https://raskell.io/notes/memes-are-my-first-language.md) (2026-12-24): Forums, Digg, Reddit, 4chan: where I picked up memes, why they are citizen content, and which ones I leave out because they are forced.
 - [An encyclopaedia of smells](https://raskell.io/notes/an-encyclopaedia-of-smells.md) (2026-12-24): An unbuilt, open reference for smells themselves: wet stone, hay, cedar, a struck match. The smell is the entry, and perfume is one place it turns up.
 - [Language as a lens](https://raskell.io/notes/language-as-a-lens.md) (2026-12-11): Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models.
 - [Its magic crumbles away](https://raskell.io/notes/its-magic-crumbles-away.md) (2026-11-14): Weizenbaum said a program's magic crumbles once it is explained. Karen Hao ends her book on it. True of ELIZA, not of language models.

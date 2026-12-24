@@ -29,6 +29,7 @@ What people make of the internet among themselves: forums and imageboards, memes
 
 ## Notes
 
+- [Memes are my first language](https://raskell.io/notes/memes-are-my-first-language.md) (2026-12-24): Forums, Digg, Reddit, 4chan: where I picked up memes, why they are citizen content, and which ones I leave out because they are forced.
 - [Chad](https://raskell.io/notes/chad.md) (2026-12-20): A protein-focused sandwich bar that does not exist: meat, bread, and no sauce, in a white-tiled room with a workout bench and Chads on the wall.
 - [The most from the least](https://raskell.io/notes/the-most-from-the-least.md) (2026-12-14): The demoscene taught me my first C: plasma effects, fractals, and the art of the biggest picture from the fewest bytes, a thread that runs on to compression and ML.
 - [Jungian cognitive functions](https://raskell.io/notes/jungian-cognitive-functions.md) (2026-12-14): Jung's eight cognitive functions under their Personality Hacker names, each described in full, what a feed and an AI do to it, and how a stack grows up.

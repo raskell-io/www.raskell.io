@@ -38,6 +38,7 @@ Deciding what a model sees: pinned context, retrieval, memory, and the conventio
 
 ## Notes
 
+- [A book scanner for my own shelf](https://raskell.io/notes/a-book-scanner-for-my-own-shelf.md) (2026-12-24): My AI agents have not read the books on my shelf. How I would scan them at home, and give the text to agents that run on my own hardware.
 - [Data fusion belongs in the store](https://raskell.io/notes/data-fusion-belongs-in-the-store.md) (2026-11-20): An agent that joins five MCP servers by itself carries the integration burden on every call. The store could do that work once, for every agent.
 - [Memory that dreams](https://raskell.io/notes/memory-that-dreams.md) (2026-11-15): A colleague showed me that agent memory should dream before Anthropic published on it. Replay the day, and check the notes against what happened.
 - [Context is cheaper than exploration](https://raskell.io/notes/context-is-cheaper-than-exploration.md) (2026-11-03): An agent without context explores, and every agent pays for the same exploration again. Computing a fact once for every agent is a cache for a company.

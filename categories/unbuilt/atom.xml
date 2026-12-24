@@ -8,6 +8,110 @@
     <updated>2026-12-24T00:00:00+00:00</updated>
     <id>https://raskell.io/categories/unbuilt/atom.xml</id>
     <entry xml:lang="en">
+        <title>A book scanner for my own shelf</title>
+        <published>2026-12-24T00:00:00+00:00</published>
+        <updated>2026-12-24T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://raskell.io/notes/a-book-scanner-for-my-own-shelf/"/>
+        <id>https://raskell.io/notes/a-book-scanner-for-my-own-shelf/</id>
+        
+        <content type="html" xml:base="https://raskell.io/notes/a-book-scanner-for-my-own-shelf/">&lt;p&gt;My AI agents can read my notes, my code, and this site. They cannot read the books on my shelf. A model may know a famous book from its training, but not reliably, and it does not know which edition I own.&lt;/p&gt;
+&lt;p&gt;I would like to scan my books and give the text to my agents as context, so that they can help me think and work with it. The agents should preferably run on my own hardware. It is the opposite direction of &lt;a href=&quot;https://raskell.io/notes/paper-is-air-gapped/&quot;&gt;Paper is air-gapped&lt;/a&gt;, where I wrote about printing things out.&lt;/p&gt;
+&lt;p&gt;I have not built any of this. It is the design I would start with.&lt;/p&gt;
+&lt;h2 id=&quot;agents&quot;&gt;What the agents would do with it&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Find a passage.&lt;/strong&gt; I remember an argument but not the book or the page. The agent finds it and gives me the page number.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Compare books.&lt;/strong&gt; What do two authors on my shelf say about the same question, and where do they disagree?&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Check me.&lt;/strong&gt; When I write that a book says something, the agent looks up whether it does.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Bring up what I forgot.&lt;/strong&gt; While I work on a design or an article, it points to a chapter I read years ago.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;I would still read the books myself. The agent helps me find and connect what is in them.&lt;/p&gt;
+&lt;h2 id=&quot;flatbed&quot;&gt;Why not a flatbed&lt;/h2&gt;
+&lt;p&gt;On a flatbed scanner you press the book flat, face down, and lift it again for every page. That is slow and hard on the spine, and the text near the fold comes out curved and dark. You can also cut off the spine and feed the pages through a document scanner, which works well but destroys the book.&lt;/p&gt;
+&lt;p&gt;The &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.diybookscanner.org/&quot;&gt;DIY Book Scanner&lt;/a&gt; community, started by Daniel Reetz, has a design that leaves the book intact.&lt;/p&gt;
+&lt;figure class=&quot;drawing&quot;&gt;
+&lt;div class=&quot;drawing__frame&quot;&gt;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 420 262&quot; role=&quot;img&quot; aria-labelledby=&quot;book-scanner-t book-scanner-d&quot;&gt;
+&lt;title id=&quot;book-scanner-t&quot;&gt;A book scanner, seen from the end of the book&lt;/title&gt;
+&lt;desc id=&quot;book-scanner-d&quot;&gt;A book lies open at a right angle in a V-shaped cradle. A V of glass presses into it from above and flattens both pages. Two cameras above look through the glass, each straight at the page on the opposite side.&lt;/desc&gt;
+&lt;style&gt;
+svg:root { --ink: #111; --muted: #626260; --line: #ccc; --main: #0a7b84; --mark: #a35c00; background: #f6f5f2; font: 14px system-ui, sans-serif; }
+svg:root .f-title { font-weight: 600; } svg:root .f-note { fill: var(--muted); } svg:root .f-mark-text { fill: var(--mark); }
+svg:root :is(.f-line, .f-quiet, .f-main-line, .f-mark-line, .f-ink-line) { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+svg:root .f-quiet { stroke: var(--line); } svg:root .f-main-line { stroke: var(--main); } svg:root .f-mark-line { stroke: var(--mark); } svg:root .f-ink-line { stroke: var(--ink); }
+svg:root .f-dim { fill: var(--muted); opacity: .55; } svg:root .f-main { fill: var(--main); } svg:root .f-mark { fill: var(--mark); }
+svg:root .f-main-tint { fill: var(--main); opacity: .14; } svg:root .f-mark-tint { fill: var(--mark); opacity: .1; }
+&lt;/style&gt;
+&lt;path class=&quot;f-main-tint&quot; d=&quot;M284 47L122 101L198 177Z&quot;/&gt;
+&lt;path class=&quot;f-main-tint&quot; d=&quot;M136 47L298 101L222 177Z&quot;/&gt;
+&lt;path class=&quot;f-line&quot; d=&quot;M94 97L210 213L326 97&quot;/&gt;
+&lt;path class=&quot;f-line&quot; d=&quot;M210 213V240M176 240H244&quot;/&gt;
+&lt;path class=&quot;f-ink-line&quot; d=&quot;M106 97L210 201L314 97M111 92L210 191L309 92M106 97L111 92M314 97L309 92&quot;/&gt;
+&lt;path class=&quot;f-ink-line&quot; d=&quot;M108.500 94.500L210 196L311.500 94.500&quot;/&gt;
+&lt;path class=&quot;f-mark-line&quot; d=&quot;M108 77L210 179L312 77&quot;/&gt;
+&lt;g transform=&quot;translate(284 47) rotate(45)&quot;&gt;&lt;rect class=&quot;f-main&quot; x=&quot;-17&quot; y=&quot;-26&quot; width=&quot;34&quot; height=&quot;20&quot; rx=&quot;3&quot;/&gt;&lt;rect class=&quot;f-main&quot; x=&quot;-7&quot; y=&quot;-7&quot; width=&quot;14&quot; height=&quot;8&quot; rx=&quot;1.500&quot;/&gt;&lt;/g&gt;
+&lt;g transform=&quot;translate(136 47) rotate(-45)&quot;&gt;&lt;rect class=&quot;f-main&quot; x=&quot;-17&quot; y=&quot;-26&quot; width=&quot;34&quot; height=&quot;20&quot; rx=&quot;3&quot;/&gt;&lt;rect class=&quot;f-main&quot; x=&quot;-7&quot; y=&quot;-7&quot; width=&quot;14&quot; height=&quot;8&quot; rx=&quot;1.500&quot;/&gt;&lt;/g&gt;
+&lt;text class=&quot;f-title&quot; x=&quot;210&quot; y=&quot;16&quot; text-anchor=&quot;middle&quot;&gt;Two cameras&lt;/text&gt;
+&lt;text class=&quot;f-mark-text&quot; x=&quot;100&quot; y=&quot;74&quot; text-anchor=&quot;end&quot;&gt;glass&lt;/text&gt;
+&lt;text x=&quot;334&quot; y=&quot;92&quot;&gt;book&lt;/text&gt;
+&lt;text class=&quot;f-note&quot; x=&quot;282&quot; y=&quot;166&quot;&gt;cradle&lt;/text&gt;
+&lt;text class=&quot;f-note&quot; x=&quot;210&quot; y=&quot;257&quot; text-anchor=&quot;middle&quot;&gt;moves up to the glass, down to turn a page&lt;/text&gt;
+&lt;/svg&gt;&lt;/div&gt;
+&lt;figcaption&gt;The scanner from the end of the book. The book never opens past a right angle, and the glass flattens both pages at once. Each camera sees the page across from it. My drawing, after the principle of the Archivist.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The book lies in a V-shaped cradle and a V of glass flattens the pages. Two cameras photograph both pages at once. You turn the pages by hand. The makers of the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.diybookscanner.org/archivist/&quot;&gt;Archivist&lt;/a&gt;, one of these designs, say a skilled operator manages about 1,000 pages an hour.&lt;/p&gt;
+&lt;p&gt;There are also machines that turn the pages. Dany Qumsiyeh, an engineer at Google Books, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://hackaday.com/2012/11/16/google-books-team-open-sources-their-book-scanner/&quot;&gt;published one in 2012&lt;/a&gt;: the book slides over a sheet metal structure with two image sensors, and a vacuum cleaner turns the page. The parts came to about 1,500 dollars, and 1,000 pages took &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://gizmodo.com/open-source-book-scanner-uses-a-household-vacuum-to-tur-5960114&quot;&gt;about 90 minutes&lt;/a&gt;. For one shelf I would turn the pages myself.&lt;/p&gt;
+&lt;h2 id=&quot;resolution&quot;&gt;Is a phone good enough?&lt;/h2&gt;
+&lt;p&gt;The resolution is enough. With 12 megapixels (4000 by 3000) and a page that fills the picture, you get:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Page&lt;/th&gt;&lt;th&gt;Along the short side&lt;/th&gt;&lt;th&gt;Along the long side&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;A5, a normal book&lt;/td&gt;&lt;td&gt;515 dpi&lt;/td&gt;&lt;td&gt;484 dpi&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;A4, a large one&lt;/td&gt;&lt;td&gt;363 dpi&lt;/td&gt;&lt;td&gt;342 dpi&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;These are calculated values, and a real lens gives less. The usual target for OCR is 300 dpi, so there is some margin. I would spend the effort on even light without reflections in the glass, a fixed mount, and a foot pedal for the shutter.&lt;/p&gt;
+&lt;h2 id=&quot;text&quot;&gt;From pictures to text&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Photograph&lt;/strong&gt; the pages in order, and keep the originals.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Clean&lt;/strong&gt; them with &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/ScanTailor-Advanced/scantailor-advanced&quot;&gt;ScanTailor Advanced&lt;/a&gt;: split, straighten, crop, and even out the paper.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Read&lt;/strong&gt; them with &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/ocrmypdf/OCRmyPDF&quot;&gt;OCRmyPDF&lt;/a&gt;. It runs Tesseract and puts the text as an invisible layer under the page image.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;img2pdf&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt; clean/&lt;/span&gt;&lt;span style=&quot;color: #81A1C1;&quot;&gt;*&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;.tif -o book.pdf&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #88C0D0;&quot;&gt;ocrmypdf&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt; -l deu+eng --output-type pdfa --sidecar book.txt book.pdf book-searchable.pdf&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The sidecar file holds the plain text, which is what the agents need. I have not tried this on a book yet. For old German books, Tesseract has &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/tesseract-ocr/tessdata_best/tree/main/script&quot;&gt;a model for Fraktur&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;context&quot;&gt;From text to context&lt;/h2&gt;
+&lt;p&gt;A whole shelf does not fit into a context window, and it does not have to. I would keep one folder per book:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #D8DEE9; background-color: #2E3440;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;books/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  &amp;lt;author&amp;gt;-&amp;lt;title&amp;gt;/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    book.pdf        the page images with the text layer&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    pages/0212.md   the text, one file per page&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    about.md        title, edition, year, language, my own notes&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;One file per page means that every passage an agent finds comes with its page number, so I can check it. The agent gets a search over this folder as &lt;a href=&quot;https://raskell.io/articles/retrieval-is-a-tool-not-a-layer/&quot;&gt;a tool it can call&lt;/a&gt;, and reads the pages it needs. I would start with plain text search, and add embeddings if that misses too much.&lt;/p&gt;
+&lt;p&gt;I would run the OCR, the search, and the model on a machine at home. The Mac Studio I &lt;a href=&quot;https://raskell.io/notes/what-i-use/&quot;&gt;have on order&lt;/a&gt; is meant for this kind of work. Then no scan has to be uploaded anywhere, and neither do my notes or the questions I ask. A larger hosted model will probably reason better about what it reads, so I would have to find out how much I lose.&lt;/p&gt;
+&lt;h2 id=&quot;mistakes&quot;&gt;OCR mistakes&lt;/h2&gt;
+&lt;p&gt;An agent takes the text as it is, so OCR errors matter more than they would for a human reader. When Tesseract fails, you often get garbage, such as &lt;em&gt;rn&lt;/em&gt; instead of &lt;em&gt;m&lt;/em&gt;. Vision-language models can read pages too, and I expect them to be better at tables, footnotes, and bad paper. But when one of them cannot read a word, it may fill in a different word that makes sense in the sentence, and the agent has no way to notice.&lt;/p&gt;
+&lt;p&gt;I would run both and check the places where they differ against the page image. Before I quote a book, I would look at the page anyway.&lt;/p&gt;
+&lt;h2 id=&quot;wrong&quot;&gt;What would probably go wrong&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Dirty glass.&lt;/strong&gt; Dust and fingerprints show up on every page until somebody notices.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Skipped pages.&lt;/strong&gt; Two pages stick together. A script should check the page numbers after each session.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Time.&lt;/strong&gt; A book of 400 pages means turning 200 pages, and I expect the cleaning up in ScanTailor to take longer than the photographs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Weak answers.&lt;/strong&gt; The agent finds the right page and still summarises it badly, or quotes a sentence without the chapter around it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The scans are for me and my own agents, not for publishing. Swiss law allows use &lt;em&gt;“im persönlichen Bereich”&lt;/em&gt;, in the personal sphere (&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://servat.unibe.ch/dfr/bge/c3140616.html&quot;&gt;article 19 of the Copyright Act, quoted in BGE 140 III 616&lt;/a&gt;). I am not a lawyer, and other countries have other rules.&lt;/p&gt;
+&lt;p&gt;Before building anything I would try it with a phone on a stand, a sheet of glass, a lamp, and one chapter of a book I know well. Then I would ask an agent questions about it that I can answer myself.&lt;/p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;DIY Book Scanner, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.diybookscanner.org/&quot;&gt;What is a book scanner?&lt;/a&gt; and &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.diybookscanner.org/archivist/&quot;&gt;the Archivist&lt;/a&gt;, on the cradle, the glass, and the 1,000 pages an hour.&lt;/li&gt;
+&lt;li&gt;Hackaday, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://hackaday.com/2012/11/16/google-books-team-open-sources-their-book-scanner/&quot;&gt;Google Books team open sources their book scanner&lt;/a&gt;, and Gizmodo, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://gizmodo.com/open-source-book-scanner-uses-a-household-vacuum-to-tur-5960114&quot;&gt;Open Source Book Scanner Uses a Household Vacuum To Turn the Page&lt;/a&gt;, on the linear scanner.&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/ocrmypdf/OCRmyPDF&quot;&gt;OCRmyPDF&lt;/a&gt;, and the &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://github.com/tesseract-ocr/tessdata_best/tree/main/script&quot;&gt;Tesseract models by script&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Swiss Federal Supreme Court, &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://servat.unibe.ch/dfr/bge/c3140616.html&quot;&gt;BGE 140 III 616&lt;/a&gt;, which quotes article 19 of the Copyright Act.&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
         <title>An encyclopaedia of smells</title>
         <published>2026-12-24T00:00:00+00:00</published>
         <updated>2026-12-24T00:00:00+00:00</updated>

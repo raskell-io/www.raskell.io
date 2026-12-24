@@ -34,6 +34,7 @@ Computers that extend what people can do instead of replacing them: Licklider's 
 
 ## Notes
 
+- [A book scanner for my own shelf](https://raskell.io/notes/a-book-scanner-for-my-own-shelf.md) (2026-12-24): My AI agents have not read the books on my shelf. How I would scan them at home, and give the text to agents that run on my own hardware.
 - [The interface that disappears](https://raskell.io/notes/the-interface-that-disappears.md) (2026-11-08): OpenAI's founders kept pointing to the film Her as a picture of AGI. What they described is the north star for every interface: natural enough to vanish.
 - [What the architect does now](https://raskell.io/notes/what-the-architect-does-now.md) (2026-10-26): If agents propose changes and a gate scores them, the architect stops reviewing designs and starts setting thresholds and owning escalations.
 - [The window before the utility](https://raskell.io/notes/the-window-before-the-utility.md) (2026-10-25): Tokens will be a metered utility and AI as ordinary as electricity. Until then, learning to use it well is an advantage that will not come around again.

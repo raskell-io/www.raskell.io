@@ -2,15 +2,15 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-24T03:58:38+00:00",
+ "generated": "2026-12-24T04:41:48+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 818,
-  "links": 3959,
+  "nodes": 820,
+  "links": 3979,
   "kinds": {
    "article": 71,
-   "note": 129,
+   "note": 131,
    "talk": 1,
    "dataset": 2,
    "tag": 234,
@@ -24,15 +24,15 @@
    "hub": 6
   },
   "relations": {
-   "about": 2261,
+   "about": 2270,
    "broader": 351,
    "defined_in": 11,
    "first_used_in": 21,
    "part_of": 15,
-   "in_category": 29,
+   "in_category": 31,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 648,
+   "links_to": 657,
    "mentions": 176,
    "in_group": 35,
    "related": 8,
@@ -141,7 +141,7 @@
    "date": "2026-12-08",
    "minutes": 34,
    "markdown": "https://raskell.io/articles/your-agents-are-a-cluster.md",
-   "degree": 27
+   "degree": 28
   },
   {
    "id": "a:/articles/review-infinite-jest/",
@@ -534,7 +534,7 @@
    "date": "2026-10-20",
    "minutes": 13,
    "markdown": "https://raskell.io/articles/observability-is-not-logging.md",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "a:/articles/this-site-is-becoming-a-map/",
@@ -630,7 +630,7 @@
    "date": "2026-06-17",
    "minutes": 14,
    "markdown": "https://raskell.io/articles/retrieval-is-a-tool-not-a-layer.md",
-   "degree": 14
+   "degree": 16
   },
   {
    "id": "a:/articles/context-is-the-product/",
@@ -642,7 +642,7 @@
    "date": "2026-06-13",
    "minutes": 22,
    "markdown": "https://raskell.io/articles/context-is-the-product.md",
-   "degree": 22
+   "degree": 23
   },
   {
    "id": "a:/articles/tools-how-agents-actually-do-things/",
@@ -666,7 +666,7 @@
    "date": "2026-06-05",
    "minutes": 14,
    "markdown": "https://raskell.io/articles/your-agent-wants-root.md",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "a:/articles/what-an-agent-actually-is/",
@@ -1006,7 +1006,18 @@
    "description": "Xerox jumped 42 percent because companies print their critical records again. It reads like a joke, and I think they have a point.",
    "date": "2026-12-24",
    "markdown": "https://raskell.io/notes/paper-is-air-gapped.md",
-   "degree": 7
+   "degree": 8
+  },
+  {
+   "id": "a:/notes/memes-are-my-first-language/",
+   "kind": "note",
+   "label": "Memes are my first language",
+   "url": "https://raskell.io/notes/memes-are-my-first-language/",
+   "meta": "2026-12-24",
+   "description": "Forums, Digg, Reddit, 4chan: where I picked up memes, why they are citizen content, and which ones I leave out because they are forced.",
+   "date": "2026-12-24",
+   "markdown": "https://raskell.io/notes/memes-are-my-first-language.md",
+   "degree": 11
   },
   {
    "id": "a:/notes/an-encyclopaedia-of-smells/",
@@ -1018,6 +1029,17 @@
    "date": "2026-12-24",
    "markdown": "https://raskell.io/notes/an-encyclopaedia-of-smells.md",
    "degree": 7
+  },
+  {
+   "id": "a:/notes/a-book-scanner-for-my-own-shelf/",
+   "kind": "note",
+   "label": "A book scanner for my own shelf",
+   "url": "https://raskell.io/notes/a-book-scanner-for-my-own-shelf/",
+   "meta": "2026-12-24",
+   "description": "My AI agents have not read the books on my shelf. How I would scan them at home, and give the text to agents that run on my own hardware.",
+   "date": "2026-12-24",
+   "markdown": "https://raskell.io/notes/a-book-scanner-for-my-own-shelf.md",
+   "degree": 9
   },
   {
    "id": "a:/notes/the-end-of-annas-archive/",
@@ -1384,7 +1406,7 @@
    "description": "From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/what-i-use.md",
-   "degree": 19
+   "degree": 20
   },
   {
    "id": "a:/notes/tenants-of-the-earth/",
@@ -1406,7 +1428,7 @@
    "description": "Baslerdüütsch first, then High German, French, Spanish, Japanese, Chinese, and Hebrew: how well I speak each, why, and a line in each one.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/seven-languages-unevenly.md",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "a:/notes/humanity-as-a-person/",
@@ -2676,11 +2698,11 @@
    "kind": "tag",
    "label": "Augmentation",
    "url": "https://raskell.io/tags/augmentation/",
-   "meta": "Concept · 11 pages",
+   "meta": "Concept · 12 pages",
    "description": "Computers that extend what people can do instead of replacing them: Licklider's symbiosis, Kasparov's centaur chess, and working alongside coding agents.",
    "topic_kind": "concept",
-   "pages": 11,
-   "degree": 22
+   "pages": 12,
+   "degree": 23
   },
   {
    "id": "t:basel",
@@ -2832,11 +2854,11 @@
    "kind": "tag",
    "label": "The commons",
    "url": "https://raskell.io/tags/commons/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 7 pages",
    "description": "Resources held in common and the rules that keep them so: common land, open protocols, open data, and the web before the platforms.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 18
+   "pages": 7,
+   "degree": 19
   },
   {
    "id": "t:compilers",
@@ -2910,11 +2932,11 @@
    "kind": "tag",
    "label": "Context engineering",
    "url": "https://raskell.io/tags/context-engineering/",
-   "meta": "Concept · 15 pages",
+   "meta": "Concept · 16 pages",
    "description": "Deciding what a model sees: pinned context, retrieval, memory, and the conventions that keep them honest.",
    "topic_kind": "concept",
-   "pages": 15,
-   "degree": 26
+   "pages": 16,
+   "degree": 27
   },
   {
    "id": "t:creativity",
@@ -2976,11 +2998,11 @@
    "kind": "tag",
    "label": "Data sovereignty",
    "url": "https://raskell.io/tags/data-sovereignty/",
-   "meta": "Concept · 5 pages",
+   "meta": "Concept · 6 pages",
    "description": "Control over one's own data: pods, portability, and the right to choose the software and the agent that reads it; the personal counterpart of national sovereignty.",
    "topic_kind": "concept",
-   "pages": 5,
-   "degree": 12
+   "pages": 6,
+   "degree": 13
   },
   {
    "id": "t:decentralisation",
@@ -3064,12 +3086,12 @@
    "kind": "tag",
    "label": "Digital garden",
    "url": "https://raskell.io/tags/digital-garden/",
-   "meta": "Concept · 5 pages",
+   "meta": "Concept · 6 pages",
    "description": "A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten.",
    "topic_kind": "concept",
-   "pages": 5,
+   "pages": 6,
    "origin": "adopted",
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "t:distributed-systems",
@@ -3276,11 +3298,11 @@
    "kind": "tag",
    "label": "External memory",
    "url": "https://raskell.io/tags/external-memory/",
-   "meta": "Concept · 10 pages",
+   "meta": "Concept · 11 pages",
    "description": "Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.",
    "topic_kind": "concept",
-   "pages": 10,
-   "degree": 24
+   "pages": 11,
+   "degree": 25
   },
   {
    "id": "t:factories",
@@ -3662,11 +3684,11 @@
    "kind": "tag",
    "label": "Internet culture",
    "url": "https://raskell.io/tags/internet-culture/",
-   "meta": "Concept · 7 pages",
+   "meta": "Concept · 8 pages",
    "description": "What people make of the internet among themselves: forums and imageboards, memes, anonymous storytelling, and the subcultures that grow in them.",
    "topic_kind": "concept",
-   "pages": 7,
-   "degree": 12
+   "pages": 8,
+   "degree": 13
   },
   {
    "id": "t:isolation",
@@ -3729,11 +3751,11 @@
    "kind": "tag",
    "label": "Language",
    "url": "https://raskell.io/tags/language/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 7 pages",
    "description": "Language as a faculty and a medium: how it carries thought and knowledge, and whether a machine that learns only text learns the world.",
    "topic_kind": "concept",
-   "pages": 6,
-   "degree": 12
+   "pages": 7,
+   "degree": 13
   },
   {
    "id": "t:languages",
@@ -4485,11 +4507,11 @@
    "kind": "tag",
    "label": "Self-hosting",
    "url": "https://raskell.io/tags/self-hosting/",
-   "meta": "Concept · 5 pages",
+   "meta": "Concept · 6 pages",
    "description": "Running your own infrastructure, from a single bare-metal box to community-operated compute.",
    "topic_kind": "concept",
-   "pages": 5,
-   "degree": 15
+   "pages": 6,
+   "degree": 16
   },
   {
    "id": "t:self-play",
@@ -5040,19 +5062,19 @@
    "kind": "category",
    "label": "Self-portrait",
    "url": "https://raskell.io/categories/self-portrait/",
-   "meta": "15 entries",
+   "meta": "16 entries",
    "description": "Pages in which I describe myself rather than my work: where I feel at home, what I use, the people and languages that shaped me, the games, films, and novels I rate above all others. Unlike other notes, I keep them up to date.",
    "image": "https://raskell.io/images/raskell-icon.avif",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "c:unbuilt",
    "kind": "category",
    "label": "Unbuilt",
    "url": "https://raskell.io/categories/unbuilt/",
-   "meta": "4 entries",
+   "meta": "5 entries",
    "description": "Things I designed and have not built: shops, places, and products worked out far enough to judge, with their story, what they offer, and what would probably go wrong. Some may be built one day; none has to be.",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "p:archipelag-io",
@@ -10556,6 +10578,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/a-book-scanner-for-my-own-shelf/",
+   "target": "t:augmentation",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/i-stopped-consuming/",
    "target": "t:augmentation",
    "rel": "about"
@@ -10966,6 +10993,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/memes-are-my-first-language/",
+   "target": "t:commons",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/an-encyclopaedia-of-smells/",
    "target": "t:commons",
    "rel": "about"
@@ -11144,6 +11176,11 @@
    "source": "t:content-addressing",
    "target": "t:programming-languages",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/a-book-scanner-for-my-own-shelf/",
+   "target": "t:context-engineering",
+   "rel": "about"
   },
   {
    "source": "a:/articles/the-spec-the-agent-does-not-write/",
@@ -11337,6 +11374,11 @@
   },
   {
    "source": "a:/notes/paper-is-air-gapped/",
+   "target": "t:data-sovereignty",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/a-book-scanner-for-my-own-shelf/",
    "target": "t:data-sovereignty",
    "rel": "about"
   },
@@ -11639,6 +11681,11 @@
    "source": "t:developer-tooling",
    "target": "t:platform-automation",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/memes-are-my-first-language/",
+   "target": "t:digital-garden",
+   "rel": "about"
   },
   {
    "source": "a:/notes/the-tanuki-in-the-corner/",
@@ -12357,6 +12404,11 @@
   },
   {
    "source": "a:/notes/paper-is-air-gapped/",
+   "target": "t:external-memory",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/a-book-scanner-for-my-own-shelf/",
    "target": "t:external-memory",
    "rel": "about"
   },
@@ -13671,6 +13723,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/memes-are-my-first-language/",
+   "target": "t:internet-culture",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/chad/",
    "target": "t:internet-culture",
    "rel": "about"
@@ -13859,6 +13916,11 @@
    "source": "t:land",
    "target": "t:geography",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/memes-are-my-first-language/",
+   "target": "t:language",
+   "rel": "about"
   },
   {
    "source": "a:/notes/an-encyclopaedia-of-smells/",
@@ -15806,6 +15868,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/a-book-scanner-for-my-own-shelf/",
+   "target": "t:self-hosting",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/the-solo-stack-elixir-and-phoenix/",
    "target": "t:self-hosting",
    "rel": "about"
@@ -17216,6 +17283,11 @@
    "rel": "in_category"
   },
   {
+   "source": "a:/notes/memes-are-my-first-language/",
+   "target": "c:self-portrait",
+   "rel": "in_category"
+  },
+  {
    "source": "a:/notes/soundscapes/",
    "target": "c:self-portrait",
    "rel": "in_category"
@@ -17292,6 +17364,11 @@
   },
   {
    "source": "a:/notes/an-encyclopaedia-of-smells/",
+   "target": "c:unbuilt",
+   "rel": "in_category"
+  },
+  {
+   "source": "a:/notes/a-book-scanner-for-my-own-shelf/",
    "target": "c:unbuilt",
    "rel": "in_category"
   },
@@ -18996,6 +19073,36 @@
    "rel": "links_to"
   },
   {
+   "source": "a:/notes/memes-are-my-first-language/",
+   "target": "a:/articles/your-agents-are-a-cluster/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/memes-are-my-first-language/",
+   "target": "a:/articles/observability-is-not-logging/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/memes-are-my-first-language/",
+   "target": "a:/articles/retrieval-is-a-tool-not-a-layer/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/memes-are-my-first-language/",
+   "target": "a:/articles/context-is-the-product/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/memes-are-my-first-language/",
+   "target": "a:/articles/your-agent-wants-root/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/memes-are-my-first-language/",
+   "target": "a:/notes/seven-languages-unevenly/",
+   "rel": "links_to"
+  },
+  {
    "source": "a:/notes/an-encyclopaedia-of-smells/",
    "target": "a:/notes/the-last-sense-to-go-digital/",
    "rel": "links_to"
@@ -19003,6 +19110,21 @@
   {
    "source": "a:/notes/an-encyclopaedia-of-smells/",
    "target": "a:/notes/a-tea-house-composed-like-a-perfume/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/a-book-scanner-for-my-own-shelf/",
+   "target": "a:/articles/retrieval-is-a-tool-not-a-layer/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/a-book-scanner-for-my-own-shelf/",
+   "target": "a:/notes/paper-is-air-gapped/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/a-book-scanner-for-my-own-shelf/",
+   "target": "a:/notes/what-i-use/",
    "rel": "links_to"
   },
   {

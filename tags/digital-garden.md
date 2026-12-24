@@ -37,6 +37,7 @@ Explained in full: https://raskell.io/notes/digital-garden.md
 
 ## Notes
 
+- [Memes are my first language](https://raskell.io/notes/memes-are-my-first-language.md) (2026-12-24): Forums, Digg, Reddit, 4chan: where I picked up memes, why they are citizen content, and which ones I leave out because they are forced.
 - [The tanuki in the corner](https://raskell.io/notes/the-tanuki-in-the-corner.md) (2026-12-16): How the raskell tanuki went from a favicon to a companion that knows every page here and helps you find your way, with no model inside, yet.
 - [Seijaku](https://raskell.io/notes/seijaku.md) (2026-12-16): Why this site is called calm in Japanese, why every picture here wears the same three colours, and why its own colours come back only when you ask.
 - [Digital garden](https://raskell.io/notes/digital-garden.md) (2026-12-12): What a digital garden is, where the idea comes from, how this site practises it, and why gardens matter more once agents do the reading.
