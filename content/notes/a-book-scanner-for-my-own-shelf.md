@@ -1,7 +1,7 @@
 +++
 title = "A book scanner for my own shelf"
 date = 2026-12-24
-description = "My AI agents have not read the books on my shelf. How I would scan them at home, and give the text to agents that run on my own hardware."
+description = "I buy my books on paper, and my AI agents cannot read them. How I would scan them at home and add them to my second brain as context."
 
 [taxonomies]
 tags = ["context-engineering", "external-memory", "augmentation", "data-sovereignty", "self-hosting"]
@@ -15,9 +15,11 @@ date = 2026-12-24
 note = "First version: the design, before anything is built."
 +++
 
-My AI agents can read my notes, my code, and this site. They cannot read the books on my shelf. A model may know a famous book from its training, but not reliably, and it does not know which edition I own.
+I always buy books as hard copies. I prefer reading a physical book to reading an e-book on a reader, or even worse, a PDF on a tablet. And I do not only read them. I think about what they say, I quote them, and I look things up in them again.
 
-I would like to scan my books and give the text to my agents as context, so that they can help me think and work with it. The agents should preferably run on my own hardware. It is the opposite direction of [Paper is air-gapped](@/notes/paper-is-air-gapped.md), where I wrote about printing things out.
+Much of that thinking now happens together with AI agents, in my [second brain and this digital garden](@/notes/own-the-source-rent-the-sinks.md). The agents can read my notes, but not the books the notes are about. I own the text, only on paper. A model may know a famous book from its training, but not reliably, and it does not know which edition I have.
+
+So I would like to keep buying and reading paper, and scan the books so that my agents have them as context too. The agents should preferably run on my own hardware. It is the opposite direction of [Paper is air-gapped](@/notes/paper-is-air-gapped.md), where I wrote about printing things out.
 
 I have not built any of this. It is the design I would start with.
 
@@ -28,7 +30,7 @@ I have not built any of this. It is the design I would start with.
 - **Check me.** When I write that a book says something, the agent looks up whether it does.
 - **Bring up what I forgot.** While I work on a design or an article, it points to a chapter I read years ago.
 
-I would still read the books myself. The agent helps me find and connect what is in them.
+The reading stays with me and the paper book. The agent helps me find and connect what is in it.
 
 ## Why not a flatbed {#flatbed}
 
