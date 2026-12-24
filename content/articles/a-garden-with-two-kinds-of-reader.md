@@ -8,12 +8,15 @@ draft = true
 tags = ["digital-garden", "meta", "external-memory", "legibility", "provenance", "open-web"]
 
 [extra]
+hero = "bleed"
+cover = "covers/a-garden-with-two-kinds-of-reader.avif"
+image = "a-garden-with-two-kinds-of-reader.avif"
 author = "Raffael"
 +++
 
 <!--
 Draft, written out in full on 2026-12-24 from the outline of 2026-12-12. The sequel to "This Site Is Becoming a Map".
-Before publishing: the three TODOs, recount the numbers (build of 2026-12-24), a hero, X and LinkedIn drafts.
+Before publishing: the three TODOs, recount the numbers (build of 2026-12-24), X and LinkedIn drafts.
 -->
 
 In October I wrote that [this site is becoming a map](@/articles/this-site-is-becoming-a-map.md). The post ended with a list of what I wanted next: short notes beside the articles, pages that grow, the sources that shaped me, a path from private to public, and a garden that agents can read.
