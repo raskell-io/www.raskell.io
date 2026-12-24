@@ -1,6 +1,6 @@
 # Raskell: all writing in full
 
-> Every published article, review, note, talk, and dataset page on raskell.io by Raffael Schneider, newest first, then the reading log. Generated 2026-12-23. Index: https://raskell.io/llms.txt
+> Every published article, review, note, talk, and dataset page on raskell.io by Raffael Schneider, newest first, then the reading log. Generated 2026-12-24. Index: https://raskell.io/llms.txt
 
 
 ================================================================================
@@ -114,6 +114,10 @@ The laboratory version works. A gas chromatograph separates a smell into its mol
 
 The small version is the electronic nose, an array of gas sensors that each respond to many things. It does not list the molecules. It produces a pattern, and software learns which pattern means what, which is close to how a nose does it. It can be good at a narrow question it was trained on. It is not a general nose, and its sensors drift.
 
+![A mixture of molecules reaches six gas sensors, which each give one reading. The six readings together are compared with stored patterns for hay, mint, and smoke. Mint matches.](https://raskell.io/figures/electronic-nose.svg)
+
+*How an electronic nose works, in principle. No single sensor knows what it is smelling. The six readings together are compared with patterns it has learned.*
+
 The recognition side has moved the most. In November 2026 Osmo told *MIT Technology Review* that its model had reached *"human-level olfactory intelligence"*, by which it means about as good as an average person at detecting smells and telling them apart. That is the company's claim. In the same article the smell scientist Avery Gilbert points out how heavily the work still leans on human sniffers, and Michael Schmuker says the sensors have to improve before industrial or medical use.
 
 ## Writing {#write}
@@ -124,11 +128,19 @@ The current devices are far better engineered and have the same shape. In 2026 a
 
 Every one of these is a printer with a fixed set of inks. A screen gets away with three because the eye has three kinds of cones. A human nose has around 400 kinds of receptor, and I know of no short list of inks that would cover it.
 
+![The eye has three kinds of cone and a screen has three colours. The nose has about 400 kinds of receptor, while a 2026 virtual reality scent display blends eight components and Smell-O-Vision in 1960 had 30 odours.](https://raskell.io/figures/receptors-and-inks.svg)
+
+*One dot is one kind of receptor, or one ink. A device may not need 400 inks. How many it would need is not known.*
+
 ## Is there an RGB for smell? {#rgb}
 
 This is the question I would watch, because there is a hint that the answer is not a flat no.
 
 In 2020 a group around Noam Sobel at the Weizmann Institute published a measure that predicts how similar two mixtures smell. With it they made olfactory metamers: pairs of mixtures that share no molecule and still smell the same to people. Colour has metamers too, and they are why a screen works. It does not reproduce the light that came off the lemon. It sends different light that your eye cannot distinguish from it.
+
+![Mixture A and mixture B contain entirely different molecules, drawn as different structures. Both lead to the same perceived smell.](https://raskell.io/figures/olfactory-metamers.svg)
+
+*An olfactory metamer. The two mixtures have no molecule in common, and people smell the same thing. The molecules are drawn as symbols.*
 
 So a smell writer may not need the original molecules, only some mixture that lands in the same place. That softens what I wrote in the earlier note, that an output device has to put the actual molecules into the air. It has to put molecules there, but perhaps not the same ones. How many inks it would take, I do not know.
 
@@ -157,7 +169,21 @@ I would start with the reader, and take it outdoors. Plants under attack release
 
 That is where this meets another interest of mine, physical AI and robots in agriculture, which my idea of growing [wasabi in the Jura](https://raskell.io/notes/wasabi-in-switzerland/) feeds. A small machine that passes the same plants every day, with a camera and a nose, does not need to know every smell in the world. It needs to know what this bed smelled like yesterday. A cheap sensor that drifts slowly might be good enough for that comparison. I have not tested it.
 
+![A sensor reading, one point per day, rises slowly over three weeks as the sensor drifts, staying inside an expected band. Near the end it leaves the band quickly, which is the signal to look at that bed.](https://raskell.io/figures/sensor-drift.svg)
+
+*Why yesterday helps. Drift is slow, so a sudden step stands out even when the absolute value means little. The curve is an illustration and not a measurement.*
+
+<figure>
+<a href="/images/unbuilt/scent-robot.avif"><img src="/images/unbuilt/scent-robot.avif" alt="Blueprint of a small four-wheeled robot on a stone path beside terraced wasabi beds. An arm holds an air intake above the leaves, and one plant gives off an amber plume among blue ones." width="1280" height="720" loading="lazy"></a>
+<figcaption>The field version, imagined. The amber plant smells different from yesterday, and that is all the machine has to notice.</figcaption>
+</figure>
+
 The format in between needs people more than hardware: someone has to write down what things smell like, in words that others can use. That is [an encyclopaedia of smells](https://raskell.io/notes/an-encyclopaedia-of-smells/), and it is the part I could start on alone.
+
+<figure>
+<a href="/images/unbuilt/scent-device.avif"><img src="/images/unbuilt/scent-device.avif" alt="Blueprint cutaway of a desktop device. On the left, sensors read the air above a sprig of mint. On the right, a ring of glass vials feeds a nozzle that releases an amber mist." width="1280" height="720" loading="lazy"></a>
+<figcaption>The reader and the writer in one box, imagined. It smells the mint on the left and plays it back on the right.</figcaption>
+</figure>
 
 ## References
 

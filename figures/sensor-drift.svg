@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 218" role="img" aria-labelledby="sensor-drift-t sensor-drift-d">
+<title id="sensor-drift-t">Comparing a bed with yesterday</title>
+<desc id="sensor-drift-d">A sensor reading, one point per day, rises slowly over three weeks as the sensor drifts, staying inside an expected band. Near the end it leaves the band quickly, which is the signal to look at that bed.</desc>
+<style>
+svg:root { --ink: #111; --muted: #626260; --line: #ccc; --main: #0a7b84; --mark: #a35c00; background: #f6f5f2; font: 14px system-ui, sans-serif; }
+svg:root .f-title { font-weight: 600; } svg:root .f-note { fill: var(--muted); } svg:root .f-mark-text { fill: var(--mark); }
+svg:root :is(.f-line, .f-quiet, .f-main-line, .f-mark-line, .f-ink-line) { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+svg:root .f-quiet { stroke: var(--line); } svg:root .f-main-line { stroke: var(--main); } svg:root .f-mark-line { stroke: var(--mark); } svg:root .f-ink-line { stroke: var(--ink); }
+svg:root .f-dim { fill: var(--muted); opacity: .55; } svg:root .f-main { fill: var(--main); } svg:root .f-mark { fill: var(--mark); }
+svg:root .f-main-tint { fill: var(--main); opacity: .14; } svg:root .f-mark-tint { fill: var(--mark); opacity: .1; }
+</style>
+<text x="10" y="14" text-anchor="start" class="f-title">Sensor reading</text>
+<path class="f-quiet" d="M10 56H400"/>
+<path class="f-quiet" d="M10 101H400"/>
+<path class="f-quiet" d="M10 146H400"/>
+<path class="f-line" d="M10 30V192H410"/>
+<path class="f-main-tint" d="M10.0 143.6L400.0 109.5L400.0 131.6L10.0 165.7Z"/>
+<path class="f-main-line f-bold" d="M10.0 151.2C13.2 151.9 23.0 155.7 29.5 155.4C36.0 155.2 42.5 151.3 49.0 149.5C55.5 147.7 62.0 144.1 68.5 144.4C75.0 144.7 81.5 150.9 88.0 151.2C94.5 151.5 101.0 147.9 107.5 146.1C114.0 144.3 120.5 140.4 127.0 140.1C133.5 139.9 140.0 143.6 146.5 144.4C153.0 145.2 159.5 146.5 166.0 145.2C172.5 144.0 179.0 138.9 185.5 136.8C192.0 134.6 198.5 132.2 205.0 132.5C211.5 132.8 218.0 138.3 224.5 138.4C231.0 138.6 237.5 134.9 244.0 133.3C250.5 131.8 257.0 129.0 263.5 129.1C270.0 129.2 276.5 134.5 283.0 134.2C289.5 133.9 299.2 128.5 302.5 127.4"/>
+<path class="f-mark-line f-bold" d="M302.5 127.4C305.8 124.9 315.5 118.3 322.0 112.1C328.5 105.9 335.0 97.7 341.5 90.0C348.0 82.3 354.5 73.9 361.0 66.2C367.5 58.6 374.0 50.9 380.5 44.1C387.0 37.3 396.8 28.5 400.0 25.4"/>
+<circle class="f-main" cx="10.0" cy="151.2" r="2.6"/>
+<circle class="f-main" cx="29.5" cy="155.4" r="2.6"/>
+<circle class="f-main" cx="49.0" cy="149.5" r="2.6"/>
+<circle class="f-main" cx="68.5" cy="144.4" r="2.6"/>
+<circle class="f-main" cx="88.0" cy="151.2" r="2.6"/>
+<circle class="f-main" cx="107.5" cy="146.1" r="2.6"/>
+<circle class="f-main" cx="127.0" cy="140.1" r="2.6"/>
+<circle class="f-main" cx="146.5" cy="144.4" r="2.6"/>
+<circle class="f-main" cx="166.0" cy="145.2" r="2.6"/>
+<circle class="f-main" cx="185.5" cy="136.8" r="2.6"/>
+<circle class="f-main" cx="205.0" cy="132.5" r="2.6"/>
+<circle class="f-main" cx="224.5" cy="138.4" r="2.6"/>
+<circle class="f-main" cx="244.0" cy="133.3" r="2.6"/>
+<circle class="f-main" cx="263.5" cy="129.1" r="2.6"/>
+<circle class="f-main" cx="283.0" cy="134.2" r="2.6"/>
+<circle class="f-main" cx="302.5" cy="127.4" r="2.6"/>
+<circle class="f-mark" cx="322.0" cy="112.1" r="2.6"/>
+<circle class="f-mark" cx="341.5" cy="90.0" r="2.6"/>
+<circle class="f-mark" cx="361.0" cy="66.2" r="2.6"/>
+<circle class="f-mark" cx="380.5" cy="44.1" r="2.6"/>
+<circle class="f-mark" cx="400.0" cy="25.4" r="2.6"/>
+<circle class="f-mark-line" cx="341.5" cy="90.0" r="8"/>
+<path class="f-mark-line" d="M332.5 87.0L307.5 66.0H299.5"/>
+<text x="294" y="71" text-anchor="end" class="f-mark-text">look at this bed</text>
+<text x="150" y="180" text-anchor="middle" class="f-note">slow drift, expected</text>
+<text x="410" y="212" text-anchor="end" class="f-title">Days</text>
+</svg>
