@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 262" role="img" aria-labelledby="book-scanner-t book-scanner-d">
+<title id="book-scanner-t">A book scanner, seen from the end of the book</title>
+<desc id="book-scanner-d">A book lies open at a right angle in a V-shaped cradle. A V of glass presses into it from above and flattens both pages. Two cameras above look through the glass, each straight at the page on the opposite side.</desc>
+<style>
+svg:root { --ink: #111; --muted: #626260; --line: #ccc; --main: #0a7b84; --mark: #a35c00; background: #f6f5f2; font: 14px system-ui, sans-serif; }
+svg:root .f-title { font-weight: 600; } svg:root .f-note { fill: var(--muted); } svg:root .f-mark-text { fill: var(--mark); }
+svg:root :is(.f-line, .f-quiet, .f-main-line, .f-mark-line, .f-ink-line) { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+svg:root .f-quiet { stroke: var(--line); } svg:root .f-main-line { stroke: var(--main); } svg:root .f-mark-line { stroke: var(--mark); } svg:root .f-ink-line { stroke: var(--ink); }
+svg:root .f-dim { fill: var(--muted); opacity: .55; } svg:root .f-main { fill: var(--main); } svg:root .f-mark { fill: var(--mark); }
+svg:root .f-main-tint { fill: var(--main); opacity: .14; } svg:root .f-mark-tint { fill: var(--mark); opacity: .1; }
+</style>
+<path class="f-main-tint" d="M284 47L122 101L198 177Z"/>
+<path class="f-main-tint" d="M136 47L298 101L222 177Z"/>
+<path class="f-line" d="M94 97L210 213L326 97"/>
+<path class="f-line" d="M210 213V240M176 240H244"/>
+<path class="f-ink-line" d="M106 97L210 201L314 97M111 92L210 191L309 92M106 97L111 92M314 97L309 92"/>
+<path class="f-ink-line" d="M108.500 94.500L210 196L311.500 94.500"/>
+<path class="f-mark-line" d="M108 77L210 179L312 77"/>
+<g transform="translate(284 47) rotate(45)"><rect class="f-main" x="-17" y="-26" width="34" height="20" rx="3"/><rect class="f-main" x="-7" y="-7" width="14" height="8" rx="1.500"/></g>
+<g transform="translate(136 47) rotate(-45)"><rect class="f-main" x="-17" y="-26" width="34" height="20" rx="3"/><rect class="f-main" x="-7" y="-7" width="14" height="8" rx="1.500"/></g>
+<text class="f-title" x="210" y="16" text-anchor="middle">Two cameras</text>
+<text class="f-mark-text" x="100" y="74" text-anchor="end">glass</text>
+<text x="334" y="92">book</text>
+<text class="f-note" x="282" y="166">cradle</text>
+<text class="f-note" x="210" y="257" text-anchor="middle">moves up to the glass, down to turn a page</text>
+</svg>
