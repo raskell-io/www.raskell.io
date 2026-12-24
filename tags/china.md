@@ -20,7 +20,7 @@ China in history and in technology: the Silk Roads and Sun Tzu, its share of pat
 
 ## Articles
 
-- [Scientific Fiction: Ten Futures, Few People](https://raskell.io/articles/review-ai-2041.md) (2026-12-23): AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why.
+- [Scientific Fiction: Ten Futures, Few People](https://raskell.io/articles/review-ai-2041.md) (2026-12-24): AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why.
 - [The Bottleneck Is Data, and Europe Is Sitting on It](https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it.md) (2026-06-30): Frontier AI is running short on public text, not compute. Europe's edge is the high-quality data it never put online. Capturing it needs coordination.
 - [Patents Per Capita Is a Vanity Metric](https://raskell.io/articles/patents-per-capita-is-a-vanity-metric.md) (2026-05-01): Switzerland tops the Global Innovation Index for the fifteenth year running. As an engineer, that should make you suspicious of the metric, not proud of the country.
 

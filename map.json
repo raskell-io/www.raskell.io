@@ -2,7 +2,7 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-24T05:37:50+00:00",
+ "generated": "2026-12-24T15:04:31+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
@@ -70,6 +70,20 @@
  },
  "nodes": [
   {
+   "id": "a:/articles/review-ai-2041/",
+   "kind": "article",
+   "label": "Scientific Fiction: Ten Futures, Few People",
+   "url": "https://raskell.io/articles/review-ai-2041/",
+   "meta": "2026-12-24 · 15 min",
+   "description": "AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why.",
+   "review": true,
+   "date": "2026-12-24",
+   "minutes": 15,
+   "review_of": "ai-2041",
+   "markdown": "https://raskell.io/articles/review-ai-2041.md",
+   "degree": 14
+  },
+  {
    "id": "a:/articles/stories-without-an-enemy/",
    "kind": "article",
    "label": "Stories Without an Enemy",
@@ -80,20 +94,6 @@
    "minutes": 16,
    "markdown": "https://raskell.io/articles/stories-without-an-enemy.md",
    "degree": 18
-  },
-  {
-   "id": "a:/articles/review-ai-2041/",
-   "kind": "article",
-   "label": "Scientific Fiction: Ten Futures, Few People",
-   "url": "https://raskell.io/articles/review-ai-2041/",
-   "meta": "2026-12-23 · 15 min",
-   "description": "AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why.",
-   "review": true,
-   "date": "2026-12-23",
-   "minutes": 15,
-   "review_of": "ai-2041",
-   "markdown": "https://raskell.io/articles/review-ai-2041.md",
-   "degree": 14
   },
   {
    "id": "a:/articles/worlds-that-talk-back/",
@@ -5471,8 +5471,8 @@
    "kind": "work",
    "label": "The Law of the Sublime",
    "url": "https://raskell.io/reading/#the-law-of-the-sublime",
-   "meta": "Book · Robert Greene · up next",
-   "status": "next",
+   "meta": "Book · Robert Greene · reading now",
+   "status": "reading",
    "author": "Robert Greene",
    "work_kind": "book",
    "year": 2026,
@@ -16255,12 +16255,12 @@
    "rel": "broader"
   },
   {
-   "source": "a:/articles/stories-without-an-enemy/",
+   "source": "a:/articles/review-ai-2041/",
    "target": "t:storytelling",
    "rel": "about"
   },
   {
-   "source": "a:/articles/review-ai-2041/",
+   "source": "a:/articles/stories-without-an-enemy/",
    "target": "t:storytelling",
    "rel": "about"
   },
@@ -17465,6 +17465,21 @@
    "rel": "mascot_of"
   },
   {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "a:/articles/stories-without-an-enemy/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "a:/notes/a-prediction-wrapped-in-a-promise/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/review-ai-2041/",
+   "target": "a:/notes/the-tumult-in-between/",
+   "rel": "links_to"
+  },
+  {
    "source": "a:/articles/stories-without-an-enemy/",
    "target": "a:/articles/worlds-that-talk-back/",
    "rel": "links_to"
@@ -17497,21 +17512,6 @@
   {
    "source": "a:/articles/stories-without-an-enemy/",
    "target": "a:/notes/goat-games/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/review-ai-2041/",
-   "target": "a:/articles/stories-without-an-enemy/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/review-ai-2041/",
-   "target": "a:/notes/a-prediction-wrapped-in-a-promise/",
-   "rel": "links_to"
-  },
-  {
-   "source": "a:/articles/review-ai-2041/",
-   "target": "a:/notes/the-tumult-in-between/",
    "rel": "links_to"
   },
   {

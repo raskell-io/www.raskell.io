@@ -25,7 +25,7 @@ How models learn from data: the mathematics, the training methods, and what the 
 
 ## Articles
 
-- [Scientific Fiction: Ten Futures, Few People](https://raskell.io/articles/review-ai-2041.md) (2026-12-23): AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why.
+- [Scientific Fiction: Ten Futures, Few People](https://raskell.io/articles/review-ai-2041.md) (2026-12-24): AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why.
 - [Solved Enough](https://raskell.io/articles/solved-enough.md) (2026-12-14): In 2026 I came to think that software engineering is largely solved. What I mean by that, where the interesting work goes next, and how I could be wrong.
 - [The Original Data Company](https://raskell.io/articles/the-original-data-company.md) (2026-11-01): Insurers say they are not tech companies. Yet an insurer sells a prediction wrapped in a promise, and has since a 1693 life table: the original data company.
 - [An Evaluation You Can Learn](https://raskell.io/articles/an-evaluation-you-can-learn.md) (2026-10-27): NNUE from scratch: a piece-square table with a hidden layer, updated two rows at a time, quantised to integers, fast enough for a million calls a second.

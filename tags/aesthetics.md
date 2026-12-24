@@ -37,4 +37,4 @@ A named look and mood shared by a community: colours, materials, places, music, 
 
 ## Reading
 
-- [The Law of the Sublime](https://raskell.io/reading/#the-law-of-the-sublime) (Robert Greene, next)
+- [The Law of the Sublime](https://raskell.io/reading/#the-law-of-the-sublime) (Robert Greene, reading)

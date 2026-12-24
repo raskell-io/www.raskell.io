@@ -2,7 +2,7 @@
 title: "Scientific Fiction: Ten Futures, Few People"
 url: https://raskell.io/articles/review-ai-2041/
 author: Raffael Schneider
-date: 2026-12-23
+date: 2026-12-24
 description: "AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why."
 tags: [science-fiction, forecasting, storytelling, immersion, machine-learning, future-of-work, china]
 categories: [reviews]
