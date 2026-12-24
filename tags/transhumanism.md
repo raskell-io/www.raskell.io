@@ -20,6 +20,7 @@ The hope of outgrowing the human body and mind through technology: the singulari
 
 ## Notes
 
+- [The end of childhood](https://raskell.io/notes/the-end-of-childhood.md) (2026-12-24): Transhumanists hope we will outgrow ourselves. In Clarke's Childhood's End something else does it for us, and I would have ended it differently.
 - [A different spin](https://raskell.io/notes/a-different-spin.md) (2026-10-26): I share the transhumanist instinct that minds built outside biology will carry us past our limits. Mine comes from the oldest texts, not the newest valley.
 
 ## Reading

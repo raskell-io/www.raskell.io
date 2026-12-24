@@ -30,6 +30,7 @@ Designs for a better society, imagined or attempted: colonies, planned economies
 
 ## Notes
 
+- [The end of childhood](https://raskell.io/notes/the-end-of-childhood.md) (2026-12-24): Transhumanists hope we will outgrow ourselves. In Clarke's Childhood's End something else does it for us, and I would have ended it differently.
 - [Shanshui Paradise](https://raskell.io/notes/shanshui-paradise.md) (2026-12-16): The look of several heroes on this site, named: a shan shui scroll in which calm white architecture sits beside the wild without replacing it.
 - [Tenants of the Earth](https://raskell.io/notes/tenants-of-the-earth.md) (2026-12-10): Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.
 

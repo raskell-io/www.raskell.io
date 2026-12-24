@@ -33,6 +33,7 @@ What intelligence is and how it arises, in brains, in neuron cultures, and in ma
 
 ## Notes
 
+- [The end of childhood](https://raskell.io/notes/the-end-of-childhood.md) (2026-12-24): Transhumanists hope we will outgrow ourselves. In Clarke's Childhood's End something else does it for us, and I would have ended it differently.
 - [Smell is pattern recognition](https://raskell.io/notes/smell-is-pattern-recognition.md) (2026-11-21): Max Bennett explains neural networks with the nose. For the brain, smell is the easiest pattern to recognise; for machines, the hardest sense to build.
 - [Its magic crumbles away](https://raskell.io/notes/its-magic-crumbles-away.md) (2026-11-14): Weizenbaum said a program's magic crumbles once it is explained. Karen Hao ends her book on it. True of ELIZA, not of language models.
 - [Intelligence is compression](https://raskell.io/notes/intelligence-is-compression.md) (2026-11-14): Ilya Sutskever's internal slogan at OpenAI: a model that must predict the world has to compress it. I think it is the most useful definition we have.

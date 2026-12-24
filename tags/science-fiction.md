@@ -23,6 +23,7 @@ Fiction as a thought experiment: cloned dinosaurs and chaos theory, post-scarcit
 
 ## Notes
 
+- [The end of childhood](https://raskell.io/notes/the-end-of-childhood.md) (2026-12-24): Transhumanists hope we will outgrow ourselves. In Clarke's Childhood's End something else does it for us, and I would have ended it differently.
 - [My GOAT novels](https://raskell.io/notes/goat-novels.md) (2026-12-11): My twenty greatest novels of all time as one chart, from The Brothers Karamazov to The Odyssey.
 - [My GOAT films](https://raskell.io/notes/goat-films.md) (2026-11-23): My twenty-five greatest films of all time as one chart, from Eyes Wide Shut to Lost in Translation.
 - [Everything is a fractal](https://raskell.io/notes/everything-is-a-fractal.md) (2026-10-31): The idea I have carried longest: the same patterns recur at every scale. When something holds at three scales, it is usually something real about the world.
