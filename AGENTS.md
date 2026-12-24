@@ -483,6 +483,10 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
   `grade = "aqua"` under `[extra]` (`templates/partials/grades/`, one branch per grade in `body_end.html`). Colour
   swatches after a name: `{{ <palette name="Y2K" colors="#c8d0d8 #8fb3d9" /> }}`. The Markdown copy turns the figure into
   images and its caption, and writes the palette's codes out.
+- A meme goes in `{{ <meme src="name.jpg" alt="The picture, and every word on it" credit="Where it is from" /> }}` (theme): a
+  print taped to the page, always in its own colours, without a figure number. Leave the picture as it was found, black
+  bars and JPEG noise included, and never explain the joke. `text="line|line"` adds greentext under it, only when the
+  author wrote the lines. The Markdown copy carries the picture, the greentext, and the credit.
 - A person named in `extra.people` is shown in the text at the first mention in the prose, once per page:
   `{{ <person name="C. G. Jung" /> }}`, or `{{ <person name="C. G. Jung" text="Jung" /> }}` when the sentence says less than the
   full name. It sets the portrait (or the initials) and the name, with a dotted

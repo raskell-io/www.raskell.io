@@ -193,6 +193,19 @@ def graded_figures(body):
                   flags=re.M | re.S)
 
 
+def memes(body):
+    # {{ meme(src="a.avif", alt="...", text="one|two", credit="...", url="...") }}  ->  the image, the greentext, the credit.
+    def one(m):
+        f = lambda k: (re.search(r'\b%s\s*=\s*"((?:[^"\\]|\\.)*)"' % k, m.group(1)) or re.match("()", "")).group(1)
+        out = ["![%s](%s/%s)" % (f("alt"), BASE, f("src"))]
+        if f("text"):
+            out.append("\n".join("    >" + t.strip() for t in f("text").split("|")))
+        if f("credit"):
+            out.append("[%s](%s)" % (f("credit"), f("url")) if f("url") else f("credit"))
+        return "\n\n".join(out)
+    return re.sub(r"^[ \t]*\{\{\s*meme\((.*)\)\s*\}\}[ \t]*$", one, body, flags=re.M)
+
+
 def wrapper_shortcodes(body):
     # {% type_cards(...) %} and {% tiles(...) %} only set a Markdown list apart: drop the tags, keep the list.
     return re.sub(r"^[ \t]*\{%\s*(?:type_cards|tiles)\(.*?\)\s*%\}[ \t]*\n(.*?)\n[ \t]*\{%\s*end\s*%\}[ \t]*$",
@@ -382,7 +395,7 @@ def entry(section, slug, fm, body):
         "section": section,
         "url": "%s/%s/%s/" % (BASE, section, slug),
         "md": "%s/%s/%s.md" % (BASE, section, slug),
-        "body": slides_to_markdown(body) if section == "talks" else figure_shortcodes(x_post_shortcodes(quote_shortcodes(excerpt_shortcodes(wrapper_shortcodes(plain_shortcodes(graded_figures(drop_inline_shortcodes(absolute_links(body.strip()))))))))),
+        "body": slides_to_markdown(body) if section == "talks" else figure_shortcodes(x_post_shortcodes(quote_shortcodes(excerpt_shortcodes(wrapper_shortcodes(plain_shortcodes(memes(graded_figures(drop_inline_shortcodes(absolute_links(body.strip())))))))))),
     }
 
 
