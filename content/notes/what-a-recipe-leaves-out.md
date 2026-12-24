@@ -2,20 +2,16 @@
 title = "What a recipe leaves out"
 date = 2026-12-24
 description = "Programmers explain programs with recipes. I think recipes need more of what engineers write down, and engineers could learn something from cooks."
-draft = true
 
 [taxonomies]
 tags = ["food", "tacit-knowledge", "legibility", "observability", "provenance"]
 +++
 
-<!--
-Draft of 2026-12-24. TODO (Raffael): what the coworker added to the idea; a dish that failed because of something the recipe did not say.
-The steak is an illustration from the sources below, not a dish cooked to these numbers.
--->
-
 Recipes are how we explain programs to people who do not program. The ingredients are the input, the steps are the code, the dish is the output. I have heard it many times, and I have always felt that the comparison only went one way. Programming borrowed the recipe, and home cooking got little back.
 
-A coworker helped me to sharpen the idea. The usual recipe is a list of ingredients and a list of steps. As a specification, that is thin. It leaves out most of what decides whether the dish works.
+A coworker helped me to sharpen the idea. He cooks for his family, and at the moment he is into baking sourdough bread. One of my aunts says similar things, and she comes from the professional side: she worked for a long time as a pastry chef in high-end kitchens, mostly in Austria. She is retired now, and still cooks and bakes.
+
+The usual recipe is a list of ingredients and a list of steps. As a specification, that is thin. It leaves out most of what decides whether the dish works.
 
 ## What I would add {#add}
 
@@ -37,12 +33,15 @@ The drop of water is a measurement too. It skitters because it floats on its own
 
 Air pressure sounds like pedantry until you cook on a mountain. Water boils at 100 °C at sea level and at about 95 °C at 1,500 metres, so everything simmered there takes longer. Drier air also pulls moisture out of food faster. A recipe that says "boil for ten minutes" was written somewhere, and it rarely says where.
 
-Bakers already deal with this. They aim for a dough temperature, and the water is whatever gets them there:
+Bakers already deal with this. They aim for a dough temperature, and the water is whatever gets them there. With sourdough, the starter goes into the sum as well:
 
 ```text
-water = 3 × target dough − flour − room − friction of the mixer
-
-3 × 76 − 72 − 74 − 24 = 58 °F   (about 14 °C)
+  4 × target dough    300 °F  (4 × 75)
+− flour                68
+− room                 68
+− starter              71
+− mixer friction       26
+= water                67 °F  (19 °C)
 ```
 
 On a colder day the same bread needs warmer water. The recipe does not give the water temperature. It gives the target and the way to calculate it, and it works in a kitchen the author has never seen.
@@ -80,7 +79,7 @@ I plan to put a few recipes of my own on this site. They will have to say where 
 
 - [Maillard reaction](https://en.wikipedia.org/wiki/Maillard_reaction) and [Leidenfrost effect](https://en.wikipedia.org/wiki/Leidenfrost_effect), Wikipedia, for the two temperatures.
 - Colorado State University Extension, [High elevation food preparation](https://extension.colostate.edu/resource/high-elevation-food-preparation/), for boiling points and dry air.
-- King Arthur Baking, [Dough temperature](https://www.kingarthurbaking.com/pro/reference/dough-temperature), for the formula and the example.
+- King Arthur Baking, [Dough temperature](https://www.kingarthurbaking.com/pro/reference/dough-temperature), for the formula and the example, which it gives for any dough with a preferment.
 - [ISA-88](https://en.wikipedia.org/wiki/ISA-88), Wikipedia, and US patent [6,834,370](https://patents.google.com/patent/US6834370B1/en), which quotes the standard's definitions of the four recipes.
 - NASA Spinoff, [on HACCP and the Apollo programme](https://spinoff.nasa.gov/node/11346), and [HACCP](https://en.wikipedia.org/wiki/Hazard_analysis_and_critical_control_points), Wikipedia.
 - *Modernist Cuisine*, [Inside the lab: trials and variables](https://modernistcuisine.com/mc/inside-the-lab-with-the-modernist-cuisine-kitchen-team-trials-and-variables).
