@@ -36,6 +36,7 @@ Exit status 1 when there is an error, so CI or a pre-commit hook can use it.
     year old is a note, so it gets read again and either changed or confirmed with a new `updated`.
   - revisions ([[extra.revisions]] on a page): each needs a date (YYYY-MM-DD, not before the page's `date` and not
     in the future) and a note; when the newest is later than `date`, `updated` must name the same day (an error).
+  - open questions to the author: a page that is not a draft with a line starting **TODO, or "TODO (Raffael)" (an error).
 """
 import glob
 import os
@@ -556,6 +557,15 @@ for path in sorted(glob.glob("static/figures/*.svg")):
         print("%s: %s" % (path, w)); errors += 1
     if path not in placed:
         print("%s: no page uses this drawing" % path)
+
+# A page that goes out must not carry an open question to the author (a box starting "TODO", or "TODO (Raffael)").
+for path in sorted(glob.glob("content/**/*.md", recursive=True)):
+    text = open(path).read()
+    if re.search(r"^draft\s*=\s*true", text, re.M):
+        continue
+    for n, line in enumerate(text.splitlines(), 1):
+        if re.match(r"^>?\s*\*\*TODO\b", line) or "TODO (Raffael)" in line:
+            print("%s:%d: published with an open TODO" % (path, n)); errors += 1
 
 print("tags-check: %d defined, %d used, %d errors" % (len(vocab), len(used), errors))
 sys.exit(1 if errors else 0)

@@ -75,7 +75,7 @@ All three have weaknesses. The first relies on what people say about themselves,
 
 There is an older version of this story, and it takes place in a household too. Between the 1920s and the 1970s American homes got washing machines, electric irons, gas stoves and running hot water. In 1974 the sociologist Joann Vanek [compared time diaries](https://www.scientificamerican.com/article/time-spent-in-housework/) from both ends of that period and found that women without a paid job spent just as much time on housework as their grandmothers had. The historian [Ruth Schwartz Cowan](https://hss.sas.upenn.edu/sites/default/files/Industrial%20Revolution%20in%20the%20Home.pdf) offered an explanation: some jobs went faster, new ones took their place, and standards went up. Once washing was easy, people wanted clean sheets more often.
 
-This site is my own clean linen. In 2025 I published two articles here, and in 2026 it is 64 so far. Research and checking go faster now, so I do more of both.
+This site is my own clean linen. In 2025 I published two articles here, and in 2026 it is 66, counting this one. Research and checking go faster now, so I do more of both.
 
 The story has a second half, though, which I had not known. In 2016 Jonathan Gershuny and Teresa Harms went back to the original diaries of the 1920s, found many of them in the National Archives, and [recounted](https://doi.org/10.1093/sf/sow073). Their figures are for married women on farms and in small towns:
 

@@ -12,7 +12,7 @@ author = "Raffael"
 in_short = [
   "A year ago, after a trip to Okinawa, I bet that AI would loosen the hold of the platforms and make small, independent sites viable again; this is the check.",
   "The part about machines reading small sites held up in my own work; the part about the middleman losing power I had too simple, because I now depend on a few model companies.",
-  "The year had three parts for me: building and travelling in spring, two silent months on this site in late summer, and an autumn in which almost everything came out at once.",
+  "The year had three parts for me: building and travelling in spring, a late summer away in Corfu, Hong Kong and Okinawa, and an autumn in which almost everything came out at once.",
   "The conclusion I expect to last is that software engineering is largely solved, which makes data about the world the scarce thing and the next gate.",
   "Edge tools, which I had named as my part of the bet, got less of my time than I promised; games, engines, notes and agents got more.",
   "For 2027 I make fewer promises about software and some about the rest of life.",
@@ -20,8 +20,6 @@ in_short = [
 +++
 
 Last year's piece was written with Okinawa still in my head. This spring I stood on the other side of the same ocean. After RSAC in San Francisco some of us drove down the coast, through Big Sur, and I remember looking out at the Pacific and thinking that the reef was somewhere over there, doing what reefs do.
-
-> **TODO (Raffael):** the drive through Big Sur is from your RSAC article. The thought about the reef is mine. Keep it only if something like it happened, or name the place where you really thought about last year's piece.
 
 In [Looking back on 2025](/articles/looking-back-on-2025/) I said that the web was meant to be a reef and had become a fish farm, that AI might be the fever that breaks the infection, and that I was betting on many small nodes connected by open protocols. A bet deserves to be looked up afterwards. So before anything else, here it is, claim by claim.
 
@@ -43,9 +41,9 @@ The second row is where I was wrong, or early in a way that looks the same. I im
 
 **Spring** was for building and travelling. In March, Milan Duric and I [spoke at RSAC](/articles/notes-from-rsac-2026/), my first time there as a speaker. At home I was deep in what I called [conquest mode](/articles/how-i-work-these-days/), turning a backlog of years into things that exist. The [handbook](/series/the-agent-platform-handbook/) on building an agent platform started in June, in a month with nine articles and [a talk in Basel](/talks/iat-13-basel/).
 
-**Late summer** is a hole. Between 18 July and 15 October nothing appeared here.
+**Late summer** was for being away. Between 18 July and 15 October nothing appeared here, and part of the reason is simple: I was travelling. I spent two weeks on [Corfu](/notes/where-i-feel-at-home/) with my aunt, and went straight on to East Asia for three more, to Hong Kong and, again, to Okinawa. There were retreats, some time offline, and room to think about other things.
 
-> **TODO (Raffael):** what happened in August and September? Holiday, work, tiredness, something you would rather keep private? One honest sentence is enough, and the piece is better for it. Leaving the gap unexplained is also fine, but then cut this block.
+I have come to believe that switching off for short periods is part of being able to focus at all. It is when I reflect, and when I dream. The agents I work with need something like it, too. Every now and then Claude has to compact its context before it can go on, and at night my notes [dream](/articles/context-is-king/), which is what I call the pass that sorts what the day left behind. Mine took five weeks and had better beaches.
 
 **Autumn** was everything at once. The site was redesigned around a map. I began writing notes, short ones, which turned out to be the form I had been missing. Kishi, Rainbow River, Hotaru and WASM-AD appeared within a few weeks of one another. I went to Zurich for the [Agentic Engineering Days](/articles/agentic-engineering-days-zurich-2026/) and had two lunches in Basel about [specifications and compilers](/articles/the-spec-the-agent-does-not-write/) that I am still thinking about.
 
@@ -53,12 +51,10 @@ The count, for the record:
 
 | On this site in 2026 | |
 |---|---|
-| Articles | 61, of which 11 belong to the handbook |
-| Notes | 108, all since October |
+| Articles | 69, counting this one, of which 11 belong to the handbook |
+| Notes | 132, all since October |
 | Articles in January, August and September | none |
 | Articles in November | 17 |
-
-> **TODO:** recounted on 13 December (English articles dated 2026 and not drafts, notes likewise; the same method gives 57 and 82 for 3 December). Recount on the 31st: the seven December drafts, this piece included, would make it 68 articles if all of them go out.
 
 Seventeen articles in a month is too many, and I know how it was possible. Agents helped with the research, the checking and the building, and I rewrote until it sounded like me. I have tried to be strict about sources because of it. If a machine makes it cheap to say things, the obligation to say only what holds goes up.
 
@@ -81,8 +77,6 @@ It also explains my own detour. I trained engines and simulated neurons this yea
 ## What changed in me
 
 The larger change of the year was not about the web, and I have written about it separately in [After the Backlog](/articles/after-the-backlog/). I became someone who looks after agents for most of the day, at work and at home, and for the first time I do not feel behind on my own ideas.
-
-> **TODO (Raffael):** name one person, book or conversation from 2026 that changed your mind. From the reading log the candidates would be *The Infinity Machine* (8.5) and *Geschichte vom Rande der Stadt*, whose review is still a draft. I did not want to choose for you.
 
 ## 2027
 

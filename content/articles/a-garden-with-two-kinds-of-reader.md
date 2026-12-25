@@ -1,5 +1,5 @@
 +++
-title = "A Garden With Two Kinds of Reader"   # working title
+title = "A Garden With Two Kinds of Reader"
 date = 2026-12-29
 description = "In October this site started becoming a map. Now it is a garden for people and for AI agents. What changed, and what the evidence says."
 draft = true
@@ -13,11 +13,6 @@ cover = "covers/a-garden-with-two-kinds-of-reader.avif"
 image = "a-garden-with-two-kinds-of-reader.avif"
 author = "Raffael"
 +++
-
-<!--
-Draft, written out in full on 2026-12-24 from the outline of 2026-12-12. The sequel to "This Site Is Becoming a Map".
-Before publishing: the three TODOs, recount the numbers (build of 2026-12-24), X and LinkedIn drafts.
--->
 
 In October I wrote that [this site is becoming a map](@/articles/this-site-is-becoming-a-map.md). The post ended with a list of what I wanted next: short notes beside the articles, pages that grow, the sources that shaped me, a path from private to public, and a garden that agents can read.
 
@@ -105,8 +100,6 @@ Here is what an agent gets when it asks this site's MCP server what I mean by a 
 
 The `origin` field comes from the [lexicon](@/lexicon.md). Before a term goes in, I search for earlier uses. Of the 21 terms there today, I coined five, adopted one, and sharpened fifteen, which means that somebody else had used the phrase for a similar idea before me. That did not bother me. I had arrived at most of those ideas on my own, and people have the same ideas in parallel. The search tells me whom to credit.
 
-> **TODO (Raffael):** has an assistant ever told you, or somebody else, something about you or this site, right or wrong? One real example belongs here. If there is none, this box goes.
-
 ## What the evidence says about the formats {#formats}
 
 Every page here is also published as Markdown. The site has an `llms.txt` file, JSON-LD on every page, the topics as a SKOS vocabulary, the map as JSON, and an MCP server. I built all of that because it seemed right. For this article I looked up whether any of it works.
@@ -132,8 +125,6 @@ An article is true as of its date. If I change my mind, the old article can stay
 When I read one again, I set a new `updated` date, even if nothing had to change. A script reminds me when a page has gone a year without that. Notes can also carry a short list of revisions that I write by hand. I do not generate it from the Git history, because a commit message is written for me and a revision line is written for the reader.
 
 Web pages also disappear. Pew found that 38% of the pages that existed in 2013 were gone ten years later. A static site in plain files should survive longer than most, but surviving is not the same as staying true. The oldest of these pages is from November, so I do not know yet whether I will keep the habit.
-
-> **TODO (Raffael):** which of the pages about you was the hardest to write, or which one did you leave out on purpose?
 
 ## What goes public {#disclosure}
 
@@ -162,8 +153,6 @@ There is a limit to this. I can check each page, but the picture that all of the
 The October post said that a garden is not designed up front. That turned out to be true. I had planned a map and some short notes. The lexicon, the pages about myself, and the [meme wall](/memes/) came up along the way.
 
 If you want to start one, I would skip the formats. Write notes, link them to each other in the text, and give each subject one sentence that defines it. That is useful for a person, for an agent, and for you in a year, and everything else on this page can be generated from it later.
-
-> **TODO (Raffael):** the last line is yours. Who do you keep this garden for?
 
 ## References
 
