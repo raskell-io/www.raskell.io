@@ -20,4 +20,5 @@ Land and natural resources, which nobody made: who may own them, the rent they e
 
 ## Notes
 
+- [Rent on intelligence](https://raskell.io/notes/rent-on-intelligence.md) (2026-12-27): I wrote that AI will become a utility, and then worried that its owners will take the gains. Henry George's idea of rent helps me see when each is true.
 - [Tenants of the Earth](https://raskell.io/notes/tenants-of-the-earth.md) (2026-12-10): Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.

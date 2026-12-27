@@ -25,3 +25,11 @@ Named by John McCarthy (1961), https://multicians.org/project-mac.html; defined 
 ## Articles
 
 - [The Economics of Inference](https://raskell.io/articles/the-economics-of-inference.md) (2026-04-22): Inference tokens are not API calls. They are a metered resource that is consumed, generates value, and correlates with power draw. The economics of the post-AI world look less like software and more like water, electricity, and gas.
+
+## Notes
+
+- [Rent on intelligence](https://raskell.io/notes/rent-on-intelligence.md) (2026-12-27): I wrote that AI will become a utility, and then worried that its owners will take the gains. Henry George's idea of rent helps me see when each is true.
+
+## Reading
+
+- [AGI Economy](https://raskell.io/reading/#agi-economy) (Jeon Ho-gyeom, backlog): 지능이 구독되는 시대, 부와 권력의 재편

@@ -26,6 +26,7 @@ What AI does to jobs and livelihoods: the interval before any post-scarcity econ
 
 ## Articles
 
+- [After the Backlog](https://raskell.io/articles/after-the-backlog.md) (2026-12-27): With AI agents I built the things I had carried around for years. The hours I saved did not become free on their own, and I had to ask what I wanted them for.
 - [Scientific Fiction: Ten Futures, Few People](https://raskell.io/articles/review-ai-2041.md) (2026-12-24): AI 2041 pairs ten stories by Chen Qiufan with ten essays by Kai-Fu Lee. The essays have aged well. The stories felt flat to me, and I try to say why.
 - [I Stopped Consuming](https://raskell.io/articles/i-stopped-consuming.md) (2026-11-24): I stopped renting my entertainment and started building it: games, a language app, a chess app, ambient music. What it costs, and why it feels like play.
 - [The Phrase That Stayed](https://raskell.io/articles/review-skin-in-the-game.md) (2026-11-21): I kept one phrase from Taleb's Skin in the Game. Now that code is cheap, I think it names what is left: someone who owns the outcome.
@@ -48,6 +49,7 @@ What AI does to jobs and livelihoods: the interval before any post-scarcity econ
 
 ## Reading
 
+- [AGI Economy](https://raskell.io/reading/#agi-economy) (Jeon Ho-gyeom, backlog): 지능이 구독되는 시대, 부와 권력의 재편
 - [Economic Possibilities for our Grandchildren](https://raskell.io/reading/#economic-possibilities-for-our-grandchildren) (John Maynard Keynes, backlog): Keynes's 1930 prediction that a century of growth would solve the economic problem and leave us with leisure.
 - [Four Futures](https://raskell.io/reading/#four-futures) (Peter Frase, backlog): Four possible futures after capitalism, from abundance or scarcity crossed with equality or hierarchy.
 - [The Age of Em](https://raskell.io/reading/#the-age-of-em) (Robin Hanson, backlog): An economist works out what a world run by emulated human brains would look like, in detail.

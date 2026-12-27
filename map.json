@@ -2,29 +2,29 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-25T12:13:20+00:00",
+ "generated": "2026-12-27T00:38:00+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 822,
-  "links": 3989,
+  "nodes": 827,
+  "links": 4026,
   "kinds": {
-   "article": 71,
-   "note": 132,
+   "article": 72,
+   "note": 134,
    "talk": 1,
    "dataset": 2,
    "tag": 235,
    "series": 2,
    "category": 3,
    "project": 32,
-   "work": 186,
-   "author": 93,
+   "work": 187,
+   "author": 94,
    "photo": 21,
    "radar": 38,
    "hub": 6
   },
   "relations": {
-   "about": 2277,
+   "about": 2293,
    "broader": 353,
    "defined_in": 11,
    "first_used_in": 21,
@@ -32,14 +32,14 @@
    "in_category": 31,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 658,
-   "mentions": 176,
+   "links_to": 672,
+   "mentions": 179,
    "in_group": 35,
    "related": 8,
-   "names": 70,
+   "names": 71,
    "reviews": 10,
-   "discusses": 165,
-   "by": 82,
+   "discusses": 167,
+   "by": 83,
    "cites": 5,
    "illustrates": 21,
    "depicts": 4,
@@ -69,6 +69,18 @@
   "mascot_of": "a mascot belongs to a person or a site"
  },
  "nodes": [
+  {
+   "id": "a:/articles/after-the-backlog/",
+   "kind": "article",
+   "label": "After the Backlog",
+   "url": "https://raskell.io/articles/after-the-backlog/",
+   "meta": "2026-12-27 · 13 min",
+   "description": "With AI agents I built the things I had carried around for years. The hours I saved did not become free on their own, and I had to ask what I wanted them for.",
+   "date": "2026-12-27",
+   "minutes": 13,
+   "markdown": "https://raskell.io/articles/after-the-backlog.md",
+   "degree": 19
+  },
   {
    "id": "a:/articles/review-ai-2041/",
    "kind": "article",
@@ -105,7 +117,7 @@
    "date": "2026-12-21",
    "minutes": 30,
    "markdown": "https://raskell.io/articles/worlds-that-talk-back.md",
-   "degree": 32
+   "degree": 33
   },
   {
    "id": "a:/articles/solved-enough/",
@@ -244,7 +256,7 @@
    "date": "2026-11-24",
    "minutes": 17,
    "markdown": "https://raskell.io/articles/i-stopped-consuming.md",
-   "degree": 39
+   "degree": 40
   },
   {
    "id": "a:/articles/review-skin-in-the-game/",
@@ -446,7 +458,7 @@
    "date": "2026-10-30",
    "minutes": 21,
    "markdown": "https://raskell.io/articles/shiioo-reimagined-and-a-home-ai-lab.md",
-   "degree": 21
+   "degree": 22
   },
   {
    "id": "a:/articles/win-everything-control-no-one/",
@@ -522,7 +534,7 @@
    "minutes": 14,
    "review_of": "this-is-for-everyone",
    "markdown": "https://raskell.io/articles/the-web-was-the-training-set.md",
-   "degree": 21
+   "degree": 22
   },
   {
    "id": "a:/articles/observability-is-not-logging/",
@@ -570,7 +582,7 @@
    "date": "2026-07-09",
    "minutes": 11,
    "markdown": "https://raskell.io/articles/the-model-is-a-dependency.md",
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "a:/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/",
@@ -762,7 +774,7 @@
    "date": "2026-04-16",
    "minutes": 16,
    "markdown": "https://raskell.io/articles/what-sixteen-ai-agents-taught-me-about-management.md",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "a:/articles/crdts-in-practice-what-the-papers-dont-tell-you/",
@@ -835,7 +847,7 @@
    "updated": "2026-03-15",
    "minutes": 9,
    "markdown": "https://raskell.io/articles/how-i-work-these-days.md",
-   "degree": 27
+   "degree": 28
   },
   {
    "id": "a:/articles/archipelag-io-distributed-compute-from-mining-rigs-to-open-beta/",
@@ -951,6 +963,28 @@
    "updated": "2026-04-12",
    "minutes": 1,
    "markdown": "https://raskell.io/articles/hello-and-outlook.md",
+   "degree": 4
+  },
+  {
+   "id": "a:/notes/rent-on-intelligence/",
+   "kind": "note",
+   "label": "Rent on intelligence",
+   "url": "https://raskell.io/notes/rent-on-intelligence/",
+   "meta": "2026-12-27",
+   "description": "I wrote that AI will become a utility, and then worried that its owners will take the gains. Henry George's idea of rent helps me see when each is true.",
+   "date": "2026-12-27",
+   "markdown": "https://raskell.io/notes/rent-on-intelligence.md",
+   "degree": 10
+  },
+  {
+   "id": "a:/notes/inside-the-silicon/",
+   "kind": "note",
+   "label": "Inside the silicon",
+   "url": "https://raskell.io/notes/inside-the-silicon/",
+   "meta": "2026-12-27",
+   "description": "Jesse Bounds built a flight through a Mac Studio, from the aluminium case down to single atoms, and it runs in the browser. Mine is waiting for me.",
+   "date": "2026-12-27",
+   "markdown": "https://raskell.io/notes/inside-the-silicon.md",
    "degree": 4
   },
   {
@@ -1283,7 +1317,7 @@
    "description": "I was raised to become an artist and became a computer person instead. The talent turned into design, and art is still what I think humans are for.",
    "date": "2026-12-12",
    "markdown": "https://raskell.io/notes/about-art-and-skill.md",
-   "degree": 21
+   "degree": 22
   },
   {
    "id": "a:/notes/unison/",
@@ -1384,7 +1418,7 @@
    "description": "The city I am from and still choose: the river, paper and print, silk and dye, the thinkers, the meetings that changed the world, and Termina.",
    "date": "2026-12-11",
    "markdown": "https://raskell.io/notes/basel.md",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "a:/notes/where-i-feel-at-home/",
@@ -1406,7 +1440,7 @@
    "description": "Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/when-work-is-no-longer-forced.md",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "a:/notes/what-i-use/",
@@ -1428,7 +1462,7 @@
    "description": "Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/tenants-of-the-earth.md",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "a:/notes/seven-languages-unevenly/",
@@ -1528,7 +1562,7 @@
    "description": "In 2026 my job became keeping a zoo of Claude Code and Codex sessions, at work and at home. I like it more than I expected.",
    "date": "2026-12-01",
    "markdown": "https://raskell.io/notes/the-zookeeper.md",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "a:/notes/the-first-transistor/",
@@ -2210,7 +2244,7 @@
    "description": "Tokens will be a metered utility and AI as ordinary as electricity. Until then, learning to use it well is an advantage that will not come around again.",
    "date": "2026-10-25",
    "markdown": "https://raskell.io/notes/the-window-before-the-utility.md",
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "a:/notes/the-warehouse-knows-the-network/",
@@ -2287,7 +2321,7 @@
    "description": "The right word for what AI gives an individual builder is power, meant as capability rather than domination. It is refreshing to say so.",
    "date": "2026-10-25",
    "markdown": "https://raskell.io/notes/power-in-the-good-sense.md",
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "a:/notes/ideas-stop-waiting/",
@@ -2464,11 +2498,11 @@
    "kind": "tag",
    "label": "Abundance",
    "url": "https://raskell.io/tags/abundance/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 5 pages",
    "description": "Making what is scarce plentiful on purpose: building homes, energy, and compute until they are cheap, and the politics of supply that gets there.",
    "topic_kind": "concept",
-   "pages": 4,
-   "degree": 14
+   "pages": 5,
+   "degree": 15
   },
   {
    "id": "t:addiction",
@@ -2565,11 +2599,11 @@
    "kind": "tag",
    "label": "Agents",
    "url": "https://raskell.io/tags/agents/",
-   "meta": "Concept · 58 pages",
+   "meta": "Concept · 60 pages",
    "description": "LLM agents as software: the loop, tools, context, memory, sandboxes, and the platform underneath them.",
    "topic_kind": "concept",
-   "pages": 58,
-   "degree": 84
+   "pages": 60,
+   "degree": 86
   },
   {
    "id": "t:ai-alignment",
@@ -2709,11 +2743,11 @@
    "kind": "tag",
    "label": "Augmentation",
    "url": "https://raskell.io/tags/augmentation/",
-   "meta": "Concept · 12 pages",
+   "meta": "Concept · 13 pages",
    "description": "Computers that extend what people can do instead of replacing them: Licklider's symbiosis, Kasparov's centaur chess, and working alongside coding agents.",
    "topic_kind": "concept",
-   "pages": 12,
-   "degree": 23
+   "pages": 13,
+   "degree": 24
   },
   {
    "id": "t:basel",
@@ -2954,11 +2988,11 @@
    "kind": "tag",
    "label": "Imagination and creativity",
    "url": "https://raskell.io/tags/creativity/",
-   "meta": "Concept · 4 pages",
+   "meta": "Concept · 5 pages",
    "description": "Making things instead of only consuming them: the imagination behind a work, and what changes when making becomes cheap.",
    "topic_kind": "concept",
-   "pages": 4,
-   "degree": 8
+   "pages": 5,
+   "degree": 9
   },
   {
    "id": "t:cryptocurrency",
@@ -3064,11 +3098,11 @@
    "kind": "tag",
    "label": "Design",
    "url": "https://raskell.io/tags/design/",
-   "meta": "Domain · 8 pages",
+   "meta": "Domain · 9 pages",
    "description": "How things are shaped for people: visual and interface design, layout, colour and form, and the decisions behind a page, a product, or a mark.",
    "topic_kind": "domain",
-   "pages": 8,
-   "degree": 13
+   "pages": 9,
+   "degree": 14
   },
   {
    "id": "t:determinism",
@@ -3142,11 +3176,11 @@
    "kind": "tag",
    "label": "Economics",
    "url": "https://raskell.io/tags/economics/",
-   "meta": "Concept · 14 pages",
+   "meta": "Concept · 15 pages",
    "description": "Cost, pricing, budgets, and the money side of infrastructure, inference, and innovation.",
    "topic_kind": "concept",
-   "pages": 14,
-   "degree": 40
+   "pages": 15,
+   "degree": 42
   },
   {
    "id": "t:edge-systems",
@@ -3408,11 +3442,11 @@
    "kind": "tag",
    "label": "Future of work",
    "url": "https://raskell.io/tags/future-of-work/",
-   "meta": "Concept · 16 pages",
+   "meta": "Concept · 17 pages",
    "description": "What AI does to jobs and livelihoods: the interval before any post-scarcity economy, basic income against basic access, and who gets through the middle.",
    "topic_kind": "concept",
-   "pages": 16,
-   "degree": 25
+   "pages": 17,
+   "degree": 27
   },
   {
    "id": "t:game-ai",
@@ -3639,12 +3673,12 @@
    "kind": "tag",
    "label": "Inference as a utility",
    "url": "https://raskell.io/tags/inference-as-a-utility/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 2 pages",
    "description": "Inference treated as a utility like electricity or water: consumed continuously, metered per unit, and backed by heavy physical infrastructure, so that its economics follow chips, energy, and supply chains more than software.",
    "topic_kind": "concept",
-   "pages": 1,
+   "pages": 2,
    "origin": "sharpened",
-   "degree": 3
+   "degree": 5
   },
   {
    "id": "t:insurance",
@@ -3751,11 +3785,11 @@
    "kind": "tag",
    "label": "Land",
    "url": "https://raskell.io/tags/land/",
-   "meta": "Concept · 1 page",
+   "meta": "Concept · 2 pages",
    "description": "Land and natural resources, which nobody made: who may own them, the rent they earn, and the proposals to share it, from Henry George's tax to leasing instead of selling.",
    "topic_kind": "concept",
-   "pages": 1,
-   "degree": 3
+   "pages": 2,
+   "degree": 4
   },
   {
    "id": "t:language",
@@ -4117,11 +4151,11 @@
    "kind": "tag",
    "label": "The open web",
    "url": "https://raskell.io/tags/open-web/",
-   "meta": "Domain · 5 pages",
+   "meta": "Domain · 6 pages",
    "description": "The web as a commons: open protocols, small independent sites, and publishing outside the platforms.",
    "topic_kind": "domain",
-   "pages": 5,
-   "degree": 23
+   "pages": 6,
+   "degree": 24
   },
   {
    "id": "t:openai",
@@ -4552,11 +4586,11 @@
    "kind": "tag",
    "label": "Semiconductors",
    "url": "https://raskell.io/tags/semiconductors/",
-   "meta": "Domain · 4 pages",
+   "meta": "Domain · 5 pages",
    "description": "Chips and the factories that make them: fabrication, the few companies and places that can do it, and why nations compete for them.",
    "topic_kind": "domain",
-   "pages": 4,
-   "degree": 7
+   "pages": 5,
+   "degree": 8
   },
   {
    "id": "t:semiotics",
@@ -4641,11 +4675,11 @@
    "kind": "tag",
    "label": "Sovereignty",
    "url": "https://raskell.io/tags/sovereignty/",
-   "meta": "Domain · 5 pages",
+   "meta": "Domain · 6 pages",
    "description": "Who controls compute, data, and infrastructure, and in which jurisdiction; Europe's position in particular.",
    "topic_kind": "domain",
-   "pages": 5,
-   "degree": 13
+   "pages": 6,
+   "degree": 14
   },
   {
    "id": "t:space",
@@ -5107,7 +5141,7 @@
    "description": "Decentralized AI compute: AI jobs run on a network of community-operated GPU hosts. Jobs prefer nearby hosts and a preferred region, and every job records where it ran; strict regi…",
    "slug": "archipelag-io",
    "status": "live",
-   "degree": 21
+   "degree": 22
   },
   {
    "id": "p:cyanea",
@@ -5118,7 +5152,7 @@
    "description": "Bioinformatics notebooks that actually re-run. Write, run, and share analyses that execute in your browser on WebAssembly, with nothing to install. Every notebook, dataset, and out…",
    "slug": "cyanea",
    "status": "live",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "p:humankind",
@@ -5151,7 +5185,7 @@
    "description": "Security-first reverse proxy built to guard the free web. Rust on Cloudflare's Pingora, explicit configuration over hidden defaults, and WAF, auth and other policy in isolated agen…",
    "slug": "zentinel",
    "status": "stable",
-   "degree": 28
+   "degree": 29
   },
   {
    "id": "p:hx",
@@ -6824,6 +6858,19 @@
    "degree": 9
   },
   {
+   "id": "w:agi-economy",
+   "kind": "work",
+   "label": "AGI Economy",
+   "url": "https://raskell.io/reading/#agi-economy",
+   "meta": "Book · Jeon Ho-gyeom · in the backlog",
+   "description": "지능이 구독되는 시대, 부와 권력의 재편",
+   "status": "backlog",
+   "author": "Jeon Ho-gyeom",
+   "work_kind": "book",
+   "year": 2026,
+   "degree": 4
+  },
+  {
    "id": "w:enterprise-architecture-as-strategy",
    "kind": "work",
    "label": "Enterprise Architecture as Strategy",
@@ -7250,7 +7297,7 @@
    "author": "John Maynard Keynes",
    "work_kind": "essay",
    "year": 1930,
-   "degree": 5
+   "degree": 7
   },
   {
    "id": "w:from-counterculture-to-cyberculture",
@@ -8255,6 +8302,15 @@
    "meta": "3 works in the reading log",
    "works": 3,
    "degree": 3
+  },
+  {
+   "id": "u:john-maynard-keynes",
+   "kind": "author",
+   "label": "John Maynard Keynes",
+   "url": "https://raskell.io/search/?q=John%20Maynard%20Keynes&type=work",
+   "meta": "1 work in the reading log",
+   "works": 1,
+   "degree": 2
   },
   {
    "id": "u:aaron-swartz",
@@ -9595,6 +9651,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "t:abundance",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/when-work-is-no-longer-forced/",
    "target": "t:abundance",
    "rel": "about"
@@ -9833,6 +9894,16 @@
    "source": "t:agent-protocols",
    "target": "t:open-standards",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/rent-on-intelligence/",
+   "target": "t:agents",
+   "rel": "about"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "t:agents",
+   "rel": "about"
   },
   {
    "source": "a:/notes/the-ai-native-full-stack/",
@@ -10600,6 +10671,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "t:augmentation",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/a-book-scanner-for-my-own-shelf/",
    "target": "t:augmentation",
    "rel": "about"
@@ -11285,6 +11361,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "t:creativity",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-most-from-the-least/",
    "target": "t:creativity",
    "rel": "about"
@@ -11528,6 +11609,11 @@
    "source": "t:demoscene",
    "target": "t:history-of-technology",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/inside-the-silicon/",
+   "target": "t:design",
+   "rel": "about"
   },
   {
    "source": "a:/notes/chad/",
@@ -11848,6 +11934,11 @@
    "source": "t:east-asia",
    "target": "t:geography",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/rent-on-intelligence/",
+   "target": "t:economics",
+   "rel": "about"
   },
   {
    "source": "a:/notes/the-model-goes-to-whoever-sees-the-road/",
@@ -12740,6 +12831,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "t:future-of-work",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/review-ai-2041/",
    "target": "t:future-of-work",
    "rel": "about"
@@ -13565,6 +13661,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/rent-on-intelligence/",
+   "target": "t:inference-as-a-utility",
+   "rel": "about"
+  },
+  {
    "source": "a:/articles/the-economics-of-inference/",
    "target": "t:inference-as-a-utility",
    "rel": "about"
@@ -13928,6 +14029,11 @@
    "source": "t:kubernetes",
    "target": "t:platform-automation",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/rent-on-intelligence/",
+   "target": "t:land",
+   "rel": "about"
   },
   {
    "source": "a:/notes/tenants-of-the-earth/",
@@ -14808,6 +14914,11 @@
    "source": "t:open-standards",
    "target": "t:open-web",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/inside-the-silicon/",
+   "target": "t:open-web",
+   "rel": "about"
   },
   {
    "source": "a:/notes/digital-garden/",
@@ -15985,6 +16096,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/notes/inside-the-silicon/",
+   "target": "t:semiconductors",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/a-self-fulfilling-prophecy/",
    "target": "t:semiconductors",
    "rel": "about"
@@ -16198,6 +16314,11 @@
    "source": "t:soundscapes",
    "target": "t:escapism",
    "rel": "broader"
+  },
+  {
+   "source": "a:/notes/rent-on-intelligence/",
+   "target": "t:sovereignty",
+   "rel": "about"
   },
   {
    "source": "a:/notes/the-bottleneck-is-read-access/",
@@ -17463,6 +17584,51 @@
    "source": "u:raskell-tanuki",
    "target": "u:raffael-schneider",
    "rel": "mascot_of"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "a:/articles/worlds-that-talk-back/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "a:/articles/i-stopped-consuming/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "a:/articles/what-sixteen-ai-agents-taught-me-about-management/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "a:/articles/how-i-work-these-days/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "a:/notes/about-art-and-skill/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "a:/notes/basel/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "a:/notes/when-work-is-no-longer-forced/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "a:/notes/the-zookeeper/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "a:/notes/power-in-the-good-sense/",
+   "rel": "links_to"
   },
   {
    "source": "a:/articles/review-ai-2041/",
@@ -19057,6 +19223,31 @@
   {
    "source": "a:/articles/all-beginning-is-haskell/",
    "target": "a:/articles/mise-ate-my-makefile/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/rent-on-intelligence/",
+   "target": "a:/articles/the-web-was-the-training-set/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/rent-on-intelligence/",
+   "target": "a:/articles/the-model-is-a-dependency/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/rent-on-intelligence/",
+   "target": "a:/notes/tenants-of-the-earth/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/rent-on-intelligence/",
+   "target": "a:/notes/the-window-before-the-utility/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/notes/inside-the-silicon/",
+   "target": "a:/articles/shiioo-reimagined-and-a-home-ai-lab/",
    "rel": "links_to"
   },
   {
@@ -20755,6 +20946,11 @@
    "rel": "links_to"
   },
   {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "p:archipelag-io",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/articles/your-agents-are-a-cluster/",
    "target": "p:archipelag-io",
    "rel": "mentions"
@@ -20822,6 +21018,11 @@
   {
    "source": "a:/talks/iat-13-basel/",
    "target": "p:archipelag-io",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "p:cyanea",
    "rel": "mentions"
   },
   {
@@ -20967,6 +21168,11 @@
   {
    "source": "a:/talks/iat-13-basel/",
    "target": "p:arcanist",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "p:zentinel",
    "rel": "mentions"
   },
   {
@@ -22638,6 +22844,11 @@
    "source": "p:hotaru",
    "target": "h:apps-play",
    "rel": "in_group"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "u:john-maynard-keynes",
+   "rel": "names"
   },
   {
    "source": "a:/notes/the-end-of-annas-archive/",
@@ -26260,6 +26471,26 @@
    "rel": "discusses"
   },
   {
+   "source": "w:agi-economy",
+   "target": "t:economics",
+   "rel": "about"
+  },
+  {
+   "source": "w:agi-economy",
+   "target": "t:inference-as-a-utility",
+   "rel": "about"
+  },
+  {
+   "source": "w:agi-economy",
+   "target": "t:future-of-work",
+   "rel": "about"
+  },
+  {
+   "source": "a:/notes/rent-on-intelligence/",
+   "target": "w:agi-economy",
+   "rel": "discusses"
+  },
+  {
    "source": "w:enterprise-architecture-as-strategy",
    "target": "t:platform-automation",
    "rel": "about"
@@ -26953,6 +27184,16 @@
    "source": "w:economic-possibilities-for-our-grandchildren",
    "target": "t:abundance",
    "rel": "about"
+  },
+  {
+   "source": "w:economic-possibilities-for-our-grandchildren",
+   "target": "u:john-maynard-keynes",
+   "rel": "by"
+  },
+  {
+   "source": "a:/articles/after-the-backlog/",
+   "target": "w:economic-possibilities-for-our-grandchildren",
+   "rel": "discusses"
   },
   {
    "source": "w:from-counterculture-to-cyberculture",

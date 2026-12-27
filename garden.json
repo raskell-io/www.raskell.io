@@ -1,21 +1,21 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-25T12:13:20+00:00",
+ "generated": "2026-12-27T00:38:01+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
+  "article": 62,
   "review": 10,
-  "article": 61,
-  "note": 132,
+  "note": 134,
   "talk": 1,
   "dataset": 2,
-  "work": 186,
+  "work": 187,
   "project": 32,
   "photo": 21,
   "meme": 33,
   "radar": 38,
   "topic": 235,
-  "link": 1599
+  "link": 1617
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -26,6 +26,21 @@
   "data": "https://raskell.io/data/"
  },
  "items": [
+  {
+   "kind": "article",
+   "title": "After the Backlog",
+   "url": "https://raskell.io/articles/after-the-backlog/",
+   "description": "With AI agents I built the things I had carried around for years. The hours I saved did not become free on their own, and I had to ask what I wanted them for.",
+   "date": "2026-12-27",
+   "topics": [
+    "agents",
+    "future-of-work",
+    "augmentation",
+    "creativity",
+    "abundance"
+   ],
+   "meta": "13 min"
+  },
   {
    "kind": "review",
    "title": "Scientific Fiction: Ten Futures, Few People",
@@ -1264,6 +1279,32 @@
     "open-web"
    ],
    "meta": "1 min"
+  },
+  {
+   "kind": "note",
+   "title": "Rent on intelligence",
+   "url": "https://raskell.io/notes/rent-on-intelligence/",
+   "description": "I wrote that AI will become a utility, and then worried that its owners will take the gains. Henry George's idea of rent helps me see when each is true.",
+   "date": "2026-12-27",
+   "topics": [
+    "inference-as-a-utility",
+    "economics",
+    "land",
+    "sovereignty",
+    "agents"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Inside the silicon",
+   "url": "https://raskell.io/notes/inside-the-silicon/",
+   "description": "Jesse Bounds built a flight through a Mac Studio, from the aluminium case down to single atoms, and it runs in the browser. Mine is waiting for me.",
+   "date": "2026-12-27",
+   "topics": [
+    "semiconductors",
+    "design",
+    "open-web"
+   ]
   },
   {
    "kind": "note",
@@ -4598,6 +4639,18 @@
     "architecture"
    ],
    "meta": "Book · Graham Hancock · Read"
+  },
+  {
+   "kind": "work",
+   "title": "AGI Economy",
+   "url": "https://raskell.io/reading/#agi-economy",
+   "description": "지능이 구독되는 시대, 부와 권력의 재편",
+   "topics": [
+    "economics",
+    "inference-as-a-utility",
+    "future-of-work"
+   ],
+   "meta": "Book · Jeon Ho-gyeom · Backlog"
   },
   {
    "kind": "work",
@@ -9182,10 +9235,14 @@
   {
    "kind": "link",
    "title": "Zentinel",
-   "url": "https://zentinelproxy.io/",
+   "url": "https://zentinelproxy.io",
    "domain": "zentinelproxy.io",
    "reference": false,
    "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
+    },
     {
      "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
      "url": "https://raskell.io/articles/almost-irrelevant/"
@@ -9246,6 +9303,59 @@
   },
   {
    "kind": "link",
+   "title": "Archipelag.io",
+   "url": "https://archipelag.io",
+   "domain": "archipelag.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
+    },
+    {
+     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
+     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
+    },
+    {
+     "title": "After PHP Gate: A Blueprint for the Static Web",
+     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
+    },
+    {
+     "title": "The Economics of Inference",
+     "url": "https://raskell.io/articles/the-economics-of-inference/"
+    },
+    {
+     "title": "Notes from RSAC 2026",
+     "url": "https://raskell.io/articles/notes-from-rsac-2026/"
+    },
+    {
+     "title": "How I Work These Days",
+     "url": "https://raskell.io/articles/how-i-work-these-days/"
+    },
+    {
+     "title": "Archipelag.io Is in Open Beta: Here's Why I Built It",
+     "url": "https://raskell.io/articles/archipelag-io-distributed-compute-from-mining-rigs-to-open-beta/"
+    },
+    {
+     "title": "How AI Makes Bare Metal Viable Again",
+     "url": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/"
+    },
+    {
+     "title": "Edge Systems Are the New Backend",
+     "url": "https://raskell.io/articles/edge-systems-are-the-new-backend/"
+    },
+    {
+     "title": "Mise ate my Makefile",
+     "url": "https://raskell.io/articles/mise-ate-my-makefile/"
+    },
+    {
+     "title": "I Stopped Writing Most of My Code",
+     "url": "https://raskell.io/talks/iat-13-basel/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "arcanist.sh",
    "url": "https://arcanist.sh/",
    "domain": "arcanist.sh",
@@ -9295,11 +9405,23 @@
   },
   {
    "kind": "link",
-   "title": "Archipelag.io",
-   "url": "https://archipelag.io",
-   "domain": "archipelag.io",
-   "reference": true,
+   "title": "cyanea.bio",
+   "url": "https://cyanea.bio",
+   "domain": "cyanea.bio",
+   "reference": false,
    "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
+    },
+    {
+     "title": "The Fire and the Apple",
+     "url": "https://raskell.io/articles/review-the-code-breaker/"
+    },
+    {
+     "title": "I Stopped Consuming",
+     "url": "https://raskell.io/articles/i-stopped-consuming/"
+    },
     {
      "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
      "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
@@ -9309,20 +9431,8 @@
      "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
     },
     {
-     "title": "The Economics of Inference",
-     "url": "https://raskell.io/articles/the-economics-of-inference/"
-    },
-    {
-     "title": "Notes from RSAC 2026",
-     "url": "https://raskell.io/articles/notes-from-rsac-2026/"
-    },
-    {
      "title": "How I Work These Days",
      "url": "https://raskell.io/articles/how-i-work-these-days/"
-    },
-    {
-     "title": "Archipelag.io Is in Open Beta: Here's Why I Built It",
-     "url": "https://raskell.io/articles/archipelag-io-distributed-compute-from-mining-rigs-to-open-beta/"
     },
     {
      "title": "How AI Makes Bare Metal Viable Again",
@@ -9384,51 +9494,6 @@
     {
      "title": "Harness types in the compiler",
      "url": "https://raskell.io/notes/harness-types-in-the-compiler/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "cyanea.bio",
-   "url": "https://cyanea.bio",
-   "domain": "cyanea.bio",
-   "reference": false,
-   "cited_in": [
-    {
-     "title": "The Fire and the Apple",
-     "url": "https://raskell.io/articles/review-the-code-breaker/"
-    },
-    {
-     "title": "I Stopped Consuming",
-     "url": "https://raskell.io/articles/i-stopped-consuming/"
-    },
-    {
-     "title": "The Solo Stack: Elixir and Phoenix When the Site Has to Do Things",
-     "url": "https://raskell.io/articles/the-solo-stack-elixir-and-phoenix/"
-    },
-    {
-     "title": "After PHP Gate: A Blueprint for the Static Web",
-     "url": "https://raskell.io/articles/a-blueprint-for-the-static-web/"
-    },
-    {
-     "title": "How I Work These Days",
-     "url": "https://raskell.io/articles/how-i-work-these-days/"
-    },
-    {
-     "title": "How AI Makes Bare Metal Viable Again",
-     "url": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/"
-    },
-    {
-     "title": "Edge Systems Are the New Backend",
-     "url": "https://raskell.io/articles/edge-systems-are-the-new-backend/"
-    },
-    {
-     "title": "Mise ate my Makefile",
-     "url": "https://raskell.io/articles/mise-ate-my-makefile/"
-    },
-    {
-     "title": "I Stopped Writing Most of My Code",
-     "url": "https://raskell.io/talks/iat-13-basel/"
     }
    ]
   },
@@ -13102,6 +13167,19 @@
   },
   {
    "kind": "link",
+   "title": "Economic Possibilities for our Grandchildren",
+   "url": "http://www.econ.yale.edu/smith/econ116a/keynes1.pdf",
+   "domain": "econ.yale.edu",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "HAProxy",
    "url": "http://www.haproxy.org/",
    "domain": "haproxy.org",
@@ -14129,6 +14207,19 @@
   },
   {
    "kind": "link",
+   "title": "Generative AI and the Reallocation of Time",
+   "url": "https://arxiv.org/abs/2602.12695",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "SlopCodeBench",
    "url": "https://arxiv.org/abs/2603.24755",
    "domain": "arxiv.org",
@@ -14163,6 +14254,19 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate",
+   "url": "https://arxiv.org/abs/2607.01904",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
     }
    ]
   },
@@ -17101,6 +17205,19 @@
     {
      "title": "Building IT Intelligence: A Reference Implementation in One Repository",
      "url": "https://raskell.io/articles/building-it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Housework Now Takes Much Less Time: 85 Years of US Rural Women’s Time Use",
+   "url": "https://doi.org/10.1093/sf/sow073",
+   "domain": "doi.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
     }
    ]
   },
@@ -22345,6 +22462,19 @@
   },
   {
    "kind": "link",
+   "title": "Open models lag state-of-the-art closed models by 4 months",
+   "url": "https://epoch.ai/data-insights/open-closed-eci-gap",
+   "domain": "epoch.ai",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Rent on intelligence",
+     "url": "https://raskell.io/notes/rent-on-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "“Will we run out of data? Limits of LLM scaling based on human-generated data”",
    "url": "https://epoch.ai/publications/will-we-run-out-of-data-limits-of-llm-scaling-based-on-human-generated-data",
    "domain": "epoch.ai",
@@ -24061,6 +24191,19 @@
   },
   {
    "kind": "link",
+   "title": "The “Industrial Revolution” in the Home",
+   "url": "https://hss.sas.upenn.edu/sites/default/files/Industrial%20Revolution%20in%20the%20Home.pdf",
+   "domain": "hss.sas.upenn.edu",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "LumiOpen/Poro-34B",
    "url": "https://huggingface.co/LumiOpen/Poro-34B",
    "domain": "huggingface.co",
@@ -24147,6 +24290,19 @@
     {
      "title": "How AI Makes Bare Metal Viable Again",
      "url": "https://raskell.io/articles/how-ai-makes-bare-metal-viable-again/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "did not hold up in a meta-analysis from 2025",
+   "url": "https://ideas.repec.org/a/pal/palcom/v12y2025i1d10.1057_s41599-025-05000-w.html",
+   "domain": "ideas.repec.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
     }
    ]
   },
@@ -24789,6 +24945,19 @@
   },
   {
    "kind": "link",
+   "title": "The Scoop",
+   "url": "https://m.news.nate.com/view/20261217n34850",
+   "domain": "m.news.nate.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Rent on intelligence",
+     "url": "https://raskell.io/notes/rent-on-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "sources",
    "url": "https://maeste.it/agents-speak-protocol-aed/sources.html",
    "domain": "maeste.it",
@@ -24927,6 +25096,19 @@
     {
      "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
      "url": "https://raskell.io/articles/almost-irrelevant/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Rheinbad St. Johann, Gesamtsanierung",
+   "url": "https://media.bs.ch/original_file/ae39075a59fd9161b90b7f0f3f9439e7960c0b3c/2015-rhybadhuesli-sjh-fb.pdf",
+   "domain": "media.bs.ch",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
     }
    ]
   },
@@ -25200,6 +25382,19 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Aju Business Daily",
+   "url": "https://news.nate.com/view/20261127n14420",
+   "domain": "news.nate.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Rent on intelligence",
+     "url": "https://raskell.io/notes/rent-on-intelligence/"
     }
    ]
   },
@@ -26063,6 +26258,19 @@
   },
   {
    "kind": "link",
+   "title": "Idleness Aversion and the Need for Justifiable Busyness",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20548057/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "“The CRISPR/Cas Bacterial Immune System Cleaves Bacteriophage and Plasmid DNA”",
    "url": "https://pubmed.ncbi.nlm.nih.gov/21048762/",
    "domain": "pubmed.ncbi.nlm.nih.gov",
@@ -26084,6 +26292,19 @@
     {
      "title": "The Fire and the Apple",
      "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21688924/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
     }
    ]
   },
@@ -26240,6 +26461,19 @@
     {
      "title": "The Fire and the Apple",
      "url": "https://raskell.io/articles/review-the-code-breaker/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Having too little or too much time is linked to lower subjective well-being",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34498892/",
+   "domain": "pubmed.ncbi.nlm.nih.gov",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
     }
    ]
   },
@@ -26799,6 +27033,19 @@
     {
      "title": "Edge Systems Are the New Backend",
      "url": "https://raskell.io/articles/edge-systems-are-the-new-backend/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "“Rent and the Law of Rent”",
+   "url": "https://standardebooks.org/ebooks/henry-george/progress-and-poverty/text/chapter-3-2",
+   "domain": "standardebooks.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Rent on intelligence",
+     "url": "https://raskell.io/notes/rent-on-intelligence/"
     }
    ]
   },
@@ -27753,6 +28000,19 @@
   },
   {
    "kind": "link",
+   "title": "Time diaries in the United States",
+   "url": "https://www.aeaweb.org/conference/2026/program/paper/69TEQ7rF",
+   "domain": "aeaweb.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Opposite Upcycle Aesthetic: Cyberparadism",
    "url": "https://www.aesdes.org/2024/02/16/opposite-upcycle-aesthetic-cyberparadism/",
    "domain": "aesdes.org",
@@ -28281,6 +28541,19 @@
     {
      "title": "The Bottleneck Is Data, and Europe Is Sitting on It",
      "url": "https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Mac Studio: Inside the Silicon",
+   "url": "https://www.bounds.dev/gallery/",
+   "domain": "bounds.dev",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Inside the silicon",
+     "url": "https://raskell.io/notes/inside-the-silicon/"
     }
    ]
   },
@@ -29009,6 +29282,19 @@
     {
      "title": "The Bottleneck Is Data, and Europe Is Sitting on It",
      "url": "https://raskell.io/articles/the-bottleneck-is-data-and-europe-is-sitting-on-it/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "the essay he later wrote about it",
+   "url": "https://www.fadedpage.com/books/20170480/20170480.txt",
+   "domain": "fadedpage.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
     }
    ]
   },
@@ -30543,6 +30829,19 @@
     {
      "title": "The Engine Plays Itself",
      "url": "https://raskell.io/articles/the-engine-plays-itself/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Time Spent in Housework",
+   "url": "https://www.scientificamerican.com/article/time-spent-in-housework/",
+   "domain": "scientificamerican.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "After the Backlog",
+     "url": "https://raskell.io/articles/after-the-backlog/"
     }
    ]
   },

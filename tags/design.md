@@ -25,6 +25,7 @@ How things are shaped for people: visual and interface design, layout, colour an
 
 ## Notes
 
+- [Inside the silicon](https://raskell.io/notes/inside-the-silicon.md) (2026-12-27): Jesse Bounds built a flight through a Mac Studio, from the aluminium case down to single atoms, and it runs in the browser. Mine is waiting for me.
 - [Chad](https://raskell.io/notes/chad.md) (2026-12-20): A protein-focused sandwich bar that does not exist: meat, bread, and no sauce, in a white-tiled room with a workout bench and Chads on the wall.
 - [A tea house composed like a perfume](https://raskell.io/notes/a-tea-house-composed-like-a-perfume.md) (2026-12-20): SEN, an imagined takeaway tea bar in Basel, with three drinks built in top, heart and base notes.
 - [The Basel school](https://raskell.io/notes/the-basel-school.md) (2026-12-16): Order, contrast, and the break: three lessons from the Basel School of Design, and where each of them shows on this site.

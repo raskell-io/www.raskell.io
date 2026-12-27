@@ -29,6 +29,7 @@ Who controls compute, data, and infrastructure, and in which jurisdiction; Europ
 
 ## Notes
 
+- [Rent on intelligence](https://raskell.io/notes/rent-on-intelligence.md) (2026-12-27): I wrote that AI will become a utility, and then worried that its owners will take the gains. Henry George's idea of rent helps me see when each is true.
 - [The bottleneck is read access](https://raskell.io/notes/the-bottleneck-is-read-access.md) (2026-10-25): The loop assumes the sources can be read. In a large company that is the hard part: data has owners, ownership feels like standing, APIs mature slowly.
 
 ## Projects

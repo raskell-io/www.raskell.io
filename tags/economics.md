@@ -43,6 +43,7 @@ Cost, pricing, budgets, and the money side of infrastructure, inference, and inn
 
 ## Notes
 
+- [Rent on intelligence](https://raskell.io/notes/rent-on-intelligence.md) (2026-12-27): I wrote that AI will become a utility, and then worried that its owners will take the gains. Henry George's idea of rent helps me see when each is true.
 - [The model goes to whoever sees the road](https://raskell.io/notes/the-model-goes-to-whoever-sees-the-road.md) (2026-11-15): Whoever has the best model of a risk can offer the best price for it, and the best model goes to whoever has the sensors. Cars, phones and watches already do.
 - [Context is cheaper than exploration](https://raskell.io/notes/context-is-cheaper-than-exploration.md) (2026-11-03): An agent without context explores, and every agent pays for the same exploration again. Computing a fact once for every agent is a cache for a company.
 - [A-plus on the science, F on the business model](https://raskell.io/notes/a-plus-on-the-science-f-on-the-business-model.md) (2026-10-26): Peter Thiel's verdict on DeepMind in 2010, and why he invested anyway: a missionary founder with one company in him.
@@ -53,6 +54,7 @@ Cost, pricing, budgets, and the money side of infrastructure, inference, and inn
 
 ## Reading
 
+- [AGI Economy](https://raskell.io/reading/#agi-economy) (Jeon Ho-gyeom, backlog): 지능이 구독되는 시대, 부와 권력의 재편
 - [Abundance](https://raskell.io/reading/#abundance) (Ezra Klein and Derek Thompson, backlog): Why rich countries fail to build the housing, energy, and infrastructure they can afford, and how to change that.
 - [Economic Possibilities for our Grandchildren](https://raskell.io/reading/#economic-possibilities-for-our-grandchildren) (John Maynard Keynes, backlog): Keynes's 1930 prediction that a century of growth would solve the economic problem and leave us with leisure.
 - [Growing Artificial Societies](https://raskell.io/reading/#growing-artificial-societies) (Joshua M. Epstein and Robert Axtell, backlog): The founding text for the worlds I want to build, and small enough to rebuild in an evening.

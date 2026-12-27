@@ -23,6 +23,10 @@ Making what is scarce plentiful on purpose: building homes, energy, and compute 
 
 - [Post-scarcity](https://raskell.io/tags/post-scarcity.md): What changes when making things costs next to nothing: copied software, AI labour, mission-built machines, and the economies and societies that might follow.
 
+## Articles
+
+- [After the Backlog](https://raskell.io/articles/after-the-backlog.md) (2026-12-27): With AI agents I built the things I had carried around for years. The hours I saved did not become free on their own, and I had to ask what I wanted them for.
+
 ## Notes
 
 - [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.

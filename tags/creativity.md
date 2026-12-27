@@ -26,6 +26,7 @@ Making things instead of only consuming them: the imagination behind a work, and
 
 ## Articles
 
+- [After the Backlog](https://raskell.io/articles/after-the-backlog.md) (2026-12-27): With AI agents I built the things I had carried around for years. The hours I saved did not become free on their own, and I had to ask what I wanted them for.
 - [Choose With Care](https://raskell.io/articles/review-infinite-jest.md) (2026-12-08): Infinite Jest warns about entertainment and is the best entertainment I have read. Why I think stories are for widening the mind, escapism included.
 - [I Stopped Consuming](https://raskell.io/articles/i-stopped-consuming.md) (2026-11-24): I stopped renting my entertainment and started building it: games, a language app, a chess app, ambient music. What it costs, and why it feels like play.
 

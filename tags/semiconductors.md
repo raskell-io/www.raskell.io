@@ -26,6 +26,7 @@ Chips and the factories that make them: fabrication, the few companies and place
 
 ## Notes
 
+- [Inside the silicon](https://raskell.io/notes/inside-the-silicon.md) (2026-12-27): Jesse Bounds built a flight through a Mac Studio, from the aluminium case down to single atoms, and it runs in the browser. Mine is waiting for me.
 - [A self-fulfilling prophecy](https://raskell.io/notes/a-self-fulfilling-prophecy.md) (2026-11-14): Karen Hao says scaling laws are like Moore's Law: not a law of nature but a self-fulfilling prophecy. She is half right, and the half matters.
 
 ## Reading

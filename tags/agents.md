@@ -32,6 +32,7 @@ LLM agents as software: the loop, tools, context, memory, sandboxes, and the pla
 
 ## Articles
 
+- [After the Backlog](https://raskell.io/articles/after-the-backlog.md) (2026-12-27): With AI agents I built the things I had carried around for years. The hours I saved did not become free on their own, and I had to ask what I wanted them for.
 - [Worlds That Talk Back](https://raskell.io/articles/worlds-that-talk-back.md) (2026-12-21): Worlds I want to build, where AI, simulation, economics and history meet: what they are, how they could be built, and where each is likely to fail.
 - [Hire the Harness, Write the Job](https://raskell.io/articles/hire-the-harness-write-the-job.md) (2026-12-10): Coding agents have become general runtimes for work. A platform should rent the loop from one and build what the harness cannot: the record, the rules, the capacity.
 - [Always Has Been: Multi-Agent Systems Run on Patterns We Already Had](https://raskell.io/articles/your-agents-are-a-cluster.md) (2026-12-08): Talks and books now sell multi-agent design as a new discipline. Its failures, its patterns, and its orchestration layers are decades old.
@@ -59,6 +60,7 @@ LLM agents as software: the loop, tools, context, memory, sandboxes, and the pla
 
 ## Notes
 
+- [Rent on intelligence](https://raskell.io/notes/rent-on-intelligence.md) (2026-12-27): I wrote that AI will become a utility, and then worried that its owners will take the gains. Henry George's idea of rent helps me see when each is true.
 - [The AI-native full stack](https://raskell.io/notes/the-ai-native-full-stack.md) (2026-12-24): A chart on LinkedIn stacks the AI era on top of the old web stack, eight layers high. I agree with the layers, and add my own tools to each.
 - [Twelve roles, three teams](https://raskell.io/notes/twelve-roles-three-teams.md) (2026-12-18): A Gartner chart folds twelve software roles into three teams for the agentic age. What merges with what, and the one role left without an arrow.
 - [The tanuki in the corner](https://raskell.io/notes/the-tanuki-in-the-corner.md) (2026-12-16): How the raskell tanuki went from a favicon to a companion that knows every page here and helps you find your way, with no model inside, yet.
