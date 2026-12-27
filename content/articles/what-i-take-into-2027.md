@@ -8,6 +8,9 @@ description = "2027 will be super weird, says Elon Musk. Seven things I started 
 tags = ["forecasting", "agents", "entrepreneurship", "robotics", "self-hosting", "future-of-work", "own-the-source-rent-the-sinks"]
 
 [extra]
+hero = "bleed"
+cover = "covers/what-i-take-into-2027.avif"
+image = "what-i-take-into-2027.avif"
 author = "Raffael"
 in_short = [
   "I expect 2027 to be the year in which AI reaches into everything and nobody needs to be told about it any more.",
