@@ -113,7 +113,16 @@ So I want to be more deliberate about three circles:
 
 I spoke twice in 2026, and [RSAC](/articles/notes-from-rsac-2026/) and [IT's ABOUT TECH](/talks/iat-13-basel/) each taught me more about my subject than a month of reading, mostly in the week before, when I found out what I could not explain.
 
-I want more of both seats, on the stage and in the audience. Two dates are already public. The [AMLD Intelligence Summit](https://www.appliedmldays.org/) is in Lausanne from 9 to 11 March. [Agentic Engineering Days](https://www.agenticdays.com/) comes back to Zurich on 17 and 18 November, for two days this time, and its call for papers has not opened yet. I would like to submit something there, about what happens when an architect also has a night job.
+I want more of both seats, on the stage and in the audience, and the year already has some dates in it:
+
+| When | What | My part |
+|---|---|---|
+| 1 to 5 February | [Basel AI Festival](https://baselaifestival.ch/), the first edition | co-host for my employer, and speaker |
+| 9 to 11 March | [AMLD Intelligence Summit](https://www.appliedmldays.org/), Lausanne | not decided yet |
+| 5 to 8 April | [RSAC](https://x.com/OneRSAC/status/2037560275084153303), San Francisco | I hope to go back; whether I will speak again is still open |
+| 17 and 18 November | [Agentic Engineering Days](https://www.agenticdays.com/), Zurich | I would like to submit a talk once the call for papers opens |
+
+The first one is closest to me. The Basel AI Festival is five days of talks, workshops and start-ups across the region, on life sciences, agentic AI, and security and governance. I help to organise it as a co-host on behalf of my employer, Helvetia, where two of the five days take place. I will also speak there, and more about that will follow.
 
 ## 7. Let Raskell grow
 
