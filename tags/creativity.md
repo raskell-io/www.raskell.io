@@ -32,5 +32,7 @@ Making things instead of only consuming them: the imagination behind a work, and
 
 ## Notes
 
+- [Phlegmatic by nature](https://raskell.io/notes/phlegmatic-by-nature.md) (2026-12-27): I am a master of procrastination, and I think that is where my instinct for automation comes from. A note on laziness as a way of working.
+- [Comfort is the standard](https://raskell.io/notes/comfort-is-the-standard.md) (2026-12-27): I believe people should live in wealth, abundance and comfort. What Maslow and Bertrand Russell add to that, and where Maslow disagrees with me.
 - [The most from the least](https://raskell.io/notes/the-most-from-the-least.md) (2026-12-14): The demoscene taught me my first C: plasma effects, fractals, and the art of the biggest picture from the fewest bytes, a thread that runs on to compression and ML.
 - [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.

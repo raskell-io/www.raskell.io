@@ -27,6 +27,7 @@ How minds work and what people make of their lives: personality and types, the u
 
 ## Notes
 
+- [Comfort is the standard](https://raskell.io/notes/comfort-is-the-standard.md) (2026-12-27): I believe people should live in wealth, abundance and comfort. What Maslow and Bertrand Russell add to that, and where Maslow disagrees with me.
 - [Jungian cognitive functions](https://raskell.io/notes/jungian-cognitive-functions.md) (2026-12-14): Jung's eight cognitive functions under their Personality Hacker names, each described in full, what a feed and an AI do to it, and how a stack grows up.
 - [People who shaped how I think](https://raskell.io/notes/people-who-shaped-how-i-think.md) (2026-12-11): With no father figure around, I found my own: philosophers from Schopenhauer to Jung, writers from Hesse to Dostoevsky, and a few others.
 - [Language as a lens](https://raskell.io/notes/language-as-a-lens.md) (2026-12-11): Language has always been how I understand the world: Wittgenstein's limits, Everett's tool, Jung's symbols, semiotics, and now language models.

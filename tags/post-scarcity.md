@@ -26,6 +26,7 @@ What changes when making things costs next to nothing: copied software, AI labou
 
 ## Notes
 
+- [Comfort is the standard](https://raskell.io/notes/comfort-is-the-standard.md) (2026-12-27): I believe people should live in wealth, abundance and comfort. What Maslow and Bertrand Russell add to that, and where Maslow disagrees with me.
 - [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.
 - [The factory is the only permanent thing](https://raskell.io/notes/the-factory-is-the-only-permanent-thing.md) (2026-11-13): When making things gets cheap, you stop maintaining general-purpose machines and start producing purpose-built ones that are retired after the mission.
 - [Who carries progress](https://raskell.io/notes/who-carries-progress.md) (2026-11-07): A colleague says the breakthroughs come from academia and the state. I think they come from people who have to make things work, and that what they learn spreads.

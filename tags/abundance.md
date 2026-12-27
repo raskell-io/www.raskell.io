@@ -29,6 +29,7 @@ Making what is scarce plentiful on purpose: building homes, energy, and compute 
 
 ## Notes
 
+- [Comfort is the standard](https://raskell.io/notes/comfort-is-the-standard.md) (2026-12-27): I believe people should live in wealth, abundance and comfort. What Maslow and Bertrand Russell add to that, and where Maslow disagrees with me.
 - [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.
 - [Tenants of the Earth](https://raskell.io/notes/tenants-of-the-earth.md) (2026-12-10): Where I stand in political philosophy: what you make is yours, the Earth belongs to everyone. Henry George, Steiner and Vallentyne, and Hertzka's Freiland.
 - [A party, and no vote](https://raskell.io/notes/a-party-and-no-vote.md) (2026-12-10): I started a political movement and I do not vote. Why both are true, and what I would put in place of the left-right axis.

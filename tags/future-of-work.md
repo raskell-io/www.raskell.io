@@ -34,6 +34,7 @@ What AI does to jobs and livelihoods: the interval before any post-scarcity econ
 
 ## Notes
 
+- [Comfort is the standard](https://raskell.io/notes/comfort-is-the-standard.md) (2026-12-27): I believe people should live in wealth, abundance and comfort. What Maslow and Bertrand Russell add to that, and where Maslow disagrees with me.
 - [Twelve roles, three teams](https://raskell.io/notes/twelve-roles-three-teams.md) (2026-12-18): A Gartner chart folds twelve software roles into three teams for the agentic age. What merges with what, and the one role left without an arrow.
 - [When work is no longer forced](https://raskell.io/notes/when-work-is-no-longer-forced.md) (2026-12-10): Machines will take over human labour because they will be cheaper. People will not stop working; they will work by choice, and do it better.
 - [The zookeeper](https://raskell.io/notes/the-zookeeper.md) (2026-12-01): In 2026 my job became keeping a zoo of Claude Code and Codex sessions, at work and at home. I like it more than I expected.

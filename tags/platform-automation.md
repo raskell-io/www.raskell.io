@@ -29,6 +29,7 @@ Self-service, guardrails, deployment, and the tooling that keeps operating softw
 
 ## Notes
 
+- [Phlegmatic by nature](https://raskell.io/notes/phlegmatic-by-nature.md) (2026-12-27): I am a master of procrastination, and I think that is where my instinct for automation comes from. A note on laziness as a way of working.
 - [Every layer moves the uncertainty](https://raskell.io/notes/every-layer-moves-the-uncertainty.md) (2026-11-11): Each new layer in computing makes one thing predictable and pushes the uncertainty somewhere else. The useful question about a new layer is where it went.
 - [Design-time risk, with a threshold](https://raskell.io/notes/design-time-risk-with-a-threshold.md) (2026-10-25): Agents propose a change, other agents score its risk at design time, and the score decides: self-approve below a threshold, escalate to an architect above it.
 - [Architecture becomes a loop](https://raskell.io/notes/architecture-becomes-a-loop.md) (2026-10-25): Enterprise architecture used to be a quarterly document. With agents it is a loop: context, proposal, risk gate, change, and context again.
