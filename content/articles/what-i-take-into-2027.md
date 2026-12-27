@@ -20,11 +20,11 @@ in_short = [
 
 Two days before Christmas, Elon Musk wrote five words about the coming year:
 
-{% <x_post name="Elon Musk" handle="elonmusk" url="https://x.com/elonmusk/status/2135549533555662937" date="2026-12-23T02:34:00"> %}
+{% <x_post name="Elon Musk" handle="elonmusk" url="https://x.com/elonmusk/status/2135549533555662937" date="2026-12-23T02:34:00" views="8.1M" avatar="images/x/elonmusk.avif" verified={true}> %}
 2027 will be super weird
 {% </x_post> %}
 
-Musk makes a great many predictions, and I would not plan a year around most of them. What interests me about this one is what it was a reaction to. Samuel Marks, a researcher at Anthropic, had described what working there is like now. One should picture thousands of humans, he wrote, *"trying to wrangle a 10x larger 'shadow company' of AI agents which work substantially faster than humans do"* ([Business Today](https://www.businesstoday.in/technology/news/story/2027-will-be-super-weird-elon-musk-reacts-to-anthropics-growing-ai-agent-workforce-575292-2026-12-23)).
+Musk makes a great many predictions, and I would not plan a year around most of them. What interests me about this one is the post he was quoting. Samuel Marks, who leads work on scalable oversight at Anthropic, had described what working there is like now: *"Most work inside Anthropic is done by an enormous fleet of interacting multi-agent systems."* One should picture thousands of humans, he wrote, *"trying to wrangle a 10x larger 'shadow company' of AI agents which work substantially faster than humans do"* ([Business Today](https://www.businesstoday.in/technology/news/story/2027-will-be-super-weird-elon-musk-reacts-to-anthropics-growing-ai-agent-workforce-575292-2026-12-23)).
 
 The day before, the research group METR had published two long reports on the same company. One of them asked what those agents could do if they wanted to. It concluded that, *"if motivated to do so"*, they *"would plausibly have been able to seriously undermine Anthropic's internal agent oversight"* [without getting caught](https://metr.org/blog/2026-12-22-anthropic-control-assessment/). Whether they might want to was the subject of [the other report](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/), which did not rule it out for some situations. That a sober group writes such a sentence about a company whose tools I use every day is weird enough for me.
 

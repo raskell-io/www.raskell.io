@@ -477,7 +477,8 @@ and its social card. Screenshots with headless Chrome (playwright-core) work wel
   the original upright in its own script (Hebrew right to left), the translation and the source under it. The parameter
   is `language`, not `lang`, which Zola reserves for the page's own language.
 - A post on X goes in `{% <x_post name="..." handle="..." url="..." date="YYYY-MM-DDTHH:MM:00" views="..."> %} ... {% </x_post> %}`,
-  its text copied exactly: drawn as X shows it, nothing loaded from X. `more = true` for a post quoted in part. Say in the
+  its text copied exactly: drawn as X shows it, nothing loaded from X. `verified={true}` sets the
+  blue checkmark when the account has one (look); `avatar` is its profile picture, saved as `static/images/x/<handle>.avif` (120x120). `more = true` for a post quoted in part. Say in the
   prose what the post is (a rumour, a claim, an announcement); quoting it is not vouching for it.
 - Pictures that should show their colours on request: `{% <graded_figure src="a.avif, b.avif" alt="A | B" grid={true}> %}caption{% </graded_figure> %}`
   (paths under `static/`; `grid` lays them out three across, each cropped to 4:3; `narrow` keeps one tall picture small, `tall` gives one with words in it more room). Each

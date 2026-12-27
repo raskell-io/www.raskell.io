@@ -12,7 +12,7 @@ reads = ["ai-2027"]
 
 On the morning of 11 December a post on X went past me; a day later it had more than two million views. It is a rumour, and it says so in its first line. The account is anonymous and cites nothing. It opens like this:
 
-{% <x_post name="Binkg" handle="dummerspast39" url="https://x.com/dummerspast39/status/2131205145031548987" date="2026-12-11T02:51:00" views="2.3M" more={true}> %}
+{% <x_post name="Binkg" handle="dummerspast39" url="https://x.com/dummerspast39/status/2131205145031548987" date="2026-12-11T02:51:00" views="2.3M" verified={true} more={true}> %}
 🚨 Rumors I've been hearing.
 
 Anthropic hit recursive self-improvement on November 10 and freaked out. Model 8 is now locked on isolated clusters so spies can't steal it.
