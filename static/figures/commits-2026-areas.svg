@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 246" role="img" aria-labelledby="commits-2026-areas-t commits-2026-areas-d">
+<title id="commits-2026-areas-t">Public commits in 2026 by area</title>
+<desc id="commits-2026-areas-d">A bar chart of public commits by area. Zentinel 3,843, Haskell tools 2,137, This site 1,411, Games and simulations 515, Archipelag.io 467, Die Zukunft 293, Bioinformatics 239, Everything else 1,272.</desc>
+<style>
+svg:root { --ink: #111; --muted: #626260; --line: #ccc; --main: #0a7b84; --mark: #a35c00; background: #f6f5f2; font: 14px system-ui, sans-serif; }
+svg:root .f-title { font-weight: 600; } svg:root .f-note { fill: var(--muted); } svg:root .f-mark-text { fill: var(--mark); }
+svg:root :is(.f-line, .f-quiet, .f-main-line, .f-mark-line, .f-ink-line) { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+svg:root .f-quiet { stroke: var(--line); } svg:root .f-main-line { stroke: var(--main); } svg:root .f-mark-line { stroke: var(--mark); } svg:root .f-ink-line { stroke: var(--ink); }
+svg:root .f-dim { fill: var(--muted); opacity: .55; } svg:root .f-main { fill: var(--main); } svg:root .f-mark { fill: var(--mark); }
+svg:root .f-main-tint { fill: var(--main); opacity: .14; } svg:root .f-mark-tint { fill: var(--mark); opacity: .1; }
+</style>
+<text x="0" y="20">Zentinel</text>
+<rect class="f-mark" x="172" y="6" width="150.0" height="19" rx="3"/>
+<text class="f-note" x="330.0" y="20">3,843 (38%)</text>
+<text x="0" y="50">Haskell tools</text>
+<rect class="f-main" x="172" y="36" width="83.4" height="19" rx="3"/>
+<text class="f-note" x="263.4" y="50">2,137 (21%)</text>
+<text x="0" y="80">This site</text>
+<rect class="f-main" x="172" y="66" width="55.1" height="19" rx="3"/>
+<text class="f-note" x="235.1" y="80">1,411 (14%)</text>
+<text x="0" y="110">Games and simulations</text>
+<rect class="f-main" x="172" y="96" width="20.1" height="19" rx="3"/>
+<text class="f-note" x="200.1" y="110">515 (5%)</text>
+<text x="0" y="140">Archipelag.io</text>
+<rect class="f-main" x="172" y="126" width="18.2" height="19" rx="3"/>
+<text class="f-note" x="198.2" y="140">467 (5%)</text>
+<text x="0" y="170">Die Zukunft</text>
+<rect class="f-main" x="172" y="156" width="11.4" height="19" rx="3"/>
+<text class="f-note" x="191.4" y="170">293 (3%)</text>
+<text x="0" y="200">Bioinformatics</text>
+<rect class="f-main" x="172" y="186" width="9.3" height="19" rx="3"/>
+<text class="f-note" x="189.3" y="200">239 (2%)</text>
+<text x="0" y="230">Everything else</text>
+<rect class="f-dim" x="172" y="216" width="49.6" height="19" rx="3"/>
+<text class="f-note" x="229.6" y="230">1,272 (12%)</text>
+</svg>
