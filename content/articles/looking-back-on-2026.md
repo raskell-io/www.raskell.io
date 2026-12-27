@@ -105,9 +105,11 @@ In December the idea behind it got support from a place I had not expected. Anth
 
 ## At work
 
-I changed position twice this year. In January I was a platform engineer, working on web delivery and security at the edge. In June I became an enterprise solution architect for the same field, and since December I am responsible for the architecture of AI platforms and agentic AI across the group I work for. Each was a step up, and the second was also the step into the field I had been working towards in my evenings. I now call myself an [Applied AI Architect](/about/), and it describes both halves of my day.
+I changed position twice this year. In January I was a platform engineer, working on web delivery and security at the edge. In June I became an enterprise solution architect for AI platforms and agentic AI, responsible for the whole group from within its steering and architecture division. Then came a reorganisation in October, and since 1 November I have worked as a more independent solutions architect from inside the division that does data and AI. Each was a step up, and the first took me into the field I had been working towards in my evenings.
 
-I do not think the two halves can be separated. What I learned from running agents on my own projects, where a mistake costs only me, is a good part of what I bring to a place where mistakes cost others. In the other direction, work taught me what my own projects never would: who has to agree, who answers for it, and how long a sound decision takes.
+I see myself now as an [Applied AI Architect](/about/). I design AI solutions, promote them and argue for them across all the market units, and I try to bring them together in one strategy that scales in three directions: in width, across the units; in depth, as the solutions become more sophisticated; and over time. The name fits my evenings as well.
+
+I do not think the job and the evenings can be separated. What I learned from running agents on my own projects, where a mistake costs only me, is a good part of what I bring to a place where mistakes cost others. In the other direction, work taught me what my own projects never would: who has to agree, who answers for it, and how long a sound decision takes.
 
 I also got out more. I spoke twice, at [RSAC in San Francisco](/articles/notes-from-rsac-2026/) and at [IT's ABOUT TECH in Basel](/talks/iat-13-basel/), and I went to others to listen, the Agentic Engineering Days in Zurich among them. A talk makes me find out whether I understand something, and the conversations in the foyer tell me what everyone else is stuck on.
 
