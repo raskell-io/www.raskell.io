@@ -107,11 +107,21 @@ In December the idea behind it got support from a place I had not expected. Anth
 
 I changed position twice this year. In January I was a platform engineer, working on web delivery and security at the edge. In June I became an enterprise solution architect for AI platforms and agentic AI, responsible for the whole group from within its steering and architecture division. Then came a reorganisation in October, and since 1 November I have worked as a more independent solutions architect from inside the division that does data and AI. Each was a step up, and the first took me into the field I had been working towards in my evenings.
 
-I see myself now as an [Applied AI Architect](/about/). I design AI solutions, promote them and argue for them across all the market units, and I try to bring them together in one strategy that scales in three directions: in width, across the units; in depth, as the solutions become more sophisticated; and over time. The name fits my evenings as well.
+I see myself now as an [Applied AI Architect](/about/). I design AI solutions, promote them and argue for them across all the market units, and I try to bring them together in one strategy that scales in three directions: in width, across the units; in depth, as the solutions become more sophisticated; and over time, as AI and its frontier move on.
 
-I do not think the job and the evenings can be separated. What I learned from running agents on my own projects, where a mistake costs only me, is a good part of what I bring to a place where mistakes cost others. In the other direction, work taught me what my own projects never would: who has to agree, who answers for it, and how long a sound decision takes.
+The most important thing I can say about my work is that it does not end with the day job. I have a night job too, on my own projects, and in 2026 both were about applied AI. I build with agents, run them, pay for them and clean up after them, and the next morning I advise others on how to do it. I live what I preach.
+
+I believe this combination is what qualifies me, and I do not know many people who have it. What I learned from running agents on my own projects, where a mistake costs only me, is a good part of what I bring to a place where mistakes cost others. In the other direction, work taught me what my own projects never would: who has to agree, who answers for it, and how long a sound decision takes. An architect who no longer builds has to trust what the vendors say. I can go home and try it.
 
 I also got out more. I spoke twice, at [RSAC in San Francisco](/articles/notes-from-rsac-2026/) and at [IT's ABOUT TECH in Basel](/talks/iat-13-basel/), and I went to others to listen, the Agentic Engineering Days in Zurich among them. A talk makes me find out whether I understand something, and the conversations in the foyer tell me what everyone else is stuck on.
+
+## What I read
+
+This was also a year of books, and most of it happened at the end. My [reading log](/reading/) counts thirteen finished works in 2026: ten books, two reports and a paper. Eight of the books came after the beginning of October. The log is not complete, but no year in it has more, and only 2025 has as many.
+
+The spree began with AI. I went from [Sebastian Mallaby on DeepMind](/articles/win-everything-control-no-one/) to [Karen Hao on OpenAI](/articles/review-empire-of-ai/), and from there to Max Bennett's [history of intelligence](/articles/review-a-brief-history-of-intelligence/), which starts with worms. Then it wandered off, to [gene editing](/articles/review-the-code-breaker/), the ocean and [the dinosaurs](/articles/review-the-rise-and-fall-of-the-dinosaurs/), and it ended with the novel of a friend. Since late October I have also published ten reviews, some of them of books I had read earlier. Writing one shows me how much of a book I had only nodded at.
+
+I want to keep this habit in 2027. Agents summarise for me all day, and a book is where I still follow one argument for a week and find out for myself where it stops holding. Robert Greene's *The Law of the Sublime* is open now. Nick Bostrom's *Deep Utopia* and Stephen Witt's *The Thinking Machine* are next.
 
 ## What changed
 
