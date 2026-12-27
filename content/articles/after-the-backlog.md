@@ -1,7 +1,6 @@
 +++
 title = "After the Backlog"
 date = 2026-12-27
-draft = true
 description = "With AI agents I built the things I had carried around for years. The hours I saved did not become free on their own, and I had to ask what I wanted them for."
 
 [taxonomies]

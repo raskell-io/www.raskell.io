@@ -1,0 +1,16 @@
++++
+title = "Inside the silicon"
+date = 2026-12-27
+description = "Jesse Bounds built a flight through a Mac Studio, from the aluminium case down to single atoms, and it runs in the browser. Mine is waiting for me."
+
+[taxonomies]
+tags = ["semiconductors", "design", "open-web"]
++++
+
+[Mac Studio: Inside the Silicon](https://www.bounds.dev/gallery/) by Jesse Bounds takes a computer apart in the browser, and I like it a lot. It starts with the closed machine, about twenty centimetres wide. Then it goes through the holes at the back, past the fans and the copper, into the chip, and down until there is nothing left but atoms in rows. A scale at the side tells you how small you have become.
+
+There is a narrated tour of six and a half minutes, one long flight without stops, and a mode in which you go where you like. It wants a desktop with Chrome and loads about 75 MB. Headphones help.
+
+I like that it says what it does not know. Some blocks on the chip are labelled as a mystery to everybody outside Apple, and the space between the wires is left empty on purpose, so that you can fly through it.
+
+The machine in the tour has an M5 Max. An M5 Ultra is two of those joined together, and that is the one I ordered for [my home lab](@/articles/shiioo-reimagined-and-a-home-ai-lab.md). It has arrived, and I have not seen it yet, because I am travelling until the new year. Now I know what I will be looking at when I open the box.
