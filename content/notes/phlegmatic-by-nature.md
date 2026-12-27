@@ -1,7 +1,6 @@
 +++
 title = "Phlegmatic by nature"
 date = 2026-12-27
-draft = true
 description = "I am a master of procrastination, and I think that is where my instinct for automation comes from. A note on laziness as a way of working."
 
 [taxonomies]

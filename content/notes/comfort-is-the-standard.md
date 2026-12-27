@@ -1,7 +1,6 @@
 +++
 title = "Comfort is the standard"
 date = 2026-12-27
-draft = true
 description = "I believe people should live in wealth, abundance and comfort. What Maslow and Bertrand Russell add to that, and where Maslow disagrees with me."
 
 [taxonomies]
