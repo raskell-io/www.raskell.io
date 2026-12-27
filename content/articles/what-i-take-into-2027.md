@@ -12,7 +12,7 @@ author = "Raffael"
 in_short = [
   "I expect 2027 to be the year in which AI reaches into everything and nobody needs to be told about it any more.",
   "I cannot plan for a year like that, so I choose habits: things that are worth doing whichever way it turns out.",
-  "Two of them lead away from the screen: spreading my skills and what I own, and getting my hands on machines, printers and robots.",
+  "Two of them lead away from the screen: spreading my skills and what I own, and getting my hands on printers and machines.",
   "Two are about thinking for myself: my own AI at home on a Mac Studio, and one nonfiction book a month, on paper.",
   "Three are about people and work: staying in touch, speaking at conferences, and letting Raskell grow into something closer to a vocation than a career.",
 ]
@@ -40,7 +40,7 @@ The argument for this is in the [review of the year](/articles/looking-back-on-2
 
 For skills, that means learning one thing properly that does not happen on a screen. For what I own, it means one small venture outside AI, begun at a size I could afford to lose. I am not in a position to advise anyone else about money, and this is no advice.
 
-The temptation will be to start four things, because agents make starting so cheap. I know that about myself. One is the number.
+None of this means doing less. I think now is the moment to build. Trying an idea has never cost so little, and nobody knows yet which ones will matter, so I do not want to put everything on one horse. Most of my time and sweat goes to the few projects I believe in. Next to them I keep trying new things, and I expect most of those to come to nothing.
 
 ## 2. Get my hands on physical AI
 
@@ -49,9 +49,8 @@ I have written about robots and circuit boards as somebody who reads about them.
 In 2027 I want to touch the thing. In the order in which I would try them:
 
 1. **3D printing.** The shortest way from a file to an object, and the best teacher of the difference. A part that fits on the screen and not in the hand explains tolerances better than any text.
-2. **A small automation.** A sensor, a valve or a motor, and a program that decides. My [book scanner](/notes/a-book-scanner-for-my-own-shelf/) is a good candidate, since I need one anyway.
-3. **A robot arm.** One of the small ones for hobbyists, to see for myself how far a learned skill carries and where it drops the cup.
-4. **Something that sells.** I would like to find out whether one person with agents can take a physical product from a drawing to a customer: design, suppliers, paperwork, support. The [citizen entrepreneur](/notes/citizen-entrepreneurs/) is a nice idea, and I would rather test it than quote it.
+2. **A small automation.** A sensor, a valve or a motor, and a program that decides. My [book scanner](/notes/a-book-scanner-for-my-own-shelf/) comes first, since I want one anyway.
+3. **Something that sells.** I would like to find out whether one person with agents can take a physical product from a drawing to a customer: design, suppliers, paperwork, support. The [citizen entrepreneur](/notes/citizen-entrepreneurs/) is a nice idea, and I would rather test it than quote it.
 
 I expect to be bad at this for a while. In software I have forgotten what it is like to be a beginner, and an agent cannot hold the screwdriver for me.
 
@@ -103,9 +102,10 @@ That is eleven, and the empty row is the interesting one. It is the subject I sa
 
 An agent answers at once and never has a bad day, which makes it easy to stop calling people. I had more good conversations with machines in 2026 than is probably healthy, and the ones that changed my mind were still [lunches](/articles/the-spec-the-agent-does-not-write/).
 
-So I want to be more deliberate about three circles:
+So I want to be more deliberate about four circles:
 
 - **Peers.** People who build things and will tell me when mine are wrong. A lunch or a call every other week is a number I can keep.
+- **Users.** Archipelag.io needs hosts, Cyanea needs biologists, and BHC needs one program that somebody depends on. More features will not find them for me. I have to go and talk to people, and listen to what they would use it for.
 - **The market.** What companies are really buying, hiring for and giving up on. That is often quite different from what is being announced.
 - **The frontier.** Reading the reports themselves, trying the new models on my own work, and writing down what I would rely on. The [technology radar](/radar/) is where that goes, once a quarter.
 
@@ -128,9 +128,19 @@ The first one is closest to me. The Basel AI Festival is five days of talks, wor
 
 Raskell began as a pun on my name, a [rascal and a programming language](/notes/the-h-in-raskell/). For a while it was the name of a blog. By now it is on the site, the tools and the games.
 
-I used to keep my career and my projects in two drawers. In 2026 that stopped working, since both were about the same thing and each made the other better. German keeps two words close together here: *Beruf* is what you do for a living, and *Berufung* is what you feel called to do. I would like Raskell to be the place where the two meet, an extension of me that includes my profession and does not end with it.
+I used to keep my career and my projects in two drawers. In 2026 that stopped working, because each kept making the other better. They still ask different things of me. The day job is my subject, applied AI, and there I go deep. The night job needs me to stay open-minded, so it may be a compiler one week and a game the next. German keeps two words close together here: *Beruf* is what you do for a living, and *Berufung* is what you feel called to do. I would like Raskell to be the place where the two meet, an extension of me that includes my profession and does not end with it.
 
 In practice that is unglamorous. It means one voice in all the places I appear in, a site that is [the source](/notes/own-the-source-rent-the-sinks/) for whatever a person or an assistant wants to know about me, and finished things with that name on them. The test is whether I would still do the work if nobody saw the name.
+
+## What I do not need to practise
+
+All of this sounds busier than I am. I am phlegmatic by nature and a master of procrastination. Give me a comfortable spot, an ambient [soundscape](/notes/soundscapes/) and a matcha latte, or a highball later in the day, and my mind and soul drift off for as long as you let them.
+
+It is also where much of my work comes from. Somebody who would rather be sitting down asks of every chore whether a machine could do it. So I have always tried to be super efficient at things, or at least super effective, and that drove my instinct for automation and innovation long before AI became a thing. More on that in [Phlegmatic by nature](/notes/phlegmatic-by-nature/).
+
+It does not stop at chores. My mind wants to engineer problems away, whatever the problem is, and what it is after is comfort. I believe that humans should live in wealth, abundance and comfort. That is the standard I expect for myself, and the one I would like to help bring to everyone else: the hardship and the labour engineered away, so that people can procrastinate, be lazy, and now and then do something for its own sake, such as an art or a craft. I make the case, and the case against it, in [Comfort is the standard](/notes/comfort-is-the-standard/).
+
+I am taking the comfortable spot into 2027 as well. It is the one thing here that gets no target, and a good part of the reason for all the others.
 
 ## How I will know
 
@@ -143,6 +153,7 @@ Intentions in January are cheap, so here is what I will look up in December.
 | My own AI at home | it has run for six months, and its speeds are measured and published |
 | Reading | twelve nonfiction books in the log, at least six of them not about AI |
 | Staying in touch | I can name five people who changed my mind |
+| Users | for each project I believe in, five conversations with people who might use it |
 | Conferences | two talks given, two events attended only to listen |
 | Raskell | one page I would hand to a stranger, and it is up to date |
 
