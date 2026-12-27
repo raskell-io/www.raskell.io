@@ -2,14 +2,14 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-27T03:54:16+00:00",
+ "generated": "2026-12-27T23:10:20+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 829,
-  "links": 4043,
+  "nodes": 830,
+  "links": 4055,
   "kinds": {
-   "article": 72,
+   "article": 73,
    "note": 136,
    "talk": 1,
    "dataset": 2,
@@ -24,7 +24,7 @@
    "hub": 6
   },
   "relations": {
-   "about": 2303,
+   "about": 2309,
    "broader": 353,
    "defined_in": 11,
    "first_used_in": 21,
@@ -32,8 +32,8 @@
    "in_category": 32,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 678,
-   "mentions": 179,
+   "links_to": 682,
+   "mentions": 181,
    "in_group": 35,
    "related": 8,
    "names": 71,
@@ -69,6 +69,18 @@
   "mascot_of": "a mascot belongs to a person or a site"
  },
  "nodes": [
+  {
+   "id": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "kind": "article",
+   "label": "Haskell, Lean and the Missing Rappen",
+   "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/",
+   "meta": "2026-12-28 · 14 min",
+   "description": "One small program in Haskell and in Lean: what each compiler catches, what neither can, and why I still bet on Haskell now that models write proofs.",
+   "date": "2026-12-28",
+   "minutes": 14,
+   "markdown": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen.md",
+   "degree": 12
+  },
   {
    "id": "a:/articles/after-the-backlog/",
    "kind": "article",
@@ -205,7 +217,7 @@
    "date": "2026-12-02",
    "minutes": 18,
    "markdown": "https://raskell.io/articles/the-spec-the-agent-does-not-write.md",
-   "degree": 25
+   "degree": 26
   },
   {
    "id": "a:/articles/context-is-king/",
@@ -630,7 +642,7 @@
    "date": "2026-06-19",
    "minutes": 11,
    "markdown": "https://raskell.io/articles/the-proof-you-only-have-to-write-once.md",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "a:/articles/retrieval-is-a-tool-not-a-layer/",
@@ -810,7 +822,7 @@
    "date": "2026-04-11",
    "minutes": 22,
    "markdown": "https://raskell.io/articles/what-programming-languages-become-when-ai-writes-the-code.md",
-   "degree": 25
+   "degree": 26
   },
   {
    "id": "a:/articles/notes-from-rsac-2026/",
@@ -1172,7 +1184,7 @@
    "description": "Anthropic released Rattle, a Rust-like language whose programs are proved correct down to the x86 bytes. A bet I recognise, taken much further.",
    "date": "2026-12-19",
    "markdown": "https://raskell.io/notes/rattle.md",
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "a:/notes/twelve-roles-three-teams/",
@@ -2643,11 +2655,11 @@
    "kind": "tag",
    "label": "AI-assisted engineering",
    "url": "https://raskell.io/tags/ai-engineering/",
-   "meta": "Domain · 24 pages",
+   "meta": "Domain · 25 pages",
    "description": "AI as an engineering tool: coding agents, AI-authored code, and what programming becomes when models write most of it.",
    "topic_kind": "domain",
-   "pages": 24,
-   "degree": 39
+   "pages": 25,
+   "degree": 40
   },
   {
    "id": "t:ai-for-ops",
@@ -2810,11 +2822,11 @@
    "kind": "tag",
    "label": "bhc",
    "url": "https://raskell.io/tags/bhc/",
-   "meta": "Technology · 3 pages",
+   "meta": "Technology · 4 pages",
    "description": "The Basel Haskell Compiler, a clean-slate Haskell compiler written in Rust that checks everything it can, part of Arcanist.",
    "topic_kind": "technology",
-   "pages": 3,
-   "degree": 7
+   "pages": 4,
+   "degree": 8
   },
   {
    "id": "t:board-games",
@@ -3431,11 +3443,11 @@
    "kind": "tag",
    "label": "Formal methods",
    "url": "https://raskell.io/tags/formal-methods/",
-   "meta": "Concept · 7 pages",
+   "meta": "Concept · 8 pages",
    "description": "Proofs, verification, and types as specifications, especially once machines write the code.",
    "topic_kind": "concept",
-   "pages": 7,
-   "degree": 15
+   "pages": 8,
+   "degree": 16
   },
   {
    "id": "t:fractals",
@@ -3596,11 +3608,11 @@
    "kind": "tag",
    "label": "Haskell",
    "url": "https://raskell.io/tags/haskell/",
-   "meta": "Technology · 11 pages",
+   "meta": "Technology · 12 pages",
    "description": "The language that shaped how I think about types, effects, and correctness.",
    "topic_kind": "technology",
-   "pages": 11,
-   "degree": 17
+   "pages": 12,
+   "degree": 18
   },
   {
    "id": "t:high-modernism",
@@ -3840,11 +3852,11 @@
    "kind": "tag",
    "label": "Lean",
    "url": "https://raskell.io/tags/lean/",
-   "meta": "Technology · 2 pages",
+   "meta": "Technology · 3 pages",
    "description": "A functional programming language and proof assistant with a small trusted kernel: statements are types, proofs are programs, and a specification can be checked.",
    "topic_kind": "technology",
-   "pages": 2,
-   "degree": 4
+   "pages": 3,
+   "degree": 5
   },
   {
    "id": "t:legibility",
@@ -4873,11 +4885,11 @@
    "kind": "tag",
    "label": "Type systems",
    "url": "https://raskell.io/tags/type-systems/",
-   "meta": "Concept · 9 pages",
+   "meta": "Concept · 10 pages",
    "description": "Types as a cheap, mechanical proof that code does what it says, and why they matter more once machines write the code.",
    "topic_kind": "concept",
-   "pages": 9,
-   "degree": 15
+   "pages": 10,
+   "degree": 16
   },
   {
    "id": "t:typescript",
@@ -5196,7 +5208,7 @@
    "description": "Haskell tooling for the age of AI-authored code. hx is a fast package and project manager written in Rust, and bhc is a compiler built to check everything it can. With a registry t…",
    "slug": "arcanist",
    "status": "shipping",
-   "degree": 25
+   "degree": 26
   },
   {
    "id": "p:zentinel",
@@ -5229,7 +5241,7 @@
    "description": "The Basel Haskell Compiler, a clean-slate compiler for the Haskell you already write. Written in Rust, it compiles to native code through LLVM and to WebAssembly, with a runtime pr…",
    "slug": "bhc",
    "status": "dev",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "p:shiioo",
@@ -10248,6 +10260,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "target": "t:ai-engineering",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-ai-native-full-stack/",
    "target": "t:ai-engineering",
    "rel": "about"
@@ -10866,6 +10883,11 @@
    "source": "t:belonging",
    "target": "t:culture",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "target": "t:bhc",
+   "rel": "about"
   },
   {
    "source": "a:/notes/the-h-in-raskell/",
@@ -12758,6 +12780,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "target": "t:formal-methods",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/rattle/",
    "target": "t:formal-methods",
    "rel": "about"
@@ -13331,6 +13358,11 @@
    "source": "t:gpus",
    "target": "t:semiconductors",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "target": "t:haskell",
+   "rel": "about"
   },
   {
    "source": "a:/notes/unison/",
@@ -14156,6 +14188,11 @@
    "source": "t:languages",
    "target": "t:literature",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "target": "t:lean",
+   "rel": "about"
   },
   {
    "source": "a:/articles/the-spec-the-agent-does-not-write/",
@@ -16838,6 +16875,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "target": "t:type-systems",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/the-h-in-raskell/",
    "target": "t:type-systems",
    "rel": "about"
@@ -17661,6 +17703,26 @@
    "source": "u:raskell-tanuki",
    "target": "u:raffael-schneider",
    "rel": "mascot_of"
+  },
+  {
+   "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "target": "a:/articles/the-spec-the-agent-does-not-write/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "target": "a:/articles/the-proof-you-only-have-to-write-once/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "target": "a:/articles/what-programming-languages-become-when-ai-writes-the-code/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "target": "a:/notes/rattle/",
+   "rel": "links_to"
   },
   {
    "source": "a:/articles/after-the-backlog/",
@@ -21198,6 +21260,11 @@
    "rel": "mentions"
   },
   {
+   "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "target": "p:arcanist",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/articles/the-spec-the-agent-does-not-write/",
    "target": "p:arcanist",
    "rel": "mentions"
@@ -21395,6 +21462,11 @@
   {
    "source": "a:/notes/the-h-in-raskell/",
    "target": "p:hx",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
+   "target": "p:bhc",
    "rel": "mentions"
   },
   {

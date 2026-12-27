@@ -1,10 +1,10 @@
 {
  "source": "https://raskell.io/search/",
- "generated": "2026-12-27T03:54:16+00:00",
+ "generated": "2026-12-27T23:10:20+00:00",
  "description": "Everything on raskell.io as one index: articles, reviews, notes, talks, datasets, works from the reading log, projects, topics, and every external link the writing cites. The same index the site's search uses.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "article": 62,
+  "article": 63,
   "review": 10,
   "note": 136,
   "talk": 1,
@@ -15,7 +15,7 @@
   "meme": 33,
   "radar": 38,
   "topic": 235,
-  "link": 1622
+  "link": 1642
  },
  "search_url": "https://raskell.io/search/?q={query}&type={kind}",
  "related": {
@@ -26,6 +26,22 @@
   "data": "https://raskell.io/data/"
  },
  "items": [
+  {
+   "kind": "article",
+   "title": "Haskell, Lean and the Missing Rappen",
+   "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/",
+   "description": "One small program in Haskell and in Lean: what each compiler catches, what neither can, and why I still bet on Haskell now that models write proofs.",
+   "date": "2026-12-28",
+   "topics": [
+    "haskell",
+    "lean",
+    "bhc",
+    "formal-methods",
+    "type-systems",
+    "ai-engineering"
+   ],
+   "meta": "14 min"
+  },
   {
    "kind": "article",
    "title": "After the Backlog",
@@ -9436,6 +9452,55 @@
   },
   {
    "kind": "link",
+   "title": "Basel Haskell Compiler",
+   "url": "https://arcanist.sh/bhc/",
+   "domain": "arcanist.sh",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    },
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    },
+    {
+     "title": "The Constraint Moves: A Day at Agentic Engineering Days Zurich",
+     "url": "https://raskell.io/articles/agentic-engineering-days-zurich-2026/"
+    },
+    {
+     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
+     "url": "https://raskell.io/articles/almost-irrelevant/"
+    },
+    {
+     "title": "The River and the Canal",
+     "url": "https://raskell.io/articles/the-river-and-the-canal/"
+    },
+    {
+     "title": "Why We Built a Haskell Package Manager in Rust",
+     "url": "https://raskell.io/articles/why-we-built-a-haskell-package-manager-in-rust/"
+    },
+    {
+     "title": "The Last Programming Language Might Not Be for Humans",
+     "url": "https://raskell.io/articles/what-programming-languages-become-when-ai-writes-the-code/"
+    },
+    {
+     "title": "Rattle: proofs for when models write the code",
+     "url": "https://raskell.io/notes/rattle/"
+    },
+    {
+     "title": "The H in raskell",
+     "url": "https://raskell.io/notes/the-h-in-raskell/"
+    },
+    {
+     "title": "Harness types in the compiler",
+     "url": "https://raskell.io/notes/harness-types-in-the-compiler/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "cyanea.bio",
    "url": "https://cyanea.bio",
    "domain": "cyanea.bio",
@@ -9480,51 +9545,6 @@
     {
      "title": "I Stopped Writing Most of My Code",
      "url": "https://raskell.io/talks/iat-13-basel/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "Basel Haskell Compiler",
-   "url": "https://arcanist.sh/bhc/",
-   "domain": "arcanist.sh",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The Spec the Agent Does Not Write",
-     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
-    },
-    {
-     "title": "The Constraint Moves: A Day at Agentic Engineering Days Zurich",
-     "url": "https://raskell.io/articles/agentic-engineering-days-zurich-2026/"
-    },
-    {
-     "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
-     "url": "https://raskell.io/articles/almost-irrelevant/"
-    },
-    {
-     "title": "The River and the Canal",
-     "url": "https://raskell.io/articles/the-river-and-the-canal/"
-    },
-    {
-     "title": "Why We Built a Haskell Package Manager in Rust",
-     "url": "https://raskell.io/articles/why-we-built-a-haskell-package-manager-in-rust/"
-    },
-    {
-     "title": "The Last Programming Language Might Not Be for Humans",
-     "url": "https://raskell.io/articles/what-programming-languages-become-when-ai-writes-the-code/"
-    },
-    {
-     "title": "Rattle: proofs for when models write the code",
-     "url": "https://raskell.io/notes/rattle/"
-    },
-    {
-     "title": "The H in raskell",
-     "url": "https://raskell.io/notes/the-h-in-raskell/"
-    },
-    {
-     "title": "Harness types in the compiler",
-     "url": "https://raskell.io/notes/harness-types-in-the-compiler/"
     }
    ]
   },
@@ -10464,6 +10484,27 @@
   },
   {
    "kind": "link",
+   "title": "homepage",
+   "url": "https://lean-lang.org/",
+   "domain": "lean-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    },
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    },
+    {
+     "title": "Source Code Is the New Assembly",
+     "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "The /llms.txt file",
    "url": "https://llmstxt.org/",
    "domain": "llmstxt.org",
@@ -10893,6 +10934,23 @@
     {
      "title": "Context Is King: The Layer That Makes a Model Yours",
      "url": "https://raskell.io/articles/context-is-king/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "How We Built Cedar: A Verification-Guided Approach",
+   "url": "https://arxiv.org/abs/2407.01688",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    },
+    {
+     "title": "The Spec the Agent Does Not Write",
+     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
     }
    ]
   },
@@ -11663,6 +11721,23 @@
   },
   {
    "kind": "link",
+   "title": "Rattle",
+   "url": "https://github.com/anthropics/rattle",
+   "domain": "github.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    },
+    {
+     "title": "Rattle: proofs for when models write the code",
+     "url": "https://raskell.io/notes/rattle/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Starlark",
    "url": "https://github.com/bazelbuild/starlark",
    "domain": "github.com",
@@ -12015,23 +12090,6 @@
     {
      "title": "CRDTs in Practice: What the Papers Do Not Tell You",
      "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
-   "title": "homepage",
-   "url": "https://lean-lang.org/",
-   "domain": "lean-lang.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The Spec the Agent Does Not Write",
-     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
-    },
-    {
-     "title": "Source Code Is the New Assembly",
-     "url": "https://raskell.io/articles/semantic-artifacts-and-meaning-engines/"
     }
    ]
   },
@@ -13588,6 +13646,19 @@
   },
   {
    "kind": "link",
+   "title": "Leaning In: Haskell, Lean and Who Checks the Code",
+   "url": "https://arcanist.sh/blog/leaning-in/",
+   "domain": "arcanist.sh",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "The Scorecard Is Right. The Weights Are Wrong.",
    "url": "https://arcanist.sh/blog/the-scorecard-is-right-the-weights-are-wrong/",
    "domain": "arcanist.sh",
@@ -13822,6 +13893,19 @@
   },
   {
    "kind": "link",
+   "title": "Ready, Set, Verify! Applying hs-to-coq to real-world Haskell code",
+   "url": "https://arxiv.org/abs/1803.06960",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "World Models",
    "url": "https://arxiv.org/abs/1803.10122",
    "domain": "arxiv.org",
@@ -14017,19 +14101,6 @@
   },
   {
    "kind": "link",
-   "title": "How We Built Cedar: A Verification-Guided Approach",
-   "url": "https://arxiv.org/abs/2407.01688",
-   "domain": "arxiv.org",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "The Spec the Agent Does Not Write",
-     "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "Diffusion Models Are Real-Time Game Engines",
    "url": "https://arxiv.org/abs/2408.14837",
    "domain": "arxiv.org",
@@ -14147,6 +14218,19 @@
   },
   {
    "kind": "link",
+   "title": "VERINA: Benchmarking Verifiable Code Generation",
+   "url": "https://arxiv.org/abs/2505.23135",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "arXiv 2506.01732",
    "url": "https://arxiv.org/abs/2506.01732",
    "domain": "arxiv.org",
@@ -14225,6 +14309,19 @@
   },
   {
    "kind": "link",
+   "title": "Perish or Flourish? A Holistic Evaluation of Large Language Models for Code Generation in Functional Programming",
+   "url": "https://arxiv.org/abs/2601.02060",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Shen and Tamkin",
    "url": "https://arxiv.org/abs/2601.20245",
    "domain": "arxiv.org",
@@ -14272,6 +14369,19 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Isomorphism Is Not Enough: An Agentic Audit of Verified Code Generation in Lean",
+   "url": "https://arxiv.org/abs/2605.23772",
+   "domain": "arxiv.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
     }
    ]
   },
@@ -14493,6 +14603,19 @@
     {
      "title": "CRDTs in Practice: What the Papers Do Not Tell You",
      "url": "https://raskell.io/articles/crdts-in-practice-what-the-papers-dont-tell-you/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "After 7 years in production, Scarf has reluctantly moved away from Haskell",
+   "url": "https://avi.press/posts/2026-07-10-after-7-years-in-production-scarf-has-reluctantly-moved-away-from-haskell.html",
+   "domain": "avi.press",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
     }
    ]
   },
@@ -16591,6 +16714,19 @@
   },
   {
    "kind": "link",
+   "title": "Compiling Haskell into Lean",
+   "url": "https://digitalcommons.chapman.edu/eecs_theses/3/",
+   "domain": "digitalcommons.chapman.edu",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "direnv",
    "url": "https://direnv.net/",
    "domain": "direnv.net",
@@ -16625,6 +16761,19 @@
     {
      "title": "Almost Irrelevant: Choosing a Language When Agents Write the Code",
      "url": "https://raskell.io/articles/almost-irrelevant/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "discussion on the Haskell Discourse",
+   "url": "https://discourse.haskell.org/t/after-7-years-in-production-scarf-has-reluctantly-moved-away-from-haskell/14380",
+   "domain": "discourse.haskell.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
     }
    ]
   },
@@ -22909,19 +23058,6 @@
   },
   {
    "kind": "link",
-   "title": "Rattle",
-   "url": "https://github.com/anthropics/rattle",
-   "domain": "github.com",
-   "reference": true,
-   "cited_in": [
-    {
-     "title": "Rattle: proofs for when models write the code",
-     "url": "https://raskell.io/notes/rattle/"
-    }
-   ]
-  },
-  {
-   "kind": "link",
    "title": "Sujay Jayakar",
    "url": "https://github.com/antsujay",
    "domain": "github.com",
@@ -23151,6 +23287,19 @@
     {
      "title": "Hire the Harness, Write the Job",
      "url": "https://raskell.io/articles/hire-the-harness-write-the-job/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "hs-to-lean",
+   "url": "https://github.com/holcombet/hs-to-lean",
+   "domain": "github.com",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
     }
    ]
   },
@@ -24560,6 +24709,19 @@
   },
   {
    "kind": "link",
+   "title": "Lean proved this program was correct; then I found a bug",
+   "url": "https://kirancodes.me/posts/log-who-watches-the-watchers.html",
+   "domain": "kirancodes.me",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Does a story really need conflict?",
    "url": "https://kmelkes.substack.com/p/does-a-story-really-need-conflict",
    "domain": "kmelkes.substack.com",
@@ -24703,6 +24865,32 @@
   },
   {
    "kind": "link",
+   "title": "independent kernels",
+   "url": "https://lean-lang.org/doc/reference/latest/External-Kernels/",
+   "domain": "lean-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Lean 4.31 release notes",
+   "url": "https://lean-lang.org/doc/reference/latest/releases/v4.31.0/",
+   "domain": "lean-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Lean FRO",
    "url": "https://lean-lang.org/fro/about",
    "domain": "lean-lang.org",
@@ -24737,6 +24925,19 @@
     {
      "title": "The Spec the Agent Does Not Write",
      "url": "https://raskell.io/articles/the-spec-the-agent-does-not-write/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "I built the RealWorld app in Lean 4",
+   "url": "https://leangineer.com/blog/realworld-in-lean/",
+   "domain": "leangineer.com",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
     }
    ]
   },
@@ -24833,6 +25034,19 @@
   },
   {
    "kind": "link",
+   "title": "Postmortem for kernel soundness bug 14576",
+   "url": "https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/",
+   "domain": "leodemoura.github.io",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "Let’s Encrypt",
    "url": "https://letsencrypt.org/",
    "domain": "letsencrypt.org",
@@ -24919,6 +25133,19 @@
     {
      "title": "Building IT Intelligence: A Reference Implementation in One Repository",
      "url": "https://raskell.io/articles/building-it-intelligence/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Lean web editor",
+   "url": "https://live.lean-lang.org/",
+   "domain": "live.lean-lang.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
     }
    ]
   },
@@ -25886,6 +26113,19 @@
   },
   {
    "kind": "link",
+   "title": "Pandoc",
+   "url": "https://pandoc.org/",
+   "domain": "pandoc.org",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "6,834,370",
    "url": "https://patents.google.com/patent/US6834370B1/en",
    "domain": "patents.google.com",
@@ -26128,6 +26368,19 @@
     {
      "title": "The Behavioural Turn in Software Engineering",
      "url": "https://raskell.io/articles/the-behavioural-turn/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Usability Barriers for Liquid Types",
+   "url": "https://pldi25.sigplan.org/details/pldi-2025-papers/93/Usability-Barriers-for-Liquid-Types",
+   "domain": "pldi25.sigplan.org",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
     }
    ]
   },
@@ -27706,6 +27959,32 @@
   },
   {
    "kind": "link",
+   "title": "The seL4 kernel",
+   "url": "https://trustworthy.systems/projects/OLD/l4.verified/numbers",
+   "domain": "trustworthy.systems",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "seL4: Formal Verification of an OS Kernel",
+   "url": "https://trustworthy.systems/publications/nicta_full_text/1852.pdf",
+   "domain": "trustworthy.systems",
+   "reference": true,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
    "title": "seL4: Formal Verification of an OS Kernel",
    "url": "https://trustworthy.systems/publications/papers/Klein_EHACDEEKNSTW_09.pdf",
    "domain": "trustworthy.systems",
@@ -27753,6 +28032,19 @@
     {
      "title": "Scientific Fiction: Ten Futures, Few People",
      "url": "https://raskell.io/articles/review-ai-2041/"
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "title": "Liquid Haskell",
+   "url": "https://ucsd-progsys.github.io/liquidhaskell/",
+   "domain": "ucsd-progsys.github.io",
+   "reference": false,
+   "cited_in": [
+    {
+     "title": "Haskell, Lean and the Missing Rappen",
+     "url": "https://raskell.io/articles/haskell-lean-and-the-missing-rappen/"
     }
    ]
   },
