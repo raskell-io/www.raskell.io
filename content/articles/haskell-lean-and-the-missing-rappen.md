@@ -1,7 +1,6 @@
 +++
 title = "Haskell, Lean and the Missing Rappen"
 date = 2026-12-28
-draft = true
 description = "One small program in Haskell and in Lean: what each compiler catches, what neither can, and why I still bet on Haskell now that models write proofs."
 
 [taxonomies]
