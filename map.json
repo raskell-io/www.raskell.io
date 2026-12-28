@@ -2,14 +2,14 @@
  "$schema": "https://raskell.io/map.schema.json",
  "version": 2,
  "source": "https://raskell.io/map/",
- "generated": "2026-12-27T23:10:20+00:00",
+ "generated": "2026-12-28T23:34:05+00:00",
  "description": "Articles, notes, talks, datasets, photos, radar entries, topics, series, categories, projects, and the reading log on raskell.io, and how they connect. Links are directed (source is the subject) and typed (rel); `relations` says what each type means.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "counts": {
-  "nodes": 830,
-  "links": 4055,
+  "nodes": 831,
+  "links": 4070,
   "kinds": {
-   "article": 73,
+   "article": 74,
    "note": 136,
    "talk": 1,
    "dataset": 2,
@@ -24,7 +24,7 @@
    "hub": 6
   },
   "relations": {
-   "about": 2309,
+   "about": 2315,
    "broader": 353,
    "defined_in": 11,
    "first_used_in": 21,
@@ -32,8 +32,8 @@
    "in_category": 32,
    "portrays": 1,
    "mascot_of": 1,
-   "links_to": 682,
-   "mentions": 181,
+   "links_to": 687,
+   "mentions": 185,
    "in_group": 35,
    "related": 8,
    "names": 71,
@@ -69,6 +69,18 @@
   "mascot_of": "a mascot belongs to a person or a site"
  },
  "nodes": [
+  {
+   "id": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "kind": "article",
+   "label": "A Garden With Two Kinds of Reader",
+   "url": "https://raskell.io/articles/a-garden-with-two-kinds-of-reader/",
+   "meta": "2026-12-29 · 12 min",
+   "description": "In October this site started becoming a map. Now it is a garden for people and for AI agents. What changed, and what the evidence says.",
+   "date": "2026-12-29",
+   "minutes": 12,
+   "markdown": "https://raskell.io/articles/a-garden-with-two-kinds-of-reader.md",
+   "degree": 15
+  },
   {
    "id": "a:/articles/haskell-lean-and-the-missing-rappen/",
    "kind": "article",
@@ -570,7 +582,7 @@
    "date": "2026-10-15",
    "minutes": 7,
    "markdown": "https://raskell.io/articles/this-site-is-becoming-a-map.md",
-   "degree": 22
+   "degree": 23
   },
   {
    "id": "a:/articles/the-bill-is-part-of-the-loop/",
@@ -1328,7 +1340,7 @@
    "description": "What a digital garden is, where the idea comes from, how this site practises it, and why gardens matter more once agents do the reading.",
    "date": "2026-12-12",
    "markdown": "https://raskell.io/notes/digital-garden.md",
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "a:/notes/blue-water-white-plastic/",
@@ -1419,7 +1431,7 @@
    "date": "2026-12-11",
    "updated": "2026-12-12",
    "markdown": "https://raskell.io/notes/own-the-source-rent-the-sinks.md",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "a:/notes/language-as-a-lens/",
@@ -1463,7 +1475,7 @@
    "description": "Three cities I feel at home in, four places close to my soul, the Rhine I come from, and a globe to turn them on.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/where-i-feel-at-home.md",
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "a:/notes/when-work-is-no-longer-forced/",
@@ -1485,7 +1497,7 @@
    "description": "From a shelf of ThinkPads and a Debian CD to a Mac I never leave the house without: the machines, editors, keyboards, and languages I use.",
    "date": "2026-12-10",
    "markdown": "https://raskell.io/notes/what-i-use.md",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "a:/notes/tenants-of-the-earth/",
@@ -3165,12 +3177,12 @@
    "kind": "tag",
    "label": "Digital garden",
    "url": "https://raskell.io/tags/digital-garden/",
-   "meta": "Concept · 6 pages",
+   "meta": "Concept · 7 pages",
    "description": "A personal website tended like a garden rather than published like a stream: linked pages that are revised and left to grow, instead of dated posts that are finished and then forgotten.",
    "topic_kind": "concept",
-   "pages": 6,
+   "pages": 7,
    "origin": "adopted",
-   "degree": 12
+   "degree": 13
   },
   {
    "id": "t:distributed-systems",
@@ -3377,11 +3389,11 @@
    "kind": "tag",
    "label": "External memory",
    "url": "https://raskell.io/tags/external-memory/",
-   "meta": "Concept · 11 pages",
+   "meta": "Concept · 12 pages",
    "description": "Notes, links, and stores that remember for us: second brains, the web as a shared memory, and what agents write down for their next session.",
    "topic_kind": "concept",
-   "pages": 11,
-   "degree": 25
+   "pages": 12,
+   "degree": 26
   },
   {
    "id": "t:factories",
@@ -3863,11 +3875,11 @@
    "kind": "tag",
    "label": "Legibility",
    "url": "https://raskell.io/tags/legibility/",
-   "meta": "Concept · 9 pages",
+   "meta": "Concept · 10 pages",
    "description": "Making a complex system readable from above: what the measure captures, what it erases, and what breaks when the map replaces the territory.",
    "topic_kind": "concept",
-   "pages": 9,
-   "degree": 17
+   "pages": 10,
+   "degree": 18
   },
   {
    "id": "t:legibility-ladder",
@@ -3997,11 +4009,11 @@
    "kind": "tag",
    "label": "This site",
    "url": "https://raskell.io/tags/meta/",
-   "meta": "Site · 6 pages",
+   "meta": "Site · 7 pages",
    "description": "Posts about raskell.io itself: why it exists, how it is built, and where it is going.",
    "topic_kind": "site",
-   "pages": 6,
-   "degree": 6
+   "pages": 7,
+   "degree": 7
   },
   {
    "id": "t:meta-factory",
@@ -4185,11 +4197,11 @@
    "kind": "tag",
    "label": "The open web",
    "url": "https://raskell.io/tags/open-web/",
-   "meta": "Domain · 6 pages",
+   "meta": "Domain · 7 pages",
    "description": "The web as a commons: open protocols, small independent sites, and publishing outside the platforms.",
    "topic_kind": "domain",
-   "pages": 6,
-   "degree": 24
+   "pages": 7,
+   "degree": 25
   },
   {
    "id": "t:openai",
@@ -4453,11 +4465,11 @@
    "kind": "tag",
    "label": "Provenance",
    "url": "https://raskell.io/tags/provenance/",
-   "meta": "Concept · 10 pages",
+   "meta": "Concept · 11 pages",
    "description": "Where something came from and who vouches for it: signed media, rights-clear training data, and artifacts that carry their own history.",
    "topic_kind": "concept",
-   "pages": 10,
-   "degree": 19
+   "pages": 11,
+   "degree": 20
   },
   {
    "id": "t:psychology",
@@ -5219,7 +5231,7 @@
    "description": "Security-first reverse proxy built to guard the free web. Rust on Cloudflare's Pingora, explicit configuration over hidden defaults, and WAF, auth and other policy in isolated agen…",
    "slug": "zentinel",
    "status": "stable",
-   "degree": 29
+   "degree": 30
   },
   {
    "id": "p:hx",
@@ -5373,7 +5385,7 @@
    "description": "A societal simulation engine where LLM-powered agents form emergent civilizations. Each agent has a personality, needs, memories, and beliefs that can be wrong. You set the rules o…",
    "slug": "terrarium",
    "status": "dev",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "p:hotaru",
@@ -5483,7 +5495,7 @@
    "description": "A reading-first language-learning app for Chinese, Japanese, Korean, and Hebrew. It trains recognition, pronunciation, listening, context, and recall separately, with spaced repeti…",
    "slug": "manabi",
    "status": "live",
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "p:kurumi",
@@ -5494,7 +5506,7 @@
    "description": "A local-first, AI-native second brain. Capture notes, links, and meetings, then find them again through wikilinks, backlinks, a graph view, and full-text search. Everything works o…",
    "slug": "kurumi",
    "status": "live",
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "p:paw-and-claw",
@@ -11850,6 +11862,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "t:digital-garden",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/memes-are-my-first-language/",
    "target": "t:digital-garden",
    "rel": "about"
@@ -12568,6 +12585,11 @@
    "source": "t:existential-risk",
    "target": "t:policy",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "t:external-memory",
+   "rel": "about"
   },
   {
    "source": "a:/notes/the-oldest-archive/",
@@ -14210,6 +14232,11 @@
    "rel": "broader"
   },
   {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "t:legibility",
+   "rel": "about"
+  },
+  {
    "source": "a:/notes/what-a-recipe-leaves-out/",
    "target": "t:legibility",
    "rel": "about"
@@ -14553,6 +14580,11 @@
    "source": "t:media",
    "target": "t:attention-economy",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "t:meta",
+   "rel": "about"
   },
   {
    "source": "a:/notes/digital-garden/",
@@ -14993,6 +15025,11 @@
    "source": "t:open-standards",
    "target": "t:open-web",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "t:open-web",
+   "rel": "about"
   },
   {
    "source": "a:/notes/inside-the-silicon/",
@@ -15598,6 +15635,11 @@
    "source": "t:programming-languages",
    "target": "t:linguistics",
    "rel": "broader"
+  },
+  {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "t:provenance",
+   "rel": "about"
   },
   {
    "source": "a:/notes/what-a-recipe-leaves-out/",
@@ -17703,6 +17745,31 @@
    "source": "u:raskell-tanuki",
    "target": "u:raffael-schneider",
    "rel": "mascot_of"
+  },
+  {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "a:/articles/this-site-is-becoming-a-map/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "a:/notes/digital-garden/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "a:/notes/own-the-source-rent-the-sinks/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "a:/notes/where-i-feel-at-home/",
+   "rel": "links_to"
+  },
+  {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "a:/notes/what-i-use/",
+   "rel": "links_to"
   },
   {
    "source": "a:/articles/haskell-lean-and-the-missing-rappen/",
@@ -21345,6 +21412,11 @@
    "rel": "mentions"
   },
   {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "p:zentinel",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/articles/after-the-backlog/",
    "target": "p:zentinel",
    "rel": "mentions"
@@ -21735,6 +21807,11 @@
    "rel": "mentions"
   },
   {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "p:terrarium",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/articles/worlds-that-talk-back/",
    "target": "p:terrarium",
    "rel": "mentions"
@@ -21935,6 +22012,11 @@
    "rel": "mentions"
   },
   {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "p:manabi",
+   "rel": "mentions"
+  },
+  {
    "source": "a:/articles/i-stopped-consuming/",
    "target": "p:manabi",
    "rel": "mentions"
@@ -21957,6 +22039,11 @@
   {
    "source": "a:/notes/seven-languages-unevenly/",
    "target": "p:manabi",
+   "rel": "mentions"
+  },
+  {
+   "source": "a:/articles/a-garden-with-two-kinds-of-reader/",
+   "target": "p:kurumi",
    "rel": "mentions"
   },
   {

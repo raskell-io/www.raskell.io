@@ -27,6 +27,7 @@ Making a complex system readable from above: what the measure captures, what it 
 
 ## Articles
 
+- [A Garden With Two Kinds of Reader](https://raskell.io/articles/a-garden-with-two-kinds-of-reader.md) (2026-12-29): In October this site started becoming a map. Now it is a garden for people and for AI agents. What changed, and what the evidence says.
 - [IT Intelligence: The Missing Data Layer of Enterprise IT](https://raskell.io/articles/it-intelligence.md) (2026-11-04): Business intelligence tells a company how it sells. Nothing tells it how its IT fits together. Why I started building an Enterprise Context Platform.
 - [The River and the Canal](https://raskell.io/articles/the-river-and-the-canal.md) (2026-10-31): Agents explore the rugged world; workflows are what exploration leaves behind. Chess, StarCraft, a factory under the sea, and why I build an engine.
 

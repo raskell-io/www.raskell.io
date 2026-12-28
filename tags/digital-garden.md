@@ -33,6 +33,7 @@ Explained in full: https://raskell.io/notes/digital-garden.md
 
 ## Articles
 
+- [A Garden With Two Kinds of Reader](https://raskell.io/articles/a-garden-with-two-kinds-of-reader.md) (2026-12-29): In October this site started becoming a map. Now it is a garden for people and for AI agents. What changed, and what the evidence says.
 - [This Site Is Becoming a Map](https://raskell.io/articles/this-site-is-becoming-a-map.md) (2026-10-15): A blog shows what I wrote last. The new map on raskell.io shows what I keep coming back to, and it is the start of a public second brain.
 
 ## Notes
