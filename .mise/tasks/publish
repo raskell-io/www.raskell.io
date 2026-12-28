@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+#MISE description="Publish a draft article or note: mise run publish <slug> checks it and shows the change, --yes publishes it"
+"""
+Takes a draft out of `draft = true`, tests the site with it, and, with --yes, commits, pushes, and waits until it is live.
+
+    mise run publish looking-back-on-2026                      # check and show, change nothing
+    mise run publish looking-back-on-2026 --yes                # the same checks, then commit and push
+    mise run publish looking-back-on-2026 --date today --yes   # with today's date
+
+The checks run in a temporary copy of the last commit plus this one file, so other unfinished work in this checkout
+neither helps nor gets published. Edits to the file itself that are not committed yet go out with it, and are shown.
+It stops, and changes nothing, when the date lies in the future, when a check fails, or when this checkout has commits
+that were not pushed. It posts nothing on any channel.
+"""
+import concurrent.futures
+import datetime
+import difflib
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SITE = "https://raskell.io"
+ZOLA = ["mise", "exec", "zola@0.23.6", "--", "zola"]
+
+
+def git(*args, cwd=ROOT, check=True):
+    r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode:
+        sys.exit("git %s failed:\n%s" % (args[0], (r.stderr or r.stdout).strip()))
+    return r.stdout
+
+
+def find(slug):
+    slug = re.sub(r"\.md$", "", slug.strip("/").split("/")[-1])
+    hits = [p for p in ("content/articles/%s.md" % slug, "content/notes/%s.md" % slug)
+            if os.path.exists(os.path.join(ROOT, p))]
+    if len(hits) != 1:
+        sys.exit("%s: %s" % (slug, "both an article and a note" if hits else "no such article or note"))
+    return slug, hits[0]
+
+
+def published(text, path, date):
+    """The text as it goes out: no draft line, and the new date if one was given."""
+    parts = text.split("+++", 2)
+    if len(parts) != 3 or parts[0].strip():
+        sys.exit("%s: the front matter between the two +++ lines is broken" % path)
+    front, body = parts[1], parts[2]
+    front, n = re.subn(r"(?m)^draft\s*=\s*true[^\n]*\n", "", front)
+    if not n:
+        sys.exit("%s is not a draft; nothing to publish" % path)
+    if date:
+        front, n = re.subn(r"(?m)^date\s*=[^\n]*$", "date = %s" % date, front, count=1)
+    m = re.search(r'(?m)^date\s*=\s*"?(\d{4}-\d\d-\d\d)', front)
+    if not m:
+        sys.exit("%s has no date" % path)
+    today = datetime.date.today().isoformat()
+    if m[1] > today:
+        sys.exit("%s is dated %s and today is %s. Wait, or add --date today." % (path, m[1], today))
+    if m[1] < today:
+        print("Note: it is dated %s, and today is %s. --date today changes that.\n" % (m[1], today))
+    if "<!--" in body or re.search(r"\bTODO\b", body):
+        sys.exit("%s still has a TODO or an HTML comment in it" % path)
+    title = re.search(r'(?m)^title\s*=\s*"(.*)"', front)
+    return "+++" + front + "+++" + body, title[1].replace('\\"', '"') if title else path
+
+
+def run(name, cmd, cwd):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    print("  %-12s %s" % (name, "ok" if r.returncode == 0 else "FAILED"), flush=True)
+    return None if r.returncode == 0 else "%s:\n%s" % (name, "\n".join((r.stdout + r.stderr).strip().splitlines()[-15:]))
+
+
+def test(path, text):
+    """The checks CI runs, on the last commit plus this file. Returns the failures."""
+    tmp = tempfile.mkdtemp(prefix="raskell-publish-")
+    copy = os.path.join(tmp, "site")
+    task = lambda name: (name, ["mise", "run", name])
+    steps = [
+        [task("tags-check"), task("llms"), task("topic-pages")],
+        [("build", ZOLA + ["build"])],
+        [task("map-layout")],
+        [task("map-json")],
+        [task("garden-json")],
+        [task("page-data")],
+        [task("cache-check"), ("links", ZOLA + ["check", "--skip-external-links"])],
+    ]
+    try:
+        git("worktree", "add", "-q", "--detach", copy, "HEAD")
+        git("submodule", "update", "-q", "--init", "--reference", os.path.join(ROOT, "themes", "seijaku"), cwd=copy)
+        with open(os.path.join(copy, path), "w", encoding="utf-8") as f:
+            f.write(text)
+        subprocess.run(["mise", "trust", "-q", copy], capture_output=True)
+        with concurrent.futures.ThreadPoolExecutor(3) as pool:
+            for step in steps:
+                bad = [b for b in pool.map(lambda s: run(s[0], s[1], copy), step) if b]
+                if bad:
+                    return bad
+        return []
+    finally:
+        git("worktree", "remove", "--force", "--force", copy, check=False)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def wait_live(url):
+    print("\nPushed. Waiting for %s (usually about five minutes, on a slow day twenty)." % url, flush=True)
+    end = time.time() + 25 * 60
+    while time.time() < end:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (raskell.io publish task)"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                if r.status == 200:
+                    print("Live: %s" % url)
+                    return
+        except (urllib.error.URLError, OSError):
+            pass
+        time.sleep(15)
+    sys.exit("Not live yet. It is pushed, so do not publish it again; look at the build:\n"
+             "https://github.com/raskell-io/www.raskell.io/actions/workflows/deploy.yml")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a]
+    yes = "--yes" in args
+    args = [a for a in args if a != "--yes"]
+    date = None
+    if "--date" in args:
+        i = args.index("--date")
+        date = args[i + 1] if i + 1 < len(args) else ""
+        del args[i:i + 2]
+        if date == "today":
+            date = datetime.date.today().isoformat()
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", date):
+            sys.exit("--date needs today or a day like 2026-12-31")
+    if len(args) != 1 or args[0].startswith("-"):
+        sys.exit("mise run publish <slug> [--date today] [--yes]")
+    slug, path = find(args[0])
+
+    if git("branch", "--show-current").strip() != "main":
+        sys.exit("This checkout is not on main")
+    git("fetch", "-q", "origin", "main")
+    if git("rev-list", "origin/main..HEAD").strip():
+        sys.exit("There are commits here that were not pushed. Push them first: git push origin main")
+    git("merge", "-q", "--ff-only", "origin/main")
+
+    full = os.path.join(ROOT, path)
+    with open(full, encoding="utf-8") as f:
+        source = f.read()
+    text, title = published(source, path, date)
+    before = subprocess.run(["git", "show", "HEAD:" + path], cwd=ROOT, capture_output=True, text=True).stdout
+    print("%s\n%s\n" % (title, path))
+    print("\n".join(difflib.unified_diff(before.splitlines(), text.splitlines(), "now on GitHub", "published", n=0, lineterm="")))
+    print("\nChecking the site with it, about a minute or two:", flush=True)
+    bad = test(path, text)
+    if bad:
+        sys.exit("\nNothing was published.\n\n" + "\n\n".join(bad))
+
+    if not yes:
+        print("\nAll checks passed. Nothing published. Add --yes to publish it.")
+        return
+    with open(full, encoding="utf-8") as f:
+        if f.read() != source:
+            sys.exit("The file changed while the checks ran. Nothing was published; run it again.")
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(text)
+    git("add", "--", path)
+    git("commit", "-q", "-m", "Publish %s" % title, "--", path)
+    print("\nPushing, which can take a minute.", flush=True)
+    push = subprocess.run(["git", "push", "origin", "main"], cwd=ROOT)
+    git("fetch", "-q", "origin", "main", check=False)
+    if git("rev-list", "origin/main..HEAD").strip():
+        sys.exit("It is committed here but did not reach GitHub. When the network is back: git push origin main")
+    if push.returncode:
+        print("GitHub has it. The push to Codeberg failed; run git push origin main again later.")
+    wait_live("%s/%s/%s/" % (SITE, path.split("/")[1], slug))
+
+
+if __name__ == "__main__":
+    main()
