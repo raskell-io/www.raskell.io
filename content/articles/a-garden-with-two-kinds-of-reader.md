@@ -2,7 +2,6 @@
 title = "A Garden With Two Kinds of Reader"
 date = 2026-12-29
 description = "In October this site started becoming a map. Now it is a garden for people and for AI agents. What changed, and what the evidence says."
-draft = true
 
 [taxonomies]
 tags = ["digital-garden", "meta", "external-memory", "legibility", "provenance", "open-web"]
@@ -18,13 +17,13 @@ In October I wrote that [this site is becoming a map](@/articles/this-site-is-be
 
 Two months later, most of that exists. This is a report on how it went, including the parts where the evidence is against me.
 
-| | 15 October | 24 December |
+| | 15 October | 29 December |
 |---|---|---|
-| Articles | 32 | 71 |
-| Notes | 0 | 131 |
-| Topics | 20 | 234 |
-| Books and other works on the map | 0 | 186 |
-| Connections on the map | 266 | 3,980 |
+| Articles | 32 | 74 |
+| Notes | 0 | 136 |
+| Topics | 20 | 235 |
+| Books and other works on the map | 0 | 187 |
+| Connections on the map | 266 | 4,070 |
 
 The idea grew slowly over the summer and the autumn. I noticed how little of the internet I actually read: a handful of sites, each looked after by one person who cares about it. I also noticed what I wanted from my own site. I want to read it myself, through my agents, and I want other people to be able to read it that way too.
 
@@ -44,13 +43,13 @@ I am not the first to be unhappy with the blog post as a format. Gwern Branwen, 
 
 In October the map showed me four things about my writing. I asked it the same questions again.
 
-**The centre moved.** In October most of the graph hung off platform automation and AI engineering. Today the largest topic by far is agents, with 58 articles and notes. Platform automation has six. Part of that is bookkeeping, because I retagged everything with narrower topics two days after the October post. Most of it is what I have been writing about.
+**The centre moved.** In October most of the graph hung off platform automation and AI engineering. Today the largest topic by far is agents, with 60 articles and notes. Platform automation has seven. Part of that is bookkeeping, because I retagged everything with narrower topics two days after the October post. Most of it is what I have been writing about.
 
-**Zentinel is still the project with the most connections.** Fifteen articles mention it now, up from eleven.
+**Zentinel is still the project with the most connections.** Sixteen other articles mention it now, up from eleven.
 
 **Some gaps closed.** In October, three of my projects had never been mentioned in an article. Terrarium now appears in six pieces, Manabi in five, and Paw & Claw in two.
 
-**There are new gaps.** 31 of the 131 notes are not linked from the text of any other page. You can find them through their topics or the search, but no sentence leads to them. Maggie Appleton lists *"Topography over Timelines"* as the first pattern of a digital garden, and by that standard almost a quarter of my notes do not belong to it yet.
+**There are new gaps.** 32 of the 136 notes are not linked from the text of any other page. You can find them through their topics or the search, but no sentence leads to them. Maggie Appleton lists *"Topography over Timelines"* as the first pattern of a digital garden, and by that standard almost a quarter of my notes do not belong to it yet.
 
 The most useful topics turned out to be the ones that connect different kinds of things. [Basel](/tags/basel/) joins notes, articles, a talk, projects, books, and photos. [External memory](/tags/external-memory/) joins notes about agents to *The Name of the Rose*, which is a novel about a library.
 
@@ -120,7 +119,7 @@ The third is that they are open formats, which other people's tools can read. SK
 
 ## Pages that promise to be current {#self-portrait}
 
-An article is true as of its date. If I change my mind, the old article can stay as it is. A page about [what I use](@/notes/what-i-use.md) or [where I feel at home](@/notes/where-i-feel-at-home.md) is different, because people and agents will read it as a description of me today. There are sixteen of these self-portrait notes now.
+An article is true as of its date. If I change my mind, the old article can stay as it is. A page about [what I use](@/notes/what-i-use.md) or [where I feel at home](@/notes/where-i-feel-at-home.md) is different, because people and agents will read it as a description of me today. There are seventeen of these self-portrait notes now.
 
 When I read one again, I set a new `updated` date, even if nothing had to change. A script reminds me when a page has gone a year without that. Notes can also carry a short list of revisions that I write by hand. I do not generate it from the Git history, because a commit message is written for me and a revision line is written for the reader.
 
@@ -130,7 +129,7 @@ Web pages also disappear. Pew found that 38% of the pages that existed in 2013 w
 
 A garden about a person is also a profile of that person. In 2023, researchers at ETH Zurich gave language models the text of real Reddit profiles and asked them to guess things such as location, income, and sex. The best result was 85% correct on the first guess, for a hundredth of what the same work costs with people. Removing the obvious details from the text did not help much.
 
-Those Reddit users had not meant to publish a profile. I am publishing one, with sixteen pages about myself, a reading log, and photos with place names. I assume that whatever can be inferred from this site will be inferred.
+Those Reddit users had not meant to publish a profile. I am publishing one, with seventeen pages about myself, a reading log, and photos with place names. I assume that whatever can be inferred from this site will be inferred.
 
 That is why I decide page by page. I leave out work for my employer and other people's private lives. Photos name a city or a region and nothing more precise, and the build stops if a file still contains metadata such as a GPS position. My private notes stay in a separate place, and only what I pick goes from there to here.
 
@@ -142,7 +141,7 @@ There is a limit to this. I can check each page, but the picture that all of the
 
 **Nobody comes across a note by accident.** It is not posted anywhere. That is the price of being able to write it in an evening.
 
-**The vocabulary needs work.** 29 of the 234 topics are used exactly once. Some will fill up, and some were a bad idea and should go.
+**The vocabulary needs work.** 27 of the 235 topics are used exactly once. Some will fill up, and some were a bad idea and should go.
 
 **It is tempting never to finish anything.** A note can always be improved later. I still need articles, because a launch date forces me to decide what I think.
 
