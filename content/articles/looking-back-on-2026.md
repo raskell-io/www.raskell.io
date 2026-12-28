@@ -58,8 +58,8 @@ The count, for the record:
 
 | On this site in 2026 | |
 |---|---|
-| Articles | 69, counting this one, of which 11 belong to the handbook |
-| Notes | 134, all since October |
+| Articles | 70, counting this one, of which 11 belong to the handbook |
+| Notes | 136, all since October |
 | Articles in January, August and September | none |
 | Articles in November | 17 |
 
