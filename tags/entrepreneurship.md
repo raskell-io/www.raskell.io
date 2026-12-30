@@ -24,6 +24,7 @@ Finding something worth building and building it: ventures, side projects, and w
 
 ## Articles
 
+- [Looking back on 2026](https://raskell.io/articles/looking-back-on-2026.md) (2026-12-30): I check last year's bet on small sites and open protocols, then say what I expect of 2027: platforms, ownership, robots, work, and what I will do about it.
 - [The Phrase That Stayed](https://raskell.io/articles/review-skin-in-the-game.md) (2026-11-21): I kept one phrase from Taleb's Skin in the Game. Now that code is cheap, I think it names what is left: someone who owns the outcome.
 - [The Solo Stack: Elixir and Phoenix When the Site Has to Do Things](https://raskell.io/articles/the-solo-stack-elixir-and-phoenix.md) (2026-11-19): When a project outgrows the static web and there is still only one of me: Elixir, Phoenix and the BEAM doing the heavy lifting.
 

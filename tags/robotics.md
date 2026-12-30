@@ -20,6 +20,7 @@ Machines that sense and act in the physical world, from industrial arms to physi
 
 ## Articles
 
+- [Looking back on 2026](https://raskell.io/articles/looking-back-on-2026.md) (2026-12-30): I check last year's bet on small sites and open protocols, then say what I expect of 2027: platforms, ownership, robots, work, and what I will do about it.
 - [Solved Enough](https://raskell.io/articles/solved-enough.md) (2026-12-14): In 2026 I came to think that software engineering is largely solved. What I mean by that, where the interesting work goes next, and how I could be wrong.
 
 ## Notes

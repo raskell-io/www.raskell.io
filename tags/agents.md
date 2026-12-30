@@ -32,6 +32,7 @@ LLM agents as software: the loop, tools, context, memory, sandboxes, and the pla
 
 ## Articles
 
+- [Looking back on 2026](https://raskell.io/articles/looking-back-on-2026.md) (2026-12-30): I check last year's bet on small sites and open protocols, then say what I expect of 2027: platforms, ownership, robots, work, and what I will do about it.
 - [After the Backlog](https://raskell.io/articles/after-the-backlog.md) (2026-12-27): With AI agents I built the things I had carried around for years. The hours I saved did not become free on their own, and I had to ask what I wanted them for.
 - [Worlds That Talk Back](https://raskell.io/articles/worlds-that-talk-back.md) (2026-12-21): Worlds I want to build, where AI, simulation, economics and history meet: what they are, how they could be built, and where each is likely to fail.
 - [Hire the Harness, Write the Job](https://raskell.io/articles/hire-the-harness-write-the-job.md) (2026-12-10): Coding agents have become general runtimes for work. A platform should rent the loop from one and build what the harness cannot: the record, the rules, the capacity.

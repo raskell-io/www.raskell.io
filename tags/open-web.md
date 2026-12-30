@@ -31,6 +31,7 @@ The web as a commons: open protocols, small independent sites, and publishing ou
 
 ## Articles
 
+- [Looking back on 2026](https://raskell.io/articles/looking-back-on-2026.md) (2026-12-30): I check last year's bet on small sites and open protocols, then say what I expect of 2027: platforms, ownership, robots, work, and what I will do about it.
 - [A Garden With Two Kinds of Reader](https://raskell.io/articles/a-garden-with-two-kinds-of-reader.md) (2026-12-29): In October this site started becoming a map. Now it is a garden for people and for AI agents. What changed, and what the evidence says.
 - [After PHP Gate: A Blueprint for the Static Web](https://raskell.io/articles/a-blueprint-for-the-static-web.md) (2026-10-26): Last week's PHP flaws reached every PHP installation serving web requests. My blueprint for sites and apps that run no code per request at all.
 - [This Site Is Becoming a Map](https://raskell.io/articles/this-site-is-becoming-a-map.md) (2026-10-15): A blog shows what I wrote last. The new map on raskell.io shows what I keep coming back to, and it is the start of a public second brain.
