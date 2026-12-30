@@ -1,7 +1,6 @@
 +++
 title = "Looking back on 2026"
-date = 2026-12-31
-draft = true
+date = 2026-12-30
 description = "I check last year's bet on small sites and open protocols, then say what I expect of 2027: platforms, ownership, robots, work, and what I will do about it."
 
 [taxonomies]
